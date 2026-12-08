@@ -15,6 +15,7 @@ import {
   HeartHandshake,
   Building2,
   Hammer,
+  GraduationCap,
 } from "lucide-react";
 import { OkunLogo } from "./okun-logo";
 import { cn } from "@/lib/utils";
@@ -33,6 +34,13 @@ const navItems = [
   /* Aus demselben Grund: Ohne freigegebenes Projekt gibt es nichts zu sehen. */
   { href: "/portal/projekt", icon: Hammer, label: "Umsetzung", nurMitProjekt: true },
   { href: "/portal/lernen", icon: BookOpen, label: "Lernen" },
+  /*
+    Die Academy steht nur hier, wenn ein Kurs gekauft wurde.
+
+    Sie ist ein eigenes Produkt und kein Teil des Portals — ein Betriebskunde
+    kann sie haben oder nicht.
+  */
+  { href: "/akademie", icon: GraduationCap, label: "OKUN Academy", nurMitAkademie: true },
   { href: "/termine", icon: Calendar, label: "Termine" },
   { href: "/portal/dokumente", icon: FileText, label: "Dokumente" },
   { href: "/okun-care", icon: HeartHandshake, label: "OKUN Care" },
@@ -51,9 +59,16 @@ interface SidebarProps {
   studioOffen?: boolean;
   /** Gibt es ein für den Kunden freigegebenes Projekt? */
   projektOffen?: boolean;
+  /** Wurde ein Academy-Kurs gekauft? */
+  akademieOffen?: boolean;
 }
 
-export function Sidebar({ user, studioOffen = false, projektOffen = false }: SidebarProps) {
+export function Sidebar({
+  user,
+  studioOffen = false,
+  projektOffen = false,
+  akademieOffen = false,
+}: SidebarProps) {
   const pathname = usePathname();
   const paket = packageLabel(user.plan);
 
@@ -67,6 +82,7 @@ export function Sidebar({ user, studioOffen = false, projektOffen = false }: Sid
         {navItems
           .filter((item) => !item.nurMitStudio || studioOffen)
           .filter((item) => !item.nurMitProjekt || projektOffen)
+          .filter((item) => !item.nurMitAkademie || akademieOffen)
           .map((item) => {
           const isActive = item.exact
             ? pathname === item.href

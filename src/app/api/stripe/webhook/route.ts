@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import Stripe from "stripe";
 import { db } from "@/lib/db";
 import { handleStripePaymentSucceeded } from "@/lib/closing/payments";
+import { verbucheKauf } from "@/lib/akademie/kauf";
 
 export const dynamic = "force-dynamic";
 
@@ -52,7 +53,28 @@ export async function POST(req: NextRequest) {
       const companyId = session.metadata?.companyId;
       const type = session.metadata?.type;
 
-      if (type === "sales_payment" && companyId && session.mode === "payment") {
+      if (type === "akademie_kauf" && session.mode === "payment") {
+        // Erst hier entsteht das Konto: Vor der bestätigten Zahlung gibt es
+        // keinen Zugang, und nach ihr soll niemand warten müssen.
+        const produktId = session.metadata?.produktId;
+        const email = session.customer_details?.email ?? session.customer_email;
+        if (!produktId || !email) {
+          console.error("[stripe] Academy-Kauf ohne Produkt oder E-Mail:", session.id);
+        } else {
+          const ausFeld = session.custom_fields?.find((f) => f.key === "voller_name")?.text?.value;
+          await verbucheKauf({
+            produktId,
+            email,
+            name: session.metadata?.name || ausFeld || session.customer_details?.name || null,
+            betragCents: session.amount_total ?? 0,
+            waehrung: session.currency ?? undefined,
+            sitze: Number(session.metadata?.sitze ?? "1") || 1,
+            stripeSessionId: session.id,
+            stripeZahlungId:
+              typeof session.payment_intent === "string" ? session.payment_intent : null,
+          });
+        }
+      } else if (type === "sales_payment" && companyId && session.mode === "payment") {
         await handleStripePaymentSucceeded({
           companyId,
           closingSessionId: session.metadata?.closingSessionId ?? null,

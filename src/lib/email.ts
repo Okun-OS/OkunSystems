@@ -826,3 +826,123 @@ export async function sendBesprechungsEinladung({
     };
   }
 }
+
+/**
+ * Der Code für ein neues Gerät.
+ *
+ * Geht bewusst an das Postfach des Käufers und nicht an das Gerät: Wer den
+ * Zugang weitergibt, müsste dauerhaft sein Postfach mitteilen.
+ */
+export async function sendAkademieGeraetCode({
+  toEmail,
+  toName,
+  code,
+  bezeichnung,
+  minuten,
+}: {
+  toEmail: string;
+  toName: string | null;
+  code: string;
+  bezeichnung: string | null;
+  minuten: number;
+}) {
+  if (!resend) {
+    console.warn("[email] RESEND_API_KEY not set — skipping academy device code");
+    return;
+  }
+
+  await resend.emails.send({
+    from: FROM_ADDRESS,
+    to: toEmail,
+    subject: `Ihr Bestätigungscode: ${code}`,
+    html: `
+      <div style="font-family:sans-serif;max-width:520px;margin:0 auto;background:#080c14;color:#f0f0f0;padding:32px;border-radius:12px;">
+        <h1 style="font-size:20px;font-weight:700;margin:0 0 8px;">Neues Gerät bestätigen</h1>
+        <p style="color:#888;font-size:14px;margin:0 0 24px;">
+          ${toName ? `Hallo ${toName}, ` : ""}ein Gerät möchte Ihren Academy-Zugang benutzen${
+            bezeichnung ? `: <strong style="color:#f0f0f0;">${bezeichnung}</strong>` : ""
+          }.
+        </p>
+        <div style="background:#0c1520;border:1px solid #1a2840;border-radius:8px;padding:24px;text-align:center;margin-bottom:24px;">
+          <div style="font-size:34px;font-weight:700;letter-spacing:8px;color:#00b8ff;">${code}</div>
+          <p style="color:#888;font-size:13px;margin:12px 0 0;">Gültig für ${minuten} Minuten</p>
+        </div>
+        <p style="color:#555;font-size:12px;line-height:1.6;">
+          Waren Sie das nicht, geben Sie den Code nicht weiter — ohne ihn kommt das Gerät nicht hinein.
+          Melden Sie sich in diesem Fall bei uns.
+        </p>
+        <div style="margin-top:24px;padding-top:16px;border-top:1px solid #111e30;">
+          <p style="color:#444;font-size:11px;margin:0;">OKUN Systems · <a href="https://okun-systems.com" style="color:#444;">okun-systems.com</a></p>
+        </div>
+      </div>
+    `,
+  });
+}
+
+/**
+ * Zugangsdaten nach dem Kauf.
+ *
+ * Das Konto steht schon, wenn diese Mail eintrifft — gezahlt und dann warten
+ * wäre die schlechtere Reihenfolge.
+ */
+export async function sendAkademieZugang({
+  toEmail,
+  toName,
+  produktName,
+  passwort,
+  loginUrl,
+  neuesKonto,
+}: {
+  toEmail: string;
+  toName: string | null;
+  produktName: string;
+  passwort: string | null;
+  loginUrl: string;
+  neuesKonto: boolean;
+}) {
+  if (!resend) {
+    console.warn("[email] RESEND_API_KEY not set — skipping academy access email");
+    return;
+  }
+
+  const zugang = neuesKonto && passwort
+    ? `
+        <div style="background:#0c1520;border:1px solid #1a2840;border-radius:8px;padding:20px;margin-bottom:24px;">
+          <p style="color:#888;font-size:13px;margin:0 0 12px;">Ihre Zugangsdaten</p>
+          <p style="margin:0 0 6px;font-size:14px;">E-Mail: <strong style="color:#f0f0f0;">${toEmail}</strong></p>
+          <p style="margin:0;font-size:14px;">Passwort: <strong style="color:#00b8ff;font-family:monospace;">${passwort}</strong></p>
+          <p style="color:#555;font-size:12px;margin:12px 0 0;">Bitte beim ersten Anmelden ändern.</p>
+        </div>`
+    : `
+        <div style="background:#0c1520;border:1px solid #1a2840;border-radius:8px;padding:20px;margin-bottom:24px;">
+          <p style="color:#888;font-size:14px;margin:0;">
+            Der Zugang liegt auf Ihrem bestehenden Konto <strong style="color:#f0f0f0;">${toEmail}</strong>
+            — melden Sie sich wie gewohnt an.
+          </p>
+        </div>`;
+
+  await resend.emails.send({
+    from: FROM_ADDRESS,
+    to: toEmail,
+    subject: `Ihr Zugang: ${produktName}`,
+    html: `
+      <div style="font-family:sans-serif;max-width:520px;margin:0 auto;background:#080c14;color:#f0f0f0;padding:32px;border-radius:12px;">
+        <h1 style="font-size:20px;font-weight:700;margin:0 0 8px;">Willkommen in der OKUN Academy</h1>
+        <p style="color:#888;font-size:14px;margin:0 0 24px;">
+          ${toName ? `Hallo ${toName}, ` : ""}Ihr Kauf von <strong style="color:#f0f0f0;">${produktName}</strong> ist angekommen.
+        </p>
+        ${zugang}
+        <a href="${loginUrl}" style="display:inline-block;background:#00b8ff;color:#000;font-weight:700;font-size:14px;text-decoration:none;padding:12px 24px;border-radius:8px;">
+          Zur Academy
+        </a>
+        <p style="color:#555;font-size:12px;line-height:1.6;margin-top:24px;">
+          Der Zugang ist persönlich: Er läuft auf bis zu drei Geräten, und ein neues Gerät bestätigen Sie
+          mit einem Code aus diesem Postfach.
+        </p>
+        <div style="margin-top:24px;padding-top:16px;border-top:1px solid #111e30;">
+          <p style="color:#444;font-size:11px;margin:0;">OKUN Systems · <a href="https://okun-systems.com" style="color:#444;">okun-systems.com</a></p>
+        </div>
+      </div>
+    `,
+  });
+}

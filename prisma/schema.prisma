@@ -46,6 +46,12 @@ model User {
   uploadedDocuments     Document[]
   lessonProgress        LessonProgress[]
   activityLogs          ActivityLog[]
+  akademieKaeufe        AkademieKauf[]
+  akademieBerechtigungen AkademieBerechtigung[]
+  akademieFreigaben     AkademieFreigabe[]
+  akademieGeraete       AkademieGeraet[]
+  akademieGeraetcodes   AkademieGeraetcode[]
+  akademieWiedergaben   AkademieWiedergabe[]
   // Sales & Closing
   assignedLeads         Company[]                    @relation("CompanyCloser")
   closerSessions        ClosingSession[]             @relation("CloserUser")
@@ -804,6 +810,7 @@ model LearningCategory {
   updatedAt   DateTime @updatedAt
 
   chapters LearningChapter[]
+  akademieProdukte AkademieProdukt[]
 }
 
 model LearningChapter {
@@ -856,6 +863,7 @@ model LearningLesson {
   chapterId String
   chapter   LearningChapter  @relation(fields: [chapterId], references: [id])
   progress  LessonProgress[]
+  akademieWiedergaben AkademieWiedergabe[]
 }
 
 model LearningTag {
@@ -2381,4 +2389,216 @@ model StrategiePosten {
 
   @@unique([sitzungId, schluessel])
   @@index([sitzungId])
+}
+
+// ─── OKUN Academy ────────────────────────────────────────────────────────────
+//
+// Eigene Vorsilbe fuer alle Modelle der Academy. `Project` gibt es bereits —
+// das ist die Umsetzung beim Betriebskunden mit Meilensteinen — und ein
+// zweites `Project` daneben koennte nach zwei Monaten niemand mehr
+// auseinanderhalten. Dieselbe Regel wie bei StrategieSitzung und Besprechung.
+
+/// Ein Produkt, das man auf der Webseite kaufen kann.
+model AkademieProdukt {
+  id          String  @id @default(cuid())
+  /// Kurzname fuer Adressen und Verweise, z. B. "ai-masterclass".
+  schluessel  String  @unique
+  name        String
+  untertitel  String?
+  beschreibung String?
+
+  /// Der Preis steht hier, nicht im Code und nicht nur bei Stripe.
+  ///
+  /// Geaendert wird er an dieser einen Stelle und gilt dann ueberall:
+  /// Webseite, Kasse, Rechnung. Wer frueher gekauft hat, ist davon nicht
+  /// betroffen — was bezahlt wurde, steht am Kauf.
+  preisCents  Int     @default(9900)
+  waehrung    String  @default("EUR")
+
+  /// Sichtbar und kaufbar. Beides getrennt: Ein Produkt kann zu sehen sein,
+  /// ohne dass man es kaufen kann (ausverkauft, noch nicht freigegeben).
+  sichtbar    Boolean @default(false)
+  kaufbar     Boolean @default(false)
+
+  /// Welcher Lernbereich damit freigeschaltet wird.
+  kategorieId String?
+  kategorie   LearningCategory? @relation(fields: [kategorieId], references: [id])
+
+  /// Wie lange es Inhaltsaktualisierungen gibt. Null heisst: unbegrenzt.
+  updatesMonate Int? @default(12)
+
+  /// Preis je zusaetzlichem Sitz. Null heisst: keine Team-Sitze.
+  ///
+  /// Der wirksamste Hebel gegen Weitergabe ist nicht die Sperre, sondern ein
+  /// Sitz, der weniger kostet als der Aerger — der reale Fall sind Kollegen.
+  zusatzSitzCents Int?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  kaeufe         AkademieKauf[]
+  berechtigungen AkademieBerechtigung[]
+}
+
+/// Ein bezahlter Kauf. Entsteht erst, wenn Stripe die Zahlung bestaetigt.
+model AkademieKauf {
+  id         String @id @default(cuid())
+  produktId  String
+  produkt    AkademieProdukt @relation(fields: [produktId], references: [id])
+
+  /// Die Adresse aus der Kasse — auch dann, wenn es noch kein Konto gibt.
+  email      String
+  name       String?
+
+  /// Was tatsaechlich bezahlt wurde. Bewusst kopiert und nicht verknuepft:
+  /// Der Produktpreis darf sich morgen aendern, dieser Betrag nie.
+  betragCents Int
+  waehrung    String @default("EUR")
+
+  /// Die Kennung der Stripe-Sitzung. Eindeutig, damit ein zweimal
+  /// zugestelltes Ereignis keinen zweiten Kauf anlegt.
+  sitze           Int     @default(1)
+  stripeSessionId String  @unique
+  stripeZahlungId String?
+
+  /// bezahlt | erstattet | storniert
+  zustand    String   @default("bezahlt")
+  erstattetAm DateTime?
+
+  /// Das Konto, das daraus entstanden ist. Leer nur, solange die Anlage
+  /// noch laeuft — der Kauf steht zuerst, das Konto folgt.
+  userId String?
+  user   User?   @relation(fields: [userId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  berechtigung AkademieBerechtigung?
+
+  @@index([email])
+}
+
+/// Worauf jemand Anspruch hat.
+///
+/// Nicht die Rolle entscheidet, was jemand sieht, sondern das hier. Eine
+/// fuenfte Rolle wuerde die Schranke zum Mitarbeiterbereich aufweichen; eine
+/// Berechtigung sagt nur: dieser Mensch darf dieses Produkt benutzen. Ein
+/// Betriebskunde, der spaeter die Masterclass kauft, bekommt eine zweite
+/// Zeile und behaelt sein Konto.
+model AkademieBerechtigung {
+  id        String @id @default(cuid())
+  userId    String
+  user      User   @relation(fields: [userId], references: [id])
+  produktId String
+  produkt   AkademieProdukt @relation(fields: [produktId], references: [id])
+
+  /// kauf | geschenk | mitarbeiter | test
+  quelle    String   @default("kauf")
+  kaufId    String?  @unique
+  kauf      AkademieKauf? @relation(fields: [kaufId], references: [id])
+
+  gueltigAb  DateTime  @default(now())
+  /// Leer heisst: unbegrenzt. Gekaufte Inhalte laufen nicht ab.
+  gueltigBis DateTime?
+  /// Bis wann es neue Inhalte gibt — der Zugang bleibt davon unberuehrt.
+  updatesBis DateTime?
+
+  /// Zurueckgenommen, etwa nach einer Erstattung. Nicht geloescht: Was
+  /// einmal galt, soll nachvollziehbar bleiben.
+  widerrufenAm   DateTime?
+  widerrufenGrund String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, produktId])
+  @@index([userId])
+}
+
+/// Welche Faehigkeit der Academy in Betrieb ist.
+///
+/// Alles, was die rechtliche Pruefung beruehrt — bewertete Aufgaben,
+/// Abschlusspruefung, Zertifikat, oeffentliche Verifikation, externe
+/// KI-Verarbeitung —, wird gebaut, aber nicht angeschaltet. Fehlt eine Zeile,
+/// gilt die Faehigkeit als aus: Eine vergessene Freigabe darf nie als
+/// erteilte gelten.
+model AkademieFreigabe {
+  schluessel String  @id
+  aktiv      Boolean @default(true)
+  notiz      String?
+
+  geaendertAm   DateTime @updatedAt
+  geaendertVonId String?
+  geaendertVon   User?    @relation(fields: [geaendertVonId], references: [id])
+}
+
+/// Ein Gerät, das dieses Konto benutzt.
+///
+/// Nicht zur Wiedererkennung von Menschen gedacht und kein Fingerprint: ein
+/// Geheimnis, das der Browser als Cookie hält, hier nur als Hash. Wer die
+/// Daten löscht, verliert den Slot — darum der Tausch unten.
+model AkademieGeraet {
+  id     String @id @default(cuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  kennungHash String
+  bezeichnung String?
+  ipPraefix   String?
+
+  ersterZugriff   DateTime  @default(now())
+  zuletztGesehen  DateTime  @default(now())
+  bestaetigtAm    DateTime?
+  entferntAm      DateTime?
+  entferntVonMir  Boolean   @default(false)
+
+  wiedergaben AkademieWiedergabe[]
+
+  @@unique([userId, kennungHash])
+  @@index([userId, entferntAm])
+}
+
+/// Der Code, mit dem ein neues Gerät bestätigt wird.
+model AkademieGeraetcode {
+  id     String @id @default(cuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  codeHash    String
+  kennungHash String
+  bezeichnung String?
+
+  erstelltAm   DateTime  @default(now())
+  gueltigBis   DateTime
+  eingeloestAm DateTime?
+  versuche     Int       @default(0)
+
+  @@index([userId, eingeloestAm])
+}
+
+/// Eine laufende Wiedergabe.
+///
+/// Solange eine Zeile pulst, spielt kein zweiter Bildschirm. Endet der Puls,
+/// ist der Platz nach kurzer Frist wieder frei — ein zugeschlagener Laptop
+/// soll niemanden aussperren.
+model AkademieWiedergabe {
+  id     String @id @default(cuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  geraetId String?
+  geraet   AkademieGeraet? @relation(fields: [geraetId], references: [id], onDelete: SetNull)
+
+  lektionId String?
+  lektion   LearningLesson? @relation(fields: [lektionId], references: [id], onDelete: SetNull)
+
+  begonnenAm  DateTime  @default(now())
+  letzterPuls DateTime  @default(now())
+  beendetAm   DateTime?
+  ipPraefix   String?
+  /// Dieser Versuch lief gegen eine laufende Wiedergabe — das deutlichste
+  /// Zeichen, dass zwei Menschen gleichzeitig schauen wollten.
+  abgewiesen  Boolean   @default(false)
+
+  @@index([userId, beendetAm])
 }
