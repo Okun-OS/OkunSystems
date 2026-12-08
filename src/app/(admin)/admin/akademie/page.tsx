@@ -64,6 +64,10 @@ export default async function AkademieVerwaltung() {
             <Link href="/admin/lernen" className="text-[#00b8ff] hover:underline">
               Learning Library
             </Link>
+            , Übungen unter{" "}
+            <Link href="/admin/akademie/uebungen" className="text-[#00b8ff] hover:underline">
+              Übungen
+            </Link>
             .
           </p>
         </div>

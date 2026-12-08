@@ -1,0 +1,199 @@
+"use client";
+
+import { useState } from "react";
+import { CheckCircle2, Loader2, PenLine, Sparkles, Target } from "lucide-react";
+
+type Rueckmeldung = {
+  punkte: number;
+  staerken: string[];
+  luecken: string[];
+  naechsterSchritt: string;
+};
+
+type Lauf = {
+  runde: number;
+  eingabe: string;
+  ergebnis: string;
+  punkte: number;
+  bestanden: boolean;
+  rueckmeldung: Rueckmeldung;
+  letzteRunde: boolean;
+};
+
+/**
+ * Zwei Prompts, ein Ergebnis.
+ *
+ * Der Lernende schreibt einen Auftrag, sieht sofort, was dabei herauskommt,
+ * bekommt eine Rückmeldung — und schreibt ihn noch einmal. Der Lerneffekt
+ * steckt im Unterschied zwischen den beiden Ergebnissen, nicht in den
+ * Punkten; deshalb steht das Ergebnis groß und die Zahl klein.
+ */
+export function Uebung({
+  aufgabeId,
+  titel,
+  auftrag,
+  xp,
+  schwelle,
+  bereitsBestanden,
+}: {
+  aufgabeId: string;
+  titel: string;
+  auftrag: string;
+  xp: number;
+  schwelle: number;
+  bereitsBestanden: boolean;
+}) {
+  const [text, setText] = useState("");
+  const [laeuft, setLaeuft] = useState(false);
+  const [fehler, setFehler] = useState<string | null>(null);
+  const [laeufe, setLaeufe] = useState<Lauf[]>([]);
+
+  const letzter = laeufe[laeufe.length - 1] ?? null;
+  const geschafft = bereitsBestanden || laeufe.some((l) => l.bestanden);
+  const zweiteRunde = letzter !== null && !letzter.bestanden && !letzter.letzteRunde;
+
+  async function schicken(e: React.FormEvent) {
+    e.preventDefault();
+    if (text.trim().length < 10) {
+      setFehler("Schreiben Sie ein paar Sätze mehr.");
+      return;
+    }
+    setFehler(null);
+    setLaeuft(true);
+    try {
+      const antwort = await fetch("/api/akademie/uebung", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ aufgabeId, eingabe: text }),
+      });
+      const daten = await antwort.json();
+      if (!antwort.ok) {
+        setFehler(daten.error ?? "Das hat nicht geklappt.");
+        return;
+      }
+      setLaeufe((bisher) => [
+        ...bisher,
+        {
+          runde: daten.runde,
+          eingabe: text,
+          ergebnis: daten.ergebnis,
+          punkte: daten.punkte,
+          bestanden: daten.bestanden,
+          rueckmeldung: daten.rueckmeldung,
+          letzteRunde: daten.letzteRunde,
+        },
+      ]);
+      setText("");
+    } catch {
+      setFehler("Keine Verbindung. Ihr Text steht noch da.");
+    } finally {
+      setLaeuft(false);
+    }
+  }
+
+  return (
+    <div className="bg-[#0c1520] border border-[#1a2840] rounded-xl p-6">
+      <div className="flex items-start justify-between gap-4 mb-4">
+        <div className="flex items-center gap-2 min-w-0">
+          <Target size={16} className="text-[#00b8ff] shrink-0" />
+          <h3 className="text-[#f0f0f0] font-semibold text-sm truncate">{titel}</h3>
+        </div>
+        <span className="text-[11px] text-[#5b6b7f] shrink-0">
+          {geschafft ? "geschafft" : `${xp} XP ab ${schwelle} Punkten`}
+        </span>
+      </div>
+
+      <p className="text-[#a8b5c6] text-sm leading-relaxed whitespace-pre-wrap mb-5">{auftrag}</p>
+
+      {laeufe.map((l, i) => (
+        <div key={i} className="mb-5 border-l-2 border-[#1a2840] pl-4">
+          <p className="text-[11px] uppercase tracking-wide text-[#5b6b7f] mb-2">
+            {l.runde === 1 ? "Ihr erster Auftrag" : "Ihr überarbeiteter Auftrag"}
+          </p>
+          <p className="text-[12.5px] text-[#8b9bb0] whitespace-pre-wrap mb-3">{l.eingabe}</p>
+
+          <p className="text-[11px] uppercase tracking-wide text-[#5b6b7f] mb-2 flex items-center gap-1.5">
+            <Sparkles size={11} /> Was dabei herauskam
+          </p>
+          <div className="bg-[#080c14] border border-[#12203a] rounded-lg p-4 mb-3">
+            <p className="text-[12.5px] text-[#c9d4e4] whitespace-pre-wrap leading-relaxed">
+              {l.ergebnis}
+            </p>
+          </div>
+
+          <div className="flex items-center gap-2 mb-2">
+            <span
+              className={`text-sm font-semibold ${
+                l.bestanden ? "text-[#4ade80]" : l.punkte >= 50 ? "text-[#f59e0b]" : "text-[#ff6b6b]"
+              }`}
+            >
+              {l.punkte} Punkte
+            </span>
+            {l.bestanden && <CheckCircle2 size={14} className="text-[#4ade80]" />}
+          </div>
+
+          {l.rueckmeldung.staerken.length > 0 && (
+            <ul className="mb-2 space-y-0.5">
+              {l.rueckmeldung.staerken.map((s, k) => (
+                <li key={k} className="text-[12px] text-[#4ade80] leading-snug">
+                  + {s}
+                </li>
+              ))}
+            </ul>
+          )}
+          {l.rueckmeldung.luecken.length > 0 && (
+            <ul className="mb-2 space-y-0.5">
+              {l.rueckmeldung.luecken.map((s, k) => (
+                <li key={k} className="text-[12px] text-[#f59e0b] leading-snug">
+                  − {s}
+                </li>
+              ))}
+            </ul>
+          )}
+          {l.rueckmeldung.naechsterSchritt && (
+            <p className="text-[12px] text-[#8b9bb0] leading-relaxed mt-2">
+              {l.rueckmeldung.naechsterSchritt}
+            </p>
+          )}
+        </div>
+      ))}
+
+      {geschafft ? (
+        <div className="flex items-center gap-2 text-[#4ade80] text-sm">
+          <CheckCircle2 size={15} />
+          <span>Geschafft. Sie können die Übung jederzeit wiederholen.</span>
+        </div>
+      ) : (
+        <form onSubmit={schicken}>
+          {zweiteRunde && (
+            <p className="text-[12px] text-[#00b8ff] mb-2">
+              Jetzt noch einmal — mit dem, was Ihnen aufgefallen ist.
+            </p>
+          )}
+          <textarea
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+            rows={5}
+            placeholder={
+              zweiteRunde ? "Ihr überarbeiteter Auftrag…" : "Schreiben Sie den Auftrag…"
+            }
+            disabled={laeuft}
+            className="w-full bg-[#080c14] border border-[#1a2840] rounded-lg px-4 py-3 text-sm
+              text-[#f0f0f0] placeholder-[#4a5568] focus:border-[#00b8ff] focus:outline-none
+              disabled:opacity-60 resize-y"
+          />
+          {fehler && <p className="text-[#ff6b6b] text-xs mt-2">{fehler}</p>}
+          <button
+            type="submit"
+            disabled={laeuft}
+            className="mt-3 bg-[#00b8ff] text-black font-semibold text-sm rounded-lg px-5 py-2.5
+              hover:bg-[#33c7ff] transition-colors disabled:opacity-60 flex items-center gap-2"
+          >
+            {laeuft ? <Loader2 size={15} className="animate-spin" /> : <PenLine size={15} />}
+            {laeuft ? "Läuft…" : zweiteRunde ? "Noch einmal" : "Ausprobieren"}
+          </button>
+        </form>
+      )}
+    </div>
+  );
+}

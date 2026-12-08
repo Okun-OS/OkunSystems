@@ -8,7 +8,10 @@ import { wasserzeichen } from "@/lib/akademie/zugang";
 import { wache } from "@/lib/akademie/wache";
 import { darfLektion } from "@/lib/akademie/zugriff";
 
+import { aufgabenZurLektion } from "@/lib/akademie/uebung";
+
 import { Spieler } from "./Spieler";
+import { Uebung } from "./Uebung";
 
 export const dynamic = "force-dynamic";
 
@@ -44,10 +47,13 @@ export default async function LektionSeite({ params }: { params: Promise<{ id: s
   ]);
   if (!lektion || !konto) notFound();
 
-  const fortschritt = await db.lessonProgress.findUnique({
-    where: { userId_lessonId: { userId: stand.userId, lessonId: id } },
-    select: { progressPct: true },
-  });
+  const [fortschritt, uebungen] = await Promise.all([
+    db.lessonProgress.findUnique({
+      where: { userId_lessonId: { userId: stand.userId, lessonId: id } },
+      select: { progressPct: true },
+    }),
+    aufgabenZurLektion(stand.userId, id),
+  ]);
 
   // Die Adresse ist kurzlebig und wird je Aufruf neu gezeichnet: Ein
   // weitergegebener Link ist nach einer Stunde wertlos.
@@ -90,6 +96,23 @@ export default async function LektionSeite({ params }: { params: Promise<{ id: s
           <p className="text-[#c9d4e4] text-sm leading-relaxed whitespace-pre-wrap">
             {lektion.description}
           </p>
+        </div>
+      )}
+
+      {uebungen.length > 0 && (
+        <div className="mt-8 space-y-5">
+          <h2 className="text-[#f0f0f0] font-semibold text-sm">Üben</h2>
+          {uebungen.map((u) => (
+            <Uebung
+              key={u.id}
+              aufgabeId={u.id}
+              titel={u.titel}
+              auftrag={u.auftrag}
+              xp={u.xp}
+              schwelle={u.schwelle}
+              bereitsBestanden={u.bestanden}
+            />
+          ))}
         </div>
       )}
 
