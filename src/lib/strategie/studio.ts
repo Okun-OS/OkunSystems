@@ -38,6 +38,14 @@ export type StudioPosten = {
   befund: string | null;
   womit: string | null;
   warum: string | null;
+  /** Was mit seiner heutigen Software passiert — und was das kostet. */
+  entscheidung: string | null;
+  wasWegfaellt: string | null;
+  kostenwirkung: string | null;
+  /** Bei Automatisierungen: woran es anspringt und was dann passiert. */
+  ausloeser: string | null;
+  ablauf: string[];
+  beiMenschen: string | null;
   zustand: string;
   aufwandHeuteMinuten: number;
 };
@@ -68,6 +76,21 @@ const MITARBEITER_BAND: Record<string, number> = {
 const STANDORT_BAND: Record<string, number> = {
   "M1.3-OPT-1": 1, "M1.3-OPT-2": 2, "M1.3-OPT-3": 6, "M1.3-OPT-4": 12,
 };
+
+/**
+ * Die Schritte einer Automatisierung aus der Spalte.
+ *
+ * Kaputt gelesen heißt leer: Der Raum soll sich öffnen, auch wenn ein
+ * Ablauf unlesbar ist.
+ */
+function leseAblauf(roh: string): string[] {
+  try {
+    const gelesen: unknown = JSON.parse(roh);
+    return Array.isArray(gelesen) ? gelesen.filter((z): z is string => typeof z === "string") : [];
+  } catch {
+    return [];
+  }
+}
 
 export async function ladeStudio(sitzungId: string): Promise<StudioDaten | null> {
   const sitzung = await db.strategieSitzung.findUnique({
@@ -226,6 +249,12 @@ export async function ladeStudio(sitzungId: string): Promise<StudioDaten | null>
         befund: p.befund,
         womit: p.womit,
         warum: p.warum,
+        entscheidung: p.entscheidung,
+        wasWegfaellt: p.wasWegfaellt,
+        kostenwirkung: p.kostenwirkung,
+        ausloeser: p.ausloeser,
+        ablauf: leseAblauf(p.ablauf),
+        beiMenschen: p.beiMenschen,
         zustand: p.zustand,
         aufwandHeuteMinuten: p.aufwandHeuteMinuten,
       })),

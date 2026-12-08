@@ -11,6 +11,14 @@ const text = (v: unknown): string => (typeof v === "string" ? v : "");
 const liste = (v: unknown): Record<string, unknown>[] =>
   Array.isArray(v) ? v.filter((x): x is Record<string, unknown> => !!x && typeof x === "object") : [];
 const zahl = (v: unknown): number => (typeof v === "number" && Number.isFinite(v) ? v : 0);
+const texte = (v: unknown): string[] =>
+  Array.isArray(v)
+    ? v.filter((x): x is string => typeof x === "string").map((x) => x.trim()).filter(Boolean)
+    : typeof v === "string" && v.trim()
+      // Ein Modell, das die Schritte als einen Satz schickt, hat sie nicht
+      // weggelassen — sie stecken dann hinter Zeilenumbrüchen.
+      ? v.split(/\r?\n/).map((z) => z.replace(/^[-*\d.)\s]+/, "").trim()).filter(Boolean)
+      : [];
 
 /**
  * Macht aus einer gespeicherten Fassung ein vollständiges Dokument.
@@ -62,6 +70,12 @@ export function normalisiereGuide(roh: unknown): GuideDocument | null {
     // "wasWirTun" hieß das Feld, bevor es in drei aufgeteilt wurde. Der Inhalt
     // ist derselbe Gedanke, also wird er übernommen statt verworfen.
     wieWirEsMachen: text(p.wieWirEsMachen) || text(p.wasWirTun),
+    entscheidung: text(p.entscheidung),
+    wasWegfaellt: text(p.wasWegfaellt),
+    kostenwirkung: text(p.kostenwirkung),
+    ausloeser: text(p.ausloeser),
+    ablauf: texte(p.ablauf),
+    beiMenschen: text(p.beiMenschen),
     einordnung: text(p.einordnung),
   }));
 

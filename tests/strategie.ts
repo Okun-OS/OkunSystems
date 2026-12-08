@@ -30,6 +30,7 @@ import {
   kundeDarfSehen,
 } from "../src/lib/strategie/katalog";
 import { entwurfAusLeitfaden, entwurfsHinweise } from "../src/lib/strategie/vorbereitung";
+import { normalisiereGuide } from "../src/lib/strategy-guide/normalisieren";
 import { MAX_AUTOMATISIERUNGEN, umfangFuer } from "../src/lib/packages/umfang";
 import {
   baueAblaufRaum,
@@ -296,6 +297,12 @@ const leitfaden = {
       womit: "Google Workspace",
       warum: "Weil der Betrieb schon Gmail nutzt.",
       wieWirEsMachen: "Einrichten, Struktur anlegen, einweisen.",
+      entscheidung: "zusammengelegt",
+      wasWegfaellt: "Dropbox Business (29 €/Monat) und WeTransfer Pro",
+      kostenwirkung: "statt 29 € zusätzlich im vorhandenen Workspace enthalten",
+      ausloeser: "",
+      ablauf: [],
+      beiMenschen: "",
       einordnung: "Im Paket enthalten.",
     },
     {
@@ -305,6 +312,16 @@ const leitfaden = {
       womit: "Formular mit Anbindung an die Branchensoftware",
       warum: "Größter einzelner Zeitfresser.",
       wieWirEsMachen: "Formular bauen, Schnittstelle prüfen, anbinden.",
+      entscheidung: "",
+      wasWegfaellt: "",
+      kostenwirkung: "Formulardienst 12 €/Monat; 43 h Abtippen entfallen",
+      ausloeser: "Der Monteur schickt das Formular ab",
+      ablauf: [
+        "Die Angaben landen in der Branchensoftware",
+        "Der Auftrag wird als erledigt markiert",
+        "Das Büro bekommt eine Mitteilung",
+      ],
+      beiMenschen: "Die Rechnungsfreigabe bleibt im Büro",
       einordnung: "Im Paket enthalten.",
     },
   ],
@@ -355,6 +372,115 @@ test("ein Leitfaden ohne Automatisierung wird gemeldet", () => {
   const ohne = { ...leitfaden, umsetzung: [leitfaden.umsetzung[0]] } as GuideDocument;
   const hinweise = entwurfsHinweise(entwurfAusLeitfaden(ohne));
   assert.match(hinweise.join(" "), /keine Automatisierung/i);
+});
+
+
+test("die Systementscheidung und der Ablauf werden abgeschrieben", () => {
+  const e = entwurfAusLeitfaden(leitfaden);
+  const grundlage = e.find((p) => p.art === "grundlage")!;
+  // Eine Grundlage ist eine Entscheidung über seine Systeme, kein Einkauf
+  // nebenher: Was wegfällt, muss mit auf das Blatt.
+  assert.equal(grundlage.entscheidung, "zusammengelegt");
+  assert.match(grundlage.wasWegfaellt ?? "", /Dropbox/);
+  assert.match(grundlage.kostenwirkung ?? "", /29 €/);
+  assert.deepEqual(grundlage.ablauf, []);
+
+  const auto = e.find((p) => p.art === "automatisierung")!;
+  assert.equal(auto.ablauf.length, 3);
+  assert.match(auto.ausloeser ?? "", /Formular/);
+  assert.match(auto.beiMenschen ?? "", /Büro/);
+  assert.equal(auto.entscheidung, null);
+});
+
+test("ein Custom-Vorschlag entscheidet nichts über vorhandene Software", () => {
+  const custom = entwurfAusLeitfaden(leitfaden).find((p) => p.art === "custom")!;
+  assert.equal(custom.entscheidung, null);
+  assert.equal(custom.wasWegfaellt, null);
+  assert.deepEqual(custom.ablauf, []);
+});
+
+test("eine Automatisierung ohne Ablauf wird gemeldet", () => {
+  // „Angebote automatisieren" ist keine Automatisierung, sondern eine
+  // Absichtserklärung — der Kollege soll das vorher sehen.
+  const stumm = {
+    ...leitfaden,
+    umsetzung: [
+      leitfaden.umsetzung[0],
+      { ...leitfaden.umsetzung[1], ausloeser: "", ablauf: [], beiMenschen: "" },
+    ],
+  } as GuideDocument;
+  const hinweise = entwurfsHinweise(entwurfAusLeitfaden(stumm));
+  assert.match(hinweise.join(" "), /wie sie ablaufen/i);
+});
+
+test("eine Grundlage ohne Entscheidung wird gemeldet", () => {
+  const offen = {
+    ...leitfaden,
+    umsetzung: [
+      { ...leitfaden.umsetzung[0], entscheidung: "" },
+      leitfaden.umsetzung[1],
+    ],
+  } as GuideDocument;
+  const hinweise = entwurfsHinweise(entwurfAusLeitfaden(offen));
+  assert.match(hinweise.join(" "), /heutigen Programmen/i);
+});
+
+test("eine vollstaendige Umsetzung erzeugt keine dieser Meldungen", () => {
+  const hinweise = entwurfsHinweise(entwurfAusLeitfaden(leitfaden)).join(" ");
+  assert.doesNotMatch(hinweise, /wie sie ablaufen/i);
+  assert.doesNotMatch(hinweise, /heutigen Programmen/i);
+});
+
+
+// ─── Alte Fassungen ──────────────────────────────────────────────────────────
+
+test("eine Fassung von vor den neuen Feldern laesst sich noch oeffnen", () => {
+  // Fassungen bleiben dauerhaft liegen. Eine von gestern kennt die neuen
+  // Felder nicht — und darf das Dokument trotzdem nicht zu Fall bringen.
+  const alt = normalisiereGuide({
+    befund: "alt",
+    umsetzung: [
+      {
+        block: "Digitale Grundlagen",
+        titel: "Ablage",
+        befund: "x",
+        womit: "y",
+        warum: "z",
+        wasWirTun: "so machen wir es",
+      },
+    ],
+  });
+  assert.ok(alt);
+  assert.equal(alt!.umsetzung[0].entscheidung, "");
+  assert.deepEqual(alt!.umsetzung[0].ablauf, []);
+  // Das alte Feld hieß anders, der Gedanke ist derselbe.
+  assert.equal(alt!.umsetzung[0].wieWirEsMachen, "so machen wir es");
+});
+
+test("Schritte als ein Text werden zu einer Liste", () => {
+  // Ein Modell, das die Schritte als Absatz schickt, hat sie nicht
+  // weggelassen — sie stecken hinter Zeilenumbruechen.
+  const doc = normalisiereGuide({
+    umsetzung: [
+      {
+        block: "Bewährte Automatisierungslösungen",
+        titel: "Rechnungslauf",
+        ablauf: "1. Bericht kommt an\n2. Entwurf entsteht\n- Buero wird benachrichtigt",
+      },
+    ],
+  });
+  assert.deepEqual(doc!.umsetzung[0].ablauf, [
+    "Bericht kommt an",
+    "Entwurf entsteht",
+    "Buero wird benachrichtigt",
+  ]);
+});
+
+test("kaputte Schritte sind leer, nicht undefiniert", () => {
+  const doc = normalisiereGuide({
+    umsetzung: [{ block: "b", titel: "t", ablauf: { kein: "array" } }],
+  });
+  assert.deepEqual(doc!.umsetzung[0].ablauf, []);
 });
 
 // ─── Ansichten ───────────────────────────────────────────────────────────────

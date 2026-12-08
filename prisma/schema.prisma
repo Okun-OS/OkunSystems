@@ -2352,6 +2352,29 @@ model StrategiePosten {
   womit          String?
   warum          String?
   wieWirEsMachen String?
+
+  /// Was mit seiner heutigen Software passiert: neu | ersetzt |
+  /// zusammengelegt | bleibt. Nur bei Grundlagen und Workforce gesetzt.
+  ///
+  /// Eine digitale Grundlage ist eine Entscheidung über die Systemlandschaft,
+  /// keine Anschaffung nebenher: „Wir richten eine Ablage ein" beantwortet
+  /// nicht, was aus den drei Programmen wird, die er heute dafür benutzt.
+  entscheidung   String?
+  /// Welche seiner heutigen Programme dadurch wegfallen — mit Namen.
+  wasWegfaellt   String?
+  /// Was das kostet oder spart, gerechnet aus seinen eigenen Angaben.
+  kostenwirkung  String?
+
+  /// Was eine Automatisierung auslöst.
+  ausloeser      String?
+  /// Die Schritte, die danach ohne Zutun ablaufen — JSON-Liste.
+  ///
+  /// Ohne sie steht da nur, *dass* automatisiert wird. „Angebote
+  /// automatisieren" ist keine Automatisierung, sondern eine Absicht.
+  ablauf         String  @default("[]")
+  /// Was bewusst bei einem Menschen bleibt.
+  beiMenschen    String?
+
   /// Ob das im gebuchten Paket liegt oder darüber.
   einordnung     String?
 

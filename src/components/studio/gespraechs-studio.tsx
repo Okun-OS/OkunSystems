@@ -28,6 +28,12 @@ export type GespraechsPosten = {
   art: string;
   zustand: string;
   womit: string | null;
+  /** Für die Frage „und wie genau?" — zusammengeklappt, bis sie kommt. */
+  ausloeser: string | null;
+  ablauf: string[];
+  beiMenschen: string | null;
+  wasWegfaellt: string | null;
+  kostenwirkung: string | null;
 };
 
 export function GespraechsStudio({
@@ -257,6 +263,40 @@ function Maske({
               </b>
               {p.womit && (
                 <span className="block mt-0.5 text-[10px] text-[#5b6b7f]">{p.womit}</span>
+              )}
+              {p.wasWegfaellt && (
+                <span className="block mt-0.5 text-[10px] text-[#2ee6c5]">
+                  Fällt weg: {p.wasWegfaellt}
+                </span>
+              )}
+              {p.kostenwirkung && (
+                <span className="block mt-0.5 text-[10px] text-[#4d93ba]">{p.kostenwirkung}</span>
+              )}
+              {/*
+                Fragt der Kunde „und wie läuft das?", soll die Antwort da sein
+                — aber nicht die ganze Zeit im Weg stehen.
+              */}
+              {p.ablauf.length > 0 && (
+                <details className="mt-1.5 group">
+                  <summary className="text-[10px] text-[#00b8ff] cursor-pointer list-none hover:underline">
+                    Wie es läuft
+                  </summary>
+                  {p.ausloeser && (
+                    <p className="mt-1 text-[10px] text-[#8b9bb0]">Läuft an: {p.ausloeser}</p>
+                  )}
+                  <ol className="mt-1 ml-3.5 list-decimal space-y-0.5">
+                    {p.ablauf.map((z, i) => (
+                      <li key={i} className="text-[10px] text-[#8b9bb0] leading-snug">
+                        {z}
+                      </li>
+                    ))}
+                  </ol>
+                  {p.beiMenschen && (
+                    <p className="mt-1 text-[10px] text-[#5b6b7f]">
+                      Bleibt bei Ihnen: {p.beiMenschen}
+                    </p>
+                  )}
+                </details>
               )}
               <div className="mt-2 flex gap-1">
                 {(
