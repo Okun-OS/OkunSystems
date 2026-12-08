@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { GraduationCap, Monitor } from "lucide-react";
+import { GraduationCap, Monitor, Users } from "lucide-react";
 
 import { auth } from "@/auth";
+import { db } from "@/lib/db";
 
 import { Abmelden } from "./Abmelden";
 
@@ -16,7 +17,14 @@ export default async function AkademieLayout({ children }: { children: React.Rea
   // Die Kaufseite liegt im selben Rahmen, hat aber keinen Besitzer: Wer
   // nicht angemeldet ist, soll keine Menüpunkte für fremde Geräte sehen.
   const session = await auth();
-  const angemeldet = Boolean((session?.user as { id?: string } | undefined)?.id);
+  const userId = (session?.user as { id?: string } | undefined)?.id ?? null;
+  const angemeldet = Boolean(userId);
+  // Der Punkt steht nur da, wenn es etwas zu verteilen gibt.
+  const mitSitzen = userId
+    ? (await db.akademieKauf.count({
+        where: { userId, zustand: "bezahlt", sitze: { gt: 1 } },
+      })) > 0
+    : false;
 
   return (
     <div className="min-h-screen bg-[#080c14] flex flex-col">
@@ -30,6 +38,14 @@ export default async function AkademieLayout({ children }: { children: React.Rea
           </Link>
           {angemeldet && (
             <nav className="flex items-center gap-6">
+              {mitSitzen && (
+                <Link
+                  href="/akademie/sitze"
+                  className="text-xs text-[#8b9bb0] hover:text-[#f0f0f0] transition-colors flex items-center gap-1.5"
+                >
+                  <Users size={13} /> Sitze
+                </Link>
+              )}
               <Link
                 href="/akademie/geraete"
                 className="text-xs text-[#8b9bb0] hover:text-[#f0f0f0] transition-colors flex items-center gap-1.5"

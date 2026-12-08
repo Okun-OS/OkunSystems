@@ -16,6 +16,7 @@ import {
 } from "@/lib/akademie/geraete-dienst";
 import { hashe } from "@/lib/akademie/zugang";
 import { benenneGeraet } from "@/lib/akademie/wache";
+import { nimmSitzZurueck, vergibSitz } from "@/lib/akademie/sitze";
 
 async function werBinIch(): Promise<string> {
   const session = await auth();
@@ -94,4 +95,30 @@ export async function gibPlatzFrei(formData: FormData) {
   const ergebnis = await entferne({ userId, geraetId, vonMir: true });
   if (!ergebnis.ok) redirect("/akademie/geraete?gesperrt=1");
   revalidatePath("/akademie/geraete");
+}
+
+/**
+ * Einen Sitz an eine Kollegin oder einen Kollegen geben.
+ *
+ * Eigenes Konto, eigene Zugangsdaten, eigener Fortschritt — sonst wäre der
+ * Sitz nur ein geteiltes Passwort mit Rechnung.
+ */
+export async function gibSitz(formData: FormData) {
+  const userId = await werBinIch();
+  const kaufId = String(formData.get("kaufId") ?? "");
+  const email = String(formData.get("email") ?? "").trim();
+  const name = String(formData.get("name") ?? "").trim();
+  if (!kaufId || !email.includes("@")) redirect("/akademie/sitze?fehler=email");
+
+  const ergebnis = await vergibSitz({ vergeberId: userId, kaufId, email, name });
+  if (ergebnis.art === "ok") redirect("/akademie/sitze?vergeben=1");
+  redirect(`/akademie/sitze?fehler=${ergebnis.art}`);
+}
+
+export async function holeSitzZurueck(formData: FormData) {
+  const userId = await werBinIch();
+  const berechtigungId = String(formData.get("berechtigungId") ?? "");
+  if (!berechtigungId) return;
+  await nimmSitzZurueck({ vergeberId: userId, berechtigungId });
+  revalidatePath("/akademie/sitze");
 }

@@ -48,6 +48,7 @@ model User {
   activityLogs          ActivityLog[]
   akademieKaeufe        AkademieKauf[]
   akademieBerechtigungen AkademieBerechtigung[]
+  akademieVergebeneSitze AkademieBerechtigung[] @relation("AkademieSitzVergeber")
   akademieFreigaben     AkademieFreigabe[]
   akademieGeraete       AkademieGeraet[]
   akademieGeraetcodes   AkademieGeraetcode[]
@@ -2492,10 +2493,18 @@ model AkademieBerechtigung {
   produktId String
   produkt   AkademieProdukt @relation(fields: [produktId], references: [id])
 
-  /// kauf | geschenk | mitarbeiter | test
+  /// kauf | sitz | geschenk | mitarbeiter | test
   quelle    String   @default("kauf")
   kaufId    String?  @unique
   kauf      AkademieKauf? @relation(fields: [kaufId], references: [id])
+
+  /// Wer diesen Sitz vergeben hat.
+  ///
+  /// Nur bei `quelle = "sitz"` gesetzt: Ein Kaeufer mit mehreren Sitzen gibt
+  /// sie an Kollegen weiter — jeder mit eigenem Zugang, nicht mit geteiltem
+  /// Passwort. Daran haengt auch, wer einen Sitz zurueckholen darf.
+  vergebenVonId String?
+  vergebenVon   User?   @relation("AkademieSitzVergeber", fields: [vergebenVonId], references: [id])
 
   gueltigAb  DateTime  @default(now())
   /// Leer heisst: unbegrenzt. Gekaufte Inhalte laufen nicht ab.
@@ -2513,6 +2522,7 @@ model AkademieBerechtigung {
 
   @@unique([userId, produktId])
   @@index([userId])
+  @@index([vergebenVonId])
 }
 
 /// Welche Faehigkeit der Academy in Betrieb ist.
