@@ -23,10 +23,19 @@ export const { auth, signIn, signOut, handlers } = NextAuth({
         try {
           const { db } = await import("@/lib/db");
 
-          const user = await db.user.findUnique({
-            where: { email: credentials.email as string },
-            include: { company: true },
-          });
+          // Groß- und Kleinschreibung darf über die Anmeldung nicht
+          // entscheiden: Konten entstehen jetzt auch automatisch nach einem
+          // Kauf, und niemand tippt seine Adresse zweimal gleich.
+          const eingabe = (credentials.email as string).trim();
+          const user =
+            (await db.user.findUnique({
+              where: { email: eingabe },
+              include: { company: true },
+            })) ??
+            (await db.user.findFirst({
+              where: { email: { equals: eingabe, mode: "insensitive" } },
+              include: { company: true },
+            }));
 
           if (!user) {
             return null;

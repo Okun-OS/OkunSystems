@@ -3,6 +3,7 @@ import bcryptjs from "bcryptjs";
 import { encode } from "@auth/core/jwt";
 import { Resend } from "resend";
 import { homeFor } from "@/lib/closing/role-access";
+import { hatAkademie } from "@/lib/akademie/zugriff";
 
 const SECRET =
   process.env.AUTH_SECRET ||
@@ -164,7 +165,13 @@ export async function POST(req: Request) {
       .filter(Boolean)
       .join("; ");
 
-    const redirectTo = homeFor(user.role);
+    // Wer nur einen Kurs gekauft hat, hat keine Firma und im Portal nichts
+    // zu sehen. Die Berechtigung entscheidet, wohin es geht — nicht die
+    // Rolle, die für beide dieselbe ist.
+    let redirectTo = homeFor(user.role);
+    if (user.role === "CLIENT" && !user.companyId && (await hatAkademie(user.id))) {
+      redirectTo = "/akademie";
+    }
 
     const response = Response.json({ ok: true, redirectTo });
     response.headers.set("Set-Cookie", cookieValue);

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { db } from "@/lib/db";
 import { Sidebar } from "@/components/layout/sidebar";
 import { sitzungFuerKunde } from "@/lib/strategie/fuehrung";
+import { meineBerechtigungen } from "@/lib/akademie/zugriff";
 
 export default async function ClientLayout({
   children,
@@ -20,6 +21,13 @@ export default async function ClientLayout({
 
   if (!userRecord) redirect("/login");
   if (userRecord.role === "ADMIN") redirect("/admin/dashboard");
+
+  const akademieOffen = (await meineBerechtigungen(userRecord.id)).length > 0;
+
+  // Ein Academy-Käufer hat keine Firma und im Portal nichts zu sehen. Er
+  // soll nicht auf leeren Seiten landen, nur weil ein alter Link hierher
+  // zeigt.
+  if (!userRecord.companyId && akademieOffen) redirect("/akademie");
 
   const [studioOffen, projektOffen] = userRecord.companyId
     ? await Promise.all([
@@ -44,6 +52,7 @@ export default async function ClientLayout({
         }}
         studioOffen={studioOffen}
         projektOffen={projektOffen}
+        akademieOffen={akademieOffen}
       />
       <main className="ml-[240px] min-h-screen flex flex-col">
         <div className="flex-1 p-6 md:p-8">{children}</div>

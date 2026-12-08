@@ -4,6 +4,28 @@
  */
 import assert from "node:assert/strict";
 import {
+  SLOTS,
+  WECHSEL_SPERRE_TAGE,
+  PULS_FRIST_MS,
+  CODE_VERSUCHE,
+  pruefeAufnahme,
+  naechsterTauschAb,
+  pruefeWiedergabe,
+  laeuftNoch,
+  erzeugeCode,
+  hashe,
+  pruefeCode,
+  wasserzeichen,
+  teilungsverdacht,
+  type Geraet,
+} from "../src/lib/akademie/zugang";
+import {
+  istAktiv as freigabeAktiv,
+  fehlendeVoraussetzungen,
+  haengtDaran,
+} from "../src/lib/akademie/freigaben";
+import { gilt, bekommtUpdates, updatesBis } from "../src/lib/akademie/berechtigung";
+import {
   roundCents,
   multiplyQuantity,
   applyDiscountBp,
@@ -1523,6 +1545,209 @@ test("kaputte Antworten stoeren das Gespraech nicht", () => {
   assert.deepEqual(leseHinweise('"ein String"'), []);
   // Leerer Text ist kein Hinweis.
   assert.deepEqual(leseHinweise('[{"art":"frage","text":"   "}]'), []);
+});
+
+
+// ——— Academy: Freigaben ———
+
+test("eine Fähigkeit ohne Zeile läuft", () => {
+  assert.equal(freigabeAktiv("zertifikat", new Set()), true);
+  assert.equal(freigabeAktiv("kasse", new Set()), true);
+});
+
+test("abgeschaltet heißt aus", () => {
+  assert.equal(freigabeAktiv("zertifikat", new Set(["zertifikat"])), false);
+});
+
+test("eine Abhängigkeit nimmt mit, was darauf aufsitzt", () => {
+  const aus = new Set(["abschlusspruefung"]);
+  assert.equal(freigabeAktiv("zertifikat", aus), false);
+  assert.equal(freigabeAktiv("zertifikat_verifikation", aus), false);
+  assert.deepEqual(fehlendeVoraussetzungen("zertifikat", aus), ["abschlusspruefung"]);
+  assert.ok(haengtDaran("kasse").includes("oeffentlicher_verkauf"));
+});
+
+// ——— Academy: Berechtigung ———
+
+test("eine Berechtigung ohne Ende gilt", () => {
+  const b = { produktId: "p", gueltigAb: new Date("2026-01-01"), gueltigBis: null, updatesBis: null, widerrufenAm: null };
+  assert.equal(gilt(b, new Date("2030-01-01")), true);
+  assert.equal(bekommtUpdates(b, new Date("2030-01-01")), true);
+});
+
+test("Widerruf und Zukunft gelten nicht", () => {
+  const basis = { produktId: "p", gueltigAb: new Date("2026-01-01"), gueltigBis: null, updatesBis: null };
+  assert.equal(gilt({ ...basis, widerrufenAm: new Date("2026-06-01") }, new Date("2026-07-01")), false);
+  assert.equal(gilt({ ...basis, gueltigAb: new Date("2027-01-01"), widerrufenAm: null }, new Date("2026-07-01")), false);
+});
+
+test("Updates laufen aus, der Zugang bleibt", () => {
+  const b = {
+    produktId: "p",
+    gueltigAb: new Date("2026-01-01"),
+    gueltigBis: null,
+    updatesBis: new Date("2026-06-01"),
+    widerrufenAm: null,
+  };
+  assert.equal(gilt(b, new Date("2027-01-01")), true);
+  assert.equal(bekommtUpdates(b, new Date("2027-01-01")), false);
+});
+
+test("Updates-Ende wird aus Monaten gerechnet, ohne Angabe unbegrenzt", () => {
+  const bis = updatesBis(new Date("2026-01-15T10:00:00Z"), 12);
+  assert.equal(bis?.toISOString().slice(0, 10), "2027-01-15");
+  assert.equal(updatesBis(new Date(), null), null);
+  assert.equal(updatesBis(new Date(), 0), null);
+});
+
+// ——— Academy: Geräte ———
+
+function geraet(teil: Partial<Geraet>): Geraet {
+  return {
+    id: "g",
+    kennungHash: "h",
+    bestaetigtAm: new Date("2026-01-01"),
+    entferntAm: null,
+    entferntVonMir: false,
+    zuletztGesehen: new Date("2026-01-01"),
+    ...teil,
+  };
+}
+
+test("ein freier Platz nimmt ein neues Gerät auf", () => {
+  const a = pruefeAufnahme("neu", [geraet({ id: "1", kennungHash: "a" })]);
+  assert.equal(a.art, "platz_frei");
+});
+
+test("ein bekanntes Gerät kommt auch über der Grenze durch", () => {
+  const viele = ["a", "b", "c", "d"].map((k, i) => geraet({ id: String(i), kennungHash: k }));
+  const a = pruefeAufnahme("c", viele);
+  assert.equal(a.art, "bekannt");
+});
+
+test("sind alle Plätze belegt, muss erst einer geräumt werden", () => {
+  const voll = Array.from({ length: SLOTS }, (_, i) => geraet({ id: String(i), kennungHash: "k" + i }));
+  const a = pruefeAufnahme("neu", voll);
+  assert.equal(a.art, "slots_voll");
+});
+
+test("nach einem eigenen Tausch gilt die Sperre", () => {
+  const jetzt = new Date("2026-03-01T12:00:00Z");
+  const geraete = [
+    geraet({ id: "1", kennungHash: "a" }),
+    geraet({ id: "2", kennungHash: "b" }),
+    geraet({ id: "3", kennungHash: "c" }),
+    geraet({ id: "alt", kennungHash: "z", entferntAm: new Date("2026-02-20T12:00:00Z"), entferntVonMir: true }),
+  ];
+  const a = pruefeAufnahme("neu", geraete, jetzt);
+  assert.equal(a.art, "gesperrt");
+  const ab = naechsterTauschAb(geraete);
+  assert.equal(ab?.getTime(), new Date("2026-02-20T12:00:00Z").getTime() + WECHSEL_SPERRE_TAGE * 86_400_000);
+});
+
+test("was der Betrieb entfernt hat, sperrt den Kunden nicht", () => {
+  const geraete = [
+    geraet({ id: "alt", kennungHash: "z", entferntAm: new Date("2026-02-20"), entferntVonMir: false }),
+  ];
+  assert.equal(naechsterTauschAb(geraete), null);
+});
+
+// ——— Academy: Wiedergabe ———
+
+test("ohne laufende Wiedergabe ist der Platz frei", () => {
+  assert.equal(pruefeWiedergabe("g1", []).art, "frei");
+});
+
+test("dasselbe Gerät darf weiterspielen", () => {
+  const jetzt = new Date("2026-03-01T12:00:00Z");
+  const p = pruefeWiedergabe("g1", [{ id: "w", geraetId: "g1", letzterPuls: jetzt, beendetAm: null }], jetzt);
+  assert.equal(p.art, "eigene");
+});
+
+test("ein zweiter Bildschirm wird abgewiesen", () => {
+  const jetzt = new Date("2026-03-01T12:00:00Z");
+  const p = pruefeWiedergabe("g2", [{ id: "w", geraetId: "g1", letzterPuls: jetzt, beendetAm: null }], jetzt);
+  assert.equal(p.art, "besetzt");
+});
+
+test("ein verstummter Puls gibt den Platz frei", () => {
+  const jetzt = new Date("2026-03-01T12:00:00Z");
+  const alt = new Date(jetzt.getTime() - PULS_FRIST_MS - 1000);
+  assert.equal(laeuftNoch({ id: "w", geraetId: "g1", letzterPuls: alt, beendetAm: null }, jetzt), false);
+  const p = pruefeWiedergabe("g2", [{ id: "w", geraetId: "g1", letzterPuls: alt, beendetAm: null }], jetzt);
+  assert.equal(p.art, "frei");
+});
+
+// ——— Academy: Codes ———
+
+test("ein Code hat sechs Ziffern, auch mit Nullen vorn", () => {
+  for (let i = 0; i < 50; i++) assert.match(erzeugeCode(), /^[0-9]{6}$/);
+});
+
+test("der richtige Code auf dem richtigen Gerät gilt", () => {
+  const jetzt = new Date("2026-03-01T12:00:00Z");
+  const satz = {
+    codeHash: hashe("123456"),
+    kennungHash: "kh",
+    gueltigBis: new Date(jetzt.getTime() + 60_000),
+    eingeloestAm: null,
+    versuche: 0,
+  };
+  assert.equal(pruefeCode("123456", satz, "kh", jetzt).art, "ok");
+  assert.equal(pruefeCode(" 123456 ", satz, "kh", jetzt).art, "ok");
+  assert.equal(pruefeCode("654321", satz, "kh", jetzt).art, "falsch");
+  // Weitergereicht auf ein anderes Gerät: nützt nichts.
+  assert.equal(pruefeCode("123456", satz, "anderes", jetzt).art, "falsch");
+});
+
+test("abgelaufen, verbraucht, zu oft probiert", () => {
+  const jetzt = new Date("2026-03-01T12:00:00Z");
+  const basis = { codeHash: hashe("123456"), kennungHash: "kh", versuche: 0, eingeloestAm: null };
+  assert.equal(
+    pruefeCode("123456", { ...basis, gueltigBis: new Date(jetzt.getTime() - 1) }, "kh", jetzt).art,
+    "abgelaufen"
+  );
+  assert.equal(
+    pruefeCode("123456", { ...basis, gueltigBis: new Date(jetzt.getTime() + 1000), eingeloestAm: jetzt }, "kh", jetzt).art,
+    "verbraucht"
+  );
+  assert.equal(
+    pruefeCode("123456", { ...basis, gueltigBis: new Date(jetzt.getTime() + 1000), versuche: CODE_VERSUCHE }, "kh", jetzt).art,
+    "zu_viele"
+  );
+});
+
+// ——— Academy: Wasserzeichen und Verdacht ———
+
+test("das Wasserzeichen nennt Mensch und Zeit", () => {
+  const t = wasserzeichen("Jan Okun", "jan@example.com", new Date("2026-03-01T12:00:00Z"));
+  assert.ok(t.includes("Jan Okun"));
+  assert.ok(t.includes("jan@example.com"));
+  assert.ok(t.includes("01.03.2026"));
+  assert.ok(wasserzeichen(null, "jan@example.com").includes("jan@example.com"));
+  assert.ok(wasserzeichen("   ", "jan@example.com").startsWith("jan@"));
+});
+
+test("normale Nutzung erzeugt keinen Verdacht", () => {
+  assert.equal(
+    teilungsverdacht({ ipPraefixe: ["84.1.2", "84.1.2", "212.9.3"], geraeteGesehen: 2, wechsel: 0, abgewieseneWiedergaben: 0 }),
+    0
+  );
+});
+
+test("abgewiesene Gleichzeitigkeit wiegt am schwersten", () => {
+  const nur_orte = teilungsverdacht({ ipPraefixe: ["a", "b", "c", "d", "e"], geraeteGesehen: 2, wechsel: 0, abgewieseneWiedergaben: 0 });
+  const nur_parallel = teilungsverdacht({ ipPraefixe: ["a"], geraeteGesehen: 2, wechsel: 0, abgewieseneWiedergaben: 5 });
+  assert.ok(nur_parallel > nur_orte);
+  assert.equal(
+    teilungsverdacht({
+      ipPraefixe: ["a", "b", "c", "d", "e", "f", "g", "h"],
+      geraeteGesehen: 9,
+      wechsel: 5,
+      abgewieseneWiedergaben: 9,
+    }),
+    100
+  );
 });
 
 console.log(`\n${passed} Tests bestanden.\n`);

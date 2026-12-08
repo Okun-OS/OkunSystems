@@ -18,6 +18,7 @@ import {
   Library,
   Receipt,
   Monitor,
+  GraduationCap,
 } from "lucide-react";
 import { OkunLogo } from "./okun-logo";
 import { cn } from "@/lib/utils";
@@ -33,6 +34,7 @@ const navItems = [
   { href: "/admin/sales", icon: TrendingUp, label: "Sales & Closing", closing: true, strategie: false },
   { href: "/admin/kunden", icon: Users, label: "Kunden", closing: false, strategie: true },
   { href: "/admin/lernen", icon: BookOpen, label: "Learning Library", closing: false, strategie: false },
+  { href: "/admin/akademie", icon: GraduationCap, label: "OKUN Academy", closing: false, strategie: false },
   { href: "/admin/termine", icon: Calendar, label: "Termine", closing: false, strategie: false },
   { href: "/admin/dokumente", icon: FileText, label: "Dokumente", closing: false, strategie: false },
   { href: "/admin/einstellungen", icon: Settings, label: "Einstellungen", closing: false, strategie: false },
