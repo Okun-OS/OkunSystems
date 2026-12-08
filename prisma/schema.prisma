@@ -53,6 +53,7 @@ model User {
   akademieGeraete       AkademieGeraet[]
   akademieGeraetcodes   AkademieGeraetcode[]
   akademieWiedergaben   AkademieWiedergabe[]
+  akademieVersuche      AkademieVersuch[]
   // Sales & Closing
   assignedLeads         Company[]                    @relation("CompanyCloser")
   closerSessions        ClosingSession[]             @relation("CloserUser")
@@ -865,6 +866,7 @@ model LearningLesson {
   chapter   LearningChapter  @relation(fields: [chapterId], references: [id])
   progress  LessonProgress[]
   akademieWiedergaben AkademieWiedergabe[]
+  akademieAufgaben    AkademieAufgabe[]
 }
 
 model LearningTag {
@@ -2462,6 +2464,7 @@ model AkademieProdukt {
 
   kaeufe         AkademieKauf[]
   berechtigungen AkademieBerechtigung[]
+  aufgaben       AkademieAufgabe[]
 }
 
 /// Ein bezahlter Kauf. Entsteht erst, wenn Stripe die Zahlung bestaetigt.
@@ -2634,4 +2637,75 @@ model AkademieWiedergabe {
   abgewiesen  Boolean   @default(false)
 
   @@index([userId, beendetAm])
+}
+
+/// Eine Uebung in der Academy.
+///
+/// Gelernt wird nicht am Zusehen. Jede Uebung stellt eine Aufgabe, nimmt eine
+/// Antwort entgegen und gibt eine Rueckmeldung — die Punkte entstehen dabei
+/// nebenbei und sind nicht der Zweck.
+model AkademieAufgabe {
+  id         String @id @default(cuid())
+  schluessel String @unique
+
+  /// Woran sie haengt: an einer Lektion oder am ganzen Produkt.
+  lektionId String?
+  lektion   LearningLesson? @relation(fields: [lektionId], references: [id], onDelete: SetNull)
+  produktId String?
+  produkt   AkademieProdukt? @relation(fields: [produktId], references: [id], onDelete: SetNull)
+
+  /// Die Art der Uebung, z. B. "zwei_prompts".
+  art     String
+  titel   String
+  auftrag String
+
+  /// Woran die Antwort gemessen wird — JSON-Liste von Kriterien.
+  ///
+  /// Sie stehen hier und nicht im Code: Wer eine Uebung schreibt, soll auch
+  /// festlegen duerfen, woran sie gemessen wird.
+  kriterien String @default("[]")
+  /// Weitere Angaben je Art — JSON.
+  konfig    String @default("{}")
+
+  xp       Int     @default(10)
+  /// Ab wie vielen Punkten von hundert sie bestanden ist.
+  schwelle Int     @default(70)
+  aktiv    Boolean @default(true)
+  position Int     @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  versuche AkademieVersuch[]
+
+  @@index([lektionId])
+}
+
+/// Ein Versuch an einer Uebung.
+///
+/// Jeder bleibt stehen, auch der misslungene: Der Weg von der ersten zur
+/// besseren Antwort ist das, was man spaeter sehen will.
+model AkademieVersuch {
+  id        String          @id @default(cuid())
+  aufgabeId String
+  aufgabe   AkademieAufgabe @relation(fields: [aufgabeId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  /// Die wievielte Runde innerhalb dieses Versuchs.
+  runde   Int    @default(1)
+  /// Was der Lernende geschickt hat — JSON je Art.
+  eingabe String
+  /// Was dabei herauskam, soweit die Uebung etwas ausfuehrt.
+  ergebnis String?
+
+  punkte       Int?
+  bestanden    Boolean  @default(false)
+  /// Staerken, Luecken und der naechste Schritt — JSON.
+  rueckmeldung String?
+
+  createdAt DateTime @default(now())
+
+  @@index([userId, aufgabeId])
+  @@index([userId, createdAt])
 }

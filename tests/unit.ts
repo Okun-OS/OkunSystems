@@ -26,6 +26,22 @@ import {
 } from "../src/lib/akademie/freigaben";
 import { gilt, bekommtUpdates, updatesBis } from "../src/lib/akademie/berechtigung";
 import {
+  ARTEN,
+  PUNKTE_MAX,
+  VERSUCHE_JE_TAG,
+  ABSTAND_MS,
+  darfVersuchen,
+  istArt,
+  istBestanden,
+  lesePunkte,
+  leseRueckmeldung,
+  rundenFuer,
+  stufeVon,
+  stufenFortschritt,
+  xpAus,
+} from "../src/lib/akademie/aufgaben";
+import { naechsteRunde } from "../src/lib/akademie/uebung";
+import {
   roundCents,
   multiplyQuantity,
   applyDiscountBp,
@@ -1748,6 +1764,109 @@ test("abgewiesene Gleichzeitigkeit wiegt am schwersten", () => {
     }),
     100
   );
+});
+
+
+// ——— Academy: Übungen ———
+
+test("die Arten sind bekannt und haben Runden", () => {
+  assert.ok(istArt("zwei_prompts"));
+  assert.equal(istArt("irgendwas"), false);
+  assert.equal(rundenFuer("zwei_prompts"), 2);
+  // Eine unbekannte Art hat eine Runde, statt zu stolpern.
+  assert.equal(rundenFuer("gibtsnicht"), 1);
+  assert.ok(ARTEN.length >= 1);
+});
+
+test("Punkte werden gelesen, auch wenn das Modell schludert", () => {
+  assert.equal(lesePunkte(72), 72);
+  assert.equal(lesePunkte("85 von 100"), 85);
+  assert.equal(lesePunkte(120), PUNKTE_MAX);
+  assert.equal(lesePunkte(-5), 0);
+  assert.equal(lesePunkte(71.6), 72);
+  assert.equal(lesePunkte(null), null);
+  assert.equal(lesePunkte("keine Zahl"), null);
+});
+
+test("bestanden ist eine Schwelle, kein Gefühl", () => {
+  assert.equal(istBestanden(70, 70), true);
+  assert.equal(istBestanden(69, 70), false);
+  assert.equal(istBestanden(null, 70), false);
+});
+
+test("XP wird gerechnet und zählt dieselbe Übung nur einmal", () => {
+  // Zweimal bestanden ist nicht doppelt so viel wert — ein Zähler könnte das
+  // nicht verhindern, eine Summe über eine Menge schon.
+  assert.equal(
+    xpAus([
+      { aufgabeId: "a", xp: 10 },
+      { aufgabeId: "a", xp: 10 },
+      { aufgabeId: "b", xp: 25 },
+    ]),
+    35
+  );
+  assert.equal(xpAus([]), 0);
+  assert.equal(xpAus([{ aufgabeId: "a", xp: -5 }]), 0);
+});
+
+test("Stufen wachsen und die letzte endet offen", () => {
+  assert.equal(stufeVon(0).nummer, 1);
+  assert.equal(stufeVon(49).nummer, 1);
+  assert.equal(stufeVon(50).nummer, 2);
+  assert.equal(stufeVon(100000).bis, null);
+  assert.equal(stufenFortschritt(100000), 100);
+  assert.equal(stufenFortschritt(0), 0);
+  assert.equal(stufenFortschritt(100), 50); // zwischen 50 und 150
+});
+
+test("Versuche werden begrenzt, aber nicht gegängelt", () => {
+  const jetzt = new Date("2026-03-01T12:00:00Z");
+  assert.equal(darfVersuchen([], jetzt).art, "ok");
+
+  const geradeEben = [{ createdAt: new Date(jetzt.getTime() - 500) }];
+  const schnell = darfVersuchen(geradeEben, jetzt);
+  assert.equal(schnell.art, "zu_schnell");
+  if (schnell.art === "zu_schnell") assert.ok(schnell.wartenMs <= ABSTAND_MS);
+
+  const laengerHer = [{ createdAt: new Date(jetzt.getTime() - ABSTAND_MS - 1) }];
+  assert.equal(darfVersuchen(laengerHer, jetzt).art, "ok");
+
+  const viele = Array.from({ length: VERSUCHE_JE_TAG }, () => ({
+    createdAt: new Date(jetzt.getTime() - 3_600_000),
+  }));
+  assert.equal(darfVersuchen(viele, jetzt).art, "tagesgrenze");
+});
+
+test("nach dem ersten Anlauf kommt die Überarbeitung, danach von vorn", () => {
+  assert.equal(naechsteRunde(undefined, 2), 1);
+  assert.equal(naechsteRunde({ runde: 1, bestanden: false }, 2), 2);
+  // Zweite Runde nicht bestanden: die Übung beginnt neu.
+  assert.equal(naechsteRunde({ runde: 2, bestanden: false }, 2), 1);
+  // Bestanden: wer sie wiederholt, fängt vorn an.
+  assert.equal(naechsteRunde({ runde: 1, bestanden: true }, 2), 1);
+});
+
+test("eine Rückmeldung ohne Punkte bleibt eine Rückmeldung", () => {
+  const r = leseRueckmeldung({ staerken: ["klarer Zweck"], naechsterSchritt: "Wer liest das?" });
+  assert.ok(r);
+  assert.equal(r!.punkte, 0);
+  assert.deepEqual(r!.staerken, ["klarer Zweck"]);
+  // Leeres bleibt leer, statt eine Null-Bewertung vorzutäuschen.
+  assert.equal(leseRueckmeldung({}), null);
+  assert.equal(leseRueckmeldung(null), null);
+  assert.equal(leseRueckmeldung("text"), null);
+});
+
+test("die Rückmeldung wird auf drei bis vier Punkte gekürzt", () => {
+  const r = leseRueckmeldung({
+    punkte: 80,
+    staerken: ["a", "b", "c", "d", "e", "f"],
+    luecken: ["  ", "echt"],
+    naechsterSchritt: "  weiter  ",
+  });
+  assert.equal(r!.staerken.length, 4);
+  assert.deepEqual(r!.luecken, ["echt"]);
+  assert.equal(r!.naechsterSchritt, "weiter");
 });
 
 console.log(`\n${passed} Tests bestanden.\n`);

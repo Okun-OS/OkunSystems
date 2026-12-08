@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { GraduationCap, Monitor, Users } from "lucide-react";
+import { GraduationCap, Monitor, Trophy, Users } from "lucide-react";
 
 import { auth } from "@/auth";
 import { db } from "@/lib/db";
@@ -38,6 +38,12 @@ export default async function AkademieLayout({ children }: { children: React.Rea
           </Link>
           {angemeldet && (
             <nav className="flex items-center gap-6">
+              <Link
+                href="/akademie/koennen"
+                className="text-xs text-[#8b9bb0] hover:text-[#f0f0f0] transition-colors flex items-center gap-1.5"
+              >
+                <Trophy size={13} /> Können
+              </Link>
               {mitSitzen && (
                 <Link
                   href="/akademie/sitze"
