@@ -1,7 +1,7 @@
 import { randomBytes } from "node:crypto";
 
 import { db } from "@/lib/db";
-import { sendAkademieGeraetCode } from "@/lib/email";
+import { emailMoeglich, sendAkademieGeraetCode } from "@/lib/email";
 
 import {
   CODE_GUELTIG_MINUTEN,
@@ -37,6 +37,21 @@ export function ipPraefix(ip: string | null | undefined): string | null {
   const teile = rein.split(".");
   if (teile.length !== 4) return null;
   return `${teile[0]}.${teile[1]}`;
+}
+
+/**
+ * Wird für ein neues Gerät ein Code verlangt?
+ *
+ * Nur wenn er auch ankommen kann. Ohne eingerichteten Mailversand wäre die
+ * Bestätigung eine Tür ohne Schlüssel — und der Kunde hat bezahlt.
+ */
+async function codeVerlangt(): Promise<boolean> {
+  if (!(await istFreigegeben("geraetecode"))) return false;
+  if (!emailMoeglich()) {
+    console.warn("[akademie] Gerätecode verlangt, aber kein Mailversand eingerichtet — Gerät wird ohne Code aufgenommen");
+    return false;
+  }
+  return true;
 }
 
 export type Anmeldung =
@@ -81,7 +96,7 @@ export async function meldeAn({
 
   if (entscheid.art === "bekannt") {
     // Ein Gerät, dessen Code nie eingelöst wurde, kommt nicht durch.
-    if (!entscheid.geraet.bestaetigtAm && (await istFreigegeben("geraetecode"))) {
+    if (!entscheid.geraet.bestaetigtAm && (await codeVerlangt())) {
       await fordereCode({ userId, kennungHash, bezeichnung });
       return { art: "code_noetig", bezeichnung: bezeichnung ?? null };
     }
@@ -103,7 +118,7 @@ export async function meldeAn({
   }
 
   // Platz frei: eintragen, aber erst nach dem Code benutzbar.
-  const mitCode = await istFreigegeben("geraetecode");
+  const mitCode = await codeVerlangt();
   const neu = await db.akademieGeraet.create({
     data: {
       userId,

@@ -6,6 +6,17 @@ const resend = process.env.RESEND_API_KEY
   : null;
 
 const FROM_ADDRESS = process.env.EMAIL_FROM ?? "OKUN Systems <noreply@okun-systems.com>";
+
+/**
+ * Geht gerade überhaupt Post raus?
+ *
+ * Wichtig für Schranken, die auf eine E-Mail warten: Eine Bestätigung, die
+ * niemand empfangen kann, sperrt zahlende Kunden aus. Dann lieber keine
+ * Schranke als eine verschlossene Tür.
+ */
+export function emailMoeglich(): boolean {
+  return resend !== null;
+}
 const ADMIN_EMAIL = process.env.ADMIN_EMAIL ?? "info@okun-systems.com";
 
 export async function sendAppointmentConfirmation({

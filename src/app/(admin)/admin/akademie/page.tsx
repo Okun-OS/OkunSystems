@@ -6,6 +6,7 @@ import { auth } from "@/auth";
 import { db } from "@/lib/db";
 import { formatCents } from "@/lib/money";
 import { freigabestand } from "@/lib/akademie/zugriff";
+import { emailMoeglich } from "@/lib/email";
 import { verdachtsliste } from "@/lib/akademie/geraete-dienst";
 import { SLOTS, WECHSEL_SPERRE_TAGE } from "@/lib/akademie/zugang";
 
@@ -51,6 +52,7 @@ export default async function AkademieVerwaltung() {
   ]);
 
   const gruppen = [...new Set(freigaben.map((f) => f.gruppe))];
+  const postGeht = emailMoeglich();
 
   return (
     <div className="max-w-[900px] mx-auto">
@@ -67,6 +69,18 @@ export default async function AkademieVerwaltung() {
         </div>
         <GraduationCap size={22} className="text-[#00b8ff] shrink-0 mt-1" />
       </div>
+
+      {!postGeht && (
+        <div className="bg-[#1f0e0e] border border-[#4a1a1a] rounded-xl p-5 mb-6">
+          <p className="text-[#ff6b6b] font-semibold text-sm mb-1.5">Kein Mailversand eingerichtet</p>
+          <p className="text-[#d4a0a0] text-xs leading-relaxed">
+            Ohne <code>RESEND_API_KEY</code> und <code>EMAIL_FROM</code> gehen keine Zugangsdaten
+            nach dem Kauf heraus und keine Gerätecodes. Verkaufen lässt sich so nicht: Der Käufer
+            zahlt und bekommt nichts. Die Gerätebestätigung ist deshalb vorläufig ausgesetzt — neue
+            Geräte kommen ohne Code herein, bis der Versand steht.
+          </p>
+        </div>
+      )}
 
       {/* ——— Produkte ——— */}
       <div className={karte}>
