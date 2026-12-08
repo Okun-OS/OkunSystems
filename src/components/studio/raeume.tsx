@@ -271,6 +271,21 @@ export function PlanSzene({
                     {p.womit && (
                       <span className="text-[10.5px] text-[#52687f] block mt-1">{p.womit}</span>
                     )}
+                    {/*
+                      Was wegfällt und was es kostet, steht hier und nicht im
+                      Kleingedruckten: „Drei Programme werden eines" ist das
+                      Argument, nicht eine Fußnote dazu.
+                    */}
+                    {p.wasWegfaellt && (
+                      <span className="text-[10.5px] text-[#2ee6c5] block mt-1">
+                        Fällt weg: {p.wasWegfaellt}
+                      </span>
+                    )}
+                    {p.kostenwirkung && (
+                      <span className="text-[10.5px] text-[#4d93ba] block mt-0.5">
+                        {p.kostenwirkung}
+                      </span>
+                    )}
                   </div>
                 </div>
               ))}

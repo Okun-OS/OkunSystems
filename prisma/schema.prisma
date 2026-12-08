@@ -48,6 +48,7 @@ model User {
   activityLogs          ActivityLog[]
   akademieKaeufe        AkademieKauf[]
   akademieBerechtigungen AkademieBerechtigung[]
+  akademieVergebeneSitze AkademieBerechtigung[] @relation("AkademieSitzVergeber")
   akademieFreigaben     AkademieFreigabe[]
   akademieGeraete       AkademieGeraet[]
   akademieGeraetcodes   AkademieGeraetcode[]
@@ -2351,6 +2352,29 @@ model StrategiePosten {
   womit          String?
   warum          String?
   wieWirEsMachen String?
+
+  /// Was mit seiner heutigen Software passiert: neu | ersetzt |
+  /// zusammengelegt | bleibt. Nur bei Grundlagen und Workforce gesetzt.
+  ///
+  /// Eine digitale Grundlage ist eine Entscheidung über die Systemlandschaft,
+  /// keine Anschaffung nebenher: „Wir richten eine Ablage ein" beantwortet
+  /// nicht, was aus den drei Programmen wird, die er heute dafür benutzt.
+  entscheidung   String?
+  /// Welche seiner heutigen Programme dadurch wegfallen — mit Namen.
+  wasWegfaellt   String?
+  /// Was das kostet oder spart, gerechnet aus seinen eigenen Angaben.
+  kostenwirkung  String?
+
+  /// Was eine Automatisierung auslöst.
+  ausloeser      String?
+  /// Die Schritte, die danach ohne Zutun ablaufen — JSON-Liste.
+  ///
+  /// Ohne sie steht da nur, *dass* automatisiert wird. „Angebote
+  /// automatisieren" ist keine Automatisierung, sondern eine Absicht.
+  ablauf         String  @default("[]")
+  /// Was bewusst bei einem Menschen bleibt.
+  beiMenschen    String?
+
   /// Ob das im gebuchten Paket liegt oder darüber.
   einordnung     String?
 
@@ -2492,10 +2516,18 @@ model AkademieBerechtigung {
   produktId String
   produkt   AkademieProdukt @relation(fields: [produktId], references: [id])
 
-  /// kauf | geschenk | mitarbeiter | test
+  /// kauf | sitz | geschenk | mitarbeiter | test
   quelle    String   @default("kauf")
   kaufId    String?  @unique
   kauf      AkademieKauf? @relation(fields: [kaufId], references: [id])
+
+  /// Wer diesen Sitz vergeben hat.
+  ///
+  /// Nur bei `quelle = "sitz"` gesetzt: Ein Kaeufer mit mehreren Sitzen gibt
+  /// sie an Kollegen weiter — jeder mit eigenem Zugang, nicht mit geteiltem
+  /// Passwort. Daran haengt auch, wer einen Sitz zurueckholen darf.
+  vergebenVonId String?
+  vergebenVon   User?   @relation("AkademieSitzVergeber", fields: [vergebenVonId], references: [id])
 
   gueltigAb  DateTime  @default(now())
   /// Leer heisst: unbegrenzt. Gekaufte Inhalte laufen nicht ab.
@@ -2513,6 +2545,7 @@ model AkademieBerechtigung {
 
   @@unique([userId, produktId])
   @@index([userId])
+  @@index([vergebenVonId])
 }
 
 /// Welche Faehigkeit der Academy in Betrieb ist.

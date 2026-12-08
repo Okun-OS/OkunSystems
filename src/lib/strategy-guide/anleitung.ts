@@ -71,6 +71,12 @@ Der Befund, der ihn nötig macht: ${p.befund}
 Womit: ${p.womit}
 Warum gerade das: ${p.warum}
 Wie wir vorgehen (grob, aus dem Gesprächsleitfaden): ${p.wieWirEsMachen}
+${p.entscheidung ? `Entscheidung über seine Systemlandschaft: ${p.entscheidung}` : ""}
+${p.wasWegfaellt ? `Das fällt dadurch weg: ${p.wasWegfaellt}` : ""}
+${p.kostenwirkung ? `Kostenwirkung: ${p.kostenwirkung}` : ""}
+${p.ausloeser ? `Ausgelöst durch: ${p.ausloeser}` : ""}
+${p.ablauf.length > 0 ? `Der Ablauf, wie er im Gespräch zugesagt wurde:\n${p.ablauf.map((z, i) => `  ${i + 1}. ${z}`).join("\n")}` : ""}
+${p.beiMenschen ? `Bleibt bewusst beim Menschen: ${p.beiMenschen}` : ""}
 Einordnung: ${p.einordnung}
 
 === ENDE DES POSTENS ===

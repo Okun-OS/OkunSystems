@@ -25,6 +25,12 @@ export type PostenEntwurf = {
   womit: string | null;
   warum: string | null;
   wieWirEsMachen: string | null;
+  entscheidung: string | null;
+  wasWegfaellt: string | null;
+  kostenwirkung: string | null;
+  ausloeser: string | null;
+  ablauf: string[];
+  beiMenschen: string | null;
   einordnung: string | null;
   position: number;
 };
@@ -68,6 +74,12 @@ export function entwurfAusLeitfaden(guide: GuideDocument): PostenEntwurf[] {
       womit: leer(posten.womit),
       warum: leer(posten.warum),
       wieWirEsMachen: leer(posten.wieWirEsMachen),
+      entscheidung: leer(posten.entscheidung),
+      wasWegfaellt: leer(posten.wasWegfaellt),
+      kostenwirkung: leer(posten.kostenwirkung),
+      ausloeser: leer(posten.ausloeser),
+      ablauf: (posten.ablauf ?? []).map((z) => z.trim()).filter(Boolean),
+      beiMenschen: leer(posten.beiMenschen),
       einordnung: leer(posten.einordnung),
     });
   }
@@ -86,6 +98,14 @@ export function entwurfAusLeitfaden(guide: GuideDocument): PostenEntwurf[] {
       womit: leer(vorschlag.idee),
       warum: leer(vorschlag.nutzen),
       wieWirEsMachen: leer(vorschlag.groessenordnung),
+      // Ein Custom-Vorschlag entscheidet nichts über vorhandene Software und
+      // hat noch keinen Ablauf — das entsteht erst, wenn er gebaut wird.
+      entscheidung: null,
+      wasWegfaellt: null,
+      kostenwirkung: null,
+      ausloeser: null,
+      ablauf: [],
+      beiMenschen: null,
       einordnung: "Über das gebuchte Paket hinaus — ein eigenes Vorhaben.",
     });
   }
@@ -128,6 +148,30 @@ export function entwurfsHinweise(entwuerfe: PostenEntwurf[]): string[] {
     hinweise.push(
       `${ohneBefund} Posten ${ohneBefund === 1 ? "hat" : "haben"} keinen Befund. ` +
         "Ein Vorschlag ohne die Zahl dahinter überzeugt im Gespräch niemanden."
+    );
+  }
+
+  // Eine Automatisierung ohne Ablauf ist eine Absichtserklärung. Das soll der
+  // Kollege vorher sehen und nicht, wenn der Kunde „und wie?" fragt.
+  const ohneAblauf = entwuerfe.filter(
+    (e) => e.art === "automatisierung" && e.ablauf.length === 0
+  ).length;
+  if (ohneAblauf > 0) {
+    hinweise.push(
+      `${ohneAblauf} ${ohneAblauf === 1 ? "Automatisierung sagt" : "Automatisierungen sagen"} nicht, ` +
+        "wie sie ablaufen. Fragt der Kunde „und wie genau?“, steht die Antwort nicht auf dem Blatt."
+    );
+  }
+
+  // Eine Grundlage ohne Entscheidung über die vorhandene Software ist ein
+  // Einkaufszettel.
+  const ohneEntscheidung = entwuerfe.filter(
+    (e) => e.art === "grundlage" && !e.entscheidung
+  ).length;
+  if (ohneEntscheidung > 0) {
+    hinweise.push(
+      `${ohneEntscheidung} ${ohneEntscheidung === 1 ? "Grundlage sagt" : "Grundlagen sagen"} nicht, ` +
+        "was aus seinen heutigen Programmen wird — ersetzen, zusammenlegen oder behalten."
     );
   }
 

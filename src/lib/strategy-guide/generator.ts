@@ -174,7 +174,7 @@ Antworte mit JSON in genau dieser Form:
 "kernbefunde":[{"titel":"kurz","beleg":"die Zahl aus der Auswertung, wörtlich","wirkung":"was das im Alltag bedeutet, in Alltagssprache"}],
 "expertise":"Die eine Beobachtung, auf die der Kunde selbst nicht gekommen wäre — ein Zusammenhang zwischen zwei Befunden, den erst die Auswertung sichtbar macht. Zwei bis vier Sätze. Das ist der Moment, in dem der Kunde merkt, dass wir hingesehen haben.",
 "empfehlung":"Was wir an seiner Stelle täten, in welcher Reihenfolge und warum. Fünf bis acht Sätze.",
-"umsetzung":[{"block":"in welchen Block des gebuchten Leistungsumfangs das fällt, wörtlich dessen Bezeichnung","titel":"was eingerichtet, automatisiert oder übernommen wird","befund":"der Befund mit seiner Zahl, der das nötig macht","womit":"das konkrete Produkt oder System, mit Namen — und wo mehrere infrage kommen, die erste Wahl und die Alternative","warum":"warum gerade das für genau diesen Betrieb: was an seiner Lage dafür spricht, woran es sonst scheitern würde, und was vorher zu klären ist","wieWirEsMachen":"wie wir vorgehen: was wir einrichten, was wir zuschneiden, welche Daten wir von wo übernehmen, wen wir einweisen — zwei bis vier Sätze","einordnung":"im gebuchten Paket enthalten oder darüber hinaus"}],
+"umsetzung":[{"block":"in welchen Block des gebuchten Leistungsumfangs das fällt, wörtlich dessen Bezeichnung","titel":"was eingerichtet, automatisiert oder übernommen wird","befund":"der Befund mit seiner Zahl, der das nötig macht","womit":"das konkrete Produkt oder System, mit Namen — und wo mehrere infrage kommen, die erste Wahl und die Alternative","warum":"warum gerade das für genau diesen Betrieb: was an seiner Lage dafür spricht, woran es sonst scheitern würde, und was vorher zu klären ist","wieWirEsMachen":"wie wir vorgehen: was wir einrichten, was wir zuschneiden, welche Daten wir von wo übernehmen, wen wir einweisen — zwei bis vier Sätze","entscheidung":"bei Grundlagen und Workforce genau eines: neu | ersetzt | zusammengelegt | bleibt. Bei Automatisierungen leer","wasWegfaellt":"welche seiner heutigen Programme dadurch wegfallen, mit Namen aus seiner Systemliste — oder leer, wenn keines","kostenwirkung":"was das kostet oder spart, gerechnet aus seinen eigenen Angaben, z. B. 'statt 3 × 29 € künftig 49 € im Monat' oder 'im gebuchten Paket enthalten'","ausloeser":"nur bei Automatisierungen: der Punkt, an dem sie anspringt, z. B. 'eine Anfrage trifft im Postfach ein'. Sonst leer","ablauf":["nur bei Automatisierungen: drei bis sechs Schritte, die danach ohne Zutun passieren, je einer je Eintrag. Sonst leere Liste"],"beiMenschen":"nur bei Automatisierungen: was bewusst bei einem Menschen bleibt. Sonst leer","einordnung":"im gebuchten Paket enthalten oder darüber hinaus"}],
 "nichtUmgesetzt":[{"titel":"die Empfehlung der Auswertung, wörtlich","warum":"warum wir sie hier nicht angehen, ein bis zwei Sätze — belegt aus seinen Daten"}],
 "workforceUrteil":"Passt OKUN Workforce für diesen Betrieb? Eine klare Antwort in drei bis fünf Sätzen, mit Begründung aus seinen Daten: Welche seiner Personalprozesse laufen heute wie, welche Module greifen dort, und wo greift es nicht. Passt es nicht, sag das — ein Personalsystem passt nicht zu jedem Betrieb, und wer das Gespräch führt, muss die Frage beantworten können, statt sie zu umgehen.",
 "unsereLeistung":"Wie das abläuft: was wir erheben, in welcher Reihenfolge wir einrichten, was wir an Daten übernehmen, wen wir einweisen, wie lange wir begleiten. Vier bis sechs Sätze. Keine Aufzählung der Lösungen — die stehen schon in der Umsetzung.",
@@ -199,19 +199,55 @@ dabei vorgehen.
 Geh den gebuchten Leistungsumfang Block für Block durch, in seiner
 Reihenfolge:
 
-- **Digitale Grundlagen**: Welche fehlen ihm? Das sind die Werkzeuge, auf
-  denen alles andere aufsetzt — eine Büro- und Zusammenarbeitsumgebung wie
-  Google Workspace oder Microsoft 365, eine zentrale Dateiablage, ein
-  CRM-System, Aufgaben- und Projektverwaltung, digitale Formulare. Nenne je
-  Posten das Produkt, das du empfiehlst, und warum es für diesen Betrieb das
-  richtige ist. Hat er schon eines, sag das und sag, was wir daran verbessern
-  statt es zu ersetzen.
-- **Automatisierungen**: Welche wiederkehrende Tätigkeit mit welcher
-  Stundenzahl nehmen wir uns vor, und womit lösen wir sie? Das kann ein
-  fertiges Produkt sein, eine Verbindung zwischen zweien, oder etwas, das
-  direkt auf seiner digitalen Grundlage läuft — etwa eine Automatik in seiner
-  Büroumgebung, wenn er ohnehin eine hat. Sag, welcher Weg hier der richtige
-  ist und warum.
+- **Digitale Grundlagen**: Jeder Posten hier ist eine **Entscheidung über
+  seine Systemlandschaft**, keine Anschaffung nebenher. Du hast seine
+  Systemliste mit Programmen, Kosten und Zufriedenheit vor dir; arbeite daran.
+  Vier Entscheidungen sind möglich, und du schreibst in "entscheidung", welche
+  es ist:
+
+  - **neu** — für einen Zweck hat er gar nichts. Dann sag, welches Produkt
+    diese Lücke füllt.
+  - **ersetzt** — er hat etwas, das nicht trägt (teuer, unzufrieden, isoliert).
+    Dann sag, was wegfällt, mit Namen, und was stattdessen kommt.
+  - **zusammengelegt** — mehrere Programme tun, was eines könnte. Das ist der
+    häufigste und wertvollste Fall: Drei Werkzeuge, die durch eines ersetzt
+    werden, sparen Geld, Einarbeitung und die Brüche zwischen ihnen. Nenne
+    alle, die wegfallen.
+  - **bleibt** — er hat etwas Gutes. Dann sag, was wir daran verbessern, und
+    schlage nichts anderes vor.
+
+  In jedem Fall gehört in "wasWegfaellt", welche seiner heutigen Programme
+  verschwinden — mit ihren Namen aus seiner Liste —, und in "kostenwirkung",
+  was das in Euro bedeutet, gerechnet aus **seinen** Zahlen. Hat er für ein
+  Programm keine Kosten angegeben, schreib das hin, statt eine Zahl zu
+  erfinden. Ein Posten ohne Entscheidung über das, was er heute benutzt, ist
+  keine digitale Grundlage, sondern ein Einkaufszettel — und so klingt er auch
+  im Gespräch.
+
+- **Automatisierungen**: Jede Automatisierung geht von einer **erhobenen
+  Aufgabe mit Stundenzahl** aus; du findest sie in seiner Aufgabenliste.
+  Erfinde keine Tätigkeit, die dort nicht steht — der Kunde merkt sofort, wenn
+  etwas automatisiert werden soll, was er so nicht tut.
+
+  Und dann sag, **wie** es läuft. "Angebote automatisieren" ist keine
+  Automatisierung, sondern eine Absichtserklärung. Zu jedem Posten gehören
+  deshalb:
+
+  - "ausloeser": der Punkt, an dem es anspringt — eine eintreffende Mail, ein
+    abgeschlossener Auftrag, ein Datum, ein ausgefülltes Formular.
+  - "ablauf": drei bis sechs Schritte, die danach ohne Zutun passieren, je
+    Schritt ein Eintrag, mit den beteiligten Systemen. Wer das liest, muss
+    sich den Vorgang vorstellen können.
+  - "beiMenschen": was bewusst beim Menschen bleibt — die Freigabe, die
+    Prüfung, der Anruf. Eine Automatisierung, die angeblich alles übernimmt,
+    glaubt kein Handwerker, und zu Recht.
+
+  Nimm **jede** wiederkehrende Tätigkeit auf, bei der sich das rechnet — nicht
+  zwei, weil zwei im Paket stehen. Was über den gebuchten Umfang hinausgeht,
+  kommt mit "darüber hinaus" in die Einordnung; dann sieht der Kunde, was noch
+  möglich wäre, und wir haben es nicht stillschweigend mitversprochen. Zwei
+  dünne Vorschläge sind schlechter als sechs belegte, von denen drei im Paket
+  liegen.
 - **OKUN Workforce**: Welche seiner Personalprozesse greifen die Module auf?
   Dazu gehört ein ausdrückliches Urteil im Feld "workforceUrteil", ob das
   Paket für ihn passt.
@@ -237,11 +273,12 @@ würde erst sinnvoll, wenn etwas anderes steht. Es liegt über dem gebuchten
 Paket. Die Zahlen hergeben es nicht. Schreib den Grund hin, der hier zutrifft
 — aber lass keine weg.
 
-Halte dich an die Grenzen des Umfangs. Steht dort "höchstens drei", nenne
-höchstens drei — und wenn mehr sinnvoll wäre, schreib das in die Einordnung
-des vierten Postens als "darüber hinaus", statt es stillschweigend
-mitzuversprechen. Jeder Posten braucht einen Befund mit Zahl; ohne den
-gehört er nicht in die Liste.
+Die Grenzen des Umfangs gelten für das, was wir **zusagen**, nicht für das,
+was wir **sehen**. Steht dort "höchstens drei", dann tragen drei Posten die
+Einordnung "im gebuchten Paket enthalten" — die weiteren stehen trotzdem da,
+mit "darüber hinaus". So weiß der Kollege, was er zusagen darf, und der Kunde
+erfährt, was sonst noch möglich ist. Jeder Posten braucht einen Befund mit
+Zahl; ohne den gehört er nicht in die Liste.
 
 Zu den Produktnamen: Nenne sie, aber behaupte nichts über sie, was du nicht
 weißt. Wo die Wahl von etwas abhängt, das im Datenbestand nicht steht —

@@ -24,6 +24,12 @@ export type GeladenerPosten = {
   womit: string | null;
   warum: string | null;
   wieWirEsMachen: string | null;
+  entscheidung: string | null;
+  wasWegfaellt: string | null;
+  kostenwirkung: string | null;
+  ausloeser: string | null;
+  ablauf: string[];
+  beiMenschen: string | null;
   einordnung: string | null;
   zustand: "kandidat" | "gewaehlt" | "spaeter" | "verworfen";
   kundeSieht: boolean;
@@ -67,6 +73,12 @@ function lesePosten(roh: {
   womit: string | null;
   warum: string | null;
   wieWirEsMachen: string | null;
+  entscheidung: string | null;
+  wasWegfaellt: string | null;
+  kostenwirkung: string | null;
+  ausloeser: string | null;
+  ablauf: string;
+  beiMenschen: string | null;
   einordnung: string | null;
   zustand: string;
   kundeSieht: boolean;
@@ -83,11 +95,22 @@ function lesePosten(roh: {
     // Eine kaputte Zuordnung ist kein Grund, das Gespräch zu verlieren —
     // sie ist leer, und die Zahl steht sichtbar auf null.
   }
+  // Der Ablauf liegt als JSON-Liste in der Spalte. Ist er kaputt, ist er leer
+  // — ein unlesbarer Ablauf darf das Gespräch nicht verlieren.
+  let schritte: string[] = [];
+  try {
+    const gelesen: unknown = JSON.parse(roh.ablauf);
+    if (Array.isArray(gelesen)) schritte = gelesen.filter((z): z is string => typeof z === "string");
+  } catch {
+    schritte = [];
+  }
+
   return {
     ...roh,
     art: roh.art as PostenArt,
     zustand: roh.zustand as GeladenerPosten["zustand"],
     aufgabenKeys: keys,
+    ablauf: schritte,
   };
 }
 
@@ -265,6 +288,12 @@ function zuDatensatz(entwurf: PostenEntwurf, aufgaben: ErhobeneAufgabe[]) {
     womit: entwurf.womit,
     warum: entwurf.warum,
     wieWirEsMachen: entwurf.wieWirEsMachen,
+    entscheidung: entwurf.entscheidung,
+    wasWegfaellt: entwurf.wasWegfaellt,
+    kostenwirkung: entwurf.kostenwirkung,
+    ausloeser: entwurf.ausloeser,
+    ablauf: JSON.stringify(entwurf.ablauf),
+    beiMenschen: entwurf.beiMenschen,
     einordnung: entwurf.einordnung,
     position: entwurf.position,
     aufgabenKeys: "[]",

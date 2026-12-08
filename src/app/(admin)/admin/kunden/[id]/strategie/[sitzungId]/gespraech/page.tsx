@@ -38,7 +38,18 @@ export default async function StrategieGespraech({
       posten: {
         where: { zustand: { not: "verworfen" } },
         orderBy: { position: "asc" },
-        select: { id: true, titel: true, art: true, zustand: true, womit: true },
+        select: {
+          id: true,
+          titel: true,
+          art: true,
+          zustand: true,
+          womit: true,
+          ausloeser: true,
+          ablauf: true,
+          beiMenschen: true,
+          wasWegfaellt: true,
+          kostenwirkung: true,
+        },
       },
     },
   });
@@ -63,7 +74,19 @@ export default async function StrategieGespraech({
       untertitel={sitzung.company.industry ?? null}
       fussnote={fertig ? `Blueprint vom ${formatiereBerlin(fertig).split(",")[0]}` : "Blueprint"}
       beraterName={actor.name ?? "Ihr Berater"}
-      posten={sitzung.posten}
+      posten={sitzung.posten.map((p) => ({
+        ...p,
+        // Die Schritte liegen als JSON-Liste in der Spalte; unlesbar heißt
+        // leer, damit das Gespräch nicht an einem Ablauf scheitert.
+        ablauf: ((): string[] => {
+          try {
+            const gelesen: unknown = JSON.parse(p.ablauf);
+            return Array.isArray(gelesen) ? gelesen.filter((z): z is string => typeof z === "string") : [];
+          } catch {
+            return [];
+          }
+        })(),
+      }))}
       startOrt={alsAnsicht(sitzung.ansicht)}
       grenze={GRENZE_AUTOMATISIERUNGEN}
       zurueckLink={`/admin/kunden/${id}/strategie`}

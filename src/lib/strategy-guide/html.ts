@@ -25,6 +25,20 @@ function esc(s: unknown): string {
 }
 
 /** Absätze aus einem mehrzeiligen Text. */
+/**
+ * Die Entscheidung in einem Satz, nicht als Schlagwort.
+ *
+ * „zusammengelegt" allein sagt dem Kollegen nichts, der das Gespräch führt.
+ */
+function entscheidungText(wert: string): string {
+  const k = wert.trim().toLowerCase();
+  if (k === "neu") return "Neu — für diesen Zweck hat er heute nichts";
+  if (k === "ersetzt") return "Ersetzt ein vorhandenes Programm";
+  if (k === "zusammengelegt") return "Legt mehrere Programme zu einem zusammen";
+  if (k === "bleibt") return "Sein vorhandenes Programm bleibt, wir verbessern es";
+  return wert;
+}
+
 function p(text: string): string {
   return esc(text)
     .split(/\n{2,}/)
@@ -111,6 +125,34 @@ export function renderGuideHtml(params: {
                     <div class="feld"><span>Womit</span>${esc(pst.womit)}</div>
                     <div class="feld"><span>Warum gerade das</span>${esc(pst.warum)}</div>
                     <div class="feld"><span>Wie wir vorgehen</span>${esc(pst.wieWirEsMachen)}</div>
+                    ${
+                      pst.entscheidung
+                        ? `<div class="feld"><span>Entscheidung</span>${esc(entscheidungText(pst.entscheidung))}</div>`
+                        : ""
+                    }
+                    ${
+                      pst.wasWegfaellt
+                        ? `<div class="feld"><span>Das fällt weg</span>${esc(pst.wasWegfaellt)}</div>`
+                        : ""
+                    }
+                    ${
+                      pst.kostenwirkung
+                        ? `<div class="feld"><span>Kosten</span>${esc(pst.kostenwirkung)}</div>`
+                        : ""
+                    }
+                    ${pst.ausloeser ? `<div class="feld"><span>Läuft an</span>${esc(pst.ausloeser)}</div>` : ""}
+                    ${
+                      pst.ablauf.length > 0
+                        ? `<div class="feld"><span>Dann passiert</span><ol class="schritte">${pst.ablauf
+                            .map((z) => `<li>${esc(z)}</li>`)
+                            .join("")}</ol></div>`
+                        : ""
+                    }
+                    ${
+                      pst.beiMenschen
+                        ? `<div class="feld"><span>Beim Menschen bleibt</span>${esc(pst.beiMenschen)}</div>`
+                        : ""
+                    }
                   </div>`
                 )
                 .join("")}
@@ -252,6 +294,8 @@ export function renderGuideHtml(params: {
   .posten { padding: 5px 0 7px 11px; border-left: 2px solid #dde3ea; margin-bottom: 5px; }
   .posten-titel { font-weight: 700; font-size: 10pt; }
   .feld { font-size: 10pt; margin-top: 5px; }
+  .schritte { margin: 4px 0 0 18px; padding: 0; }
+  .schritte li { margin: 2px 0; }
   .feld span {
     display: block; font-size: 7.5pt; text-transform: uppercase;
     letter-spacing: 0.8px; color: #94a3b8; font-weight: 700;

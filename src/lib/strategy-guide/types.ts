@@ -64,6 +64,32 @@ export interface Umsetzungsposten {
   warum: string;
   /** Wie wir vorgehen: einrichten, zuschneiden, Daten übernehmen, einweisen. */
   wieWirEsMachen: string;
+  /**
+   * Was mit seiner heutigen Software passiert: neu, ersetzt, zusammengelegt
+   * oder bleibt.
+   *
+   * Eine digitale Grundlage ist eine Entscheidung über seine Systemlandschaft,
+   * keine Anschaffung nebenher. „Wir richten eine Ablage ein“ beantwortet
+   * nicht, was dann aus den drei Programmen wird, die er heute dafür benutzt
+   * — und genau das fragt der Kunde.
+   */
+  entscheidung: string;
+  /** Welche seiner heutigen Programme dadurch wegfallen — mit Namen. */
+  wasWegfaellt: string;
+  /** Was das kostet oder spart, gerechnet aus seinen eigenen Angaben. */
+  kostenwirkung: string;
+  /** Was eine Automatisierung auslöst — der Punkt, an dem sie anspringt. */
+  ausloeser: string;
+  /**
+   * Die Schritte, die danach ohne Zutun ablaufen.
+   *
+   * Ohne sie steht da nur, *dass* automatisiert wird. „Angebote
+   * automatisieren“ ist kein Vorschlag, sondern eine Absichtserklärung; der
+   * Kunde will wissen, was passiert, wenn die Anfrage eintrifft.
+   */
+  ablauf: string[];
+  /** Was bewusst bei einem Menschen bleibt. */
+  beiMenschen: string;
   /** Ob das im gebuchten Paket liegt oder darüber. */
   einordnung: string;
 }
