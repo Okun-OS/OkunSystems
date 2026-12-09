@@ -2482,6 +2482,7 @@ model AkademieProdukt {
 
   kaeufe         AkademieKauf[]
   berechtigungen AkademieBerechtigung[]
+  kompetenzen    AkademieKompetenz[]
   aufgaben       AkademieAufgabe[]
   pruefungen     AkademiePruefung[]
   zertifikate    AkademieZertifikat[]
@@ -2690,6 +2691,10 @@ model AkademieAufgabe {
   /// Lernende selbst bestanden hat — vorher waere sie die Abkuerzung.
   musterloesung String?
 
+  /// Welche Kompetenz diese Uebung belegt.
+  kompetenzId String?
+  kompetenz   AkademieKompetenz? @relation(fields: [kompetenzId], references: [id], onDelete: SetNull)
+
   xp       Int     @default(10)
   /// Ab wie vielen Punkten von hundert sie bestanden ist.
   schwelle Int     @default(70)
@@ -2846,6 +2851,9 @@ model AkademieEinstellung {
   erinnerungen Boolean @default(false)
   /// Wann die Neuigkeiten zuletzt angesehen wurden — fuer „neu seit".
   neuigkeitenGesehenAm DateTime?
+  /// Was schon gewuerdigt wurde — Stufen, Module, Auszeichnungen — als
+  /// JSON-Liste von Schluesseln. Null heisst: noch nie abgeglichen.
+  gefeiert String?
 
   updatedAt DateTime @updatedAt
 }
@@ -3040,4 +3048,29 @@ model AkademiePromptVersion {
   createdAt DateTime              @default(now())
 
   @@unique([promptId, nummer])
+}
+
+/// Eine Kompetenz im Kompetenzbaum.
+///
+/// Ein Knoten: etwas, das man nach dem Kurs kann. Belegt wird er durch
+/// Uebungen — wer sie bestanden hat, hat die Kompetenz. Voraussetzungen
+/// machen aus den Knoten einen Baum: was zuerst sitzen soll, bevor das
+/// Naechste drankommt.
+model AkademieKompetenz {
+  id        String          @id @default(cuid())
+  produktId String
+  produkt   AkademieProdukt @relation(fields: [produktId], references: [id], onDelete: Cascade)
+
+  titel        String
+  beschreibung String?
+  /// Kennungen der Kompetenzen, die vorher sitzen sollen — JSON-Liste.
+  voraussetzungen String @default("[]")
+  position        Int    @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  aufgaben AkademieAufgabe[]
+
+  @@index([produktId, position])
 }

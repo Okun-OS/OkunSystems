@@ -673,6 +673,60 @@ async function legeSpieleAn(produktId: string) {
   }
 }
 
+// ——— Kompetenzbaum ———
+
+const KOMPETENZEN: { id: string; titel: string; beschreibung: string; nach: string[]; spiele: string[] }[] = [
+  {
+    id: "test-ak-kompetenz-1",
+    titel: "[TEST] Aufträge präzise formulieren",
+    beschreibung: "Einem Sprachmodell so sagen, was man will, dass es nicht raten muss.",
+    nach: [],
+    spiele: ["test-ak-spiel-reparatur"],
+  },
+  {
+    id: "test-ak-kompetenz-2",
+    titel: "[TEST] Vertrauliches erkennen",
+    beschreibung: "Wissen, was in ein öffentliches Werkzeug gehört — und was nicht.",
+    nach: [],
+    spiele: ["test-ak-spiel-sicherheit"],
+  },
+  {
+    id: "test-ak-kompetenz-3",
+    titel: "[TEST] Abläufe ordnen und Fehler finden",
+    beschreibung: "Einen Ablauf in die richtige Reihenfolge bringen und sehen, wo er bricht.",
+    nach: ["test-ak-kompetenz-1"],
+    spiele: ["test-ak-spiel-reihenfolge", "test-ak-spiel-debugging"],
+  },
+  {
+    id: "test-ak-kompetenz-4",
+    titel: "[TEST] Arbeit zwischen Mensch und KI aufteilen",
+    beschreibung: "Entscheiden, was die KI entwirft, was ein Mensch prüft und was niemand abgibt.",
+    nach: ["test-ak-kompetenz-1", "test-ak-kompetenz-2"],
+    spiele: ["test-ak-spiel-zuordnung"],
+  },
+  {
+    id: "test-ak-kompetenz-5",
+    titel: "[TEST] KI im Betrieb einführen",
+    beschreibung: "Die Reihenfolge der Einführung so wählen, dass sie sich rechnet und niemanden gefährdet.",
+    nach: ["test-ak-kompetenz-3", "test-ak-kompetenz-4"],
+    spiele: ["test-ak-spiel-entscheidung"],
+  },
+];
+
+async function legeKompetenzenAn(produktId: string) {
+  for (const [position, k] of KOMPETENZEN.entries()) {
+    const felder = {
+      produktId,
+      titel: k.titel,
+      beschreibung: k.beschreibung,
+      voraussetzungen: JSON.stringify(k.nach),
+      position,
+    };
+    await prisma.akademieKompetenz.upsert({ where: { id: k.id }, update: felder, create: { id: k.id, ...felder } });
+    await prisma.akademieAufgabe.updateMany({ where: { schluessel: { in: k.spiele } }, data: { kompetenzId: k.id } });
+  }
+}
+
 async function entfernen() {
   const produkt = await prisma.akademieProdukt.findUnique({ where: { schluessel: PRODUKT } });
   const lektionIds = KAPITEL.flatMap((k) => k.lektionen.map((l) => l.id));
@@ -680,6 +734,7 @@ async function entfernen() {
   const eintragIds = EINTRAEGE.map((e) => e.id);
   await prisma.akademieMerker.deleteMany({ where: { art: "eintrag", zielId: { in: eintragIds } } });
   await prisma.akademieEintrag.deleteMany({ where: { id: { in: eintragIds } } });
+  await prisma.akademieKompetenz.deleteMany({ where: { id: { in: KOMPETENZEN.map((k) => k.id) } } });
   const spielSchluessel = SPIELE.map((sp) => sp.schluessel);
   await prisma.akademieVersuch.deleteMany({ where: { aufgabe: { schluessel: { in: spielSchluessel } } } });
   await prisma.akademieAufgabe.deleteMany({ where: { schluessel: { in: spielSchluessel } } });
@@ -813,6 +868,7 @@ async function anlegen() {
   await legeBibliothekAn();
   const produkt = await prisma.akademieProdukt.findUniqueOrThrow({ where: { schluessel: PRODUKT } });
   await legeSpieleAn(produkt.id);
+  await legeKompetenzenAn(produkt.id);
 
   console.log("Testinhalte angelegt: Produkt „[TEST] KI-Masterclass“ (unsichtbar, nicht kaufbar).");
   console.log(`Bibliothek: ${EINTRAEGE.length} Testeinträge — nur für Konten mit dem Testprodukt sichtbar.`);

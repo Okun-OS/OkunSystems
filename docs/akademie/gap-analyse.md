@@ -33,9 +33,9 @@ noch ein Mailversand liegt).
 | 4 | Notizen mit Zeitmarken, Lesezeichen, Favoriten | **vorhanden** (Block B, C) | Notizen an der Videostelle, gemerkte Lektionen, Stellen und Bibliothekseinträge. |
 | 5 | Prompt Library | **vorhanden** (Block C) | Suche, Kategorien, Merken, Platzhalter ausfüllen, eigene Prompts mit Ständen. |
 | 6 | Prompt Studio | **vorhanden** (Block C) | Rahmen mit frei festlegbaren Feldern; baut den Prompt ohne KI-Aufruf. |
-| 7 | Grafischer Kompetenzbaum | teilweise | Es gibt eine Liste („Können"). Kein Baum, keine Voraussetzungen. |
+| 7 | Grafischer Kompetenzbaum | **vorhanden** (Block E) | Kompetenzen mit Voraussetzungen, in der Verwaltung gepflegt; gezeichnet als Baum mit Fortschritt je Knoten. Voraussetzungen sind eine empfohlene Reihenfolge, keine Sperre. |
 | 8 | Challenge Engine mit verschiedenen Lernspielen | **vorhanden** (Block D) | Fünf gerechnete Mechaniken neben den drei mit KI-Auswertung: Reihenfolge (Workflow Builder), Zuordnung (Agent Architect), Fehlersuche (Security Detective, Debugging Challenge), Entscheidung (Business Simulator), Prompt Repair. Ohne Modellaufruf, darum ohne laufende Kosten. Inhalte: nur Testspiele. |
-| 9 | Animationen (Modulabschluss, Level, XP, Auszeichnungen, Zeugnis) | fehlt | |
+| 9 | Animationen (Modulabschluss, Level, XP, Auszeichnungen, Zeugnis) | **vorhanden** (Block E) | Würdigung als Karte am Rand, ohne Wartezeit; Stufe und XP in der Seitenleiste; Auszeichnungen gerechnet, nicht verliehen. Abschaltbar in den Einstellungen, und aus, wenn das Gerät keine Bewegung will. Töne gibt es keine. |
 | 10 | AI Tool Directory | **vorhanden** (Block C) | Finder nach Zweck, Vergleich von bis zu drei, Partnerangebote als Werbung gekennzeichnet. Inhalte: nur Testeinträge. |
 | 11 | Workflow Library | **vorhanden** (Block C) | Abläufe mit Schritten und Prompts je Schritt. |
 | 12 | Ausfüllbare Arbeitsbücher mit PDF-Export | fehlt | PDF-Erzeugung als Baustein vorhanden. |

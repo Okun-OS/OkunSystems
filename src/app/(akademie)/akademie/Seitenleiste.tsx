@@ -72,10 +72,13 @@ export function Seitenleiste({
   gruppen,
   name,
   testhinweis,
+  stufe = null,
 }: {
   gruppen: Navgruppe[];
   name: string | null;
   testhinweis: boolean;
+  /** Stufe und Erfahrung — oder null, wenn XP gerade nicht gezeigt werden. */
+  stufe?: { nummer: number; name: string; xp: number; bis: number | null; anteil: number } | null;
 }) {
   const pfad = usePathname();
   const [offen, setOffen] = useState(false);
@@ -135,6 +138,29 @@ export function Seitenleiste({
 
   const fuss = (
     <div className="border-t border-[#111e30] px-4 py-4">
+      {stufe && (
+        <Link href="/akademie/koennen" onClick={() => setOffen(false)} className="group mb-3 block">
+          <span className="mb-1.5 flex items-baseline justify-between gap-2">
+            <span className="truncate text-[11.5px] text-[#c9d4e4] group-hover:text-[#f0f0f0]">
+              Stufe {stufe.nummer} · {stufe.name}
+            </span>
+            <span className="shrink-0 font-mono text-[10px] text-[#5b6b7f]">
+              {stufe.xp}
+              {stufe.bis !== null ? ` / ${stufe.bis}` : ""} XP
+            </span>
+          </span>
+          <span
+            className="block h-1 overflow-hidden rounded-full bg-[#12203a]"
+            role="progressbar"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={stufe.anteil}
+            aria-label="Fortschritt bis zur nächsten Stufe"
+          >
+            <span className="ak-fuellen block h-full rounded-full bg-[#00b8ff]" style={{ width: `${stufe.anteil}%` }} />
+          </span>
+        </Link>
+      )}
       {testhinweis && (
         <p className="mb-3 rounded-md border border-[#3d2a0a] bg-[#1a1208] px-2.5 py-1.5 text-[10.5px] leading-snug text-[#f59e0b]">
           Testinhalt — noch nicht die endgültigen Kursmaterialien.

@@ -77,6 +77,10 @@ export default async function AkademieVerwaltung() {
             , Übungen unter{" "}
             <Link href="/admin/akademie/uebungen" className="text-[#00b8ff] hover:underline">
               Übungen
+            </Link>
+            , der{" "}
+            <Link href="/admin/akademie/kompetenzen" className="text-[#00b8ff] hover:underline">
+              Kompetenzbaum
             </Link>{" "}
             und{" "}
             <Link href="/admin/akademie/pruefungen" className="text-[#00b8ff] hover:underline">

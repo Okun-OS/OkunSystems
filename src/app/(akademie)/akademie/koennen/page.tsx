@@ -1,20 +1,25 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { CheckCircle2, Circle, Trophy } from "lucide-react";
+import { CheckCircle2, Circle, Medal, Trophy } from "lucide-react";
 
 import { auth } from "@/auth";
 import { stufeVon, stufenFortschritt } from "@/lib/akademie/aufgaben";
+import { auszeichnungenVon, lageVon } from "@/lib/akademie/errungenschaften-dienst";
+import { baumstand, ordneAn } from "@/lib/akademie/kompetenzbaum";
 import { koennenstand } from "@/lib/akademie/uebung";
-import { istFreigegeben } from "@/lib/akademie/zugriff";
+import { istFreigegeben, meineBerechtigungen } from "@/lib/akademie/zugriff";
+
+import { Kompetenzbaum, type Baumknoten } from "./Kompetenzbaum";
 
 export const dynamic = "force-dynamic";
 
 /**
  * Was jemand kann.
  *
- * Eine Liste, kein Baum mit Ästen: Wer wissen will, wo er steht, liest
- * schneller von oben nach unten, als er ein Geflecht entziffert. Die
- * Gruppierung nach Kapiteln reicht als Ordnung.
+ * Oben der Kompetenzbaum — was aufeinander aufbaut und wo man steht. Darunter
+ * dieselben Übungen als Liste nach Kapiteln: Wer etwas Bestimmtes sucht,
+ * liest schneller von oben nach unten, als er ein Geflecht entziffert.
+ * Gibt es für einen Kurs keine Kompetenzen, bleibt die Liste allein.
  */
 export default async function KoennenSeite() {
   const session = await auth();
@@ -26,7 +31,43 @@ export default async function KoennenSeite() {
   }
   const mitXp = await istFreigegeben("aktivitaets_xp");
 
-  const stand = await koennenstand(user.id);
+  const [stand, lage, rechte] = await Promise.all([koennenstand(user.id), lageVon(user.id), meineBerechtigungen(user.id)]);
+  const auszeichnungen = auszeichnungenVon(lage);
+  const zurAufgabe = new Map(stand.aufgaben.map((a) => [a.id, a]));
+  // Je Kurs ein Baum — Kompetenzen verschiedener Kurse bauen nicht aufeinander auf.
+  const baeume = rechte
+    .map((r) => {
+      const knoten = lage.knoten.filter((k) => k.produktId === r.produktId);
+      const zustand = baumstand(knoten, lage.bestandeneIds);
+      const karten: Baumknoten[] = knoten.map((k) => {
+        const z = zustand.get(k.id);
+        return {
+          id: k.id,
+          titel: k.titel,
+          beschreibung: k.beschreibung,
+          zustand: z?.zustand ?? "offen",
+          bestanden: z?.bestanden ?? 0,
+          von: z?.von ?? 0,
+          wartetAuf: z?.wartetAuf ?? [],
+          aufgaben: k.aufgaben.map((id) => {
+            const a = zurAufgabe.get(id);
+            return {
+              id,
+              titel: a?.titel ?? "Übung",
+              bestanden: lage.bestandeneIds.has(id),
+              // Was zu einer Prüfung gehört, lässt sich hier nicht aufrufen.
+              href: !a || (a.reserviert && (a.spiel !== null || !a.lektionId))
+                ? null
+                : a.lektionId
+                  ? `/akademie/lektion/${a.lektionId}#uebung-${id}`
+                  : `/akademie/challenges/${id}`,
+            };
+          }),
+        };
+      });
+      return { produktName: r.produktName, karten, anordnung: ordneAn(knoten) };
+    })
+    .filter((b) => b.karten.length > 0);
   const stufe = stufeVon(stand.xp);
   const fortschritt = stufenFortschritt(stand.xp);
   const geschafft = stand.aufgaben.filter((a) => a.bestanden).length;
@@ -34,7 +75,7 @@ export default async function KoennenSeite() {
   const kapitel = [...new Set(stand.aufgaben.map((a) => a.kapitel ?? "Ohne Kapitel"))];
 
   return (
-    <div className="max-w-[720px] mx-auto">
+    <div className="max-w-[860px]">
       <div className="mb-10">
         <div className="flex items-center gap-2.5 mb-2">
           <Trophy size={18} className="text-[#00b8ff]" />
@@ -64,6 +105,48 @@ export default async function KoennenSeite() {
           </>
         )}
       </div>
+
+      {auszeichnungen.length > 0 && (
+        <section className="mb-10" aria-label="Auszeichnungen">
+          <h2 className="mb-3 flex items-center gap-2 text-sm font-semibold text-[#f0f0f0]">
+            <Medal size={15} className="text-[#00b8ff]" /> Auszeichnungen
+          </h2>
+          <ul className="grid gap-2 sm:grid-cols-2">
+            {auszeichnungen.map((a) => (
+              <li
+                key={a.schluessel}
+                className={`flex items-center gap-3 rounded-lg border px-4 py-3 ${
+                  a.erreicht ? "border-[#00b8ff]/35 bg-[#00b8ff]/[0.05]" : "border-[#1a2840] bg-[#0c1520]"
+                }`}
+              >
+                <Medal size={18} className={`shrink-0 ${a.erreicht ? "text-[#00b8ff]" : "text-[#3a4b63]"}`} aria-hidden />
+                <span className="min-w-0">
+                  <span className={`block text-sm ${a.erreicht ? "text-[#f0f0f0]" : "text-[#8a9bb0]"}`}>
+                    {a.titel}
+                    <span className="sr-only">{a.erreicht ? " — erreicht" : " — noch offen"}</span>
+                  </span>
+                  <span className="block text-[11.5px] text-[#5b6b7f]">{a.bedingung}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {baeume.map((b) => (
+        <section key={b.produktName} className="mb-10">
+          <h2 className="mb-1 text-sm font-semibold text-[#f0f0f0]">Kompetenzbaum</h2>
+          <p className="mb-4 text-xs text-[#5b6b7f]">
+            {b.produktName} · {b.karten.filter((k) => k.zustand === "gemeistert").length} von {b.karten.length} Kompetenzen
+            gemeistert
+          </p>
+          <Kompetenzbaum knoten={b.karten} anordnung={b.anordnung} />
+        </section>
+      ))}
+
+      {baeume.length > 0 && stand.aufgaben.length > 0 && (
+        <h2 className="mb-4 text-sm font-semibold text-[#f0f0f0]">Alle Übungen nach Kapitel</h2>
+      )}
 
       {stand.aufgaben.length === 0 ? (
         <div className="bg-[#0c1520] border border-[#1a2840] rounded-xl p-6">

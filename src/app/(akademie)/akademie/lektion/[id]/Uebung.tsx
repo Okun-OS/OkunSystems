@@ -133,7 +133,7 @@ export function Uebung({
       setWahl(null);
       // In der Prüfung zählt die Seite mit, wie viele Aufgaben offen sind —
       // die Zahl muss stimmen, sobald eine beantwortet ist.
-      if (laufId) router.refresh();
+      if (laufId || daten.bestanden) router.refresh();
     } catch {
       setFehler("Keine Verbindung. Ihr Text steht noch da.");
     } finally {

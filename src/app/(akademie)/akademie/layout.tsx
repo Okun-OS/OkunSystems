@@ -3,9 +3,14 @@ import { GraduationCap } from "lucide-react";
 
 import { auth } from "@/auth";
 import { db } from "@/lib/db";
+import { stufeVon, stufenFortschritt } from "@/lib/akademie/aufgaben";
+import { einstellungenVon } from "@/lib/akademie/einstellungen";
+import { wuerdigungen } from "@/lib/akademie/errungenschaften-dienst";
 import { navigationFuer } from "@/lib/akademie/navigation";
-import { meineBerechtigungen } from "@/lib/akademie/zugriff";
+import { istFreigegeben, meineBerechtigungen } from "@/lib/akademie/zugriff";
 
+import { Feier } from "./Feier";
+import { wuerdigungGezeigt } from "./feier-aktionen";
 import { Seitenleiste } from "./Seitenleiste";
 
 /**
@@ -58,24 +63,40 @@ export default async function AkademieLayout({ children }: { children: React.Rea
     );
   }
 
-  const [konto, rechte] = await Promise.all([
+  const [konto, rechte, einstellungen, stand, mitXp] = await Promise.all([
     db.user.findUnique({ where: { id: userId }, select: { name: true } }),
     meineBerechtigungen(userId),
+    einstellungenVon(userId),
+    wuerdigungen(userId),
+    istFreigegeben("aktivitaets_xp"),
   ]);
+  const stufe = stufeVon(stand.xp);
+  // Ohne XP gibt es auch keine Aufstiege zu würdigen.
+  const zuZeigen = mitXp ? stand.zeigen : stand.zeigen.filter((e) => e.art !== "stufe");
   const testhinweis =
     (await db.akademieProdukt.count({
       where: { id: { in: rechte.map((r) => r.produktId) }, istTest: true },
     })) > 0;
 
   return (
-    <div className="min-h-screen bg-[#080c14]">
-      <Seitenleiste gruppen={gruppen} name={konto?.name ?? null} testhinweis={testhinweis} />
+    <div className="min-h-screen bg-[#080c14]" data-bewegt={einstellungen.animationen ? "1" : "0"}>
+      <Seitenleiste
+        gruppen={gruppen}
+        name={konto?.name ?? null}
+        testhinweis={testhinweis}
+        stufe={
+          mitXp
+            ? { nummer: stufe.nummer, name: stufe.name, xp: stand.xp, bis: stufe.bis, anteil: stufenFortschritt(stand.xp) }
+            : null
+        }
+      />
       <div className="lg:pl-[248px] min-h-screen flex flex-col">
         <main className="flex-1 w-full max-w-[1120px] mx-auto px-5 sm:px-8 py-8 lg:py-10">
           {children}
         </main>
         {fuss}
       </div>
+      <Feier anstehend={zuZeigen} merken={stand.merken} gezeigt={wuerdigungGezeigt} />
     </div>
   );
 }

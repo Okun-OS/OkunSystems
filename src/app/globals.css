@@ -434,3 +434,76 @@ video::cue {
   font-family: var(--font-space-grotesk), system-ui, sans-serif;
   line-height: 1.5;
 }
+
+/* ── Academy: Bewegung ────────────────────────────────────────────────────
+   Alles hier läuft nur, wenn zwei Dinge stimmen: Das Gerät hat nichts gegen
+   Bewegung, und die Person hat sie in ihren Einstellungen nicht abgestellt
+   (data-bewegt am Rahmen der Academy). Ohne eines von beiden steht alles
+   sofort an seinem Platz — nichts fehlt, es bewegt sich nur nicht. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-bewegt="1"] .ak-auf {
+    animation: ak-auf 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  [data-bewegt="1"] .ak-zeichnen {
+    stroke-dasharray: 1;
+    animation: ak-zeichnen 0.9s ease-out both;
+  }
+  [data-bewegt="1"] .ak-knoten {
+    animation: ak-knoten 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  [data-bewegt="1"] .ak-glimmen {
+    animation: ak-glimmen 3.4s ease-in-out infinite;
+  }
+  [data-bewegt="1"] .ak-ablauf {
+    transform-origin: left;
+    animation: ak-ablauf linear both;
+  }
+  [data-bewegt="1"] .ak-fuellen {
+    transition: width 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+}
+@keyframes ak-auf {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes ak-zeichnen {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes ak-knoten {
+  from {
+    opacity: 0;
+    transform: scale(0.82);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes ak-glimmen {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+@keyframes ak-ablauf {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}

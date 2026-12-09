@@ -50,6 +50,8 @@ import {
 } from "../src/lib/akademie/bibliothek";
 import { alsWerkzeug } from "../src/lib/akademie/werkzeug";
 import { leseNachFeldern, zahl as feldZahl, zeilen as feldZeilen } from "../src/lib/akademie/felder";
+import { baumstand, ebenen, gueltigeKanten, leseVoraussetzungen, ordneAn, schliesstKreis, type Knoten } from "../src/lib/akademie/kompetenzbaum";
+import { HOECHSTENS_AUF_EINMAL, anstehend, auszeichnungen, errungenschaften, leseGefeiert, type Lage } from "../src/lib/akademie/errungenschaften";
 import {
   SPIELE,
   geheWeg,
@@ -2769,6 +2771,160 @@ test("die Musterlösung gibt es nach dem Bestehen oder nach drei Fehlversuchen �
   assert.equal(zeigtLoesung({ ...basis, bestanden: true }), true);
   assert.equal(zeigtLoesung({ ...basis, bestanden: true, schalterAn: false }), false);
   assert.equal(zeigtLoesung({ ...basis, bestanden: true, inPruefung: true }), false);
+});
+
+
+// ——— Academy: Kompetenzbaum ———
+
+const kn = (id: string, voraussetzungen: string[] = [], aufgaben: string[] = [`${id}-1`], position = 0): Knoten => ({
+  id,
+  titel: id.toUpperCase(),
+  voraussetzungen,
+  aufgaben,
+  position,
+});
+// a und b sind Wurzeln; c baut auf a, d auf a und b, e auf c und d.
+const BAUM = [kn("a", [], ["a1"], 0), kn("b", [], ["b1"], 1), kn("c", ["a"], ["c1", "c2"], 2), kn("d", ["a", "b"], ["d1"], 3), kn("e", ["c", "d"], ["e1"], 4)];
+
+test("die Ebene eines Knotens liegt eine unter seiner tiefsten Voraussetzung", () => {
+  const e = ebenen(BAUM);
+  assert.deepEqual([e.get("a"), e.get("b"), e.get("c"), e.get("d"), e.get("e")], [0, 0, 1, 1, 2]);
+  assert.deepEqual(leseVoraussetzungen('["a","a",3,"b"]'), ["a", "b"]);
+  assert.deepEqual(leseVoraussetzungen("kaputt"), []);
+});
+
+test("ein Kreis in den Voraussetzungen sperrt den Baum nicht", () => {
+  // x braucht y, y braucht x: Eine der beiden Kanten fällt weg, beide Knoten bleiben erreichbar.
+  const kreis = [kn("x", ["y"], ["x1"], 0), kn("y", ["x"], ["y1"], 1)];
+  const kanten = gueltigeKanten(kreis);
+  assert.equal((kanten.get("x") ?? []).length + (kanten.get("y") ?? []).length, 1);
+  assert.ok([...ebenen(kreis).values()].every((n) => Number.isFinite(n)));
+  // Verweise auf sich selbst und auf Unbekanntes zählen nicht.
+  assert.deepEqual(gueltigeKanten([kn("z", ["z", "gibtsnicht"])]).get("z"), []);
+});
+
+test("die Verwaltung erkennt eine Voraussetzung, die einen Kreis schlösse", () => {
+  // e baut über c auf a auf — a darf darum nicht auf e aufbauen.
+  assert.equal(schliesstKreis(BAUM, "a", ["e"]), true);
+  assert.equal(schliesstKreis(BAUM, "a", ["c"]), true);
+  assert.equal(schliesstKreis(BAUM, "a", ["a"]), true);
+  // b hängt nicht an a.
+  assert.equal(schliesstKreis(BAUM, "a", ["b"]), false);
+  assert.equal(schliesstKreis(BAUM, "e", ["a", "b"]), false);
+});
+
+test("gemeistert ist, wessen Übungen alle bestanden sind — der Rest wartet oder ist offen", () => {
+  const leer = baumstand(BAUM, new Set());
+  assert.equal(leer.get("a")?.zustand, "offen");
+  assert.equal(leer.get("c")?.zustand, "wartet");
+  assert.deepEqual(leer.get("d")?.wartetAuf, ["A", "B"]);
+
+  const mitte = baumstand(BAUM, new Set(["a1", "c1"]));
+  assert.equal(mitte.get("a")?.zustand, "gemeistert");
+  // c ist angefangen, aber nicht fertig.
+  assert.deepEqual([mitte.get("c")?.zustand, mitte.get("c")?.bestanden, mitte.get("c")?.von], ["in_arbeit", 1, 2]);
+  // d wartet nur noch auf b.
+  assert.deepEqual(mitte.get("d")?.wartetAuf, ["B"]);
+  // Wer vorgreift, ist trotzdem dabei: e hat eine bestandene Übung, obwohl c und d offen sind.
+  assert.equal(baumstand(BAUM, new Set(["e1"])).get("e")?.zustand, "gemeistert");
+  // Ein Knoten ohne Übungen ist nie gemeistert.
+  assert.equal(baumstand([kn("leer", [], [])], new Set()).get("leer")?.zustand, "offen");
+});
+
+test("die Anordnung stellt jede Ebene in eine Reihe und jede Kante zwischen zwei Plätze", () => {
+  const a = ordneAn(BAUM);
+  const y = new Map(a.plaetze.map((p) => [p.id, p.y]));
+  assert.equal(y.get("a"), y.get("b"));
+  assert.equal(y.get("c"), y.get("d"));
+  assert.ok((y.get("e") as number) > (y.get("c") as number) && (y.get("c") as number) > (y.get("a") as number));
+  // Kein Platz liegt außerhalb der Fläche, keine zwei liegen aufeinander.
+  assert.ok(a.plaetze.every((p) => p.x > 0 && p.x < a.breite && p.y > 0 && p.y < a.hoehe));
+  assert.equal(new Set(a.plaetze.map((p) => `${p.x}:${p.y}`)).size, 5);
+  assert.equal(a.kanten.length, 5);
+  // Ein leerer Baum ist eine leere Fläche, kein Fehler.
+  assert.deepEqual(ordneAn([]).plaetze, []);
+});
+
+// ——— Academy: Würdigungen ———
+
+const LAGE: Lage = {
+  xp: 0,
+  bestanden: 0,
+  gespielteMechaniken: [],
+  mechaniken: ["reihenfolge", "zuordnung", "fehlersuche"],
+  module: [{ id: "m1", titel: "Modul 1", lektionen: 2, abgeschlossen: 1 }, { id: "m2", titel: "Leeres Modul", lektionen: 0, abgeschlossen: 0 }],
+  kompetenzen: [{ id: "k1", titel: "Aufträge", gemeistert: false }, { id: "k2", titel: "Vertrauliches", gemeistert: false }],
+  zeugnisse: [],
+};
+
+test("erreicht ist, was sich aus der Lage ergibt — und nichts darüber hinaus", () => {
+  assert.deepEqual(errungenschaften(LAGE), []);
+  const weiter: Lage = {
+    ...LAGE,
+    xp: 160,
+    bestanden: 3,
+    gespielteMechaniken: ["reihenfolge", "zuordnung", "fehlersuche"],
+    module: [{ id: "m1", titel: "Modul 1", lektionen: 2, abgeschlossen: 2 }, { id: "m2", titel: "Leeres Modul", lektionen: 0, abgeschlossen: 0 }],
+    kompetenzen: [{ id: "k1", titel: "Aufträge", gemeistert: true }, { id: "k2", titel: "Vertrauliches", gemeistert: false }],
+    zeugnisse: [{ nummer: "OKA-1", titel: "KI-Masterclass" }],
+  };
+  const schluessel = errungenschaften(weiter).map((e) => e.schluessel);
+  // 160 XP heißt Stufe 3: gewürdigt werden die Aufstiege auf 2 und 3, nicht die erste Stufe.
+  assert.deepEqual(schluessel.filter((s) => s.startsWith("stufe:")), ["stufe:2", "stufe:3"]);
+  // Ein Modul ohne Lektionen ist nicht „abgeschlossen".
+  assert.deepEqual(schluessel.filter((s) => s.startsWith("modul:")), ["modul:m1"]);
+  assert.ok(schluessel.includes("kompetenz:k1") && !schluessel.includes("kompetenz:k2"));
+  assert.ok(schluessel.includes("auszeichnung:erste-uebung") && schluessel.includes("auszeichnung:alle-mechaniken"));
+  assert.ok(!schluessel.includes("auszeichnung:zehn-uebungen") && !schluessel.includes("auszeichnung:alle-kompetenzen"));
+  assert.ok(schluessel.includes("zeugnis:OKA-1"));
+});
+
+test("eine Auszeichnung gibt es nur, wo sie sich verdienen lässt", () => {
+  // Bei nur zwei Spielarten gibt es „Vielseitig" nicht — sie wäre geschenkt.
+  const wenige = auszeichnungen({ ...LAGE, mechaniken: ["reihenfolge", "zuordnung"], kompetenzen: [] });
+  assert.deepEqual(wenige.map((a) => a.schluessel), ["auszeichnung:erste-uebung", "auszeichnung:zehn-uebungen"]);
+  assert.ok(auszeichnungen(LAGE).some((a) => a.schluessel === "auszeichnung:alle-mechaniken" && !a.erreicht));
+});
+
+test("beim ersten Abgleich wird nichts gezeigt, danach nur das Neue", () => {
+  const alle = errungenschaften({ ...LAGE, xp: 60, bestanden: 1 });
+  // Wer schon etwas erreicht hat, wenn die Funktion zum ersten Mal läuft, wird nicht mit Meldungen begrüßt.
+  const erst = anstehend(alle, null);
+  assert.deepEqual(erst.zeigen, []);
+  assert.deepEqual(erst.merken, alle.map((e) => e.schluessel));
+  // Danach: nichts Neues, nichts zu tun.
+  assert.deepEqual(anstehend(alle, erst.merken), { zeigen: [], merken: null });
+  // Ein Aufstieg kommt dazu.
+  const mehr = errungenschaften({ ...LAGE, xp: 160, bestanden: 1 });
+  const dann = anstehend(mehr, erst.merken);
+  assert.deepEqual(dann.zeigen.map((e) => e.schluessel), ["stufe:3"]);
+  assert.ok(dann.merken?.includes("stufe:3") && dann.merken?.includes("stufe:2"));
+  // Wer beim ersten Abgleich noch nichts erreicht hat, bekommt eine leere Liste zu merken —
+  // und beim ersten Erfolg danach die Würdigung.
+  assert.deepEqual(anstehend([], null), { zeigen: [], merken: [] });
+  assert.deepEqual(anstehend(alle, []).zeigen.map((e) => e.schluessel), alle.map((e) => e.schluessel));
+  assert.equal(leseGefeiert(null), null);
+  assert.deepEqual(leseGefeiert("[]"), []);
+  assert.deepEqual(leseGefeiert('["a",1]'), ["a"]);
+  assert.deepEqual(leseGefeiert("kaputt"), []);
+});
+
+test("steht vieles auf einmal an, geht nur das Wichtigste auf — der Rest gilt als gezeigt", () => {
+  const viel = errungenschaften({
+    ...LAGE,
+    xp: 400,
+    bestanden: 12,
+    module: [{ id: "m1", titel: "Modul 1", lektionen: 1, abgeschlossen: 1 }],
+    kompetenzen: [{ id: "k1", titel: "A", gemeistert: true }, { id: "k2", titel: "B", gemeistert: true }],
+    zeugnisse: [{ nummer: "OKA-1", titel: "Kurs" }],
+  });
+  assert.ok(viel.length > HOECHSTENS_AUF_EINMAL);
+  const { zeigen, merken } = anstehend(viel, []);
+  assert.equal(zeigen.length, HOECHSTENS_AUF_EINMAL);
+  assert.equal(zeigen[0].art, "zeugnis");
+  assert.ok(zeigen.slice(1).every((e) => e.art === "stufe"));
+  // Gemerkt wird alles — sonst käme der Rest beim nächsten Seitenwechsel nach.
+  assert.equal(merken?.length, viel.length);
 });
 
 console.log(`\n${passed} Tests bestanden.\n`);

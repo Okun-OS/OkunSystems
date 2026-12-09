@@ -58,11 +58,29 @@ export default async function LaufSeite({ params }: { params: Promise<{ laufId: 
 
   if (lauf.beendetAm) {
     return (
-      <div className="max-w-[560px] mx-auto bg-[#0c1520] border border-[#1a2840] rounded-xl p-8 text-center">
-        <Award
-          size={24}
-          className={`mx-auto mb-4 ${lauf.bestanden ? "text-[#4ade80]" : "text-[#5b6b7f]"}`}
-        />
+      <div className="ak-auf max-w-[560px] mx-auto bg-[#0c1520] border border-[#1a2840] rounded-xl p-8 text-center">
+        {lauf.bestanden ? (
+          <div className="relative mx-auto mb-5 h-20 w-20">
+            <span className="ak-glimmen absolute inset-2 rounded-full bg-[#4ade80]/20 blur-lg" aria-hidden />
+            <svg viewBox="0 0 80 80" className="absolute inset-0 -rotate-90" aria-hidden>
+              <circle cx="40" cy="40" r="36" fill="none" stroke="#12203a" strokeWidth="2" />
+              <circle
+                cx="40"
+                cy="40"
+                r="36"
+                fill="none"
+                stroke="#4ade80"
+                strokeWidth="2"
+                strokeLinecap="round"
+                pathLength={1}
+                className="ak-zeichnen"
+              />
+            </svg>
+            <Award size={30} className="absolute inset-0 m-auto text-[#4ade80]" aria-hidden />
+          </div>
+        ) : (
+          <Award size={24} className="mx-auto mb-4 text-[#5b6b7f]" aria-hidden />
+        )}
         <h1 className="text-xl font-bold text-[#f0f0f0] mb-2">
           {lauf.bestanden ? "Bestanden" : "Diesmal nicht"}
         </h1>

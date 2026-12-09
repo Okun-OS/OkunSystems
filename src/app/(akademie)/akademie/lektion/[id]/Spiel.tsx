@@ -627,7 +627,9 @@ export function Spiel({
         verlauf: daten.verlauf ?? [],
       });
       if (daten.loesung) setLoesung(daten.loesung);
-      if (laufId) router.refresh();
+      // In der Prüfung zählt die Seite mit; beim Üben stimmen danach Stufe
+      // und Erfahrung in der Leiste, und was erreicht wurde, wird gewürdigt.
+      if (laufId || daten.bestanden) router.refresh();
     } catch {
       setFehler("Keine Verbindung. Ihre Antwort steht noch da.");
     } finally {
