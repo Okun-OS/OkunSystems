@@ -71,6 +71,7 @@ import {
   escapeHtml,
 } from "../src/lib/documents/template-engine";
 import { renderPlaceholders } from "../src/lib/closing/scripts";
+import { pruefeAlle, pruefeErklaerung } from "../src/lib/closing/erklaerungen";
 import {
   normalizeStatus,
   canTransition,
@@ -1996,6 +1997,59 @@ test("eine Zeugnisnummer lässt sich vorlesen", () => {
     // Keine Zeichen, die sich verwechseln lassen.
     assert.doesNotMatch(n.slice(10), /[IO01]/);
   }
+});
+
+
+// ——— Einwilligungen: Wortlaute, die der Kunde liest ———
+
+test("ein sauberer Wortlaut gibt keinen Befund", () => {
+  assert.deepEqual(
+    pruefeErklaerung({
+      title: "Auftragsverarbeitung",
+      checkboxText:
+        "Ich habe die Vereinbarung zur Auftragsverarbeitung gelesen und stimme ihr zu.",
+    }),
+    []
+  );
+});
+
+test("Tastaturproben fallen auf", () => {
+  // Genau der Fall aus dem Betrieb: eine Erklärung namens „sss".
+  const b = pruefeErklaerung({ title: "sss", checkboxText: "sss" });
+  assert.ok(b.some((x) => x.art === "platzhalter"));
+  assert.ok(b.length >= 2);
+  assert.ok(pruefeErklaerung({ title: "Test", checkboxText: "asdf" }).length > 0);
+});
+
+test("interne Notizen im Kundentext fallen auf", () => {
+  const b = pruefeErklaerung({
+    title: "Aufzeichnung",
+    checkboxText:
+      "UI-Hinweis: hier noch den Text von Frau Meier einsetzen. Ich willige in die Aufzeichnung ein.",
+  });
+  assert.ok(b.some((x) => x.art === "notiz"));
+});
+
+test("eine Überschrift im Bestätigungsfeld fällt auf", () => {
+  const b = pruefeErklaerung({
+    title: "Datenschutz",
+    checkboxText: "Datenschutzerklärung und Hinweise zur Verarbeitung personenbezogener Daten",
+  });
+  assert.ok(b.some((x) => x.art === "keine_erklaerung"));
+});
+
+test("ein sehr kurzer Wortlaut wird angemerkt", () => {
+  const b = pruefeErklaerung({ title: "Vertrag", checkboxText: "Ich stimme zu." });
+  assert.ok(b.some((x) => x.art === "zu_kurz"));
+});
+
+test("die Übersicht nennt nur die auffälligen", () => {
+  const treffer = pruefeAlle([
+    { id: "a", title: "Auftragsverarbeitung", checkboxText: "Ich habe die Vereinbarung gelesen und stimme ihr zu." },
+    { id: "b", title: "sss", checkboxText: "sss" },
+  ]);
+  assert.equal(treffer.size, 1);
+  assert.ok(treffer.has("b"));
 });
 
 console.log(`\n${passed} Tests bestanden.\n`);
