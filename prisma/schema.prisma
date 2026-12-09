@@ -63,6 +63,8 @@ model User {
   akademieEinstufungen  AkademieEinstufung[]
   akademieTutorfragen   AkademieTutorFrage[]
   akademieKarten        AkademieKarte[]
+  akademieMedienabrufe  AkademieMedienabruf[]
+  akademieDownloads     AkademieDownload[]
   akademieAbrufe        AkademieAbruf[]
   akademieEinstellung   AkademieEinstellung?
   akademiePruefungslaeufe AkademiePruefungslauf[]
@@ -2858,6 +2860,9 @@ model AkademieEinstellung {
   neuigkeitenGesehenAm DateTime?
   /// Wann die letzte Lernerinnerung hinausging — damit es bei einer je Woche bleibt.
   erinnertAm DateTime?
+  /// Darf, wer den Sitz gekauft hat, den Lernfortschritt sehen? Nur mit
+  /// ausdruecklicher Zustimmung dessen, der lernt.
+  fortschrittTeilen Boolean @default(false)
   /// Was schon gewuerdigt wurde — Stufen, Module, Auszeichnungen — als
   /// JSON-Liste von Schluesseln. Null heisst: noch nie abgeglichen.
   gefeiert String?
@@ -3206,4 +3211,61 @@ model AkademieKarte {
 
   @@unique([userId, eintragId])
   @@index([userId, faelligAm])
+}
+
+/// Fehlgeschlagene Anmeldungen, fuer die Drosselung.
+///
+/// Weder die Adresse noch die IP stehen hier im Klartext — nur Pruefsummen,
+/// die sich vergleichen, aber nicht zuruecklesen lassen. Zeilen leben einen
+/// Tag und verschwinden nach einer gelungenen Anmeldung.
+model Anmeldeversuch {
+  id        String   @id @default(cuid())
+  kontoHash String
+  netzHash  String
+  createdAt DateTime @default(now())
+
+  @@index([kontoHash, netzHash, createdAt])
+  @@index([createdAt])
+}
+
+/// Wie viel von einem Video an einem Tag an ein Konto ausgeliefert wurde.
+///
+/// Dient zwei Dingen: einer Obergrenze je Tag, damit niemand ein Video
+/// beliebig oft durch den Server zieht, und einem Hinweis fuer die
+/// Verwaltung, wenn jemand auffaellig viel laedt.
+model AkademieMedienabruf {
+  id        String @id @default(cuid())
+  userId    String
+  user      User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lektionId String
+  /// Der Tag als Text, JJJJ-MM-TT.
+  tag       String
+
+  abrufe  Int    @default(0)
+  /// Ausgelieferte Bytes. Nur gezaehlt, wenn das Video ueber den Server laeuft.
+  bytes   BigInt @default(0)
+  /// Die Groesse der Datei, wie der Speicher sie nennt.
+  groesse BigInt?
+
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, lektionId, tag])
+  @@index([tag])
+}
+
+/// Wer wann welches Material heruntergeladen hat.
+///
+/// Fuer die Tagesgrenze — und damit sich nachvollziehen laesst, wessen
+/// Exemplar es war, wenn eine Unterlage an anderer Stelle auftaucht.
+model AkademieDownload {
+  id         String @id @default(cuid())
+  userId     String
+  user       User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  materialId String
+  /// Traegt das Exemplar den Namen dessen, der es geladen hat?
+  personalisiert Boolean  @default(false)
+  createdAt      DateTime @default(now())
+
+  @@index([userId, createdAt])
+  @@index([materialId, createdAt])
 }

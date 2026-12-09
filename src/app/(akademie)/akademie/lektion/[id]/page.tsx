@@ -5,7 +5,6 @@ import { ArrowLeft, ArrowRight, Bot, CheckCircle2, FileText } from "lucide-react
 import { Dokument } from "@/components/akademie/dokument";
 import { Textinhalt } from "@/components/akademie/textinhalt";
 import { db } from "@/lib/db";
-import { getPresignedReadUrl } from "@/lib/storage";
 import { ladeUmgebung } from "@/lib/akademie/lektionsdaten";
 import { aufgabenZurLektion, eigenerKontext } from "@/lib/akademie/uebung";
 import { wache } from "@/lib/akademie/wache";
@@ -76,14 +75,10 @@ export default async function LektionSeite({
 
   const art = lektion.contentType === "pdf" ? "pdf" : lektion.contentType === "text" ? "text" : "video";
 
-  // Die Videoadresse ist kurzlebig und wird je Aufruf neu gezeichnet: Ein
-  // weitergegebener Link ist nach einer Stunde wertlos.
+  // Die Seite kennt nur die eigene Adresse des Videos. Was dahinter liegt,
+  // gibt es erst nach einer Prüfung bei jedem Abruf — siehe /api/akademie/video.
   const video =
-    art === "video"
-      ? lektion.r2Key
-        ? await getPresignedReadUrl(lektion.r2Key, 3600)
-        : lektion.externalUrl
-      : null;
+    art === "video" ? (lektion.r2Key ? `/api/akademie/video/${id}` : lektion.externalUrl) : null;
 
   const reihe = lektion.chapter.lessons;
   const stelle = reihe.findIndex((l) => l.id === id);

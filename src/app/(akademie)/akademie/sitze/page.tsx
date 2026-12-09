@@ -4,6 +4,7 @@ import { UserPlus, Users } from "lucide-react";
 
 import { auth } from "@/auth";
 import { sitzstand } from "@/lib/akademie/sitze";
+import { istFreigegeben } from "@/lib/akademie/zugriff";
 
 import { gibSitz, holeSitzZurueck } from "../aktionen";
 
@@ -26,7 +27,8 @@ export default async function SitzeSeite({
   if (!user?.id) redirect("/login?ziel=/akademie/sitze");
 
   const { fehler, vergeben } = await searchParams;
-  const staende = await sitzstand(user.id);
+  const mitFortschritt = await istFreigegeben("team_fortschritt");
+  const staende = await sitzstand(user.id, { mitFortschritt });
 
   if (staende.length === 0) {
     return (
@@ -54,6 +56,8 @@ export default async function SitzeSeite({
         <h1 className="text-2xl font-bold text-[#f0f0f0]">Sitze</h1>
         <p className="text-[#888] text-sm mt-1.5">
           Jede Person bekommt einen eigenen Zugang mit eigenem Fortschritt.
+          {mitFortschritt &&
+            " Wie weit jemand ist, sehen Sie nur, wenn die Person es in ihren Einstellungen freigibt — und dann nur Lektionen, letztes Lernen und die bestandene Prüfung."}
         </p>
       </div>
 
@@ -89,6 +93,18 @@ export default async function SitzeSeite({
                     <p className="text-[11px] text-[#5b6b7f] truncate">
                       {v.email} · seit {v.seit.toLocaleDateString("de-DE")}
                     </p>
+                    {mitFortschritt &&
+                      (v.fortschritt ? (
+                        <p className="mt-1 text-[11px] text-[#8a9bb0]">
+                          {v.fortschritt.fertig} von {v.fortschritt.gesamt} Lektionen
+                          {v.fortschritt.zuletzt
+                            ? ` · zuletzt am ${v.fortschritt.zuletzt.toLocaleDateString("de-DE")}`
+                            : " · noch nicht begonnen"}
+                          {v.fortschritt.bestanden ? " · Prüfung bestanden" : ""}
+                        </p>
+                      ) : (
+                        <p className="mt-1 text-[11px] text-[#5b6b7f]">Fortschritt nicht freigegeben</p>
+                      ))}
                   </div>
                   <form action={holeSitzZurueck}>
                     <input type="hidden" name="berechtigungId" value={v.berechtigungId} />

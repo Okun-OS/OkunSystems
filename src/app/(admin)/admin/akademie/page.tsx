@@ -405,6 +405,7 @@ export default async function AkademieVerwaltung() {
                   <p className="text-xs text-[#c9d4e4] truncate">{v.name ?? v.email}</p>
                   <p className="text-[11px] text-[#5b6b7f]">
                     {v.geraeteGesehen} Geräte · {v.orte} Netze · {v.wechsel} Wechsel
+                    {v.vielGeladen > 0 ? ` · an ${v.vielGeladen} ${v.vielGeladen === 1 ? "Tag" : "Tagen"} ein Video auffällig oft geladen` : ""}
                   </p>
                 </div>
                 <div className="flex items-center gap-3 shrink-0">

@@ -3,9 +3,11 @@ import { db } from "@/lib/db";
 export type Einstellungen = {
   animationen: boolean;
   erinnerungen: boolean;
+  /** Der Käufer des Sitzes darf den Lernfortschritt sehen. */
+  fortschrittTeilen: boolean;
 };
 
-const STANDARD: Einstellungen = { animationen: true, erinnerungen: false };
+const STANDARD: Einstellungen = { animationen: true, erinnerungen: false, fortschrittTeilen: false };
 
 /**
  * Die persönlichen Einstellungen.
@@ -16,7 +18,7 @@ const STANDARD: Einstellungen = { animationen: true, erinnerungen: false };
 export async function einstellungenVon(userId: string): Promise<Einstellungen> {
   const zeile = await db.akademieEinstellung.findUnique({ where: { userId } });
   return zeile
-    ? { animationen: zeile.animationen, erinnerungen: zeile.erinnerungen }
+    ? { animationen: zeile.animationen, erinnerungen: zeile.erinnerungen, fortschrittTeilen: zeile.fortschrittTeilen }
     : STANDARD;
 }
 

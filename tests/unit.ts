@@ -57,6 +57,11 @@ import { baumstand, ebenen, gueltigeKanten, leseVoraussetzungen, ordneAn, schlie
 import { HOECHSTENS_AUF_EINMAL, anstehend, auszeichnungen, errungenschaften, leseGefeiert, type Lage } from "../src/lib/akademie/errungenschaften";
 import { alsAnteil, bereinigeEinstufung, inWochen, lernpfad, profil as kompetenzprofil } from "../src/lib/akademie/profil";
 import { ausschnitt, enthaeltAlle, fundstelle, hebeHervor, ordne, varianten, zerlegeAnfrage } from "../src/lib/akademie/suche";
+import { AUFFAELLIG_AB_FACH, AUFFAELLIG_MINDESTENS, LADEN_MAX_FACH, LADEN_MINDESTENS, auffaelligGeladen, bereich, groesseAus, gueltigkeitSekunden, ladegrenzeErreicht, ladungen, tagVon } from "../src/lib/akademie/medien";
+import { Ueberlastet, nochFrei, schlange, vergissDrossel } from "../src/lib/akademie/drossel";
+import { personalisiere, stempeltext } from "../src/lib/akademie/exemplar";
+import { PDFDocument } from "pdf-lib";
+import { FEHLVERSUCHE_MAX, FENSTER_MS, gesperrtBis, kontoSchluessel, netzSchluessel, wartezeit } from "../src/lib/anmeldung";
 import { ERINNERUNG_BIS_TAGE, NEU_JE_TAG, PAUSEN, SITZUNG_MAX, naechsterStand, sitzung, sollErinnern, verteilung, type Kandidat, type Stand } from "../src/lib/akademie/wiederholung";
 import { baueTutoranfrage, bewertePassage, fragewoerter, genannteQuellen, leseQuellen, quellenFuer, stuecke, waehlePassagen, type Passage } from "../src/lib/akademie/tutor";
 import {
@@ -237,6 +242,21 @@ import {
 } from "../src/lib/onboarding/checkliste";
 
 let passed = 0;
+/** Tests, die auf etwas warten müssen. Sie laufen am Ende, der Reihe nach. */
+const wartende: (() => Promise<void>)[] = [];
+function testAsync(name: string, fn: () => Promise<void>) {
+  wartende.push(async () => {
+    try {
+      await fn();
+      passed++;
+      console.log(`  ✓ ${name}`);
+    } catch (err) {
+      console.error(`  ✗ ${name}`);
+      console.error(err);
+      process.exitCode = 1;
+    }
+  });
+}
 function test(name: string, fn: () => void) {
   try {
     fn();
@@ -3387,4 +3407,188 @@ test("eine Lernkarte braucht Frage und Antwort", () => {
   assert.deepEqual(fehltZurVeroeffentlichung("karte", { ...frage, kurz: "Der Auftrag an das Modell." }, leseDaten("karte", {})), []);
 });
 
-console.log(`\n${passed} Tests bestanden.\n`);
+// ——— Anmeldung ———
+
+const vorMin = (min: number) => new Date(HEUTE.getTime() - min * 60_000);
+
+test("nach fünf Fehlversuchen in einer Viertelstunde ist gesperrt", () => {
+  assert.equal(gesperrtBis([], HEUTE), null);
+  assert.equal(gesperrtBis([vorMin(1), vorMin(2), vorMin(3), vorMin(4)], HEUTE), null);
+  // Der fünfte sperrt — bis der älteste aus dem Fenster fällt.
+  const bis = gesperrtBis([vorMin(1), vorMin(2), vorMin(3), vorMin(4), vorMin(10)], HEUTE);
+  assert.deepEqual(bis, new Date(vorMin(10).getTime() + FENSTER_MS));
+  assert.equal(wartezeit(bis as Date, HEUTE), "in 5 Minuten");
+  // Was länger als eine Viertelstunde her ist, zählt nicht mehr.
+  assert.equal(gesperrtBis([vorMin(1), vorMin(2), vorMin(3), vorMin(4), vorMin(16)], HEUTE), null);
+  // Bei mehr als fünf endet die Sperre erst, wenn nur noch vier im Fenster liegen.
+  const viele = gesperrtBis([vorMin(1), vorMin(2), vorMin(3), vorMin(4), vorMin(5), vorMin(12), vorMin(14)], HEUTE);
+  assert.deepEqual(viele, new Date(vorMin(5).getTime() + FENSTER_MS));
+  assert.equal(FEHLVERSUCHE_MAX, 5);
+});
+
+test("die Wartezeit wird aufgerundet und heißt nie null Minuten", () => {
+  assert.equal(wartezeit(new Date(HEUTE.getTime() + 10_000), HEUTE), "in einer Minute");
+  assert.equal(wartezeit(new Date(HEUTE.getTime() + 61_000), HEUTE), "in 2 Minuten");
+  assert.equal(wartezeit(new Date(HEUTE.getTime() - 5_000), HEUTE), "in einer Minute");
+});
+
+test("die Drosselung kennt das Konto ohne Groß- und Kleinschreibung und das Netz vom Eingang", () => {
+  assert.equal(kontoSchluessel(" Max@Firma.de "), kontoSchluessel("max@firma.de"));
+  assert.notEqual(kontoSchluessel("max@firma.de"), kontoSchluessel("moritz@firma.de"));
+  // Im Schlüssel steht weder die Adresse noch die IP.
+  assert.ok(!kontoSchluessel("max@firma.de").includes("max"));
+  const kopf = (h: Record<string, string>) => ({ get: (n: string) => h[n] ?? null });
+  // x-real-ip geht vor.
+  assert.equal(netzSchluessel(kopf({ "x-real-ip": "203.0.113.7", "x-forwarded-for": "198.51.100.1" })), netzSchluessel(kopf({ "x-real-ip": "203.0.113.7" })));
+  // Aus der Kette zählt das letzte Glied: Das erste kann der Besucher erfinden.
+  assert.equal(netzSchluessel(kopf({ "x-forwarded-for": "1.1.1.1, 203.0.113.7" })), netzSchluessel(kopf({ "x-forwarded-for": "9.9.9.9, 203.0.113.7" })));
+  assert.notEqual(netzSchluessel(kopf({ "x-forwarded-for": "203.0.113.7" })), netzSchluessel(kopf({ "x-forwarded-for": "203.0.113.8" })));
+  assert.equal(netzSchluessel(kopf({})), netzSchluessel(kopf({ "x-forwarded-for": " " })));
+});
+
+// ——— Videoauslieferung ———
+
+test("wer ein Video auffällig oft lädt, steht in der Verdachtsliste", () => {
+  const ruhig = { ipPraefixe: ["84.1"], geraeteGesehen: 1, wechsel: 0, abgewieseneWiedergaben: 0 };
+  assert.equal(teilungsverdacht(ruhig), 0);
+  assert.equal(teilungsverdacht({ ...ruhig, vielGeladen: 1 }), 15);
+  // Gedeckelt: Auch zehn solche Tage allein machen niemanden zum sicheren Fall.
+  assert.equal(teilungsverdacht({ ...ruhig, vielGeladen: 10 }), 30);
+});
+
+test("an den Speicher geht nur eine Bereichsangabe, wie ein Browser sie schickt", () => {
+  assert.equal(bereich("bytes=0-"), "bytes=0-");
+  assert.equal(bereich(" bytes=100-199 "), "bytes=100-199");
+  assert.equal(bereich("bytes=-500"), "bytes=-500");
+  // Mehrere Bereiche, andere Einheiten, Unsinn: lieber die ganze Datei als eine Überraschung.
+  assert.equal(bereich("bytes=0-1, 5-9"), null);
+  assert.equal(bereich("items=0-5"), null);
+  assert.equal(bereich("bytes=abc"), null);
+  assert.equal(bereich(null), null);
+});
+
+test("die Größe der Datei steht hinter dem Schrägstrich", () => {
+  assert.equal(groesseAus("bytes 0-99/1234", 100), BigInt(1234));
+  assert.equal(groesseAus("bytes 500-999/5000000000", 500), BigInt(5000000000));
+  // Ohne Ausschnitt ist die Länge die Größe.
+  assert.equal(groesseAus(null, 4321), BigInt(4321));
+  // Ein Speicher, der die Größe verschweigt („/*"), nennt keine.
+  assert.equal(groesseAus("bytes 0-99/*", 100), null);
+  assert.equal(groesseAus(null, null), null);
+});
+
+test("ein Video lässt sich an einem Tag nicht beliebig oft laden", () => {
+  const GB = BigInt(1024 * 1024 * 1024);
+  const g = GB * BigInt(2);
+  assert.equal(ladegrenzeErreicht(g * BigInt(LADEN_MAX_FACH) - BigInt(1), g), false);
+  assert.equal(ladegrenzeErreicht(g * BigInt(LADEN_MAX_FACH), g), true);
+  // Ein kurzer Clip: Das Zehnfache wäre mit ein paar Sprüngen erreicht — darunter greift nichts.
+  const clip = BigInt(19 * 1024 * 1024);
+  assert.equal(ladegrenzeErreicht(clip * BigInt(20), clip), false);
+  assert.equal(ladegrenzeErreicht(LADEN_MINDESTENS, clip), true);
+  // Ohne bekannte Größe gibt es keine Grenze — sonst träfe sie jeden.
+  assert.equal(ladegrenzeErreicht(GB * BigInt(1000), null), false);
+  assert.equal(ladungen(g * BigInt(5) / BigInt(2), g), 2.5);
+  assert.equal(ladungen(BigInt(2500), null), 0);
+  // Auffällig ist deutlich weniger, als gesperrt wird: erst hinsehen, dann handeln.
+  assert.ok(AUFFAELLIG_AB_FACH < LADEN_MAX_FACH && AUFFAELLIG_MINDESTENS < LADEN_MINDESTENS);
+  assert.equal(auffaelligGeladen(g * BigInt(3), g), true);
+  assert.equal(auffaelligGeladen(g * BigInt(2), g), false);
+  assert.equal(auffaelligGeladen(clip * BigInt(5), clip), false);
+});
+
+test("eine signierte Adresse gilt so lange, wie die Lektion mit Pausen dauert", () => {
+  // Kurze Lektion: mindestens eine halbe Stunde.
+  assert.equal(gueltigkeitSekunden(5), 30 * 60);
+  // 40 Minuten Video: doppelt so lang plus eine Viertelstunde.
+  assert.equal(gueltigkeitSekunden(40), 95 * 60);
+  // Nie länger als drei Stunden, und ohne Angabe wie bei 20 Minuten.
+  assert.equal(gueltigkeitSekunden(600), 180 * 60);
+  assert.equal(gueltigkeitSekunden(null), 55 * 60);
+  assert.equal(tagVon(new Date("2026-12-09T23:59:59Z")), "2026-12-09");
+});
+
+// ——— Bremsen und Exemplare ———
+
+test("eine Bremse lässt nur so viele Vorgänge im Fenster zu, wie erlaubt sind", () => {
+  vergissDrossel();
+  const t = 1_000_000;
+  assert.equal(nochFrei("a", 2, 1000, t), true);
+  assert.equal(nochFrei("a", 2, 1000, t + 10), true);
+  assert.equal(nochFrei("a", 2, 1000, t + 20), false);
+  // Ein anderer Schlüssel hat sein eigenes Fenster.
+  assert.equal(nochFrei("b", 2, 1000, t + 20), true);
+  // Ist der erste Vorgang aus dem Fenster gefallen, ist wieder einer frei.
+  assert.equal(nochFrei("a", 2, 1000, t + 1001), true);
+  assert.equal(nochFrei("a", 2, 1000, t + 1002), false);
+  // Ein abgewiesener Vorgang zählt nicht mit — sonst sperrte sich aus, wer es weiter versucht.
+  for (let i = 0; i < 50; i++) nochFrei("a", 2, 1000, t + 1003 + i);
+  assert.equal(nochFrei("a", 2, 1000, t + 2012), true);
+});
+
+test("die Zeile im persönlichen Exemplar nennt Namen, Adresse und Tag", () => {
+  const zeile = stempeltext({ name: "Jörg Müßig", email: "joerg@example.com", datum: new Date("2026-12-09T10:00:00") });
+  assert.equal(zeile, "Persönliches Exemplar für Jörg Müßig (joerg@example.com) · 09.12.2026 · OKUN Academy · Weitergabe nicht gestattet");
+  // Ohne Namen steht die Adresse allein.
+  assert.ok(stempeltext({ name: " ", email: "a@example.com", datum: new Date() }).includes("für a@example.com ·"));
+  // Was die eingebaute Schrift nicht kennt, wird ersetzt statt den Download zu sprengen.
+  const fremd = stempeltext({ name: "Łukasz 张 😀", email: "l@example.com", datum: new Date() });
+  assert.ok(fremd.includes("?ukasz ? ?"));
+  assert.ok(Array.from(fremd).every((z) => (z.codePointAt(0) as number) <= 0xff));
+  // Ein sehr langer Name sprengt die Zeile nicht.
+  assert.ok(stempeltext({ name: "A".repeat(500), email: "a@example.com", datum: new Date() }).length <= 180);
+});
+
+testAsync("eine PDF bekommt die Zeile auf jede Seite und bleibt eine lesbare PDF", async () => {
+  const vorlage = await PDFDocument.create();
+  vorlage.addPage([595, 842]);
+  vorlage.addPage([842, 595]);
+  vorlage.addPage([200, 200]);
+  const original = await vorlage.save();
+  const zeile = stempeltext({ name: "Maria Lindqvist", email: "maria@example.com", datum: new Date("2026-12-09T10:00:00") });
+  const exemplar = await personalisiere(original, zeile);
+  assert.ok(exemplar && exemplar.byteLength > original.byteLength);
+  const wieder = await PDFDocument.load(exemplar as Uint8Array);
+  assert.equal(wieder.getPageCount(), 3);
+  assert.equal(wieder.getSubject(), zeile);
+  // Was keine PDF ist, bleibt unangetastet: Der Aufrufer liefert dann das Original.
+  assert.equal(await personalisiere(new TextEncoder().encode("keine PDF"), zeile), null);
+});
+
+testAsync("vor dem Rendern stehen höchstens so viele an, wie die Schlange fasst", async () => {
+  const mitPlatz = schlange(2, 1);
+  let gleichzeitig = 0;
+  let hoechstens = 0;
+  const freigaben: (() => void)[] = [];
+  const arbeit = () =>
+    mitPlatz(async () => {
+      gleichzeitig++;
+      hoechstens = Math.max(hoechstens, gleichzeitig);
+      await new Promise<void>((r) => freigaben.push(r));
+      gleichzeitig--;
+      return "fertig";
+    });
+  const a = arbeit();
+  const b = arbeit();
+  const c = arbeit(); // wartet
+  await new Promise((r) => setTimeout(r, 5));
+  // Der vierte findet zwei bei der Arbeit und einen in der Schlange — er wird abgewiesen.
+  await assert.rejects(arbeit(), Ueberlastet);
+  assert.equal(freigaben.length, 2);
+  freigaben.shift()?.();
+  await new Promise((r) => setTimeout(r, 5));
+  // Der Wartende ist nachgerückt; es arbeiten wieder zwei, nie mehr.
+  assert.equal(freigaben.length, 2);
+  freigaben.splice(0).forEach((f) => f());
+  assert.deepEqual(await Promise.all([a, b, c]), ["fertig", "fertig", "fertig"]);
+  assert.equal(hoechstens, 2);
+  // Scheitert die Arbeit, wird der Platz trotzdem frei.
+  await assert.rejects(mitPlatz(async () => { throw new Error("kaputt"); }), /kaputt/);
+  assert.equal(await mitPlatz(async () => "geht"), "geht");
+});
+
+void (async () => {
+  for (const lauf of wartende) await lauf();
+  console.log(`\n${passed} Tests bestanden.\n`);
+})();
+

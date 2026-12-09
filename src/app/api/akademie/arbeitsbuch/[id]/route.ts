@@ -6,6 +6,7 @@ import { renderHtmlToPdf } from "@/lib/blueprint/pdf-generator";
 import { abschnitteAus, arbeitsbuchHtml } from "@/lib/akademie/arbeitsbuch";
 import { meinStand } from "@/lib/akademie/arbeitsbuch-dienst";
 import { leseDaten } from "@/lib/akademie/bibliothek";
+import { alsPdf } from "@/lib/akademie/pdf-platz";
 import { sichtkreis, woSichtbar } from "@/lib/akademie/bibliothek-dienst";
 
 export const dynamic = "force-dynamic";
@@ -33,18 +34,21 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ id:
   if (!eintrag || !konto) return NextResponse.json({ error: "Nicht gefunden" }, { status: 404 });
 
   const name = konto.name?.trim() || konto.email;
-  const pdf = await renderHtmlToPdf(
-    arbeitsbuchHtml({
-      titel: eintrag.titel,
-      kurz: eintrag.kurz,
-      abschnitte: abschnitteAus(leseDaten("arbeitsbuch", eintrag.daten)),
-      antworten: stand.antworten,
-      name,
-      datum: new Date(),
-      istTest: eintrag.istTest,
-    }),
-    { fuss: { links: `Ausgefüllt von ${name}`, rechts: "OKUN Academy · persönliches Arbeitsergebnis" } }
+  const pdf = await alsPdf(userId, () =>
+    renderHtmlToPdf(
+      arbeitsbuchHtml({
+        titel: eintrag.titel,
+        kurz: eintrag.kurz,
+        abschnitte: abschnitteAus(leseDaten("arbeitsbuch", eintrag.daten)),
+        antworten: stand.antworten,
+        name,
+        datum: new Date(),
+        istTest: eintrag.istTest,
+      }),
+      { fuss: { links: `Ausgefüllt von ${name}`, rechts: "OKUN Academy · persönliches Arbeitsergebnis" } }
+    )
   );
+  if (pdf instanceof NextResponse) return pdf;
   const dateiname = eintrag.titel.replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-+|-+$/g, "").slice(0, 60) || "Arbeitsbuch";
   return new NextResponse(new Uint8Array(pdf), {
     headers: {

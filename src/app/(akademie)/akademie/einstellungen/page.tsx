@@ -3,6 +3,7 @@ import { KeyRound, SlidersHorizontal } from "lucide-react";
 
 import { auth } from "@/auth";
 import { einstellungenVon } from "@/lib/akademie/einstellungen";
+import { sitzgeber } from "@/lib/akademie/sitze";
 import { istFreigegeben } from "@/lib/akademie/zugriff";
 
 import { speichere } from "./aktionen";
@@ -22,10 +23,13 @@ export default async function EinstellungenSeite({
   if (!user?.id) redirect("/login?ziel=/akademie/einstellungen");
 
   const { gespeichert } = await searchParams;
-  const [stand, mitErinnerungen] = await Promise.all([
+  const [stand, mitErinnerungen, mitTeilen] = await Promise.all([
     einstellungenVon(user.id),
     istFreigegeben("erinnerungen"),
+    istFreigegeben("team_fortschritt"),
   ]);
+  // Die Frage stellt sich nur, wem jemand anderes den Zugang gekauft hat.
+  const geber = mitTeilen ? await sitzgeber(user.id) : [];
 
   return (
     <div className="max-w-[560px]">
@@ -34,7 +38,7 @@ export default async function EinstellungenSeite({
       <form action={speichere} className={`${karte} mb-6`}>
         <div className="flex items-center gap-2 mb-5">
           <SlidersHorizontal size={15} className="text-[#00b8ff]" />
-          <h2 className="text-[#f0f0f0] font-semibold text-sm">Darstellung</h2>
+          <h2 className="text-[#f0f0f0] font-semibold text-sm">Persönliches</h2>
         </div>
 
         <label className="flex items-start gap-3 mb-4 cursor-pointer">
@@ -53,6 +57,7 @@ export default async function EinstellungenSeite({
           </span>
         </label>
 
+        {mitErinnerungen && <input type="hidden" name="zeigt_erinnerungen" value="1" />}
         {mitErinnerungen && (
           <label className="flex items-start gap-3 mb-4 cursor-pointer">
             <input
@@ -70,6 +75,32 @@ export default async function EinstellungenSeite({
               </span>
             </span>
           </label>
+        )}
+
+        {geber.length > 0 && (
+          <>
+            <input type="hidden" name="zeigt_teilen" value="1" />
+            <label className="flex items-start gap-3 mb-4 cursor-pointer">
+              <input
+                type="checkbox"
+                name="fortschrittTeilen"
+                defaultChecked={stand.fortschrittTeilen}
+                className="mt-0.5 accent-[#00b8ff]"
+              />
+              <span>
+                <span className="block text-sm text-[#c9d4e4]">
+                  Lernfortschritt mit {geber.map((g) => g.name ?? g.email).join(" und ")} teilen
+                </span>
+                <span className="block text-[11.5px] text-[#5b6b7f] leading-relaxed mt-0.5">
+                  Ihr Zugang wurde für Sie gekauft. Wenn Sie zustimmen, sieht die Person, die ihn gekauft
+                  hat: wie viele Lektionen Sie abgeschlossen haben, wann Sie zuletzt gelernt haben und ob
+                  Sie die Prüfung bestanden haben. Nichts sonst — keine Antworten, keine Punkte, keine
+                  Notizen, keine Projekte, keine Fragen an den Tutor. Sie können das jederzeit wieder
+                  abschalten; ohne Ihr Häkchen sieht niemand etwas.
+                </span>
+              </span>
+            </label>
+          </>
         )}
 
         <div className="flex items-center gap-4">

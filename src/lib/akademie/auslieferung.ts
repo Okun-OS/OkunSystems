@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 
 import { getObjectStream } from "@/lib/storage";
 
+import { STEMPEL_MAX_BYTES, personalisiere, stempeltext } from "./exemplar";
+
 /**
  * Eine Datei aus dem Speicher ausliefern — über die eigene Adresse.
  *
@@ -35,4 +37,46 @@ export async function liefereAus({
   if (objekt.contentLength !== null) kopf.set("Content-Length", String(objekt.contentLength));
 
   return new NextResponse(objekt.body as unknown as BodyInit, { headers: kopf });
+}
+
+function kopfFuer(dateiname: string | null, mimeTyp: string, alsDownload: boolean): Headers {
+  const name = (dateiname ?? "datei").replace(/[^\w.\- äöüÄÖÜß]/g, "_");
+  return new Headers({
+    "Content-Type": mimeTyp,
+    "Content-Disposition": `${alsDownload ? "attachment" : "inline"}; filename*=UTF-8''${encodeURIComponent(name)}`,
+    "Cache-Control": "private, no-store",
+    "X-Content-Type-Options": "nosniff",
+  });
+}
+
+/**
+ * Eine PDF als persönliches Exemplar ausliefern.
+ *
+ * Die Datei wird dafür ganz geladen und umgeschrieben. Ist sie zu groß oder
+ * lässt sie sich nicht bearbeiten, geht das Original hinaus — der Download
+ * soll nicht an der Fußzeile scheitern.
+ */
+export async function liefereExemplar({
+  r2Key,
+  dateiname,
+  groesse,
+  konto,
+}: {
+  r2Key: string;
+  dateiname: string | null;
+  groesse: number | null;
+  konto: { name: string | null; email: string };
+}): Promise<{ antwort: NextResponse; personalisiert: boolean }> {
+  if (typeof groesse === "number" && groesse > STEMPEL_MAX_BYTES) {
+    return { antwort: await liefereAus({ r2Key, dateiname, mimeTyp: "application/pdf", alsDownload: true }), personalisiert: false };
+  }
+  const objekt = await getObjectStream(r2Key).catch(() => null);
+  if (!objekt) return { antwort: NextResponse.json({ error: "Datei nicht gefunden" }, { status: 404 }), personalisiert: false };
+
+  const original = new Uint8Array(await new Response(objekt.body).arrayBuffer());
+  const exemplar = await personalisiere(original, stempeltext({ name: konto.name, email: konto.email, datum: new Date() }));
+  const bytes = exemplar ?? original;
+  const kopf = kopfFuer(dateiname, "application/pdf", true);
+  kopf.set("Content-Length", String(bytes.byteLength));
+  return { antwort: new NextResponse(bytes as unknown as BodyInit, { headers: kopf }), personalisiert: exemplar !== null };
 }

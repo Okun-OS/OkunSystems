@@ -47,7 +47,7 @@ noch ein Mailversand liegt).
 | 18 | KI-Lexikon, AI Update Center | **vorhanden** (Block C) | Lexikon mit Querverweisen; Updates von Hand gepflegt, mit „neu seit dem letzten Besuch". Kein automatischer Nachrichteneinzug. |
 | 19 | Globale Volltextsuche | **vorhanden** (Block H) | Palette mit Strg/⌘+K über Lektionen, Gesprochenes im Video (mit Sprung an die Stelle), Materialien, Übungen, Bibliothek und Eigenes. Im Wortlaut der Bibliotheks-Prompts wird bewusst nicht gesucht. Einfache Textsuche in der Datenbank, kein Suchindex — reicht für einige tausend Einträge. |
 | 20 | Wiederholung, Lernerinnerungen | **vorhanden; Mailversand nicht verifiziert** (Block J) | Karteikasten mit fünf Fächern und wachsenden Pausen (1, 3, 7, 16, 35 Tage). Karten sind die Begriffe des Lexikons und eigens geschriebene Lernkarten; eine Karte zu einer Lektion erscheint erst, wenn die Lektion abgeschlossen ist. Höchstens 8 neue Karten am Tag, 25 je Sitzung. Erinnerungen nur auf Wunsch des Lernenden, frühestens nach 7 Tagen ohne Lernen, höchstens wöchentlich, nach 30 Tagen nicht mehr; Abmeldelink ohne Anmeldung. Schalter standardmäßig aus. Der Versand braucht den Mailschlüssel und einen täglichen Zeitplan — beides richtet der Betreiber ein; bis dahin Probelauf und Anstoß von Hand in der Verwaltung. Hier nur als Probelauf geprüft, es ist keine Nachricht verschickt worden. |
-| 21 | Sicherheit, Lizenz, Kopierschutz | teilweise | siehe unten |
+| 21 | Sicherheit, Lizenz, Kopierschutz | **vorhanden, mit benannten Grenzen** (Block K) | Anmeldung gedrosselt, Videos nur gegen Prüfung je Abruf, Downloads als persönliches Exemplar mit Tagesgrenze, PDF-Erstellung gebremst. Kein DRM — siehe unten, was das heißt. |
 
 ## Schalter ohne Funktion
 
@@ -65,6 +65,7 @@ Schalter ist:
 | `skilltree`, `aktivitaets_xp` | Werden nicht gelesen. — **behoben (A)** |
 | `bewertete_aufgaben` | Nur als Voraussetzung der Prüfung wirksam. — **behoben (A)**: aus heißt Rückmeldung ohne Punkte und ohne Bestehen. |
 | `erinnerungen` | Zeigte nur ein Häkchen in den Einstellungen, verschickt wurde nichts. — **behoben (J)**; standardmäßig aus. |
+| `team_fortschritt` | Nichts dahinter. — **behoben (K)**; standardmäßig aus, und nur mit Zustimmung der lernenden Person wirksam. |
 
 ## Sicherheit und Kopierschutz im Einzelnen
 
@@ -72,15 +73,38 @@ Schalter ist:
 |---|---|---|
 | Geräteplätze mit Tauschsperre | vorhanden | |
 | Gerätecode per Mail | nicht verifiziert | Setzt sich selbst aus, solange kein Mailversand steht. |
-| Eine Wiedergabe gleichzeitig | vorhanden | |
-| Wasserzeichen im Bild | teilweise | Liegt als Schicht über dem Video. Hält Gelegenheitsnutzer ab, nicht jemanden, der den Bildschirm aufnimmt und es herausschneidet. |
-| Medienadresse | teilweise | Eine signierte Adresse gilt eine Stunde und funktioniert in dieser Zeit für jeden, der sie hat. Keine Prüfung je Abruf. |
-| DRM (Widevine, FairPlay) | fehlt | Braucht einen Videodienst; bewusst nicht Teil dieses Plans. |
-| Schutz von Downloads | fehlt | Es gibt noch keine Downloads. |
-| Personalisierte PDFs | fehlt | |
-| Schutz gegen Massenexport | fehlt | Es gibt noch nichts zu exportieren. |
-| Drosselung der Anmeldung | fehlt | Falsche Passwörter werden nicht gezählt. Nur die Zwei-Faktor-Codes sind begrenzt. |
-| Verdachtsliste | vorhanden | |
+| Eine Wiedergabe gleichzeitig | vorhanden — **jetzt auch am Video selbst (K)** | Bisher sah das zweite Gerät nur einen Hinweis, die Videoadresse stand trotzdem in der Seite. Jetzt wird der Abruf des Videos abgewiesen, solange ein anderes Gerät spielt. |
+| Wasserzeichen im Bild | teilweise | Liegt als Schicht über dem Video. Hält Gelegenheitsnutzer ab, nicht jemanden, der den Bildschirm aufnimmt und es herausschneidet. In der Videodatei selbst steht es nicht. |
+| Medienadresse | **vorhanden (K)** | Die Seite kennt nur noch die eigene Adresse `/api/akademie/video/…`. Jeder Abruf prüft Anmeldung, Berechtigung, Gerät und Wiedergabeplatz. Danach zwei Wege, je nach Schalter `medien_ueber_server`: **aus (Standard)** — Weiterleitung auf eine signierte Adresse, die je nach Länge der Lektion 30 bis 180 Minuten gilt; wer sie aus dem Netzwerkprotokoll des Browsers kopiert, kann sie so lange weitergeben. Läuft sie mitten im Ansehen ab, holt der Abspieler eine neue und spielt an derselben Stelle weiter. **an** — die Bytes laufen durch den eigenen Server; es gibt keine weiterreichbare Adresse, dafür kostet jeder Abruf ausgehenden Datenverkehr (bei Railway zuletzt etwa 0,05 $ je GB — vor dem Einschalten prüfen). Dann auch: Zählung der ausgelieferten Menge und eine Tagesgrenze (das Zehnfache der Datei, mindestens 1 GB je Lektion und Tag). |
+| DRM (Widevine, FairPlay) | fehlt | Braucht einen Videodienst; bewusst nicht Teil dieses Plans. **Ohne DRM gilt: Wer ein Video sehen darf, kann es auch mitschneiden oder — mit etwas Aufwand — herunterladen.** Verhindert wird das Weiterreichen der Adresse, das parallele Laden und das massenhafte Ziehen; nicht die Kopie durch den, der bezahlt hat. |
+| Schutz von Downloads | **vorhanden (K)** | Materialien gehen nur über die eigene Adresse hinaus, mit Prüfung je Abruf (seit B). Neu: höchstens 30 Downloads in zehn Minuten und 150 am Tag je Konto; jeder Download wird festgehalten (wer, was, wann). |
+| Personalisierte PDFs | **vorhanden (K)** | Eine heruntergeladene PDF trägt in der Fußzeile jeder Seite und in den Dateieigenschaften, für wen sie ist: Name, Adresse, Datum. Schalter `personalisierte_downloads`, standardmäßig an. Dateien über 25 MB und solche, die sich nicht bearbeiten lassen (verschlüsselt, beschädigt), gehen unverändert hinaus. Namen mit Zeichen außerhalb Westeuropas erscheinen mit Fragezeichen. Kein Kopierschutz: Wer die Zeile entfernen will, kann das. |
+| Schutz gegen Massenexport | **vorhanden (K)** | PDF-Erstellung (Arbeitsbuch, Portfolio, Zeugnis): höchstens 6 in der Minute und 80 am Tag je Konto, zwei gleichzeitig auf dem Server, sechs in der Warteschlange. Das öffentliche Zeugnis-PDF wird eine Viertelstunde gemerkt — vorher ließ jeder Aufruf den Server einen Browser starten. Diese Bremsen leben im Arbeitsspeicher und gelten je Serverprozess. |
+| Drosselung der Anmeldung | **vorhanden (K)** | Fünf Fehlversuche in einer Viertelstunde sperren ein Konto für das Netz, aus dem sie kamen — nicht für alle, sonst könnte jeder den Besitzer aussperren. Gespeichert werden nur Prüfsummen von Adresse und IP, höchstens einen Tag. Gilt für beide Anmeldewege. Hält niemanden auf, der aus sehr vielen Netzen zugleich rät; dagegen hilft die Bestätigung per Code. |
+| Verdachtsliste | vorhanden — **erweitert (K)** | Zählt jetzt auch Tage, an denen ein Video auffällig oft geladen wurde (nur, wenn Videos über den eigenen Server laufen). |
+| Fortschritt für Sitzkäufer | **vorhanden (K)**, Schalter aus | Nur wenn die Person, die lernt, es in ihren Einstellungen freigibt — und dann nur: Lektionen abgeschlossen, zuletzt gelernt, Prüfung bestanden. Vor dem Einschalten rechtlich prüfen (Beschäftigtendatenschutz). |
+
+### Beim Bauen gefunden und behoben
+
+Drei Lücken in der Anmeldung des ganzen Portals, nicht nur der Academy:
+
+- **Deaktivierte Konten konnten sich weiter anmelden.** Das Anmeldeformular
+  prüfte die Deaktivierung nicht; nur der zweite, vom Formular nicht benutzte
+  Weg tat es. Behoben. Offen bleibt: Eine bereits laufende Sitzung eines
+  deaktivierten Kontos gilt bis zu 30 Tage weiter — die Sitzung wird nicht
+  bei jedem Aufruf gegen die Datenbank geprüft.
+- **Die Bestätigung per Code ließ sich umgehen.** Der zweite Anmeldeweg
+  (`/api/auth/callback/credentials`) ist von außen erreichbar und verlangte
+  keinen Code. Konten mit eingeschaltetem Code werden dort jetzt abgewiesen.
+- **Groß- und Kleinschreibung der Adresse** entschied über Anmeldung und
+  „Passwort vergessen“. Wer sein Konto nach einem Kauf mit einem
+  Großbuchstaben in der Adresse bekam, konnte sich mit der kleingeschriebenen
+  nicht anmelden. Behoben, für beides.
+
+Dazu: Der Anmeldecode kommt jetzt aus dem Zufall des Betriebssystems,
+„Passwort vergessen“ verschickt höchstens einen Link in zwei Minuten, und
+die Anmeldung antwortet bei unbekannten Adressen nicht mehr schneller als
+bei bekannten.
 
 ## Was sich hier nicht prüfen lässt
 
@@ -89,6 +113,14 @@ Schalter ist:
 - **Mailversand.** In Railway fehlen `RESEND_API_KEY` und `EMAIL_FROM`.
 - **Zahlung.** Kein Stripe-Schlüssel; der Webhook ist nie von Stripe selbst
   aufgerufen worden.
+- **Der echte Speicher.** Videoauslieferung, persönliche Exemplare und
+  Downloads sind hier gegen einen nachgebauten Speicher geprüft, der sich wie
+  der echte ansprechen lässt — nicht gegen R2 selbst.
+- **Die Besucheradresse hinter Railway.** Die Drosselung der Anmeldung
+  verlässt sich auf die Kopfzeile `x-real-ip`, die der Eingang von Railway
+  laut dessen Dokumentation setzt. Ob das in der eigenen Umgebung stimmt,
+  zeigt erst der Betrieb: Stünde dort für alle Besucher dieselbe Adresse,
+  träfe eine Sperre nach fünf Fehlversuchen das Konto für alle.
 - **Automatische Untertitel und Vorschaubilder aus dem Video.** Dafür müsste
   das Video serverseitig verarbeitet werden; das gibt es nicht. Untertitel
   und Transkript entstehen aus einer hochgeladenen Untertiteldatei.

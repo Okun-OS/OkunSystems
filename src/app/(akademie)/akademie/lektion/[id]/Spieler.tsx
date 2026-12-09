@@ -87,6 +87,12 @@ export function Spieler({
   const leiste = useRef<HTMLDivElement | null>(null);
   const platz = useRef<string | null>(null);
   const letzterProzent = useRef(0);
+  // Nach einem Ladefehler: wie oft schon neu angesetzt wurde, und wo es weitergehen soll.
+  const [anlauf, setAnlauf] = useState(0);
+  const anlaeufe = useRef(0);
+  const weiterBei = useRef<{ sekunde: number; spielte: boolean } | null>(null);
+  // Ob gerade gespielt werden soll — der Browser selbst vergisst es, wenn das Laden scheitert.
+  const wollteSpielen = useRef(false);
   const ausblenden = useRef<ReturnType<typeof setTimeout> | null>(null);
   const zieht = useRef(false);
 
@@ -182,6 +188,47 @@ export function Spieler({
     }),
     [springe]
   );
+
+  /**
+   * Das Video ließ sich nicht laden.
+   *
+   * Bei der eigenen Auslieferung lässt sich fragen, woran es lag: Spielt
+   * inzwischen ein anderes Gerät, ist der Zugang weg — oder war es nur die
+   * Verbindung oder eine abgelaufene Adresse? Im letzten Fall setzt der
+   * Abspieler an derselben Stelle neu an, statt stehen zu bleiben.
+   */
+  const aufLadefehler = useCallback(async () => {
+    const v = video.current;
+    if (!v) return;
+    // Sofort festhalten, wo es stand — nach der Rückfrage unten ist es zu spät.
+    const stelle = { sekunde: v.currentTime, spielte: wollteSpielen.current };
+    const eigene = quelle.startsWith("/api/akademie/video/");
+    if (eigene) {
+      try {
+        const antwort = await fetch(`${quelle}?pruefe=1`, { cache: "no-store" });
+        if (antwort.status === 409) {
+          const daten = await antwort.json().catch(() => ({}));
+          setZustand({ art: "besetzt", seit: daten.seit ?? "" });
+          return;
+        }
+        if (!antwort.ok) {
+          const daten = await antwort.json().catch(() => ({}));
+          setZustand({ art: "fehler", text: daten.error ?? "Das Video ließ sich nicht laden." });
+          return;
+        }
+      } catch {
+        setZustand({ art: "fehler", text: "Keine Verbindung" });
+        return;
+      }
+    }
+    if (!eigene || anlaeufe.current >= 3) {
+      setZustand({ art: "fehler", text: "Das Video ließ sich nicht laden. Bitte laden Sie die Seite neu." });
+      return;
+    }
+    anlaeufe.current += 1;
+    weiterBei.current = stelle;
+    setAnlauf((n) => n + 1);
+  }, [quelle]);
 
   const umschalten = useCallback(() => {
     const v = video.current;
@@ -333,15 +380,23 @@ export function Spieler({
 
       <video
         ref={video}
-        src={quelle}
+        // Erst mit dem Platz gibt es das Video: Der Abruf wird abgewiesen, solange ein anderes Gerät spielt.
+        src={zustand.art === "laeuft" ? (anlauf === 0 ? quelle : `${quelle}${quelle.includes("?") ? "&" : "?"}anlauf=${anlauf}`) : undefined}
         playsInline
         onContextMenu={(e) => e.preventDefault()}
         onClick={umschalten}
+        onError={() => void aufLadefehler()}
+        onPlaying={() => {
+          anlaeufe.current = 0;
+        }}
         onPlay={() => {
+          wollteSpielen.current = true;
           setSpielt(true);
           zeigeBedienung();
         }}
-        onPause={() => {
+        onPause={(e) => {
+          // Ein Abriss beim Laden pausiert auch — das ist kein Wunsch, anzuhalten.
+          if (!e.currentTarget.error) wollteSpielen.current = false;
           setSpielt(false);
           setBedienung(true);
         }}
@@ -358,6 +413,15 @@ export function Spieler({
         onLoadedMetadata={(e) => {
           const v = e.currentTarget;
           setDauer(v.duration);
+          // Nach einem neuen Anlauf: genau dort weiter, wo es abgerissen ist.
+          const weiter = weiterBei.current;
+          if (weiter) {
+            weiterBei.current = null;
+            v.currentTime = Math.min(weiter.sekunde, Math.max(0, v.duration - 0.2));
+            setZeit(v.currentTime);
+            if (weiter.spielte) void v.play().catch(() => {});
+            return;
+          }
           // Eine gemerkte Stelle geht vor; sonst dort weitermachen, wo
           // zuletzt aufgehört wurde.
           if (typeof startSekunde === "number" && startSekunde < v.duration) {
@@ -471,7 +535,7 @@ export function Spieler({
               {vorschau && (
                 <video
                   ref={vorschauVideo}
-                  src={quelle}
+                  src={zustand.art === "laeuft" ? quelle : undefined}
                   muted
                   preload="metadata"
                   playsInline

@@ -6,6 +6,7 @@ import { renderHtmlToPdf } from "@/lib/blueprint/pdf-generator";
 import { portfolioHtml } from "@/lib/akademie/projekte";
 import { meineProjekte } from "@/lib/akademie/projekte-dienst";
 import { hatAkademie, istFreigegeben } from "@/lib/akademie/zugriff";
+import { alsPdf } from "@/lib/akademie/pdf-platz";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -29,9 +30,12 @@ export async function GET(req: NextRequest) {
   if (projekte.length === 0 || !konto) return NextResponse.json({ error: "Nicht gefunden" }, { status: 404 });
 
   const name = konto.name?.trim() || konto.email;
-  const pdf = await renderHtmlToPdf(portfolioHtml({ projekte, name, datum: new Date() }), {
-    fuss: { links: name, rechts: "OKUN Academy · Portfolio" },
-  });
+  const pdf = await alsPdf(userId, () =>
+    renderHtmlToPdf(portfolioHtml({ projekte, name, datum: new Date() }), {
+      fuss: { links: name, rechts: "OKUN Academy · Portfolio" },
+    })
+  );
+  if (pdf instanceof NextResponse) return pdf;
   return new NextResponse(new Uint8Array(pdf), {
     headers: {
       "Content-Type": "application/pdf",

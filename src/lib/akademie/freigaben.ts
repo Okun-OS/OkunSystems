@@ -41,6 +41,9 @@ export const FREIGABEN = [
   { schluessel: "geraetecode", label: "Bestätigung neuer Geräte per E-Mail", gruppe: "Zugang", standard: true },
   { schluessel: "eine_wiedergabe", label: "Nur eine Wiedergabe gleichzeitig", gruppe: "Zugang", standard: true },
   { schluessel: "wasserzeichen", label: "Wasserzeichen im Video", gruppe: "Zugang", standard: true },
+  { schluessel: "personalisierte_downloads", label: "Heruntergeladene PDFs tragen den Namen des Lernenden", gruppe: "Zugang", standard: true },
+  // Kostet Datenverkehr: Jedes Byte Video läuft dann durch den eigenen Server statt direkt aus dem Speicher.
+  { schluessel: "medien_ueber_server", label: "Videos nur über den eigenen Server (keine weiterreichbare Adresse; kostet Datenverkehr)", gruppe: "Zugang", standard: false },
   // Betrieb
   { schluessel: "erinnerungen", label: "Lernerinnerungen per E-Mail (nur auf Wunsch des Lernenden)", gruppe: "Betrieb", standard: false },
   { schluessel: "team_fortschritt", label: "Sitzkäufer sehen den Fortschritt ihrer Sitze", gruppe: "Betrieb", standard: false },

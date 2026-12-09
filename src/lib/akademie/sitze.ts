@@ -28,10 +28,57 @@ export type Sitzstand = {
     email: string;
     name: string | null;
     seit: Date;
+    /** Nur gefüllt, wenn der Schalter an ist. `null` heißt: nicht freigegeben. */
+    fortschritt?: Teamfortschritt | null;
   }[];
 };
 
-export async function sitzstand(userId: string): Promise<Sitzstand[]> {
+/**
+ * Was der Käufer eines Sitzes vom Lernen sieht — wenn die Person zustimmt.
+ *
+ * Bewusst wenig: wie weit, wann zuletzt, bestanden oder nicht. Keine
+ * Antworten, keine Punkte je Übung, keine Notizen, keine Projekte, keine
+ * Fragen an den Tutor. Der Käufer soll wissen, ob sein Geld ankommt — nicht,
+ * wie jemand lernt.
+ */
+export type Teamfortschritt = {
+  fertig: number;
+  gesamt: number;
+  zuletzt: Date | null;
+  bestanden: boolean;
+};
+
+/** Der Fortschritt eines Kontos in einem Produkt, in den vier Angaben, die geteilt werden. */
+export async function teamfortschritt(userId: string, produktId: string): Promise<Teamfortschritt> {
+  const lektion = {
+    isActive: true,
+    status: "PUBLISHED",
+    chapter: { isActive: true, category: { akademieProdukte: { some: { id: produktId } } } },
+  };
+  const [gesamt, fertig, zuletzt, zeugnis] = await Promise.all([
+    db.learningLesson.count({ where: lektion }),
+    db.lessonProgress.count({ where: { userId, status: "completed", lesson: lektion } }),
+    db.lessonProgress.findFirst({ where: { userId, lesson: lektion }, orderBy: { updatedAt: "desc" }, select: { updatedAt: true } }),
+    db.akademieZertifikat.findFirst({ where: { userId, produktId, widerrufenAm: null }, select: { id: true } }),
+  ]);
+  return { fertig, gesamt, zuletzt: zuletzt?.updatedAt ?? null, bestanden: Boolean(zeugnis) };
+}
+
+/** Wer hat diesem Konto einen Sitz gegeben? Für die Frage in den Einstellungen. */
+export async function sitzgeber(userId: string): Promise<{ name: string | null; email: string }[]> {
+  const sitze = await db.akademieBerechtigung.findMany({
+    where: { userId, widerrufenAm: null, vergebenVonId: { not: null } },
+    select: { vergebenVon: { select: { id: true, name: true, email: true } } },
+  });
+  const gesehen = new Set<string>();
+  return sitze
+    .map((s) => s.vergebenVon)
+    .filter((v): v is { id: string; name: string | null; email: string } => Boolean(v) && v!.id !== userId)
+    .filter((v) => (gesehen.has(v.id) ? false : (gesehen.add(v.id), true)))
+    .map((v) => ({ name: v.name, email: v.email }));
+}
+
+export async function sitzstand(userId: string, { mitFortschritt = false }: { mitFortschritt?: boolean } = {}): Promise<Sitzstand[]> {
   const kaeufe = await db.akademieKauf.findMany({
     where: { userId, zustand: "bezahlt", sitze: { gt: 1 } },
     include: { produkt: { select: { id: true, name: true } } },
@@ -49,6 +96,24 @@ export async function sitzstand(userId: string): Promise<Sitzstand[]> {
     orderBy: { createdAt: "asc" },
   });
 
+  // Fortschritt nur für die, die ihn freigegeben haben — für alle anderen wird er gar nicht erst gelesen.
+  const fortschritt = new Map<string, Teamfortschritt | null>();
+  if (mitFortschritt && vergeben.length > 0) {
+    const frei = new Set(
+      (
+        await db.akademieEinstellung.findMany({
+          where: { userId: { in: vergeben.map((v) => v.userId) }, fortschrittTeilen: true },
+          select: { userId: true },
+        })
+      ).map((e) => e.userId)
+    );
+    await Promise.all(
+      vergeben.map(async (v) => {
+        fortschritt.set(v.id, frei.has(v.userId) ? await teamfortschritt(v.userId, v.produktId) : null);
+      })
+    );
+  }
+
   return kaeufe.map((k) => {
     const meine = vergeben.filter((v) => v.produktId === k.produktId);
     const belegt = 1 + meine.length;
@@ -64,6 +129,7 @@ export async function sitzstand(userId: string): Promise<Sitzstand[]> {
         email: v.user.email,
         name: v.user.name,
         seit: v.createdAt,
+        ...(mitFortschritt ? { fortschritt: fortschritt.get(v.id) ?? null } : {}),
       })),
     };
   });
