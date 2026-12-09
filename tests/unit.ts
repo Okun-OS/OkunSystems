@@ -56,6 +56,7 @@ import { MINDESTENS, bereinige as bereinigeProjekt, darfBearbeiten, darfLoeschen
 import { baumstand, ebenen, gueltigeKanten, leseVoraussetzungen, ordneAn, schliesstKreis, type Knoten } from "../src/lib/akademie/kompetenzbaum";
 import { HOECHSTENS_AUF_EINMAL, anstehend, auszeichnungen, errungenschaften, leseGefeiert, type Lage } from "../src/lib/akademie/errungenschaften";
 import { alsAnteil, bereinigeEinstufung, inWochen, lernpfad, profil as kompetenzprofil } from "../src/lib/akademie/profil";
+import { ausschnitt, enthaeltAlle, fundstelle, hebeHervor, ordne, varianten, zerlegeAnfrage } from "../src/lib/akademie/suche";
 import {
   SPIELE,
   geheWeg,
@@ -3142,6 +3143,65 @@ test("der Pfad verteilt sich auf Wochen nach der angegebenen Zeit", () => {
   // Ein Schritt, der allein zu lang ist, bekommt trotzdem seine Woche.
   assert.equal(wochen[2].length, 1);
   assert.deepEqual(inWochen([], 60), []);
+});
+
+
+// ——— Academy: Suche ———
+
+test("eine Anfrage wird in Worte zerlegt", () => {
+  assert.deepEqual(zerlegeAnfrage("  Angebot,  schreiben  a  „Kunde“ angebot?"), ["angebot", "schreiben", "kunde"]);
+  // Höchstens fünf Worte — der Rest macht die Suche nur langsamer, nicht besser.
+  assert.equal(zerlegeAnfrage("eins zwei drei vier fuenf sechs sieben").length, 5);
+  assert.deepEqual(zerlegeAnfrage(" a ! "), []);
+});
+
+test("die Datenbank wird nach jeder Schreibweise eines Wortes gefragt", () => {
+  assert.ok(varianten("uebung").includes("übung"));
+  assert.ok(varianten("Größe").includes("groesse") && varianten("Größe").includes("größe"));
+  assert.ok(varianten("groesse").includes("größe"));
+  // Ein Wort ohne Umlaut hat nur sich selbst.
+  assert.deepEqual(varianten("prompt"), ["prompt"]);
+});
+
+test("gefunden wird über Umlaute und Groß und Klein hinweg — an der richtigen Stelle", () => {
+  assert.equal(enthaeltAlle("Die Übung zur Größe", ["uebung", "groesse"]), true);
+  assert.equal(enthaeltAlle("Die Übung zur Größe", ["übung", "GRÖSSE"]), true);
+  assert.equal(enthaeltAlle("Die Übung", ["übung", "fehlt"]), false);
+  // Die Stelle im ursprünglichen Text — nicht in dem, der zum Vergleichen umgeschrieben wurde.
+  const text = "Größe: eine Übung";
+  const f = fundstelle(text, "uebung");
+  assert.ok(f);
+  assert.equal(text.slice(f.von, f.bis), "Übung");
+  assert.equal(fundstelle(text, "fehlt"), null);
+  assert.equal(fundstelle(text, ""), null);
+});
+
+test("hervorgehoben wird jede Fundstelle, ohne den Text zu verändern", () => {
+  const stuecke = hebeHervor("Übung macht den Meister, und Uebung auch", ["übung", "meister"]);
+  assert.equal(stuecke.map((s) => s.text).join(""), "Übung macht den Meister, und Uebung auch");
+  assert.deepEqual(stuecke.filter((s) => s.treffer).map((s) => s.text), ["Übung", "Meister", "Uebung"]);
+  assert.deepEqual(hebeHervor("Nichts davon", ["fehlt"]), [{ text: "Nichts davon", treffer: false }]);
+  // Überlappende Worte markieren die Stelle einmal.
+  assert.deepEqual(hebeHervor("Angebot", ["angebot", "gebot"]).filter((s) => s.treffer).map((s) => s.text), ["Angebot"]);
+});
+
+test("der Ausschnitt zeigt die Fundstelle und beginnt nicht mitten im Wort", () => {
+  const lang = `${"Vorrede ".repeat(40)}Hier steht das Kontextfenster eines Modells. ${"Nachrede ".repeat(40)}`;
+  const a = ausschnitt(lang, ["kontextfenster"], 120);
+  assert.ok(a.includes("Kontextfenster"));
+  assert.ok(a.startsWith("…") && a.endsWith("…"));
+  assert.ok(a.length <= 124);
+  assert.ok(a.startsWith("…Vorrede") || a.startsWith("…Hier"));
+  // Ein kurzer Text bleibt, wie er ist.
+  assert.equal(ausschnitt("Kurz  und\nknapp", ["knapp"]), "Kurz und knapp");
+  // Ohne Fundstelle: der Anfang.
+  assert.ok(ausschnitt(lang, ["fehlt"], 60).startsWith("Vorrede"));
+});
+
+test("Treffer stehen nach Gruppen, Titeltreffer vorn", () => {
+  const t = (gruppe: string, titel: string) => ({ gruppe, titel, text: "", href: titel });
+  const sortiert = ordne([t("Lexikon", "Token"), t("Meine Notizen", "Lektion 1"), t("Lektionen", "Was ist ein Kontextfenster"), t("Lektionen", "Token zählen")], ["token"]);
+  assert.deepEqual(sortiert.map((x) => x.titel), ["Token zählen", "Was ist ein Kontextfenster", "Token", "Lektion 1"]);
 });
 
 console.log(`\n${passed} Tests bestanden.\n`);

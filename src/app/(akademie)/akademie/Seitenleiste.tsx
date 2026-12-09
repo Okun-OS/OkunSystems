@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { signOut } from "next-auth/react";
@@ -37,6 +37,8 @@ import {
 } from "lucide-react";
 
 import type { Navgruppe } from "@/lib/akademie/navigation";
+
+import { Suche } from "./Suche";
 
 const SYMBOLE: Record<string, LucideIcon> = {
   dashboard: LayoutDashboard,
@@ -86,6 +88,48 @@ export function Seitenleiste({
 }) {
   const pfad = usePathname();
   const [offen, setOffen] = useState(false);
+  const [suchtGerade, setSuchtGerade] = useState(false);
+  const ausloeser = useRef<HTMLElement | null>(null);
+
+  // Strg oder ⌘ und K öffnet die Suche von überall; ein Schrägstrich auch,
+  // solange niemand gerade in ein Feld schreibt.
+  useEffect(() => {
+    function taste(e: KeyboardEvent) {
+      const ziel = e.target as HTMLElement | null;
+      const schreibt = ziel?.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(ziel?.tagName ?? "");
+      if ((e.key.toLowerCase() === "k" && (e.metaKey || e.ctrlKey)) || (e.key === "/" && !schreibt && !e.metaKey && !e.ctrlKey && !e.altKey)) {
+        e.preventDefault();
+        ausloeser.current = document.activeElement as HTMLElement | null;
+        setOffen(false);
+        setSuchtGerade(true);
+      }
+    }
+    window.addEventListener("keydown", taste);
+    return () => window.removeEventListener("keydown", taste);
+  }, []);
+
+  function oeffneSuche(e: React.MouseEvent<HTMLElement>) {
+    ausloeser.current = e.currentTarget;
+    setOffen(false);
+    setSuchtGerade(true);
+  }
+  function schliesseSuche() {
+    setSuchtGerade(false);
+    // Zurück dorthin, wo die Tastatur vorher stand.
+    ausloeser.current?.focus();
+  }
+
+  const suchknopf = (
+    <button
+      type="button"
+      onClick={oeffneSuche}
+      className="mx-3 mt-4 flex items-center gap-2.5 rounded-lg border border-[#16263d] bg-[#0a121d] px-3 py-2 text-left text-[12.5px] text-[#5b6b7f] transition-colors hover:border-[#2a3d5c] hover:text-[#8b9bb0]"
+    >
+      <Search size={14} />
+      <span className="flex-1">Suchen</span>
+      <kbd className="rounded border border-[#1a2840] px-1.5 py-0.5 font-mono text-[9.5px]">Strg K</kbd>
+    </button>
+  );
 
   const istAktiv = (href: string, genau?: boolean) =>
     genau ? pfad === href : pfad === href || pfad.startsWith(href + "/");
@@ -187,6 +231,7 @@ export function Seitenleiste({
       {/* Breit: fest am Rand. */}
       <aside className="hidden lg:flex fixed inset-y-0 left-0 z-30 w-[248px] flex-col border-r border-[#111e30] bg-[#060a10]">
         <div className="flex h-16 items-center border-b border-[#111e30] px-5">{kopf}</div>
+        {suchknopf}
         {liste}
         {fuss}
       </aside>
@@ -194,6 +239,9 @@ export function Seitenleiste({
       {/* Schmal: Leiste oben, Schublade dahinter. */}
       <header className="lg:hidden sticky top-0 z-30 flex h-14 items-center justify-between border-b border-[#111e30] bg-[#060a10]/95 px-4 backdrop-blur">
         {kopf}
+        <button onClick={oeffneSuche} aria-label="Suchen" className="ml-auto rounded-lg p-2 text-[#8b9bb0] hover:text-[#f0f0f0]">
+          <Search size={19} />
+        </button>
         <button
           onClick={() => setOffen(true)}
           aria-label="Menü öffnen"
@@ -226,6 +274,7 @@ export function Seitenleiste({
           </div>
         </div>
       )}
+      <Suche offen={suchtGerade} schliesse={schliesseSuche} />
     </>
   );
 }

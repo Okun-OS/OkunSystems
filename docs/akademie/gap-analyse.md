@@ -45,7 +45,7 @@ noch ein Mailversand liegt).
 | 16 | AI Tutor mit Kurswissen und Videostellen | fehlt | Nur ein Schalter ohne Funktion. |
 | 17 | AI Playground | fehlt | |
 | 18 | KI-Lexikon, AI Update Center | **vorhanden** (Block C) | Lexikon mit Querverweisen; Updates von Hand gepflegt, mit „neu seit dem letzten Besuch". Kein automatischer Nachrichteneinzug. |
-| 19 | Globale Volltextsuche | fehlt | |
+| 19 | Globale Volltextsuche | **vorhanden** (Block H) | Palette mit Strg/⌘+K über Lektionen, Gesprochenes im Video (mit Sprung an die Stelle), Materialien, Übungen, Bibliothek und Eigenes. Im Wortlaut der Bibliotheks-Prompts wird bewusst nicht gesucht. Einfache Textsuche in der Datenbank, kein Suchindex — reicht für einige tausend Einträge. |
 | 20 | Wiederholung, Lernerinnerungen | fehlt | |
 | 21 | Sicherheit, Lizenz, Kopierschutz | teilweise | siehe unten |
 
