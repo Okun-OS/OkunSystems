@@ -54,6 +54,8 @@ model User {
   akademieGeraetcodes   AkademieGeraetcode[]
   akademieWiedergaben   AkademieWiedergabe[]
   akademieVersuche      AkademieVersuch[]
+  akademieKiNutzung     AkademieKiNutzung[]
+  akademieEinstellung   AkademieEinstellung?
   akademiePruefungslaeufe AkademiePruefungslauf[]
   akademieZertifikate   AkademieZertifikat[]
   // Sales & Closing
@@ -2455,6 +2457,12 @@ model AkademieProdukt {
   /// Wie lange es Inhaltsaktualisierungen gibt. Null heisst: unbegrenzt.
   updatesMonate Int? @default(12)
 
+  /// Zum Ausprobieren angelegt, nicht zum Verkauf.
+  ///
+  /// Alles, was daran haengt, traegt sichtbar „Testinhalt" — damit niemand
+  /// einen Platzhalter fuer die endgueltige Lektion haelt.
+  istTest Boolean @default(false)
+
   /// Preis je zusaetzlichem Sitz. Null heisst: keine Team-Sitze.
   ///
   /// Der wirksamste Hebel gegen Weitergabe ist nicht die Sperre, sondern ein
@@ -2670,6 +2678,9 @@ model AkademieAufgabe {
   kriterien String @default("[]")
   /// Weitere Angaben je Art — JSON.
   konfig    String @default("{}")
+  /// Eine gute Antwort zum Vergleich. Gezeigt wird sie erst, wenn der
+  /// Lernende selbst bestanden hat — vorher waere sie die Abkuerzung.
+  musterloesung String?
 
   xp       Int     @default(10)
   /// Ab wie vielen Punkten von hundert sie bestanden ist.
@@ -2792,4 +2803,39 @@ model AkademieZertifikat {
   widerrufenGrund String?
 
   @@index([userId])
+}
+
+/// Was ein KI-Aufruf gekostet hat.
+///
+/// Jeder Aufruf, den ein Lernender ausloest, steht hier — mit Zweck und
+/// Verbrauch. Daran haengen die Tagesgrenzen, und daraus liest der Betrieb,
+/// was die Academy im Monat an Modellkosten verursacht. Ohne diese Zeilen
+/// waere jede KI-Funktion ein offener Scheck.
+model AkademieKiNutzung {
+  id     String @id @default(cuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  /// uebung | tutor | playground
+  zweck   String
+  eingabe Int    @default(0)
+  ausgabe Int    @default(0)
+
+  createdAt DateTime @default(now())
+
+  @@index([userId, zweck, createdAt])
+  @@index([createdAt])
+}
+
+/// Persoenliche Einstellungen in der Academy.
+model AkademieEinstellung {
+  userId String @id
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  /// Bewegung beim Levelaufstieg, Modulabschluss und im Kompetenzbaum.
+  animationen  Boolean @default(true)
+  /// Erinnerung per Mail, wenn laenger nichts gelernt wurde. Nur auf Wunsch.
+  erinnerungen Boolean @default(false)
+
+  updatedAt DateTime @updatedAt
 }

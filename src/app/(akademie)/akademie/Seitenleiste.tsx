@@ -1,0 +1,201 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { signOut } from "next-auth/react";
+import {
+  Award,
+  BookMarked,
+  BookOpen,
+  Bot,
+  Boxes,
+  FlaskConical,
+  FolderKanban,
+  Gamepad2,
+  Gift,
+  GitBranch,
+  GraduationCap,
+  LayoutDashboard,
+  Library,
+  LineChart,
+  LogOut,
+  Menu,
+  Monitor,
+  Newspaper,
+  NotebookPen,
+  Repeat,
+  Search,
+  Settings,
+  Users,
+  Wand2,
+  Workflow,
+  X,
+  type LucideIcon,
+} from "lucide-react";
+
+import type { Navgruppe } from "@/lib/akademie/navigation";
+
+const SYMBOLE: Record<string, LucideIcon> = {
+  dashboard: LayoutDashboard,
+  baum: GitBranch,
+  spiele: Gamepad2,
+  zeugnis: Award,
+  prompts: Library,
+  studio: Wand2,
+  playground: FlaskConical,
+  workflows: Workflow,
+  projekte: FolderKanban,
+  tools: Boxes,
+  lexikon: BookOpen,
+  updates: Newspaper,
+  vorteile: Gift,
+  tutor: Bot,
+  notizen: NotebookPen,
+  gemerkt: BookMarked,
+  profil: LineChart,
+  wiederholen: Repeat,
+  suche: Search,
+  geraet: Monitor,
+  sitze: Users,
+  einstellungen: Settings,
+};
+
+/**
+ * Die Seitenleiste.
+ *
+ * Auf breiten Bildschirmen steht sie fest; auf dem Telefon ist sie eine
+ * Schublade hinter einem Knopf. Dieselbe Liste, dieselbe Reihenfolge — wer
+ * am Rechner etwas gefunden hat, findet es unterwegs an derselben Stelle.
+ */
+export function Seitenleiste({
+  gruppen,
+  name,
+  testhinweis,
+}: {
+  gruppen: Navgruppe[];
+  name: string | null;
+  testhinweis: boolean;
+}) {
+  const pfad = usePathname();
+  const [offen, setOffen] = useState(false);
+
+  const istAktiv = (href: string, genau?: boolean) =>
+    genau ? pfad === href : pfad === href || pfad.startsWith(href + "/");
+
+  const liste = (
+    <nav className="flex-1 overflow-y-auto px-3 py-5" aria-label="Academy">
+      {gruppen.map((g) => (
+        <div key={g.titel} className="mb-6 last:mb-0">
+          <p className="px-3 mb-2 font-mono text-[9px] uppercase tracking-[0.22em] text-[#4d6078]">
+            {g.titel}
+          </p>
+          <ul className="space-y-0.5">
+            {g.punkte.map((p) => {
+              const Symbol = SYMBOLE[p.symbol] ?? LayoutDashboard;
+              const aktiv = istAktiv(p.href, p.genau);
+              return (
+                <li key={p.href}>
+                  <Link
+                    href={p.href}
+                    onClick={() => setOffen(false)}
+                    aria-current={aktiv ? "page" : undefined}
+                    className={`group relative flex items-center gap-3 rounded-lg px-3 py-2 text-[13px] transition-colors ${
+                      aktiv
+                        ? "bg-[rgba(0,184,255,.08)] text-[#eaf6ff]"
+                        : "text-[#8b9bb0] hover:bg-[rgba(255,255,255,.03)] hover:text-[#dce9f6]"
+                    }`}
+                  >
+                    {aktiv && (
+                      <span className="absolute left-0 top-1/2 h-4 w-[2px] -translate-y-1/2 rounded-full bg-[#00b8ff] shadow-[0_0_10px_rgba(0,184,255,.9)]" />
+                    )}
+                    <Symbol
+                      size={15}
+                      className={aktiv ? "text-[#00b8ff]" : "text-[#52687f] group-hover:text-[#8b9bb0]"}
+                    />
+                    <span className="truncate">{p.label}</span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ))}
+    </nav>
+  );
+
+  const kopf = (
+    <Link href="/akademie" className="flex items-center gap-2.5" onClick={() => setOffen(false)}>
+      <GraduationCap size={19} className="text-[#00b8ff]" />
+      <span className="text-[#f0f0f0] font-semibold tracking-tight">
+        OKUN <span className="text-[#00b8ff]">Academy</span>
+      </span>
+    </Link>
+  );
+
+  const fuss = (
+    <div className="border-t border-[#111e30] px-4 py-4">
+      {testhinweis && (
+        <p className="mb-3 rounded-md border border-[#3d2a0a] bg-[#1a1208] px-2.5 py-1.5 text-[10.5px] leading-snug text-[#f59e0b]">
+          Testinhalt — noch nicht die endgültigen Kursmaterialien.
+        </p>
+      )}
+      <div className="flex items-center justify-between gap-3">
+        <span className="truncate text-xs text-[#8b9bb0]">{name ?? "Angemeldet"}</span>
+        <button
+          onClick={() => signOut({ callbackUrl: "/login" })}
+          className="flex items-center gap-1.5 text-[11px] text-[#5b6b7f] hover:text-[#c9d4e4] transition-colors"
+        >
+          <LogOut size={12} /> Abmelden
+        </button>
+      </div>
+    </div>
+  );
+
+  return (
+    <>
+      {/* Breit: fest am Rand. */}
+      <aside className="hidden lg:flex fixed inset-y-0 left-0 z-30 w-[248px] flex-col border-r border-[#111e30] bg-[#060a10]">
+        <div className="flex h-16 items-center border-b border-[#111e30] px-5">{kopf}</div>
+        {liste}
+        {fuss}
+      </aside>
+
+      {/* Schmal: Leiste oben, Schublade dahinter. */}
+      <header className="lg:hidden sticky top-0 z-30 flex h-14 items-center justify-between border-b border-[#111e30] bg-[#060a10]/95 px-4 backdrop-blur">
+        {kopf}
+        <button
+          onClick={() => setOffen(true)}
+          aria-label="Menü öffnen"
+          aria-expanded={offen}
+          className="rounded-lg p-2 text-[#8b9bb0] hover:text-[#f0f0f0]"
+        >
+          <Menu size={20} />
+        </button>
+      </header>
+      {offen && (
+        <div className="lg:hidden fixed inset-0 z-40" role="dialog" aria-modal="true" aria-label="Menü">
+          <button
+            aria-label="Menü schließen"
+            className="absolute inset-0 bg-black/60"
+            onClick={() => setOffen(false)}
+          />
+          <div className="absolute inset-y-0 left-0 flex w-[280px] max-w-[85vw] flex-col border-r border-[#111e30] bg-[#060a10]">
+            <div className="flex h-14 items-center justify-between border-b border-[#111e30] px-4">
+              {kopf}
+              <button
+                onClick={() => setOffen(false)}
+                aria-label="Menü schließen"
+                className="rounded-lg p-2 text-[#8b9bb0] hover:text-[#f0f0f0]"
+              >
+                <X size={18} />
+              </button>
+            </div>
+            {liste}
+            {fuss}
+          </div>
+        </div>
+      )}
+    </>
+  );
+}

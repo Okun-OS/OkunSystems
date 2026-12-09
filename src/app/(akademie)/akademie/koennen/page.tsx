@@ -21,7 +21,10 @@ export default async function KoennenSeite() {
   const user = session?.user as { id?: string } | undefined;
   if (!user?.id) redirect("/login?ziel=/akademie/koennen");
 
-  if (!(await istFreigegeben("uebungen"))) redirect("/akademie");
+  if (!(await istFreigegeben("uebungen")) || !(await istFreigegeben("skilltree"))) {
+    redirect("/akademie");
+  }
+  const mitXp = await istFreigegeben("aktivitaets_xp");
 
   const stand = await koennenstand(user.id);
   const stufe = stufeVon(stand.xp);
@@ -38,16 +41,27 @@ export default async function KoennenSeite() {
           <h1 className="text-2xl font-bold text-[#f0f0f0]">Ihr Können</h1>
         </div>
         <p className="text-[#888] text-sm">
-          Stufe {stufe.nummer} — {stufe.name} · {stand.xp} XP · {geschafft} von{" "}
-          {stand.aufgaben.length} Übungen geschafft
+          {mitXp && (
+            <>
+              Stufe {stufe.nummer} — {stufe.name} · {stand.xp} XP ·{" "}
+            </>
+          )}
+          {geschafft} von {stand.aufgaben.length} Übungen geschafft
         </p>
-        <div className="h-1.5 bg-[#12203a] rounded-full mt-4 max-w-[320px] overflow-hidden">
-          <div className="h-full bg-[#00b8ff] rounded-full transition-all" style={{ width: `${fortschritt}%` }} />
-        </div>
-        {stufe.bis !== null && (
-          <p className="text-[11px] text-[#5b6b7f] mt-2">
-            Noch {stufe.bis - stand.xp} XP bis zur nächsten Stufe.
-          </p>
+        {mitXp && (
+          <>
+            <div className="h-1.5 bg-[#12203a] rounded-full mt-4 max-w-[320px] overflow-hidden">
+              <div
+                className="h-full bg-[#00b8ff] rounded-full transition-all"
+                style={{ width: `${fortschritt}%` }}
+              />
+            </div>
+            {stufe.bis !== null && (
+              <p className="text-[11px] text-[#5b6b7f] mt-2">
+                Noch {stufe.bis - stand.xp} XP bis zur nächsten Stufe.
+              </p>
+            )}
+          </>
         )}
       </div>
 
@@ -82,7 +96,9 @@ export default async function KoennenSeite() {
                             zuletzt {a.letztePunkte}
                           </span>
                         )}
-                        <span className="text-[11px] text-[#5b6b7f] shrink-0">{a.xp} XP</span>
+                        {mitXp && (
+                          <span className="text-[11px] text-[#5b6b7f] shrink-0">{a.xp} XP</span>
+                        )}
                       </>
                     );
                     const klasse =

@@ -12,6 +12,9 @@ import {
   type EngpassKonfig,
   type Rueckmeldung,
 } from "./aufgaben";
+import type { Verbrauch } from "@/lib/strategy-guide/model";
+
+import { kiBudget, protokolliereKi } from "./ki-budget";
 import { beurteileBegruendung, bewerte, fuehreAus } from "./pruefer";
 import { darfLektion, istFreigegeben, meineBerechtigungen } from "./zugriff";
 
@@ -120,7 +123,8 @@ export type Ergebnis =
       runde: number;
       letzteRunde: boolean;
       ergebnis: string;
-      punkte: number;
+      /** Null, wenn Übungen gerade nicht bewertet werden. */
+      punkte: number | null;
       bestanden: boolean;
       rueckmeldung: Rueckmeldung;
       xp: number;
@@ -239,6 +243,17 @@ export async function reicheEin({
     kriterien = [];
   }
 
+  // Alle drei textbasierten Arten lassen ein Modell urteilen. Ist die
+  // KI-Verarbeitung abgeschaltet, gibt es sie nicht — lieber keine Übung als
+  // eine, die stillschweigend Daten an ein Modell schickt.
+  if (!(await istFreigegeben("externe_ki"))) return { art: "aus" };
+  const budget = await kiBudget(userId, "uebung");
+  if (!budget.erlaubt) return { art: "tagesgrenze", grenze: budget.grenze };
+
+  // Ohne Bewertung gibt es Rückmeldung, aber keine Punkte und kein Bestehen.
+  const bewertet = await istFreigegeben("bewertete_aufgaben");
+  const sammler: Verbrauch[] = [];
+
   try {
     let ergebnis = "";
     let rueckmeldung: Rueckmeldung;
@@ -255,13 +270,16 @@ export async function reicheEin({
       // Wer richtig rät und nichts erklären kann, kommt nicht über die
       // Schwelle.
       const richtig = wahl === konfig.loesung;
-      const urteil = await beurteileBegruendung({
-        auftrag: aufgabe.auftrag,
-        ablauf: ablaufZeilen(konfig),
-        gewaehlt: konfig.schritte[wahl].name,
-        richtig,
-        begruendung: text,
-      });
+      const urteil = await beurteileBegruendung(
+        {
+          auftrag: aufgabe.auftrag,
+          ablauf: ablaufZeilen(konfig),
+          gewaehlt: konfig.schritte[wahl].name,
+          richtig,
+          begruendung: text,
+        },
+        sammler
+      );
       punkte = engpassPunkte(richtig, urteil.punkte);
       rueckmeldung = {
         ...urteil,
@@ -280,7 +298,7 @@ export async function reicheEin({
       };
       ergebnis = ablaufZeilen(konfig).join("\n");
     } else {
-      ergebnis = await fuehreAus(text);
+      ergebnis = await fuehreAus(text, sammler);
       const vorher = runde > 1 && letzter ? letzter : null;
       const urteil = await bewerte({
         auftrag: aufgabe.auftrag,
@@ -299,12 +317,14 @@ export async function reicheEin({
         runde,
         vorherigerPrompt: vorher ? leseEingabe(vorher.eingabe).text : null,
         vorherigeLuecken: leseRueckmeldungFeld(vorher?.rueckmeldung ?? null)?.luecken ?? [],
-      });
+      }, sammler);
       rueckmeldung = urteil;
       punkte = urteil.punkte;
     }
 
-    const bestanden = istBestanden(punkte, aufgabe.schwelle);
+    await protokolliereKi(userId, "uebung", sammler);
+
+    const bestanden = bewertet && istBestanden(punkte, aufgabe.schwelle);
     const versuch = await db.akademieVersuch.create({
       data: {
         aufgabeId,
@@ -312,7 +332,7 @@ export async function reicheEin({
         runde,
         eingabe: JSON.stringify({ text, ...(typeof wahl === "number" ? { wahl } : {}) }),
         ergebnis,
-        punkte,
+        punkte: bewertet ? punkte : null,
         bestanden,
         rueckmeldung: JSON.stringify(rueckmeldung),
         laufId: laufId ?? null,
@@ -325,12 +345,15 @@ export async function reicheEin({
       runde,
       letzteRunde: runde >= runden,
       ergebnis,
-      punkte,
+      punkte: bewertet ? punkte : null,
       bestanden,
       rueckmeldung,
       xp: await xpVon(userId),
     };
   } catch (fehler) {
+    // Auch der gescheiterte Aufruf zählt gegen die Grenze — sonst ließe sie
+    // sich mit Fehlern umgehen.
+    await protokolliereKi(userId, "uebung", sammler).catch(() => {});
     console.error("[akademie] Übung fehlgeschlagen:", fehler);
     return {
       art: "fehler",

@@ -20,10 +20,14 @@ import {
   type Geraet,
 } from "../src/lib/akademie/zugang";
 import {
+  FREIGABEN,
+  abgeschalteteAus,
   istAktiv as freigabeAktiv,
   fehlendeVoraussetzungen,
   haengtDaran,
+  standardVon,
 } from "../src/lib/akademie/freigaben";
+import { TAGESGRENZE, budgetstand } from "../src/lib/akademie/ki-budget";
 import { gilt, bekommtUpdates, updatesBis } from "../src/lib/akademie/berechtigung";
 import {
   ARTEN,
@@ -2050,6 +2054,64 @@ test("die Übersicht nennt nur die auffälligen", () => {
   ]);
   assert.equal(treffer.size, 1);
   assert.ok(treffer.has("b"));
+});
+
+
+// ——— Academy: Standards der Schalter und KI-Budget ———
+
+test("ohne Zeile gilt der Standard des Schalters, und der ist nicht für alle gleich", () => {
+  const aus = abgeschalteteAus([]);
+  // Lernen läuft ohne Zutun …
+  assert.equal(freigabeAktiv("uebungen", aus), true);
+  assert.equal(freigabeAktiv("zertifikat", aus), true);
+  // … was laufend Geld kostet oder Daten Dritter berührt, nicht.
+  assert.equal(freigabeAktiv("ki_tutor", aus), false);
+  assert.equal(freigabeAktiv("playground", aus), false);
+  assert.equal(freigabeAktiv("team_fortschritt", aus), false);
+  assert.equal(standardVon("ki_tutor"), false);
+  assert.equal(standardVon("uebungen"), true);
+});
+
+test("eine Zeile sticht den Standard in beide Richtungen", () => {
+  const aus = abgeschalteteAus([
+    { schluessel: "ki_tutor", aktiv: true },
+    { schluessel: "uebungen", aktiv: false },
+  ]);
+  assert.equal(freigabeAktiv("ki_tutor", aus), true);
+  assert.equal(freigabeAktiv("uebungen", aus), false);
+  // Die Prüfung sitzt auf den Übungen auf.
+  assert.equal(freigabeAktiv("abschlusspruefung", aus), false);
+});
+
+test("ohne KI-Verarbeitung gibt es weder Tutor noch Playground", () => {
+  const aus = abgeschalteteAus([
+    { schluessel: "ki_tutor", aktiv: true },
+    { schluessel: "playground", aktiv: true },
+    { schluessel: "externe_ki", aktiv: false },
+  ]);
+  assert.equal(freigabeAktiv("ki_tutor", aus), false);
+  assert.equal(freigabeAktiv("playground", aus), false);
+});
+
+test("jeder Schalter hat eine Gruppe und einen Standard", () => {
+  for (const f of FREIGABEN) {
+    assert.ok(f.label.length > 3);
+    assert.ok(f.gruppe.length > 1);
+    assert.equal(typeof f.standard, "boolean");
+  }
+  // Keine doppelten Schlüssel.
+  assert.equal(new Set(FREIGABEN.map((f) => f.schluessel)).size, FREIGABEN.length);
+});
+
+test("das KI-Budget hat eine Tagesgrenze je Zweck", () => {
+  const frisch = budgetstand("tutor", 0);
+  assert.equal(frisch.erlaubt, true);
+  assert.equal(frisch.rest, TAGESGRENZE.tutor);
+  const voll = budgetstand("tutor", TAGESGRENZE.tutor);
+  assert.equal(voll.erlaubt, false);
+  assert.equal(voll.rest, 0);
+  // Über der Grenze wird der Rest nicht negativ.
+  assert.equal(budgetstand("playground", 999).rest, 0);
 });
 
 console.log(`\n${passed} Tests bestanden.\n`);

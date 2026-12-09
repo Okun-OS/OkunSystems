@@ -1,0 +1,129 @@
+# OKUN Academy — Gap-Analyse
+
+Stand: 9. Dezember 2026, geprüft am Quellcode (Branch `claude/closing-call-connection-issue-lfjuex`).
+
+Vier Kategorien: **vorhanden** (gebaut und geprüft), **teilweise** (ein Teil
+steht, der Rest fehlt), **fehlt**, **nicht verifiziert** (gebaut, aber unter
+echten Bedingungen nicht geprüft — meist, weil hier weder ein KI-Schlüssel
+noch ein Mailversand liegt).
+
+## Was steht
+
+| Bereich | Stand | Anmerkung |
+|---|---|---|
+| Produkte, Preise, Sichtbarkeit | vorhanden | `/admin/akademie` |
+| Stripe-Kasse | nicht verifiziert | Weiterleitung und Webhook gebaut; echte Zahlung nie durchlaufen |
+| Konto nach Zahlung, Zugangsdaten per Mail | nicht verifiziert | Verbuchung geprüft; Mailversand in Railway nicht eingerichtet |
+| Team-Sitze kaufen und verteilen | vorhanden | `/akademie/sitze` |
+| Kursübersicht, Fortschritt | vorhanden | |
+| Video mit Wiedereinstieg | vorhanden | nur mit den Bedienelementen des Browsers |
+| Drei Übungsarten | nicht verifiziert | Regeln und Auswertung geprüft; die KI-Bewertung selbst nie live gelaufen |
+| XP und Stufen | vorhanden | gerechnet, nicht gezählt |
+| Prüfung, Zeugnis, öffentliche Prüfung, PDF | vorhanden | |
+| Geräteplätze, Gerätecode, eine Wiedergabe | vorhanden | Code nur, wenn Mailversand steht |
+| Verdachtsliste | vorhanden | |
+
+## Die 21 Punkte
+
+| # | Bereich | Stand | Was fehlt |
+|---|---|---|---|
+| 1 | Videoplayer: Kapitel, Zeitmarken, Untertitel, Transkript, Vorschau, Tempo | teilweise | Alles außer Abspielen und Wiedereinstieg. Tempo nur über das Browsermenü. |
+| 2 | Video-, PDF-, Text- und interaktive Lektionen | teilweise | Die Lektionsseite kennt nur Video. PDF und Text werden nicht dargestellt. |
+| 3 | Folien, Arbeitsblätter, Downloads, Links, Prompts je Lektion | fehlt | Kein Datenmodell, keine Verwaltung. |
+| 4 | Notizen mit Zeitmarken, Lesezeichen, Favoriten | fehlt | |
+| 5 | Prompt Library | fehlt | |
+| 6 | Prompt Studio | fehlt | |
+| 7 | Grafischer Kompetenzbaum | teilweise | Es gibt eine Liste („Können"). Kein Baum, keine Voraussetzungen. |
+| 8 | Challenge Engine mit verschiedenen Lernspielen | teilweise | Die Engine trägt mehrere Arten; es gibt drei, alle textbasiert. Keine Spielmechanik mit Ziehen, Zuordnen, Entscheiden. |
+| 9 | Animationen (Modulabschluss, Level, XP, Auszeichnungen, Zeugnis) | fehlt | |
+| 10 | AI Tool Directory | fehlt | |
+| 11 | Workflow Library | fehlt | |
+| 12 | Ausfüllbare Arbeitsbücher mit PDF-Export | fehlt | PDF-Erzeugung als Baustein vorhanden. |
+| 13 | KI-Portfolio, Projektverwaltung | fehlt | Nur ein Schalter ohne Funktion. |
+| 14 | AI Skill Profile | fehlt | |
+| 15 | Personalisierte Lernpfade | fehlt | |
+| 16 | AI Tutor mit Kurswissen und Videostellen | fehlt | Nur ein Schalter ohne Funktion. |
+| 17 | AI Playground | fehlt | |
+| 18 | KI-Lexikon, AI Update Center | fehlt | |
+| 19 | Globale Volltextsuche | fehlt | |
+| 20 | Wiederholung, Lernerinnerungen | fehlt | |
+| 21 | Sicherheit, Lizenz, Kopierschutz | teilweise | siehe unten |
+
+## Schalter ohne Funktion
+
+Diese Freigaben standen in der Verwaltung, ohne dass etwas an ihnen hing.
+Das widerspricht dem Grundsatz, nichts als fertig auszugeben, was nur ein
+Schalter ist:
+
+| Schalter | Befund |
+|---|---|
+| `wasserzeichen` | Der Player zeigt das Wasserzeichen immer; der Schalter wird nicht gelesen. |
+| `externe_ki` | Soll jede Verarbeitung durch ein KI-Modell abschalten. Die Übungen rufen das Modell auf, ohne ihn zu lesen. |
+| `ki_tutor` | Nichts dahinter. |
+| `projekte_privat`, `projekt_review` | Nichts dahinter. |
+| `musterloesungen` | Nichts dahinter. |
+| `skilltree`, `aktivitaets_xp` | Werden nicht gelesen. |
+| `bewertete_aufgaben` | Nur als Voraussetzung der Prüfung wirksam. |
+
+## Sicherheit und Kopierschutz im Einzelnen
+
+| Mechanismus | Stand | Befund |
+|---|---|---|
+| Geräteplätze mit Tauschsperre | vorhanden | |
+| Gerätecode per Mail | nicht verifiziert | Setzt sich selbst aus, solange kein Mailversand steht. |
+| Eine Wiedergabe gleichzeitig | vorhanden | |
+| Wasserzeichen im Bild | teilweise | Liegt als Schicht über dem Video. Hält Gelegenheitsnutzer ab, nicht jemanden, der den Bildschirm aufnimmt und es herausschneidet. |
+| Medienadresse | teilweise | Eine signierte Adresse gilt eine Stunde und funktioniert in dieser Zeit für jeden, der sie hat. Keine Prüfung je Abruf. |
+| DRM (Widevine, FairPlay) | fehlt | Braucht einen Videodienst; bewusst nicht Teil dieses Plans. |
+| Schutz von Downloads | fehlt | Es gibt noch keine Downloads. |
+| Personalisierte PDFs | fehlt | |
+| Schutz gegen Massenexport | fehlt | Es gibt noch nichts zu exportieren. |
+| Drosselung der Anmeldung | fehlt | Falsche Passwörter werden nicht gezählt. Nur die Zwei-Faktor-Codes sind begrenzt. |
+| Verdachtsliste | vorhanden | |
+
+## Was sich hier nicht prüfen lässt
+
+- **KI-Aufrufe.** In der Entwicklungsumgebung liegt kein Schlüssel. Geprüft
+  ist, was vor und nach dem Aufruf passiert; das Verhalten des Modells nicht.
+- **Mailversand.** In Railway fehlen `RESEND_API_KEY` und `EMAIL_FROM`.
+- **Zahlung.** Kein Stripe-Schlüssel; der Webhook ist nie von Stripe selbst
+  aufgerufen worden.
+- **Automatische Untertitel und Vorschaubilder aus dem Video.** Dafür müsste
+  das Video serverseitig verarbeitet werden; das gibt es nicht. Untertitel
+  und Transkript entstehen aus einer hochgeladenen Untertiteldatei.
+
+## Plan
+
+Die Reihenfolge folgt einem Gedanken: zuerst, was jede Lektion besser macht,
+dann, was die Academy von einem Videokurs unterscheidet, zuletzt, was Geld
+kostet, solange es läuft.
+
+| Block | Inhalt | KI-Kosten |
+|---|---|---|
+| **A · Fundament** | Schalter bekommen Funktion oder einen ehrlichen Standard; KI-Nutzung wird protokolliert und begrenzt; Seitenleiste; Einstellungen | keine |
+| **B · Lektion als Arbeitsumgebung** | Eigener Player (Kapitel, Zeitmarken, Tempo, Untertitel, Transkript, Vorschau), PDF- und Textlektionen, Materialien, Notizen, Lesezeichen | keine |
+| **C · Bibliothek** | Eine Katalog-Infrastruktur für Prompt Library, Prompt Studio, Tool Directory, Workflow Library, Lexikon, Updates, Vorteile | keine |
+| **D · Spielmechaniken** | Prompt Repair, Workflow Builder, Security Detective, Debugging Challenge, Business Simulator, Agent Architect — deterministisch ausgewertet | keine |
+| **E · Kompetenzbaum und Animationen** | Grafischer Baum mit Voraussetzungen; Animationen, abschaltbar | keine |
+| **F · Arbeitsbücher und Portfolio** | Ausfüllen im Portal, PDF-Export; Projektbereich mit Einreichung | keine |
+| **G · Skill Profile und Lernpfade** | Einstufung vorher/nachher; empfohlene Reihenfolge | keine |
+| **H · Suche** | Eine Suche über alles, als Palette | keine |
+| **I · Tutor und Playground** | Mit Tagesgrenzen und Kostenprotokoll; Schalter standardmäßig aus | **ja** |
+| **J · Wiederholung und Erinnerungen** | Karteikarten; Erinnerungsmails | keine (Mail) |
+| **K · Sicherheit** | Anmelde-Drosselung, Medien nur gegen Berechtigung je Abruf, Download-Schutz, Export-Drossel | keine |
+
+### Grundsätze beim Bauen
+
+- **Eine Infrastruktur, viele Ansichten.** Prompts, Tools, Workflows,
+  Lexikon, Updates und Vorteile sind dasselbe: Einträge mit Kategorie, Text
+  und Zusatzangaben. Sie bekommen eine Tabelle, eine Verwaltung, eine Suche,
+  ein Merken — und je eine eigene Ansicht.
+- **Spiele ohne Modell.** Fünf der sechs gewünschten Spiele lassen sich
+  auswerten, ohne ein KI-Modell zu fragen: Reihenfolge, Zuordnung,
+  Fehlersuche und Budget-Entscheidung haben eine richtige Antwort. Das hält
+  die laufenden Kosten bei null und die Bewertung nachvollziehbar.
+- **Kosten sichtbar.** Jeder KI-Aufruf wird mit Zweck und Verbrauch
+  protokolliert. Was Geld kostet, hat eine Tagesgrenze je Person und ist
+  abgeschaltet, bis es jemand einschaltet.
+- **Testinhalte sind gekennzeichnet.** Alles, was zum Ausprobieren angelegt
+  wird, trägt sichtbar „Testinhalt" und lässt sich in einem Zug entfernen.

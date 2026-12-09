@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import Link from "next/link";
-import { GraduationCap, Euro, ShieldAlert, ToggleLeft, ToggleRight, Gift, Monitor } from "lucide-react";
+import { Cpu, GraduationCap, Euro, ShieldAlert, ToggleLeft, ToggleRight, Gift, Monitor } from "lucide-react";
 
 import { auth } from "@/auth";
 import { db } from "@/lib/db";
@@ -9,6 +9,7 @@ import { freigabestand } from "@/lib/akademie/zugriff";
 import { emailMoeglich } from "@/lib/email";
 import { verdachtsliste } from "@/lib/akademie/geraete-dienst";
 import { SLOTS, WECHSEL_SPERRE_TAGE } from "@/lib/akademie/zugang";
+import { TAGESGRENZE, kiKosten } from "@/lib/akademie/ki-budget";
 
 import {
   erstatteKauf,
@@ -36,7 +37,7 @@ export default async function AkademieVerwaltung() {
   const user = session?.user as { id?: string; role?: string } | undefined;
   if (!user?.id || user.role !== "ADMIN") redirect("/login");
 
-  const [produkte, kategorien, freigaben, kaeufe, verdacht] = await Promise.all([
+  const [produkte, kategorien, freigaben, kaeufe, verdacht, kosten] = await Promise.all([
     db.akademieProdukt.findMany({
       orderBy: { createdAt: "asc" },
       include: { _count: { select: { kaeufe: true, berechtigungen: true } } },
@@ -49,6 +50,7 @@ export default async function AkademieVerwaltung() {
       include: { produkt: { select: { name: true } } },
     }),
     verdachtsliste(),
+    kiKosten(30),
   ]);
 
   const gruppen = [...new Set(freigaben.map((f) => f.gruppe))];
@@ -162,6 +164,10 @@ export default async function AkademieVerwaltung() {
                     <input type="checkbox" name="kaufbar" defaultChecked={p.kaufbar} className="accent-[#00b8ff]" />
                     kaufbar
                   </label>
+                  <label className="flex items-center gap-2 text-xs text-[#f59e0b]">
+                    <input type="checkbox" name="istTest" defaultChecked={p.istTest} className="accent-[#f59e0b]" />
+                    Testinhalt
+                  </label>
                 </div>
                 <button type="submit" className={knopf}>
                   Speichern
@@ -204,7 +210,8 @@ export default async function AkademieVerwaltung() {
           <h2 className="text-[#f0f0f0] font-semibold text-sm">Freigaben</h2>
         </div>
         <p className="text-[#888] text-xs mb-5">
-          Alles läuft, solange du es nicht abschaltest. Grau heißt: läuft nicht — entweder abgeschaltet
+          Das meiste läuft, solange du es nicht abschaltest. Was laufend Geld kostet oder Daten
+          Dritter berührt, ist aus, bis du es einschaltest. Grau heißt: läuft nicht — abgeschaltet
           oder weil eine Voraussetzung fehlt.
         </p>
 
@@ -233,11 +240,65 @@ export default async function AkademieVerwaltung() {
                         wartet auf: {f.fehlt.join(", ")}
                       </span>
                     )}
+                    {!f.standard && !f.eigenerSchalter && (
+                      <span className="text-[11px] text-[#5b6b7f]">aus, bis du es einschaltest</span>
+                    )}
                   </form>
                 ))}
             </div>
           </div>
         ))}
+      </div>
+
+      {/* ——— KI-Kosten ——— */}
+      <div className={karte}>
+        <div className="flex items-center gap-2 mb-2">
+          <Cpu size={16} className="text-[#00b8ff]" />
+          <h2 className="text-[#f0f0f0] font-semibold text-sm">KI-Kosten, letzte 30 Tage</h2>
+        </div>
+        <p className="text-[#888] text-xs mb-5">
+          Jeder Aufruf eines Modells steht hier. Grenzen je Person und Tag: {TAGESGRENZE.uebung}{" "}
+          bewertete Übungen, {TAGESGRENZE.tutor} Tutor-Fragen, {TAGESGRENZE.playground}{" "}
+          Playground-Läufe.
+        </p>
+        {kosten.aufrufe === 0 ? (
+          <p className="text-[#888] text-xs">Noch keine Aufrufe.</p>
+        ) : (
+          <>
+            <div className="flex gap-8 mb-5">
+              <div>
+                <p className="text-xl font-bold text-[#f0f0f0]">
+                  {kosten.euro.toFixed(2).replace(".", ",")} €
+                </p>
+                <p className="text-[10px] uppercase tracking-wide text-[#5b6b7f]">gesamt</p>
+              </div>
+              <div>
+                <p className="text-xl font-bold text-[#f0f0f0]">{kosten.aufrufe}</p>
+                <p className="text-[10px] uppercase tracking-wide text-[#5b6b7f]">Aufrufe</p>
+              </div>
+              {kosten.jeZweck.map((z) => (
+                <div key={z.zweck}>
+                  <p className="text-xl font-bold text-[#c9d4e4]">
+                    {z.euro.toFixed(2).replace(".", ",")} €
+                  </p>
+                  <p className="text-[10px] uppercase tracking-wide text-[#5b6b7f]">
+                    {z.zweck} · {z.aufrufe}
+                  </p>
+                </div>
+              ))}
+            </div>
+            <div className="space-y-1">
+              {kosten.jePerson.map((p) => (
+                <div key={p.userId} className="flex items-center justify-between gap-4 text-[11px]">
+                  <span className="text-[#c9d4e4] truncate">{p.name ?? p.email}</span>
+                  <span className="text-[#5b6b7f] shrink-0">
+                    {p.aufrufe} Aufrufe · {p.euro.toFixed(2).replace(".", ",")} €
+                  </span>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
       </div>
 
       {/* ——— Käufe ——— */}
