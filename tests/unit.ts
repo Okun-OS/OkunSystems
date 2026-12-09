@@ -49,6 +49,20 @@ import {
   type Karte,
 } from "../src/lib/akademie/bibliothek";
 import { alsWerkzeug } from "../src/lib/akademie/werkzeug";
+import { leseNachFeldern, zahl as feldZahl, zeilen as feldZeilen } from "../src/lib/akademie/felder";
+import {
+  SPIELE,
+  geheWeg,
+  laengsteAbfolge,
+  leseSpiel,
+  loesungFuer,
+  mische,
+  spielFehlt,
+  spielkarte,
+  trefferquote,
+  werteAus,
+  zeigtLoesung,
+} from "../src/lib/akademie/spiele";
 import {
   aktivesKapitel,
   alsVtt,
@@ -2478,6 +2492,283 @@ test("ein Werkzeug zeigt beim Datenschutz „nicht bekannt“, wo nichts geprüf
   assert.equal(alsWerkzeug(leseDaten("werkzeug", { partnerText: "Rabatt", partnerUrl: "https://example.com/a" }), false).partner, null);
   // Ein Angebot ohne Adresse ist keins.
   assert.equal(alsWerkzeug(leseDaten("werkzeug", { partnerText: "Rabatt" }), true).partner, null);
+});
+
+
+// ——— Academy: Felder ———
+
+test("Zeilen können Zeilen enthalten, Zahlen werden gelesen", () => {
+  const felder = SPIELE.find((x) => x.schluessel === "entscheidung")!.felder;
+  const d = leseNachFeldern(felder, {
+    kennzahlen: [{ name: "Budget", start: "6000", einheit: "€" }, { name: "", start: 5 }],
+    runden: [
+      { lage: "Womit anfangen?", optionen: [{ text: "A", punkte: "80,5", w1: -100 }, { text: "", punkte: 50 }] },
+      { lage: "", optionen: [] },
+    ],
+  });
+  // Eine Zeile ohne Text ist keine — auch wenn eine Zahl darin steht.
+  assert.equal(feldZeilen(d, "kennzahlen").length, 1);
+  assert.equal(feldZahl(feldZeilen(d, "kennzahlen")[0], "start"), 6000);
+  const runden = feldZeilen(d, "runden");
+  assert.equal(runden.length, 1);
+  const optionen = feldZeilen(runden[0], "optionen");
+  assert.equal(optionen.length, 1);
+  // Eine Zahl mit Komma ist eine Zahl.
+  assert.equal(feldZahl(optionen[0], "punkte"), 80.5);
+  assert.equal(feldZahl(optionen[0], "w1"), -100);
+  // Was keine Zahl ist, zählt als null — nicht als NaN.
+  assert.equal(feldZahl(feldZeilen(leseNachFeldern(felder, { kennzahlen: [{ name: "X", start: "viel" }] }), "kennzahlen")[0], "start"), 0);
+});
+
+// ——— Academy: Spiele ———
+
+const REIHE = { schritte: ["Eins", "Zwei", "Drei", "Vier", "Fünf"].map((text) => ({ text, warum: `weil ${text}` })) };
+
+/** Die Kennungen so legen, dass die Schritte in der gewünschten Reihenfolge liegen. */
+function lege(konfig: unknown, schluessel: string, gewuenscht: number[]): string[] {
+  const karte = spielkarte("reihenfolge", konfig, schluessel);
+  assert.ok(karte && karte.art === "reihenfolge");
+  const mischung = mische(karte.elemente.length, schluessel);
+  return gewuenscht.map((ursprung) => String(mischung.indexOf(ursprung)));
+}
+
+test("gemischt wird für denselben Schlüssel immer gleich — und nie in der richtigen Reihenfolge", () => {
+  assert.deepEqual(mische(6, "aufgabe:konto"), mische(6, "aufgabe:konto"));
+  assert.notDeepEqual(mische(6, "aufgabe:konto"), mische(6, "aufgabe:anderes-konto"));
+  for (let i = 0; i < 200; i++) {
+    const m = mische(4, `s${i}`);
+    assert.deepEqual([...m].sort(), [0, 1, 2, 3]);
+    assert.notDeepEqual(m, [0, 1, 2, 3]);
+  }
+  assert.deepEqual(mische(1, "x"), [0]);
+});
+
+test("die Karte eines Spiels verrät die Lösung nicht", () => {
+  const karte = spielkarte("reihenfolge", REIHE, "k");
+  assert.ok(karte && karte.art === "reihenfolge");
+  assert.equal(karte.elemente.length, 5);
+  // Im Wortlaut der Karte steht kein „warum" und keine Stelle.
+  assert.equal(JSON.stringify(karte).includes("weil"), false);
+  const sicherheit = spielkarte(
+    "fehlersuche",
+    { zeilen: [{ text: "A", fehler: true, warum: "geheim" }, { text: "B", fehler: false }, { text: "C", fehler: false }] },
+    "k"
+  );
+  assert.ok(sicherheit && sicherheit.art === "fehlersuche");
+  assert.equal(sicherheit.anzahl, 1);
+  assert.equal(JSON.stringify(sicherheit).includes("geheim"), false);
+  assert.equal(JSON.stringify(sicherheit).includes("fehler"), true); // nur der Name der Art
+  assert.equal("fehler" in sicherheit.zeilen[0], false);
+});
+
+test("ein unvollständiges Spiel gibt es nicht zu spielen", () => {
+  assert.equal(spielkarte("reihenfolge", { schritte: [{ text: "Eins" }, { text: "Zwei" }] }, "k"), null);
+  assert.deepEqual(spielFehlt("reihenfolge", leseSpiel("reihenfolge", REIHE)), []);
+  assert.equal(spielFehlt("fehlersuche", leseSpiel("fehlersuche", { zeilen: [{ text: "A", fehler: true }, { text: "B", fehler: true }, { text: "C", fehler: true }] })).length, 1);
+  assert.ok(spielFehlt("prompt_reparatur", leseSpiel("prompt_reparatur", {})).length >= 3);
+  assert.deepEqual(werteAus("reihenfolge", {}, { folge: [] }, "k"), { fehler: "Dieses Spiel ist nicht vollständig eingerichtet." });
+});
+
+test("die längste richtige Abfolge wird gefunden", () => {
+  assert.deepEqual(laengsteAbfolge([0, 1, 2, 3]), [0, 1, 2, 3]);
+  assert.equal(laengsteAbfolge([3, 2, 1, 0]).length, 1);
+  // Ein Schritt steht falsch: die übrigen vier bilden die Abfolge.
+  assert.equal(laengsteAbfolge([1, 2, 3, 0, 4]).length, 4);
+  assert.deepEqual(laengsteAbfolge([]), []);
+});
+
+test("Reihenfolge: richtig gelegt gibt volle Punkte, verdreht keine", () => {
+  const richtig = werteAus("reihenfolge", REIHE, { folge: lege(REIHE, "k", [0, 1, 2, 3, 4]) }, "k");
+  assert.ok(!("fehler" in richtig));
+  assert.equal(richtig.punkte, 100);
+  assert.deepEqual(richtig.antwort, { folge: [0, 1, 2, 3, 4] });
+  assert.ok(Object.values(richtig.marken).every((m) => m === "richtig"));
+
+  const verdreht = werteAus("reihenfolge", REIHE, { folge: lege(REIHE, "k", [4, 3, 2, 1, 0]) }, "k");
+  assert.ok(!("fehler" in verdreht));
+  assert.equal(verdreht.punkte, 0);
+
+  // Ein Schritt an der falschen Stelle: 75 Punkte, und genau er ist markiert.
+  const einer = werteAus("reihenfolge", REIHE, { folge: lege(REIHE, "k", [1, 2, 3, 0, 4]) }, "k");
+  assert.ok(!("fehler" in einer));
+  assert.equal(einer.punkte, 75);
+  assert.equal(Object.values(einer.marken).filter((m) => m === "falsch").length, 1);
+  assert.ok(einer.rueckmeldung.luecken[0].includes("Eins"));
+  assert.ok(einer.rueckmeldung.luecken[0].includes("zu spät"));
+});
+
+test("Reihenfolge: wer nicht alles legt oder doppelt legt, bekommt keine Punkte, sondern einen Hinweis", () => {
+  assert.ok("fehler" in werteAus("reihenfolge", REIHE, { folge: ["0", "1"] }, "k"));
+  assert.ok("fehler" in werteAus("reihenfolge", REIHE, { folge: ["0", "0", "1", "2", "3"] }, "k"));
+  assert.ok("fehler" in werteAus("reihenfolge", REIHE, { folge: ["0", "1", "2", "3", "9"] }, "k"));
+  assert.ok("fehler" in werteAus("reihenfolge", REIHE, null, "k"));
+});
+
+const FAECHER = {
+  faecher: [
+    { name: "KI", karten: [{ text: "Zusammenfassen", warum: "Vorarbeit" }, { text: "Entwurf" }] },
+    { name: "Mensch", karten: [{ text: "Preis festlegen" }, { text: "Freigeben" }] },
+  ],
+};
+
+test("Zuordnung: gezählt wird, was im richtigen Fach liegt", () => {
+  const karte = spielkarte("zuordnung", FAECHER, "k");
+  assert.ok(karte && karte.art === "zuordnung");
+  assert.equal(karte.karten.length, 4);
+  const richtigesFach = (text: string) => (text === "Zusammenfassen" || text === "Entwurf" ? "0" : "1");
+
+  const alles = Object.fromEntries(karte.karten.map((k) => [k.id, richtigesFach(k.text)]));
+  const voll = werteAus("zuordnung", FAECHER, { zuordnung: alles }, "k");
+  assert.ok(!("fehler" in voll));
+  assert.equal(voll.punkte, 100);
+
+  // Eine Karte ins falsche Fach: drei von vier.
+  const eine = karte.karten.find((k) => k.text === "Preis festlegen")!;
+  const fast = werteAus("zuordnung", FAECHER, { zuordnung: { ...alles, [eine.id]: "0" } }, "k");
+  assert.ok(!("fehler" in fast));
+  assert.equal(fast.punkte, 75);
+  assert.equal(fast.marken[eine.id], "falsch");
+  // Die Rückmeldung sagt, was nicht passt — aber nicht, wohin es gehört.
+  assert.ok(fast.rueckmeldung.luecken[0].includes("gehört nicht zu „KI“"));
+  assert.equal(fast.rueckmeldung.luecken.join(" ").includes("Mensch"), false);
+
+  // Eine Karte fehlt.
+  const { [eine.id]: _weg, ...unvollstaendig } = alles;
+  void _weg;
+  assert.ok("fehler" in werteAus("zuordnung", FAECHER, { zuordnung: unvollstaendig }, "k"));
+});
+
+test("Fehlersuche: ein Fehlalarm kostet so viel wie ein Treffer bringt", () => {
+  assert.equal(trefferquote(3, 0, 3), 100);
+  assert.equal(trefferquote(2, 0, 3), 67);
+  assert.equal(trefferquote(3, 1, 3), 67);
+  // Alles anzukreuzen ist keine Strategie.
+  assert.equal(trefferquote(3, 3, 3), 0);
+  assert.equal(trefferquote(1, 4, 3), 0);
+  assert.equal(trefferquote(0, 0, 0), 0);
+
+  const konfig = {
+    zeilen: [
+      { text: "Harmlos", fehler: false, warum: "Verrät nichts." },
+      { text: "Passwort im Chat", fehler: true, warum: "Zugangsdaten gehören nie in einen Chat." },
+      { text: "Kundenname", fehler: true, warum: "Personenbezug." },
+    ],
+  };
+  const u = werteAus("fehlersuche", konfig, { markiert: ["1", "0"] }, "k");
+  assert.ok(!("fehler" in u));
+  assert.equal(u.punkte, 0); // ein Treffer, ein Fehlalarm, zwei zu finden
+  assert.equal(u.marken["1"], "richtig");
+  assert.equal(u.marken["0"], "falsch");
+  assert.ok(u.rueckmeldung.staerken[0].includes("Zugangsdaten"));
+  // Was übersehen wurde, wird gezählt, aber nicht verraten.
+  assert.ok(u.rueckmeldung.luecken.some((l) => l.includes("übersehen")));
+  assert.equal(u.rueckmeldung.luecken.join(" ").includes("Personenbezug"), false);
+  assert.ok("fehler" in werteAus("fehlersuche", konfig, { markiert: [] }, "k"));
+});
+
+const PLANSPIEL = {
+  kennzahlen: [{ name: "Budget", start: 1000, einheit: "€" }],
+  runden: [
+    { lage: "Runde eins", optionen: [{ text: "Gut", folge: "Es klappt.", punkte: 100, w1: -200 }, { text: "Schlecht", folge: "Es klappt nicht.", punkte: 0, w1: -900 }] },
+    { lage: "Runde zwei", optionen: [{ text: "Mittel", folge: "Geht so.", punkte: 50, w1: -100 }, { text: "Gut", folge: "Prima.", punkte: 100, w1: 0 }] },
+  ],
+};
+
+function waehle(konfig: unknown, schluessel: string, texte: string[]): string[] {
+  const karte = spielkarte("entscheidung", konfig, schluessel);
+  assert.ok(karte && karte.art === "entscheidung");
+  return texte.map((t, i) => karte.runden[i].optionen.find((o) => o.text === t)!.id);
+}
+
+test("Entscheidung: die Punkte sind der Schnitt, die Kennzahlen laufen mit", () => {
+  const u = werteAus("entscheidung", PLANSPIEL, { wahl: waehle(PLANSPIEL, "k", ["Gut", "Mittel"]) }, "k");
+  assert.ok(!("fehler" in u));
+  assert.equal(u.punkte, 75);
+  assert.deepEqual(u.verlauf?.map((v) => v.kennzahlen[0]), [800, 700]);
+  assert.equal(u.verlauf?.[0].folge, "Es klappt.");
+  assert.deepEqual(u.antwort, { wahl: [0, 0] });
+
+  const schlecht = werteAus("entscheidung", PLANSPIEL, { wahl: waehle(PLANSPIEL, "k", ["Schlecht", "Gut"]) }, "k");
+  assert.ok(!("fehler" in schlecht));
+  assert.equal(schlecht.punkte, 50);
+  assert.ok(schlecht.rueckmeldung.luecken[0].includes("Runde 1"));
+  // Nicht jede Runde entschieden.
+  assert.ok("fehler" in werteAus("entscheidung", PLANSPIEL, { wahl: ["0"] }, "k"));
+  assert.ok("fehler" in werteAus("entscheidung", PLANSPIEL, { wahl: ["0", "7"] }, "k"));
+});
+
+test("Entscheidung: der Weg lässt sich Runde für Runde nachgehen", () => {
+  const d = leseSpiel("entscheidung", PLANSPIEL);
+  const wahl = waehle(PLANSPIEL, "k", ["Gut", "Gut"]);
+  const halb = geheWeg(d, wahl.slice(0, 1), "k");
+  assert.equal(halb?.verlauf.length, 1);
+  assert.equal(halb?.verlauf[0].kennzahlen[0], 800);
+  // Mehr Entscheidungen als Runden gibt es nicht.
+  assert.equal(geheWeg(d, [...wahl, "0"], "k"), null);
+  // Die Karte nennt weder Punkte noch Folgen.
+  const karte = JSON.stringify(spielkarte("entscheidung", PLANSPIEL, "k"));
+  assert.equal(karte.includes("Es klappt"), false);
+  assert.equal(karte.includes("punkte"), false);
+});
+
+const REPARATUR = {
+  prompt: "Schreib was.",
+  ziel: "Ein Text für die Startseite.",
+  maengel: [
+    { text: "Zielgruppe fehlt", zutrifft: true, warum: "Ohne Leser kein Ton." },
+    { text: "Länge fehlt", zutrifft: true },
+    { text: "Zu höflich", zutrifft: false, warum: "Höflichkeit schadet nicht." },
+  ],
+  fassungen: [
+    { text: "Die gute Fassung", punkte: 100, warum: "Alles da." },
+    { text: "Die halbe Fassung", punkte: 40 },
+  ],
+};
+
+test("Prompt-Reparatur: Erkennen und Beheben zählen je zur Hälfte", () => {
+  const karte = spielkarte("prompt_reparatur", REPARATUR, "k");
+  assert.ok(karte && karte.art === "prompt_reparatur");
+  assert.equal(karte.anzahl, 2);
+  const m = (text: string) => karte.maengel.find((x) => x.text === text)!.id;
+  const f = (text: string) => karte.fassungen.find((x) => x.text === text)!.id;
+
+  const voll = werteAus("prompt_reparatur", REPARATUR, { maengel: [m("Zielgruppe fehlt"), m("Länge fehlt")], fassung: f("Die gute Fassung") }, "k");
+  assert.ok(!("fehler" in voll));
+  assert.equal(voll.punkte, 100);
+
+  // Die richtige Fassung geraten, aber nur eine Schwäche erkannt und eine falsche angekreuzt.
+  const geraten = werteAus("prompt_reparatur", REPARATUR, { maengel: [m("Zielgruppe fehlt"), m("Zu höflich")], fassung: f("Die gute Fassung") }, "k");
+  assert.ok(!("fehler" in geraten));
+  assert.equal(geraten.punkte, 50);
+  assert.equal(geraten.marken[`m${m("Zu höflich")}`], "falsch");
+
+  // Alles erkannt, aber die schwächere Fassung gewählt.
+  const halb = werteAus("prompt_reparatur", REPARATUR, { maengel: [m("Zielgruppe fehlt"), m("Länge fehlt")], fassung: f("Die halbe Fassung") }, "k");
+  assert.ok(!("fehler" in halb));
+  assert.equal(halb.punkte, 70);
+  assert.equal(halb.marken[`f${f("Die halbe Fassung")}`], "falsch");
+
+  assert.ok("fehler" in werteAus("prompt_reparatur", REPARATUR, { maengel: [m("Länge fehlt")] }, "k"));
+  assert.ok("fehler" in werteAus("prompt_reparatur", REPARATUR, { maengel: [], fassung: f("Die gute Fassung") }, "k"));
+});
+
+test("die Musterlösung steht in den Bausteinen", () => {
+  assert.deepEqual(loesungFuer("reihenfolge", REIHE)[0], { titel: "1. Eins", text: "weil Eins" });
+  assert.equal(loesungFuer("zuordnung", FAECHER)[0].text, "Zusammenfassen — Vorarbeit\nEntwurf");
+  assert.deepEqual(loesungFuer("entscheidung", PLANSPIEL).map((p) => p.text), ["Es klappt.", "Prima."]);
+  const r = loesungFuer("prompt_reparatur", REPARATUR);
+  assert.equal(r.length, 3);
+  assert.ok(r[2].text.startsWith("Die gute Fassung"));
+});
+
+test("die Musterlösung gibt es nach dem Bestehen oder nach drei Fehlversuchen — in der Prüfung nie", () => {
+  const basis = { schalterAn: true, bestanden: false, fehlversuche: 0, inPruefung: false };
+  assert.equal(zeigtLoesung(basis), false);
+  assert.equal(zeigtLoesung({ ...basis, fehlversuche: 2 }), false);
+  assert.equal(zeigtLoesung({ ...basis, fehlversuche: 3 }), true);
+  assert.equal(zeigtLoesung({ ...basis, bestanden: true }), true);
+  assert.equal(zeigtLoesung({ ...basis, bestanden: true, schalterAn: false }), false);
+  assert.equal(zeigtLoesung({ ...basis, bestanden: true, inPruefung: true }), false);
 });
 
 console.log(`\n${passed} Tests bestanden.\n`);

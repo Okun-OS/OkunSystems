@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { ArrowLeft, Target } from "lucide-react";
+import { ArrowLeft, Gamepad2, Pencil, Target } from "lucide-react";
 
 import { auth } from "@/auth";
 import { db } from "@/lib/db";
 import { ARTEN, leseEngpass } from "@/lib/akademie/aufgaben";
+import { SPIELE, istSpielart, leseSpiel, spielFehlt, spielName } from "@/lib/akademie/spiele";
 
 import { legeUebungAn, loescheUebung, speichereUebung } from "./actions";
 
@@ -38,11 +39,12 @@ export default async function UebungenVerwaltung() {
   const user = session?.user as { id?: string; role?: string } | undefined;
   if (!user?.id || user.role !== "ADMIN") redirect("/login");
 
-  const [aufgaben, lektionen] = await Promise.all([
+  const [aufgaben, lektionen, produkte] = await Promise.all([
     db.akademieAufgabe.findMany({
       orderBy: [{ lektionId: "asc" }, { position: "asc" }],
       include: {
         lektion: { select: { title: true, chapter: { select: { title: true } } } },
+        produkt: { select: { name: true } },
         _count: { select: { versuche: true } },
       },
     }),
@@ -51,6 +53,7 @@ export default async function UebungenVerwaltung() {
       orderBy: [{ chapterId: "asc" }, { order: "asc" }],
       select: { id: true, title: true, chapter: { select: { title: true } } },
     }),
+    db.akademieProdukt.findMany({ orderBy: { name: "asc" }, select: { id: true, name: true } }),
   ]);
 
   return (
@@ -69,7 +72,8 @@ export default async function UebungenVerwaltung() {
         </div>
         <p className="text-[#888] text-sm">
           Gelernt wird nicht am Zusehen. Jede Übung stellt eine Aufgabe, lässt den Lernenden
-          antworten und gibt eine Rückmeldung — ohne die Lösung zu verraten.
+          antworten und gibt eine Rückmeldung — ohne die Lösung zu verraten. Übungen mit Freitext
+          beurteilt eine KI (kostet je Versuch); Spiele werden gerechnet und kosten nichts.
         </p>
       </div>
 
@@ -77,7 +81,42 @@ export default async function UebungenVerwaltung() {
         {aufgaben.length === 0 && (
           <p className="text-[#888] text-xs">Noch keine Übung angelegt.</p>
         )}
-        {aufgaben.map((a) => (
+        {aufgaben.filter((a) => istSpielart(a.art)).map((a) => {
+          const art = a.art as Parameters<typeof leseSpiel>[0];
+          const daten = leseSpiel(art, a.konfig);
+          const fehlt = spielFehlt(art, daten);
+          return (
+            <div key={a.id} className="flex items-center gap-3 bg-[#0c1520] border border-[#1a2840] rounded-xl px-5 py-4">
+              <Gamepad2 size={16} className="text-[#00b8ff] shrink-0" />
+              <div className="min-w-0 flex-1">
+                <Link href={`/admin/akademie/uebungen/${a.id}`} className="block truncate text-sm text-[#f0f0f0] hover:text-[#00b8ff]">
+                  {a.titel}
+                </Link>
+                <p className="mt-0.5 truncate text-[11px] text-[#5b6b7f]">
+                  {spielName(art, daten)} ·{" "}
+                  {a.lektion ? `${a.lektion.chapter.title} · ${a.lektion.title}` : `freie Challenge · ${a.produkt?.name ?? "ohne Produkt"}`}
+                  {" · "}
+                  {a._count.versuche} Versuche
+                </p>
+              </div>
+              <span
+                className={`shrink-0 rounded-md border px-2 py-1 text-[11px] ${
+                  fehlt.length > 0
+                    ? "border-[#f5a524]/40 text-[#f5a524]"
+                    : a.aktiv
+                      ? "border-[#3ddc97]/40 text-[#3ddc97]"
+                      : "border-[#1a2840] text-[#8a9bb0]"
+                }`}
+              >
+                {fehlt.length > 0 ? "unvollständig" : a.aktiv ? "eingeschaltet" : "abgeschaltet"}
+              </span>
+              <Link href={`/admin/akademie/uebungen/${a.id}`} aria-label={`${a.titel} einrichten`} className="shrink-0 p-1.5 text-[#5b6b7f] hover:text-[#00b8ff]">
+                <Pencil size={14} />
+              </Link>
+            </div>
+          );
+        })}
+        {aufgaben.filter((a) => !istSpielart(a.art)).map((a) => (
           <form
             key={a.id}
             action={speichereUebung}
@@ -108,6 +147,13 @@ export default async function UebungenVerwaltung() {
               rows={3}
               className={`${feld} mb-3`}
               placeholder="Woran gemessen wird — je Zeile ein Kriterium"
+            />
+            <textarea
+              name="musterloesung"
+              defaultValue={a.musterloesung ?? ""}
+              rows={2}
+              className={`${feld} mb-3`}
+              placeholder="Musterlösung (freiwillig) — wird erst nach dem Bestehen oder nach drei misslungenen Anläufen gezeigt"
             />
 
             {a.art === "engpass" && (
@@ -171,25 +217,44 @@ export default async function UebungenVerwaltung() {
 
       <form action={legeUebungAn} className="bg-[#0c1520] border border-[#1a2840] rounded-xl p-5">
         <p className="text-[11px] text-[#888] mb-3">Neue Übung</p>
-        <div className="grid grid-cols-2 gap-3 mb-2">
-          <select name="lektionId" className={feld} required defaultValue="">
-            <option value="" disabled>
-              Lektion
-            </option>
+        <div className="grid sm:grid-cols-3 gap-3 mb-2">
+          <select name="art" className={feld} defaultValue="zwei_prompts" aria-label="Art">
+            <optgroup label="Freitext — eine KI beurteilt">
+              {ARTEN.map((a) => (
+                <option key={a.schluessel} value={a.schluessel}>
+                  {a.name}
+                </option>
+              ))}
+            </optgroup>
+            <optgroup label="Spiele — werden gerechnet">
+              {SPIELE.map((a) => (
+                <option key={a.schluessel} value={a.schluessel}>
+                  {a.schluessel === "fehlersuche" ? "Security Detective / Debugging Challenge" : a.name} — {a.mechanik}
+                </option>
+              ))}
+            </optgroup>
+          </select>
+          <select name="lektionId" className={feld} defaultValue="" aria-label="Lektion">
+            <option value="">Keine Lektion</option>
             {lektionen.map((l) => (
               <option key={l.id} value={l.id}>
                 {l.chapter.title} · {l.title}
               </option>
             ))}
           </select>
-          <select name="art" className={feld} defaultValue="zwei_prompts">
-            {ARTEN.map((a) => (
-              <option key={a.schluessel} value={a.schluessel}>
-                {a.name}
+          <select name="produktId" className={feld} defaultValue="" aria-label="Produkt">
+            <option value="">Kein Produkt</option>
+            {produkte.map((p) => (
+              <option key={p.id} value={p.id}>
+                {p.name}
               </option>
             ))}
           </select>
         </div>
+        <p className="text-[11px] text-[#5b6b7f] mb-3 leading-relaxed">
+          Mit Lektion erscheint die Übung unter der Lektion. Ohne Lektion, aber mit Produkt, ist sie eine freie
+          Challenge für alle Käufer des Produkts. Bei einem Spiel folgen die Bausteine auf der nächsten Seite.
+        </p>
         <input name="titel" placeholder="Titel" className={`${feld} mb-2`} required />
         <textarea
           name="auftrag"

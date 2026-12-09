@@ -6,7 +6,8 @@ import { auth } from "@/auth";
 import { db } from "@/lib/db";
 import { leseEngpass } from "@/lib/akademie/aufgaben";
 import { istFreigegeben } from "@/lib/akademie/zugriff";
-import { eigenerKontext } from "@/lib/akademie/uebung";
+import { istSpielart, spielkarte } from "@/lib/akademie/spiele";
+import { eigenerKontext, mischschluessel } from "@/lib/akademie/uebung";
 
 import { Uebung } from "../../lektion/[id]/Uebung";
 import { schliesseAb } from "../aktionen";
@@ -133,6 +134,7 @@ export default async function LaufSeite({ params }: { params: Promise<{ laufId: 
               schritte={a.art === "engpass" ? (leseEngpass(a.konfig)?.schritte ?? []) : []}
               eigenerKontext={a.art === "eigener_betrieb" ? kontext : null}
               laufId={lauf.id}
+              spiel={istSpielart(a.art) ? spielkarte(a.art, a.konfig, mischschluessel(a.id, user.id as string)) : null}
             />
           )
         )}

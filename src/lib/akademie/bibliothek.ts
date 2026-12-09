@@ -1,4 +1,16 @@
-import { sichereAdresse } from "./lektion";
+import {
+  jaNein,
+  leseNachFeldern,
+  optionLabel,
+  zeichen,
+  zeilen,
+  type Daten,
+  type Feld,
+  type Option,
+} from "./felder";
+
+export { jaNein, liste, optionLabel, zeichen, zeilen } from "./felder";
+export type { Daten, Feld, Option, Spalte, Wert, Zeile } from "./felder";
 
 /**
  * Die Bibliothek: sieben Arten von Einträgen, eine Mechanik.
@@ -15,23 +27,6 @@ export type Eintragsart = (typeof ARTEN)[number];
 export function istEintragsart(wert: string): wert is Eintragsart {
   return (ARTEN as readonly string[]).includes(wert);
 }
-
-export type Option = { wert: string; label: string };
-
-export type Spalte = {
-  schluessel: string;
-  label: string;
-  art: "zeile" | "text" | "auswahl" | "ja_nein";
-  optionen?: readonly Option[];
-  platzhalter?: string;
-};
-
-type Feldbasis = { schluessel: string; label: string; hilfe?: string; platzhalter?: string };
-
-export type Feld =
-  | (Feldbasis & { art: "zeile" | "text" | "adresse" | "liste" | "ja_nein" })
-  | (Feldbasis & { art: "auswahl"; optionen: readonly Option[] })
-  | (Feldbasis & { art: "zeilen"; spalten: readonly Spalte[]; einheit: string });
 
 export type Artbeschreibung = {
   art: Eintragsart;
@@ -269,123 +264,13 @@ export const BESCHREIBUNG: Record<Eintragsart, Artbeschreibung> = {
 
 // ——— Daten lesen ———
 
-export type Zeile = Record<string, string | boolean>;
-export type Wert = string | boolean | string[] | Zeile[];
-export type Daten = Record<string, Wert>;
-
-const ZEILE_MAX = 300;
-const TEXT_MAX = 20000;
-const LISTE_MAX = 40;
-const ZEILEN_MAX = 40;
-
-function alsZeichen(wert: unknown, max: number): string {
-  return typeof wert === "string" ? wert.replace(/\r/g, "").trim().slice(0, max) : "";
-}
-
-function alsListe(wert: unknown): string[] {
-  const roh = Array.isArray(wert) ? wert : typeof wert === "string" ? wert.split("\n") : [];
-  return roh
-    .map((x) => alsZeichen(x, ZEILE_MAX).replace(/^[-•]\s*/, ""))
-    .filter(Boolean)
-    .slice(0, LISTE_MAX);
-}
-
-function alsWahl(wert: unknown, optionen: readonly Option[]): string {
-  const w = alsZeichen(wert, 60);
-  return optionen.some((o) => o.wert === w) ? w : "";
-}
-
-function alsJaNein(wert: unknown): boolean {
-  return wert === true || wert === "true" || wert === "on" || wert === "ja";
-}
-
-function alsZeilen(wert: unknown, spalten: readonly Spalte[]): Zeile[] {
-  let roh: unknown = wert;
-  if (typeof roh === "string") {
-    try {
-      roh = JSON.parse(roh);
-    } catch {
-      roh = [];
-    }
-  }
-  if (!Array.isArray(roh)) return [];
-  const zeilen: Zeile[] = [];
-  for (const r of roh) {
-    if (!r || typeof r !== "object") continue;
-    const quelle = r as Record<string, unknown>;
-    const zeile: Zeile = {};
-    let etwas = false;
-    for (const s of spalten) {
-      if (s.art === "ja_nein") {
-        zeile[s.schluessel] = alsJaNein(quelle[s.schluessel]);
-      } else if (s.art === "auswahl") {
-        zeile[s.schluessel] = alsWahl(quelle[s.schluessel], s.optionen ?? []);
-      } else {
-        const text = alsZeichen(quelle[s.schluessel], s.art === "text" ? TEXT_MAX : ZEILE_MAX);
-        zeile[s.schluessel] = text;
-        if (text) etwas = true;
-      }
-    }
-    // Eine Zeile, in der nichts steht, ist keine.
-    if (etwas) zeilen.push(zeile);
-    if (zeilen.length >= ZEILEN_MAX) break;
-  }
-  return zeilen;
-}
-
 /**
  * Die Zusatzdaten eines Eintrags in Form bringen.
  *
- * Für das Speichern und für das Lesen dieselbe Funktion: Was in der
- * Datenbank steht, kann älter sein als die Feldliste, und was aus dem
- * Formular kommt, kann alles sein. Heraus kommt nur, was die Art kennt.
+ * Heraus kommt nur, was die Art kennt.
  */
 export function leseDaten(art: Eintragsart, roh: unknown): Daten {
-  let quelle: Record<string, unknown> = {};
-  if (typeof roh === "string") {
-    try {
-      const gelesen: unknown = JSON.parse(roh);
-      if (gelesen && typeof gelesen === "object") quelle = gelesen as Record<string, unknown>;
-    } catch {
-      quelle = {};
-    }
-  } else if (roh && typeof roh === "object") {
-    quelle = roh as Record<string, unknown>;
-  }
-
-  const daten: Daten = {};
-  for (const f of BESCHREIBUNG[art].felder) {
-    const w = quelle[f.schluessel];
-    if (f.art === "zeile") daten[f.schluessel] = alsZeichen(w, ZEILE_MAX);
-    else if (f.art === "text") daten[f.schluessel] = alsZeichen(w, TEXT_MAX);
-    else if (f.art === "adresse") daten[f.schluessel] = sichereAdresse(alsZeichen(w, 500)) ?? "";
-    else if (f.art === "liste") daten[f.schluessel] = alsListe(w);
-    else if (f.art === "ja_nein") daten[f.schluessel] = alsJaNein(w);
-    else if (f.art === "auswahl") daten[f.schluessel] = alsWahl(w, f.optionen);
-    else if (f.art === "zeilen") daten[f.schluessel] = alsZeilen(w, f.spalten);
-  }
-  return daten;
-}
-
-/** Zugriffe auf gelesene Daten — damit die Seiten nicht raten, was drinsteht. */
-export function zeichen(daten: Daten, schluessel: string): string {
-  const w = daten[schluessel];
-  return typeof w === "string" ? w : "";
-}
-export function liste(daten: Daten, schluessel: string): string[] {
-  const w = daten[schluessel];
-  return Array.isArray(w) ? w.filter((x): x is string => typeof x === "string") : [];
-}
-export function zeilen(daten: Daten, schluessel: string): Zeile[] {
-  const w = daten[schluessel];
-  return Array.isArray(w) ? w.filter((x): x is Zeile => typeof x === "object" && x !== null) : [];
-}
-export function jaNein(daten: Daten, schluessel: string): boolean {
-  return daten[schluessel] === true;
-}
-
-export function optionLabel(optionen: readonly Option[], wert: string): string {
-  return optionen.find((o) => o.wert === wert)?.label ?? "";
+  return leseNachFeldern(BESCHREIBUNG[art].felder, roh);
 }
 
 export function stufenLabel(wert: string): string {

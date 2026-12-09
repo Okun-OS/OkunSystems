@@ -179,6 +179,8 @@ export default async function LektionSeite({
               xp={mitXp ? u.xp : null}
               schwelle={u.schwelle}
               bereitsBestanden={u.bestanden}
+              spiel={u.spiel}
+              loesung={u.loesung}
             />
           ))}
         </div>

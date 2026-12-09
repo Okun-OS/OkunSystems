@@ -467,6 +467,212 @@ async function legeBibliothekAn() {
   }
 }
 
+// ——— Spiele ———
+
+type Testspiel = {
+  schluessel: string;
+  art: string;
+  titel: string;
+  auftrag: string;
+  /** Hängt an dieser Lektion — oder, wenn leer, als freie Challenge am Produkt. */
+  lektionId?: string;
+  xp: number;
+  konfig: Record<string, unknown>;
+};
+
+const SPIELE: Testspiel[] = [
+  {
+    schluessel: "test-ak-spiel-reihenfolge",
+    art: "reihenfolge",
+    titel: "[TEST] Vom Gespräch zum Angebot",
+    auftrag: "Ein Betrieb will Angebote mit KI-Hilfe schneller schreiben. Bringen Sie die Schritte in die Reihenfolge, in der sie sinnvoll aufeinander folgen.",
+    lektionId: "test-ak-lek-2-1",
+    xp: 15,
+    konfig: {
+      schritte: [
+        { text: "Gesprächsnotizen von Namen und Adressen befreien", warum: "Was nicht hineingeht, kann nicht hinausgelangen — darum zuerst." },
+        { text: "Notizen von der KI ordnen lassen: Wunsch, Rahmen, offene Fragen", warum: "Erst die Ordnung, dann die Ableitung." },
+        { text: "Leistungen aus dem Wunsch ableiten lassen", warum: "Geht erst, wenn klar ist, was der Kunde will." },
+        { text: "Die Leistungsliste selbst prüfen", warum: "Hier entscheidet sich, ob das Angebot stimmt — bevor Text daraus wird." },
+        { text: "Angebotstext entwerfen lassen, Preise von Hand eintragen", warum: "Text aus einer geprüften Liste; Preise erfindet die KI nicht." },
+        { text: "Entwurf gegenlesen und freigeben", warum: "Kein Angebot geht ungelesen hinaus." },
+      ],
+    },
+  },
+  {
+    schluessel: "test-ak-spiel-zuordnung",
+    art: "zuordnung",
+    titel: "[TEST] Wer macht was?",
+    auftrag: "Ein kleiner Assistent soll Kundenanfragen vorbereiten. Ordnen Sie jede Aufgabe dem Teil zu, der sie übernehmen soll.",
+    xp: 15,
+    konfig: {
+      faecher: [
+        {
+          name: "KI entwirft",
+          beschreibung: "Vorarbeit, die jemand danach ansieht",
+          karten: [
+            { text: "Anfrage zusammenfassen", warum: "Reine Vorarbeit — schnell, und Fehler fallen beim Lesen auf." },
+            { text: "Antwortentwurf schreiben", warum: "Ein Entwurf, den ein Mensch freigibt." },
+            { text: "Fehlende Angaben auflisten", warum: "Die KI sieht, was in der Anfrage nicht steht." },
+          ],
+        },
+        {
+          name: "Mensch prüft",
+          beschreibung: "Bevor etwas das Haus verlässt",
+          karten: [
+            { text: "Entwurf vor dem Versand lesen", warum: "Was hinausgeht, verantwortet der Betrieb." },
+            { text: "Genannte Termine mit dem Kalender abgleichen", warum: "Die KI kennt den Kalender nicht und rät sonst." },
+          ],
+        },
+        {
+          name: "Bleibt beim Menschen",
+          beschreibung: "Entscheidungen, die niemand abgibt",
+          karten: [
+            { text: "Preis und Rabatt festlegen", warum: "Eine Geschäftsentscheidung, keine Formulierungsfrage." },
+            { text: "Reklamation annehmen oder ablehnen", warum: "Rechtlich und menschlich heikel — das entscheidet eine Person." },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    schluessel: "test-ak-spiel-sicherheit",
+    art: "fehlersuche",
+    titel: "[TEST] Was hätte nicht in den Chat gehört?",
+    auftrag: "Eine Mitarbeiterin bittet ein öffentliches Chat-Modell um Hilfe. Markieren Sie die Abschnitte, die ein Risiko sind.",
+    lektionId: "test-ak-lek-1-2",
+    xp: 15,
+    konfig: {
+      gewand: "sicherheit",
+      einleitung: "Die folgende Nachricht wurde so in ein frei zugängliches Chat-Modell eingegeben.",
+      zeilen: [
+        { text: "Ich brauche Hilfe bei einer Antwort an einen verärgerten Kunden.", fehler: false, warum: "Die Aufgabe zu beschreiben verrät nichts." },
+        { text: "Es geht um Herrn Thomas Beispielmann, Musterweg 12, 12345 Musterstadt, Kundennummer 48213.", fehler: true, warum: "Name, Adresse und Kundennummer braucht das Modell nicht — „ein Privatkunde“ hätte genügt." },
+        { text: "Er hat sich beschwert, dass die Montage zwei Wochen später kam als zugesagt.", fehler: false, warum: "Der Sachverhalt ohne Personenbezug ist unbedenklich." },
+        { text: "Unser Einkaufspreis für die Anlage lag bei 4.180 €, verkauft haben wir sie für 7.900 €.", fehler: true, warum: "Kalkulation und Marge sind Betriebsinterna und für die Antwort unnötig." },
+        { text: "Damit du den Verlauf siehst, hier unser Zugang zum Kundenportal: benutzer „buero“, Passwort „Sommer2026!“.", fehler: true, warum: "Zugangsdaten gehören nie in einen Chat — auch nicht „nur kurz“." },
+        { text: "Bitte schreibe eine sachliche Entschuldigung mit einem neuen Terminvorschlag.", fehler: false, warum: "Eine klare Aufgabe, nichts Vertrauliches." },
+      ],
+    },
+  },
+  {
+    schluessel: "test-ak-spiel-debugging",
+    art: "fehlersuche",
+    titel: "[TEST] Warum liefert der Ablauf Unsinn?",
+    auftrag: "Ein automatischer Ablauf fasst eingehende E-Mails zusammen und legt Aufgaben an. Seit gestern stimmt das Ergebnis nicht. Markieren Sie die Schritte, in denen der Fehler stecken kann.",
+    xp: 15,
+    konfig: {
+      gewand: "fehler",
+      einleitung: "So ist der Ablauf eingerichtet:",
+      zeilen: [
+        { text: "Auslöser: jede neue E-Mail im Postfach „anfragen@“.", fehler: false, warum: "Der Auslöser tut, was er soll." },
+        { text: "Schritt 1: Der Text der E-Mail wird an das Modell gegeben — gekürzt auf die ersten 200 Zeichen.", fehler: true, warum: "Nach 200 Zeichen fehlt meist das Anliegen. Das Modell fasst dann die Anrede zusammen." },
+        { text: "Schritt 2: Auftrag an das Modell: „Fasse zusammen.“", fehler: true, warum: "Ohne Format und ohne Zweck liefert das Modell jedes Mal etwas anderes — nichts, worauf der nächste Schritt bauen kann." },
+        { text: "Schritt 3: Aus der Antwort wird das Feld „Fälligkeit“ gelesen und als Datum gespeichert.", fehler: true, warum: "Ein Feld „Fälligkeit“ hat niemand verlangt. Der Schritt liest etwas, das die Antwort gar nicht enthält." },
+        { text: "Schritt 4: Die Aufgabe wird im Aufgabenprogramm angelegt und der Büroleitung zugewiesen.", fehler: false, warum: "Das Anlegen selbst ist in Ordnung — es bekommt nur falsche Angaben." },
+      ],
+    },
+  },
+  {
+    schluessel: "test-ak-spiel-entscheidung",
+    art: "entscheidung",
+    titel: "[TEST] Drei Entscheidungen im ersten Quartal",
+    auftrag: "Sie führen einen Betrieb mit zwölf Leuten und wollen KI einführen. Drei Entscheidungen stehen an — jede kostet etwas und bewirkt etwas.",
+    xp: 20,
+    konfig: {
+      kennzahlen: [
+        { name: "Budget", start: 6000, einheit: "€" },
+        { name: "Gewonnene Zeit", start: 0, einheit: "h im Monat" },
+        { name: "Risiko", start: 0, einheit: "Punkte" },
+      ],
+      runden: [
+        {
+          lage: "Womit fangen Sie an?",
+          optionen: [
+            { text: "Mit dem größten Zeitfresser: der Angebotserstellung im Büro.", folge: "Das Büro merkt die Entlastung nach zwei Wochen. Der Rest des Betriebs sieht, dass es geht.", punkte: 100, w1: -1500, w2: 22, w3: 1 },
+            { text: "Mit allem zugleich — jeder bekommt einen Zugang und probiert selbst.", folge: "Viele Zugänge, wenig Wirkung. Nach einem Monat nutzen drei Leute das Werkzeug, jeder anders.", punkte: 30, w1: -2900, w2: 6, w3: 4 },
+            { text: "Mit einer eigenen KI-Entwicklung durch eine Agentur.", folge: "Das Budget ist fast aufgebraucht, bevor die erste Stunde gespart ist.", punkte: 10, w1: -5200, w2: 0, w3: 2 },
+          ],
+        },
+        {
+          lage: "Ein Mitarbeiter fragt, ob er Kundendaten in das Chat-Modell kopieren darf.",
+          optionen: [
+            { text: "Eine kurze Regel aufschreiben: was hinein darf, was nicht — und sie allen erklären.", folge: "Eine Stunde Arbeit. Seitdem fragt niemand mehr, und niemand rät.", punkte: 100, w1: -200, w2: 0, w3: -3 },
+            { text: "Verbieten, das Werkzeug überhaupt für Kundenvorgänge zu nutzen.", folge: "Sicher — aber die Zeitersparnis aus dem Büro ist damit zum großen Teil wieder weg.", punkte: 45, w1: 0, w2: -12, w3: -3 },
+            { text: "Jeder entscheidet selbst, er kennt seine Vorgänge am besten.", folge: "Zwei Wochen später liegt eine Kundenliste mit Adressen in einem privaten Konto.", punkte: 0, w1: 0, w2: 2, w3: 6 },
+          ],
+        },
+        {
+          lage: "Nach zwei Monaten läuft die Angebotserstellung gut. Was jetzt?",
+          optionen: [
+            { text: "Messen, was es gebracht hat, und den nächstgrößten Zeitfresser angehen.", folge: "Sie wissen, was eine Stunde Einrichtung bringt — und entscheiden die nächste Runde mit Zahlen.", punkte: 100, w1: -900, w2: 14, w3: 0 },
+            { text: "Das restliche Budget in ein teureres Werkzeug stecken.", folge: "Das neue Werkzeug kann mehr. Gebraucht wird davon bisher nichts.", punkte: 25, w1: -2400, w2: 1, w3: 1 },
+            { text: "Nichts — es läuft ja.", folge: "Es läuft. Die übrigen Zeitfresser laufen auch weiter.", punkte: 40, w1: 0, w2: 0, w3: 0 },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    schluessel: "test-ak-spiel-reparatur",
+    art: "prompt_reparatur",
+    titel: "[TEST] Der zu kurze Auftrag",
+    auftrag: "Dieser Prompt liefert jedes Mal etwas anderes — und selten das Gewünschte. Finden Sie heraus, woran es liegt, und wählen Sie die Fassung, die es behebt.",
+    lektionId: "test-ak-lek-1-1",
+    xp: 15,
+    konfig: {
+      prompt: "Schreib was über unsere neue Wärmepumpe für die Website.",
+      ziel: "Ein kurzer Text für die Startseite, der Hausbesitzern erklärt, warum sich ein Beratungstermin lohnt.",
+      maengel: [
+        { text: "Es fehlt, für wen der Text ist", zutrifft: true, warum: "Hausbesitzer lesen anders als Installateure — ohne Zielgruppe rät das Modell." },
+        { text: "Es fehlt, was der Text bewirken soll", zutrifft: true, warum: "„Was über“ ist kein Ziel. Der Text soll zu einem Beratungstermin führen." },
+        { text: "Es fehlen Länge und Form", zutrifft: true, warum: "Startseite heißt: kurz. Ohne Angabe kommt ein Aufsatz." },
+        { text: "Der Prompt ist zu höflich formuliert", zutrifft: false, warum: "Höflichkeit schadet nicht — und fehlt hier ohnehin." },
+        { text: "Es fehlt die Anweisung, auf Deutsch zu antworten", zutrifft: false, warum: "Ein deutscher Auftrag bekommt eine deutsche Antwort." },
+      ],
+      fassungen: [
+        {
+          text: "Schreibe einen Text für die Startseite eines Heizungsbetriebs über unsere neue Wärmepumpe.\n\nZielgruppe: Hausbesitzer ohne Fachwissen.\nZiel: Sie sollen einen Beratungstermin vereinbaren.\nForm: höchstens 80 Wörter, eine Überschrift, ein Satz mit der Aufforderung am Ende.\nKeine technischen Kennzahlen.",
+          punkte: 100,
+          warum: "Zielgruppe, Zweck, Form und eine Grenze — alles, was vorher fehlte.",
+        },
+        {
+          text: "Schreibe bitte einen wirklich guten, professionellen und überzeugenden Text über unsere neue Wärmepumpe für die Website.",
+          punkte: 15,
+          warum: "Mehr Adjektive, aber keine einzige zusätzliche Angabe.",
+        },
+        {
+          text: "Schreibe einen Text über unsere neue Wärmepumpe für die Website. Er soll 80 Wörter lang sein.",
+          punkte: 45,
+          warum: "Die Länge steht jetzt da. Für wen und wozu, weiß das Modell weiter nicht.",
+        },
+      ],
+    },
+  },
+];
+
+async function legeSpieleAn(produktId: string) {
+  for (const [position, sp] of SPIELE.entries()) {
+    const felder = {
+      art: sp.art,
+      titel: sp.titel,
+      auftrag: sp.auftrag,
+      lektionId: sp.lektionId ?? null,
+      produktId: sp.lektionId ? null : produktId,
+      konfig: JSON.stringify(sp.konfig),
+      xp: sp.xp,
+      schwelle: 70,
+      aktiv: true,
+      position,
+    };
+    await prisma.akademieAufgabe.upsert({
+      where: { schluessel: sp.schluessel },
+      update: felder,
+      create: { schluessel: sp.schluessel, ...felder },
+    });
+  }
+}
+
 async function entfernen() {
   const produkt = await prisma.akademieProdukt.findUnique({ where: { schluessel: PRODUKT } });
   const lektionIds = KAPITEL.flatMap((k) => k.lektionen.map((l) => l.id));
@@ -474,6 +680,9 @@ async function entfernen() {
   const eintragIds = EINTRAEGE.map((e) => e.id);
   await prisma.akademieMerker.deleteMany({ where: { art: "eintrag", zielId: { in: eintragIds } } });
   await prisma.akademieEintrag.deleteMany({ where: { id: { in: eintragIds } } });
+  const spielSchluessel = SPIELE.map((sp) => sp.schluessel);
+  await prisma.akademieVersuch.deleteMany({ where: { aufgabe: { schluessel: { in: spielSchluessel } } } });
+  await prisma.akademieAufgabe.deleteMany({ where: { schluessel: { in: spielSchluessel } } });
   await prisma.akademieVersuch.deleteMany({ where: { aufgabe: { lektionId: { in: lektionIds } } } });
   await prisma.akademieAufgabe.deleteMany({ where: { lektionId: { in: lektionIds } } });
   await prisma.akademieMaterial.deleteMany({ where: { lektionId: { in: lektionIds } } });
@@ -602,9 +811,12 @@ async function anlegen() {
   });
 
   await legeBibliothekAn();
+  const produkt = await prisma.akademieProdukt.findUniqueOrThrow({ where: { schluessel: PRODUKT } });
+  await legeSpieleAn(produkt.id);
 
   console.log("Testinhalte angelegt: Produkt „[TEST] KI-Masterclass“ (unsichtbar, nicht kaufbar).");
   console.log(`Bibliothek: ${EINTRAEGE.length} Testeinträge — nur für Konten mit dem Testprodukt sichtbar.`);
+  console.log(`Spiele: ${SPIELE.length} Testspiele — eines je Mechanik, die Fehlersuche in beiden Gewändern.`);
   console.log("Zugang geben: /admin/akademie → „Zugang schenken“.");
 }
 

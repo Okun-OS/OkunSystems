@@ -41,11 +41,26 @@ export async function navigationFuer(userId: string): Promise<Navgruppe[]> {
     ? await db.akademiePruefung.count({ where: { aktiv: true, produktId: { in: produktIds } } })
     : 0;
 
+  const uebungen = an("uebungen")
+    ? await db.akademieAufgabe.count({
+        where: {
+          aktiv: true,
+          OR: [
+            { produktId: { in: produktIds } },
+            { lektion: { chapter: { category: { akademieProdukte: { some: { id: { in: produktIds } } } } } } },
+          ],
+        },
+      })
+    : 0;
+
   const lernen: Navpunkt[] = [
     { href: "/akademie", label: "Dashboard", symbol: "dashboard", genau: true },
   ];
   if (an("uebungen") && an("skilltree")) {
     lernen.push({ href: "/akademie/koennen", label: "Können", symbol: "baum" });
+  }
+  if (an("uebungen") && uebungen > 0) {
+    lernen.push({ href: "/akademie/challenges", label: "Challenges", symbol: "spiele" });
   }
   if (pruefungen > 0) {
     lernen.push({ href: "/akademie/pruefung", label: "Prüfung und Zeugnis", symbol: "zeugnis" });

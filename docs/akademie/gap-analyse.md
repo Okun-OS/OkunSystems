@@ -34,7 +34,7 @@ noch ein Mailversand liegt).
 | 5 | Prompt Library | **vorhanden** (Block C) | Suche, Kategorien, Merken, Platzhalter ausfüllen, eigene Prompts mit Ständen. |
 | 6 | Prompt Studio | **vorhanden** (Block C) | Rahmen mit frei festlegbaren Feldern; baut den Prompt ohne KI-Aufruf. |
 | 7 | Grafischer Kompetenzbaum | teilweise | Es gibt eine Liste („Können"). Kein Baum, keine Voraussetzungen. |
-| 8 | Challenge Engine mit verschiedenen Lernspielen | teilweise | Die Engine trägt mehrere Arten; es gibt drei, alle textbasiert. Keine Spielmechanik mit Ziehen, Zuordnen, Entscheiden. |
+| 8 | Challenge Engine mit verschiedenen Lernspielen | **vorhanden** (Block D) | Fünf gerechnete Mechaniken neben den drei mit KI-Auswertung: Reihenfolge (Workflow Builder), Zuordnung (Agent Architect), Fehlersuche (Security Detective, Debugging Challenge), Entscheidung (Business Simulator), Prompt Repair. Ohne Modellaufruf, darum ohne laufende Kosten. Inhalte: nur Testspiele. |
 | 9 | Animationen (Modulabschluss, Level, XP, Auszeichnungen, Zeugnis) | fehlt | |
 | 10 | AI Tool Directory | **vorhanden** (Block C) | Finder nach Zweck, Vergleich von bis zu drei, Partnerangebote als Werbung gekennzeichnet. Inhalte: nur Testeinträge. |
 | 11 | Workflow Library | **vorhanden** (Block C) | Abläufe mit Schritten und Prompts je Schritt. |
@@ -57,13 +57,13 @@ Schalter ist:
 
 | Schalter | Befund |
 |---|---|
-| `wasserzeichen` | Der Player zeigt das Wasserzeichen immer; der Schalter wird nicht gelesen. |
-| `externe_ki` | Soll jede Verarbeitung durch ein KI-Modell abschalten. Die Übungen rufen das Modell auf, ohne ihn zu lesen. |
+| `wasserzeichen` | Der Player zeigt das Wasserzeichen immer; der Schalter wird nicht gelesen. — **behoben (A, B)** |
+| `externe_ki` | Soll jede Verarbeitung durch ein KI-Modell abschalten. Die Übungen rufen das Modell auf, ohne ihn zu lesen. — **behoben (A)**; Spiele brauchen ihn nicht. |
 | `ki_tutor` | Nichts dahinter. |
 | `projekte_privat`, `projekt_review` | Nichts dahinter. |
-| `musterloesungen` | Nichts dahinter. |
-| `skilltree`, `aktivitaets_xp` | Werden nicht gelesen. |
-| `bewertete_aufgaben` | Nur als Voraussetzung der Prüfung wirksam. |
+| `musterloesungen` | Nichts dahinter. — **behoben (D)**: Lösung nach dem Bestehen oder nach drei Fehlversuchen, in der Prüfung nie. |
+| `skilltree`, `aktivitaets_xp` | Werden nicht gelesen. — **behoben (A)** |
+| `bewertete_aufgaben` | Nur als Voraussetzung der Prüfung wirksam. — **behoben (A)**: aus heißt Rückmeldung ohne Punkte und ohne Bestehen. |
 
 ## Sicherheit und Kopierschutz im Einzelnen
 

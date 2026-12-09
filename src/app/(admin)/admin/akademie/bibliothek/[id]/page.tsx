@@ -4,19 +4,10 @@ import { ArrowLeft, Trash2 } from "lucide-react";
 
 import { auth } from "@/auth";
 import { db } from "@/lib/db";
-import {
-  BESCHREIBUNG,
-  istEintragsart,
-  jaNein,
-  leseDaten,
-  liste,
-  zeichen,
-  zeilen,
-  type Eintragsart,
-} from "@/lib/akademie/bibliothek";
+import { BESCHREIBUNG, istEintragsart, leseDaten, type Eintragsart } from "@/lib/akademie/bibliothek";
+import { Felderformular } from "@/components/akademie/verwaltung/felderformular";
 
 import { loescheEintrag, speichereEintrag } from "../actions";
-import { Zeileneditor } from "../Zeileneditor";
 
 export const dynamic = "force-dynamic";
 
@@ -158,68 +149,7 @@ export default async function EintragVerwaltung({
         </div>
 
         <div className={karte}>
-          <div className="space-y-5">
-            {b.felder.map((f) => {
-              const name = `d_${f.schluessel}`;
-              if (f.art === "zeilen") {
-                return (
-                  <div key={f.schluessel}>
-                    <p className={beschriftung}>{f.label}</p>
-                    {f.hilfe && <p className="mb-3 text-[11px] leading-relaxed text-[#5b6b7f]">{f.hilfe}</p>}
-                    <Zeileneditor name={name} spalten={f.spalten} anfang={zeilen(daten, f.schluessel)} einheit={f.einheit} />
-                  </div>
-                );
-              }
-              if (f.art === "ja_nein") {
-                return (
-                  <label key={f.schluessel} className="flex items-center gap-2 text-sm text-[#c9d4e4]">
-                    <input type="checkbox" name={name} defaultChecked={jaNein(daten, f.schluessel)} className="accent-[#00b8ff]" />
-                    {f.label}
-                  </label>
-                );
-              }
-              return (
-                <label key={f.schluessel} className="block">
-                  <span className={beschriftung}>{f.label}</span>
-                  {f.art === "text" ? (
-                    <textarea
-                      name={name}
-                      defaultValue={zeichen(daten, f.schluessel)}
-                      rows={f.schluessel === "text" || f.schluessel === "vorlage" ? 12 : 4}
-                      placeholder={f.platzhalter}
-                      className={`${feld} ${f.schluessel === "text" || f.schluessel === "vorlage" ? "font-mono text-xs" : ""}`}
-                    />
-                  ) : f.art === "liste" ? (
-                    <textarea
-                      name={name}
-                      defaultValue={liste(daten, f.schluessel).join("\n")}
-                      rows={4}
-                      placeholder="Je Zeile ein Punkt"
-                      className={feld}
-                    />
-                  ) : f.art === "auswahl" ? (
-                    <select name={name} defaultValue={zeichen(daten, f.schluessel)} className={feld}>
-                      <option value="">— keine Angabe —</option>
-                      {f.optionen.map((o) => (
-                        <option key={o.wert} value={o.wert}>
-                          {o.label}
-                        </option>
-                      ))}
-                    </select>
-                  ) : (
-                    <input
-                      type={f.art === "adresse" ? "url" : "text"}
-                      name={name}
-                      defaultValue={zeichen(daten, f.schluessel)}
-                      placeholder={f.platzhalter ?? (f.art === "adresse" ? "https://…" : undefined)}
-                      className={feld}
-                    />
-                  )}
-                  {f.hilfe && <span className={hilfe}>{f.hilfe}</span>}
-                </label>
-              );
-            })}
-          </div>
+          <Felderformular felder={b.felder} daten={daten} festeSchrift={["text", "vorlage"]} />
         </div>
 
         <div className={karte}>

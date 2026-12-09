@@ -53,9 +53,13 @@ export const ARTEN = [
 
 export type Aufgabenart = (typeof ARTEN)[number]["schluessel"];
 
+/** Eine der Arten, bei denen ein Modell urteilt. */
 export function istArt(wert: string): wert is Aufgabenart {
   return ARTEN.some((a) => a.schluessel === wert);
 }
+
+/** Die Schlüssel der Arten, die einen Modellaufruf kosten. */
+export const KI_ARTEN: readonly string[] = ARTEN.map((a) => a.schluessel);
 
 export function rundenFuer(art: string): number {
   return ARTEN.find((a) => a.schluessel === art)?.runden ?? 1;
@@ -228,6 +232,9 @@ export type Eingabe = {
   /** Bei "engpass": der gewählte Schritt. */
   wahl?: number;
 };
+
+/** Zwischen zwei Zügen in einem Spiel — gegen das blinde Durchprobieren. */
+export const SPIEL_ABSTAND_MS = 1500;
 
 export function leseEingabe(roh: string): Eingabe {
   try {

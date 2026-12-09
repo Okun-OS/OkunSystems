@@ -2,7 +2,12 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { CheckCircle2, Loader2, PenLine, Sparkles, Target } from "lucide-react";
+import { CheckCircle2, Lightbulb, Loader2, PenLine, Sparkles, Target } from "lucide-react";
+
+import type { Spielkarte } from "@/lib/akademie/spiele";
+import type { Musterloesung } from "@/lib/akademie/uebung";
+
+import { Spiel } from "./Spiel";
 
 type Rueckmeldung = {
   punkte: number;
@@ -43,6 +48,8 @@ export function Uebung({
   schritte = [],
   eigenerKontext = null,
   laufId = null,
+  spiel = null,
+  loesung = null,
 }: {
   aufgabeId: string;
   art: string;
@@ -58,6 +65,10 @@ export function Uebung({
   eigenerKontext?: string[] | null;
   /** In der Prüfung: der Lauf, zu dem dieser Versuch gehört. */
   laufId?: string | null;
+  /** Bei Spielen: die Bausteine. Dann gibt es kein Textfeld. */
+  spiel?: Spielkarte | null;
+  /** Die Musterlösung, wenn sie schon gezeigt werden darf. */
+  loesung?: Musterloesung | null;
 }) {
   const router = useRouter();
   const [wahl, setWahl] = useState<number | null>(null);
@@ -65,6 +76,7 @@ export function Uebung({
   const [laeuft, setLaeuft] = useState(false);
   const [fehler, setFehler] = useState<string | null>(null);
   const [laeufe, setLaeufe] = useState<Lauf[]>([]);
+  const [muster, setMuster] = useState<Musterloesung | null>(loesung);
 
   const letzter = laeufe[laeufe.length - 1] ?? null;
   const geschafft = bereitsBestanden || laeufe.some((l) => l.bestanden);
@@ -116,6 +128,7 @@ export function Uebung({
           letzteRunde: daten.letzteRunde,
         },
       ]);
+      if (daten.loesung) setMuster(daten.loesung);
       setText("");
       setWahl(null);
       // In der Prüfung zählt die Seite mit, wie viele Aufgaben offen sind —
@@ -129,18 +142,22 @@ export function Uebung({
   }
 
   return (
-    <div className="bg-[#0c1520] border border-[#1a2840] rounded-xl p-6">
+    <div id={`uebung-${aufgabeId}`} className="scroll-mt-6 bg-[#0c1520] border border-[#1a2840] rounded-xl p-6">
       <div className="flex items-start justify-between gap-4 mb-4">
         <div className="flex items-center gap-2 min-w-0">
           <Target size={16} className="text-[#00b8ff] shrink-0" />
           <h3 className="text-[#f0f0f0] font-semibold text-sm truncate">{titel}</h3>
         </div>
         <span className="text-[11px] text-[#5b6b7f] shrink-0">
+          {spiel && <span className="mr-2 text-[#8a9bb0]">{spiel.name}</span>}
           {geschafft ? "geschafft" : xp !== null ? `${xp} XP ab ${schwelle} Punkten` : ""}
         </span>
       </div>
 
       <p className="text-[#a8b5c6] text-sm leading-relaxed whitespace-pre-wrap mb-5">{auftrag}</p>
+
+      {spiel && <Spiel aufgabeId={aufgabeId} karte={spiel} schwelle={schwelle} laufId={laufId} loesungAmAnfang={loesung} />}
+      {!spiel && <>
 
       {laeufe.map((l, i) => (
         <div key={i} className="mb-5 border-l-2 border-[#1a2840] pl-4">
@@ -296,6 +313,18 @@ export function Uebung({
           </button>
         </form>
       )}
+
+      {muster?.text && !inPruefung && (
+        <details className="mt-5 rounded-lg border border-[#1a2840] bg-[#080c14]">
+          <summary className="flex cursor-pointer items-center gap-2 px-4 py-3 text-xs text-[#c9d4e4] hover:text-[#f0f0f0]">
+            <Lightbulb size={14} className="text-[#00b8ff]" /> Musterlösung ansehen
+          </summary>
+          <p className="whitespace-pre-wrap border-t border-[#12203a] px-4 py-3.5 text-[13px] leading-relaxed text-[#c9d4e4]">
+            {muster.text}
+          </p>
+        </details>
+      )}
+      </>}
     </div>
   );
 }

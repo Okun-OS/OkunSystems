@@ -12,6 +12,7 @@ import {
   leseDaten,
   leseTags,
 } from "@/lib/akademie/bibliothek";
+import { leseAusFormular } from "@/lib/akademie/felder";
 
 async function nurAdmin(): Promise<string> {
   const session = await auth();
@@ -43,12 +44,7 @@ export async function speichereEintrag(formData: FormData) {
 
   // Die Zusatzfelder kommen mit dem Vorsatz „d_" — so kann kein Feld der Art
   // ein Feld des Eintrags überschreiben.
-  const roh: Record<string, unknown> = {};
-  for (const f of b.felder) {
-    const wert = formData.get(`d_${f.schluessel}`);
-    roh[f.schluessel] = typeof wert === "string" ? wert : "";
-  }
-  const daten = leseDaten(art, roh);
+  const daten = leseAusFormular(b.felder, formData);
 
   const datumRoh = zeile(formData, "datum", 10);
   const datum = b.mitDatum && /^\d{4}-\d{2}-\d{2}$/.test(datumRoh) ? new Date(`${datumRoh}T12:00:00Z`) : null;
