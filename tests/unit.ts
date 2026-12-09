@@ -1,0 +1,2774 @@
+/**
+ * Unit-Tests der Rechen- und Template-Kerne.
+ * Ausführen mit: npx tsx tests/unit.ts
+ */
+import assert from "node:assert/strict";
+import {
+  SLOTS,
+  WECHSEL_SPERRE_TAGE,
+  PULS_FRIST_MS,
+  CODE_VERSUCHE,
+  pruefeAufnahme,
+  naechsterTauschAb,
+  pruefeWiedergabe,
+  laeuftNoch,
+  erzeugeCode,
+  hashe,
+  pruefeCode,
+  wasserzeichen,
+  teilungsverdacht,
+  type Geraet,
+} from "../src/lib/akademie/zugang";
+import {
+  FREIGABEN,
+  abgeschalteteAus,
+  istAktiv as freigabeAktiv,
+  fehlendeVoraussetzungen,
+  haengtDaran,
+  standardVon,
+} from "../src/lib/akademie/freigaben";
+import { TAGESGRENZE, budgetstand } from "../src/lib/akademie/ki-budget";
+import { zerlegeText, zerlegeZeile } from "../src/lib/akademie/text";
+import { alsText, offene, platzhalterIn, setzeEin } from "../src/lib/akademie/vorlage";
+import {
+  ABRUF_GRENZE,
+  abrufErlaubt,
+  fehltZurVeroeffentlichung,
+  filtere,
+  fuerSuche,
+  kategorienVon,
+  leseDaten,
+  leseTags,
+  liste as datenListe,
+  markenFuer,
+  rahmenfelder,
+  vollstaendigkeit,
+  zeichen as datenZeichen,
+  zeilen as datenZeilen,
+  zweckeVon,
+  type Karte,
+} from "../src/lib/akademie/bibliothek";
+import { alsWerkzeug } from "../src/lib/akademie/werkzeug";
+import { leseNachFeldern, zahl as feldZahl, zeilen as feldZeilen } from "../src/lib/akademie/felder";
+import {
+  SPIELE,
+  geheWeg,
+  laengsteAbfolge,
+  leseSpiel,
+  loesungFuer,
+  mische,
+  spielFehlt,
+  spielkarte,
+  trefferquote,
+  werteAus,
+  zeigtLoesung,
+} from "../src/lib/akademie/spiele";
+import {
+  aktivesKapitel,
+  alsVtt,
+  formatGroesse,
+  formatZeit,
+  kapitelAlsText,
+  kapitelAusJson,
+  leseKapitel,
+  leseUntertitel,
+  leseZeit,
+  segmente,
+  sichereAdresse,
+  transkript,
+} from "../src/lib/akademie/lektion";
+import { gilt, bekommtUpdates, updatesBis } from "../src/lib/akademie/berechtigung";
+import {
+  ARTEN,
+  PUNKTE_MAX,
+  VERSUCHE_JE_TAG,
+  ABSTAND_MS,
+  darfVersuchen,
+  istArt,
+  istBestanden,
+  lesePunkte,
+  leseRueckmeldung,
+  rundenFuer,
+  stufeVon,
+  stufenFortschritt,
+  xpAus,
+} from "../src/lib/akademie/aufgaben";
+import { naechsteRunde } from "../src/lib/akademie/uebung";
+import {
+  aufwandJeSchritt,
+  dickstesEnde,
+  engpassPunkte,
+  leseEingabe,
+  leseEngpass,
+  PUNKTE_WAHL,
+} from "../src/lib/akademie/aufgaben";
+import {
+  SPERRE_STUNDEN,
+  bestanden as pruefungBestanden,
+  darfAntreten,
+  note,
+  zertifikatsnummer,
+} from "../src/lib/akademie/pruefung";
+import {
+  roundCents,
+  multiplyQuantity,
+  applyDiscountBp,
+  vatFromNet,
+  parseAmountToCents,
+  parseQuantityToMilli,
+  parseVatRateToBp,
+} from "../src/lib/money";
+import {
+  renderTemplate,
+  extractPlaceholders,
+  escapeHtml,
+} from "../src/lib/documents/template-engine";
+import { renderPlaceholders } from "../src/lib/closing/scripts";
+import { pruefeAlle, pruefeErklaerung } from "../src/lib/closing/erklaerungen";
+import {
+  normalizeStatus,
+  canTransition,
+  forwardPath,
+  allowedTransitions,
+} from "../src/lib/closing/state-machine";
+import {
+  validateMasterData,
+  MASTER_DATA_FIELDS,
+  REGISTERED_LEGAL_FORMS,
+  type ResolvedRequirement,
+} from "../src/lib/closing/master-data";
+import { calculateInvoiceTotals } from "../src/lib/invoicing/calc";
+import {
+  berlinAusEingabe,
+  berlinStundeVon,
+  berlinTagesgrenzen,
+  berlinWochentagVon,
+  berlinZeitpunkt,
+  formatiereBerlin,
+} from "../src/lib/zeit";
+import { canAccessAdminPath, homeFor } from "../src/lib/closing/role-access";
+import {
+  angebotAufDerBuehne,
+  kannGezeigtWerden,
+  knopfBeschriftung,
+} from "../src/lib/closing/angebot-sicht";
+import { sha256Canonical } from "../src/lib/documents/hash";
+import {
+  aggregateSignals,
+  aggregateSolutionRefs,
+  matchSolutions,
+} from "../src/lib/blueprint/recommendation-engine";
+import type {
+  EvaluatedQuestion,
+  SolutionInput,
+} from "../src/lib/blueprint/types";
+import {
+  analyseFlow,
+  analyseSystems,
+  evaluatePillar3,
+  minutesPerMonth,
+  selectFlows,
+  summariseFlows,
+  summariseTasks,
+  type FlowRecord,
+  type SystemRecord,
+  type TaskRecord,
+} from "../src/lib/blueprint/pillar3-engine";
+import {
+  DURATION_BANDS,
+  FREQUENCY_BANDS,
+  MAX_TASKS,
+  PURPOSES,
+  STATIONS,
+  TASK_CATALOG,
+  flowByKey,
+} from "../src/lib/blueprint/pillar3-catalog";
+import { careKontakt, mailtoLink, whatsappLink } from "../src/lib/care/kontakt";
+import { careArtLabel, istCareArt } from "../src/lib/care/katalog";
+import {
+  leseKosten,
+  istBindung,
+  istZufriedenheit,
+  MAX_KOSTEN_PRO_MONAT,
+} from "../src/lib/blueprint/pillar3-catalog";
+import { summiereKosten } from "../src/lib/blueprint/pillar3-engine";
+import { anweisung, lage, type Kontext } from "../src/lib/vorbereitung/kontext";
+import {
+  fuehrtZurBesprechung,
+  hatVideoraum,
+  terminart,
+  terminartLabel,
+  waehlbareArten,
+  STANDARD_ART,
+} from "../src/lib/termine/arten";
+import { leseHinweise, leseBeistand } from "../src/lib/termine/beistand";
+import { gegenueber, darfOhneKunden } from "../src/lib/termine/gegenueber";
+import { WERKZEUGE } from "../src/lib/vorbereitung/werkzeuge";
+import {
+  legeSchabloneAn,
+  ersparnis,
+  workforceImPaket,
+  WORKFORCE_ZWECKE,
+  type Programm,
+} from "../src/lib/grundlagen/schablone";
+import {
+  auftragsPosten,
+  istMeilensteinZustand,
+  projektFortschritt,
+  projektStatus,
+  zustandLabel,
+  type AuftragsPosten,
+} from "../src/lib/projekt/auftrag";
+import {
+  baueCheckliste,
+  fortschritt,
+  naechsterSchritt,
+  ONBOARDING_SCHRITTE,
+  type OnboardingStand,
+} from "../src/lib/onboarding/checkliste";
+
+let passed = 0;
+function test(name: string, fn: () => void) {
+  try {
+    fn();
+    passed++;
+    console.log(`  ✓ ${name}`);
+  } catch (err) {
+    console.error(`  ✗ ${name}`);
+    console.error(err);
+    process.exitCode = 1;
+  }
+}
+
+console.log("\nmoney");
+test("roundCents rundet kaufmännisch, auch negativ", () => {
+  assert.equal(roundCents(0.5), 1);
+  assert.equal(roundCents(1.4999), 1);
+  assert.equal(roundCents(-0.5), -1);
+  assert.equal(roundCents(2.5), 3);
+});
+test("multiplyQuantity ist frei von Floating-Point-Drift", () => {
+  // 0,1 × 3 × 1000 Cent → klassischer Float-Fehlerfall
+  assert.equal(multiplyQuantity(1000, 300), 300);
+  assert.equal(multiplyQuantity(3333, 3000), 9999);
+  assert.equal(multiplyQuantity(12345, 1500), 18518); // 123,45 × 1,5 = 185,175 → 185,18
+});
+test("vatFromNet rechnet in Basispunkten", () => {
+  assert.equal(vatFromNet(100000, 1900), 19000);
+  assert.equal(vatFromNet(999, 1900), 190); // 1,8981 → 1,90
+  assert.equal(vatFromNet(100000, 700), 7000);
+});
+test("applyDiscountBp", () => {
+  assert.equal(applyDiscountBp(100000, 1000), 90000);
+  assert.equal(applyDiscountBp(999, 1000), 899);
+  assert.throws(() => applyDiscountBp(1000, 20000));
+});
+test("parseAmountToCents akzeptiert deutsche und englische Schreibweise", () => {
+  assert.equal(parseAmountToCents("1.234,56"), 123456);
+  assert.equal(parseAmountToCents("1234.56"), 123456);
+  assert.equal(parseAmountToCents("1234"), 123400);
+  assert.equal(parseAmountToCents("12,5"), 1250);
+  assert.equal(parseAmountToCents("0,005"), 1); // aufrunden auf 1 Cent
+  assert.equal(parseAmountToCents("-49,99"), -4999);
+  assert.equal(parseAmountToCents("abc"), null);
+  assert.equal(parseAmountToCents(""), null);
+});
+test("parseQuantityToMilli", () => {
+  assert.equal(parseQuantityToMilli("1,5"), 1500);
+  assert.equal(parseQuantityToMilli("2"), 2000);
+  assert.equal(parseQuantityToMilli("0,125"), 125);
+  assert.equal(parseQuantityToMilli("x"), null);
+});
+test("parseVatRateToBp", () => {
+  assert.equal(parseVatRateToBp("19"), 1900);
+  assert.equal(parseVatRateToBp("7,5"), 750);
+  assert.equal(parseVatRateToBp("0"), 0);
+  assert.equal(parseVatRateToBp("120"), null);
+});
+
+console.log("\ninvoice calculation");
+test("Summen werden serverseitig exakt berechnet", () => {
+  const result = calculateInvoiceTotals({
+    vatMode: "standard",
+    defaultVatRateBp: 1900,
+    items: [
+      { description: "Paket", quantityMilli: 1000, unitPriceCents: 1250000, vatRateBp: 1900, discountBp: 0 },
+      { description: "Workshop", quantityMilli: 2500, unitPriceCents: 48000, vatRateBp: 1900, discountBp: 0 },
+      { description: "Care", quantityMilli: 12000, unitPriceCents: 29900, vatRateBp: 700, discountBp: 0 },
+    ],
+  });
+  assert.equal(result.items[0].netAmountCents, 1250000);
+  assert.equal(result.items[1].netAmountCents, 120000); // 480,00 × 2,5
+  assert.equal(result.items[2].netAmountCents, 358800); // 299,00 × 12
+  assert.equal(result.netTotalCents, 1250000 + 120000 + 358800);
+  assert.equal(result.items[0].vatAmountCents, 237500);
+  assert.equal(result.items[2].vatAmountCents, 25116);
+  assert.equal(
+    result.vatTotalCents,
+    result.items.reduce((sum, i) => sum + i.vatAmountCents, 0)
+  );
+  assert.equal(result.grossTotalCents, result.netTotalCents + result.vatTotalCents);
+  assert.equal(result.vatBreakdown.length, 2);
+});
+test("beliebig viele Positionen – genau eine bleibt genau eine", () => {
+  const one = calculateInvoiceTotals({
+    vatMode: "standard",
+    defaultVatRateBp: 1900,
+    items: [{ description: "A", quantityMilli: 1000, unitPriceCents: 100, vatRateBp: 1900, discountBp: 0 }],
+  });
+  assert.equal(one.items.length, 1);
+  const ten = calculateInvoiceTotals({
+    vatMode: "standard",
+    defaultVatRateBp: 1900,
+    items: Array.from({ length: 10 }, (_, i) => ({
+      description: `Pos ${i + 1}`,
+      quantityMilli: 1000,
+      unitPriceCents: 1000,
+      vatRateBp: 1900,
+      discountBp: 0,
+    })),
+  });
+  assert.equal(ten.items.length, 10);
+  assert.equal(ten.netTotalCents, 10000);
+  assert.equal(ten.items[9].position, 10);
+});
+test("reverse_charge erzeugt keinen Steuerbetrag", () => {
+  const result = calculateInvoiceTotals({
+    vatMode: "reverse_charge",
+    defaultVatRateBp: 1900,
+    items: [{ description: "A", quantityMilli: 1000, unitPriceCents: 100000, vatRateBp: 1900, discountBp: 0 }],
+  });
+  assert.equal(result.vatTotalCents, 0);
+  assert.equal(result.grossTotalCents, 100000);
+});
+test("leere Positionen werden abgewiesen", () => {
+  assert.throws(() =>
+    calculateInvoiceTotals({ vatMode: "standard", defaultVatRateBp: 1900, items: [] })
+  );
+});
+
+console.log("\ntemplate engine");
+test("einfache Platzhalter werden escaped", () => {
+  const out = renderTemplate("Hallo {{customer.name}}", {
+    customer: { name: '<script>alert("x")</script>' },
+  });
+  assert.equal(out, "Hallo &lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt;");
+});
+test("{{#each}} erzeugt echte Wiederholung", () => {
+  const out = renderTemplate(
+    "{{#each invoice.items}}<tr><td>{{@number}}</td><td>{{description}}</td><td>{{net}}</td></tr>{{/each}}",
+    { invoice: { items: [{ description: "A", net: "1,00" }, { description: "B", net: "2,00" }] } }
+  );
+  assert.equal(
+    out,
+    "<tr><td>1</td><td>A</td><td>1,00</td></tr><tr><td>2</td><td>B</td><td>2,00</td></tr>"
+  );
+});
+test("{{#each}} sieht den äußeren Kontext", () => {
+  const out = renderTemplate("{{#each items}}{{currency}}{{amount}} {{/each}}", {
+    currency: "€",
+    items: [{ amount: "1" }, { amount: "2" }],
+  });
+  assert.equal(out, "€1 €2 ");
+});
+test("{{#if}}/{{else}}", () => {
+  const tpl = "{{#if customer.vatId}}USt-IdNr.: {{customer.vatId}}{{else}}—{{/if}}";
+  assert.equal(renderTemplate(tpl, { customer: { vatId: "DE123" } }), "USt-IdNr.: DE123");
+  assert.equal(renderTemplate(tpl, { customer: { vatId: null } }), "—");
+});
+test("dreifache Klammern rendern rohes HTML", () => {
+  assert.equal(renderTemplate("{{{block}}}", { block: "<b>x</b>" }), "<b>x</b>");
+});
+test("fehlende Platzhalter werden gemeldet, nicht geraten", () => {
+  const missing: string[] = [];
+  const out = renderTemplate("{{a}}|{{b.c}}", { a: "x" }, { collectMissing: missing, missingValue: "—" });
+  assert.equal(out, "x|—");
+  assert.deepEqual(missing, ["b.c"]);
+});
+test("extractPlaceholders findet alle Pfade", () => {
+  const found = extractPlaceholders(
+    "{{invoice.number}}{{#each invoice.items}}{{description}}{{/each}}{{#if x}}{{y}}{{/if}}"
+  );
+  assert.ok(found.includes("invoice.number"));
+  assert.ok(found.includes("invoice.items"));
+  assert.ok(found.includes("y"));
+});
+test("escapeHtml", () => {
+  assert.equal(escapeHtml("a&b<c>"), "a&amp;b&lt;c&gt;");
+});
+
+console.log("\nclosing scripts");
+test("Script-Platzhalter werden mit echten Vertragsdaten gefüllt", () => {
+  const { text, unresolved } = renderPlaceholders(
+    "Sie haben sich für {{package_name}} zu einer einmaligen Investition von {{one_time_price_net}} € netto entschieden.",
+    { package_name: "OKUN Foundation", one_time_price_net: "12.500,00" }
+  );
+  assert.equal(
+    text,
+    "Sie haben sich für OKUN Foundation zu einer einmaligen Investition von 12.500,00 € netto entschieden."
+  );
+  assert.deepEqual(unresolved, []);
+});
+test("fehlende Script-Platzhalter bleiben sichtbar stehen", () => {
+  const { text, unresolved } = renderPlaceholders("{{package_name}} / {{minimum_term}}", {
+    package_name: "OKUN Operations",
+  });
+  assert.equal(text, "OKUN Operations / {{minimum_term}}");
+  assert.deepEqual(unresolved, ["minimum_term"]);
+});
+
+console.log("\nstate machine");
+test("Legacy-Status werden normalisiert", () => {
+  assert.equal(normalizeStatus("in_progress"), "closing_in_progress");
+  assert.equal(normalizeStatus("consent_given"), "consents_confirmed");
+  assert.equal(normalizeStatus("verloren"), "lost");
+  assert.equal(normalizeStatus(null), "lead");
+});
+test("nur erlaubte Übergänge", () => {
+  assert.ok(canTransition("consent_pending", "consents_confirmed"));
+  assert.ok(!canTransition("lead", "paid"));
+  assert.ok(!canTransition("consents_confirmed", "customer_activated"));
+  assert.ok(canTransition("payment_pending", "paid"));
+  assert.ok(canTransition("paid", "customer_activated"));
+});
+test("lost/cancelled sind aus laufenden Status erreichbar", () => {
+  assert.ok(allowedTransitions("offer_presented").includes("lost"));
+  assert.ok(allowedTransitions("offer_presented").includes("cancelled"));
+  assert.ok(!allowedTransitions("customer_activated").includes("lost"));
+});
+test("forwardPath findet mehrstufige Wege", () => {
+  assert.deepEqual(forwardPath("offer_presented", "consent_pending"), [
+    "agreement_reached",
+    "consent_pending",
+  ]);
+  assert.deepEqual(forwardPath("paid", "paid"), []);
+  assert.equal(forwardPath("customer_activated", "lead"), null);
+});
+
+console.log("\nmaster data");
+const requirements: ResolvedRequirement[] = MASTER_DATA_FIELDS.map((f, i) => ({
+  ...f,
+  isRequired: f.defaultRequired,
+  legalForms: f.defaultLegalForms,
+  isActive: true,
+  displayOrder: i,
+}));
+test("GmbH benötigt Registerangaben", () => {
+  const result = validateMasterData(
+    {
+      name: "Muster GmbH",
+      legalForm: "gmbh",
+      street: "Hauptstr.",
+      houseNumber: "1",
+      postalCode: "10115",
+      city: "Berlin",
+      country: "Deutschland",
+      contactFirstName: "Max",
+      contactLastName: "Muster",
+      contactPosition: "Geschäftsführer",
+      contactEmail: "max@muster.de",
+    },
+    requirements
+  );
+  assert.equal(result.complete, false);
+  assert.deepEqual(
+    result.missing.map((m) => m.key).sort(),
+    ["registerCourt", "registerNumber"]
+  );
+});
+test("eine Rechtsform als Etikett statt als Schlüssel fällt auf", () => {
+  /*
+    Im Katalog steht `gmbh`, angezeigt wird „GmbH". Landet das Etikett im
+    Feld, greift keine rechtsformabhängige Regel mehr: Registergericht und
+    -nummer werden stillschweigend nicht verlangt, und der Vertrag entsteht
+    ohne sie. Dieser Test hält fest, dass das kein Zufall sein darf.
+  */
+  const basis = {
+    name: "Muster GmbH",
+    street: "Hauptstr.",
+    houseNumber: "1",
+    postalCode: "10115",
+    city: "Berlin",
+    country: "Deutschland",
+    contactFirstName: "Max",
+    contactLastName: "Muster",
+    contactPosition: "Geschäftsführer",
+    contactEmail: "max@muster.de",
+  };
+
+  const mitSchluessel = validateMasterData({ ...basis, legalForm: "gmbh" }, requirements);
+  assert.deepEqual(mitSchluessel.missing.map((m) => m.key).sort(), [
+    "registerCourt",
+    "registerNumber",
+  ]);
+
+  const mitEtikett = validateMasterData({ ...basis, legalForm: "GmbH" }, requirements);
+  assert.equal(
+    mitEtikett.missing.length,
+    0,
+    "ein Etikett im Feld lässt die Registerangaben durchrutschen"
+  );
+  assert.ok(
+    !REGISTERED_LEGAL_FORMS.includes("GmbH"),
+    "der Katalog kennt nur Schlüssel in Kleinschreibung"
+  );
+});
+
+test("Einzelunternehmen benötigt keine Registerangaben", () => {
+  const result = validateMasterData(
+    {
+      name: "Max Muster",
+      legalForm: "einzelunternehmen",
+      street: "Hauptstr.",
+      houseNumber: "1",
+      postalCode: "10115",
+      city: "Berlin",
+      country: "Deutschland",
+      contactFirstName: "Max",
+      contactLastName: "Muster",
+      contactPosition: "Inhaber",
+      contactEmail: "max@muster.de",
+    },
+    requirements
+  );
+  assert.equal(result.complete, true, JSON.stringify(result.missing));
+});
+test("abweichende Rechnungsanschrift wird nur dann eingefordert", () => {
+  const base = {
+    name: "Muster GmbH",
+    legalForm: "gmbh",
+    street: "Hauptstr.",
+    houseNumber: "1",
+    postalCode: "10115",
+    city: "Berlin",
+    country: "Deutschland",
+    registerCourt: "AG Berlin",
+    registerNumber: "HRB 1",
+    contactFirstName: "Max",
+    contactLastName: "Muster",
+    contactPosition: "GF",
+    contactEmail: "max@muster.de",
+  };
+  assert.equal(validateMasterData(base, requirements).complete, true);
+  const withBilling = validateMasterData({ ...base, billingDiffers: true }, requirements);
+  assert.equal(withBilling.complete, false);
+  assert.ok(withBilling.missing.some((m) => m.key === "billingStreet"));
+});
+test("USt-IdNr. ist nicht pauschal Pflicht", () => {
+  assert.ok(REGISTERED_LEGAL_FORMS.includes("gmbh"));
+  assert.ok(!REGISTERED_LEGAL_FORMS.includes("gbr"));
+  const vatField = MASTER_DATA_FIELDS.find((f) => f.key === "vatId");
+  assert.equal(vatField?.defaultRequired, false);
+});
+
+console.log("\nRollen-Zugriff");
+test("CLOSER erreicht ausschließlich den Sales-Bereich", () => {
+  assert.ok(canAccessAdminPath("CLOSER", "/admin/sales"));
+  assert.ok(canAccessAdminPath("CLOSER", "/admin/sales/leads/abc"));
+  assert.ok(canAccessAdminPath("CLOSER", "/admin/sales/closing/abc/audit"));
+  assert.ok(canAccessAdminPath("CLOSER", "/admin/sales/rechnungen/abc"));
+  for (const path of [
+    "/admin/dashboard",
+    "/admin/kunden",
+    "/admin/kunden/abc/dokumente",
+    "/admin/lernen",
+    "/admin/methodik",
+    "/admin/strategy",
+    "/admin/dokumente",
+    "/admin/termine",
+    "/admin/einstellungen",
+    "/admin/einstellungen/team",
+    "/admin/einstellungen/vertragsdokumente",
+  ]) {
+    assert.equal(canAccessAdminPath("CLOSER", path), false, `CLOSER darf ${path} nicht sehen`);
+  }
+});
+test("Präfix-Prüfung lässt sich nicht durch ähnliche Pfade umgehen", () => {
+  assert.equal(canAccessAdminPath("CLOSER", "/admin/sales-intern"), false);
+  assert.equal(canAccessAdminPath("CLOSER", "/admin/salesx/leads"), false);
+});
+test("ADMIN erreicht alles, CLIENT nichts im Adminbereich", () => {
+  assert.ok(canAccessAdminPath("ADMIN", "/admin/einstellungen/team"));
+  assert.equal(canAccessAdminPath("CLIENT", "/admin/sales"), false);
+  assert.equal(canAccessAdminPath("", "/admin/sales"), false);
+});
+test("Startseite je Rolle", () => {
+  assert.equal(homeFor("ADMIN"), "/admin/dashboard");
+  assert.equal(homeFor("CLOSER"), "/admin/sales");
+  assert.equal(homeFor("CLIENT"), "/dashboard");
+  assert.equal(homeFor("unbekannt"), "/dashboard");
+});
+
+console.log("\nsnapshot integrity");
+test("kanonischer Hash ist unabhängig von der Feldreihenfolge", () => {
+  const a = sha256Canonical({ b: 1, a: { d: 2, c: [1, 2] } });
+  const b = sha256Canonical({ a: { c: [1, 2], d: 2 }, b: 1 });
+  assert.equal(a, b);
+  assert.notEqual(a, sha256Canonical({ b: 1, a: { d: 3, c: [1, 2] } }));
+});
+
+console.log("\nBlueprint-Empfehlungen");
+
+/** Antwort mit Signal und konkreten Lösungsverweisen. */
+function answered(
+  externalId: string,
+  signals: Array<{ category: string; value: number; solutionRefs: string[] }>
+): EvaluatedQuestion {
+  return {
+    questionId: externalId,
+    externalId,
+    moduleNumber: 5,
+    groupCode: null,
+    questionType: "A",
+    isGating: false,
+    isFollowUp: true,
+    internalWeight: null,
+    order: 1,
+    isActive: true,
+    status: "ANSWERED",
+    selectedOptionExternalIds: [],
+    computedScore: null,
+    signals,
+  };
+}
+
+function solution(externalId: string, category: string, tiers: string[]): SolutionInput {
+  return {
+    id: `db_${externalId}`,
+    externalId,
+    name: externalId,
+    category,
+    description: "",
+    packageTypes: JSON.stringify(tiers),
+    isActive: true,
+  };
+}
+
+const SOLUTIONS: SolutionInput[] = [
+  solution("SOL-B-001", "BEWAEHRTE_LOESUNG", ["foundation", "operations", "custom"]),
+  solution("SOL-B-006", "BEWAEHRTE_LOESUNG", ["foundation", "operations", "custom"]),
+  solution("SOL-C-004", "CUSTOM_DEVELOPMENT", ["operations", "custom"]),
+  solution("SOL-W-001", "WORKFORCE", ["operations", "custom"]),
+];
+
+test("nur die Lösungen, auf die eine Antwort tatsächlich verweist", () => {
+  const evaluated = [
+    answered("5.7.1-a", [
+      { category: "BEWAEHRTE_LOESUNG", value: 10, solutionRefs: ["SOL-C-004", "SOL-B-001"] },
+    ]),
+  ];
+  const result = matchSolutions(
+    aggregateSignals(evaluated),
+    SOLUTIONS,
+    "operations",
+    aggregateSolutionRefs(evaluated)
+  );
+  assert.deepEqual(
+    result.map((r) => r.externalId).sort(),
+    ["SOL-B-001", "SOL-C-004"],
+    "das Wiki aus derselben Kategorie darf nicht mitkommen"
+  );
+  assert.ok(result.every((r) => r.fromAnswers));
+});
+
+test("mehrfach ausgelöste Lösungen stehen oben", () => {
+  const evaluated = [
+    answered("5.5.2-a", [
+      { category: "BEWAEHRTE_LOESUNG", value: 10, solutionRefs: ["SOL-B-001"] },
+    ]),
+    answered("5.7.1-a", [
+      { category: "BEWAEHRTE_LOESUNG", value: 10, solutionRefs: ["SOL-B-001", "SOL-C-004"] },
+    ]),
+  ];
+  const result = matchSolutions(
+    aggregateSignals(evaluated),
+    SOLUTIONS,
+    "operations",
+    aggregateSolutionRefs(evaluated)
+  );
+  assert.equal(result[0].externalId, "SOL-B-001");
+  assert.equal(result[0].signalScore, 20);
+  assert.equal(result[1].externalId, "SOL-C-004");
+});
+
+test("Lösungen außerhalb des gebuchten Pakets bleiben draußen", () => {
+  const evaluated = [
+    answered("5.7.1-a", [
+      { category: "CUSTOM_DEVELOPMENT", value: 15, solutionRefs: ["SOL-C-004"] },
+    ]),
+  ];
+  const result = matchSolutions(
+    aggregateSignals(evaluated),
+    SOLUTIONS,
+    "foundation",
+    aggregateSolutionRefs(evaluated)
+  );
+  /*
+    Seit „Paket an die Blueprint-Sitzung hängen" (b231052) filtert die
+    Auswertung nicht mehr, sondern markiert: Eine Lösung jenseits des
+    gebuchten Pakets verschwindet nicht, sie trägt `beyondPackage`. Der
+    Bericht setzt sie sichtbar ab. Dieser Test hing seitdem an der alten
+    Erwartung fest.
+  */
+  assert.equal(result.length, 1, "SOL-C-004 bleibt sichtbar");
+  assert.equal(result[0].externalId, "SOL-C-004");
+  assert.equal(result[0].beyondPackage, true, "aber als außerhalb des Pakets markiert");
+});
+
+test("unbeantwortete und inaktive Fragen lösen nichts aus", () => {
+  const pending = answered("5.7.1-a", [
+    { category: "BEWAEHRTE_LOESUNG", value: 10, solutionRefs: ["SOL-B-001"] },
+  ]);
+  pending.status = "PENDING";
+  const inactive = answered("5.5.2-a", [
+    { category: "WORKFORCE", value: 10, solutionRefs: ["SOL-W-001"] },
+  ]);
+  inactive.isActive = false;
+  const refs = aggregateSolutionRefs([pending, inactive]);
+  assert.equal(refs.size, 0);
+});
+
+test("ohne Verweise greift die Kategorie weiter — alte Sitzungen gehen nicht leer aus", () => {
+  const evaluated = [
+    answered("5.7.1-a", [
+      { category: "BEWAEHRTE_LOESUNG", value: 10, solutionRefs: [] },
+    ]),
+  ];
+  const result = matchSolutions(
+    aggregateSignals(evaluated),
+    SOLUTIONS,
+    "operations",
+    aggregateSolutionRefs(evaluated)
+  );
+  assert.deepEqual(result.map((r) => r.externalId).sort(), ["SOL-B-001", "SOL-B-006"]);
+  assert.ok(result.every((r) => !r.fromAnswers));
+});
+
+console.log("\nBlueprint, dritte Säule");
+
+function system(
+  id: string,
+  name: string,
+  purposes: string[],
+  category = "Kundenverwaltung"
+): SystemRecord {
+  return { id, catalogKey: id, name, category, purposes, isCustom: false };
+}
+
+function task(
+  key: string,
+  frequencyBand: string,
+  durationBand: string,
+  systemIds: string[] = []
+): TaskRecord {
+  const entry = TASK_CATALOG.find((t) => t.key === key)!;
+  return {
+    id: `db_${key}`,
+    catalogKey: key,
+    label: entry.label,
+    area: entry.area,
+    frequencyBand,
+    durationBand,
+    systemIds,
+    minutesPerMonth: minutesPerMonth(frequencyBand, durationBand) ?? 0,
+  };
+}
+
+test("Katalog ist in sich schlüssig", () => {
+  assert.equal(TASK_CATALOG.length, 40);
+  // Seit 96e9d7b gibt es „Sonstiges" als eigenen Zweck.
+  assert.equal(PURPOSES.length, 12);
+  assert.equal(STATIONS.length, 9);
+  assert.equal(MAX_TASKS, 10);
+  // Jede Aufgabe zeigt auf einen Ablauf, den es gibt.
+  for (const entry of TASK_CATALOG) {
+    assert.ok(flowByKey(entry.flowKey), `unbekannter Ablauf: ${entry.flowKey}`);
+  }
+  // Schlüssel sind eindeutig.
+  assert.equal(new Set(TASK_CATALOG.map((t) => t.key)).size, TASK_CATALOG.length);
+  assert.equal(new Set(STATIONS.map((s) => s.key)).size, STATIONS.length);
+  assert.equal(new Set(FREQUENCY_BANDS.map((b) => b.key)).size, FREQUENCY_BANDS.length);
+  assert.equal(new Set(DURATION_BANDS.map((b) => b.key)).size, DURATION_BANDS.length);
+});
+
+test("Stunden pro Monat rechnen sich aus den Bändern", () => {
+  // täglich (5 / Woche) × 10 Minuten × 4,33 Wochen = 216,5 → 217 Minuten
+  assert.equal(minutesPerMonth("freq_daily", "dur_5_15"), 217);
+  assert.equal(minutesPerMonth("freq_monthly", "dur_under5"), 3);
+  assert.equal(minutesPerMonth("unbekannt", "dur_5_15"), null, "kein Band, keine Schätzung");
+});
+
+test("Aufgabensumme und Übergabekandidaten", () => {
+  const summary = summariseTasks([
+    task("t02", "freq_daily", "dur_5_15", ["a", "b"]),
+    task("t12", "freq_weekly", "dur_30_60", ["a"]),
+    task("t17", "freq_weekly_multi", "dur_15_30", ["a", "b", "c"]),
+  ]);
+  // Einsatzpläne (3 × / Woche à 22 min) kosten mehr als Kundendaten übertragen
+  // (5 × / Woche à 10 min) — 286 gegen 217 Minuten im Monat.
+  assert.equal(summary.entries[0].task.catalogKey, "t17", "die teuerste Aufgabe steht oben");
+  assert.equal(summary.entries[0].hoursPerMonth, 4.8);
+  assert.equal(summary.entries[2].task.catalogKey, "t12", "die günstigste steht unten");
+  assert.equal(summary.handoffCandidates, 2, "zwei Aufgaben berühren mehr als ein Programm");
+  // 217 + 195 + 286 = 698 Minuten = 11,6 Stunden
+  assert.equal(summary.totalHoursPerMonth, 11.6);
+});
+
+test("Medienbruch, Lücke und Behelfslösung fallen aus der Matrix", () => {
+  const finding = analyseSystems([
+    system("s1", "Excel", [
+      "pur_customers",
+      "pur_offers",
+      "pur_orders",
+      "pur_scheduling",
+      "pur_time",
+      "pur_reports",
+    ]),
+    system("s2", "HubSpot", ["pur_customers"]),
+    system("s3", "Lexoffice", ["pur_invoices"]),
+  ]);
+
+  const customers = finding.rows.find((r) => r.purposeKey === "pur_customers")!;
+  assert.equal(customers.isMediaBreak, true, "Excel und HubSpot pflegen beide Kundendaten");
+  assert.deepEqual(customers.systemNames.sort(), ["Excel", "HubSpot"]);
+
+  const documents = finding.rows.find((r) => r.purposeKey === "pur_documents")!;
+  assert.equal(documents.isGap, true, "für Dokumente gibt es nichts");
+
+  assert.equal(finding.overloaded.length, 1);
+  assert.equal(finding.overloaded[0].name, "Excel");
+  assert.equal(finding.overloaded[0].purposeCount, 6);
+});
+
+test("Handarbeitsquote, Programmwechsel und Trägerperson", () => {
+  const flow: FlowRecord = {
+    id: "f1",
+    catalogKey: "flow_inquiry",
+    title: "Eine Kundenanfrage kommt herein",
+    position: 0,
+    stations: [
+      { stationKey: "st_receive", position: 0, role: "Büro", systemId: "s1", systemLabel: null, mode: "manual" },
+      { stationKey: "st_route", position: 1, role: "Büro", systemId: null, systemLabel: "none", mode: "manual" },
+      { stationKey: "st_transfer", position: 2, role: "Büro", systemId: "s2", systemLabel: null, mode: "manual" },
+      { stationKey: "st_create", position: 3, role: "Büro", systemId: "s2", systemLabel: null, mode: "manual" },
+      { stationKey: "st_document", position: 4, role: "Meister", systemId: "s3", systemLabel: null, mode: "manual" },
+      { stationKey: "st_reply", position: 5, role: "Büro", systemId: "s1", systemLabel: null, mode: "manual" },
+      { stationKey: "st_inform", position: 6, role: "Büro", systemId: null, systemLabel: "paper", mode: "partial" },
+      { stationKey: "st_followup", position: 7, role: "Büro", systemId: null, systemLabel: "none", mode: "manual" },
+      { stationKey: "st_archive", position: 8, role: null, systemId: null, systemLabel: null, mode: "none" },
+    ],
+  };
+
+  const finding = analyseFlow(flow);
+  assert.equal(finding.relevantStations, 8, "die entfallende Station zählt nicht mit");
+  assert.equal(finding.manualStations, 7);
+  assert.equal(finding.manualShare, 88);
+  // s1, s2, s3 und Papier = vier Werkzeuge → drei Wechsel
+  assert.equal(finding.systemSwitches, 3);
+  assert.equal(finding.carrier?.role, "Büro");
+  assert.equal(finding.carrier?.stations, 7);
+  assert.ok(
+    !finding.takeoverStations.includes("st_route"),
+    "die Entscheidung über die Zuständigkeit bleibt beim Menschen"
+  );
+  assert.ok(!finding.takeoverStations.includes("st_reply"), "der Inhalt der Antwort auch");
+  assert.ok(finding.takeoverStations.includes("st_transfer"));
+});
+
+test("ein vollständig automatisierter Ablauf ergibt Quote null", () => {
+  const flow: FlowRecord = {
+    id: "f2",
+    catalogKey: "flow_invoice",
+    title: "Eine Rechnung muss geschrieben werden",
+    position: 0,
+    stations: STATIONS.map((station, index) => ({
+      stationKey: station.key,
+      position: index,
+      role: "System",
+      systemId: "s1",
+      systemLabel: null,
+      mode: "automatic",
+    })),
+  };
+  const summary = summariseFlows([flow]);
+  assert.equal(summary.overallManualShare, 0);
+  assert.equal(summary.findings[0].takeoverStations.length, 0);
+});
+
+test("Abläufe folgen den teuersten Aufgaben, nicht der Reihenfolge im Katalog", () => {
+  const selected = selectFlows(
+    [
+      task("t38", "freq_monthly", "dur_under5"),      // Einkauf, sehr wenig
+      task("t12", "freq_daily", "dur_30_60"),          // Rechnungen, viel
+      task("t17", "freq_weekly_multi", "dur_over60"),  // Planung, am meisten
+    ],
+    null
+  );
+  assert.deepEqual(selected, ["flow_scheduling", "flow_invoice", "flow_purchase"]);
+});
+
+test("ohne genug Aufgaben füllt der Branchenstandard auf", () => {
+  // M1.1-OPT-3 ist Gebäudereinigung → flow_sickness
+  const selected = selectFlows([task("t12", "freq_weekly", "dur_5_15")], "M1.1-OPT-3");
+  assert.deepEqual(selected, ["flow_invoice", "flow_sickness"]);
+
+  const empty = selectFlows([], null);
+  assert.deepEqual(empty, ["flow_inquiry"], "ohne alles bleibt der Standardablauf");
+});
+
+test("Gesamtbild trennt Reifegrad und Stunden", () => {
+  const result = evaluatePillar3({
+    systems: [system("s1", "Excel", ["pur_customers"])],
+    tasks: [task("t02", "freq_daily", "dur_5_15", ["s1", "s2"])],
+    flows: [
+      {
+        id: "f1",
+        catalogKey: "flow_inquiry",
+        title: "Eine Kundenanfrage kommt herein",
+        position: 0,
+        stations: [
+          { stationKey: "st_receive", position: 0, role: "Büro", systemId: "s1", systemLabel: null, mode: "manual" },
+          { stationKey: "st_reply", position: 1, role: "Büro", systemId: "s1", systemLabel: null, mode: "automatic" },
+        ],
+      },
+    ],
+  });
+  assert.equal(result.hasData, true);
+  assert.equal(result.flows.overallManualShare, 50);
+  assert.equal(result.flowMaturity, 50);
+  assert.equal(result.tasks.totalHoursPerMonth, 3.6);
+  assert.equal(result.systems.gaps.length, 11, "elf Zwecke ohne Programm");
+});
+
+test("ohne Eingaben bleibt alles bei null statt zu raten", () => {
+  const result = evaluatePillar3({ systems: [], tasks: [], flows: [] });
+  assert.equal(result.hasData, false);
+  assert.equal(result.tasks.totalHoursPerMonth, 0);
+  assert.equal(result.flows.overallManualShare, 0);
+  assert.equal(result.flowMaturity, 100);
+});
+
+// ─── Zeitzone ────────────────────────────────────────────────────────────────
+
+/*
+  Der Fehler, den diese Tests festhalten: Ein Terminfenster wurde mit
+  `setHours` gebaut, also in der Zone des Servers. Auf Railway ist das UTC —
+  aus 13 Uhr wurde 15 Uhr im Portal.
+*/
+
+test("13 Uhr im Sommer ist 11:00 UTC", () => {
+  const t = berlinZeitpunkt(2026, 7, 15, 13);
+  assert.equal(t.toISOString(), "2026-07-15T11:00:00.000Z");
+  assert.equal(berlinStundeVon(t), 13);
+});
+
+test("13 Uhr im Winter ist 12:00 UTC", () => {
+  const t = berlinZeitpunkt(2026, 1, 15, 13);
+  assert.equal(t.toISOString(), "2026-01-15T12:00:00.000Z");
+  assert.equal(berlinStundeVon(t), 13);
+});
+
+test("die Umstellungsnacht verschiebt den Termin nicht", () => {
+  // Am 29. März 2026 wird um 2 Uhr auf 3 Uhr vorgestellt.
+  const vorher = berlinZeitpunkt(2026, 3, 29, 1);
+  const nachher = berlinZeitpunkt(2026, 3, 29, 13);
+  assert.equal(vorher.toISOString(), "2026-03-29T00:00:00.000Z");
+  assert.equal(nachher.toISOString(), "2026-03-29T11:00:00.000Z");
+  assert.equal(berlinStundeVon(nachher), 13);
+});
+
+test("der Tag läuft von Mitternacht bis Mitternacht in Berlin", () => {
+  const { von, bis } = berlinTagesgrenzen(2026, 7, 15);
+  assert.equal(von.toISOString(), "2026-07-14T22:00:00.000Z");
+  assert.equal(bis.toISOString(), "2026-07-15T21:59:59.999Z");
+});
+
+test("der Wochentag kommt aus dem Kalender, nicht aus der Zone", () => {
+  assert.equal(berlinWochentagVon(2026, 10, 10), 6, "Samstag");
+  assert.equal(berlinWochentagVon(2026, 10, 12), 1, "Montag");
+});
+
+test("eine Formulareingabe meint Berliner Zeit, nicht Serverzeit", () => {
+  // Der Fehler: angelegt wurde 10 Uhr, im Portal des Kunden stand 11.
+  const sommer = berlinAusEingabe("2026-07-15", "10:00");
+  assert.equal(sommer?.toISOString(), "2026-07-15T08:00:00.000Z");
+  const winter = berlinAusEingabe("2026-01-15", "10:00");
+  assert.equal(winter?.toISOString(), "2026-01-15T09:00:00.000Z");
+});
+
+test("eine unbrauchbare Eingabe gibt null statt eines falschen Termins", () => {
+  assert.equal(berlinAusEingabe("", "10:00"), null);
+  assert.equal(berlinAusEingabe("2026-07-15", ""), null);
+  assert.equal(berlinAusEingabe("15.07.2026", "10:00"), null);
+  assert.equal(berlinAusEingabe("2026-07-15", "25:00"), null);
+  assert.equal(berlinAusEingabe("2026-07-15", "10:70"), null);
+});
+
+test("ein gebuchter Termin wird in Berliner Zeit angezeigt", () => {
+  // Was der Kunde ausgewählt hat, muss er im Portal wiederfinden.
+  const gebucht = berlinZeitpunkt(2026, 7, 15, 13);
+  assert.ok(formatiereBerlin(gebucht).includes("13:00"));
+});
+
+// ─── Angebot: wer sieht es wann ─────────────────────────────────────────────
+
+/*
+  Der teuerste Fehler bisher: Ein frisch angelegtes Angebot ist sofort das
+  aktive, und der Knopf zum Zeigen hing daran, dass es das *nicht* sei. Der
+  Berater konnte das erste Angebot also nie aufschalten.
+*/
+test("ein neu angelegtes, aktives Angebot lässt sich zeigen", () => {
+  const angebot = { id: "a1", presentedAt: null, status: "draft" };
+  assert.equal(kannGezeigtWerden(angebot, "a1"), true);
+  assert.equal(knopfBeschriftung(angebot), "Dem Kunden zeigen");
+});
+
+test("ein gezeigtes, aktives Angebot braucht keinen Knopf mehr", () => {
+  const angebot = { id: "a1", presentedAt: new Date(), status: "presented" };
+  assert.equal(kannGezeigtWerden(angebot, "a1"), false);
+});
+
+test("ein gezeigtes Angebot lässt sich erneut aufrufen, wenn ein anderes läuft", () => {
+  const angebot = { id: "a1", presentedAt: new Date(), status: "presented" };
+  assert.equal(kannGezeigtWerden(angebot, "a2"), true);
+  assert.equal(knopfBeschriftung(angebot), "Erneut zeigen");
+});
+
+test("ein angenommenes Angebot wird nicht noch einmal vorgestellt", () => {
+  assert.equal(
+    kannGezeigtWerden({ id: "a1", presentedAt: new Date(), status: "accepted" }, "a2"),
+    false
+  );
+});
+
+test("das vorgestellte Angebot bekommt die Bühne des Interessenten", () => {
+  assert.equal(
+    angebotAufDerBuehne({
+      isActivated: false,
+      radarActive: false,
+      radarVorrang: false,
+      offerPresented: true,
+    }),
+    true
+  );
+});
+
+test("ein laufendes Radar mit Vorrang behält die Bühne", () => {
+  assert.equal(
+    angebotAufDerBuehne({
+      isActivated: false,
+      radarActive: true,
+      radarVorrang: true,
+      offerPresented: true,
+    }),
+    false
+  );
+});
+
+test("nach dem Radar gewinnt das zuletzt aufgeschaltete Angebot", () => {
+  assert.equal(
+    angebotAufDerBuehne({
+      isActivated: false,
+      radarActive: true,
+      radarVorrang: false,
+      offerPresented: true,
+    }),
+    true
+  );
+});
+
+test("nach der Freischaltung steht der Zugang, nicht mehr das Angebot", () => {
+  assert.equal(
+    angebotAufDerBuehne({
+      isActivated: true,
+      radarActive: false,
+      radarVorrang: false,
+      offerPresented: true,
+    }),
+    false
+  );
+});
+
+console.log("\nOKUN Care");
+test("ohne gesetzte Nummer gibt es keinen WhatsApp-Kanal", () => {
+  delete process.env.OKUN_WHATSAPP;
+  assert.equal(careKontakt().whatsappNummer, null);
+});
+
+test("eine zu kurze Nummer gilt nicht als Kanal", () => {
+  process.env.OKUN_WHATSAPP = "0170";
+  assert.equal(careKontakt().whatsappNummer, null);
+});
+
+test("Schreibweise mit Plus und Leerzeichen wird zu reinen Ziffern", () => {
+  process.env.OKUN_WHATSAPP = "+49 170 1234567";
+  assert.equal(careKontakt().whatsappNummer, "491701234567");
+  delete process.env.OKUN_WHATSAPP;
+});
+
+test("der WhatsApp-Link nennt den Betrieb im vorbereiteten Text", () => {
+  const link = whatsappLink("491701234567", "Arwed Spanehl GmbH");
+  assert.ok(link.startsWith("https://wa.me/491701234567?text="));
+  assert.ok(decodeURIComponent(link).includes("Arwed Spanehl GmbH"));
+});
+
+test("der mailto-Betreff nennt Care und den Betrieb", () => {
+  const link = mailtoLink("care@okun-systems.com", "Arwed Spanehl GmbH");
+  assert.ok(decodeURIComponent(link).includes("OKUN Care — Arwed Spanehl GmbH"));
+});
+
+test("Care deckt ausdruecklich auch Automationen ab, nicht nur Support", () => {
+  assert.ok(istCareArt("automatisierung"));
+  assert.equal(careArtLabel("automatisierung"), "Automation");
+});
+
+test("eine unbekannte Art kippt die Anzeige nicht", () => {
+  assert.equal(istCareArt("quatsch"), false);
+  assert.equal(careArtLabel("quatsch"), "Sonstiges");
+});
+
+console.log("\nOnboarding-Checkliste");
+
+const LEER: OnboardingStand = {
+  zugangEingerichtet: false,
+  blueprintFertig: false,
+  strategieterminVorhanden: false,
+  studioFreigegeben: false,
+  lernenBegonnen: false,
+  selbstErledigt: [],
+};
+
+test("ein frischer Betrieb hat nichts erledigt", () => {
+  const schritte = baueCheckliste(LEER);
+  assert.equal(schritte.length, ONBOARDING_SCHRITTE.length);
+  assert.equal(fortschritt(schritte).erledigt, 0);
+  assert.equal(fortschritt(schritte).prozent, 0);
+});
+
+test("der Stand des Betriebs hakt von selbst ab", () => {
+  const schritte = baueCheckliste({
+    ...LEER,
+    zugangEingerichtet: true,
+    blueprintFertig: true,
+  });
+  assert.equal(schritte.find((s) => s.schluessel === "zugang")?.erledigt, true);
+  assert.equal(schritte.find((s) => s.schluessel === "blueprint")?.erledigt, true);
+  assert.equal(schritte.find((s) => s.schluessel === "termin")?.erledigt, false);
+});
+
+test("abgeleitete Schritte lassen sich nicht von Hand setzen", () => {
+  const schritte = baueCheckliste({ ...LEER, selbstErledigt: ["blueprint"] });
+  assert.equal(schritte.find((s) => s.schluessel === "blueprint")?.erledigt, false);
+  assert.equal(schritte.find((s) => s.schluessel === "blueprint")?.abhakbar, false);
+});
+
+test("selbst gesetzte Haken zaehlen und bleiben loesbar", () => {
+  const schritte = baueCheckliste({ ...LEER, selbstErledigt: ["video", "stammdaten"] });
+  const video = schritte.find((s) => s.schluessel === "video");
+  assert.equal(video?.erledigt, true);
+  assert.equal(video?.abhakbar, true);
+  assert.equal(fortschritt(schritte).erledigt, 2);
+});
+
+test("ein freigegebenes Studio laesst den Termin-Haken nicht zurueckfallen", () => {
+  const schritte = baueCheckliste({ ...LEER, studioFreigegeben: true });
+  assert.equal(schritte.find((s) => s.schluessel === "termin")?.erledigt, true);
+});
+
+test("der naechste Schritt ist nie einer, auf den der Kunde nur warten kann", () => {
+  const schritte = baueCheckliste({
+    ...LEER,
+    zugangEingerichtet: true,
+    blueprintFertig: true,
+    strategieterminVorhanden: true,
+    selbstErledigt: ["video", "stammdaten"],
+  });
+  // Offen sind jetzt „studio" (macht OKUN) und „lernen" (macht der Kunde).
+  assert.equal(naechsterSchritt(schritte)?.schluessel, "lernen");
+});
+
+test("ist alles erledigt, gibt es keinen naechsten Schritt mehr", () => {
+  const schritte = baueCheckliste({
+    zugangEingerichtet: true,
+    blueprintFertig: true,
+    strategieterminVorhanden: true,
+    studioFreigegeben: true,
+    lernenBegonnen: true,
+    selbstErledigt: ["video", "stammdaten"],
+  });
+  assert.equal(fortschritt(schritte).prozent, 100);
+  assert.equal(naechsterSchritt(schritte), null);
+});
+
+console.log("\nArbeitsauftrag und Projektstatus");
+
+const POSTEN: AuftragsPosten[] = [
+  { id: "c", titel: "Angebote automatisch verschicken", warum: null, art: "automatisierung", zustand: "gewaehlt", kundeSieht: true, position: 2 },
+  { id: "a", titel: "Termine ohne Rueckfragen", warum: "Weniger Telefonate", art: "automatisierung", zustand: "gewaehlt", kundeSieht: true, position: 0 },
+  { id: "b", titel: "Spaeter mal: Lager", warum: null, art: "automatisierung", zustand: "spaeter", kundeSieht: true, position: 1 },
+  { id: "d", titel: "Intern vorsortiert", warum: null, art: "automatisierung", zustand: "gewaehlt", kundeSieht: false, position: 3 },
+  { id: "e", titel: "Abgelehnt", warum: null, art: "automatisierung", zustand: "verworfen", kundeSieht: true, position: 4 },
+];
+
+test("in die Umsetzung geht nur Gewaehltes, in der Reihenfolge des Gespraechs", () => {
+  const auftrag = auftragsPosten(POSTEN);
+  assert.deepEqual(auftrag.map((p) => p.id), ["a", "c"]);
+});
+
+test("was der Kunde nie zur Wahl hatte, erscheint nicht in seinem Projekt", () => {
+  assert.equal(auftragsPosten(POSTEN).some((p) => p.id === "d"), false);
+});
+
+test("ein Posten auf spaeter ist kein Auftrag", () => {
+  assert.equal(auftragsPosten(POSTEN).some((p) => p.id === "b"), false);
+});
+
+test("Fortschritt: in Umsetzung zaehlt halb, live ganz", () => {
+  assert.equal(projektFortschritt([]), 0);
+  assert.equal(projektFortschritt(["geplant", "geplant"]), 0);
+  assert.equal(projektFortschritt(["umsetzung", "geplant"]), 25);
+  assert.equal(projektFortschritt(["live", "umsetzung"]), 75);
+  assert.equal(projektFortschritt(["live", "live"]), 100);
+});
+
+test("Status folgt den Meilensteinen, nicht der Hand", () => {
+  assert.equal(projektStatus([]), "PLANNING");
+  assert.equal(projektStatus(["geplant", "geplant"]), "PLANNING");
+  assert.equal(projektStatus(["geplant", "umsetzung"]), "ACTIVE");
+  assert.equal(projektStatus(["live", "geplant"]), "ACTIVE");
+  assert.equal(projektStatus(["live", "live"]), "COMPLETED");
+});
+
+test("ein unbekannter Zustand wird nicht gesetzt und faellt auf Geplant zurueck", () => {
+  assert.equal(istMeilensteinZustand("live"), true);
+  assert.equal(istMeilensteinZustand("fertig"), false);
+  assert.equal(zustandLabel("fertig"), "Geplant");
+});
+
+console.log("\nKosten der Programme");
+test("eine glatte Zahl bleibt, was sie ist", () => {
+  assert.equal(leseKosten("49"), 49);
+  assert.equal(leseKosten(49), 49);
+});
+
+test("deutsche Schreibweise wird gelesen, Cent kaufmaennisch gerundet", () => {
+  assert.equal(leseKosten("49,90 €"), 50);
+  assert.equal(leseKosten("49,40"), 49);
+  assert.equal(leseKosten("1.200"), 1200);
+  assert.equal(leseKosten("1.299,50 €"), 1300);
+});
+
+test("Beiwerk im Feld haelt die Eingabe nicht auf", () => {
+  assert.equal(leseKosten("ca. 50 € pro Nutzer"), 50);
+  assert.equal(leseKosten("  80  "), 80);
+});
+
+test("ohne lesbare Zahl ist es nicht angegeben, nicht null Euro", () => {
+  assert.equal(leseKosten(""), null);
+  assert.equal(leseKosten("keine Ahnung"), null);
+  assert.equal(leseKosten(null), null);
+  assert.equal(leseKosten(undefined), null);
+  assert.equal(leseKosten("-20"), 20); // Das Minus gehoert nicht zur Zahl.
+});
+
+test("eine absurde Zahl wird gedeckelt statt uebernommen", () => {
+  assert.equal(leseKosten("99999999"), MAX_KOSTEN_PRO_MONAT);
+});
+
+test("nur Bekanntes wird summiert — die Summe ist eine Untergrenze", () => {
+  const ergebnis = summiereKosten([
+    { kostenProMonat: 49 },
+    { kostenProMonat: null },
+    { kostenProMonat: 131 },
+  ]);
+  assert.equal(ergebnis.summe, 180);
+  assert.equal(ergebnis.bekannt, 2);
+});
+
+test("ohne jede Angabe bleibt die Summe null und gilt als unbekannt", () => {
+  const ergebnis = summiereKosten([{ kostenProMonat: null }, { kostenProMonat: null }]);
+  assert.equal(ergebnis.summe, 0);
+  assert.equal(ergebnis.bekannt, 0);
+});
+
+test("nur bekannte Schluessel werden gespeichert", () => {
+  assert.equal(istBindung("jahresvertrag"), true);
+  assert.equal(istBindung("quartalsweise"), false);
+  assert.equal(istZufriedenheit("laeuft"), true);
+  assert.equal(istZufriedenheit("super"), false);
+});
+
+console.log("\nSchablone fuer die digitalen Grundlagen");
+
+function prog(teil: Partial<Programm> & { name: string; zwecke: string[] }): Programm {
+  return {
+    kostenProMonat: null,
+    bindung: null,
+    zufriedenheit: null,
+    ...teil,
+  };
+}
+
+test("Workforce steckt nur in Operations und Custom", () => {
+  assert.equal(workforceImPaket("operations"), true);
+  assert.equal(workforceImPaket("custom"), true);
+  assert.equal(workforceImPaket("foundation"), false);
+  assert.equal(workforceImPaket(null), false);
+});
+
+test("die Zuordnung behauptet nur drei Zwecke, nicht sechs Module", () => {
+  // Auswertungen und Lohnabrechnung sind bewusst nicht dabei.
+  assert.deepEqual([...WORKFORCE_ZWECKE], ["pur_scheduling", "pur_time", "pur_hr"]);
+  assert.equal(WORKFORCE_ZWECKE.includes("pur_reports"), false);
+});
+
+test("ein abgedecktes Programm faellt weg und nennt die Ersparnis", () => {
+  const v = legeSchabloneAn({
+    paket: "operations",
+    zweckeMitAufwand: [],
+    programme: [
+      prog({ name: "Papershift", zwecke: ["pur_scheduling"], kostenProMonat: 89, zufriedenheit: "aergert" }),
+    ],
+  });
+  const weg = v.filter((x) => x.bewegung === "faellt_weg");
+  assert.equal(weg.length, 1);
+  assert.equal(weg[0].sparenProMonat, 89);
+  assert.equal(weg[0].pruefen, true);
+});
+
+test("wer zufrieden ist, behaelt sein Programm", () => {
+  const v = legeSchabloneAn({
+    paket: "operations",
+    zweckeMitAufwand: [],
+    programme: [
+      prog({ name: "Papershift", zwecke: ["pur_scheduling"], kostenProMonat: 89, zufriedenheit: "laeuft" }),
+    ],
+  });
+  assert.equal(v.filter((x) => x.bewegung === "faellt_weg").length, 0);
+  assert.equal(v.filter((x) => x.bewegung === "bleibt").length, 1);
+});
+
+test("ein Programm, das mehr kann als Workforce, faellt nicht weg", () => {
+  const v = legeSchabloneAn({
+    paket: "operations",
+    zweckeMitAufwand: [],
+    programme: [
+      prog({
+        name: "Branchensoftware",
+        zwecke: ["pur_scheduling", "pur_invoices"],
+        kostenProMonat: 300,
+        zufriedenheit: "gehtso",
+      }),
+    ],
+  });
+  assert.equal(v.filter((x) => x.bewegung === "faellt_weg").length, 0);
+});
+
+test("ohne Workforce im Paket wird nichts gestrichen", () => {
+  const v = legeSchabloneAn({
+    paket: "foundation",
+    zweckeMitAufwand: [],
+    programme: [
+      prog({ name: "Papershift", zwecke: ["pur_scheduling"], kostenProMonat: 89, zufriedenheit: "aergert" }),
+    ],
+  });
+  assert.equal(v.filter((x) => x.bewegung === "faellt_weg").length, 0);
+});
+
+test("zwei Programme fuer denselben Zweck gehen zusammen", () => {
+  const v = legeSchabloneAn({
+    paket: "foundation",
+    zweckeMitAufwand: [],
+    programme: [
+      prog({ name: "Lexoffice", zwecke: ["pur_invoices"] }),
+      prog({ name: "Excel", zwecke: ["pur_invoices"] }),
+    ],
+  });
+  const zus = v.filter((x) => x.bewegung === "geht_zusammen");
+  assert.equal(zus.length, 1);
+  assert.deepEqual(zus[0].programme, ["Lexoffice", "Excel"]);
+});
+
+test("was ohnehin abgeloest wird, bekommt keine zweite Empfehlung", () => {
+  const v = legeSchabloneAn({
+    paket: "operations",
+    zweckeMitAufwand: [],
+    programme: [
+      prog({ name: "Papershift", zwecke: ["pur_scheduling"], zufriedenheit: "aergert" }),
+      prog({ name: "Excel", zwecke: ["pur_scheduling"], zufriedenheit: "aergert" }),
+    ],
+  });
+  assert.equal(v.filter((x) => x.bewegung === "geht_zusammen").length, 0);
+  assert.equal(v.filter((x) => x.bewegung === "faellt_weg").length, 2);
+});
+
+test("eine Luecke zaehlt nur, wo auch Zeit anfaellt", () => {
+  const ohne = legeSchabloneAn({ paket: "foundation", zweckeMitAufwand: [], programme: [] });
+  assert.equal(ohne.filter((x) => x.bewegung === "fehlt").length, 0);
+
+  const mit = legeSchabloneAn({
+    paket: "foundation",
+    zweckeMitAufwand: ["pur_customers"],
+    programme: [],
+  });
+  assert.equal(mit.filter((x) => x.bewegung === "fehlt").length, 1);
+});
+
+test("Ersparnis trennt sofort von zum Vertragsende und zaehlt Unbekanntes", () => {
+  const v = legeSchabloneAn({
+    paket: "operations",
+    zweckeMitAufwand: [],
+    programme: [
+      prog({ name: "A", zwecke: ["pur_time"], kostenProMonat: 40, bindung: "monatlich", zufriedenheit: "aergert" }),
+      prog({ name: "B", zwecke: ["pur_hr"], kostenProMonat: 60, bindung: "jahresvertrag", zufriedenheit: "gehtso" }),
+      prog({ name: "C", zwecke: ["pur_scheduling"], kostenProMonat: null, zufriedenheit: "aergert" }),
+    ],
+  });
+  const e = ersparnis(v);
+  assert.equal(e.sofort, 40);
+  assert.equal(e.zumVertragsende, 60);
+  assert.equal(e.unbekannt, 1);
+});
+
+console.log("\nVorbereitungsgespraech");
+
+const KONTEXT: Kontext = {
+  firma: "Nordlicht Gebaeudetechnik GmbH",
+  branche: "Handwerk",
+  paket: "operations",
+  beraterName: "Felix",
+  bericht: null,
+  dossier: null,
+  posten: [
+    { id: "p1", titel: "Serviceberichte ohne Abtippen", art: "automatisierung", zustand: "kandidat", warum: "Spart das Abtippen.", kundeSieht: true },
+  ],
+  programme: [
+    { name: "Papershift", zwecke: ["pur_scheduling"], kostenProMonat: 89, bindung: "jahresvertrag", zufriedenheit: "laeuft" },
+    { name: "Excel", zwecke: ["pur_time"], kostenProMonat: null, bindung: null, zufriedenheit: null },
+  ],
+  vorschlaege: [
+    { id: "v1", bewegung: "faellt_weg", titel: "Excel wird nicht mehr gebraucht", zustand: "offen", sparenProMonat: null },
+  ],
+};
+
+test("die Anweisung nennt Betrieb, Paket und die Paketgrenze", () => {
+  const text = anweisung(KONTEXT);
+  assert.ok(text.includes("Nordlicht Gebaeudetechnik GmbH"));
+  assert.ok(text.includes("operations"));
+  assert.ok(/h.chstens 3 Automatisierungen/.test(text));
+});
+
+test("die Anweisung verbietet ausdruecklich das Erfinden von Zahlen", () => {
+  const text = anweisung(KONTEXT);
+  assert.ok(text.includes("Keine Zahl erfinden"));
+  // Der Satz laeuft ueber einen Zeilenumbruch, deshalb nur das Ende pruefen.
+  assert.ok(text.includes("nicht null."));
+});
+
+test("die Lage markiert ein zufriedenes Programm als tabu", () => {
+  const text = lage(KONTEXT);
+  assert.ok(text.includes("Papershift"));
+  assert.ok(text.includes("läuft gut — nicht ablösen"));
+});
+
+test("die Lage sagt, bei wie vielen Programmen der Preis fehlt", () => {
+  const text = lage(KONTEXT);
+  assert.ok(text.includes("Bei 1 von 2 Programmen fehlt der Preis"));
+});
+
+test("Posten und Vorschlaege stehen mit ihrer ID da, damit Werkzeuge sie treffen", () => {
+  const text = lage(KONTEXT);
+  assert.ok(text.includes("[p1]"));
+  assert.ok(text.includes("[v1]"));
+});
+
+test("ohne Daten bleibt die Lage leer statt erfunden", () => {
+  const text = lage({ ...KONTEXT, programme: [], posten: [], vorschlaege: [] });
+  assert.equal(text.includes("Programme im Einsatz"), false);
+  assert.equal(text.includes("Posten aus dem Leitfaden"), false);
+});
+
+test("jedes Werkzeug hat einen Namen, eine Beschreibung und ein Schema", () => {
+  assert.ok(WERKZEUGE.length >= 8);
+  for (const w of WERKZEUGE) {
+    assert.ok(w.name.length > 0, `Name fehlt: ${JSON.stringify(w)}`);
+    assert.ok((w.description ?? "").length > 20, `Beschreibung zu knapp: ${w.name}`);
+    assert.equal(w.input_schema.type, "object");
+  }
+});
+
+test("der Abschluss fragt nach dem Probedurchlauf", () => {
+  const w = WERKZEUGE.find((x) => x.name === "vorbereitung_abschliessen");
+  assert.ok(w);
+  const eigenschaften = w!.input_schema.properties as Record<string, unknown>;
+  assert.ok("probeGelaufen" in eigenschaften);
+});
+
+console.log("\nBesprechungen");
+
+test("die Standardart ist waehlbar und hat einen Videoraum", () => {
+  assert.ok(terminart(STANDARD_ART));
+  assert.ok(waehlbareArten().some((a) => a.key === STANDARD_ART));
+  assert.equal(hatVideoraum(STANDARD_ART), true);
+});
+
+test("das Closing laesst sich hier nicht anlegen", () => {
+  // Es entsteht im Vertriebsbereich, nicht im Terminformular.
+  assert.equal(waehlbareArten().some((a) => a.key === "CLOSING_CALL"), false);
+});
+
+test("Arten mit eigenem Arbeitsplatz landen nicht in der Besprechung", () => {
+  assert.equal(fuehrtZurBesprechung("STRATEGY"), false);
+  assert.equal(fuehrtZurBesprechung("CLOSING_CALL"), false);
+  assert.equal(fuehrtZurBesprechung("MEETING"), true);
+  assert.equal(fuehrtZurBesprechung("SUPPORT"), true);
+});
+
+test("ein Termin vor Ort bekommt keinen Videoraum", () => {
+  assert.equal(hatVideoraum("ONSITE"), false);
+  assert.equal(fuehrtZurBesprechung("ONSITE"), false);
+});
+
+test("jede Art hat einen eigenen Raum-Namensraum oder gar keinen", () => {
+  for (const a of waehlbareArten()) {
+    if (a.raumPraefix !== null) assert.ok(a.raumPraefix.length > 0, a.key);
+  }
+});
+
+test("eine unbekannte Art zeigt ihren rohen Wert statt einer falschen Beschriftung", () => {
+  assert.equal(terminartLabel("WORKSHOP_2019"), "WORKSHOP_2019");
+  assert.equal(terminartLabel(null), "Termin");
+  assert.equal(hatVideoraum("WORKSHOP_2019"), false);
+});
+
+console.log("\nTermine ohne Kunden");
+
+test("ist ein Kunde da, zaehlt sein Name und seine Kundenseite", () => {
+  const mit = gegenueber({
+    company: { id: "c1", name: "Arwed Dienstleistungen" },
+    companyId: "c1",
+    gastName: "wird ignoriert",
+  });
+  assert.equal(mit.name, "Arwed Dienstleistungen");
+  assert.equal(mit.companyId, "c1");
+});
+
+test("ohne Kunden zaehlt der Gastname, und es gibt keine Kundenseite", () => {
+  const mit = gegenueber({ company: null, companyId: null, gastName: "Feuerwehr Freiburg" });
+  assert.equal(mit.name, "Feuerwehr Freiburg");
+  assert.equal(mit.companyId, null);
+});
+
+test("weder Kunde noch Name gibt einen ehrlichen Platzhalter", () => {
+  const mit = gegenueber({ company: null, companyId: null, gastName: "   " });
+  assert.equal(mit.name, "Ohne Angabe");
+  assert.equal(mit.companyId, null);
+});
+
+test("Strategiegespraech und Closing gehen nur mit einem Betrieb", () => {
+  assert.equal(darfOhneKunden("STRATEGY"), false);
+  assert.equal(darfOhneKunden("CLOSING_CALL"), false);
+  assert.equal(darfOhneKunden("MEETING"), true);
+  assert.equal(darfOhneKunden("REVIEW"), true);
+  assert.equal(darfOhneKunden("ONSITE"), true);
+});
+
+test("eine unbekannte Art darf nicht ohne Kunden angelegt werden", () => {
+  // Lieber eine Absage als ein Termin, von dem niemand weiss, was er kann.
+  assert.equal(darfOhneKunden("WORKSHOP_2019"), false);
+  assert.equal(darfOhneKunden(null), false);
+});
+
+test("der Beistand liefert Lage und Hinweise getrennt", () => {
+  const b = leseBeistand(
+    '{"lage":"Er beschreibt die Dienstplanung.","hinweise":[{"art":"frage","text":"Wie viele Mitarbeiter?"}]}'
+  );
+  assert.equal(b.lage, "Er beschreibt die Dienstplanung.");
+  assert.equal(b.hinweise.length, 1);
+  assert.equal(b.hinweise[0].art, "frage");
+});
+
+test("eine Lage ohne Hinweise ist der Normalfall", () => {
+  const b = leseBeistand('{"lage":"Noch Begruessung, nichts zur Sache."}');
+  assert.equal(b.lage, "Noch Begruessung, nichts zur Sache.");
+  assert.deepEqual(b.hinweise, []);
+});
+
+test("auch die alte Form — ein nacktes Array — wird noch gelesen", () => {
+  const b = leseBeistand('[{"art":"notiz","text":"49 Euro pro Nutzer"}]');
+  assert.equal(b.lage, null);
+  assert.equal(b.hinweise.length, 1);
+});
+
+test("eine kaputte Antwort stoert das Gespraech nicht", () => {
+  assert.deepEqual(leseBeistand("Hm, schwer zu sagen"), { lage: null, hinweise: [] });
+  assert.deepEqual(leseBeistand(""), { lage: null, hinweise: [] });
+  assert.deepEqual(leseBeistand('{"lage":"   "}'), { lage: null, hinweise: [] });
+});
+
+test("Hinweise: das leere Array ist der Normalfall", () => {
+  assert.deepEqual(leseHinweise("[]"), []);
+  assert.deepEqual(leseHinweise(""), []);
+  assert.deepEqual(leseHinweise("   "), []);
+});
+
+test("Hinweise werden auch aus einem Codeblock gelesen", () => {
+  const h = leseHinweise('```json\n[{"art":"frage","text":"Nach dem Budget fragen."}]\n```');
+  assert.equal(h.length, 1);
+  assert.equal(h[0].art, "frage");
+});
+
+test("hoechstens zwei Hinweise, auch wenn das Modell mehr schickt", () => {
+  const h = leseHinweise(
+    '[{"art":"frage","text":"a"},{"art":"notiz","text":"b"},{"art":"achtung","text":"c"}]'
+  );
+  assert.equal(h.length, 2);
+});
+
+test("kaputte Antworten stoeren das Gespraech nicht", () => {
+  assert.deepEqual(leseHinweise("{nicht json"), []);
+  assert.deepEqual(leseHinweise('"ein String"'), []);
+  // Leerer Text ist kein Hinweis.
+  assert.deepEqual(leseHinweise('[{"art":"frage","text":"   "}]'), []);
+});
+
+
+// ——— Academy: Freigaben ———
+
+test("eine Fähigkeit ohne Zeile läuft", () => {
+  assert.equal(freigabeAktiv("zertifikat", new Set()), true);
+  assert.equal(freigabeAktiv("kasse", new Set()), true);
+});
+
+test("abgeschaltet heißt aus", () => {
+  assert.equal(freigabeAktiv("zertifikat", new Set(["zertifikat"])), false);
+});
+
+test("eine Abhängigkeit nimmt mit, was darauf aufsitzt", () => {
+  const aus = new Set(["abschlusspruefung"]);
+  assert.equal(freigabeAktiv("zertifikat", aus), false);
+  assert.equal(freigabeAktiv("zertifikat_verifikation", aus), false);
+  assert.deepEqual(fehlendeVoraussetzungen("zertifikat", aus), ["abschlusspruefung"]);
+  assert.ok(haengtDaran("kasse").includes("oeffentlicher_verkauf"));
+});
+
+// ——— Academy: Berechtigung ———
+
+test("eine Berechtigung ohne Ende gilt", () => {
+  const b = { produktId: "p", gueltigAb: new Date("2026-01-01"), gueltigBis: null, updatesBis: null, widerrufenAm: null };
+  assert.equal(gilt(b, new Date("2030-01-01")), true);
+  assert.equal(bekommtUpdates(b, new Date("2030-01-01")), true);
+});
+
+test("Widerruf und Zukunft gelten nicht", () => {
+  const basis = { produktId: "p", gueltigAb: new Date("2026-01-01"), gueltigBis: null, updatesBis: null };
+  assert.equal(gilt({ ...basis, widerrufenAm: new Date("2026-06-01") }, new Date("2026-07-01")), false);
+  assert.equal(gilt({ ...basis, gueltigAb: new Date("2027-01-01"), widerrufenAm: null }, new Date("2026-07-01")), false);
+});
+
+test("Updates laufen aus, der Zugang bleibt", () => {
+  const b = {
+    produktId: "p",
+    gueltigAb: new Date("2026-01-01"),
+    gueltigBis: null,
+    updatesBis: new Date("2026-06-01"),
+    widerrufenAm: null,
+  };
+  assert.equal(gilt(b, new Date("2027-01-01")), true);
+  assert.equal(bekommtUpdates(b, new Date("2027-01-01")), false);
+});
+
+test("Updates-Ende wird aus Monaten gerechnet, ohne Angabe unbegrenzt", () => {
+  const bis = updatesBis(new Date("2026-01-15T10:00:00Z"), 12);
+  assert.equal(bis?.toISOString().slice(0, 10), "2027-01-15");
+  assert.equal(updatesBis(new Date(), null), null);
+  assert.equal(updatesBis(new Date(), 0), null);
+});
+
+// ——— Academy: Geräte ———
+
+function geraet(teil: Partial<Geraet>): Geraet {
+  return {
+    id: "g",
+    kennungHash: "h",
+    bestaetigtAm: new Date("2026-01-01"),
+    entferntAm: null,
+    entferntVonMir: false,
+    zuletztGesehen: new Date("2026-01-01"),
+    ...teil,
+  };
+}
+
+test("ein freier Platz nimmt ein neues Gerät auf", () => {
+  const a = pruefeAufnahme("neu", [geraet({ id: "1", kennungHash: "a" })]);
+  assert.equal(a.art, "platz_frei");
+});
+
+test("ein bekanntes Gerät kommt auch über der Grenze durch", () => {
+  const viele = ["a", "b", "c", "d"].map((k, i) => geraet({ id: String(i), kennungHash: k }));
+  const a = pruefeAufnahme("c", viele);
+  assert.equal(a.art, "bekannt");
+});
+
+test("sind alle Plätze belegt, muss erst einer geräumt werden", () => {
+  const voll = Array.from({ length: SLOTS }, (_, i) => geraet({ id: String(i), kennungHash: "k" + i }));
+  const a = pruefeAufnahme("neu", voll);
+  assert.equal(a.art, "slots_voll");
+});
+
+test("nach einem eigenen Tausch gilt die Sperre", () => {
+  const jetzt = new Date("2026-03-01T12:00:00Z");
+  const geraete = [
+    geraet({ id: "1", kennungHash: "a" }),
+    geraet({ id: "2", kennungHash: "b" }),
+    geraet({ id: "3", kennungHash: "c" }),
+    geraet({ id: "alt", kennungHash: "z", entferntAm: new Date("2026-02-20T12:00:00Z"), entferntVonMir: true }),
+  ];
+  const a = pruefeAufnahme("neu", geraete, jetzt);
+  assert.equal(a.art, "gesperrt");
+  const ab = naechsterTauschAb(geraete);
+  assert.equal(ab?.getTime(), new Date("2026-02-20T12:00:00Z").getTime() + WECHSEL_SPERRE_TAGE * 86_400_000);
+});
+
+test("was der Betrieb entfernt hat, sperrt den Kunden nicht", () => {
+  const geraete = [
+    geraet({ id: "alt", kennungHash: "z", entferntAm: new Date("2026-02-20"), entferntVonMir: false }),
+  ];
+  assert.equal(naechsterTauschAb(geraete), null);
+});
+
+// ——— Academy: Wiedergabe ———
+
+test("ohne laufende Wiedergabe ist der Platz frei", () => {
+  assert.equal(pruefeWiedergabe("g1", []).art, "frei");
+});
+
+test("dasselbe Gerät darf weiterspielen", () => {
+  const jetzt = new Date("2026-03-01T12:00:00Z");
+  const p = pruefeWiedergabe("g1", [{ id: "w", geraetId: "g1", letzterPuls: jetzt, beendetAm: null }], jetzt);
+  assert.equal(p.art, "eigene");
+});
+
+test("ein zweiter Bildschirm wird abgewiesen", () => {
+  const jetzt = new Date("2026-03-01T12:00:00Z");
+  const p = pruefeWiedergabe("g2", [{ id: "w", geraetId: "g1", letzterPuls: jetzt, beendetAm: null }], jetzt);
+  assert.equal(p.art, "besetzt");
+});
+
+test("ein verstummter Puls gibt den Platz frei", () => {
+  const jetzt = new Date("2026-03-01T12:00:00Z");
+  const alt = new Date(jetzt.getTime() - PULS_FRIST_MS - 1000);
+  assert.equal(laeuftNoch({ id: "w", geraetId: "g1", letzterPuls: alt, beendetAm: null }, jetzt), false);
+  const p = pruefeWiedergabe("g2", [{ id: "w", geraetId: "g1", letzterPuls: alt, beendetAm: null }], jetzt);
+  assert.equal(p.art, "frei");
+});
+
+// ——— Academy: Codes ———
+
+test("ein Code hat sechs Ziffern, auch mit Nullen vorn", () => {
+  for (let i = 0; i < 50; i++) assert.match(erzeugeCode(), /^[0-9]{6}$/);
+});
+
+test("der richtige Code auf dem richtigen Gerät gilt", () => {
+  const jetzt = new Date("2026-03-01T12:00:00Z");
+  const satz = {
+    codeHash: hashe("123456"),
+    kennungHash: "kh",
+    gueltigBis: new Date(jetzt.getTime() + 60_000),
+    eingeloestAm: null,
+    versuche: 0,
+  };
+  assert.equal(pruefeCode("123456", satz, "kh", jetzt).art, "ok");
+  assert.equal(pruefeCode(" 123456 ", satz, "kh", jetzt).art, "ok");
+  assert.equal(pruefeCode("654321", satz, "kh", jetzt).art, "falsch");
+  // Weitergereicht auf ein anderes Gerät: nützt nichts.
+  assert.equal(pruefeCode("123456", satz, "anderes", jetzt).art, "falsch");
+});
+
+test("abgelaufen, verbraucht, zu oft probiert", () => {
+  const jetzt = new Date("2026-03-01T12:00:00Z");
+  const basis = { codeHash: hashe("123456"), kennungHash: "kh", versuche: 0, eingeloestAm: null };
+  assert.equal(
+    pruefeCode("123456", { ...basis, gueltigBis: new Date(jetzt.getTime() - 1) }, "kh", jetzt).art,
+    "abgelaufen"
+  );
+  assert.equal(
+    pruefeCode("123456", { ...basis, gueltigBis: new Date(jetzt.getTime() + 1000), eingeloestAm: jetzt }, "kh", jetzt).art,
+    "verbraucht"
+  );
+  assert.equal(
+    pruefeCode("123456", { ...basis, gueltigBis: new Date(jetzt.getTime() + 1000), versuche: CODE_VERSUCHE }, "kh", jetzt).art,
+    "zu_viele"
+  );
+});
+
+// ——— Academy: Wasserzeichen und Verdacht ———
+
+test("das Wasserzeichen nennt Mensch und Zeit", () => {
+  const t = wasserzeichen("Jan Okun", "jan@example.com", new Date("2026-03-01T12:00:00Z"));
+  assert.ok(t.includes("Jan Okun"));
+  assert.ok(t.includes("jan@example.com"));
+  assert.ok(t.includes("01.03.2026"));
+  assert.ok(wasserzeichen(null, "jan@example.com").includes("jan@example.com"));
+  assert.ok(wasserzeichen("   ", "jan@example.com").startsWith("jan@"));
+});
+
+test("normale Nutzung erzeugt keinen Verdacht", () => {
+  assert.equal(
+    teilungsverdacht({ ipPraefixe: ["84.1.2", "84.1.2", "212.9.3"], geraeteGesehen: 2, wechsel: 0, abgewieseneWiedergaben: 0 }),
+    0
+  );
+});
+
+test("abgewiesene Gleichzeitigkeit wiegt am schwersten", () => {
+  const nur_orte = teilungsverdacht({ ipPraefixe: ["a", "b", "c", "d", "e"], geraeteGesehen: 2, wechsel: 0, abgewieseneWiedergaben: 0 });
+  const nur_parallel = teilungsverdacht({ ipPraefixe: ["a"], geraeteGesehen: 2, wechsel: 0, abgewieseneWiedergaben: 5 });
+  assert.ok(nur_parallel > nur_orte);
+  assert.equal(
+    teilungsverdacht({
+      ipPraefixe: ["a", "b", "c", "d", "e", "f", "g", "h"],
+      geraeteGesehen: 9,
+      wechsel: 5,
+      abgewieseneWiedergaben: 9,
+    }),
+    100
+  );
+});
+
+
+// ——— Academy: Übungen ———
+
+test("die Arten sind bekannt und haben Runden", () => {
+  assert.ok(istArt("zwei_prompts"));
+  assert.equal(istArt("irgendwas"), false);
+  assert.equal(rundenFuer("zwei_prompts"), 2);
+  // Eine unbekannte Art hat eine Runde, statt zu stolpern.
+  assert.equal(rundenFuer("gibtsnicht"), 1);
+  assert.ok(ARTEN.length >= 1);
+});
+
+test("Punkte werden gelesen, auch wenn das Modell schludert", () => {
+  assert.equal(lesePunkte(72), 72);
+  assert.equal(lesePunkte("85 von 100"), 85);
+  assert.equal(lesePunkte(120), PUNKTE_MAX);
+  assert.equal(lesePunkte(-5), 0);
+  assert.equal(lesePunkte(71.6), 72);
+  assert.equal(lesePunkte(null), null);
+  assert.equal(lesePunkte("keine Zahl"), null);
+});
+
+test("bestanden ist eine Schwelle, kein Gefühl", () => {
+  assert.equal(istBestanden(70, 70), true);
+  assert.equal(istBestanden(69, 70), false);
+  assert.equal(istBestanden(null, 70), false);
+});
+
+test("XP wird gerechnet und zählt dieselbe Übung nur einmal", () => {
+  // Zweimal bestanden ist nicht doppelt so viel wert — ein Zähler könnte das
+  // nicht verhindern, eine Summe über eine Menge schon.
+  assert.equal(
+    xpAus([
+      { aufgabeId: "a", xp: 10 },
+      { aufgabeId: "a", xp: 10 },
+      { aufgabeId: "b", xp: 25 },
+    ]),
+    35
+  );
+  assert.equal(xpAus([]), 0);
+  assert.equal(xpAus([{ aufgabeId: "a", xp: -5 }]), 0);
+});
+
+test("Stufen wachsen und die letzte endet offen", () => {
+  assert.equal(stufeVon(0).nummer, 1);
+  assert.equal(stufeVon(49).nummer, 1);
+  assert.equal(stufeVon(50).nummer, 2);
+  assert.equal(stufeVon(100000).bis, null);
+  assert.equal(stufenFortschritt(100000), 100);
+  assert.equal(stufenFortschritt(0), 0);
+  assert.equal(stufenFortschritt(100), 50); // zwischen 50 und 150
+});
+
+test("Versuche werden begrenzt, aber nicht gegängelt", () => {
+  const jetzt = new Date("2026-03-01T12:00:00Z");
+  assert.equal(darfVersuchen([], jetzt).art, "ok");
+
+  const geradeEben = [{ createdAt: new Date(jetzt.getTime() - 500) }];
+  const schnell = darfVersuchen(geradeEben, jetzt);
+  assert.equal(schnell.art, "zu_schnell");
+  if (schnell.art === "zu_schnell") assert.ok(schnell.wartenMs <= ABSTAND_MS);
+
+  const laengerHer = [{ createdAt: new Date(jetzt.getTime() - ABSTAND_MS - 1) }];
+  assert.equal(darfVersuchen(laengerHer, jetzt).art, "ok");
+
+  const viele = Array.from({ length: VERSUCHE_JE_TAG }, () => ({
+    createdAt: new Date(jetzt.getTime() - 3_600_000),
+  }));
+  assert.equal(darfVersuchen(viele, jetzt).art, "tagesgrenze");
+});
+
+test("nach dem ersten Anlauf kommt die Überarbeitung, danach von vorn", () => {
+  assert.equal(naechsteRunde(undefined, 2), 1);
+  assert.equal(naechsteRunde({ runde: 1, bestanden: false }, 2), 2);
+  // Zweite Runde nicht bestanden: die Übung beginnt neu.
+  assert.equal(naechsteRunde({ runde: 2, bestanden: false }, 2), 1);
+  // Bestanden: wer sie wiederholt, fängt vorn an.
+  assert.equal(naechsteRunde({ runde: 1, bestanden: true }, 2), 1);
+});
+
+test("eine Rückmeldung ohne Punkte bleibt eine Rückmeldung", () => {
+  const r = leseRueckmeldung({ staerken: ["klarer Zweck"], naechsterSchritt: "Wer liest das?" });
+  assert.ok(r);
+  assert.equal(r!.punkte, 0);
+  assert.deepEqual(r!.staerken, ["klarer Zweck"]);
+  // Leeres bleibt leer, statt eine Null-Bewertung vorzutäuschen.
+  assert.equal(leseRueckmeldung({}), null);
+  assert.equal(leseRueckmeldung(null), null);
+  assert.equal(leseRueckmeldung("text"), null);
+});
+
+test("die Rückmeldung wird auf drei bis vier Punkte gekürzt", () => {
+  const r = leseRueckmeldung({
+    punkte: 80,
+    staerken: ["a", "b", "c", "d", "e", "f"],
+    luecken: ["  ", "echt"],
+    naechsterSchritt: "  weiter  ",
+  });
+  assert.equal(r!.staerken.length, 4);
+  assert.deepEqual(r!.luecken, ["echt"]);
+  assert.equal(r!.naechsterSchritt, "weiter");
+});
+
+
+// ——— Academy: Wo klemmt's? ———
+
+const ABLAUF = JSON.stringify({
+  schritte: [
+    { name: "Anfrage erfassen", minuten: 10, jeMonat: 60 },
+    { name: "Angebot schreiben", minuten: 45, jeMonat: 40 },
+    { name: "Rechnung stellen", minuten: 90, jeMonat: 40, vonHand: false },
+  ],
+  loesung: 1,
+  hinweis: "Der dickste Posten, der heute von Hand läuft.",
+});
+
+test("ein Ablauf wird gelesen, ein kaputter nicht", () => {
+  const k = leseEngpass(ABLAUF);
+  assert.ok(k);
+  assert.equal(k!.schritte.length, 3);
+  assert.equal(k!.schritte[0].vonHand, true);
+  assert.equal(k!.schritte[2].vonHand, false);
+  assert.equal(k!.loesung, 1);
+  // Ein Ablauf mit einem Schritt ist keine Wahl.
+  assert.equal(leseEngpass(JSON.stringify({ schritte: [{ name: "a" }], loesung: 0 })), null);
+  // Eine Lösung außerhalb des Ablaufs wäre nicht erreichbar.
+  assert.equal(
+    leseEngpass(JSON.stringify({ schritte: [{ name: "a" }, { name: "b" }], loesung: 7 })),
+    null
+  );
+  assert.equal(leseEngpass("kein json"), null);
+});
+
+test("der Aufwand je Schritt wird gerechnet, nicht geschätzt", () => {
+  const k = leseEngpass(ABLAUF)!;
+  assert.deepEqual(aufwandJeSchritt(k), [600, 1800, 3600]);
+});
+
+test("was schon automatisch läuft, ist kein Engpass", () => {
+  // Die Rechnungsstellung kostet die meiste Zeit — aber sie läuft bereits
+  // automatisch, also klemmt es woanders.
+  assert.equal(dickstesEnde(leseEngpass(ABLAUF)!), 1);
+});
+
+test("richtig raten reicht nicht", () => {
+  assert.equal(engpassPunkte(true, 100), 100);
+  assert.equal(engpassPunkte(true, 0), PUNKTE_WAHL);
+  // 60 Punkte liegen unter der üblichen Schwelle von 70.
+  assert.ok(engpassPunkte(true, 0) < 70);
+  assert.equal(engpassPunkte(false, 100), 40);
+  assert.equal(engpassPunkte(false, 0), 0);
+});
+
+test("Eingaben werden gelesen, auch die alten", () => {
+  assert.deepEqual(leseEingabe(JSON.stringify({ text: "hallo", wahl: 2 })), {
+    text: "hallo",
+    wahl: 2,
+  });
+  // Frühere Zeilen enthielten blanken Text.
+  assert.deepEqual(leseEingabe("nur text"), { text: "nur text" });
+});
+
+// ——— Academy: Prüfung ———
+
+test("die Note ist der Schnitt über alle Aufgaben, nicht über die bearbeiteten", () => {
+  assert.equal(note([90, 90], 2), 90);
+  // Zwei von vier Aufgaben gut gelöst und abgebrochen ist keine Eins.
+  assert.equal(note([90, 90], 4), 45);
+  assert.equal(note([], 3), 0);
+  assert.equal(note([80], 0), 0);
+  assert.equal(note([150, -20], 2), 50);
+});
+
+test("bestanden ist eine Schwelle", () => {
+  assert.equal(pruefungBestanden(70, 70), true);
+  assert.equal(pruefungBestanden(69, 70), false);
+});
+
+test("nach einem Fehlversuch vergeht ein Tag", () => {
+  const jetzt = new Date("2026-03-01T12:00:00Z");
+  assert.equal(darfAntreten([], jetzt).art, "ok");
+
+  const geradeDurchgefallen = [
+    { bestanden: false, beendetAm: new Date(jetzt.getTime() - 3_600_000), begonnenAm: jetzt },
+  ];
+  const gesperrt = darfAntreten(geradeDurchgefallen, jetzt);
+  assert.equal(gesperrt.art, "gesperrt");
+
+  const laengerHer = [
+    {
+      bestanden: false,
+      beendetAm: new Date(jetzt.getTime() - (SPERRE_STUNDEN + 1) * 3_600_000),
+      begonnenAm: jetzt,
+    },
+  ];
+  assert.equal(darfAntreten(laengerHer, jetzt).art, "ok");
+
+  // Ein offener Lauf sperrt nicht — er wird fortgesetzt.
+  assert.equal(
+    darfAntreten([{ bestanden: false, beendetAm: null, begonnenAm: jetzt }], jetzt).art,
+    "ok"
+  );
+  assert.equal(
+    darfAntreten([{ bestanden: true, beendetAm: jetzt, begonnenAm: jetzt }], jetzt).art,
+    "schon_bestanden"
+  );
+});
+
+test("eine Zeugnisnummer lässt sich vorlesen", () => {
+  for (let i = 0; i < 40; i++) {
+    const n = zertifikatsnummer(2026);
+    assert.match(n, /^OKUN-2026-[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}$/);
+    // Keine Zeichen, die sich verwechseln lassen.
+    assert.doesNotMatch(n.slice(10), /[IO01]/);
+  }
+});
+
+
+// ——— Einwilligungen: Wortlaute, die der Kunde liest ———
+
+test("ein sauberer Wortlaut gibt keinen Befund", () => {
+  assert.deepEqual(
+    pruefeErklaerung({
+      title: "Auftragsverarbeitung",
+      checkboxText:
+        "Ich habe die Vereinbarung zur Auftragsverarbeitung gelesen und stimme ihr zu.",
+    }),
+    []
+  );
+});
+
+test("Tastaturproben fallen auf", () => {
+  // Genau der Fall aus dem Betrieb: eine Erklärung namens „sss".
+  const b = pruefeErklaerung({ title: "sss", checkboxText: "sss" });
+  assert.ok(b.some((x) => x.art === "platzhalter"));
+  assert.ok(b.length >= 2);
+  assert.ok(pruefeErklaerung({ title: "Test", checkboxText: "asdf" }).length > 0);
+});
+
+test("interne Notizen im Kundentext fallen auf", () => {
+  const b = pruefeErklaerung({
+    title: "Aufzeichnung",
+    checkboxText:
+      "UI-Hinweis: hier noch den Text von Frau Meier einsetzen. Ich willige in die Aufzeichnung ein.",
+  });
+  assert.ok(b.some((x) => x.art === "notiz"));
+});
+
+test("eine Überschrift im Bestätigungsfeld fällt auf", () => {
+  const b = pruefeErklaerung({
+    title: "Datenschutz",
+    checkboxText: "Datenschutzerklärung und Hinweise zur Verarbeitung personenbezogener Daten",
+  });
+  assert.ok(b.some((x) => x.art === "keine_erklaerung"));
+});
+
+test("ein sehr kurzer Wortlaut wird angemerkt", () => {
+  const b = pruefeErklaerung({ title: "Vertrag", checkboxText: "Ich stimme zu." });
+  assert.ok(b.some((x) => x.art === "zu_kurz"));
+});
+
+test("die Übersicht nennt nur die auffälligen", () => {
+  const treffer = pruefeAlle([
+    { id: "a", title: "Auftragsverarbeitung", checkboxText: "Ich habe die Vereinbarung gelesen und stimme ihr zu." },
+    { id: "b", title: "sss", checkboxText: "sss" },
+  ]);
+  assert.equal(treffer.size, 1);
+  assert.ok(treffer.has("b"));
+});
+
+
+// ——— Academy: Standards der Schalter und KI-Budget ———
+
+test("ohne Zeile gilt der Standard des Schalters, und der ist nicht für alle gleich", () => {
+  const aus = abgeschalteteAus([]);
+  // Lernen läuft ohne Zutun …
+  assert.equal(freigabeAktiv("uebungen", aus), true);
+  assert.equal(freigabeAktiv("zertifikat", aus), true);
+  // … was laufend Geld kostet oder Daten Dritter berührt, nicht.
+  assert.equal(freigabeAktiv("ki_tutor", aus), false);
+  assert.equal(freigabeAktiv("playground", aus), false);
+  assert.equal(freigabeAktiv("team_fortschritt", aus), false);
+  assert.equal(standardVon("ki_tutor"), false);
+  assert.equal(standardVon("uebungen"), true);
+});
+
+test("eine Zeile sticht den Standard in beide Richtungen", () => {
+  const aus = abgeschalteteAus([
+    { schluessel: "ki_tutor", aktiv: true },
+    { schluessel: "uebungen", aktiv: false },
+  ]);
+  assert.equal(freigabeAktiv("ki_tutor", aus), true);
+  assert.equal(freigabeAktiv("uebungen", aus), false);
+  // Die Prüfung sitzt auf den Übungen auf.
+  assert.equal(freigabeAktiv("abschlusspruefung", aus), false);
+});
+
+test("ohne KI-Verarbeitung gibt es weder Tutor noch Playground", () => {
+  const aus = abgeschalteteAus([
+    { schluessel: "ki_tutor", aktiv: true },
+    { schluessel: "playground", aktiv: true },
+    { schluessel: "externe_ki", aktiv: false },
+  ]);
+  assert.equal(freigabeAktiv("ki_tutor", aus), false);
+  assert.equal(freigabeAktiv("playground", aus), false);
+});
+
+test("jeder Schalter hat eine Gruppe und einen Standard", () => {
+  for (const f of FREIGABEN) {
+    assert.ok(f.label.length > 3);
+    assert.ok(f.gruppe.length > 1);
+    assert.equal(typeof f.standard, "boolean");
+  }
+  // Keine doppelten Schlüssel.
+  assert.equal(new Set(FREIGABEN.map((f) => f.schluessel)).size, FREIGABEN.length);
+});
+
+test("das KI-Budget hat eine Tagesgrenze je Zweck", () => {
+  const frisch = budgetstand("tutor", 0);
+  assert.equal(frisch.erlaubt, true);
+  assert.equal(frisch.rest, TAGESGRENZE.tutor);
+  const voll = budgetstand("tutor", TAGESGRENZE.tutor);
+  assert.equal(voll.erlaubt, false);
+  assert.equal(voll.rest, 0);
+  // Über der Grenze wird der Rest nicht negativ.
+  assert.equal(budgetstand("playground", 999).rest, 0);
+});
+
+
+// ——— Academy: Lektion — Zeit, Kapitel, Untertitel ———
+
+test("Zeit wird gelesen und geschrieben, wie man sie tippt", () => {
+  assert.equal(formatZeit(272), "4:32");
+  assert.equal(formatZeit(3872), "1:04:32");
+  assert.equal(formatZeit(-5), "0:00");
+  assert.equal(leseZeit("4:32"), 272);
+  assert.equal(leseZeit("04:32"), 272);
+  assert.equal(leseZeit("1:04:32"), 3872);
+  assert.equal(leseZeit("272"), 272);
+  // Ein Tippfehler wird nicht stillschweigend zu null Sekunden.
+  assert.equal(leseZeit("4:75"), null);
+  assert.equal(leseZeit("abc"), null);
+  assert.equal(leseZeit(""), null);
+});
+
+test("Kapitel werden aus Zeilen gelesen und sortiert", () => {
+  const { kapitel, fehler } = leseKapitel(
+    "04:20 Live-Demonstration\n00:00 Einführung\n01:45 - Die sechs Bestandteile\n\n"
+  );
+  assert.deepEqual(fehler, []);
+  assert.deepEqual(kapitel.map((k) => k.t), [0, 105, 260]);
+  assert.equal(kapitel[1].titel, "Die sechs Bestandteile");
+});
+
+test("eine unlesbare Kapitelzeile wird gemeldet, nicht verschluckt", () => {
+  const { kapitel, fehler } = leseKapitel("00:00 Einführung\nspäter Zusammenfassung\n12:99 Kaputt");
+  assert.equal(kapitel.length, 1);
+  assert.deepEqual(fehler, ["später Zusammenfassung", "12:99 Kaputt"]);
+});
+
+test("Kapitel überstehen den Weg durch die Datenbank", () => {
+  const { kapitel } = leseKapitel("00:00 Anfang\n10:15 Deine Aufgabe");
+  assert.deepEqual(kapitelAusJson(JSON.stringify(kapitel)), kapitel);
+  assert.equal(kapitelAlsText(kapitel), "00:00 Anfang\n10:15 Deine Aufgabe");
+  assert.deepEqual(kapitelAusJson("kaputt"), []);
+  assert.deepEqual(kapitelAusJson(null), []);
+});
+
+test("das aktive Kapitel folgt der Wiedergabe", () => {
+  const k = [{ t: 0, titel: "a" }, { t: 105, titel: "b" }, { t: 260, titel: "c" }];
+  assert.equal(aktivesKapitel(k, 0), 0);
+  assert.equal(aktivesKapitel(k, 104), 0);
+  assert.equal(aktivesKapitel(k, 105), 1);
+  assert.equal(aktivesKapitel(k, 9999), 2);
+  assert.equal(aktivesKapitel([], 50), -1);
+});
+
+test("die Leiste hat einen Abschnitt je Kapitel und fängt immer bei null an", () => {
+  assert.deepEqual(segmente([], 100), [{ von: 0, bis: 100, titel: null }]);
+  const mitLuecke = segmente([{ t: 20, titel: "b" }], 100);
+  assert.deepEqual(mitLuecke, [
+    { von: 0, bis: 20, titel: null },
+    { von: 20, bis: 100, titel: "b" },
+  ]);
+  // Ein Kapitel hinter dem Ende des Videos wird nicht gezeichnet.
+  assert.equal(segmente([{ t: 0, titel: "a" }, { t: 500, titel: "zu spät" }], 100).length, 1);
+  // Solange die Dauer unbekannt ist, gibt es keine Leiste.
+  assert.deepEqual(segmente([{ t: 0, titel: "a" }], 0), []);
+});
+
+test("Untertitel werden aus WebVTT und SRT gelesen", () => {
+  const vtt = "WEBVTT\n\n1\n00:00:01.000 --> 00:00:03.500 line:90%\n<v Jan>Willkommen zur Lektion.\n\n00:04.000 --> 00:06.000\nHeute geht es um Prompts.";
+  const cues = leseUntertitel(vtt);
+  assert.equal(cues.length, 2);
+  assert.equal(cues[0].von, 1);
+  assert.equal(cues[0].bis, 3.5);
+  assert.equal(cues[0].text, "Willkommen zur Lektion.");
+  assert.equal(cues[1].von, 4);
+
+  const srt = "1\n00:00:01,000 --> 00:00:03,000\nErste Zeile\nzweite Zeile\n\n2\n00:00:03,500 --> 00:00:05,000\nNoch eine.";
+  const ausSrt = leseUntertitel(srt);
+  assert.equal(ausSrt.length, 2);
+  assert.equal(ausSrt[0].text, "Erste Zeile zweite Zeile");
+  assert.equal(ausSrt[1].von, 3.5);
+
+  assert.deepEqual(leseUntertitel("kein Untertitel"), []);
+});
+
+test("aus SRT wird gültiges WebVTT für das Video", () => {
+  const vtt = alsVtt(leseUntertitel("1\n00:00:01,000 --> 00:00:03,000\nHallo."));
+  assert.ok(vtt.startsWith("WEBVTT"));
+  assert.ok(vtt.includes("00:00:01.000 --> 00:00:03.000"));
+});
+
+test("das Transkript zieht Häppchen zu Absätzen zusammen", () => {
+  const cues = Array.from({ length: 20 }, (_, i) => ({
+    von: i * 3,
+    bis: i * 3 + 3,
+    text: i % 5 === 4 ? `Satz ${i} endet hier.` : `Teil ${i}`,
+  }));
+  const absaetze = transkript(cues);
+  assert.ok(absaetze.length >= 2 && absaetze.length < cues.length);
+  assert.equal(absaetze[0].t, 0);
+  // Jeder Absatz beginnt dort, wo sein erstes Häppchen beginnt.
+  assert.ok(absaetze.every((a, i) => i === 0 || a.t > absaetze[i - 1].t));
+  // Nichts geht verloren.
+  assert.equal(absaetze.map((a) => a.text).join(" "), cues.map((c) => c.text).join(" "));
+});
+
+test("nur Adressen, die ins Netz führen, werden zu Links", () => {
+  assert.equal(sichereAdresse("https://okun-systems.com/x"), "https://okun-systems.com/x");
+  assert.equal(sichereAdresse("javascript:alert(1)"), null);
+  assert.equal(sichereAdresse("data:text/html,x"), null);
+  assert.equal(sichereAdresse("kein link"), null);
+  assert.equal(sichereAdresse(""), null);
+});
+
+test("Dateigrößen werden lesbar", () => {
+  assert.equal(formatGroesse(2048), "2 KB");
+  assert.equal(formatGroesse(3 * 1024 * 1024), "3,0 MB");
+  assert.equal(formatGroesse(0), "");
+  assert.equal(formatGroesse(null), "");
+});
+
+
+// ——— Academy: Textlektionen ———
+
+test("ein Lektionstext wird in Bausteine zerlegt", () => {
+  const b = zerlegeText("# Titel\n\nEin Absatz\nüber zwei Zeilen.\n\n- eins\n- zwei\n\n1. erstens\n2. zweitens\n\n> Ein Zitat\n\n```\ncode bleibt\n  wie er ist\n```");
+  assert.deepEqual(b.map((x) => x.art), ["ueberschrift", "absatz", "liste", "liste", "zitat", "code"]);
+  assert.equal(b[0].art === "ueberschrift" && b[0].stufe, 1);
+  assert.equal(b[2].art === "liste" && b[2].geordnet, false);
+  assert.equal(b[3].art === "liste" && b[3].geordnet, true);
+  assert.equal(b[5].art === "code" && b[5].text, "code bleibt\n  wie er ist");
+  // Ein Absatz über zwei Zeilen bleibt ein Absatz.
+  assert.equal(b[1].art === "absatz" && b[1].stuecke[0].text, "Ein Absatz über zwei Zeilen.");
+});
+
+test("Auszeichnungen in der Zeile werden erkannt", () => {
+  const s = zerlegeZeile("Das ist **wichtig**, das *betont* und das `code`.");
+  assert.deepEqual(s.map((x) => x.art), ["text", "fett", "text", "kursiv", "text", "code", "text"]);
+  assert.equal(s[1].text, "wichtig");
+});
+
+test("aus einem Lektionstext wird nie ein gefährlicher Link", () => {
+  const gut = zerlegeZeile("Siehe [Doku](https://example.com/a).");
+  assert.equal(gut[1].art, "link");
+  // Eine Adresse, die nicht ins Netz führt, bleibt Text — nichts verschwindet,
+  // aber anklicken lässt es sich nicht.
+  const boese = zerlegeZeile("Klick [hier](javascript:alert(1)).");
+  assert.ok(boese.every((x) => x.art !== "link"));
+  assert.ok(boese.some((x) => x.text.includes("hier")));
+  // Markup im Text ist Text.
+  const markup = zerlegeText("<script>alert(1)</script>");
+  assert.equal(markup[0].art, "absatz");
+});
+
+
+// ——— Academy: Vorlagen ———
+
+test("Platzhalter einer Vorlage werden in ihrer Reihenfolge gefunden", () => {
+  assert.deepEqual(platzhalterIn("An {{empfaenger}} über {{thema}}, nochmal {{empfaenger}}."), ["empfaenger", "thema"]);
+  // Auch der Name eines Abschnitts ist ein Platzhalter, den jemand ausfüllen kann.
+  assert.deepEqual(platzhalterIn("{{aufgabe}}{{#ton}} Ton: {{ton}}{{/ton}}"), ["aufgabe", "ton"]);
+  assert.deepEqual(platzhalterIn("Umlaute gehen: {{größe}} und {{ziel_gruppe}}"), ["größe", "ziel_gruppe"]);
+  assert.deepEqual(platzhalterIn("Kein Platzhalter: {thema} und { {thema} }"), []);
+});
+
+test("Werte werden eingesetzt, Lücken bleiben sichtbar", () => {
+  const teile = setzeEin("An {{wer}} über {{thema}}.", { wer: " Frau Okun " }, { thema: "Worum geht es?" });
+  assert.equal(alsText(teile), "An Frau Okun über [Worum geht es?].");
+  assert.deepEqual(teile.map((t) => t.art), ["text", "wert", "text", "luecke", "text"]);
+  assert.deepEqual(offene(teile), ["thema"]);
+  // Ohne Beschriftung trägt die Lücke den Namen.
+  assert.equal(alsText(setzeEin("{{thema}}", {})), "[thema]");
+});
+
+test("ein Abschnitt erscheint nur, wenn sein Feld ausgefüllt ist", () => {
+  const vorlage = "Aufgabe: {{aufgabe}}\n{{#ton}}\nTon: {{ton}}.\n{{/ton}}\n\nEnde.";
+  assert.equal(alsText(setzeEin(vorlage, { aufgabe: "Schreibe", ton: "sachlich" })), "Aufgabe: Schreibe\n\nTon: sachlich.\n\nEnde.");
+  // Fällt der Abschnitt weg, bleibt kein Loch aus Leerzeilen.
+  assert.equal(alsText(setzeEin(vorlage, { aufgabe: "Schreibe", ton: "  " })), "Aufgabe: Schreibe\n\nEnde.");
+});
+
+test("ein eingesetzter Wert wird nicht noch einmal als Vorlage gelesen", () => {
+  // Wer {{geheim}} in ein Feld tippt, bekommt genau das zurück — und nicht
+  // den Inhalt eines anderen Feldes.
+  const teile = setzeEin("{{a}} / {{b}}", { a: "{{b}}", b: "zwei" });
+  assert.equal(alsText(teile), "{{b}} / zwei");
+});
+
+// ——— Academy: Bibliothek ———
+
+test("die Daten eines Eintrags behalten nur, was die Art kennt", () => {
+  const d = leseDaten("prompt", {
+    text: "  Schreibe {{x}}  ",
+    stufe: "meister",
+    unbekannt: "weg damit",
+    variablen: [{ name: "x", label: "Was?", beispiel: "", lang: "on", boese: "<script>" }, { name: "", label: "" }],
+  });
+  assert.equal(datenZeichen(d, "text"), "Schreibe {{x}}");
+  // Ein Niveau, das es nicht gibt, ist keins.
+  assert.equal(datenZeichen(d, "stufe"), "");
+  assert.equal("unbekannt" in d, false);
+  const v = datenZeilen(d, "variablen");
+  assert.equal(v.length, 1);
+  assert.equal(v[0].lang, true);
+  assert.equal("boese" in v[0], false);
+});
+
+test("Daten lassen sich aus gespeichertem JSON und aus dem Formular lesen", () => {
+  const ausJson = leseDaten("werkzeug", JSON.stringify({ einsatz: ["Texte", "Texte prüfen"], empfohlen: true, url: "https://example.com" }));
+  assert.deepEqual(datenListe(ausJson, "einsatz"), ["Texte", "Texte prüfen"]);
+  // Das Formular schickt Listen als Zeilen und Haken als „on".
+  const ausFormular = leseDaten("werkzeug", { einsatz: "- Texte\n\n• Texte prüfen\n", empfohlen: "on", url: "javascript:alert(1)" });
+  assert.deepEqual(datenListe(ausFormular, "einsatz"), ["Texte", "Texte prüfen"]);
+  assert.equal(ausFormular.empfohlen, true);
+  // Eine Adresse, die nicht ins Netz führt, wird nicht gespeichert.
+  assert.equal(datenZeichen(ausFormular, "url"), "");
+  // Kaputtes JSON ist ein leerer Eintrag, kein Absturz.
+  assert.deepEqual(datenListe(leseDaten("werkzeug", "{kaputt"), "einsatz"), []);
+});
+
+test("veröffentlicht wird nur, was vollständig ist", () => {
+  const leer = { titel: "Ein Titel", kurz: null, inhalt: null, datum: null };
+  assert.deepEqual(fehltZurVeroeffentlichung("prompt", leer, leseDaten("prompt", {})), ["Der Prompt"]);
+  assert.deepEqual(fehltZurVeroeffentlichung("prompt", leer, leseDaten("prompt", { text: "Schreibe" })), []);
+  assert.equal(fehltZurVeroeffentlichung("rahmen", leer, leseDaten("rahmen", {})).length, 2);
+  assert.deepEqual(fehltZurVeroeffentlichung("neuigkeit", leer, leseDaten("neuigkeit", {})), ["Datum"]);
+  assert.deepEqual(fehltZurVeroeffentlichung("begriff", { ...leer, kurz: "Kurz erklärt" }, leseDaten("begriff", {})), []);
+  assert.ok(fehltZurVeroeffentlichung("werkzeug", { ...leer, titel: "  " }, leseDaten("werkzeug", {})).includes("Titel"));
+});
+
+test("Schlagworte werden bereinigt und nicht doppelt geführt", () => {
+  assert.deepEqual(leseTags(" E-Mail, #Vertrieb ,e-mail,, Kunden\nAngebot "), ["E-Mail", "Vertrieb", "Kunden", "Angebot"]);
+  assert.deepEqual(leseTags(null), []);
+});
+
+function karte(teil: Partial<Karte> & { id: string; titel: string }): Karte {
+  return { kurz: null, kategorie: null, tags: [], istTest: false, gemerkt: false, marken: [], suchtext: "", zwecke: [], ...teil };
+}
+
+test("die Suche findet über Umlaute hinweg und stellt Titeltreffer nach vorn", () => {
+  const karten = [
+    karte({ id: "a", titel: "Angebot schreiben", kurz: "Für Kunden, die eine Übersicht wollen" }),
+    karte({ id: "b", titel: "Übersicht für die Geschäftsführung", tags: ["Bericht"] }),
+    karte({ id: "c", titel: "Besprechung", suchtext: "Protokoll Aufgaben" }),
+  ];
+  assert.equal(fuerSuche("Übersicht Größe"), "uebersicht groesse");
+  // „ubersicht" ohne Umlaut findet nichts Falsches, „uebersicht" und „Übersicht" dasselbe.
+  assert.deepEqual(filtere(karten, { suche: "Übersicht" }).map((k) => k.id), ["b", "a"]);
+  assert.deepEqual(filtere(karten, { suche: "uebersicht" }).map((k) => k.id), ["b", "a"]);
+  // Jedes Wort muss vorkommen.
+  assert.deepEqual(filtere(karten, { suche: "übersicht bericht" }).map((k) => k.id), ["b"]);
+  // Auch im Suchtext, der nicht auf der Karte steht.
+  assert.deepEqual(filtere(karten, { suche: "protokoll" }).map((k) => k.id), ["c"]);
+  assert.deepEqual(filtere(karten, { suche: "gibtesnicht" }), []);
+  // Ohne Suche bleibt die Reihenfolge der Verwaltung.
+  assert.deepEqual(filtere(karten, {}).map((k) => k.id), ["a", "b", "c"]);
+});
+
+test("Kategorie, Zweck und Merker grenzen ein", () => {
+  const karten = [
+    karte({ id: "a", titel: "A", kategorie: "Text", zwecke: ["Schreiben", "Zusammenfassen"], gemerkt: true }),
+    karte({ id: "b", titel: "B", kategorie: "Sprache", zwecke: ["Zusammenfassen"] }),
+    karte({ id: "c", titel: "C", kategorie: "Text", zwecke: [] }),
+  ];
+  assert.deepEqual(kategorienVon(karten), ["Text", "Sprache"]);
+  // Der häufigste Zweck steht vorn — danach fragt der Finder zuerst.
+  assert.deepEqual(zweckeVon(karten), ["Zusammenfassen", "Schreiben"]);
+  assert.deepEqual(filtere(karten, { kategorie: "Text" }).map((k) => k.id), ["a", "c"]);
+  assert.deepEqual(filtere(karten, { zweck: "Zusammenfassen" }).map((k) => k.id), ["a", "b"]);
+  assert.deepEqual(filtere(karten, { nurGemerkte: true }).map((k) => k.id), ["a"]);
+  assert.deepEqual(filtere(karten, { kategorie: "Sprache", nurGemerkte: true }), []);
+});
+
+test("die Kennzeichen an der Karte kommen aus den Daten", () => {
+  const w = leseDaten("werkzeug", { empfohlen: true, preis: "kostenlos", euHosting: "ja" });
+  assert.deepEqual(markenFuer("werkzeug", w).map((m) => m.text), ["Empfehlung", "Kostenlos", "EU-Verarbeitung"]);
+  const a = leseDaten("ablauf", { stufe: "profi", dauer: "20 Minuten", schritte: [{ titel: "Eins" }] });
+  assert.deepEqual(markenFuer("ablauf", a).map((m) => m.text), ["Profi", "20 Minuten", "1 Schritt"]);
+  assert.deepEqual(markenFuer("begriff", leseDaten("begriff", {})), []);
+});
+
+test("aus den Zeilen eines Rahmens werden Eingabefelder", () => {
+  const d = leseDaten("rahmen", {
+    felder: [
+      { schluessel: "rolle", label: "Rolle", art: "zeile", pflicht: true },
+      { schluessel: "ton", label: "", art: "auswahl", optionen: "sachlich, freundlich ,", pflicht: false },
+      { schluessel: "leer", label: "Auswahl ohne Möglichkeiten", art: "auswahl", optionen: "" },
+      { schluessel: "rolle", label: "Doppelt" },
+      { schluessel: "mit leerzeichen", label: "Ungültig" },
+    ],
+  });
+  const felder = rahmenfelder(d);
+  assert.deepEqual(felder.map((f) => f.schluessel), ["rolle", "ton", "leer"]);
+  // Ohne Beschriftung trägt das Feld seinen Namen.
+  assert.equal(felder[1].label, "ton");
+  assert.deepEqual(felder[1].optionen, ["sachlich", "freundlich"]);
+  // Eine Auswahl ohne Möglichkeiten wäre ein leeres Aufklappfeld — sie wird zur Zeile.
+  assert.equal(felder[2].art, "zeile");
+});
+
+test("die Vollständigkeit zählt die Pflichtfelder", () => {
+  const felder = rahmenfelder(
+    leseDaten("rahmen", {
+      felder: [
+        { schluessel: "rolle", label: "Rolle", pflicht: true },
+        { schluessel: "aufgabe", label: "Aufgabe", pflicht: true },
+        { schluessel: "ton", label: "Ton", pflicht: false },
+      ],
+    })
+  );
+  assert.deepEqual(vollstaendigkeit(felder, { rolle: "Bauleiterin", ton: "sachlich" }), { erfuellt: 1, von: 2, fehlt: ["Aufgabe"] });
+  assert.deepEqual(vollstaendigkeit(felder, { rolle: "x", aufgabe: " " }).fehlt, ["Aufgabe"]);
+  assert.equal(vollstaendigkeit(felder, { rolle: "x", aufgabe: "y" }).erfuellt, 2);
+});
+
+test("die Abrufbremse zählt verschiedene Einträge, nicht Aufrufe", () => {
+  const geoeffnet = new Set(Array.from({ length: ABRUF_GRENZE - 1 }, (_, i) => `e${i}`));
+  // Einer geht noch.
+  assert.equal(abrufErlaubt(geoeffnet, "neu"), true);
+  geoeffnet.add("neu");
+  // Jetzt ist die Grenze erreicht: Neues nicht mehr, schon Geöffnetes weiter.
+  assert.equal(abrufErlaubt(geoeffnet, "noch-einer"), false);
+  assert.equal(abrufErlaubt(geoeffnet, "e3"), true);
+});
+
+test("ein Werkzeug zeigt beim Datenschutz „nicht bekannt“, wo nichts geprüft wurde", () => {
+  const w = alsWerkzeug(leseDaten("werkzeug", { euHosting: "ja", avv: "", partnerText: "Rabatt", partnerUrl: "https://example.com/a" }), true);
+  assert.equal(w.euHosting, "ja");
+  assert.equal(w.avv, "unbekannt");
+  assert.ok(w.partner);
+  // Ist der Schalter für Partnerangebote aus, gibt es keins.
+  assert.equal(alsWerkzeug(leseDaten("werkzeug", { partnerText: "Rabatt", partnerUrl: "https://example.com/a" }), false).partner, null);
+  // Ein Angebot ohne Adresse ist keins.
+  assert.equal(alsWerkzeug(leseDaten("werkzeug", { partnerText: "Rabatt" }), true).partner, null);
+});
+
+
+// ——— Academy: Felder ———
+
+test("Zeilen können Zeilen enthalten, Zahlen werden gelesen", () => {
+  const felder = SPIELE.find((x) => x.schluessel === "entscheidung")!.felder;
+  const d = leseNachFeldern(felder, {
+    kennzahlen: [{ name: "Budget", start: "6000", einheit: "€" }, { name: "", start: 5 }],
+    runden: [
+      { lage: "Womit anfangen?", optionen: [{ text: "A", punkte: "80,5", w1: -100 }, { text: "", punkte: 50 }] },
+      { lage: "", optionen: [] },
+    ],
+  });
+  // Eine Zeile ohne Text ist keine — auch wenn eine Zahl darin steht.
+  assert.equal(feldZeilen(d, "kennzahlen").length, 1);
+  assert.equal(feldZahl(feldZeilen(d, "kennzahlen")[0], "start"), 6000);
+  const runden = feldZeilen(d, "runden");
+  assert.equal(runden.length, 1);
+  const optionen = feldZeilen(runden[0], "optionen");
+  assert.equal(optionen.length, 1);
+  // Eine Zahl mit Komma ist eine Zahl.
+  assert.equal(feldZahl(optionen[0], "punkte"), 80.5);
+  assert.equal(feldZahl(optionen[0], "w1"), -100);
+  // Was keine Zahl ist, zählt als null — nicht als NaN.
+  assert.equal(feldZahl(feldZeilen(leseNachFeldern(felder, { kennzahlen: [{ name: "X", start: "viel" }] }), "kennzahlen")[0], "start"), 0);
+});
+
+// ——— Academy: Spiele ———
+
+const REIHE = { schritte: ["Eins", "Zwei", "Drei", "Vier", "Fünf"].map((text) => ({ text, warum: `weil ${text}` })) };
+
+/** Die Kennungen so legen, dass die Schritte in der gewünschten Reihenfolge liegen. */
+function lege(konfig: unknown, schluessel: string, gewuenscht: number[]): string[] {
+  const karte = spielkarte("reihenfolge", konfig, schluessel);
+  assert.ok(karte && karte.art === "reihenfolge");
+  const mischung = mische(karte.elemente.length, schluessel);
+  return gewuenscht.map((ursprung) => String(mischung.indexOf(ursprung)));
+}
+
+test("gemischt wird für denselben Schlüssel immer gleich — und nie in der richtigen Reihenfolge", () => {
+  assert.deepEqual(mische(6, "aufgabe:konto"), mische(6, "aufgabe:konto"));
+  assert.notDeepEqual(mische(6, "aufgabe:konto"), mische(6, "aufgabe:anderes-konto"));
+  for (let i = 0; i < 200; i++) {
+    const m = mische(4, `s${i}`);
+    assert.deepEqual([...m].sort(), [0, 1, 2, 3]);
+    assert.notDeepEqual(m, [0, 1, 2, 3]);
+  }
+  assert.deepEqual(mische(1, "x"), [0]);
+});
+
+test("die Karte eines Spiels verrät die Lösung nicht", () => {
+  const karte = spielkarte("reihenfolge", REIHE, "k");
+  assert.ok(karte && karte.art === "reihenfolge");
+  assert.equal(karte.elemente.length, 5);
+  // Im Wortlaut der Karte steht kein „warum" und keine Stelle.
+  assert.equal(JSON.stringify(karte).includes("weil"), false);
+  const sicherheit = spielkarte(
+    "fehlersuche",
+    { zeilen: [{ text: "A", fehler: true, warum: "geheim" }, { text: "B", fehler: false }, { text: "C", fehler: false }] },
+    "k"
+  );
+  assert.ok(sicherheit && sicherheit.art === "fehlersuche");
+  assert.equal(sicherheit.anzahl, 1);
+  assert.equal(JSON.stringify(sicherheit).includes("geheim"), false);
+  assert.equal(JSON.stringify(sicherheit).includes("fehler"), true); // nur der Name der Art
+  assert.equal("fehler" in sicherheit.zeilen[0], false);
+});
+
+test("ein unvollständiges Spiel gibt es nicht zu spielen", () => {
+  assert.equal(spielkarte("reihenfolge", { schritte: [{ text: "Eins" }, { text: "Zwei" }] }, "k"), null);
+  assert.deepEqual(spielFehlt("reihenfolge", leseSpiel("reihenfolge", REIHE)), []);
+  assert.equal(spielFehlt("fehlersuche", leseSpiel("fehlersuche", { zeilen: [{ text: "A", fehler: true }, { text: "B", fehler: true }, { text: "C", fehler: true }] })).length, 1);
+  assert.ok(spielFehlt("prompt_reparatur", leseSpiel("prompt_reparatur", {})).length >= 3);
+  assert.deepEqual(werteAus("reihenfolge", {}, { folge: [] }, "k"), { fehler: "Dieses Spiel ist nicht vollständig eingerichtet." });
+});
+
+test("die längste richtige Abfolge wird gefunden", () => {
+  assert.deepEqual(laengsteAbfolge([0, 1, 2, 3]), [0, 1, 2, 3]);
+  assert.equal(laengsteAbfolge([3, 2, 1, 0]).length, 1);
+  // Ein Schritt steht falsch: die übrigen vier bilden die Abfolge.
+  assert.equal(laengsteAbfolge([1, 2, 3, 0, 4]).length, 4);
+  assert.deepEqual(laengsteAbfolge([]), []);
+});
+
+test("Reihenfolge: richtig gelegt gibt volle Punkte, verdreht keine", () => {
+  const richtig = werteAus("reihenfolge", REIHE, { folge: lege(REIHE, "k", [0, 1, 2, 3, 4]) }, "k");
+  assert.ok(!("fehler" in richtig));
+  assert.equal(richtig.punkte, 100);
+  assert.deepEqual(richtig.antwort, { folge: [0, 1, 2, 3, 4] });
+  assert.ok(Object.values(richtig.marken).every((m) => m === "richtig"));
+
+  const verdreht = werteAus("reihenfolge", REIHE, { folge: lege(REIHE, "k", [4, 3, 2, 1, 0]) }, "k");
+  assert.ok(!("fehler" in verdreht));
+  assert.equal(verdreht.punkte, 0);
+
+  // Ein Schritt an der falschen Stelle: 75 Punkte, und genau er ist markiert.
+  const einer = werteAus("reihenfolge", REIHE, { folge: lege(REIHE, "k", [1, 2, 3, 0, 4]) }, "k");
+  assert.ok(!("fehler" in einer));
+  assert.equal(einer.punkte, 75);
+  assert.equal(Object.values(einer.marken).filter((m) => m === "falsch").length, 1);
+  assert.ok(einer.rueckmeldung.luecken[0].includes("Eins"));
+  assert.ok(einer.rueckmeldung.luecken[0].includes("zu spät"));
+});
+
+test("Reihenfolge: wer nicht alles legt oder doppelt legt, bekommt keine Punkte, sondern einen Hinweis", () => {
+  assert.ok("fehler" in werteAus("reihenfolge", REIHE, { folge: ["0", "1"] }, "k"));
+  assert.ok("fehler" in werteAus("reihenfolge", REIHE, { folge: ["0", "0", "1", "2", "3"] }, "k"));
+  assert.ok("fehler" in werteAus("reihenfolge", REIHE, { folge: ["0", "1", "2", "3", "9"] }, "k"));
+  assert.ok("fehler" in werteAus("reihenfolge", REIHE, null, "k"));
+});
+
+const FAECHER = {
+  faecher: [
+    { name: "KI", karten: [{ text: "Zusammenfassen", warum: "Vorarbeit" }, { text: "Entwurf" }] },
+    { name: "Mensch", karten: [{ text: "Preis festlegen" }, { text: "Freigeben" }] },
+  ],
+};
+
+test("Zuordnung: gezählt wird, was im richtigen Fach liegt", () => {
+  const karte = spielkarte("zuordnung", FAECHER, "k");
+  assert.ok(karte && karte.art === "zuordnung");
+  assert.equal(karte.karten.length, 4);
+  const richtigesFach = (text: string) => (text === "Zusammenfassen" || text === "Entwurf" ? "0" : "1");
+
+  const alles = Object.fromEntries(karte.karten.map((k) => [k.id, richtigesFach(k.text)]));
+  const voll = werteAus("zuordnung", FAECHER, { zuordnung: alles }, "k");
+  assert.ok(!("fehler" in voll));
+  assert.equal(voll.punkte, 100);
+
+  // Eine Karte ins falsche Fach: drei von vier.
+  const eine = karte.karten.find((k) => k.text === "Preis festlegen")!;
+  const fast = werteAus("zuordnung", FAECHER, { zuordnung: { ...alles, [eine.id]: "0" } }, "k");
+  assert.ok(!("fehler" in fast));
+  assert.equal(fast.punkte, 75);
+  assert.equal(fast.marken[eine.id], "falsch");
+  // Die Rückmeldung sagt, was nicht passt — aber nicht, wohin es gehört.
+  assert.ok(fast.rueckmeldung.luecken[0].includes("gehört nicht zu „KI“"));
+  assert.equal(fast.rueckmeldung.luecken.join(" ").includes("Mensch"), false);
+
+  // Eine Karte fehlt.
+  const { [eine.id]: _weg, ...unvollstaendig } = alles;
+  void _weg;
+  assert.ok("fehler" in werteAus("zuordnung", FAECHER, { zuordnung: unvollstaendig }, "k"));
+});
+
+test("Fehlersuche: ein Fehlalarm kostet so viel wie ein Treffer bringt", () => {
+  assert.equal(trefferquote(3, 0, 3), 100);
+  assert.equal(trefferquote(2, 0, 3), 67);
+  assert.equal(trefferquote(3, 1, 3), 67);
+  // Alles anzukreuzen ist keine Strategie.
+  assert.equal(trefferquote(3, 3, 3), 0);
+  assert.equal(trefferquote(1, 4, 3), 0);
+  assert.equal(trefferquote(0, 0, 0), 0);
+
+  const konfig = {
+    zeilen: [
+      { text: "Harmlos", fehler: false, warum: "Verrät nichts." },
+      { text: "Passwort im Chat", fehler: true, warum: "Zugangsdaten gehören nie in einen Chat." },
+      { text: "Kundenname", fehler: true, warum: "Personenbezug." },
+    ],
+  };
+  const u = werteAus("fehlersuche", konfig, { markiert: ["1", "0"] }, "k");
+  assert.ok(!("fehler" in u));
+  assert.equal(u.punkte, 0); // ein Treffer, ein Fehlalarm, zwei zu finden
+  assert.equal(u.marken["1"], "richtig");
+  assert.equal(u.marken["0"], "falsch");
+  assert.ok(u.rueckmeldung.staerken[0].includes("Zugangsdaten"));
+  // Was übersehen wurde, wird gezählt, aber nicht verraten.
+  assert.ok(u.rueckmeldung.luecken.some((l) => l.includes("übersehen")));
+  assert.equal(u.rueckmeldung.luecken.join(" ").includes("Personenbezug"), false);
+  assert.ok("fehler" in werteAus("fehlersuche", konfig, { markiert: [] }, "k"));
+});
+
+const PLANSPIEL = {
+  kennzahlen: [{ name: "Budget", start: 1000, einheit: "€" }],
+  runden: [
+    { lage: "Runde eins", optionen: [{ text: "Gut", folge: "Es klappt.", punkte: 100, w1: -200 }, { text: "Schlecht", folge: "Es klappt nicht.", punkte: 0, w1: -900 }] },
+    { lage: "Runde zwei", optionen: [{ text: "Mittel", folge: "Geht so.", punkte: 50, w1: -100 }, { text: "Gut", folge: "Prima.", punkte: 100, w1: 0 }] },
+  ],
+};
+
+function waehle(konfig: unknown, schluessel: string, texte: string[]): string[] {
+  const karte = spielkarte("entscheidung", konfig, schluessel);
+  assert.ok(karte && karte.art === "entscheidung");
+  return texte.map((t, i) => karte.runden[i].optionen.find((o) => o.text === t)!.id);
+}
+
+test("Entscheidung: die Punkte sind der Schnitt, die Kennzahlen laufen mit", () => {
+  const u = werteAus("entscheidung", PLANSPIEL, { wahl: waehle(PLANSPIEL, "k", ["Gut", "Mittel"]) }, "k");
+  assert.ok(!("fehler" in u));
+  assert.equal(u.punkte, 75);
+  assert.deepEqual(u.verlauf?.map((v) => v.kennzahlen[0]), [800, 700]);
+  assert.equal(u.verlauf?.[0].folge, "Es klappt.");
+  assert.deepEqual(u.antwort, { wahl: [0, 0] });
+
+  const schlecht = werteAus("entscheidung", PLANSPIEL, { wahl: waehle(PLANSPIEL, "k", ["Schlecht", "Gut"]) }, "k");
+  assert.ok(!("fehler" in schlecht));
+  assert.equal(schlecht.punkte, 50);
+  assert.ok(schlecht.rueckmeldung.luecken[0].includes("Runde 1"));
+  // Nicht jede Runde entschieden.
+  assert.ok("fehler" in werteAus("entscheidung", PLANSPIEL, { wahl: ["0"] }, "k"));
+  assert.ok("fehler" in werteAus("entscheidung", PLANSPIEL, { wahl: ["0", "7"] }, "k"));
+});
+
+test("Entscheidung: der Weg lässt sich Runde für Runde nachgehen", () => {
+  const d = leseSpiel("entscheidung", PLANSPIEL);
+  const wahl = waehle(PLANSPIEL, "k", ["Gut", "Gut"]);
+  const halb = geheWeg(d, wahl.slice(0, 1), "k");
+  assert.equal(halb?.verlauf.length, 1);
+  assert.equal(halb?.verlauf[0].kennzahlen[0], 800);
+  // Mehr Entscheidungen als Runden gibt es nicht.
+  assert.equal(geheWeg(d, [...wahl, "0"], "k"), null);
+  // Die Karte nennt weder Punkte noch Folgen.
+  const karte = JSON.stringify(spielkarte("entscheidung", PLANSPIEL, "k"));
+  assert.equal(karte.includes("Es klappt"), false);
+  assert.equal(karte.includes("punkte"), false);
+});
+
+const REPARATUR = {
+  prompt: "Schreib was.",
+  ziel: "Ein Text für die Startseite.",
+  maengel: [
+    { text: "Zielgruppe fehlt", zutrifft: true, warum: "Ohne Leser kein Ton." },
+    { text: "Länge fehlt", zutrifft: true },
+    { text: "Zu höflich", zutrifft: false, warum: "Höflichkeit schadet nicht." },
+  ],
+  fassungen: [
+    { text: "Die gute Fassung", punkte: 100, warum: "Alles da." },
+    { text: "Die halbe Fassung", punkte: 40 },
+  ],
+};
+
+test("Prompt-Reparatur: Erkennen und Beheben zählen je zur Hälfte", () => {
+  const karte = spielkarte("prompt_reparatur", REPARATUR, "k");
+  assert.ok(karte && karte.art === "prompt_reparatur");
+  assert.equal(karte.anzahl, 2);
+  const m = (text: string) => karte.maengel.find((x) => x.text === text)!.id;
+  const f = (text: string) => karte.fassungen.find((x) => x.text === text)!.id;
+
+  const voll = werteAus("prompt_reparatur", REPARATUR, { maengel: [m("Zielgruppe fehlt"), m("Länge fehlt")], fassung: f("Die gute Fassung") }, "k");
+  assert.ok(!("fehler" in voll));
+  assert.equal(voll.punkte, 100);
+
+  // Die richtige Fassung geraten, aber nur eine Schwäche erkannt und eine falsche angekreuzt.
+  const geraten = werteAus("prompt_reparatur", REPARATUR, { maengel: [m("Zielgruppe fehlt"), m("Zu höflich")], fassung: f("Die gute Fassung") }, "k");
+  assert.ok(!("fehler" in geraten));
+  assert.equal(geraten.punkte, 50);
+  assert.equal(geraten.marken[`m${m("Zu höflich")}`], "falsch");
+
+  // Alles erkannt, aber die schwächere Fassung gewählt.
+  const halb = werteAus("prompt_reparatur", REPARATUR, { maengel: [m("Zielgruppe fehlt"), m("Länge fehlt")], fassung: f("Die halbe Fassung") }, "k");
+  assert.ok(!("fehler" in halb));
+  assert.equal(halb.punkte, 70);
+  assert.equal(halb.marken[`f${f("Die halbe Fassung")}`], "falsch");
+
+  assert.ok("fehler" in werteAus("prompt_reparatur", REPARATUR, { maengel: [m("Länge fehlt")] }, "k"));
+  assert.ok("fehler" in werteAus("prompt_reparatur", REPARATUR, { maengel: [], fassung: f("Die gute Fassung") }, "k"));
+});
+
+test("die Musterlösung steht in den Bausteinen", () => {
+  assert.deepEqual(loesungFuer("reihenfolge", REIHE)[0], { titel: "1. Eins", text: "weil Eins" });
+  assert.equal(loesungFuer("zuordnung", FAECHER)[0].text, "Zusammenfassen — Vorarbeit\nEntwurf");
+  assert.deepEqual(loesungFuer("entscheidung", PLANSPIEL).map((p) => p.text), ["Es klappt.", "Prima."]);
+  const r = loesungFuer("prompt_reparatur", REPARATUR);
+  assert.equal(r.length, 3);
+  assert.ok(r[2].text.startsWith("Die gute Fassung"));
+});
+
+test("die Musterlösung gibt es nach dem Bestehen oder nach drei Fehlversuchen — in der Prüfung nie", () => {
+  const basis = { schalterAn: true, bestanden: false, fehlversuche: 0, inPruefung: false };
+  assert.equal(zeigtLoesung(basis), false);
+  assert.equal(zeigtLoesung({ ...basis, fehlversuche: 2 }), false);
+  assert.equal(zeigtLoesung({ ...basis, fehlversuche: 3 }), true);
+  assert.equal(zeigtLoesung({ ...basis, bestanden: true }), true);
+  assert.equal(zeigtLoesung({ ...basis, bestanden: true, schalterAn: false }), false);
+  assert.equal(zeigtLoesung({ ...basis, bestanden: true, inPruefung: true }), false);
+});
+
+console.log(`\n${passed} Tests bestanden.\n`);

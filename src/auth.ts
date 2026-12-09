@@ -23,12 +23,27 @@ export const { auth, signIn, signOut, handlers } = NextAuth({
         try {
           const { db } = await import("@/lib/db");
 
-          const user = await db.user.findUnique({
-            where: { email: credentials.email as string },
-            include: { company: true },
-          });
+          // Groß- und Kleinschreibung darf über die Anmeldung nicht
+          // entscheiden: Konten entstehen jetzt auch automatisch nach einem
+          // Kauf, und niemand tippt seine Adresse zweimal gleich.
+          const eingabe = (credentials.email as string).trim();
+          const user =
+            (await db.user.findUnique({
+              where: { email: eingabe },
+              include: { company: true },
+            })) ??
+            (await db.user.findFirst({
+              where: { email: { equals: eingabe, mode: "insensitive" } },
+              include: { company: true },
+            }));
 
           if (!user) {
+            return null;
+          }
+
+          // Deaktivierte Konten dürfen sich nicht anmelden — unabhängig davon,
+          // ob das Passwort noch stimmt.
+          if (user.deactivatedAt) {
             return null;
           }
 
@@ -41,13 +56,33 @@ export const { auth, signIn, signOut, handlers } = NextAuth({
             return null;
           }
 
+          /*
+            Nach der ersten erfolgreichen Anmeldung ist der Zugang eingerichtet.
+
+            `firstLogin` wurde bisher gesetzt und nie gelöscht — das Feld hieß
+            also „erster Login" und bedeutete „irgendwann einmal angelegt".
+            Davon hängt zweierlei ab: der Hinweis „Einrichtung offen" in der
+            Benutzerliste und der erste Schritt der Onboarding-Checkliste.
+            Beide standen dauerhaft offen.
+
+            Der Schreibvorgang läuft bewusst ohne `await`: Die Anmeldung soll
+            nicht auf ihn warten, und misslingt er, ist beim nächsten Login
+            wieder Gelegenheit dazu.
+          */
+          if (user.firstLogin) {
+            void db.user
+              .update({ where: { id: user.id }, data: { firstLogin: false } })
+              .catch(() => {});
+          }
+
           return {
             id: user.id,
             email: user.email,
             name: user.name,
             role: user.role,
+            canStrategy: user.canStrategy,
             companyId: user.companyId,
-            firstLogin: user.firstLogin,
+            firstLogin: false,
           };
         } catch (err) {
           console.error("[auth] authorize error:", err);
@@ -61,6 +96,7 @@ export const { auth, signIn, signOut, handlers } = NextAuth({
       if (user) {
         token.id = user.id;
         token.role = (user as any).role;
+        token.canStrategy = (user as any).canStrategy;
         token.companyId = (user as any).companyId;
         token.firstLogin = (user as any).firstLogin;
       }
@@ -70,6 +106,7 @@ export const { auth, signIn, signOut, handlers } = NextAuth({
       if (token && session.user) {
         session.user.id = token.id as string;
         (session.user as any).role = token.role;
+        (session.user as any).canStrategy = token.canStrategy;
         (session.user as any).companyId = token.companyId;
         (session.user as any).firstLogin = token.firstLogin;
       }
