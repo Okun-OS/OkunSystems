@@ -55,6 +55,8 @@ model User {
   akademieWiedergaben   AkademieWiedergabe[]
   akademieVersuche      AkademieVersuch[]
   akademieKiNutzung     AkademieKiNutzung[]
+  akademieNotizen       AkademieNotiz[]
+  akademieMerker        AkademieMerker[]
   akademieEinstellung   AkademieEinstellung?
   akademiePruefungslaeufe AkademiePruefungslauf[]
   akademieZertifikate   AkademieZertifikat[]
@@ -871,6 +873,9 @@ model LearningLesson {
   progress  LessonProgress[]
   akademieWiedergaben AkademieWiedergabe[]
   akademieAufgaben    AkademieAufgabe[]
+  akademieZusatz      AkademieLektionZusatz?
+  akademieMaterial    AkademieMaterial[]
+  akademieNotizen     AkademieNotiz[]
 }
 
 model LearningTag {
@@ -2838,4 +2843,96 @@ model AkademieEinstellung {
   erinnerungen Boolean @default(false)
 
   updatedAt DateTime @updatedAt
+}
+
+/// Was eine Lektion ueber das Video hinaus traegt.
+///
+/// Eigene Tabelle statt weiterer Spalten an der Lektion: Die Lektion gehoert
+/// auch der Lernbibliothek des Kundenportals, und was nur die Academy
+/// braucht, soll dort nicht mitwandern.
+model AkademieLektionZusatz {
+  lektionId String         @id
+  lektion   LearningLesson @relation(fields: [lektionId], references: [id], onDelete: Cascade)
+
+  /// Der Inhalt einer Textlektion, in schlichtem Markdown.
+  text       String?
+  /// Videokapitel — JSON-Liste aus Sekunde und Titel.
+  kapitel    String  @default("[]")
+  /// Untertitel im WebVTT-Format, wie hochgeladen.
+  ///
+  /// Eine Quelle fuer drei Dinge: Untertitel im Bild, das Transkript zum
+  /// Nachlesen und die Volltextsuche ueber das Gesprochene.
+  untertitel String?
+
+  updatedAt DateTime @updatedAt
+}
+
+/// Etwas, das zu einer Lektion gehoert: Folien, ein Arbeitsblatt, ein Link.
+model AkademieMaterial {
+  id        String         @id @default(cuid())
+  lektionId String
+  lektion   LearningLesson @relation(fields: [lektionId], references: [id], onDelete: Cascade)
+
+  /// folien | arbeitsblatt | checkliste | download | link | werkzeug | prompt
+  art          String
+  titel        String
+  beschreibung String?
+
+  /// Eine Datei im Speicher — oder eine Adresse — oder ein Text (Prompt).
+  r2Key     String?
+  dateiname String?
+  mimeTyp   String?
+  groesse   Int?
+  url       String?
+  inhalt    String?
+
+  /// Darf die Datei heruntergeladen werden, oder nur angesehen?
+  herunterladbar Boolean @default(true)
+  sichtbar       Boolean @default(true)
+  position       Int     @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([lektionId, position])
+}
+
+/// Eine eigene Notiz zu einer Lektion — wahlweise an einer Stelle im Video.
+model AkademieNotiz {
+  id        String         @id @default(cuid())
+  userId    String
+  user      User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lektionId String
+  lektion   LearningLesson @relation(fields: [lektionId], references: [id], onDelete: Cascade)
+
+  /// Die Stelle im Video, an der sie entstand. Leer bei Text und PDF.
+  sekunde Int?
+  text    String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId, lektionId])
+}
+
+/// Etwas, das sich jemand gemerkt hat: eine Lektion, eine Stelle, ein Eintrag
+/// der Bibliothek.
+model AkademieMerker {
+  id     String @id @default(cuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  /// lektion | stelle | eintrag
+  art     String
+  zielId  String
+  /// Bei "stelle": die Sekunde im Video.
+  sekunde Int?
+  /// Was in der Liste steht — beim Merken festgehalten, damit die Liste auch
+  /// dann lesbar bleibt, wenn das Ziel umbenannt wird.
+  titel   String
+
+  createdAt DateTime @default(now())
+
+  @@index([userId, art])
+  @@index([userId, zielId])
 }

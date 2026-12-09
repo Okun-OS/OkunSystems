@@ -1,22 +1,34 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { ArrowLeft, ArrowRight, FileText } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, FileText } from "lucide-react";
 
+import { Dokument } from "@/components/akademie/dokument";
+import { Textinhalt } from "@/components/akademie/textinhalt";
 import { db } from "@/lib/db";
 import { getPresignedReadUrl } from "@/lib/storage";
-import { wasserzeichen } from "@/lib/akademie/zugang";
-import { wache } from "@/lib/akademie/wache";
-import { darfLektion } from "@/lib/akademie/zugriff";
-
+import { ladeUmgebung } from "@/lib/akademie/lektionsdaten";
 import { aufgabenZurLektion, eigenerKontext } from "@/lib/akademie/uebung";
+import { wache } from "@/lib/akademie/wache";
+import { wasserzeichen } from "@/lib/akademie/zugang";
+import { darfLektion, istFreigegeben } from "@/lib/akademie/zugriff";
 
-import { Spieler } from "./Spieler";
+import { schliesseLektionAb } from "./abschluss";
+import { Lektionsraum } from "./Lektionsraum";
 import { Uebung } from "./Uebung";
 
 export const dynamic = "force-dynamic";
 
-export default async function LektionSeite({ params }: { params: Promise<{ id: string }> }) {
+export default async function LektionSeite({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ id: string }>;
+  searchParams: Promise<{ t?: string }>;
+}) {
   const { id } = await params;
+  // Ein Merker oder ein Suchtreffer führt an eine Stelle, nicht an den Anfang.
+  const t = Number((await searchParams).t);
+  const startSekunde = Number.isFinite(t) && t >= 0 ? Math.floor(t) : null;
   const stand = await wache();
 
   if (stand.art === "anmelden") redirect(`/login?ziel=/akademie/lektion/${id}`);
@@ -26,7 +38,7 @@ export default async function LektionSeite({ params }: { params: Promise<{ id: s
 
   if (!(await darfLektion(stand.userId, id))) notFound();
 
-  const [lektion, konto] = await Promise.all([
+  const [lektion, konto, fortschritt, uebungen, umgebung, mitWasserzeichen, mitXp] = await Promise.all([
     db.learningLesson.findUnique({
       where: { id },
       include: {
@@ -44,16 +56,16 @@ export default async function LektionSeite({ params }: { params: Promise<{ id: s
       },
     }),
     db.user.findUnique({ where: { id: stand.userId }, select: { name: true, email: true } }),
-  ]);
-  if (!lektion || !konto) notFound();
-
-  const [fortschritt, uebungen] = await Promise.all([
     db.lessonProgress.findUnique({
       where: { userId_lessonId: { userId: stand.userId, lessonId: id } },
-      select: { progressPct: true },
+      select: { progressPct: true, status: true },
     }),
     aufgabenZurLektion(stand.userId, id),
+    ladeUmgebung(stand.userId, id),
+    istFreigegeben("wasserzeichen"),
+    istFreigegeben("aktivitaets_xp"),
   ]);
+  if (!lektion || !konto) notFound();
 
   // Für „Am eigenen Betrieb": seine größten Posten aus dem Blueprint, als
   // Gedächtnisstütze. Hat er keinen, schreibt er seinen Fall selbst.
@@ -61,40 +73,65 @@ export default async function LektionSeite({ params }: { params: Promise<{ id: s
     ? await eigenerKontext(stand.userId)
     : null;
 
-  // Die Adresse ist kurzlebig und wird je Aufruf neu gezeichnet: Ein
+  const art = lektion.contentType === "pdf" ? "pdf" : lektion.contentType === "text" ? "text" : "video";
+
+  // Die Videoadresse ist kurzlebig und wird je Aufruf neu gezeichnet: Ein
   // weitergegebener Link ist nach einer Stunde wertlos.
-  const quelle = lektion.r2Key
-    ? await getPresignedReadUrl(lektion.r2Key, 3600)
-    : lektion.externalUrl;
+  const video =
+    art === "video"
+      ? lektion.r2Key
+        ? await getPresignedReadUrl(lektion.r2Key, 3600)
+        : lektion.externalUrl
+      : null;
 
   const reihe = lektion.chapter.lessons;
   const stelle = reihe.findIndex((l) => l.id === id);
   const vorher = stelle > 0 ? reihe[stelle - 1] : null;
   const nachher = stelle >= 0 && stelle < reihe.length - 1 ? reihe[stelle + 1] : null;
+  const abgeschlossen = fortschritt?.status === "completed";
 
   return (
-    <div className="max-w-[860px] mx-auto">
+    <div className="max-w-[900px]">
       <Link
         href="/akademie"
-        className="text-[#5b6b7f] hover:text-[#c9d4e4] text-xs flex items-center gap-1 mb-5"
+        className="text-[#5b6b7f] hover:text-[#c9d4e4] text-xs flex items-center gap-1 mb-4"
       >
         <ArrowLeft size={14} /> {lektion.chapter.title}
       </Link>
 
-      <h1 className="text-xl font-bold text-[#f0f0f0] mb-5">{lektion.title}</h1>
+      <h1 className="text-xl sm:text-2xl font-bold text-[#f0f0f0] mb-2 tracking-tight">
+        {lektion.title}
+      </h1>
 
-      {quelle ? (
-        <Spieler
-          lektionId={id}
-          quelle={quelle}
-          wasserzeichen={wasserzeichen(konto.name, konto.email)}
-          startBei={fortschritt?.progressPct ?? 0}
-        />
-      ) : (
-        <div className="bg-[#0c1520] border border-[#1a2840] rounded-xl p-8 text-center">
+      {art === "video" && !video && (
+        <div className="bg-[#0c1520] border border-[#1a2840] rounded-xl p-8 text-center mt-4">
           <FileText size={20} className="text-[#5b6b7f] mx-auto mb-3" />
           <p className="text-[#888] text-sm">Für diese Lektion liegt noch kein Video bereit.</p>
         </div>
+      )}
+
+      {art === "pdf" && lektion.r2Key && (
+        <div className="mt-4">
+          <Dokument quelle={`/api/akademie/lektion-datei/${id}`} titel={lektion.title} />
+        </div>
+      )}
+
+      {art === "text" && umgebung.text && (
+        <div className="mt-5 bg-[#0c1520] border border-[#1a2840] rounded-xl p-6 sm:p-8">
+          <Textinhalt text={umgebung.text} />
+        </div>
+      )}
+
+      {(art !== "video" || video) && (
+        <Lektionsraum
+          lektionId={id}
+          titel={lektion.title}
+          quelle={video}
+          wasserzeichen={mitWasserzeichen ? wasserzeichen(konto.name, konto.email) : null}
+          startBei={fortschritt?.progressPct ?? 0}
+          startSekunde={startSekunde}
+          umgebung={umgebung}
+        />
       )}
 
       {lektion.description && (
@@ -105,8 +142,30 @@ export default async function LektionSeite({ params }: { params: Promise<{ id: s
         </div>
       )}
 
+      {/* Text und PDF haben kein Ende, das sich messen ließe — der Lernende
+          sagt selbst, wann er fertig ist. */}
+      {art !== "video" && (
+        <div className="mt-6">
+          {abgeschlossen ? (
+            <p className="flex items-center gap-2 text-sm text-[#4ade80]">
+              <CheckCircle2 size={15} /> Abgeschlossen
+            </p>
+          ) : (
+            <form action={schliesseLektionAb}>
+              <input type="hidden" name="lektionId" value={id} />
+              <button
+                type="submit"
+                className="bg-[#00b8ff] text-black font-semibold text-sm rounded-lg px-5 py-2.5 hover:bg-[#33c7ff] transition-colors"
+              >
+                Als gelesen abschließen
+              </button>
+            </form>
+          )}
+        </div>
+      )}
+
       {uebungen.length > 0 && (
-        <div className="mt-8 space-y-5">
+        <div className="mt-10 space-y-5">
           <h2 className="text-[#f0f0f0] font-semibold text-sm">Üben</h2>
           {uebungen.map((u) => (
             <Uebung
@@ -117,7 +176,7 @@ export default async function LektionSeite({ params }: { params: Promise<{ id: s
               eigenerKontext={u.art === "eigener_betrieb" ? kontext : null}
               titel={u.titel}
               auftrag={u.auftrag}
-              xp={u.xp}
+              xp={mitXp ? u.xp : null}
               schwelle={u.schwelle}
               bereitsBestanden={u.bestanden}
             />
@@ -125,7 +184,7 @@ export default async function LektionSeite({ params }: { params: Promise<{ id: s
         </div>
       )}
 
-      <div className="mt-8 flex items-center justify-between gap-4">
+      <div className="mt-10 flex items-center justify-between gap-4">
         {vorher ? (
           <Link
             href={`/akademie/lektion/${vorher.id}`}

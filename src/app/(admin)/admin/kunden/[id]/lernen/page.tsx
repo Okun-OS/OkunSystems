@@ -1,3 +1,4 @@
+import { OHNE_ACADEMY } from "@/lib/akademie/abgrenzung";
 import { auth } from "@/auth";
 import { db } from "@/lib/db";
 import { redirect, notFound } from "next/navigation";
@@ -49,7 +50,8 @@ export default async function CustomerLearningPage({
       orderBy: { assignedAt: "desc" },
     }),
     db.learningChapter.findMany({
-      where: { status: "PUBLISHED", isActive: true },
+      // Ohne Academy-Kapitel — siehe `OHNE_ACADEMY`.
+      where: { status: "PUBLISHED", isActive: true, category: OHNE_ACADEMY },
       include: { category: { select: { title: true } } },
       orderBy: [{ category: { order: "asc" } }, { order: "asc" }],
     }),

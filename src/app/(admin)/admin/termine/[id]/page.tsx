@@ -1,3 +1,4 @@
+import { OHNE_ACADEMY } from "@/lib/akademie/abgrenzung";
 import { auth } from "@/auth";
 import { BesprechungPanel } from "./BesprechungPanel";
 import { fuehrtZurBesprechung, terminartLabel } from "@/lib/termine/arten";
@@ -131,7 +132,9 @@ export default async function TerminDetailPage({
   );
   const allPublishedChapters = company
     ? await db.learningChapter.findMany({
-        where: { status: "PUBLISHED", isActive: true },
+        // Academy-Kapitel werden nicht zur Freigabe angeboten: Den Zugang
+        // gibt dort die Berechtigung, und ein Klick hier wäre ein Geschenk.
+        where: { status: "PUBLISHED", isActive: true, category: OHNE_ACADEMY },
         select: { id: true, title: true, estimatedMinutes: true, order: true },
         orderBy: [{ order: "asc" }, { title: "asc" }],
       })

@@ -49,6 +49,8 @@ export async function navigationFuer(userId: string): Promise<Navgruppe[]> {
   }
 
   const persoenlich: Navpunkt[] = [
+    { href: "/akademie/notizen", label: "Meine Notizen", symbol: "notizen" },
+    { href: "/akademie/gemerkt", label: "Gespeicherte Inhalte", symbol: "gemerkt" },
     { href: "/akademie/geraete", label: "Meine Geräte", symbol: "geraet" },
   ];
   if (sitze > 0 && an("team_sitze")) {

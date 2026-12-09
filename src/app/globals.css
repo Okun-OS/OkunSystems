@@ -424,3 +424,13 @@ body {
   .studio-welt.studio-eintritt { opacity: 0; }
   .studio-fenster rect { animation: none !important; }
 }
+
+/* ── Academy: Untertitel im Video ─────────────────────────────────────────
+   Der Browser zeichnet Untertitel nach eigenem Geschmack — auf hellem Bild
+   oft unlesbar. Hier bekommen sie einen ruhigen dunklen Grund. */
+video::cue {
+  background: rgba(4, 10, 18, 0.82);
+  color: #f4f8fc;
+  font-family: var(--font-space-grotesk), system-ui, sans-serif;
+  line-height: 1.5;
+}

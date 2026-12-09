@@ -127,7 +127,7 @@ export default async function LaufSeite({ params }: { params: Promise<{ laufId: 
               art={a.art}
               titel={`${i + 1}. ${a.titel}`}
               auftrag={a.auftrag}
-              xp={a.xp}
+              xp={null}
               schwelle={a.schwelle}
               bereitsBestanden={false}
               schritte={a.art === "engpass" ? (leseEngpass(a.konfig)?.schritte ?? []) : []}

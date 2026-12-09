@@ -15,7 +15,8 @@ type Lauf = {
   runde: number;
   eingabe: string;
   ergebnis: string;
-  punkte: number;
+  /** Null, wenn Übungen gerade nicht bewertet werden. */
+  punkte: number | null;
   bestanden: boolean;
   rueckmeldung: Rueckmeldung;
   letzteRunde: boolean;
@@ -47,7 +48,8 @@ export function Uebung({
   art: string;
   titel: string;
   auftrag: string;
-  xp: number;
+  /** Null, wenn XP gerade nicht gezeigt werden. */
+  xp: number | null;
   schwelle: number;
   bereitsBestanden: boolean;
   /** Bei „Wo klemmt's?": der Ablauf zur Auswahl. */
@@ -134,7 +136,7 @@ export function Uebung({
           <h3 className="text-[#f0f0f0] font-semibold text-sm truncate">{titel}</h3>
         </div>
         <span className="text-[11px] text-[#5b6b7f] shrink-0">
-          {geschafft ? "geschafft" : `${xp} XP ab ${schwelle} Punkten`}
+          {geschafft ? "geschafft" : xp !== null ? `${xp} XP ab ${schwelle} Punkten` : ""}
         </span>
       </div>
 
@@ -156,16 +158,18 @@ export function Uebung({
             </p>
           </div>
 
-          <div className="flex items-center gap-2 mb-2">
-            <span
-              className={`text-sm font-semibold ${
-                l.bestanden ? "text-[#4ade80]" : l.punkte >= 50 ? "text-[#f59e0b]" : "text-[#ff6b6b]"
-              }`}
-            >
-              {l.punkte} Punkte
-            </span>
-            {l.bestanden && <CheckCircle2 size={14} className="text-[#4ade80]" />}
-          </div>
+          {l.punkte !== null && (
+            <div className="flex items-center gap-2 mb-2">
+              <span
+                className={`text-sm font-semibold ${
+                  l.bestanden ? "text-[#4ade80]" : l.punkte >= 50 ? "text-[#f59e0b]" : "text-[#ff6b6b]"
+                }`}
+              >
+                {l.punkte} Punkte
+              </span>
+              {l.bestanden && <CheckCircle2 size={14} className="text-[#4ade80]" />}
+            </div>
+          )}
 
           {l.rueckmeldung.staerken.length > 0 && (
             <ul className="mb-2 space-y-0.5">

@@ -62,9 +62,13 @@ export default async function AkademieVerwaltung() {
         <div>
           <h1 className="text-2xl font-bold text-[#f0f0f0]">OKUN Academy</h1>
           <p className="text-[#888] text-sm mt-1">
-            Produkte, Preise, Zugänge. Inhalte liegen in der{" "}
+            Produkte, Preise, Zugänge. Videos liegen in der{" "}
             <Link href="/admin/lernen" className="text-[#00b8ff] hover:underline">
               Learning Library
+            </Link>
+            , Kapitel und Materialien unter{" "}
+            <Link href="/admin/akademie/inhalte" className="text-[#00b8ff] hover:underline">
+              Inhalte
             </Link>
             , Übungen unter{" "}
             <Link href="/admin/akademie/uebungen" className="text-[#00b8ff] hover:underline">

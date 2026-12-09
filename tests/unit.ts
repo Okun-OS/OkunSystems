@@ -28,6 +28,21 @@ import {
   standardVon,
 } from "../src/lib/akademie/freigaben";
 import { TAGESGRENZE, budgetstand } from "../src/lib/akademie/ki-budget";
+import { zerlegeText, zerlegeZeile } from "../src/lib/akademie/text";
+import {
+  aktivesKapitel,
+  alsVtt,
+  formatGroesse,
+  formatZeit,
+  kapitelAlsText,
+  kapitelAusJson,
+  leseKapitel,
+  leseUntertitel,
+  leseZeit,
+  segmente,
+  sichereAdresse,
+  transkript,
+} from "../src/lib/akademie/lektion";
 import { gilt, bekommtUpdates, updatesBis } from "../src/lib/akademie/berechtigung";
 import {
   ARTEN,
@@ -2112,6 +2127,155 @@ test("das KI-Budget hat eine Tagesgrenze je Zweck", () => {
   assert.equal(voll.rest, 0);
   // Über der Grenze wird der Rest nicht negativ.
   assert.equal(budgetstand("playground", 999).rest, 0);
+});
+
+
+// ——— Academy: Lektion — Zeit, Kapitel, Untertitel ———
+
+test("Zeit wird gelesen und geschrieben, wie man sie tippt", () => {
+  assert.equal(formatZeit(272), "4:32");
+  assert.equal(formatZeit(3872), "1:04:32");
+  assert.equal(formatZeit(-5), "0:00");
+  assert.equal(leseZeit("4:32"), 272);
+  assert.equal(leseZeit("04:32"), 272);
+  assert.equal(leseZeit("1:04:32"), 3872);
+  assert.equal(leseZeit("272"), 272);
+  // Ein Tippfehler wird nicht stillschweigend zu null Sekunden.
+  assert.equal(leseZeit("4:75"), null);
+  assert.equal(leseZeit("abc"), null);
+  assert.equal(leseZeit(""), null);
+});
+
+test("Kapitel werden aus Zeilen gelesen und sortiert", () => {
+  const { kapitel, fehler } = leseKapitel(
+    "04:20 Live-Demonstration\n00:00 Einführung\n01:45 - Die sechs Bestandteile\n\n"
+  );
+  assert.deepEqual(fehler, []);
+  assert.deepEqual(kapitel.map((k) => k.t), [0, 105, 260]);
+  assert.equal(kapitel[1].titel, "Die sechs Bestandteile");
+});
+
+test("eine unlesbare Kapitelzeile wird gemeldet, nicht verschluckt", () => {
+  const { kapitel, fehler } = leseKapitel("00:00 Einführung\nspäter Zusammenfassung\n12:99 Kaputt");
+  assert.equal(kapitel.length, 1);
+  assert.deepEqual(fehler, ["später Zusammenfassung", "12:99 Kaputt"]);
+});
+
+test("Kapitel überstehen den Weg durch die Datenbank", () => {
+  const { kapitel } = leseKapitel("00:00 Anfang\n10:15 Deine Aufgabe");
+  assert.deepEqual(kapitelAusJson(JSON.stringify(kapitel)), kapitel);
+  assert.equal(kapitelAlsText(kapitel), "00:00 Anfang\n10:15 Deine Aufgabe");
+  assert.deepEqual(kapitelAusJson("kaputt"), []);
+  assert.deepEqual(kapitelAusJson(null), []);
+});
+
+test("das aktive Kapitel folgt der Wiedergabe", () => {
+  const k = [{ t: 0, titel: "a" }, { t: 105, titel: "b" }, { t: 260, titel: "c" }];
+  assert.equal(aktivesKapitel(k, 0), 0);
+  assert.equal(aktivesKapitel(k, 104), 0);
+  assert.equal(aktivesKapitel(k, 105), 1);
+  assert.equal(aktivesKapitel(k, 9999), 2);
+  assert.equal(aktivesKapitel([], 50), -1);
+});
+
+test("die Leiste hat einen Abschnitt je Kapitel und fängt immer bei null an", () => {
+  assert.deepEqual(segmente([], 100), [{ von: 0, bis: 100, titel: null }]);
+  const mitLuecke = segmente([{ t: 20, titel: "b" }], 100);
+  assert.deepEqual(mitLuecke, [
+    { von: 0, bis: 20, titel: null },
+    { von: 20, bis: 100, titel: "b" },
+  ]);
+  // Ein Kapitel hinter dem Ende des Videos wird nicht gezeichnet.
+  assert.equal(segmente([{ t: 0, titel: "a" }, { t: 500, titel: "zu spät" }], 100).length, 1);
+  // Solange die Dauer unbekannt ist, gibt es keine Leiste.
+  assert.deepEqual(segmente([{ t: 0, titel: "a" }], 0), []);
+});
+
+test("Untertitel werden aus WebVTT und SRT gelesen", () => {
+  const vtt = "WEBVTT\n\n1\n00:00:01.000 --> 00:00:03.500 line:90%\n<v Jan>Willkommen zur Lektion.\n\n00:04.000 --> 00:06.000\nHeute geht es um Prompts.";
+  const cues = leseUntertitel(vtt);
+  assert.equal(cues.length, 2);
+  assert.equal(cues[0].von, 1);
+  assert.equal(cues[0].bis, 3.5);
+  assert.equal(cues[0].text, "Willkommen zur Lektion.");
+  assert.equal(cues[1].von, 4);
+
+  const srt = "1\n00:00:01,000 --> 00:00:03,000\nErste Zeile\nzweite Zeile\n\n2\n00:00:03,500 --> 00:00:05,000\nNoch eine.";
+  const ausSrt = leseUntertitel(srt);
+  assert.equal(ausSrt.length, 2);
+  assert.equal(ausSrt[0].text, "Erste Zeile zweite Zeile");
+  assert.equal(ausSrt[1].von, 3.5);
+
+  assert.deepEqual(leseUntertitel("kein Untertitel"), []);
+});
+
+test("aus SRT wird gültiges WebVTT für das Video", () => {
+  const vtt = alsVtt(leseUntertitel("1\n00:00:01,000 --> 00:00:03,000\nHallo."));
+  assert.ok(vtt.startsWith("WEBVTT"));
+  assert.ok(vtt.includes("00:00:01.000 --> 00:00:03.000"));
+});
+
+test("das Transkript zieht Häppchen zu Absätzen zusammen", () => {
+  const cues = Array.from({ length: 20 }, (_, i) => ({
+    von: i * 3,
+    bis: i * 3 + 3,
+    text: i % 5 === 4 ? `Satz ${i} endet hier.` : `Teil ${i}`,
+  }));
+  const absaetze = transkript(cues);
+  assert.ok(absaetze.length >= 2 && absaetze.length < cues.length);
+  assert.equal(absaetze[0].t, 0);
+  // Jeder Absatz beginnt dort, wo sein erstes Häppchen beginnt.
+  assert.ok(absaetze.every((a, i) => i === 0 || a.t > absaetze[i - 1].t));
+  // Nichts geht verloren.
+  assert.equal(absaetze.map((a) => a.text).join(" "), cues.map((c) => c.text).join(" "));
+});
+
+test("nur Adressen, die ins Netz führen, werden zu Links", () => {
+  assert.equal(sichereAdresse("https://okun-systems.com/x"), "https://okun-systems.com/x");
+  assert.equal(sichereAdresse("javascript:alert(1)"), null);
+  assert.equal(sichereAdresse("data:text/html,x"), null);
+  assert.equal(sichereAdresse("kein link"), null);
+  assert.equal(sichereAdresse(""), null);
+});
+
+test("Dateigrößen werden lesbar", () => {
+  assert.equal(formatGroesse(2048), "2 KB");
+  assert.equal(formatGroesse(3 * 1024 * 1024), "3,0 MB");
+  assert.equal(formatGroesse(0), "");
+  assert.equal(formatGroesse(null), "");
+});
+
+
+// ——— Academy: Textlektionen ———
+
+test("ein Lektionstext wird in Bausteine zerlegt", () => {
+  const b = zerlegeText("# Titel\n\nEin Absatz\nüber zwei Zeilen.\n\n- eins\n- zwei\n\n1. erstens\n2. zweitens\n\n> Ein Zitat\n\n```\ncode bleibt\n  wie er ist\n```");
+  assert.deepEqual(b.map((x) => x.art), ["ueberschrift", "absatz", "liste", "liste", "zitat", "code"]);
+  assert.equal(b[0].art === "ueberschrift" && b[0].stufe, 1);
+  assert.equal(b[2].art === "liste" && b[2].geordnet, false);
+  assert.equal(b[3].art === "liste" && b[3].geordnet, true);
+  assert.equal(b[5].art === "code" && b[5].text, "code bleibt\n  wie er ist");
+  // Ein Absatz über zwei Zeilen bleibt ein Absatz.
+  assert.equal(b[1].art === "absatz" && b[1].stuecke[0].text, "Ein Absatz über zwei Zeilen.");
+});
+
+test("Auszeichnungen in der Zeile werden erkannt", () => {
+  const s = zerlegeZeile("Das ist **wichtig**, das *betont* und das `code`.");
+  assert.deepEqual(s.map((x) => x.art), ["text", "fett", "text", "kursiv", "text", "code", "text"]);
+  assert.equal(s[1].text, "wichtig");
+});
+
+test("aus einem Lektionstext wird nie ein gefährlicher Link", () => {
+  const gut = zerlegeZeile("Siehe [Doku](https://example.com/a).");
+  assert.equal(gut[1].art, "link");
+  // Eine Adresse, die nicht ins Netz führt, bleibt Text — nichts verschwindet,
+  // aber anklicken lässt es sich nicht.
+  const boese = zerlegeZeile("Klick [hier](javascript:alert(1)).");
+  assert.ok(boese.every((x) => x.art !== "link"));
+  assert.ok(boese.some((x) => x.text.includes("hier")));
+  // Markup im Text ist Text.
+  const markup = zerlegeText("<script>alert(1)</script>");
+  assert.equal(markup[0].art, "absatz");
 });
 
 console.log(`\n${passed} Tests bestanden.\n`);
