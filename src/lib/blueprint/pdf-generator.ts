@@ -65,7 +65,17 @@ export async function closePdfBrowser(): Promise<void> {
  * Uses a singleton browser instance to avoid re-launching for each report.
  * The browser is closed automatically on process exit.
  */
-export async function renderHtmlToPdf(html: string): Promise<Buffer> {
+export async function renderHtmlToPdf(
+  html: string,
+  /**
+   * Quer statt hoch.
+   *
+   * Hier und nicht im CSS: Das Format der Seite setzt der Aufruf, und `format`
+   * sticht eine `@page`-Regel im Dokument aus. Wer das übersieht, bekommt
+   * stillschweigend ein Hochformat zurück.
+   */
+  optionen?: { quer?: boolean }
+): Promise<Buffer> {
   const browser = await getBrowser();
   const page = await browser.newPage();
 
@@ -74,6 +84,7 @@ export async function renderHtmlToPdf(html: string): Promise<Buffer> {
 
     const pdf = await page.pdf({
       format: "A4",
+      landscape: optionen?.quer === true,
       printBackground: true,
       margin: { top: "0", right: "0", bottom: "0", left: "0" },
       displayHeaderFooter: false,

@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { GraduationCap, Monitor, Trophy, Users } from "lucide-react";
+import { FileCheck, GraduationCap, Monitor, Trophy, Users } from "lucide-react";
 
 import { auth } from "@/auth";
 import { db } from "@/lib/db";
+import { pruefungsstand } from "@/lib/akademie/pruefung";
 
 import { Abmelden } from "./Abmelden";
 
@@ -25,6 +26,10 @@ export default async function AkademieLayout({ children }: { children: React.Rea
         where: { userId, zustand: "bezahlt", sitze: { gt: 1 } },
       })) > 0
     : false;
+  // Die Prüfung steht nur da, wenn es für ihn eine gibt — ein Menüpunkt, der
+  // auf „nichts eingerichtet" führt, ist kein Hinweis, sondern ein
+  // Versprechen, das die Seite nicht hält.
+  const mitPruefung = userId ? (await pruefungsstand(userId)).length > 0 : false;
 
   return (
     <div className="min-h-screen bg-[#080c14] flex flex-col">
@@ -38,6 +43,14 @@ export default async function AkademieLayout({ children }: { children: React.Rea
           </Link>
           {angemeldet && (
             <nav className="flex items-center gap-6">
+              {mitPruefung && (
+                <Link
+                  href="/akademie/pruefung"
+                  className="text-xs text-[#8b9bb0] hover:text-[#f0f0f0] transition-colors flex items-center gap-1.5"
+                >
+                  <FileCheck size={13} /> Prüfung
+                </Link>
+              )}
               <Link
                 href="/akademie/koennen"
                 className="text-xs text-[#8b9bb0] hover:text-[#f0f0f0] transition-colors flex items-center gap-1.5"

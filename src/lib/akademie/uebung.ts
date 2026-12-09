@@ -1,13 +1,18 @@
 import { db } from "@/lib/db";
 
 import {
+  aufwandJeSchritt,
   darfVersuchen,
+  engpassPunkte,
   istBestanden,
+  leseEingabe,
+  leseEngpass,
   rundenFuer,
   xpAus,
+  type EngpassKonfig,
   type Rueckmeldung,
 } from "./aufgaben";
-import { bewerte, fuehreAus } from "./pruefer";
+import { beurteileBegruendung, bewerte, fuehreAus } from "./pruefer";
 import { darfLektion, istFreigegeben, meineBerechtigungen } from "./zugriff";
 
 /**
@@ -26,6 +31,13 @@ export type Aufgabenkarte = {
   xp: number;
   schwelle: number;
   runden: number;
+  /**
+   * Bei „Wo klemmt's?": der Ablauf zur Auswahl.
+   *
+   * Ohne die Lösung. Sie steht in der Konfiguration und bleibt dort — was an
+   * den Browser geht, kann gelesen werden.
+   */
+  schritte: { name: string; minuten: number; jeMonat: number; vonHand: boolean }[];
   /** Der eigene Stand: die Versuche, neueste zuerst. */
   versuche: {
     id: string;
@@ -39,6 +51,17 @@ export type Aufgabenkarte = {
   }[];
   bestanden: boolean;
 };
+
+/** Der Ablauf als lesbare Zeilen — für das Modell und für die Anzeige. */
+function ablaufZeilen(konfig: EngpassKonfig): string[] {
+  const aufwand = aufwandJeSchritt(konfig);
+  return konfig.schritte.map((s, i) => {
+    const stunden = Math.round((aufwand[i] / 60) * 10) / 10;
+    return `${s.name} — ${s.minuten} min × ${s.jeMonat} im Monat = ${stunden} h${
+      s.vonHand ? "" : " (läuft schon automatisch)"
+    }`;
+  });
+}
 
 function leseRueckmeldungFeld(roh: string | null): Rueckmeldung | null {
   if (!roh) return null;
@@ -75,6 +98,7 @@ export async function aufgabenZurLektion(
     xp: a.xp,
     schwelle: a.schwelle,
     runden: rundenFuer(a.art),
+    schritte: a.art === "engpass" ? (leseEngpass(a.konfig)?.schritte ?? []) : [],
     versuche: a.versuche.map((v) => ({
       id: v.id,
       runde: v.runde,
@@ -129,10 +153,16 @@ export async function reicheEin({
   userId,
   aufgabeId,
   eingabe,
+  wahl,
+  laufId,
 }: {
   userId: string;
   aufgabeId: string;
   eingabe: string;
+  /** Bei „Wo klemmt's?": der gewählte Schritt. */
+  wahl?: number;
+  /** Gehört dieser Versuch zu einem Prüfungslauf? */
+  laufId?: string | null;
 }): Promise<Ergebnis> {
   if (!(await istFreigegeben("uebungen"))) return { art: "aus" };
 
@@ -158,6 +188,29 @@ export async function reicheEin({
       : false;
   if (!erlaubt) return { art: "kein_zugang" };
 
+  // In der Prüfung gilt eine eigene Ordnung: ein Versuch je Aufgabe, keine
+  // zweite Runde, und nur in einem Lauf, der dem Einreichenden gehört und
+  // noch offen ist.
+  if (laufId) {
+    const lauf = await db.akademiePruefungslauf.findFirst({
+      where: { id: laufId, userId, beendetAm: null },
+      include: { pruefung: { select: { aufgabeIds: true } } },
+    });
+    if (!lauf) return { art: "kein_zugang" };
+    let gehoertDazu = false;
+    try {
+      const ids: unknown = JSON.parse(lauf.pruefung.aufgabeIds);
+      gehoertDazu = Array.isArray(ids) && ids.includes(aufgabeId);
+    } catch {
+      gehoertDazu = false;
+    }
+    if (!gehoertDazu) return { art: "kein_zugang" };
+    const schonDa = await db.akademieVersuch.count({ where: { laufId, aufgabeId } });
+    if (schonDa > 0) {
+      return { art: "fehler", text: "Diese Aufgabe ist in diesem Anlauf schon beantwortet." };
+    }
+  }
+
   const seitMitternacht = new Date();
   seitMitternacht.setHours(0, 0, 0, 0);
   const heute = await db.akademieVersuch.findMany({
@@ -168,13 +221,15 @@ export async function reicheEin({
   if (durchlass.art === "zu_schnell") return { art: "zu_schnell", wartenMs: durchlass.wartenMs };
   if (durchlass.art === "tagesgrenze") return { art: "tagesgrenze", grenze: durchlass.grenze };
 
-  const letzter = await db.akademieVersuch.findFirst({
-    where: { userId, aufgabeId },
-    orderBy: { createdAt: "desc" },
-    select: { runde: true, bestanden: true, eingabe: true, rueckmeldung: true },
-  });
+  const letzter = laufId
+    ? null
+    : await db.akademieVersuch.findFirst({
+        where: { userId, aufgabeId, laufId: null },
+        orderBy: { createdAt: "desc" },
+        select: { runde: true, bestanden: true, eingabe: true, rueckmeldung: true },
+      });
   const runden = rundenFuer(aufgabe.art);
-  const runde = naechsteRunde(letzter ?? undefined, runden);
+  const runde = laufId ? 1 : naechsteRunde(letzter ?? undefined, runden);
 
   let kriterien: string[] = [];
   try {
@@ -185,29 +240,82 @@ export async function reicheEin({
   }
 
   try {
-    const ergebnis = await fuehreAus(text);
-    const vorher = runde > 1 && letzter ? letzter : null;
-    const rueckmeldung = await bewerte({
-      auftrag: aufgabe.auftrag,
-      kriterien,
-      prompt: text,
-      ergebnis,
-      runde,
-      vorherigerPrompt: vorher?.eingabe ?? null,
-      vorherigeLuecken: leseRueckmeldungFeld(vorher?.rueckmeldung ?? null)?.luecken ?? [],
-    });
+    let ergebnis = "";
+    let rueckmeldung: Rueckmeldung;
+    let punkte: number;
 
-    const bestanden = istBestanden(rueckmeldung.punkte, aufgabe.schwelle);
+    if (aufgabe.art === "engpass") {
+      const konfig = leseEngpass(aufgabe.konfig);
+      if (!konfig) return { art: "fehler", text: "Diese Übung ist nicht vollständig eingerichtet." };
+      if (typeof wahl !== "number" || wahl < 0 || wahl >= konfig.schritte.length) {
+        return { art: "fehler", text: "Bitte wählen Sie zuerst einen Schritt." };
+      }
+
+      // Die Wahl zählt die Software aus; das Modell liest nur die Begründung.
+      // Wer richtig rät und nichts erklären kann, kommt nicht über die
+      // Schwelle.
+      const richtig = wahl === konfig.loesung;
+      const urteil = await beurteileBegruendung({
+        auftrag: aufgabe.auftrag,
+        ablauf: ablaufZeilen(konfig),
+        gewaehlt: konfig.schritte[wahl].name,
+        richtig,
+        begruendung: text,
+      });
+      punkte = engpassPunkte(richtig, urteil.punkte);
+      rueckmeldung = {
+        ...urteil,
+        punkte,
+        staerken: richtig
+          ? [`Der Schritt stimmt: ${konfig.schritte[konfig.loesung].name}.`, ...urteil.staerken]
+          : urteil.staerken,
+        luecken: richtig
+          ? urteil.luecken
+          : [
+              `Den größten Posten macht ein anderer Schritt aus.${
+                konfig.hinweis ? ` ${konfig.hinweis}` : ""
+              }`,
+              ...urteil.luecken,
+            ],
+      };
+      ergebnis = ablaufZeilen(konfig).join("\n");
+    } else {
+      ergebnis = await fuehreAus(text);
+      const vorher = runde > 1 && letzter ? letzter : null;
+      const urteil = await bewerte({
+        auftrag: aufgabe.auftrag,
+        // „Am eigenen Betrieb" misst zusätzlich, ob es wirklich sein Betrieb
+        // ist: Ohne Zahlen und Namen ist es eine Übung über niemanden.
+        kriterien:
+          aufgabe.art === "eigener_betrieb"
+            ? [
+                ...kriterien,
+                "Es geht um einen erkennbar eigenen Fall: Zahlen, Namen von Programmen, Beteiligte",
+                "Das Ergebnis wäre am Montag im Betrieb benutzbar",
+              ]
+            : kriterien,
+        prompt: text,
+        ergebnis,
+        runde,
+        vorherigerPrompt: vorher ? leseEingabe(vorher.eingabe).text : null,
+        vorherigeLuecken: leseRueckmeldungFeld(vorher?.rueckmeldung ?? null)?.luecken ?? [],
+      });
+      rueckmeldung = urteil;
+      punkte = urteil.punkte;
+    }
+
+    const bestanden = istBestanden(punkte, aufgabe.schwelle);
     const versuch = await db.akademieVersuch.create({
       data: {
         aufgabeId,
         userId,
         runde,
-        eingabe: text,
+        eingabe: JSON.stringify({ text, ...(typeof wahl === "number" ? { wahl } : {}) }),
         ergebnis,
-        punkte: rueckmeldung.punkte,
+        punkte,
         bestanden,
         rueckmeldung: JSON.stringify(rueckmeldung),
+        laufId: laufId ?? null,
       },
     });
 
@@ -217,7 +325,7 @@ export async function reicheEin({
       runde,
       letzteRunde: runde >= runden,
       ergebnis,
-      punkte: rueckmeldung.punkte,
+      punkte,
       bestanden,
       rueckmeldung,
       xp: await xpVon(userId),
@@ -290,4 +398,36 @@ export async function koennenstand(userId: string) {
       zuletzt: a.versuche[0]?.createdAt ?? null,
     })),
   };
+}
+
+
+/**
+ * Die größten Zeitposten seines eigenen Betriebs.
+ *
+ * Nur für Kunden, deren Blueprint wir haben — ein Käufer von der Website hat
+ * keinen, und dann schreibt er seinen Fall eben selbst. Das ist kein Mangel:
+ * Wer ihn selbst formuliert, hat schon die halbe Übung gemacht.
+ */
+export async function eigenerKontext(userId: string): Promise<string[] | null> {
+  const user = await db.user.findUnique({ where: { id: userId }, select: { companyId: true } });
+  if (!user?.companyId) return null;
+
+  const sitzung = await db.analysisSession.findFirst({
+    where: { companyId: user.companyId },
+    orderBy: [{ completedAt: "desc" }, { startedAt: "desc" }],
+    select: { id: true },
+  });
+  if (!sitzung) return null;
+
+  const aufgaben = await db.blueprintTask.findMany({
+    where: { sessionId: sitzung.id, minutesPerMonth: { gt: 0 } },
+    orderBy: { minutesPerMonth: "desc" },
+    take: 5,
+    select: { label: true, minutesPerMonth: true, area: true },
+  });
+  if (aufgaben.length === 0) return null;
+
+  return aufgaben.map(
+    (a) => `${a.label} (${a.area}): ${Math.round((a.minutesPerMonth / 60) * 10) / 10} h im Monat`
+  );
 }

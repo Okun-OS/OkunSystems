@@ -71,8 +71,20 @@ export async function proxy(req: NextRequest) {
   */
   const isGastRoute = nextUrl.pathname.startsWith("/besprechung/");
   const isApiRoute = nextUrl.pathname.startsWith("/api/");
+  /*
+    Die öffentlichen Seiten der Academy.
 
-  if (isApiRoute || isClosingRoute || isGastRoute || isPublicPage) {
+    Wer einen Kurs kaufen will, hat noch kein Konto — eine Kaufseite hinter
+    der Anmeldung verkauft nichts. Und ein Zeugnis prüft, wer es vorgelegt
+    bekommt: ein Auftraggeber, eine Kammer, ein künftiger Arbeitgeber. Die
+    müssten sich sonst bei uns anmelden, um zu sehen, ob eine Nummer echt ist.
+  */
+  const isAkademieOeffentlich =
+    nextUrl.pathname.startsWith("/zertifikat/") ||
+    nextUrl.pathname.startsWith("/akademie/kaufen/") ||
+    nextUrl.pathname === "/akademie/willkommen";
+
+  if (isApiRoute || isClosingRoute || isGastRoute || isPublicPage || isAkademieOeffentlich) {
     return NextResponse.next();
   }
 

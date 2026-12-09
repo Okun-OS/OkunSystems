@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { CheckCircle2, Loader2, PenLine, Sparkles, Target } from "lucide-react";
 
 type Rueckmeldung = {
@@ -28,21 +29,36 @@ type Lauf = {
  * steckt im Unterschied zwischen den beiden Ergebnissen, nicht in den
  * Punkten; deshalb steht das Ergebnis groß und die Zahl klein.
  */
+export type Schritt = { name: string; minuten: number; jeMonat: number; vonHand: boolean };
+
 export function Uebung({
   aufgabeId,
+  art,
   titel,
   auftrag,
   xp,
   schwelle,
   bereitsBestanden,
+  schritte = [],
+  eigenerKontext = null,
+  laufId = null,
 }: {
   aufgabeId: string;
+  art: string;
   titel: string;
   auftrag: string;
   xp: number;
   schwelle: number;
   bereitsBestanden: boolean;
+  /** Bei „Wo klemmt's?": der Ablauf zur Auswahl. */
+  schritte?: Schritt[];
+  /** Bei „Am eigenen Betrieb": seine größten Posten als Gedächtnisstütze. */
+  eigenerKontext?: string[] | null;
+  /** In der Prüfung: der Lauf, zu dem dieser Versuch gehört. */
+  laufId?: string | null;
 }) {
+  const router = useRouter();
+  const [wahl, setWahl] = useState<number | null>(null);
   const [text, setText] = useState("");
   const [laeuft, setLaeuft] = useState(false);
   const [fehler, setFehler] = useState<string | null>(null);
@@ -50,10 +66,20 @@ export function Uebung({
 
   const letzter = laeufe[laeufe.length - 1] ?? null;
   const geschafft = bereitsBestanden || laeufe.some((l) => l.bestanden);
-  const zweiteRunde = letzter !== null && !letzter.bestanden && !letzter.letzteRunde;
+  // In der Prüfung gibt es keine zweite Runde — das ist ihr Unterschied zum
+  // Üben.
+  const zweiteRunde =
+    laufId === null && letzter !== null && !letzter.bestanden && !letzter.letzteRunde;
+  const istEngpass = art === "engpass";
+  const inPruefung = laufId !== null;
+  const fertig = inPruefung && letzter !== null;
 
   async function schicken(e: React.FormEvent) {
     e.preventDefault();
+    if (istEngpass && wahl === null) {
+      setFehler("Wählen Sie zuerst einen Schritt.");
+      return;
+    }
     if (text.trim().length < 10) {
       setFehler("Schreiben Sie ein paar Sätze mehr.");
       return;
@@ -64,7 +90,12 @@ export function Uebung({
       const antwort = await fetch("/api/akademie/uebung", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ aufgabeId, eingabe: text }),
+        body: JSON.stringify({
+          aufgabeId,
+          eingabe: text,
+          ...(wahl !== null ? { wahl } : {}),
+          ...(laufId ? { laufId } : {}),
+        }),
       });
       const daten = await antwort.json();
       if (!antwort.ok) {
@@ -84,6 +115,10 @@ export function Uebung({
         },
       ]);
       setText("");
+      setWahl(null);
+      // In der Prüfung zählt die Seite mit, wie viele Aufgaben offen sind —
+      // die Zahl muss stimmen, sobald eine beantwortet ist.
+      if (laufId) router.refresh();
     } catch {
       setFehler("Keine Verbindung. Ihr Text steht noch da.");
     } finally {
@@ -113,7 +148,7 @@ export function Uebung({
           <p className="text-[12.5px] text-[#8b9bb0] whitespace-pre-wrap mb-3">{l.eingabe}</p>
 
           <p className="text-[11px] uppercase tracking-wide text-[#5b6b7f] mb-2 flex items-center gap-1.5">
-            <Sparkles size={11} /> Was dabei herauskam
+            <Sparkles size={11} /> {istEngpass ? "Der Ablauf in Zahlen" : "Was dabei herauskam"}
           </p>
           <div className="bg-[#080c14] border border-[#12203a] rounded-lg p-4 mb-3">
             <p className="text-[12.5px] text-[#c9d4e4] whitespace-pre-wrap leading-relaxed">
@@ -158,7 +193,12 @@ export function Uebung({
         </div>
       ))}
 
-      {geschafft ? (
+      {fertig ? (
+        <div className="flex items-center gap-2 text-[#8b9bb0] text-sm">
+          <CheckCircle2 size={15} className="text-[#00b8ff]" />
+          <span>Antwort gezählt.</span>
+        </div>
+      ) : geschafft ? (
         <div className="flex items-center gap-2 text-[#4ade80] text-sm">
           <CheckCircle2 size={15} />
           <span>Geschafft. Sie können die Übung jederzeit wiederholen.</span>
@@ -170,12 +210,64 @@ export function Uebung({
               Jetzt noch einmal — mit dem, was Ihnen aufgefallen ist.
             </p>
           )}
+
+          {istEngpass && schritte.length > 0 && (
+            <div className="mb-4 space-y-1.5">
+              {schritte.map((s, i) => {
+                const stunden = Math.round(((s.minuten * s.jeMonat) / 60) * 10) / 10;
+                return (
+                  <label
+                    key={i}
+                    className={`flex items-center gap-3 rounded-lg border px-3 py-2.5 cursor-pointer transition-colors ${
+                      wahl === i
+                        ? "border-[#00b8ff] bg-[rgba(0,184,255,.06)]"
+                        : "border-[#1a2840] hover:border-[#2a3a52]"
+                    }`}
+                  >
+                    <input
+                      type="radio"
+                      name={`schritt-${aufgabeId}`}
+                      checked={wahl === i}
+                      onChange={() => setWahl(i)}
+                      className="accent-[#00b8ff]"
+                    />
+                    <span className="text-[12.5px] text-[#c9d4e4] flex-1 min-w-0">{s.name}</span>
+                    <span className="text-[11px] text-[#5b6b7f] shrink-0">
+                      {s.minuten} min × {s.jeMonat} = {stunden} h
+                      {!s.vonHand && " · läuft automatisch"}
+                    </span>
+                  </label>
+                );
+              })}
+            </div>
+          )}
+
+          {eigenerKontext && eigenerKontext.length > 0 && (
+            <div className="mb-3 rounded-lg border border-[#12203a] bg-[#080c14] px-3 py-2.5">
+              <p className="text-[10px] uppercase tracking-wide text-[#5b6b7f] mb-1.5">
+                Aus Ihrem Blueprint — falls es hilft
+              </p>
+              <ul className="space-y-0.5">
+                {eigenerKontext.map((k, i) => (
+                  <li key={i} className="text-[11.5px] text-[#8b9bb0]">
+                    {k}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           <textarea
             value={text}
             onChange={(e) => setText(e.target.value)}
             rows={5}
             placeholder={
-              zweiteRunde ? "Ihr überarbeiteter Auftrag…" : "Schreiben Sie den Auftrag…"
+              istEngpass
+                ? "Warum dieser Schritt zuerst? Rechnen Sie mit den Zahlen."
+                : zweiteRunde
+                  ? "Ihr überarbeiteter Auftrag…"
+                  : art === "eigener_betrieb"
+                    ? "Ihr Fall und Ihr Auftrag — mit Zahlen, Programmen und Beteiligten…"
+                    : "Schreiben Sie den Auftrag…"
             }
             disabled={laeuft}
             className="w-full bg-[#080c14] border border-[#1a2840] rounded-lg px-4 py-3 text-sm
@@ -190,7 +282,13 @@ export function Uebung({
               hover:bg-[#33c7ff] transition-colors disabled:opacity-60 flex items-center gap-2"
           >
             {laeuft ? <Loader2 size={15} className="animate-spin" /> : <PenLine size={15} />}
-            {laeuft ? "Läuft…" : zweiteRunde ? "Noch einmal" : "Ausprobieren"}
+            {laeuft
+              ? "Läuft…"
+              : zweiteRunde
+                ? "Noch einmal"
+                : istEngpass
+                  ? "Antwort abgeben"
+                  : "Ausprobieren"}
           </button>
         </form>
       )}

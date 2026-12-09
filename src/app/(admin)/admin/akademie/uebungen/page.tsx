@@ -4,7 +4,7 @@ import { ArrowLeft, Target } from "lucide-react";
 
 import { auth } from "@/auth";
 import { db } from "@/lib/db";
-import { ARTEN } from "@/lib/akademie/aufgaben";
+import { ARTEN, leseEngpass } from "@/lib/akademie/aufgaben";
 
 import { legeUebungAn, loescheUebung, speichereUebung } from "./actions";
 
@@ -14,6 +14,15 @@ const feld =
   "w-full bg-[#080c14] border border-[#1a2840] rounded-lg px-3 py-2 text-sm text-[#f0f0f0] placeholder-[#4a5568] focus:border-[#00b8ff] focus:outline-none";
 const knopf =
   "bg-[#00b8ff] text-black font-semibold text-xs rounded-lg px-4 py-2 hover:bg-[#33c7ff] transition-colors";
+
+/** Der gespeicherte Ablauf zurück in die Zeilenform, in der man ihn eingibt. */
+function ablaufText(roh: string): string {
+  const k = leseEngpass(roh);
+  if (!k) return "";
+  return k.schritte
+    .map((s) => `${s.name} | ${s.minuten} | ${s.jeMonat}${s.vonHand ? "" : " | auto"}`)
+    .join("\n");
+}
 
 function kriterienText(roh: string): string {
   try {
@@ -101,6 +110,33 @@ export default async function UebungenVerwaltung() {
               placeholder="Woran gemessen wird — je Zeile ein Kriterium"
             />
 
+            {a.art === "engpass" && (
+              <>
+                <input type="hidden" name="art" value="engpass" />
+                <textarea
+                  name="ablauf"
+                  defaultValue={ablaufText(a.konfig)}
+                  rows={5}
+                  className={`${feld} mb-2 font-mono text-xs`}
+                  placeholder={"Schritt | Minuten | je Monat | hand\nAngebot schreiben | 25 | 40"}
+                />
+                <div className="grid grid-cols-[90px_1fr] gap-2 mb-3">
+                  <input
+                    name="loesung"
+                    defaultValue={(leseEngpass(a.konfig)?.loesung ?? 0) + 1}
+                    className={feld}
+                    placeholder="Lösung"
+                  />
+                  <input
+                    name="hinweis"
+                    defaultValue={leseEngpass(a.konfig)?.hinweis ?? ""}
+                    className={feld}
+                    placeholder="Hinweis für die Rückmeldung, falls daneben"
+                  />
+                </div>
+              </>
+            )}
+
             <div className="flex items-center justify-between gap-4">
               <div className="flex items-center gap-3">
                 <label className="text-[11px] text-[#888]">
@@ -168,6 +204,25 @@ export default async function UebungenVerwaltung() {
           placeholder="Woran gemessen wird — je Zeile ein Kriterium"
           className={`${feld} mb-3`}
         />
+        <p className="text-[11px] text-[#5b6b7f] mb-2">
+          Nur für &bdquo;Wo klemmt&apos;s?&ldquo;: der Ablauf, je Zeile ein Schritt als
+          <code className="text-[#8b9bb0]"> Name | Minuten | je Monat | hand</code>, und welcher
+          Schritt der richtige ist.
+        </p>
+        <textarea
+          name="ablauf"
+          rows={4}
+          placeholder={"Angebot schreiben | 25 | 40\nNachfassen | 10 | 40 | auto"}
+          className={`${feld} mb-2 font-mono text-xs`}
+        />
+        <div className="grid grid-cols-[90px_1fr] gap-2 mb-3">
+          <input name="loesung" defaultValue={1} className={feld} placeholder="Lösung" />
+          <input
+            name="hinweis"
+            className={feld}
+            placeholder="Hinweis für die Rückmeldung, falls daneben"
+          />
+        </div>
         <div className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <label className="text-[11px] text-[#888]">

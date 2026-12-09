@@ -6,6 +6,42 @@ import { auth } from "@/auth";
 import { db } from "@/lib/db";
 import { istArt } from "@/lib/akademie/aufgaben";
 
+/**
+ * Der Ablauf einer „Wo klemmt's?"-Übung, wie man ihn hinschreibt.
+ *
+ * Je Zeile ein Schritt: `Name | Minuten | je Monat | hand`. Das letzte Feld
+ * darf fehlen; dann läuft der Schritt von Hand, was der Normalfall ist.
+ */
+function leseAblauf(roh: string): { name: string; minuten: number; jeMonat: number; vonHand: boolean }[] {
+  return roh
+    .split(/\r?\n/)
+    .map((z) => z.trim())
+    .filter(Boolean)
+    .map((z) => {
+      const teile = z.split("|").map((t) => t.trim());
+      return {
+        name: teile[0] ?? "",
+        minuten: Number(teile[1]) || 0,
+        jeMonat: Number(teile[2]) || 0,
+        vonHand: !/^(auto|automatisch)$/i.test(teile[3] ?? ""),
+      };
+    })
+    .filter((s) => s.name)
+    .slice(0, 12);
+}
+
+function engpassKonfig(formData: FormData): string {
+  const schritte = leseAblauf(String(formData.get("ablauf") ?? ""));
+  // Eins-basiert eingegeben, null-basiert gespeichert: Niemand zählt Schritte
+  // ab null.
+  const loesung = Math.max(1, Number(String(formData.get("loesung") ?? "1")) || 1) - 1;
+  return JSON.stringify({
+    schritte,
+    loesung: Math.min(loesung, Math.max(0, schritte.length - 1)),
+    hinweis: String(formData.get("hinweis") ?? "").trim() || undefined,
+  });
+}
+
 async function nurAdmin(): Promise<string> {
   const session = await auth();
   const user = session?.user as { id?: string; role?: string } | undefined;
@@ -56,6 +92,7 @@ export async function legeUebungAn(formData: FormData) {
       titel,
       auftrag,
       kriterien: JSON.stringify(zeilen(String(formData.get("kriterien") ?? ""))),
+      konfig: art === "engpass" ? engpassKonfig(formData) : "{}",
       xp: Math.max(1, Math.min(200, xp)),
       schwelle: Math.max(1, Math.min(100, schwelle)),
       position: await db.akademieAufgabe.count({ where: { lektionId } }),
@@ -77,6 +114,9 @@ export async function speichereUebung(formData: FormData) {
       titel: String(formData.get("titel") ?? "").trim() || undefined,
       auftrag: String(formData.get("auftrag") ?? "").trim() || undefined,
       kriterien: JSON.stringify(zeilen(String(formData.get("kriterien") ?? ""))),
+      ...(String(formData.get("art") ?? "") === "engpass"
+        ? { konfig: engpassKonfig(formData) }
+        : {}),
       ...(Number.isFinite(xp) && xp > 0 ? { xp: Math.min(200, Math.round(xp)) } : {}),
       ...(Number.isFinite(schwelle) && schwelle > 0
         ? { schwelle: Math.min(100, Math.round(schwelle)) }

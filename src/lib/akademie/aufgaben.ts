@@ -22,6 +22,33 @@ export const ARTEN = [
       "Aufgabe stellen, Prompt schreiben lassen, Ergebnis zeigen, verbessern lassen.",
     runden: 2,
   },
+  {
+    schluessel: "engpass",
+    name: "Wo klemmt's?",
+    /**
+     * Ein Ablauf mit Zeiten, und die Frage: Welchen Schritt zuerst?
+     *
+     * Die Antwort steckt in den Zahlen, ist also nachprüfbar — und das
+     * Urteil darüber, ob jemand sie gefunden hat, braucht kein Modell. Das
+     * Modell liest nur die Begründung, und die ist das Eigentliche: Wer den
+     * richtigen Schritt aus dem Bauch trifft, hat nichts gelernt.
+     */
+    beschreibung: "Einen Ablauf mit Zeiten vorlegen und nach dem Engpass fragen.",
+    runden: 1,
+  },
+  {
+    schluessel: "eigener_betrieb",
+    name: "Am eigenen Betrieb",
+    /**
+     * Dieselbe Übung, aber auf seinen Zahlen.
+     *
+     * Was dabei entsteht, kann er am Montag benutzen — und genau deshalb
+     * gibt niemand den Zugang weiter: Wer teilt, teilt seine eigenen
+     * Betriebsinterna mit.
+     */
+    beschreibung: "Den Stoff auf den eigenen Betrieb anwenden; das Ergebnis bleibt brauchbar.",
+    runden: 2,
+  },
 ] as const;
 
 export type Aufgabenart = (typeof ARTEN)[number]["schluessel"];
@@ -184,4 +211,118 @@ export function leseRueckmeldung(roh: unknown): Rueckmeldung | null {
     luecken,
     naechsterSchritt: schritt,
   };
+}
+
+
+// ——— Eingaben ———
+
+/**
+ * Was der Lernende geschickt hat.
+ *
+ * Abgelegt wird JSON, damit auch Übungen mit mehreren Feldern hineinpassen.
+ * Ältere Zeilen enthalten blanken Text — der wird gelesen, als stünde er im
+ * Feld `text`, statt einen Versuch verschwinden zu lassen.
+ */
+export type Eingabe = {
+  text: string;
+  /** Bei "engpass": der gewählte Schritt. */
+  wahl?: number;
+};
+
+export function leseEingabe(roh: string): Eingabe {
+  try {
+    const gelesen: unknown = JSON.parse(roh);
+    if (gelesen && typeof gelesen === "object") {
+      const q = gelesen as Record<string, unknown>;
+      return {
+        text: typeof q.text === "string" ? q.text : "",
+        wahl: typeof q.wahl === "number" ? q.wahl : undefined,
+      };
+    }
+  } catch {
+    // Kein JSON: dann ist es der blanke Text von früher.
+  }
+  return { text: roh };
+}
+
+// ——— „Wo klemmt's?" ———
+
+export type Ablaufschritt = {
+  name: string;
+  /** Minuten je Vorgang. */
+  minuten: number;
+  /** Wie oft im Monat. */
+  jeMonat: number;
+  /** Läuft der Schritt heute von Hand? */
+  vonHand: boolean;
+};
+
+export type EngpassKonfig = {
+  schritte: Ablaufschritt[];
+  /** Welcher Schritt der richtige ist — Index in `schritte`. */
+  loesung: number;
+  /** Warum, für die Rückmeldung. Der Lernende sieht es erst danach. */
+  hinweis?: string;
+};
+
+export function leseEngpass(roh: string): EngpassKonfig | null {
+  try {
+    const q = JSON.parse(roh) as Record<string, unknown>;
+    const schritte = Array.isArray(q.schritte)
+      ? q.schritte
+          .filter((s): s is Record<string, unknown> => !!s && typeof s === "object")
+          .map((s) => ({
+            name: typeof s.name === "string" ? s.name : "",
+            minuten: typeof s.minuten === "number" ? s.minuten : 0,
+            jeMonat: typeof s.jeMonat === "number" ? s.jeMonat : 0,
+            vonHand: s.vonHand !== false,
+          }))
+          .filter((s) => s.name)
+      : [];
+    if (schritte.length < 2) return null;
+    const loesung = typeof q.loesung === "number" ? q.loesung : -1;
+    if (loesung < 0 || loesung >= schritte.length) return null;
+    return { schritte, loesung, hinweis: typeof q.hinweis === "string" ? q.hinweis : undefined };
+  } catch {
+    return null;
+  }
+}
+
+/** Was ein Schritt den Betrieb im Monat kostet, in Minuten. */
+export function aufwandJeSchritt(konfig: EngpassKonfig): number[] {
+  return konfig.schritte.map((s) => Math.max(0, s.minuten) * Math.max(0, s.jeMonat));
+}
+
+/**
+ * Welcher Schritt nach den Zahlen der dickste ist.
+ *
+ * Nur Schritte, die heute von Hand laufen: Was schon automatisch läuft, ist
+ * kein Engpass, auch wenn viel Zeit darauf entfällt.
+ */
+export function dickstesEnde(konfig: EngpassKonfig): number {
+  const aufwand = aufwandJeSchritt(konfig);
+  let beste = -1;
+  let bester = -1;
+  konfig.schritte.forEach((s, i) => {
+    if (!s.vonHand) return;
+    if (aufwand[i] > beste) {
+      beste = aufwand[i];
+      bester = i;
+    }
+  });
+  return bester;
+}
+
+/** Wie viel die richtige Wahl allein zählt. */
+export const PUNKTE_WAHL = 60;
+
+/**
+ * Die Punkte einer Engpass-Übung.
+ *
+ * Die Wahl zählt mehr als die Begründung, aber nicht alles: Wer richtig rät
+ * und nichts erklären kann, kommt über die Schwelle von 70 nicht hinaus.
+ */
+export function engpassPunkte(richtig: boolean, begruendung: number): number {
+  const anteil = Math.max(0, Math.min(PUNKTE_MAX, begruendung));
+  return Math.round((richtig ? PUNKTE_WAHL : 0) + ((PUNKTE_MAX - PUNKTE_WAHL) / PUNKTE_MAX) * anteil);
 }
