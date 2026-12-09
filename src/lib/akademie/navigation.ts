@@ -34,7 +34,10 @@ export async function navigationFuer(userId: string): Promise<Navgruppe[]> {
 
   const an = (s: Parameters<typeof istAktiv>[0]) => istAktiv(s, aus);
   const produktIds = kreis.produktIds;
-  const bestand = await anzahlJeArt(kreis);
+  const [bestand, kompetenzen] = await Promise.all([
+    anzahlJeArt(kreis),
+    db.akademieKompetenz.count({ where: { produktId: { in: produktIds }, aufgaben: { some: { aktiv: true } } } }),
+  ]);
   const gibt = (art: string) => (bestand[art] ?? 0) > 0;
 
   const pruefungen = an("abschlusspruefung")
@@ -55,6 +58,7 @@ export async function navigationFuer(userId: string): Promise<Navgruppe[]> {
 
   const lernen: Navpunkt[] = [
     { href: "/akademie", label: "Dashboard", symbol: "dashboard", genau: true },
+    { href: "/akademie/lernpfad", label: "Mein Lernpfad", symbol: "pfad" },
   ];
   if (an("uebungen") && an("skilltree")) {
     lernen.push({ href: "/akademie/koennen", label: "Können", symbol: "baum" });
@@ -84,11 +88,16 @@ export async function navigationFuer(userId: string): Promise<Navgruppe[]> {
     entdecken.push({ href: "/akademie/vorteile", label: "Member Benefits", symbol: "vorteile" });
   }
 
-  const persoenlich: Navpunkt[] = [
+  const persoenlich: Navpunkt[] = [];
+  // Ein Profil gibt es nur, wo ein Kurs Kompetenzen hat — sonst stünde dort nichts.
+  if (an("uebungen") && an("skilltree") && kompetenzen > 0) {
+    persoenlich.push({ href: "/akademie/profil", label: "Mein Kompetenzprofil", symbol: "profil" });
+  }
+  persoenlich.push(
     { href: "/akademie/notizen", label: "Meine Notizen", symbol: "notizen" },
     { href: "/akademie/gemerkt", label: "Gespeicherte Inhalte", symbol: "gemerkt" },
-    { href: "/akademie/geraete", label: "Meine Geräte", symbol: "geraet" },
-  ];
+    { href: "/akademie/geraete", label: "Meine Geräte", symbol: "geraet" }
+  );
   if (sitze > 0 && an("team_sitze")) {
     persoenlich.push({ href: "/akademie/sitze", label: "Sitze", symbol: "sitze" });
   }

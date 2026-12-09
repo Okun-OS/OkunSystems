@@ -26,6 +26,7 @@ import {
   NotebookPen,
   NotebookText,
   Repeat,
+  Route,
   Search,
   Settings,
   Users,
@@ -40,6 +41,7 @@ import type { Navgruppe } from "@/lib/akademie/navigation";
 const SYMBOLE: Record<string, LucideIcon> = {
   dashboard: LayoutDashboard,
   baum: GitBranch,
+  pfad: Route,
   spiele: Gamepad2,
   zeugnis: Award,
   arbeitsbuch: NotebookText,

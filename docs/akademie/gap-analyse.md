@@ -40,8 +40,8 @@ noch ein Mailversand liegt).
 | 11 | Workflow Library | **vorhanden** (Block C) | Abläufe mit Schritten und Prompts je Schritt. |
 | 12 | Ausfüllbare Arbeitsbücher mit PDF-Export | **vorhanden** (Block F) | Als Eintragsart der Bibliothek: Abschnitte und Fragen in der Verwaltung, fünf Antwortformen, speichert von selbst, PDF mit Namen und Seitenzahl. |
 | 13 | KI-Portfolio, Projektverwaltung | **vorhanden** (Block F) | Projekte in drei Teilen, privat bis zur Einreichung; Bewertung durch einen Menschen in der Verwaltung; Portfolio als PDF. Keine Benachrichtigung per Mail — der Stand steht im Portal. |
-| 14 | AI Skill Profile | fehlt | |
-| 15 | Personalisierte Lernpfade | fehlt | |
+| 14 | AI Skill Profile | **vorhanden** (Block G) | Selbsteinschätzung je Kompetenz, beliebig oft wiederholbar; die erste bleibt als „vorher“ stehen. Daneben, was in Übungen nachgewiesen ist. Nur für die Person selbst sichtbar. |
+| 15 | Personalisierte Lernpfade | **vorhanden** (Block G) | Gerechnet, nicht von einer KI: aus Baum, Einstufung, gesehenen Lektionen und verfügbarer Zeit je Woche. Eine Empfehlung, keine Sperre. „Ihr nächster Schritt“ auf dem Dashboard. |
 | 16 | AI Tutor mit Kurswissen und Videostellen | fehlt | Nur ein Schalter ohne Funktion. |
 | 17 | AI Playground | fehlt | |
 | 18 | KI-Lexikon, AI Update Center | **vorhanden** (Block C) | Lexikon mit Querverweisen; Updates von Hand gepflegt, mit „neu seit dem letzten Besuch". Kein automatischer Nachrichteneinzug. |

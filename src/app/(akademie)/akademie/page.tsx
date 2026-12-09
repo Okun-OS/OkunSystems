@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { CheckCircle2, Clock, Laptop, Lock, Play, ShieldCheck } from "lucide-react";
+import { ArrowRight, CheckCircle2, Clock, Laptop, Lock, Play, ShieldCheck } from "lucide-react";
 
 import { db } from "@/lib/db";
+import { kursprofile } from "@/lib/akademie/profil-dienst";
 import { SLOTS } from "@/lib/akademie/zugang";
 
 import { registriereGeraet } from "./aktionen";
@@ -57,13 +58,16 @@ export default async function AkademieStart() {
     );
   }
 
-  const [bereiche, fortschritt] = await Promise.all([
+  const [bereiche, fortschritt, profile] = await Promise.all([
     meinLernstoff(stand.berechtigungen),
     db.lessonProgress.findMany({
       where: { userId: stand.userId },
       select: { lessonId: true, status: true, progressPct: true },
     }),
+    kursprofile(stand.userId),
   ]);
+  // Der nächste Schritt aus dem Lernpfad — des ersten Kurses, in dem noch etwas aussteht.
+  const naechster = profile.find((p) => p.schritte.length > 0)?.schritte[0] ?? null;
   const standJeLektion = new Map(fortschritt.map((f) => [f.lessonId, f]));
 
   const alleLektionen = bereiche.flatMap((b) => b.chapters.flatMap((k) => k.lessons));
@@ -89,6 +93,24 @@ export default async function AkademieStart() {
           />
         </div>
       </div>
+
+      {naechster && (
+        <Link
+          href={naechster.href}
+          className="group mb-10 flex items-center gap-4 rounded-xl border border-[#00b8ff]/35 bg-[#0c1520] p-5 transition-colors hover:border-[#00b8ff]/70"
+        >
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#00b8ff]/40 text-[#00b8ff]">
+            <ArrowRight size={18} className="transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block font-mono text-[9px] uppercase tracking-[0.22em] text-[#5b6b7f]">Ihr nächster Schritt</span>
+            <span className="block truncate text-[15px] font-semibold text-[#f0f0f0]">{naechster.titel}</span>
+            <span className="block truncate text-[12px] text-[#8a9bb0]">
+              {naechster.art === "lektion" ? "Lektion" : "Übung"} · ca. {naechster.minuten} min · {naechster.grund}
+            </span>
+          </span>
+        </Link>
+      )}
 
       {bereiche.length === 0 && (
         <div className={karte}>

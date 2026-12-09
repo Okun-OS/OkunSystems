@@ -60,6 +60,7 @@ model User {
   akademieEigenePrompts AkademieEigenerPrompt[]
   akademieArbeitsbuecher AkademieArbeitsbuchStand[]
   akademieProjekte      AkademieProjekt[]
+  akademieEinstufungen  AkademieEinstufung[]
   akademieAbrufe        AkademieAbruf[]
   akademieEinstellung   AkademieEinstellung?
   akademiePruefungslaeufe AkademiePruefungslauf[]
@@ -3132,4 +3133,23 @@ model AkademieProjekt {
 
   @@index([userId, updatedAt])
   @@index([status, eingereichtAm])
+}
+
+/// Eine Selbsteinschaetzung.
+///
+/// Jede Einstufung bleibt stehen; eine neue ersetzt die alte nicht. So laesst
+/// sich zeigen, wie jemand sich am Anfang gesehen hat und wie jetzt — das
+/// ist der Vergleich, um den es geht.
+model AkademieEinstufung {
+  id        String @id @default(cuid())
+  userId    String
+  user      User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  produktId String
+
+  /// Rolle, Ziel, Zeit je Woche und die Einschaetzung je Kompetenz — JSON.
+  antworten String
+
+  createdAt DateTime @default(now())
+
+  @@index([userId, produktId, createdAt])
 }

@@ -55,6 +55,7 @@ import { abschnitteAus, arbeitsbuchHtml, bereinigeAntworten, fortschritt as buch
 import { MINDESTENS, bereinige as bereinigeProjekt, darfBearbeiten, darfLoeschen, fehltZumEinreichen, portfolioHtml } from "../src/lib/akademie/projekte";
 import { baumstand, ebenen, gueltigeKanten, leseVoraussetzungen, ordneAn, schliesstKreis, type Knoten } from "../src/lib/akademie/kompetenzbaum";
 import { HOECHSTENS_AUF_EINMAL, anstehend, auszeichnungen, errungenschaften, leseGefeiert, type Lage } from "../src/lib/akademie/errungenschaften";
+import { alsAnteil, bereinigeEinstufung, inWochen, lernpfad, profil as kompetenzprofil } from "../src/lib/akademie/profil";
 import {
   SPIELE,
   geheWeg,
@@ -3052,6 +3053,95 @@ test("im Portfolio steht der Vermerk nur bei angenommenen Projekten", () => {
   assert.equal(html.split("angesehen und angenommen").length - 1, 1);
   assert.ok(html.includes("Projekt &lt;1&gt;") && html.includes("A<br>B"));
   assert.ok(html.includes("2 Projekte"));
+});
+
+
+// ——— Academy: Kompetenzprofil und Lernpfad ———
+
+test("eine Einstufung behält nur, was es gibt", () => {
+  const e = bereinigeEinstufung({ rolle: "kaiser", ziel: "zeit", zeit: "45", kompetenzen: { a: "4", b: 9, c: "2", fremd: 3 } }, ["a", "b", "c"]);
+  assert.deepEqual(e, { rolle: "", ziel: "zeit", zeit: 60, kompetenzen: { a: 4, c: 2 } });
+  assert.deepEqual(bereinigeEinstufung(null, ["a"]), { rolle: "", ziel: "", zeit: 60, kompetenzen: {} });
+  assert.deepEqual([alsAnteil(1), alsAnteil(3), alsAnteil(5)], [0, 50, 100]);
+});
+
+test("das Profil nennt nur überschätzt, wer es versucht hat", () => {
+  const stand = baumstand(BAUM, new Set(["a1"]));
+  const erste = { rolle: "", ziel: "", zeit: 60, kompetenzen: { a: 1, b: 5, c: 5, d: 3 } };
+  // a: bestanden, aber mit 1 eingeschätzt. b: hoch eingeschätzt, nie versucht. c: hoch eingeschätzt, versucht, nichts bestanden.
+  const zeilen = kompetenzprofil(BAUM, stand, erste, erste, new Set(["a1", "c1"]));
+  const nach = new Map(zeilen.map((z) => [z.id, z]));
+  assert.equal(nach.get("a")?.lesart, "unterschaetzt");
+  assert.equal(nach.get("b")?.lesart, "offen");
+  assert.equal(nach.get("c")?.lesart, "ueberschaetzt");
+  // Ohne Einschätzung gibt es nichts zu vergleichen.
+  assert.equal(nach.get("e")?.lesart, "offen");
+  assert.deepEqual([nach.get("a")?.nachgewiesen, nach.get("c")?.nachgewiesen], [100, 0]);
+  // Bei nur einer Einstufung gibt es kein „zuletzt".
+  assert.equal(nach.get("a")?.jetzt, null);
+  const spaeter = { ...erste, kompetenzen: { a: 4 } };
+  assert.equal(kompetenzprofil(BAUM, stand, erste, spaeter, new Set(["a1"]))[0].jetzt, 4);
+  assert.equal(kompetenzprofil(BAUM, stand, erste, spaeter, new Set(["a1"]))[0].lesart, "bestaetigt");
+});
+
+const PFAD_LEKTIONEN = [
+  { id: "l1", titel: "Lektion 1", minuten: 10, abgeschlossen: true },
+  { id: "l2", titel: "Lektion 2", minuten: null, abgeschlossen: false },
+  { id: "l3", titel: "Lektion 3", minuten: 20, abgeschlossen: false },
+];
+const PFAD_AUFGABEN = [
+  { id: "a1", titel: "Übung A", lektionId: "l1", kompetenzId: "a", bestanden: false, erreichbar: true },
+  { id: "b1", titel: "Übung B", lektionId: "l2", kompetenzId: "b", bestanden: false, erreichbar: true },
+  { id: "c1", titel: "Übung C1", lektionId: "l2", kompetenzId: "c", bestanden: false, erreichbar: true },
+  { id: "c2", titel: "Übung C2", lektionId: null, kompetenzId: "c", bestanden: false, erreichbar: true },
+  { id: "d1", titel: "Prüfungsspiel", lektionId: "l3", kompetenzId: "d", bestanden: false, erreichbar: false },
+  { id: "frei", titel: "Ohne Kompetenz", lektionId: null, kompetenzId: null, bestanden: false, erreichbar: true },
+];
+
+test("der Lernpfad beginnt, wo sich jemand am wenigsten sicher fühlt", () => {
+  const stand = baumstand(BAUM, new Set());
+  const ohne = lernpfad({ knoten: BAUM, stand, einschaetzung: {}, lektionen: PFAD_LEKTIONEN, aufgaben: PFAD_AUFGABEN });
+  // Ohne Einstufung: die Reihenfolge des Baums — a vor b.
+  assert.equal(ohne[0].id, "a1");
+  const mit = lernpfad({ knoten: BAUM, stand, einschaetzung: { a: 5, b: 1 }, lektionen: PFAD_LEKTIONEN, aufgaben: PFAD_AUFGABEN });
+  // b ist offen und am niedrigsten eingeschätzt; vor seiner Übung steht die ungesehene Lektion.
+  assert.deepEqual(mit.slice(0, 2).map((s) => `${s.art}:${s.id}`), ["lektion:l2", "uebung:b1"]);
+  assert.ok(mit[1].grund.includes("am wenigsten sicher"));
+  // Keine Lektion und keine Übung steht doppelt im Pfad.
+  assert.equal(new Set(mit.map((s) => `${s.art}:${s.id}`)).size, mit.length);
+  // Was außerhalb der Prüfung nicht zu haben ist, steht nicht drin; seine Lektion schon.
+  assert.ok(!mit.some((s) => s.id === "d1") && mit.some((s) => s.id === "l3"));
+  // Eine abgeschlossene Lektion kommt nicht wieder vor.
+  assert.ok(!mit.some((s) => s.id === "l1"));
+  // Was an keiner Kompetenz hängt, kommt zuletzt.
+  assert.equal(mit[mit.length - 1].id, "frei");
+  // Freie Challenges führen auf ihre eigene Seite.
+  assert.equal(mit.find((s) => s.id === "c2")?.href, "/akademie/challenges/c2");
+});
+
+test("was angefangen ist, kommt vor dem, was offen ist — und Wartendes zuletzt", () => {
+  const stand = baumstand(BAUM, new Set(["c1"]));
+  const pfad = lernpfad({ knoten: BAUM, stand, einschaetzung: {}, lektionen: PFAD_LEKTIONEN, aufgaben: PFAD_AUFGABEN.map((a) => (a.id === "c1" ? { ...a, bestanden: true } : a)) });
+  assert.equal(pfad[0].id, "c2");
+  assert.ok(pfad[0].grund.includes("zu Ende"));
+  // Wer alles bestanden und gesehen hat, hat keinen Pfad mehr.
+  const fertig = lernpfad({
+    knoten: BAUM,
+    stand: baumstand(BAUM, new Set(["a1", "b1", "c1", "c2", "d1", "e1"])),
+    einschaetzung: {},
+    lektionen: PFAD_LEKTIONEN.map((l) => ({ ...l, abgeschlossen: true })),
+    aufgaben: PFAD_AUFGABEN.map((a) => ({ ...a, bestanden: true })),
+  });
+  assert.deepEqual(fertig, []);
+});
+
+test("der Pfad verteilt sich auf Wochen nach der angegebenen Zeit", () => {
+  const s = (id: string, minuten: number) => ({ art: "uebung" as const, id, titel: id, href: "", minuten, grund: "" });
+  const wochen = inWochen([s("a", 20), s("b", 20), s("c", 30), s("d", 90), s("e", 10)], 60);
+  assert.deepEqual(wochen.map((w) => w.map((x) => x.id)), [["a", "b"], ["c"], ["d"], ["e"]]);
+  // Ein Schritt, der allein zu lang ist, bekommt trotzdem seine Woche.
+  assert.equal(wochen[2].length, 1);
+  assert.deepEqual(inWochen([], 60), []);
 });
 
 console.log(`\n${passed} Tests bestanden.\n`);
