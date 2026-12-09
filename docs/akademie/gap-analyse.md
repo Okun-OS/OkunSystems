@@ -27,24 +27,24 @@ noch ein Mailversand liegt).
 
 | # | Bereich | Stand | Was fehlt |
 |---|---|---|---|
-| 1 | Videoplayer: Kapitel, Zeitmarken, Untertitel, Transkript, Vorschau, Tempo | teilweise | Alles außer Abspielen und Wiedereinstieg. Tempo nur über das Browsermenü. |
-| 2 | Video-, PDF-, Text- und interaktive Lektionen | teilweise | Die Lektionsseite kennt nur Video. PDF und Text werden nicht dargestellt. |
-| 3 | Folien, Arbeitsblätter, Downloads, Links, Prompts je Lektion | fehlt | Kein Datenmodell, keine Verwaltung. |
-| 4 | Notizen mit Zeitmarken, Lesezeichen, Favoriten | fehlt | |
-| 5 | Prompt Library | fehlt | |
-| 6 | Prompt Studio | fehlt | |
+| 1 | Videoplayer: Kapitel, Zeitmarken, Untertitel, Transkript, Vorschau, Tempo | **vorhanden** (Block B) | Eigener Player. Untertitel und Transkript kommen aus einer hochgeladenen VTT-/SRT-Datei — eine automatische Verschriftlichung gibt es nicht. |
+| 2 | Video-, PDF-, Text- und interaktive Lektionen | **vorhanden** (Block B) | Video, PDF und Text. Interaktiv sind die Übungen unter der Lektion. PDF-Auslieferung lokal nicht geprüft (kein Speicherzugang). |
+| 3 | Folien, Arbeitsblätter, Downloads, Links, Prompts je Lektion | **vorhanden** (Block B, C) | Materialien je Lektion; dazu Einträge der Bibliothek, die einer Lektion zugeordnet sind. |
+| 4 | Notizen mit Zeitmarken, Lesezeichen, Favoriten | **vorhanden** (Block B, C) | Notizen an der Videostelle, gemerkte Lektionen, Stellen und Bibliothekseinträge. |
+| 5 | Prompt Library | **vorhanden** (Block C) | Suche, Kategorien, Merken, Platzhalter ausfüllen, eigene Prompts mit Ständen. |
+| 6 | Prompt Studio | **vorhanden** (Block C) | Rahmen mit frei festlegbaren Feldern; baut den Prompt ohne KI-Aufruf. |
 | 7 | Grafischer Kompetenzbaum | teilweise | Es gibt eine Liste („Können"). Kein Baum, keine Voraussetzungen. |
 | 8 | Challenge Engine mit verschiedenen Lernspielen | teilweise | Die Engine trägt mehrere Arten; es gibt drei, alle textbasiert. Keine Spielmechanik mit Ziehen, Zuordnen, Entscheiden. |
 | 9 | Animationen (Modulabschluss, Level, XP, Auszeichnungen, Zeugnis) | fehlt | |
-| 10 | AI Tool Directory | fehlt | |
-| 11 | Workflow Library | fehlt | |
+| 10 | AI Tool Directory | **vorhanden** (Block C) | Finder nach Zweck, Vergleich von bis zu drei, Partnerangebote als Werbung gekennzeichnet. Inhalte: nur Testeinträge. |
+| 11 | Workflow Library | **vorhanden** (Block C) | Abläufe mit Schritten und Prompts je Schritt. |
 | 12 | Ausfüllbare Arbeitsbücher mit PDF-Export | fehlt | PDF-Erzeugung als Baustein vorhanden. |
 | 13 | KI-Portfolio, Projektverwaltung | fehlt | Nur ein Schalter ohne Funktion. |
 | 14 | AI Skill Profile | fehlt | |
 | 15 | Personalisierte Lernpfade | fehlt | |
 | 16 | AI Tutor mit Kurswissen und Videostellen | fehlt | Nur ein Schalter ohne Funktion. |
 | 17 | AI Playground | fehlt | |
-| 18 | KI-Lexikon, AI Update Center | fehlt | |
+| 18 | KI-Lexikon, AI Update Center | **vorhanden** (Block C) | Lexikon mit Querverweisen; Updates von Hand gepflegt, mit „neu seit dem letzten Besuch". Kein automatischer Nachrichteneinzug. |
 | 19 | Globale Volltextsuche | fehlt | |
 | 20 | Wiederholung, Lernerinnerungen | fehlt | |
 | 21 | Sicherheit, Lizenz, Kopierschutz | teilweise | siehe unten |

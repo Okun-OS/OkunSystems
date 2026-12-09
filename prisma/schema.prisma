@@ -57,6 +57,8 @@ model User {
   akademieKiNutzung     AkademieKiNutzung[]
   akademieNotizen       AkademieNotiz[]
   akademieMerker        AkademieMerker[]
+  akademieEigenePrompts AkademieEigenerPrompt[]
+  akademieAbrufe        AkademieAbruf[]
   akademieEinstellung   AkademieEinstellung?
   akademiePruefungslaeufe AkademiePruefungslauf[]
   akademieZertifikate   AkademieZertifikat[]
@@ -876,6 +878,7 @@ model LearningLesson {
   akademieZusatz      AkademieLektionZusatz?
   akademieMaterial    AkademieMaterial[]
   akademieNotizen     AkademieNotiz[]
+  akademieEintraege   AkademieEintrag[]
 }
 
 model LearningTag {
@@ -2841,6 +2844,8 @@ model AkademieEinstellung {
   animationen  Boolean @default(true)
   /// Erinnerung per Mail, wenn laenger nichts gelernt wurde. Nur auf Wunsch.
   erinnerungen Boolean @default(false)
+  /// Wann die Neuigkeiten zuletzt angesehen wurden — fuer „neu seit".
+  neuigkeitenGesehenAm DateTime?
 
   updatedAt DateTime @updatedAt
 }
@@ -2935,4 +2940,104 @@ model AkademieMerker {
 
   @@index([userId, art])
   @@index([userId, zielId])
+}
+
+/// Ein Eintrag der Bibliothek.
+///
+/// Prompts, Prompt-Rahmen, Werkzeuge, Ablaeufe, Begriffe, Neuigkeiten und
+/// Mitgliedervorteile sind dieselbe Sache in verschiedenen Formen: etwas mit
+/// Titel, Kategorie und Schlagworten, das man sucht, filtert, sich merkt.
+/// Darum eine Tabelle — die Suche, die Merker und die Verwaltung gibt es
+/// dann einmal und nicht siebenmal. Was eine Art darueber hinaus braucht,
+/// steht in `daten`; welche Felder das sind, legt der Code je Art fest.
+model AkademieEintrag {
+  id  String @id @default(cuid())
+  /// prompt | rahmen | werkzeug | ablauf | begriff | neuigkeit | vorteil
+  art String
+
+  titel     String
+  /// Ein Satz fuer die Liste.
+  kurz      String?
+  kategorie String?
+  /// Schlagworte, durch Komma getrennt.
+  tags      String  @default("")
+  /// Laengerer Text in derselben Schreibweise wie Textlektionen.
+  inhalt    String?
+  /// Was die Art zusaetzlich braucht, als JSON.
+  daten     String  @default("{}")
+
+  /// Bei Neuigkeiten: wann es geschah. Sonst leer.
+  datum DateTime?
+
+  sichtbar Boolean @default(false)
+  /// Zum Ausprobieren angelegt. Sehen nur Konten mit einem Testprodukt.
+  istTest  Boolean @default(false)
+  position Int     @default(0)
+
+  /// Nur fuer Kaeufer dieses Produkts. Null heisst: fuer alle Mitglieder.
+  produktId String?
+  /// Gehoert zu dieser Lektion und erscheint darunter.
+  lektionId String?
+  lektion   LearningLesson? @relation(fields: [lektionId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  abrufe AkademieAbruf[]
+
+  @@index([art, sichtbar, position])
+  @@index([lektionId])
+}
+
+/// Wer welchen Eintrag geoeffnet hat.
+///
+/// Zwei Zwecke: Die Verwaltung sieht, was gebraucht wird. Und wer an einem
+/// Tag die halbe Bibliothek oeffnet, liest nicht, sondern raeumt aus — das
+/// laesst sich nur bremsen, wenn es gezaehlt wird.
+model AkademieAbruf {
+  id        String          @id @default(cuid())
+  userId    String
+  user      User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  eintragId String
+  eintrag   AkademieEintrag @relation(fields: [eintragId], references: [id], onDelete: Cascade)
+  createdAt DateTime        @default(now())
+
+  @@index([userId, createdAt])
+  @@index([eintragId, createdAt])
+}
+
+/// Ein Prompt, den jemand selbst geschrieben oder fuer sich angepasst hat.
+model AkademieEigenerPrompt {
+  id     String @id @default(cuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  titel     String
+  kategorie String?
+  /// Aus welchem Eintrag der Bibliothek er entstanden ist, falls aus einem.
+  vorlageId String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  versionen AkademiePromptVersion[]
+
+  @@index([userId, updatedAt])
+}
+
+/// Ein Stand eines eigenen Prompts.
+///
+/// Gespeichert wird nie ueber den alten Stand hinweg: Wer einen Prompt
+/// verschlimmbessert hat, will zurueck koennen.
+model AkademiePromptVersion {
+  id        String                @id @default(cuid())
+  promptId  String
+  prompt    AkademieEigenerPrompt @relation(fields: [promptId], references: [id], onDelete: Cascade)
+  nummer    Int
+  text      String
+  /// Was sich geaendert hat — freiwillig.
+  notiz     String?
+  createdAt DateTime              @default(now())
+
+  @@unique([promptId, nummer])
 }

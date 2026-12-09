@@ -19,6 +19,7 @@ export const FREIGABEN = [
   { schluessel: "oeffentlicher_verkauf", label: "Produkte öffentlich kaufbar", gruppe: "Verkauf", standard: true },
   { schluessel: "kasse", label: "Kasse (Stripe)", gruppe: "Verkauf", standard: true },
   { schluessel: "team_sitze", label: "Zusätzliche Sitze für Teams", gruppe: "Verkauf", standard: true },
+  { schluessel: "partnerangebote", label: "Partnerangebote und Mitgliedervorteile (als Werbung gekennzeichnet)", gruppe: "Verkauf", standard: true },
   // Lernen
   { schluessel: "uebungen", label: "Übungen und Challenges", gruppe: "Lernen", standard: true },
   { schluessel: "musterloesungen", label: "Musterlösung nach dem Bestehen zeigen", gruppe: "Lernen", standard: true },

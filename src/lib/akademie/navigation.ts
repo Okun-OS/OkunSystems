@@ -1,6 +1,7 @@
 import { db } from "@/lib/db";
 
-import { abgeschaltete, meineBerechtigungen } from "./zugriff";
+import { anzahlJeArt, sichtkreis } from "./bibliothek-dienst";
+import { abgeschaltete } from "./zugriff";
 import { istAktiv } from "./freigaben";
 
 /**
@@ -24,15 +25,17 @@ export type Navpunkt = {
 export type Navgruppe = { titel: string; punkte: Navpunkt[] };
 
 export async function navigationFuer(userId: string): Promise<Navgruppe[]> {
-  const [aus, rechte, sitze] = await Promise.all([
+  const [aus, kreis, sitze] = await Promise.all([
     abgeschaltete(),
-    meineBerechtigungen(userId),
+    sichtkreis(userId),
     db.akademieKauf.count({ where: { userId, zustand: "bezahlt", sitze: { gt: 1 } } }),
   ]);
-  if (rechte.length === 0) return [];
+  if (!kreis) return [];
 
   const an = (s: Parameters<typeof istAktiv>[0]) => istAktiv(s, aus);
-  const produktIds = rechte.map((r) => r.produktId);
+  const produktIds = kreis.produktIds;
+  const bestand = await anzahlJeArt(kreis);
+  const gibt = (art: string) => (bestand[art] ?? 0) > 0;
 
   const pruefungen = an("abschlusspruefung")
     ? await db.akademiePruefung.count({ where: { aktiv: true, produktId: { in: produktIds } } })
@@ -48,6 +51,20 @@ export async function navigationFuer(userId: string): Promise<Navgruppe[]> {
     lernen.push({ href: "/akademie/pruefung", label: "Prüfung und Zeugnis", symbol: "zeugnis" });
   }
 
+  // Die Prompt Library steht immer da: Eigene Prompts lassen sich auch
+  // anlegen, solange die Bibliothek leer ist.
+  const erstellen: Navpunkt[] = [{ href: "/akademie/prompts", label: "Prompt Library", symbol: "prompts" }];
+  if (gibt("rahmen")) erstellen.push({ href: "/akademie/studio", label: "Prompt Studio", symbol: "studio" });
+  if (gibt("ablauf")) erstellen.push({ href: "/akademie/ablaeufe", label: "Workflow Library", symbol: "workflows" });
+
+  const entdecken: Navpunkt[] = [];
+  if (gibt("werkzeug")) entdecken.push({ href: "/akademie/werkzeuge", label: "AI Tool Directory", symbol: "tools" });
+  if (gibt("begriff")) entdecken.push({ href: "/akademie/lexikon", label: "KI-Lexikon", symbol: "lexikon" });
+  if (gibt("neuigkeit")) entdecken.push({ href: "/akademie/neuigkeiten", label: "AI Updates", symbol: "updates" });
+  if (gibt("vorteil") && an("partnerangebote")) {
+    entdecken.push({ href: "/akademie/vorteile", label: "Member Benefits", symbol: "vorteile" });
+  }
+
   const persoenlich: Navpunkt[] = [
     { href: "/akademie/notizen", label: "Meine Notizen", symbol: "notizen" },
     { href: "/akademie/gemerkt", label: "Gespeicherte Inhalte", symbol: "gemerkt" },
@@ -60,6 +77,8 @@ export async function navigationFuer(userId: string): Promise<Navgruppe[]> {
 
   return [
     { titel: "Lernen", punkte: lernen },
+    { titel: "Erstellen", punkte: erstellen },
+    { titel: "Entdecken", punkte: entdecken },
     { titel: "Persönlich", punkte: persoenlich },
   ].filter((g) => g.punkte.length > 0);
 }

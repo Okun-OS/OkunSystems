@@ -92,10 +92,388 @@ fünf Sätze, mit einem Terminvorschlag in der kommenden Woche.
 Mehr dazu in der [Dokumentation](https://example.com/test).
 `;
 
+// ——— Bibliothek ———
+
+type Testeintrag = {
+  id: string;
+  art: string;
+  titel: string;
+  kurz?: string;
+  kategorie?: string;
+  tags?: string;
+  inhalt?: string;
+  datum?: string;
+  lektionId?: string;
+  daten: Record<string, unknown>;
+};
+
+const EINTRAEGE: Testeintrag[] = [
+  {
+    id: "test-ak-eintrag-prompt-1",
+    art: "prompt",
+    titel: "[TEST] Kundenanfrage beantworten",
+    kurz: "Eine freundliche, klare Antwort auf eine Anfrage — mit dem, was als Nächstes passiert.",
+    kategorie: "Kommunikation",
+    tags: "E-Mail, Kunden",
+    lektionId: "test-ak-lek-1-1",
+    daten: {
+      text: `Du bist {{rolle}} in einem Handwerksbetrieb.
+
+Ein Kunde hat geschrieben:
+"""
+{{anfrage}}
+"""
+
+Schreibe eine Antwort per E-Mail. Sie soll:
+- auf jede Frage des Kunden eingehen,
+- sagen, was als Nächstes passiert und bis wann,
+- höchstens {{laenge}} lang sein.
+{{#ton}}
+Ton: {{ton}}.
+{{/ton}}
+{{#nicht}}
+Nicht erwähnen: {{nicht}}.
+{{/nicht}}
+
+Wenn dir eine Angabe fehlt, um eine Frage zu beantworten, erfinde nichts — markiere die Stelle mit [NACHFRAGEN].`,
+      variablen: [
+        { name: "rolle", label: "Als wer antworten Sie?", beispiel: "die Büroleitung", lang: false },
+        { name: "anfrage", label: "Die Anfrage des Kunden", beispiel: "Guten Tag, wir möchten unser Bad renovieren lassen. Wann hätten Sie Zeit, und was kostet das ungefähr?", lang: true },
+        { name: "laenge", label: "Wie lang darf die Antwort sein?", beispiel: "acht Sätze", lang: false },
+        { name: "ton", label: "Ton (freiwillig)", beispiel: "freundlich und verbindlich, ohne Floskeln", lang: false },
+        { name: "nicht", label: "Was soll nicht vorkommen? (freiwillig)", beispiel: "konkrete Preise", lang: false },
+      ],
+      stufe: "einsteiger",
+      modell: "jedes Chat-Modell",
+      ergebnis: "Eine Antwort, die Sie nach einmaligem Durchlesen abschicken könnten: Jede Frage ist beantwortet oder als Nachfrage markiert, und am Ende steht ein nächster Schritt mit Datum.",
+      hinweis: "Fügen Sie keine Angaben ein, die Sie nicht weitergeben dürfen. Namen und Adressen braucht das Modell für diese Aufgabe nicht.",
+    },
+  },
+  {
+    id: "test-ak-eintrag-prompt-2",
+    art: "prompt",
+    titel: "[TEST] Besprechung zusammenfassen",
+    kurz: "Aus Stichpunkten oder einer Mitschrift werden Beschlüsse, Aufgaben und offene Fragen.",
+    kategorie: "Organisation",
+    tags: "Besprechung, Protokoll",
+    daten: {
+      text: `Fasse die folgende Mitschrift einer Besprechung zusammen.
+
+Mitschrift:
+"""
+{{mitschrift}}
+"""
+
+Gliedere die Zusammenfassung so:
+1. Beschlüsse — was entschieden wurde
+2. Aufgaben — wer was bis wann erledigt, als Tabelle
+3. Offene Fragen — was niemand beantwortet hat
+
+Schreibe nur, was in der Mitschrift steht. Wo ein Name oder ein Termin fehlt, schreibe „offen".`,
+      variablen: [{ name: "mitschrift", label: "Mitschrift oder Stichpunkte", beispiel: "", lang: true }],
+      stufe: "einsteiger",
+      modell: "jedes Chat-Modell",
+      ergebnis: "",
+      hinweis: "Mitschriften enthalten oft Persönliches. Prüfen Sie, ob Sie sie in dieses Werkzeug geben dürfen.",
+    },
+  },
+  {
+    id: "test-ak-eintrag-prompt-3",
+    art: "prompt",
+    titel: "[TEST] Text auf Verständlichkeit prüfen",
+    kurz: "Ein kritischer Leser, der sagt, wo ein Laie aussteigt.",
+    kategorie: "Kommunikation",
+    tags: "Text, Prüfen",
+    daten: {
+      text: `Lies den folgenden Text so, wie ihn jemand liest, der das Fach nicht kennt.
+
+Nenne mir:
+- jede Stelle, an der ein Fachwort unerklärt bleibt,
+- jeden Satz, den man zweimal lesen muss,
+- was nach dem Lesen unklar bleibt.
+
+Schreibe den Text nicht um. Ich will erst die Liste.`,
+      variablen: [],
+      stufe: "fortgeschritten",
+      modell: "",
+      ergebnis: "",
+      hinweis: "",
+    },
+  },
+  {
+    id: "test-ak-eintrag-rahmen-1",
+    art: "rahmen",
+    titel: "[TEST] Sechs Bestandteile",
+    kurz: "Der vollständige Auftrag: Rolle, Zusammenhang, Aufgabe, Format, Zielgruppe, Beispiel.",
+    kategorie: "Grundlagen",
+    inhalt: `Ein Sprachmodell rät, was fehlt. Dieser Rahmen fragt die sechs Dinge ab, die es sonst raten müsste.
+
+- **Rolle** — aus welcher Sicht es antworten soll
+- **Zusammenhang** — was es über die Lage wissen muss
+- **Aufgabe** — was genau entstehen soll
+- **Format** — wie das Ergebnis aussehen soll
+- **Zielgruppe** — für wen es gedacht ist
+- **Beispiel** — woran es sich orientieren kann`,
+    daten: {
+      felder: [
+        { schluessel: "rolle", label: "Rolle", hilfe: "Aus wessen Sicht soll die KI antworten?", art: "zeile", optionen: "", beispiel: "eine erfahrene Bauleiterin", pflicht: true },
+        { schluessel: "kontext", label: "Zusammenhang", hilfe: "Was muss sie über die Lage wissen?", art: "text", optionen: "", beispiel: "Wir sind ein Betrieb mit zwölf Leuten und renovieren Bäder. Der Kunde hat sich über eine Verzögerung beschwert.", pflicht: true },
+        { schluessel: "aufgabe", label: "Aufgabe", hilfe: "Was genau soll entstehen?", art: "text", optionen: "", beispiel: "Entwirf eine Antwort, die die Verzögerung erklärt und einen neuen Termin nennt.", pflicht: true },
+        { schluessel: "format", label: "Format", hilfe: "Wie soll das Ergebnis aussehen?", art: "auswahl", optionen: "Fließtext, Stichpunkte, Tabelle, E-Mail", beispiel: "E-Mail", pflicht: true },
+        { schluessel: "zielgruppe", label: "Zielgruppe", hilfe: "Für wen ist das Ergebnis?", art: "zeile", optionen: "", beispiel: "einen verärgerten Privatkunden", pflicht: false },
+        { schluessel: "beispiel", label: "Beispiel", hilfe: "Ein Muster, an dem sie sich orientieren kann.", art: "text", optionen: "", beispiel: "", pflicht: false },
+      ],
+      vorlage: `Du bist {{rolle}}.
+
+Zusammenhang:
+{{kontext}}
+
+Aufgabe:
+{{aufgabe}}
+
+Format: {{format}}
+{{#zielgruppe}}
+Das Ergebnis ist für {{zielgruppe}}.
+{{/zielgruppe}}
+{{#beispiel}}
+
+Orientiere dich an diesem Beispiel:
+"""
+{{beispiel}}
+"""
+{{/beispiel}}
+
+Wenn dir eine Angabe fehlt, frage nach, bevor du anfängst.`,
+    },
+  },
+  {
+    id: "test-ak-eintrag-rahmen-2",
+    art: "rahmen",
+    titel: "[TEST] Kurzauftrag",
+    kurz: "Für schnelle Aufgaben: was, wie lang, in welchem Ton.",
+    kategorie: "Grundlagen",
+    daten: {
+      felder: [
+        { schluessel: "aufgabe", label: "Was soll entstehen?", hilfe: "", art: "text", optionen: "", beispiel: "Eine Stellenanzeige für eine Auszubildende im Büro", pflicht: true },
+        { schluessel: "laenge", label: "Länge", hilfe: "", art: "auswahl", optionen: "drei Sätze, ein Absatz, eine halbe Seite", beispiel: "ein Absatz", pflicht: true },
+        { schluessel: "ton", label: "Ton", hilfe: "", art: "auswahl", optionen: "sachlich, freundlich, förmlich, locker", beispiel: "freundlich", pflicht: false },
+      ],
+      vorlage: `{{aufgabe}}
+
+Länge: {{laenge}}.
+{{#ton}}
+Ton: {{ton}}.
+{{/ton}}`,
+    },
+  },
+  {
+    id: "test-ak-eintrag-werkzeug-1",
+    art: "werkzeug",
+    titel: "[TEST] Beispiel-Chatassistent",
+    kurz: "Ein erfundener Chatassistent, um das Verzeichnis auszuprobieren.",
+    kategorie: "Chat und Text",
+    tags: "Chat, Schreiben",
+    inhalt: "Dieser Eintrag ist ein Platzhalter. Er beschreibt **kein echtes Produkt** — die Angaben dienen nur dazu, das Verzeichnis, den Finder und den Vergleich auszuprobieren.",
+    daten: {
+      anbieter: "Beispiel GmbH (erfunden)",
+      url: "https://example.com/chat",
+      preis: "freemium",
+      preisHinweis: "Bezahlstufe ab 20 € im Monat (Beispielwert)",
+      einsatz: ["Texte schreiben", "Zusammenfassen", "Ideen sammeln"],
+      staerken: ["Schnell einsetzbar", "Gute Ergebnisse bei Alltagstexten"],
+      schwaechen: ["Ohne Bezahlstufe enge Grenzen", "Keine Anbindung an eigene Unterlagen"],
+      sitz: "USA",
+      euHosting: "unbekannt",
+      avv: "ja",
+      datenschutzHinweis: "Beispielangabe. Bei echten Einträgen steht hier, was zu Speicherung und Training bekannt ist.",
+      empfohlen: true,
+      stand: "12/2026",
+      partnerText: "",
+      partnerUrl: "",
+      partnerCode: "",
+    },
+  },
+  {
+    id: "test-ak-eintrag-werkzeug-2",
+    art: "werkzeug",
+    titel: "[TEST] Beispiel-Mitschrift",
+    kurz: "Ein erfundenes Werkzeug, das Gespräche mitschreibt.",
+    kategorie: "Sprache und Mitschrift",
+    tags: "Transkription, Besprechung",
+    daten: {
+      anbieter: "Muster AG (erfunden)",
+      url: "https://example.com/mitschrift",
+      preis: "bezahlt",
+      preisHinweis: "15 € je Nutzer im Monat (Beispielwert)",
+      einsatz: ["Besprechungen mitschreiben", "Zusammenfassen"],
+      staerken: ["Erkennt Sprecher", "Liefert Aufgabenliste"],
+      schwaechen: ["Dialekt wird schlecht erkannt", "Alle Teilnehmer müssen einwilligen"],
+      sitz: "Deutschland",
+      euHosting: "ja",
+      avv: "ja",
+      datenschutzHinweis: "Beispielangabe. Aufzeichnungen von Gesprächen brauchen die Einwilligung aller Beteiligten.",
+      empfohlen: false,
+      stand: "12/2026",
+      partnerText: "[TEST] Mitglieder erhalten drei Monate zum halben Preis.",
+      partnerUrl: "https://example.com/mitschrift/angebot",
+      partnerCode: "TEST-OKUN",
+    },
+  },
+  {
+    id: "test-ak-eintrag-werkzeug-3",
+    art: "werkzeug",
+    titel: "[TEST] Beispiel-Automatisierer",
+    kurz: "Ein erfundenes Werkzeug, das Programme miteinander verbindet.",
+    kategorie: "Automatisierung",
+    tags: "Abläufe, Schnittstellen",
+    daten: {
+      anbieter: "Vorlage UG (erfunden)",
+      url: "https://example.com/automat",
+      preis: "kostenlos",
+      preisHinweis: "",
+      einsatz: ["Abläufe automatisieren", "Daten übertragen"],
+      staerken: ["Kostenlos zum Einstieg", "Viele fertige Verbindungen"],
+      schwaechen: ["Fehlersuche ist mühsam", "Bei Ausfall steht der Ablauf"],
+      sitz: "Niederlande",
+      euHosting: "ja",
+      avv: "unbekannt",
+      datenschutzHinweis: "",
+      empfohlen: false,
+      stand: "12/2026",
+      partnerText: "",
+      partnerUrl: "",
+      partnerCode: "",
+    },
+  },
+  {
+    id: "test-ak-eintrag-ablauf-1",
+    art: "ablauf",
+    titel: "[TEST] Vom Kundengespräch zum Angebotsentwurf",
+    kurz: "Aus den Notizen eines Gesprächs entsteht ein Angebotsentwurf, den nur noch jemand prüfen muss.",
+    kategorie: "Vertrieb",
+    tags: "Angebot, Kunden",
+    inhalt: "Dieser Ablauf ist ein Platzhalter. Er zeigt, wie ein Ablauf mit Schritten und Prompts aussieht.",
+    lektionId: "test-ak-lek-2-1",
+    daten: {
+      dauer: "ca. 20 Minuten",
+      stufe: "einsteiger",
+      werkzeuge: ["Ein Chat-Modell", "Ihre Gesprächsnotizen", "Ihre Preisliste"],
+      schritte: [
+        {
+          titel: "Notizen ordnen",
+          text: "Geben Sie Ihre Gesprächsnotizen in das Chat-Modell und lassen Sie sie ordnen. Entfernen Sie vorher Namen und Adressen.",
+          prompt: "Ordne die folgenden Gesprächsnotizen in: Wunsch des Kunden, Rahmenbedingungen, offene Fragen.\n\nNotizen:\n\"\"\"\n[Notizen einfügen]\n\"\"\"",
+        },
+        {
+          titel: "Leistungen ableiten",
+          text: "Lassen Sie aus dem Wunsch eine Liste von Leistungen entstehen. Prüfen Sie die Liste, bevor Sie weitergehen — hier entscheidet sich, ob das Angebot stimmt.",
+          prompt: "Leite aus dem Wunsch des Kunden eine Liste von Leistungen ab. Je Leistung eine Zeile. Erfinde keine Preise.",
+        },
+        {
+          titel: "Angebotstext entwerfen",
+          text: "Aus der geprüften Liste entsteht der Text. Preise tragen Sie selbst ein.",
+          prompt: "Schreibe aus dieser Leistungsliste einen Angebotstext in sachlichem Ton. Lasse für jeden Preis eine Lücke: [PREIS].",
+        },
+        {
+          titel: "Gegenlesen",
+          text: "Lesen Sie den Entwurf selbst. Kein Angebot geht ungelesen hinaus.",
+          prompt: "",
+        },
+      ],
+      ergebnis: "Ein Angebotsentwurf, in dem nur noch die Preise fehlen und den Sie nach einmaligem Lesen freigeben könnten.",
+    },
+  },
+  {
+    id: "test-ak-eintrag-begriff-1",
+    art: "begriff",
+    titel: "Prompt [TEST]",
+    kurz: "Der Auftrag, den man einem Sprachmodell gibt.",
+    kategorie: "Grundlagen",
+    inhalt: "Alles, was man eingibt, ist der Prompt: die Frage, die Anweisung, der mitgegebene Text. Wie gut das Ergebnis wird, hängt mehr davon ab als vom Modell.",
+    daten: { beispiel: "„Fasse diesen Text in drei Sätzen für einen Laien zusammen.“", verwandt: ["Kontextfenster [TEST]", "Token [TEST]"] },
+  },
+  {
+    id: "test-ak-eintrag-begriff-2",
+    art: "begriff",
+    titel: "Halluzination [TEST]",
+    kurz: "Eine Antwort, die überzeugend klingt und falsch ist.",
+    kategorie: "Grenzen",
+    inhalt: "Ein Sprachmodell erzeugt wahrscheinlichen Text. Wahrscheinlich ist nicht dasselbe wie wahr — fehlt ihm eine Angabe, schreibt es trotzdem etwas hin.",
+    daten: { beispiel: "Ein Modell nennt ein Gerichtsurteil mit Aktenzeichen, das es nie gegeben hat.", verwandt: ["Prompt [TEST]"] },
+  },
+  {
+    id: "test-ak-eintrag-begriff-3",
+    art: "begriff",
+    titel: "Kontextfenster [TEST]",
+    kurz: "Wie viel Text ein Modell auf einmal im Blick behalten kann.",
+    kategorie: "Grundlagen",
+    daten: { beispiel: "Ist ein Vertrag länger als das Fenster, sieht das Modell den Anfang nicht mehr, wenn es am Ende ankommt.", verwandt: ["Token [TEST]"] },
+  },
+  {
+    id: "test-ak-eintrag-begriff-4",
+    art: "begriff",
+    titel: "Token [TEST]",
+    kurz: "Die Einheit, in der ein Modell Text zählt — etwa ein Wortteil.",
+    kategorie: "Grundlagen",
+    daten: { beispiel: "", verwandt: ["Kontextfenster [TEST]", "Ein Begriff, den es nicht gibt"] },
+  },
+  {
+    id: "test-ak-eintrag-neuigkeit-1",
+    art: "neuigkeit",
+    titel: "[TEST] Beispielmeldung: Ein Anbieter ändert seine Preise",
+    kurz: "Platzhalter für eine Meldung, die die meisten betrifft.",
+    kategorie: "Werkzeuge",
+    datum: "2026-12-02",
+    inhalt: "Diese Meldung ist erfunden. Sie zeigt, wie ein Eintrag mit Einordnung aussieht.",
+    daten: { bedeutung: "hoch", wasTun: "Bei echten Meldungen steht hier, was zu tun ist — etwa: Prüfen Sie, ob Ihr Tarif betroffen ist.", quelle: "https://example.com/meldung" },
+  },
+  {
+    id: "test-ak-eintrag-neuigkeit-2",
+    art: "neuigkeit",
+    titel: "[TEST] Beispielmeldung: Neue Funktion bei einem Werkzeug",
+    kurz: "Platzhalter für eine Meldung am Rand.",
+    kategorie: "Werkzeuge",
+    datum: "2026-11-18",
+    daten: { bedeutung: "niedrig", wasTun: "", quelle: "" },
+  },
+  {
+    id: "test-ak-eintrag-vorteil-1",
+    art: "vorteil",
+    titel: "[TEST] Drei Monate zum halben Preis",
+    kurz: "Erfundenes Angebot, um die Seite auszuprobieren.",
+    kategorie: "Werkzeuge",
+    inhalt: "Gilt nur für Neukunden. Dieses Angebot gibt es nicht wirklich.",
+    daten: { anbieter: "Muster AG (erfunden)", code: "TEST-OKUN", url: "https://example.com/angebot", gueltigBis: "31.12.2027" },
+  },
+];
+
+async function legeBibliothekAn() {
+  for (const [position, e] of EINTRAEGE.entries()) {
+    const felder = {
+      art: e.art,
+      titel: e.titel,
+      kurz: e.kurz ?? null,
+      kategorie: e.kategorie ?? null,
+      tags: e.tags ?? "",
+      inhalt: e.inhalt ?? null,
+      daten: JSON.stringify(e.daten),
+      datum: e.datum ? new Date(`${e.datum}T12:00:00Z`) : null,
+      lektionId: e.lektionId ?? null,
+      sichtbar: true,
+      istTest: true,
+      position,
+    };
+    await prisma.akademieEintrag.upsert({ where: { id: e.id }, update: felder, create: { id: e.id, ...felder } });
+  }
+}
+
 async function entfernen() {
   const produkt = await prisma.akademieProdukt.findUnique({ where: { schluessel: PRODUKT } });
   const lektionIds = KAPITEL.flatMap((k) => k.lektionen.map((l) => l.id));
 
+  const eintragIds = EINTRAEGE.map((e) => e.id);
+  await prisma.akademieMerker.deleteMany({ where: { art: "eintrag", zielId: { in: eintragIds } } });
+  await prisma.akademieEintrag.deleteMany({ where: { id: { in: eintragIds } } });
   await prisma.akademieVersuch.deleteMany({ where: { aufgabe: { lektionId: { in: lektionIds } } } });
   await prisma.akademieAufgabe.deleteMany({ where: { lektionId: { in: lektionIds } } });
   await prisma.akademieMaterial.deleteMany({ where: { lektionId: { in: lektionIds } } });
@@ -223,7 +601,10 @@ async function anlegen() {
     },
   });
 
+  await legeBibliothekAn();
+
   console.log("Testinhalte angelegt: Produkt „[TEST] KI-Masterclass“ (unsichtbar, nicht kaufbar).");
+  console.log(`Bibliothek: ${EINTRAEGE.length} Testeinträge — nur für Konten mit dem Testprodukt sichtbar.`);
   console.log("Zugang geben: /admin/akademie → „Zugang schenken“.");
 }
 

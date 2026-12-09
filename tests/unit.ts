@@ -29,6 +29,26 @@ import {
 } from "../src/lib/akademie/freigaben";
 import { TAGESGRENZE, budgetstand } from "../src/lib/akademie/ki-budget";
 import { zerlegeText, zerlegeZeile } from "../src/lib/akademie/text";
+import { alsText, offene, platzhalterIn, setzeEin } from "../src/lib/akademie/vorlage";
+import {
+  ABRUF_GRENZE,
+  abrufErlaubt,
+  fehltZurVeroeffentlichung,
+  filtere,
+  fuerSuche,
+  kategorienVon,
+  leseDaten,
+  leseTags,
+  liste as datenListe,
+  markenFuer,
+  rahmenfelder,
+  vollstaendigkeit,
+  zeichen as datenZeichen,
+  zeilen as datenZeilen,
+  zweckeVon,
+  type Karte,
+} from "../src/lib/akademie/bibliothek";
+import { alsWerkzeug } from "../src/lib/akademie/werkzeug";
 import {
   aktivesKapitel,
   alsVtt,
@@ -2276,6 +2296,188 @@ test("aus einem Lektionstext wird nie ein gefährlicher Link", () => {
   // Markup im Text ist Text.
   const markup = zerlegeText("<script>alert(1)</script>");
   assert.equal(markup[0].art, "absatz");
+});
+
+
+// ——— Academy: Vorlagen ———
+
+test("Platzhalter einer Vorlage werden in ihrer Reihenfolge gefunden", () => {
+  assert.deepEqual(platzhalterIn("An {{empfaenger}} über {{thema}}, nochmal {{empfaenger}}."), ["empfaenger", "thema"]);
+  // Auch der Name eines Abschnitts ist ein Platzhalter, den jemand ausfüllen kann.
+  assert.deepEqual(platzhalterIn("{{aufgabe}}{{#ton}} Ton: {{ton}}{{/ton}}"), ["aufgabe", "ton"]);
+  assert.deepEqual(platzhalterIn("Umlaute gehen: {{größe}} und {{ziel_gruppe}}"), ["größe", "ziel_gruppe"]);
+  assert.deepEqual(platzhalterIn("Kein Platzhalter: {thema} und { {thema} }"), []);
+});
+
+test("Werte werden eingesetzt, Lücken bleiben sichtbar", () => {
+  const teile = setzeEin("An {{wer}} über {{thema}}.", { wer: " Frau Okun " }, { thema: "Worum geht es?" });
+  assert.equal(alsText(teile), "An Frau Okun über [Worum geht es?].");
+  assert.deepEqual(teile.map((t) => t.art), ["text", "wert", "text", "luecke", "text"]);
+  assert.deepEqual(offene(teile), ["thema"]);
+  // Ohne Beschriftung trägt die Lücke den Namen.
+  assert.equal(alsText(setzeEin("{{thema}}", {})), "[thema]");
+});
+
+test("ein Abschnitt erscheint nur, wenn sein Feld ausgefüllt ist", () => {
+  const vorlage = "Aufgabe: {{aufgabe}}\n{{#ton}}\nTon: {{ton}}.\n{{/ton}}\n\nEnde.";
+  assert.equal(alsText(setzeEin(vorlage, { aufgabe: "Schreibe", ton: "sachlich" })), "Aufgabe: Schreibe\n\nTon: sachlich.\n\nEnde.");
+  // Fällt der Abschnitt weg, bleibt kein Loch aus Leerzeilen.
+  assert.equal(alsText(setzeEin(vorlage, { aufgabe: "Schreibe", ton: "  " })), "Aufgabe: Schreibe\n\nEnde.");
+});
+
+test("ein eingesetzter Wert wird nicht noch einmal als Vorlage gelesen", () => {
+  // Wer {{geheim}} in ein Feld tippt, bekommt genau das zurück — und nicht
+  // den Inhalt eines anderen Feldes.
+  const teile = setzeEin("{{a}} / {{b}}", { a: "{{b}}", b: "zwei" });
+  assert.equal(alsText(teile), "{{b}} / zwei");
+});
+
+// ——— Academy: Bibliothek ———
+
+test("die Daten eines Eintrags behalten nur, was die Art kennt", () => {
+  const d = leseDaten("prompt", {
+    text: "  Schreibe {{x}}  ",
+    stufe: "meister",
+    unbekannt: "weg damit",
+    variablen: [{ name: "x", label: "Was?", beispiel: "", lang: "on", boese: "<script>" }, { name: "", label: "" }],
+  });
+  assert.equal(datenZeichen(d, "text"), "Schreibe {{x}}");
+  // Ein Niveau, das es nicht gibt, ist keins.
+  assert.equal(datenZeichen(d, "stufe"), "");
+  assert.equal("unbekannt" in d, false);
+  const v = datenZeilen(d, "variablen");
+  assert.equal(v.length, 1);
+  assert.equal(v[0].lang, true);
+  assert.equal("boese" in v[0], false);
+});
+
+test("Daten lassen sich aus gespeichertem JSON und aus dem Formular lesen", () => {
+  const ausJson = leseDaten("werkzeug", JSON.stringify({ einsatz: ["Texte", "Texte prüfen"], empfohlen: true, url: "https://example.com" }));
+  assert.deepEqual(datenListe(ausJson, "einsatz"), ["Texte", "Texte prüfen"]);
+  // Das Formular schickt Listen als Zeilen und Haken als „on".
+  const ausFormular = leseDaten("werkzeug", { einsatz: "- Texte\n\n• Texte prüfen\n", empfohlen: "on", url: "javascript:alert(1)" });
+  assert.deepEqual(datenListe(ausFormular, "einsatz"), ["Texte", "Texte prüfen"]);
+  assert.equal(ausFormular.empfohlen, true);
+  // Eine Adresse, die nicht ins Netz führt, wird nicht gespeichert.
+  assert.equal(datenZeichen(ausFormular, "url"), "");
+  // Kaputtes JSON ist ein leerer Eintrag, kein Absturz.
+  assert.deepEqual(datenListe(leseDaten("werkzeug", "{kaputt"), "einsatz"), []);
+});
+
+test("veröffentlicht wird nur, was vollständig ist", () => {
+  const leer = { titel: "Ein Titel", kurz: null, inhalt: null, datum: null };
+  assert.deepEqual(fehltZurVeroeffentlichung("prompt", leer, leseDaten("prompt", {})), ["Der Prompt"]);
+  assert.deepEqual(fehltZurVeroeffentlichung("prompt", leer, leseDaten("prompt", { text: "Schreibe" })), []);
+  assert.equal(fehltZurVeroeffentlichung("rahmen", leer, leseDaten("rahmen", {})).length, 2);
+  assert.deepEqual(fehltZurVeroeffentlichung("neuigkeit", leer, leseDaten("neuigkeit", {})), ["Datum"]);
+  assert.deepEqual(fehltZurVeroeffentlichung("begriff", { ...leer, kurz: "Kurz erklärt" }, leseDaten("begriff", {})), []);
+  assert.ok(fehltZurVeroeffentlichung("werkzeug", { ...leer, titel: "  " }, leseDaten("werkzeug", {})).includes("Titel"));
+});
+
+test("Schlagworte werden bereinigt und nicht doppelt geführt", () => {
+  assert.deepEqual(leseTags(" E-Mail, #Vertrieb ,e-mail,, Kunden\nAngebot "), ["E-Mail", "Vertrieb", "Kunden", "Angebot"]);
+  assert.deepEqual(leseTags(null), []);
+});
+
+function karte(teil: Partial<Karte> & { id: string; titel: string }): Karte {
+  return { kurz: null, kategorie: null, tags: [], istTest: false, gemerkt: false, marken: [], suchtext: "", zwecke: [], ...teil };
+}
+
+test("die Suche findet über Umlaute hinweg und stellt Titeltreffer nach vorn", () => {
+  const karten = [
+    karte({ id: "a", titel: "Angebot schreiben", kurz: "Für Kunden, die eine Übersicht wollen" }),
+    karte({ id: "b", titel: "Übersicht für die Geschäftsführung", tags: ["Bericht"] }),
+    karte({ id: "c", titel: "Besprechung", suchtext: "Protokoll Aufgaben" }),
+  ];
+  assert.equal(fuerSuche("Übersicht Größe"), "uebersicht groesse");
+  // „ubersicht" ohne Umlaut findet nichts Falsches, „uebersicht" und „Übersicht" dasselbe.
+  assert.deepEqual(filtere(karten, { suche: "Übersicht" }).map((k) => k.id), ["b", "a"]);
+  assert.deepEqual(filtere(karten, { suche: "uebersicht" }).map((k) => k.id), ["b", "a"]);
+  // Jedes Wort muss vorkommen.
+  assert.deepEqual(filtere(karten, { suche: "übersicht bericht" }).map((k) => k.id), ["b"]);
+  // Auch im Suchtext, der nicht auf der Karte steht.
+  assert.deepEqual(filtere(karten, { suche: "protokoll" }).map((k) => k.id), ["c"]);
+  assert.deepEqual(filtere(karten, { suche: "gibtesnicht" }), []);
+  // Ohne Suche bleibt die Reihenfolge der Verwaltung.
+  assert.deepEqual(filtere(karten, {}).map((k) => k.id), ["a", "b", "c"]);
+});
+
+test("Kategorie, Zweck und Merker grenzen ein", () => {
+  const karten = [
+    karte({ id: "a", titel: "A", kategorie: "Text", zwecke: ["Schreiben", "Zusammenfassen"], gemerkt: true }),
+    karte({ id: "b", titel: "B", kategorie: "Sprache", zwecke: ["Zusammenfassen"] }),
+    karte({ id: "c", titel: "C", kategorie: "Text", zwecke: [] }),
+  ];
+  assert.deepEqual(kategorienVon(karten), ["Text", "Sprache"]);
+  // Der häufigste Zweck steht vorn — danach fragt der Finder zuerst.
+  assert.deepEqual(zweckeVon(karten), ["Zusammenfassen", "Schreiben"]);
+  assert.deepEqual(filtere(karten, { kategorie: "Text" }).map((k) => k.id), ["a", "c"]);
+  assert.deepEqual(filtere(karten, { zweck: "Zusammenfassen" }).map((k) => k.id), ["a", "b"]);
+  assert.deepEqual(filtere(karten, { nurGemerkte: true }).map((k) => k.id), ["a"]);
+  assert.deepEqual(filtere(karten, { kategorie: "Sprache", nurGemerkte: true }), []);
+});
+
+test("die Kennzeichen an der Karte kommen aus den Daten", () => {
+  const w = leseDaten("werkzeug", { empfohlen: true, preis: "kostenlos", euHosting: "ja" });
+  assert.deepEqual(markenFuer("werkzeug", w).map((m) => m.text), ["Empfehlung", "Kostenlos", "EU-Verarbeitung"]);
+  const a = leseDaten("ablauf", { stufe: "profi", dauer: "20 Minuten", schritte: [{ titel: "Eins" }] });
+  assert.deepEqual(markenFuer("ablauf", a).map((m) => m.text), ["Profi", "20 Minuten", "1 Schritt"]);
+  assert.deepEqual(markenFuer("begriff", leseDaten("begriff", {})), []);
+});
+
+test("aus den Zeilen eines Rahmens werden Eingabefelder", () => {
+  const d = leseDaten("rahmen", {
+    felder: [
+      { schluessel: "rolle", label: "Rolle", art: "zeile", pflicht: true },
+      { schluessel: "ton", label: "", art: "auswahl", optionen: "sachlich, freundlich ,", pflicht: false },
+      { schluessel: "leer", label: "Auswahl ohne Möglichkeiten", art: "auswahl", optionen: "" },
+      { schluessel: "rolle", label: "Doppelt" },
+      { schluessel: "mit leerzeichen", label: "Ungültig" },
+    ],
+  });
+  const felder = rahmenfelder(d);
+  assert.deepEqual(felder.map((f) => f.schluessel), ["rolle", "ton", "leer"]);
+  // Ohne Beschriftung trägt das Feld seinen Namen.
+  assert.equal(felder[1].label, "ton");
+  assert.deepEqual(felder[1].optionen, ["sachlich", "freundlich"]);
+  // Eine Auswahl ohne Möglichkeiten wäre ein leeres Aufklappfeld — sie wird zur Zeile.
+  assert.equal(felder[2].art, "zeile");
+});
+
+test("die Vollständigkeit zählt die Pflichtfelder", () => {
+  const felder = rahmenfelder(
+    leseDaten("rahmen", {
+      felder: [
+        { schluessel: "rolle", label: "Rolle", pflicht: true },
+        { schluessel: "aufgabe", label: "Aufgabe", pflicht: true },
+        { schluessel: "ton", label: "Ton", pflicht: false },
+      ],
+    })
+  );
+  assert.deepEqual(vollstaendigkeit(felder, { rolle: "Bauleiterin", ton: "sachlich" }), { erfuellt: 1, von: 2, fehlt: ["Aufgabe"] });
+  assert.deepEqual(vollstaendigkeit(felder, { rolle: "x", aufgabe: " " }).fehlt, ["Aufgabe"]);
+  assert.equal(vollstaendigkeit(felder, { rolle: "x", aufgabe: "y" }).erfuellt, 2);
+});
+
+test("die Abrufbremse zählt verschiedene Einträge, nicht Aufrufe", () => {
+  const geoeffnet = new Set(Array.from({ length: ABRUF_GRENZE - 1 }, (_, i) => `e${i}`));
+  // Einer geht noch.
+  assert.equal(abrufErlaubt(geoeffnet, "neu"), true);
+  geoeffnet.add("neu");
+  // Jetzt ist die Grenze erreicht: Neues nicht mehr, schon Geöffnetes weiter.
+  assert.equal(abrufErlaubt(geoeffnet, "noch-einer"), false);
+  assert.equal(abrufErlaubt(geoeffnet, "e3"), true);
+});
+
+test("ein Werkzeug zeigt beim Datenschutz „nicht bekannt“, wo nichts geprüft wurde", () => {
+  const w = alsWerkzeug(leseDaten("werkzeug", { euHosting: "ja", avv: "", partnerText: "Rabatt", partnerUrl: "https://example.com/a" }), true);
+  assert.equal(w.euHosting, "ja");
+  assert.equal(w.avv, "unbekannt");
+  assert.ok(w.partner);
+  // Ist der Schalter für Partnerangebote aus, gibt es keins.
+  assert.equal(alsWerkzeug(leseDaten("werkzeug", { partnerText: "Rabatt", partnerUrl: "https://example.com/a" }), false).partner, null);
+  // Ein Angebot ohne Adresse ist keins.
+  assert.equal(alsWerkzeug(leseDaten("werkzeug", { partnerText: "Rabatt" }), true).partner, null);
 });
 
 console.log(`\n${passed} Tests bestanden.\n`);

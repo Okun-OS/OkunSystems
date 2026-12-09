@@ -1,5 +1,7 @@
 import { db } from "@/lib/db";
 
+import { BESCHREIBUNG } from "./bibliothek";
+import { eintraegeZurLektion, sichtkreis } from "./bibliothek-dienst";
 import {
   kapitelAusJson,
   leseUntertitel,
@@ -48,13 +50,16 @@ export type Lektionsumgebung = {
   text: string | null;
   material: MaterialKarte[];
   notizen: NotizKarte[];
+  /** Was aus der Bibliothek zu dieser Lektion gehört: Prompts, Werkzeuge, Begriffe. */
+  bibliothek: { id: string; art: string; titel: string; kurz: string | null; pfad: string }[];
   /** Gemerkte Stellen dieser Lektion, als Sekunden. */
   stellen: { id: string; sekunde: number; titel: string }[];
   gemerkt: boolean;
 };
 
 export async function ladeUmgebung(userId: string, lektionId: string): Promise<Lektionsumgebung> {
-  const [zusatz, material, notizen, merker] = await Promise.all([
+  const kreis = await sichtkreis(userId);
+  const [zusatz, material, notizen, merker, verknuepft] = await Promise.all([
     db.akademieLektionZusatz.findUnique({ where: { lektionId } }),
     db.akademieMaterial.findMany({
       where: { lektionId, sichtbar: true },
@@ -68,6 +73,7 @@ export async function ladeUmgebung(userId: string, lektionId: string): Promise<L
       where: { userId, zielId: lektionId, art: { in: ["lektion", "stelle"] } },
       orderBy: { sekunde: "asc" },
     }),
+    kreis ? eintraegeZurLektion(kreis, lektionId) : Promise.resolve([]),
   ]);
 
   const cues = zusatz?.untertitel ? leseUntertitel(zusatz.untertitel) : [];
@@ -91,6 +97,13 @@ export async function ladeUmgebung(userId: string, lektionId: string): Promise<L
       // Datenbank steht, kann älter sein als die Regel.
       url: sichereAdresse(m.url),
       inhalt: m.inhalt,
+    })),
+    bibliothek: verknuepft.map((e) => ({
+      id: e.id,
+      art: BESCHREIBUNG[e.art].einzahl,
+      titel: e.titel,
+      kurz: e.kurz,
+      pfad: e.pfad,
     })),
     notizen: notizen.map((n) => ({
       id: n.id,

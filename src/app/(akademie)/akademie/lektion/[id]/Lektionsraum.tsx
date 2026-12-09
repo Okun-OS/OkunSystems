@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useRef, useState, useTransition } from "react";
+import Link from "next/link";
 import {
   Bookmark,
   BookmarkCheck,
@@ -12,6 +13,7 @@ import {
   ExternalLink,
   Eye,
   FileText,
+  Library,
   ListVideo,
   NotebookPen,
   Pencil,
@@ -42,7 +44,7 @@ const MATERIALSYMBOL: Record<string, LucideIcon> = {
   prompt: TerminalSquare,
 };
 
-type Reiter = "kapitel" | "material" | "prompts" | "transkript" | "notizen";
+type Reiter = "kapitel" | "material" | "prompts" | "bibliothek" | "transkript" | "notizen";
 
 /**
  * Die Lektion als Arbeitsfläche.
@@ -92,11 +94,21 @@ export function Lektionsraum({
       liste.push({ schluessel: "material", label: "Materialien", symbol: FileText, zahl: dateien.length });
     if (prompts.length > 0)
       liste.push({ schluessel: "prompts", label: "Prompts", symbol: TerminalSquare, zahl: prompts.length });
+    if (umgebung.bibliothek.length > 0)
+      liste.push({ schluessel: "bibliothek", label: "Bibliothek", symbol: Library, zahl: umgebung.bibliothek.length });
     if (umgebung.transkript.length > 0)
       liste.push({ schluessel: "transkript", label: "Transkript", symbol: ScrollText });
     liste.push({ schluessel: "notizen", label: "Notizen", symbol: NotebookPen, zahl: notizen.length || undefined });
     return liste;
-  }, [mitVideo, umgebung.kapitel.length, umgebung.transkript.length, dateien.length, prompts.length, notizen.length]);
+  }, [
+    mitVideo,
+    umgebung.kapitel.length,
+    umgebung.transkript.length,
+    umgebung.bibliothek.length,
+    dateien.length,
+    prompts.length,
+    notizen.length,
+  ]);
 
   const [aktiv, setAktiv] = useState<Reiter>(reiter[0]?.schluessel ?? "notizen");
   const kapitelIndex = aktivesKapitel(umgebung.kapitel, zeit);
@@ -278,6 +290,28 @@ export function Lektionsraum({
             <ul className="space-y-3">
               {prompts.map((m) => (
                 <Promptkarte key={m.id} material={m} />
+              ))}
+            </ul>
+          )}
+
+          {aktiv === "bibliothek" && (
+            <ul className="space-y-1.5">
+              {umgebung.bibliothek.map((e) => (
+                <li key={e.id}>
+                  <Link
+                    href={e.pfad}
+                    prefetch={false}
+                    className="flex items-start gap-3 rounded-lg border border-[#16263d] px-3.5 py-3 transition-colors hover:border-[#2a3a52]"
+                  >
+                    <span className="mt-0.5 w-[76px] shrink-0 font-mono text-[9px] uppercase tracking-[0.18em] text-[#4d6078]">
+                      {e.art}
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-[13px] text-[#f0f0f0]">{e.titel}</span>
+                      {e.kurz && <span className="mt-0.5 block text-[12px] leading-relaxed text-[#8a9bb0]">{e.kurz}</span>}
+                    </span>
+                  </Link>
+                </li>
               ))}
             </ul>
           )}
