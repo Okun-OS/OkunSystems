@@ -54,6 +54,8 @@ model User {
   akademieGeraetcodes   AkademieGeraetcode[]
   akademieWiedergaben   AkademieWiedergabe[]
   akademieVersuche      AkademieVersuch[]
+  akademiePruefungslaeufe AkademiePruefungslauf[]
+  akademieZertifikate   AkademieZertifikat[]
   // Sales & Closing
   assignedLeads         Company[]                    @relation("CompanyCloser")
   closerSessions        ClosingSession[]             @relation("CloserUser")
@@ -2465,6 +2467,8 @@ model AkademieProdukt {
   kaeufe         AkademieKauf[]
   berechtigungen AkademieBerechtigung[]
   aufgaben       AkademieAufgabe[]
+  pruefungen     AkademiePruefung[]
+  zertifikate    AkademieZertifikat[]
 }
 
 /// Ein bezahlter Kauf. Entsteht erst, wenn Stripe die Zahlung bestaetigt.
@@ -2704,8 +2708,88 @@ model AkademieVersuch {
   /// Staerken, Luecken und der naechste Schritt — JSON.
   rueckmeldung String?
 
+  /// Gehoert dieser Versuch zu einem Pruefungslauf?
+  ///
+  /// In der Pruefung gibt es keine zweite Runde — das ist der Unterschied
+  /// zum Ueben. Daran haengt auch, welche Versuche in die Note eingehen.
+  laufId String?
+  lauf   AkademiePruefungslauf? @relation(fields: [laufId], references: [id], onDelete: SetNull)
+
   createdAt DateTime @default(now())
 
   @@index([userId, aufgabeId])
   @@index([userId, createdAt])
+}
+
+/// Die Abschlusspruefung eines Kurses.
+model AkademiePruefung {
+  id        String          @id @default(cuid())
+  produktId String
+  produkt   AkademieProdukt @relation(fields: [produktId], references: [id], onDelete: Cascade)
+
+  titel        String
+  beschreibung String?
+
+  /// Welche Uebungen dazugehoeren — JSON-Liste von Aufgaben-IDs, in der
+  /// Reihenfolge, in der sie gestellt werden.
+  aufgabeIds String @default("[]")
+
+  /// Ab wie vielen Punkten im Schnitt bestanden.
+  bestehenAb Int     @default(70)
+  aktiv      Boolean @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  laeufe AkademiePruefungslauf[]
+
+  @@index([produktId])
+}
+
+/// Ein Pruefungsversuch.
+///
+/// Bleibt stehen, auch wenn er misslungen ist: Wer spaeter besteht, soll
+/// sehen koennen, was es gekostet hat.
+model AkademiePruefungslauf {
+  id          String           @id @default(cuid())
+  pruefungId  String
+  pruefung    AkademiePruefung @relation(fields: [pruefungId], references: [id], onDelete: Cascade)
+  userId      String
+  user        User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  begonnenAm DateTime  @default(now())
+  beendetAm  DateTime?
+  punkte     Int?
+  bestanden  Boolean   @default(false)
+
+  versuche   AkademieVersuch[]
+  zertifikat AkademieZertifikat?
+
+  @@index([userId, pruefungId])
+}
+
+/// Ein ausgestelltes Zeugnis.
+///
+/// Es bescheinigt eine Leistung, keine staatlich anerkannte Qualifikation —
+/// das steht auch darauf. Die Nummer ist oeffentlich pruefbar, damit ein
+/// Dritter nicht glauben muss, was auf dem Blatt steht.
+model AkademieZertifikat {
+  id     String @id @default(cuid())
+  nummer String @unique
+
+  userId    String
+  user      User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  produktId String
+  produkt   AkademieProdukt @relation(fields: [produktId], references: [id], onDelete: Cascade)
+  laufId    String          @unique
+  lauf      AkademiePruefungslauf @relation(fields: [laufId], references: [id], onDelete: Cascade)
+
+  punkte       Int
+  ausgestelltAm DateTime @default(now())
+
+  /// Zurueckgezogen, etwa nach einer Erstattung oder bei Taeuschung.
+  widerrufenAm    DateTime?
+  widerrufenGrund String?
+
+  @@index([userId])
 }

@@ -8,7 +8,7 @@ import { wasserzeichen } from "@/lib/akademie/zugang";
 import { wache } from "@/lib/akademie/wache";
 import { darfLektion } from "@/lib/akademie/zugriff";
 
-import { aufgabenZurLektion } from "@/lib/akademie/uebung";
+import { aufgabenZurLektion, eigenerKontext } from "@/lib/akademie/uebung";
 
 import { Spieler } from "./Spieler";
 import { Uebung } from "./Uebung";
@@ -54,6 +54,12 @@ export default async function LektionSeite({ params }: { params: Promise<{ id: s
     }),
     aufgabenZurLektion(stand.userId, id),
   ]);
+
+  // Für „Am eigenen Betrieb": seine größten Posten aus dem Blueprint, als
+  // Gedächtnisstütze. Hat er keinen, schreibt er seinen Fall selbst.
+  const kontext = uebungen.some((u) => u.art === "eigener_betrieb")
+    ? await eigenerKontext(stand.userId)
+    : null;
 
   // Die Adresse ist kurzlebig und wird je Aufruf neu gezeichnet: Ein
   // weitergegebener Link ist nach einer Stunde wertlos.
@@ -106,6 +112,9 @@ export default async function LektionSeite({ params }: { params: Promise<{ id: s
             <Uebung
               key={u.id}
               aufgabeId={u.id}
+              art={u.art}
+              schritte={u.schritte}
+              eigenerKontext={u.art === "eigener_betrieb" ? kontext : null}
               titel={u.titel}
               auftrag={u.auftrag}
               xp={u.xp}

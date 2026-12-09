@@ -18,7 +18,7 @@ export async function POST(req: NextRequest) {
   const user = session?.user as { id?: string } | undefined;
   if (!user?.id) return NextResponse.json({ error: "Nicht angemeldet" }, { status: 401 });
 
-  let körper: { aufgabeId?: string; eingabe?: string };
+  let körper: { aufgabeId?: string; eingabe?: string; wahl?: number; laufId?: string };
   try {
     körper = await req.json();
   } catch {
@@ -32,6 +32,8 @@ export async function POST(req: NextRequest) {
     userId: user.id,
     aufgabeId: körper.aufgabeId,
     eingabe: körper.eingabe,
+    wahl: typeof körper.wahl === "number" ? körper.wahl : undefined,
+    laufId: typeof körper.laufId === "string" ? körper.laufId : null,
   });
 
   if (ergebnis.art === "fertig") return NextResponse.json(ergebnis);

@@ -42,6 +42,21 @@ import {
 } from "../src/lib/akademie/aufgaben";
 import { naechsteRunde } from "../src/lib/akademie/uebung";
 import {
+  aufwandJeSchritt,
+  dickstesEnde,
+  engpassPunkte,
+  leseEingabe,
+  leseEngpass,
+  PUNKTE_WAHL,
+} from "../src/lib/akademie/aufgaben";
+import {
+  SPERRE_STUNDEN,
+  bestanden as pruefungBestanden,
+  darfAntreten,
+  note,
+  zertifikatsnummer,
+} from "../src/lib/akademie/pruefung";
+import {
   roundCents,
   multiplyQuantity,
   applyDiscountBp,
@@ -1867,6 +1882,120 @@ test("die Rückmeldung wird auf drei bis vier Punkte gekürzt", () => {
   assert.equal(r!.staerken.length, 4);
   assert.deepEqual(r!.luecken, ["echt"]);
   assert.equal(r!.naechsterSchritt, "weiter");
+});
+
+
+// ——— Academy: Wo klemmt's? ———
+
+const ABLAUF = JSON.stringify({
+  schritte: [
+    { name: "Anfrage erfassen", minuten: 10, jeMonat: 60 },
+    { name: "Angebot schreiben", minuten: 45, jeMonat: 40 },
+    { name: "Rechnung stellen", minuten: 90, jeMonat: 40, vonHand: false },
+  ],
+  loesung: 1,
+  hinweis: "Der dickste Posten, der heute von Hand läuft.",
+});
+
+test("ein Ablauf wird gelesen, ein kaputter nicht", () => {
+  const k = leseEngpass(ABLAUF);
+  assert.ok(k);
+  assert.equal(k!.schritte.length, 3);
+  assert.equal(k!.schritte[0].vonHand, true);
+  assert.equal(k!.schritte[2].vonHand, false);
+  assert.equal(k!.loesung, 1);
+  // Ein Ablauf mit einem Schritt ist keine Wahl.
+  assert.equal(leseEngpass(JSON.stringify({ schritte: [{ name: "a" }], loesung: 0 })), null);
+  // Eine Lösung außerhalb des Ablaufs wäre nicht erreichbar.
+  assert.equal(
+    leseEngpass(JSON.stringify({ schritte: [{ name: "a" }, { name: "b" }], loesung: 7 })),
+    null
+  );
+  assert.equal(leseEngpass("kein json"), null);
+});
+
+test("der Aufwand je Schritt wird gerechnet, nicht geschätzt", () => {
+  const k = leseEngpass(ABLAUF)!;
+  assert.deepEqual(aufwandJeSchritt(k), [600, 1800, 3600]);
+});
+
+test("was schon automatisch läuft, ist kein Engpass", () => {
+  // Die Rechnungsstellung kostet die meiste Zeit — aber sie läuft bereits
+  // automatisch, also klemmt es woanders.
+  assert.equal(dickstesEnde(leseEngpass(ABLAUF)!), 1);
+});
+
+test("richtig raten reicht nicht", () => {
+  assert.equal(engpassPunkte(true, 100), 100);
+  assert.equal(engpassPunkte(true, 0), PUNKTE_WAHL);
+  // 60 Punkte liegen unter der üblichen Schwelle von 70.
+  assert.ok(engpassPunkte(true, 0) < 70);
+  assert.equal(engpassPunkte(false, 100), 40);
+  assert.equal(engpassPunkte(false, 0), 0);
+});
+
+test("Eingaben werden gelesen, auch die alten", () => {
+  assert.deepEqual(leseEingabe(JSON.stringify({ text: "hallo", wahl: 2 })), {
+    text: "hallo",
+    wahl: 2,
+  });
+  // Frühere Zeilen enthielten blanken Text.
+  assert.deepEqual(leseEingabe("nur text"), { text: "nur text" });
+});
+
+// ——— Academy: Prüfung ———
+
+test("die Note ist der Schnitt über alle Aufgaben, nicht über die bearbeiteten", () => {
+  assert.equal(note([90, 90], 2), 90);
+  // Zwei von vier Aufgaben gut gelöst und abgebrochen ist keine Eins.
+  assert.equal(note([90, 90], 4), 45);
+  assert.equal(note([], 3), 0);
+  assert.equal(note([80], 0), 0);
+  assert.equal(note([150, -20], 2), 50);
+});
+
+test("bestanden ist eine Schwelle", () => {
+  assert.equal(pruefungBestanden(70, 70), true);
+  assert.equal(pruefungBestanden(69, 70), false);
+});
+
+test("nach einem Fehlversuch vergeht ein Tag", () => {
+  const jetzt = new Date("2026-03-01T12:00:00Z");
+  assert.equal(darfAntreten([], jetzt).art, "ok");
+
+  const geradeDurchgefallen = [
+    { bestanden: false, beendetAm: new Date(jetzt.getTime() - 3_600_000), begonnenAm: jetzt },
+  ];
+  const gesperrt = darfAntreten(geradeDurchgefallen, jetzt);
+  assert.equal(gesperrt.art, "gesperrt");
+
+  const laengerHer = [
+    {
+      bestanden: false,
+      beendetAm: new Date(jetzt.getTime() - (SPERRE_STUNDEN + 1) * 3_600_000),
+      begonnenAm: jetzt,
+    },
+  ];
+  assert.equal(darfAntreten(laengerHer, jetzt).art, "ok");
+
+  // Ein offener Lauf sperrt nicht — er wird fortgesetzt.
+  assert.equal(
+    darfAntreten([{ bestanden: false, beendetAm: null, begonnenAm: jetzt }], jetzt).art,
+    "ok"
+  );
+  assert.equal(
+    darfAntreten([{ bestanden: true, beendetAm: jetzt, begonnenAm: jetzt }], jetzt).art,
+    "schon_bestanden"
+  );
+});
+
+test("eine Zeugnisnummer lässt sich vorlesen", () => {
+  for (let i = 0; i < 40; i++) {
+    const n = zertifikatsnummer(2026);
+    assert.match(n, /^OKUN-2026-[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}$/);
+    // Keine Zeichen, die sich verwechseln lassen.
+    assert.doesNotMatch(n.slice(10), /[IO01]/);
+  }
 });
 
 console.log(`\n${passed} Tests bestanden.\n`);
