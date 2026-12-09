@@ -3,6 +3,7 @@
 import { useRef, useState, useTransition } from "react";
 import Link from "next/link";
 import {
+  AlertTriangle,
   ArrowLeft,
   Check,
   FileText,
@@ -25,6 +26,7 @@ import {
 } from "@/components/ui/admin-form";
 import { CONTRACT_DOCUMENT_TYPES } from "@/lib/closing/document-types";
 import { CONSENT_TYPES, CONSENT_TYPE_LABELS } from "@/lib/closing/consent-types";
+import { pruefeErklaerung } from "@/lib/closing/erklaerungen";
 import {
   activateDocumentVersion,
   backfillDocumentHashes,
@@ -563,12 +565,31 @@ function ConsentPreview({
   onEdit: () => void;
   onToggle?: () => void;
 }) {
+  const befunde = pruefeErklaerung(consent);
+
   return (
     <div className="rounded-lg border border-[#1a2840] bg-[#0a1119] p-4">
       <div className="flex items-start gap-3">
         <span className="mt-0.5 w-4 h-4 rounded border border-[#2a3a55] bg-[#101c2e] flex-shrink-0" />
         <p className="flex-1 text-[#c9d4e4] text-sm leading-relaxed">{consent.checkboxText}</p>
       </div>
+
+      {/*
+        Was hier steht, liest der Kunde wörtlich — auf dem Bildschirm und
+        später im Protokoll. Wer den Text eingetragen hat, sieht ihn nie
+        wieder; deshalb fällt eine Notiz aus der Einrichtung sonst niemandem
+        auf, bevor sie beim Kunden ankommt.
+      */}
+      {befunde.length > 0 && (
+        <div className="mt-3 ml-7 rounded-lg border border-[#3d2a0a] bg-[#1a1208] px-3 py-2.5">
+          {befunde.map((b, i) => (
+            <p key={i} className="text-[#f59e0b] text-xs leading-relaxed flex items-start gap-1.5">
+              <AlertTriangle size={12} className="mt-0.5 flex-shrink-0" />
+              <span>{b.text}</span>
+            </p>
+          ))}
+        </div>
+      )}
 
       <div className="mt-3 flex flex-wrap items-center gap-2 pl-7">
         <Pill tone={consent.isRequired ? "on" : "muted"}>
