@@ -49,7 +49,10 @@ import {
   type Karte,
 } from "../src/lib/akademie/bibliothek";
 import { alsWerkzeug } from "../src/lib/akademie/werkzeug";
-import { leseNachFeldern, zahl as feldZahl, zeilen as feldZeilen } from "../src/lib/akademie/felder";
+import { leseNachFeldern, vergibKennungen, zahl as feldZahl, zeilen as feldZeilen } from "../src/lib/akademie/felder";
+import { BESCHREIBUNG } from "../src/lib/akademie/bibliothek";
+import { abschnitteAus, arbeitsbuchHtml, bereinigeAntworten, fortschritt as buchFortschritt, leseAntworten } from "../src/lib/akademie/arbeitsbuch";
+import { MINDESTENS, bereinige as bereinigeProjekt, darfBearbeiten, darfLoeschen, fehltZumEinreichen, portfolioHtml } from "../src/lib/akademie/projekte";
 import { baumstand, ebenen, gueltigeKanten, leseVoraussetzungen, ordneAn, schliesstKreis, type Knoten } from "../src/lib/akademie/kompetenzbaum";
 import { HOECHSTENS_AUF_EINMAL, anstehend, auszeichnungen, errungenschaften, leseGefeiert, type Lage } from "../src/lib/akademie/errungenschaften";
 import {
@@ -2884,6 +2887,10 @@ test("eine Auszeichnung gibt es nur, wo sie sich verdienen lässt", () => {
   const wenige = auszeichnungen({ ...LAGE, mechaniken: ["reihenfolge", "zuordnung"], kompetenzen: [] });
   assert.deepEqual(wenige.map((a) => a.schluessel), ["auszeichnung:erste-uebung", "auszeichnung:zehn-uebungen"]);
   assert.ok(auszeichnungen(LAGE).some((a) => a.schluessel === "auszeichnung:alle-mechaniken" && !a.erreicht));
+  // Den Praxisnachweis gibt es nur, solange Projekte bewertet werden.
+  assert.ok(!auszeichnungen(LAGE).some((a) => a.schluessel === "auszeichnung:praxisnachweis"));
+  assert.ok(auszeichnungen({ ...LAGE, angenommeneProjekte: 0 }).some((a) => a.schluessel === "auszeichnung:praxisnachweis" && !a.erreicht));
+  assert.ok(errungenschaften({ ...LAGE, angenommeneProjekte: 1 }).some((e) => e.schluessel === "auszeichnung:praxisnachweis"));
 });
 
 test("beim ersten Abgleich wird nichts gezeigt, danach nur das Neue", () => {
@@ -2925,6 +2932,126 @@ test("steht vieles auf einmal an, geht nur das Wichtigste auf — der Rest gilt 
   assert.ok(zeigen.slice(1).every((e) => e.art === "stufe"));
   // Gemerkt wird alles — sonst käme der Rest beim nächsten Seitenwechsel nach.
   assert.equal(merken?.length, viel.length);
+});
+
+
+// ——— Academy: Arbeitsbücher ———
+
+const BUCH = {
+  abschnitte: [
+    {
+      titel: "Erster Teil",
+      einleitung: "Worum es geht",
+      fragen: [
+        { kennung: "aaaaaa1", frage: "Welche Aufgabe?", art: "zeile" },
+        { kennung: "aaaaaa2", frage: "Wer macht sie?", art: "auswahl", optionen: "Ich, Das Büro" },
+        { kennung: "", frage: "Was noch?", art: "text" },
+        { kennung: "aaaaaa4", frage: "", art: "text" },
+      ],
+    },
+    { titel: "Zweiter Teil", fragen: [{ kennung: "bbbbbb1", frage: "Welche Teile?", art: "haken", optionen: "Texte, Zahlen, Termine" }, { kennung: "bbbbbb2", frage: "Wie sicher?", art: "skala" }, { kennung: "bbbbbb3", frage: "Auswahl ohne Möglichkeiten", art: "auswahl", optionen: "" }] },
+    { titel: "Leerer Teil", fragen: [] },
+  ],
+};
+
+test("aus einem Arbeitsbuch werden Abschnitte mit Fragen", () => {
+  const felder = BESCHREIBUNG.arbeitsbuch.felder;
+  const a = abschnitteAus(leseNachFeldern(felder, BUCH));
+  // Ein Abschnitt ohne Fragen und eine Frage ohne Wortlaut fallen weg.
+  assert.deepEqual(a.map((x) => x.fragen.length), [3, 3]);
+  // Ohne Kennung muss die Stelle genügen.
+  assert.equal(a[0].fragen[2].kennung, "p0-2");
+  assert.deepEqual(a[0].fragen[1].optionen, ["Ich", "Das Büro"]);
+  // Eine Auswahl ohne Möglichkeiten wäre nicht zu beantworten — sie wird zur Zeile.
+  assert.equal(a[1].fragen[2].art, "zeile");
+});
+
+test("beim Speichern bekommt jede Frage eine eigene Kennung", () => {
+  const felder = BESCHREIBUNG.arbeitsbuch.felder;
+  let n = 0;
+  const neu = () => `neu${String(n++).padStart(4, "0")}`;
+  const doppelt = { abschnitte: [{ titel: "T", fragen: [{ kennung: "aaaaaa1", frage: "Eins" }, { kennung: "aaaaaa1", frage: "Kopie" }, { frage: "Ohne" }, { kennung: "NICHT GÜLTIG", frage: "Ungültig" }] }] };
+  const d = vergibKennungen(felder, leseNachFeldern(felder, doppelt), neu);
+  const kennungen = feldZeilen(feldZeilen(d, "abschnitte")[0], "fragen").map((f) => f.kennung);
+  // Die erste behält ihre; die Kopie, die fehlende und die ungültige bekommen neue.
+  assert.deepEqual(kennungen, ["aaaaaa1", "neu0000", "neu0001", "neu0002"]);
+  // Wer noch einmal speichert, ändert nichts mehr.
+  assert.deepEqual(feldZeilen(feldZeilen(vergibKennungen(felder, d, neu), "abschnitte")[0], "fragen").map((f) => f.kennung), kennungen);
+});
+
+test("Antworten werden gegen die Fragen geprüft", () => {
+  const a = abschnitteAus(leseNachFeldern(BESCHREIBUNG.arbeitsbuch.felder, BUCH));
+  const sauber = bereinigeAntworten(a, {
+    aaaaaa1: "  Angebote schreiben  ",
+    aaaaaa2: "Jemand anderes",
+    "p0-2": "   ",
+    bbbbbb1: ["Texte", "Gibt es nicht", "Texte", "Termine"],
+    bbbbbb2: "7",
+    fremd: "gehört zu keiner Frage",
+  });
+  // Eine Möglichkeit, die es nicht gibt, ist keine Antwort; eine Zahl außerhalb der Skala auch nicht.
+  assert.deepEqual(sauber, { aaaaaa1: "  Angebote schreiben  ", bbbbbb1: ["Texte", "Termine"] });
+  assert.deepEqual(bereinigeAntworten(a, { aaaaaa2: "Ich", bbbbbb2: "4" }), { aaaaaa2: "Ich", bbbbbb2: "4" });
+  assert.deepEqual(bereinigeAntworten(a, null), {});
+  assert.deepEqual(buchFortschritt(a, sauber), { beantwortet: 2, von: 6 });
+  assert.deepEqual(leseAntworten('{"a":"x","b":["y",1],"c":5}'), { a: "x", b: ["y"] });
+  assert.deepEqual(leseAntworten("kaputt"), {});
+});
+
+test("im PDF eines Arbeitsbuchs steht, was geschrieben wurde — und nie Markup", () => {
+  const a = abschnitteAus(leseNachFeldern(BESCHREIBUNG.arbeitsbuch.felder, BUCH));
+  const html = arbeitsbuchHtml({
+    titel: "Mein <b>Ablauf</b>",
+    kurz: null,
+    abschnitte: a,
+    antworten: { aaaaaa1: "<script>alert(1)</script>", bbbbbb1: ["Texte"], bbbbbb2: "4" },
+    name: "Maria & Co",
+    datum: new Date("2026-12-09T10:00:00Z"),
+    istTest: true,
+  });
+  assert.ok(!html.includes("<script>alert") && html.includes("&lt;script&gt;"));
+  assert.ok(html.includes("Mein &lt;b&gt;Ablauf&lt;/b&gt;"));
+  assert.ok(html.includes("Maria &amp; Co"));
+  assert.ok(html.includes("4 von 5"));
+  assert.ok(html.includes("nicht ausgefüllt"));
+  assert.ok(html.includes("3 von 6 Fragen ausgefüllt"));
+  assert.ok(html.includes("Testinhalt"));
+});
+
+// ——— Academy: Portfolio ———
+
+test("ein Projekt lässt sich nur ändern, solange es nicht zur Bewertung liegt", () => {
+  assert.deepEqual(["entwurf", "eingereicht", "zurueck", "angenommen"].map((s) => darfBearbeiten(s as never)), [true, false, true, false]);
+  // Löschen geht immer — außer während jemand es liest.
+  assert.deepEqual(["entwurf", "eingereicht", "zurueck", "angenommen"].map((s) => darfLoeschen(s as never)), [true, false, true, true]);
+});
+
+test("eingereicht wird nur, was sich zu lesen lohnt", () => {
+  const lang = "x".repeat(MINDESTENS);
+  const voll = bereinigeProjekt({ titel: " Angebote ", ausgangslage: lang, vorgehen: lang, ergebnis: lang, werkzeuge: "Chat", link: "javascript:alert(1)" });
+  assert.equal(voll.titel, "Angebote");
+  // Eine Adresse, die nicht ins Netz führt, wird nicht gespeichert.
+  assert.equal(voll.link, null);
+  assert.deepEqual(fehltZumEinreichen(voll, "entwurf"), []);
+  assert.deepEqual(fehltZumEinreichen(voll, "zurueck"), []);
+  assert.equal(fehltZumEinreichen(voll, "eingereicht").length, 1);
+  const duenn = bereinigeProjekt({ titel: "", ausgangslage: "kurz", vorgehen: lang, ergebnis: 5 });
+  assert.equal(fehltZumEinreichen(duenn, "entwurf").length, 3);
+});
+
+test("im Portfolio steht der Vermerk nur bei angenommenen Projekten", () => {
+  const basis = { titel: "Projekt <1>", ausgangslage: "A\nB", vorgehen: "V", ergebnis: "E", werkzeuge: "", link: null };
+  const html = portfolioHtml({
+    projekte: [
+      { ...basis, status: "angenommen", bewertetAm: new Date("2026-12-01T10:00:00Z") },
+      { ...basis, titel: "Entwurf", status: "entwurf", bewertetAm: null },
+    ],
+    name: "Maria",
+    datum: new Date("2026-12-09T10:00:00Z"),
+  });
+  assert.equal(html.split("angesehen und angenommen").length - 1, 1);
+  assert.ok(html.includes("Projekt &lt;1&gt;") && html.includes("A<br>B"));
+  assert.ok(html.includes("2 Projekte"));
 });
 
 console.log(`\n${passed} Tests bestanden.\n`);

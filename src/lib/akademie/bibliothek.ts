@@ -21,7 +21,7 @@ export type { Daten, Feld, Option, Spalte, Wert, Zeile } from "./felder";
  * neue Beschreibung und keine neue Verwaltungsseite.
  */
 
-export const ARTEN = ["prompt", "rahmen", "werkzeug", "ablauf", "begriff", "neuigkeit", "vorteil"] as const;
+export const ARTEN = ["prompt", "rahmen", "werkzeug", "ablauf", "arbeitsbuch", "begriff", "neuigkeit", "vorteil"] as const;
 export type Eintragsart = (typeof ARTEN)[number];
 
 export function istEintragsart(wert: string): wert is Eintragsart {
@@ -206,6 +206,53 @@ export const BESCHREIBUNG: Record<Eintragsart, Artbeschreibung> = {
       { schluessel: "ergebnis", label: "Woran man merkt, dass es geklappt hat", art: "text" },
     ],
   },
+  arbeitsbuch: {
+    art: "arbeitsbuch",
+    einzahl: "Arbeitsbuch",
+    mehrzahl: "Arbeitsbücher",
+    pfad: "/akademie/arbeitsbuecher",
+    kurzLabel: "Was am Ende ausgefüllt vorliegt",
+    inhaltLabel: "Einleitung",
+    mitDatum: false,
+    mitDetailseite: true,
+    felder: [
+      {
+        schluessel: "abschnitte",
+        label: "Abschnitte und Fragen",
+        art: "zeilen",
+        einheit: "Abschnitt",
+        hilfe: "Lernende füllen die Fragen im Portal aus und können das Ergebnis als PDF mitnehmen.",
+        spalten: [
+          { schluessel: "titel", label: "Überschrift des Abschnitts", art: "zeile" },
+          { schluessel: "einleitung", label: "Einleitung", art: "text" },
+          {
+            schluessel: "fragen",
+            label: "Fragen",
+            art: "zeilen",
+            einheit: "Frage",
+            spalten: [
+              { schluessel: "kennung", label: "Kennung", art: "kennung" },
+              { schluessel: "frage", label: "Frage", art: "zeile" },
+              { schluessel: "hilfe", label: "Hilfe oder Beispiel", art: "zeile" },
+              {
+                schluessel: "art",
+                label: "Antwort als",
+                art: "auswahl",
+                optionen: [
+                  { wert: "text", label: "Mehrere Zeilen" },
+                  { wert: "zeile", label: "Eine Zeile" },
+                  { wert: "auswahl", label: "Eine von mehreren" },
+                  { wert: "haken", label: "Mehrere ankreuzen" },
+                  { wert: "skala", label: "Einschätzung 1 bis 5" },
+                ],
+              },
+              { schluessel: "optionen", label: "Möglichkeiten (mit Komma)", art: "zeile" },
+            ],
+          },
+        ],
+      },
+    ],
+  },
   begriff: {
     art: "begriff",
     einzahl: "Begriff",
@@ -291,6 +338,9 @@ export function fehltZurVeroeffentlichung(
     if (!zeichen(daten, "vorlage")) fehlt.push("Vorlage");
   }
   if (art === "ablauf" && zeilen(daten, "schritte").length === 0) fehlt.push("mindestens ein Schritt");
+  if (art === "arbeitsbuch" && !zeilen(daten, "abschnitte").some((a) => zeilen(a, "fragen").some((f) => zeichen(f, "frage")))) {
+    fehlt.push("mindestens eine Frage");
+  }
   if (art === "begriff" && !eintrag.kurz?.trim()) fehlt.push("Erklärung in einem Satz");
   if (art === "neuigkeit" && !eintrag.datum) fehlt.push("Datum");
   if (art === "vorteil" && !eintrag.kurz?.trim()) fehlt.push("Der Vorteil");
@@ -408,6 +458,10 @@ export function markenFuer(art: Eintragsart, daten: Daten): Karte["marken"] {
     if (dauer) marken.push({ text: dauer, ton: "ruhig" });
     const n = zeilen(daten, "schritte").length;
     if (n > 0) marken.push({ text: `${n} ${n === 1 ? "Schritt" : "Schritte"}`, ton: "ruhig" });
+  }
+  if (art === "arbeitsbuch") {
+    const n = zeilen(daten, "abschnitte").reduce((s, a) => s + zeilen(a, "fragen").filter((f) => zeichen(f, "frage")).length, 0);
+    if (n > 0) marken.push({ text: `${n} ${n === 1 ? "Frage" : "Fragen"}`, ton: "ruhig" });
   }
   if (art === "werkzeug") {
     if (jaNein(daten, "empfohlen")) marken.push({ text: "Empfehlung", ton: "betont" });

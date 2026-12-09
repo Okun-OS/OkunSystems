@@ -38,8 +38,8 @@ noch ein Mailversand liegt).
 | 9 | Animationen (Modulabschluss, Level, XP, Auszeichnungen, Zeugnis) | **vorhanden** (Block E) | Würdigung als Karte am Rand, ohne Wartezeit; Stufe und XP in der Seitenleiste; Auszeichnungen gerechnet, nicht verliehen. Abschaltbar in den Einstellungen, und aus, wenn das Gerät keine Bewegung will. Töne gibt es keine. |
 | 10 | AI Tool Directory | **vorhanden** (Block C) | Finder nach Zweck, Vergleich von bis zu drei, Partnerangebote als Werbung gekennzeichnet. Inhalte: nur Testeinträge. |
 | 11 | Workflow Library | **vorhanden** (Block C) | Abläufe mit Schritten und Prompts je Schritt. |
-| 12 | Ausfüllbare Arbeitsbücher mit PDF-Export | fehlt | PDF-Erzeugung als Baustein vorhanden. |
-| 13 | KI-Portfolio, Projektverwaltung | fehlt | Nur ein Schalter ohne Funktion. |
+| 12 | Ausfüllbare Arbeitsbücher mit PDF-Export | **vorhanden** (Block F) | Als Eintragsart der Bibliothek: Abschnitte und Fragen in der Verwaltung, fünf Antwortformen, speichert von selbst, PDF mit Namen und Seitenzahl. |
+| 13 | KI-Portfolio, Projektverwaltung | **vorhanden** (Block F) | Projekte in drei Teilen, privat bis zur Einreichung; Bewertung durch einen Menschen in der Verwaltung; Portfolio als PDF. Keine Benachrichtigung per Mail — der Stand steht im Portal. |
 | 14 | AI Skill Profile | fehlt | |
 | 15 | Personalisierte Lernpfade | fehlt | |
 | 16 | AI Tutor mit Kurswissen und Videostellen | fehlt | Nur ein Schalter ohne Funktion. |
@@ -60,7 +60,7 @@ Schalter ist:
 | `wasserzeichen` | Der Player zeigt das Wasserzeichen immer; der Schalter wird nicht gelesen. — **behoben (A, B)** |
 | `externe_ki` | Soll jede Verarbeitung durch ein KI-Modell abschalten. Die Übungen rufen das Modell auf, ohne ihn zu lesen. — **behoben (A)**; Spiele brauchen ihn nicht. |
 | `ki_tutor` | Nichts dahinter. |
-| `projekte_privat`, `projekt_review` | Nichts dahinter. |
+| `projekte_privat`, `projekt_review` | Nichts dahinter. — **behoben (F)** |
 | `musterloesungen` | Nichts dahinter. — **behoben (D)**: Lösung nach dem Bestehen oder nach drei Fehlversuchen, in der Prüfung nie. |
 | `skilltree`, `aktivitaets_xp` | Werden nicht gelesen. — **behoben (A)** |
 | `bewertete_aufgaben` | Nur als Voraussetzung der Prüfung wirksam. — **behoben (A)**: aus heißt Rückmeldung ohne Punkte und ohne Bestehen. |

@@ -384,6 +384,38 @@ Ton: {{ton}}.
     },
   },
   {
+    id: "test-ak-eintrag-arbeitsbuch-1",
+    art: "arbeitsbuch",
+    titel: "[TEST] Mein erster KI-Ablauf",
+    kurz: "Am Ende steht ein Ablauf aus dem eigenen Betrieb, der sich mit KI-Hilfe verkürzen lässt — mit Zahl.",
+    kategorie: "Einstieg",
+    tags: "Ablauf, Zeit",
+    inhalt: "Dieses Arbeitsbuch ist ein Platzhalter. Es zeigt alle Antwortformen, die ein Arbeitsbuch haben kann.",
+    lektionId: "test-ak-lek-2-1",
+    daten: {
+      abschnitte: [
+        {
+          titel: "Wo die Zeit bleibt",
+          einleitung: "Nehmen Sie eine Aufgabe, die in Ihrem Betrieb jede Woche anfällt.",
+          fragen: [
+            { kennung: "ab1aufgabe", frage: "Welche Aufgabe ist es?", hilfe: "Zum Beispiel: Angebote schreiben, Stundenzettel prüfen, Anfragen beantworten.", art: "zeile", optionen: "" },
+            { kennung: "ab1dauer", frage: "Wie lange dauert sie je Vorgang — und wie oft im Monat fällt sie an?", hilfe: "Eine Schätzung genügt.", art: "text", optionen: "" },
+            { kennung: "ab1wer", frage: "Wer erledigt sie heute?", hilfe: "", art: "auswahl", optionen: "Ich selbst, Das Büro, Jemand im Team, Mehrere" },
+          ],
+        },
+        {
+          titel: "Was die KI übernehmen kann",
+          einleitung: "",
+          fragen: [
+            { kennung: "ab2teile", frage: "Welche Teile der Aufgabe wären ein Fall für die KI?", hilfe: "Mehrere möglich.", art: "haken", optionen: "Texte entwerfen, Unterlagen zusammenfassen, Daten übertragen, Termine vorschlagen, Fehler suchen" },
+            { kennung: "ab2sicher", frage: "Wie sicher sind Sie, dass keine vertraulichen Daten das Haus verlassen müssten?", hilfe: "1 = unsicher, 5 = ganz sicher", art: "skala", optionen: "" },
+            { kennung: "ab2schritt", frage: "Was ist der erste Schritt, den Sie diese Woche ausprobieren?", hilfe: "", art: "text", optionen: "" },
+          ],
+        },
+      ],
+    },
+  },
+  {
     id: "test-ak-eintrag-begriff-1",
     art: "begriff",
     titel: "Prompt [TEST]",
@@ -733,6 +765,7 @@ async function entfernen() {
 
   const eintragIds = EINTRAEGE.map((e) => e.id);
   await prisma.akademieMerker.deleteMany({ where: { art: "eintrag", zielId: { in: eintragIds } } });
+  await prisma.akademieArbeitsbuchStand.deleteMany({ where: { eintragId: { in: eintragIds } } });
   await prisma.akademieEintrag.deleteMany({ where: { id: { in: eintragIds } } });
   await prisma.akademieKompetenz.deleteMany({ where: { id: { in: KOMPETENZEN.map((k) => k.id) } } });
   const spielSchluessel = SPIELE.map((sp) => sp.schluessel);

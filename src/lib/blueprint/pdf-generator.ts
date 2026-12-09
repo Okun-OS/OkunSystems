@@ -74,10 +74,22 @@ export async function renderHtmlToPdf(
    * sticht eine `@page`-Regel im Dokument aus. Wer das übersieht, bekommt
    * stillschweigend ein Hochformat zurück.
    */
-  optionen?: { quer?: boolean }
+  optionen?: {
+    quer?: boolean;
+    /**
+     * Eine Fußzeile auf jeder Seite, mit Seitenzahl.
+     *
+     * Dann setzt dieser Aufruf auch die Ränder — die Fußzeile braucht Platz,
+     * den nur der Seitenrand geben kann. Das Dokument selbst darf dann keine
+     * eigenen Ränder an `@page` haben.
+     */
+    fuss?: { links: string; rechts: string };
+  }
 ): Promise<Buffer> {
   const browser = await getBrowser();
   const page = await browser.newPage();
+  const fuss = optionen?.fuss;
+  const esc = (t: string) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
   try {
     await page.setContent(html, { waitUntil: "load", timeout: 30_000 });
@@ -86,8 +98,16 @@ export async function renderHtmlToPdf(
       format: "A4",
       landscape: optionen?.quer === true,
       printBackground: true,
-      margin: { top: "0", right: "0", bottom: "0", left: "0" },
-      displayHeaderFooter: false,
+      margin: fuss
+        ? { top: "18mm", right: "18mm", bottom: "20mm", left: "18mm" }
+        : { top: "0", right: "0", bottom: "0", left: "0" },
+      displayHeaderFooter: Boolean(fuss),
+      ...(fuss
+        ? {
+            headerTemplate: "<span></span>",
+            footerTemplate: `<div style="width:100%;padding:0 18mm;font-family:Helvetica,Arial,sans-serif;font-size:7.5pt;color:#8795a2;display:flex;justify-content:space-between"><span>${esc(fuss.links)}</span><span>${esc(fuss.rechts)} · Seite <span class="pageNumber"></span> von <span class="totalPages"></span></span></div>`,
+          }
+        : {}),
     });
 
     return Buffer.from(pdf);

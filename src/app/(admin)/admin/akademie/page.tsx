@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import { Cpu, GraduationCap, Euro, ShieldAlert, ToggleLeft, ToggleRight, Gift, Monitor } from "lucide-react";
 
+import { wartendeProjekte } from "@/lib/akademie/projekte-dienst";
 import { auth } from "@/auth";
 import { db } from "@/lib/db";
 import { formatCents } from "@/lib/money";
@@ -37,7 +38,7 @@ export default async function AkademieVerwaltung() {
   const user = session?.user as { id?: string; role?: string } | undefined;
   if (!user?.id || user.role !== "ADMIN") redirect("/login");
 
-  const [produkte, kategorien, freigaben, kaeufe, verdacht, kosten] = await Promise.all([
+  const [produkte, kategorien, freigaben, kaeufe, verdacht, kosten, wartend] = await Promise.all([
     db.akademieProdukt.findMany({
       orderBy: { createdAt: "asc" },
       include: { _count: { select: { kaeufe: true, berechtigungen: true } } },
@@ -51,6 +52,7 @@ export default async function AkademieVerwaltung() {
     }),
     verdachtsliste(),
     kiKosten(30),
+    wartendeProjekte(),
   ]);
 
   const gruppen = [...new Set(freigaben.map((f) => f.gruppe))];
@@ -81,6 +83,10 @@ export default async function AkademieVerwaltung() {
             , der{" "}
             <Link href="/admin/akademie/kompetenzen" className="text-[#00b8ff] hover:underline">
               Kompetenzbaum
+            </Link>
+            , eingereichte{" "}
+            <Link href="/admin/akademie/projekte" className="text-[#00b8ff] hover:underline">
+              Projekte{wartend > 0 ? ` (${wartend} offen)` : ""}
             </Link>{" "}
             und{" "}
             <Link href="/admin/akademie/pruefungen" className="text-[#00b8ff] hover:underline">

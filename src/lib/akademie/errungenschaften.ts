@@ -28,6 +28,8 @@ export type Lage = {
   module: { id: string; titel: string; lektionen: number; abgeschlossen: number }[];
   kompetenzen: { id: string; titel: string; gemeistert: boolean }[];
   zeugnisse: { nummer: string; titel: string }[];
+  /** Angenommene Projekte — oder null, wenn Projekte gerade nicht bewertet werden. */
+  angenommeneProjekte?: number | null;
 };
 
 export type Auszeichnung = { schluessel: string; titel: string; bedingung: string; erreicht: boolean };
@@ -63,6 +65,15 @@ export function auszeichnungen(lage: Lage): Auszeichnung[] {
       titel: "Ganzer Baum",
       bedingung: "Jede Kompetenz meistern",
       erreicht: lage.kompetenzen.every((k) => k.gemeistert),
+    });
+  }
+  // Nur, solange Projekte auch bewertet werden — sonst wäre sie nicht zu verdienen.
+  if (lage.angenommeneProjekte !== null && lage.angenommeneProjekte !== undefined) {
+    liste.push({
+      schluessel: "auszeichnung:praxisnachweis",
+      titel: "Praxisnachweis",
+      bedingung: "Ein eigenes Projekt einreichen, das angenommen wird",
+      erreicht: lage.angenommeneProjekte >= 1,
     });
   }
   return liste;

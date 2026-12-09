@@ -22,7 +22,14 @@ export type Spalte =
       platzhalter?: string;
     }
   | { schluessel: string; label: string; art: "auswahl"; optionen: readonly Option[] }
-  | { schluessel: string; label: string; art: "zeilen"; spalten: readonly Spalte[]; einheit: string };
+  | { schluessel: string; label: string; art: "zeilen"; spalten: readonly Spalte[]; einheit: string }
+  /**
+   * Eine Kennung, die die Zeile behält, auch wenn sie verschoben oder
+   * umbenannt wird. Die Verwaltung sieht sie nicht; vergeben wird sie beim
+   * Speichern. Woran sie hängt — etwa die Antwort auf eine Frage —, bleibt
+   * so an der Frage und rutscht nicht zur Nachbarin.
+   */
+  | { schluessel: string; label: string; art: "kennung" };
 
 type Feldbasis = { schluessel: string; label: string; hilfe?: string; platzhalter?: string };
 
@@ -94,6 +101,9 @@ function alsZeilen(wert: unknown, spalten: readonly Spalte[], tiefe = 1): Zeile[
         zeile[s.schluessel] = alsWahl(quelle[s.schluessel], s.optionen);
       } else if (s.art === "zahl") {
         zeile[s.schluessel] = alsZahl(quelle[s.schluessel]);
+      } else if (s.art === "kennung") {
+        const k = alsZeichen(quelle[s.schluessel], 16);
+        zeile[s.schluessel] = /^[a-z0-9]{6,16}$/.test(k) ? k : "";
       } else if (s.art === "zeilen") {
         const innen = tiefe < TIEFE_MAX ? alsZeilen(quelle[s.schluessel], s.spalten, tiefe + 1) : [];
         zeile[s.schluessel] = innen;
@@ -145,6 +155,39 @@ export function leseNachFeldern(felder: readonly Feld[], roh: unknown): Daten {
     else if (f.art === "zeilen") daten[f.schluessel] = alsZeilen(w, f.spalten);
   }
   return daten;
+}
+
+/**
+ * Zeilen ohne Kennung bekommen eine — überall dort, wo die Feldliste eine vorsieht.
+ *
+ * Nur beim Speichern aufzurufen: Eine Kennung, die beim Lesen entstünde,
+ * wäre bei jedem Lesen eine andere.
+ */
+export function vergibKennungen(felder: readonly Feld[], daten: Daten, neueKennung: () => string): Daten {
+  const durch = (spalten: readonly Spalte[], zeilen: Zeile[], vergeben: Set<string>): Zeile[] =>
+    zeilen.map((z) => {
+      const neu: Zeile = { ...z };
+      for (const s of spalten) {
+        if (s.art === "kennung") {
+          let k = typeof neu[s.schluessel] === "string" ? (neu[s.schluessel] as string) : "";
+          // Auch eine doppelte Kennung wird ersetzt — etwa nach dem Kopieren einer Zeile.
+          while (!k || vergeben.has(k)) k = neueKennung();
+          vergeben.add(k);
+          neu[s.schluessel] = k;
+        } else if (s.art === "zeilen" && Array.isArray(neu[s.schluessel])) {
+          neu[s.schluessel] = durch(s.spalten, neu[s.schluessel] as Zeile[], vergeben);
+        }
+      }
+      return neu;
+    });
+  const ergebnis: Daten = { ...daten };
+  const vergeben = new Set<string>();
+  for (const f of felder) {
+    if (f.art === "zeilen" && Array.isArray(ergebnis[f.schluessel])) {
+      ergebnis[f.schluessel] = durch(f.spalten, ergebnis[f.schluessel] as Zeile[], vergeben);
+    }
+  }
+  return ergebnis;
 }
 
 /** Die Angaben eines Formulars: Jedes Feld kommt mit dem Vorsatz „d_". */

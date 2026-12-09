@@ -13,6 +13,7 @@ function leer(spalten: readonly Spalte[]): Zeile {
   for (const s of spalten) {
     zeile[s.schluessel] =
       s.art === "ja_nein" ? false : s.art === "zahl" ? 0 : s.art === "zeilen" ? [] : s.art === "auswahl" ? s.optionen[0]?.wert ?? "" : "";
+    // Eine neue Zeile hat noch keine Kennung; die vergibt der Server beim Speichern.
   }
   return zeile;
 }
@@ -88,6 +89,8 @@ function Zeilenfeld({
             </div>
             <div className="grid gap-3 sm:grid-cols-2">
               {spalten.map((s) => {
+                // Kennungen sieht die Verwaltung nicht; sie wandern mit der Zeile mit.
+                if (s.art === "kennung") return null;
                 if (s.art === "zeilen") {
                   const innere = z[s.schluessel];
                   return (

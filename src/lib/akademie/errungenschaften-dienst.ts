@@ -4,7 +4,7 @@ import { xpAus } from "./aufgaben";
 import { anstehend, auszeichnungen, errungenschaften, leseGefeiert, type Auszeichnung, type Errungenschaft, type Lage } from "./errungenschaften";
 import { baumstand, leseVoraussetzungen, type Knoten } from "./kompetenzbaum";
 import { istSpielart } from "./spiele";
-import { meineBerechtigungen } from "./zugriff";
+import { istFreigegeben, meineBerechtigungen } from "./zugriff";
 
 /**
  * Die Lage eines Kontos, aus der sich alles Erreichte ergibt.
@@ -17,7 +17,7 @@ export async function lageVon(userId: string): Promise<Lage & { knoten: (Knoten 
   const produktIds = rechte.map((r) => r.produktId);
   const kategorien = rechte.map((r) => r.kategorieId).filter((k): k is string => Boolean(k));
 
-  const [bestandene, aufgaben, kapitel, fortschritt, kompetenzen, zeugnisse] = await Promise.all([
+  const [bestandene, aufgaben, kapitel, fortschritt, kompetenzen, zeugnisse, angenommen, mitReview] = await Promise.all([
     db.akademieVersuch.findMany({
       where: { userId, bestanden: true },
       select: { aufgabeId: true, aufgabe: { select: { xp: true, art: true } } },
@@ -46,6 +46,8 @@ export async function lageVon(userId: string): Promise<Lage & { knoten: (Knoten 
       where: { userId, widerrufenAm: null },
       select: { nummer: true, produkt: { select: { name: true } } },
     }),
+    db.akademieProjekt.count({ where: { userId, status: "angenommen" } }),
+    istFreigegeben("projekt_review"),
   ]);
 
   const bestandeneIds = new Set(bestandene.map((b) => b.aufgabeId));
@@ -79,6 +81,8 @@ export async function lageVon(userId: string): Promise<Lage & { knoten: (Knoten 
     })),
     kompetenzen: knoten.map((k) => ({ id: k.id, titel: k.titel, gemeistert: stand.get(k.id)?.zustand === "gemeistert" })),
     zeugnisse: zeugnisse.map((z) => ({ nummer: z.nummer, titel: z.produkt.name })),
+    // Ein angenommenes Projekt bleibt angenommen, auch wenn die Bewertung später abgeschaltet wird.
+    angenommeneProjekte: mitReview || angenommen > 0 ? angenommen : null,
     knoten,
     bestandeneIds,
   };

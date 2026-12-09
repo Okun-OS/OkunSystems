@@ -62,6 +62,9 @@ export async function navigationFuer(userId: string): Promise<Navgruppe[]> {
   if (an("uebungen") && uebungen > 0) {
     lernen.push({ href: "/akademie/challenges", label: "Challenges", symbol: "spiele" });
   }
+  if (gibt("arbeitsbuch")) {
+    lernen.push({ href: "/akademie/arbeitsbuecher", label: "Arbeitsbücher", symbol: "arbeitsbuch" });
+  }
   if (pruefungen > 0) {
     lernen.push({ href: "/akademie/pruefung", label: "Prüfung und Zeugnis", symbol: "zeugnis" });
   }
@@ -71,6 +74,7 @@ export async function navigationFuer(userId: string): Promise<Navgruppe[]> {
   const erstellen: Navpunkt[] = [{ href: "/akademie/prompts", label: "Prompt Library", symbol: "prompts" }];
   if (gibt("rahmen")) erstellen.push({ href: "/akademie/studio", label: "Prompt Studio", symbol: "studio" });
   if (gibt("ablauf")) erstellen.push({ href: "/akademie/ablaeufe", label: "Workflow Library", symbol: "workflows" });
+  if (an("projekte_privat")) erstellen.push({ href: "/akademie/projekte", label: "Meine Projekte", symbol: "projekte" });
 
   const entdecken: Navpunkt[] = [];
   if (gibt("werkzeug")) entdecken.push({ href: "/akademie/werkzeuge", label: "AI Tool Directory", symbol: "tools" });

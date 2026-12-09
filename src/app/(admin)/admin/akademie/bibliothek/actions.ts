@@ -1,5 +1,7 @@
 "use server";
 
+import { randomBytes } from "node:crypto";
+
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
@@ -12,7 +14,7 @@ import {
   leseDaten,
   leseTags,
 } from "@/lib/akademie/bibliothek";
-import { leseAusFormular } from "@/lib/akademie/felder";
+import { leseAusFormular, vergibKennungen } from "@/lib/akademie/felder";
 
 async function nurAdmin(): Promise<string> {
   const session = await auth();
@@ -44,7 +46,9 @@ export async function speichereEintrag(formData: FormData) {
 
   // Die Zusatzfelder kommen mit dem Vorsatz „d_" — so kann kein Feld der Art
   // ein Feld des Eintrags überschreiben.
-  const daten = leseAusFormular(b.felder, formData);
+  const daten = vergibKennungen(b.felder, leseAusFormular(b.felder, formData), () =>
+    randomBytes(6).toString("hex")
+  );
 
   const datumRoh = zeile(formData, "datum", 10);
   const datum = b.mitDatum && /^\d{4}-\d{2}-\d{2}$/.test(datumRoh) ? new Date(`${datumRoh}T12:00:00Z`) : null;

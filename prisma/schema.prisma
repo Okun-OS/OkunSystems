@@ -58,6 +58,8 @@ model User {
   akademieNotizen       AkademieNotiz[]
   akademieMerker        AkademieMerker[]
   akademieEigenePrompts AkademieEigenerPrompt[]
+  akademieArbeitsbuecher AkademieArbeitsbuchStand[]
+  akademieProjekte      AkademieProjekt[]
   akademieAbrufe        AkademieAbruf[]
   akademieEinstellung   AkademieEinstellung?
   akademiePruefungslaeufe AkademiePruefungslauf[]
@@ -2991,7 +2993,8 @@ model AkademieEintrag {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  abrufe AkademieAbruf[]
+  abrufe          AkademieAbruf[]
+  arbeitsbuchstand AkademieArbeitsbuchStand[]
 
   @@index([art, sichtbar, position])
   @@index([lektionId])
@@ -3073,4 +3076,60 @@ model AkademieKompetenz {
   aufgaben AkademieAufgabe[]
 
   @@index([produktId, position])
+}
+
+/// Was jemand in ein Arbeitsbuch geschrieben hat.
+///
+/// Das Arbeitsbuch selbst ist ein Eintrag der Bibliothek; hier stehen nur
+/// die Antworten einer Person. Eine Zeile je Person und Arbeitsbuch — wer
+/// weiterschreibt, schreibt in dieselbe.
+model AkademieArbeitsbuchStand {
+  id        String          @id @default(cuid())
+  userId    String
+  user      User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  eintragId String
+  eintrag   AkademieEintrag @relation(fields: [eintragId], references: [id], onDelete: Cascade)
+
+  /// Antworten je Frage, als JSON: Kennung der Frage → Antwort.
+  antworten String    @default("{}")
+  fertigAm  DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, eintragId])
+}
+
+/// Ein Projekt im Portfolio.
+///
+/// Was jemand mit dem Gelernten im eigenen Betrieb gemacht hat. Es gehoert
+/// der Person: Solange sie es nicht einreicht, zeigt es keine Seite der
+/// Verwaltung.
+model AkademieProjekt {
+  id     String @id @default(cuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  titel        String
+  ausgangslage String  @default("")
+  vorgehen     String  @default("")
+  ergebnis     String  @default("")
+  /// Werkzeuge, durch Komma getrennt.
+  werkzeuge    String  @default("")
+  link         String?
+
+  /// entwurf | eingereicht | zurueck | angenommen
+  status        String    @default("entwurf")
+  eingereichtAm DateTime?
+
+  /// Die Rueckmeldung eines Menschen — nur nach Einreichung.
+  rueckmeldung  String?
+  bewertetVonId String?
+  bewertetAm    DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId, updatedAt])
+  @@index([status, eingereichtAm])
 }

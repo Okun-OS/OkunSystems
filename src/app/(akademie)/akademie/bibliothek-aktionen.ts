@@ -11,6 +11,7 @@ import {
   speicherePrompt,
   stellePromptWiederHer,
 } from "@/lib/akademie/bibliothek-dienst";
+import { speichereAntworten } from "@/lib/akademie/arbeitsbuch-dienst";
 import { mitgliedOderNull } from "@/lib/akademie/mitglied";
 
 /** Einen Eintrag merken oder vergessen. Liefert den neuen Stand. */
@@ -68,6 +69,19 @@ export async function promptLoeschen(formData: FormData) {
   await loeschePrompt(kreis.userId, id);
   revalidatePath("/akademie/prompts");
   redirect("/akademie/prompts?ansicht=eigene");
+}
+
+/** Antworten in einem Arbeitsbuch sichern. Läuft beim Tippen mit — darum ohne neu zu zeichnen. */
+export async function arbeitsbuchSpeichern(
+  eintragId: string,
+  antworten: Record<string, string | string[]>,
+  fertig?: boolean
+): Promise<{ gespeichertAm: string; fertig: boolean } | { fehler: string }> {
+  const kreis = await mitgliedOderNull();
+  if (!kreis) return { fehler: "Bitte melden Sie sich neu an — Ihre Eingaben stehen noch im Feld." };
+  const ergebnis = await speichereAntworten(kreis, eintragId, antworten, fertig);
+  if (!ergebnis) return { fehler: "Dieses Arbeitsbuch gibt es nicht mehr." };
+  return { gespeichertAm: ergebnis.gespeichertAm.toISOString(), fertig: ergebnis.fertig };
 }
 
 /** Die Neuigkeiten gelten als gelesen — „neu" zählt ab jetzt. */
