@@ -61,6 +61,7 @@ model User {
   akademieArbeitsbuecher AkademieArbeitsbuchStand[]
   akademieProjekte      AkademieProjekt[]
   akademieEinstufungen  AkademieEinstufung[]
+  akademieTutorfragen   AkademieTutorFrage[]
   akademieAbrufe        AkademieAbruf[]
   akademieEinstellung   AkademieEinstellung?
   akademiePruefungslaeufe AkademiePruefungslauf[]
@@ -3152,4 +3153,28 @@ model AkademieEinstufung {
   createdAt DateTime @default(now())
 
   @@index([userId, produktId, createdAt])
+}
+
+/// Eine Frage an den Tutor und seine Antwort.
+///
+/// Fuer die Person selbst: damit sie nachlesen kann, was sie gefragt hat,
+/// und damit eine Rueckfrage an die vorige Antwort anschliessen kann. Die
+/// Verwaltung sieht Zahl und Kosten, nicht den Wortlaut.
+model AkademieTutorFrage {
+  id     String @id @default(cuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  /// Aus welcher Lektion heraus gefragt wurde, falls aus einer.
+  lektionId String?
+  frage     String
+  antwort   String
+  /// Worauf sich die Antwort stuetzt — JSON-Liste mit Titel, Adresse, Marke.
+  quellen   String  @default("[]")
+  /// Hat ein Modell geantwortet, oder stand dazu nichts im Kurs?
+  mitModell Boolean @default(true)
+
+  createdAt DateTime @default(now())
+
+  @@index([userId, createdAt])
 }

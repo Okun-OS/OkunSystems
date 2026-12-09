@@ -42,8 +42,8 @@ noch ein Mailversand liegt).
 | 13 | KI-Portfolio, Projektverwaltung | **vorhanden** (Block F) | Projekte in drei Teilen, privat bis zur Einreichung; Bewertung durch einen Menschen in der Verwaltung; Portfolio als PDF. Keine Benachrichtigung per Mail — der Stand steht im Portal. |
 | 14 | AI Skill Profile | **vorhanden** (Block G) | Selbsteinschätzung je Kompetenz, beliebig oft wiederholbar; die erste bleibt als „vorher“ stehen. Daneben, was in Übungen nachgewiesen ist. Nur für die Person selbst sichtbar. |
 | 15 | Personalisierte Lernpfade | **vorhanden** (Block G) | Gerechnet, nicht von einer KI: aus Baum, Einstufung, gesehenen Lektionen und verfügbarer Zeit je Woche. Eine Empfehlung, keine Sperre. „Ihr nächster Schritt“ auf dem Dashboard. |
-| 16 | AI Tutor mit Kurswissen und Videostellen | fehlt | Nur ein Schalter ohne Funktion. |
-| 17 | AI Playground | fehlt | |
+| 16 | AI Tutor mit Kurswissen und Videostellen | **vorhanden, nicht gegen das echte Modell geprüft** (Block I) | Sucht zuerst die passenden Kursstellen; nur die gehen an das Modell. Antwort mit Belegen, bei Videos an die Sekunde. Findet sich nichts, wird nicht gefragt. 25 Fragen je Person und Tag, jeder Aufruf protokolliert. Schalter standardmäßig aus. Hier nur mit einem Ersatzmodell geprüft — kein API-Schlüssel in dieser Umgebung. |
+| 17 | AI Playground | **vorhanden, nicht gegen das echte Modell geprüft** (Block I) | Auftrag ausführen, auf Wunsch neben einem kleineren Modell. 15 Läufe je Person und Tag; der Vergleich zählt doppelt. Nichts wird gespeichert außer dem Verbrauch. Schalter standardmäßig aus. |
 | 18 | KI-Lexikon, AI Update Center | **vorhanden** (Block C) | Lexikon mit Querverweisen; Updates von Hand gepflegt, mit „neu seit dem letzten Besuch". Kein automatischer Nachrichteneinzug. |
 | 19 | Globale Volltextsuche | **vorhanden** (Block H) | Palette mit Strg/⌘+K über Lektionen, Gesprochenes im Video (mit Sprung an die Stelle), Materialien, Übungen, Bibliothek und Eigenes. Im Wortlaut der Bibliotheks-Prompts wird bewusst nicht gesucht. Einfache Textsuche in der Datenbank, kein Suchindex — reicht für einige tausend Einträge. |
 | 20 | Wiederholung, Lernerinnerungen | fehlt | |
@@ -59,7 +59,7 @@ Schalter ist:
 |---|---|
 | `wasserzeichen` | Der Player zeigt das Wasserzeichen immer; der Schalter wird nicht gelesen. — **behoben (A, B)** |
 | `externe_ki` | Soll jede Verarbeitung durch ein KI-Modell abschalten. Die Übungen rufen das Modell auf, ohne ihn zu lesen. — **behoben (A)**; Spiele brauchen ihn nicht. |
-| `ki_tutor` | Nichts dahinter. |
+| `ki_tutor` | Nichts dahinter. — **behoben (I)**; ebenso `playground`. Beide standardmäßig aus. |
 | `projekte_privat`, `projekt_review` | Nichts dahinter. — **behoben (F)** |
 | `musterloesungen` | Nichts dahinter. — **behoben (D)**: Lösung nach dem Bestehen oder nach drei Fehlversuchen, in der Prüfung nie. |
 | `skilltree`, `aktivitaets_xp` | Werden nicht gelesen. — **behoben (A)** |

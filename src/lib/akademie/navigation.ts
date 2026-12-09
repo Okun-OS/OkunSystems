@@ -78,6 +78,7 @@ export async function navigationFuer(userId: string): Promise<Navgruppe[]> {
   const erstellen: Navpunkt[] = [{ href: "/akademie/prompts", label: "Prompt Library", symbol: "prompts" }];
   if (gibt("rahmen")) erstellen.push({ href: "/akademie/studio", label: "Prompt Studio", symbol: "studio" });
   if (gibt("ablauf")) erstellen.push({ href: "/akademie/ablaeufe", label: "Workflow Library", symbol: "workflows" });
+  if (an("playground")) erstellen.push({ href: "/akademie/playground", label: "AI Playground", symbol: "playground" });
   if (an("projekte_privat")) erstellen.push({ href: "/akademie/projekte", label: "Meine Projekte", symbol: "projekte" });
 
   const entdecken: Navpunkt[] = [];
@@ -89,6 +90,7 @@ export async function navigationFuer(userId: string): Promise<Navgruppe[]> {
   }
 
   const persoenlich: Navpunkt[] = [];
+  if (an("ki_tutor")) persoenlich.push({ href: "/akademie/tutor", label: "AI Tutor", symbol: "tutor" });
   // Ein Profil gibt es nur, wo ein Kurs Kompetenzen hat — sonst stünde dort nichts.
   if (an("uebungen") && an("skilltree") && kompetenzen > 0) {
     persoenlich.push({ href: "/akademie/profil", label: "Mein Kompetenzprofil", symbol: "profil" });

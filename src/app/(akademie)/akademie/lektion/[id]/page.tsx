@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { ArrowLeft, ArrowRight, CheckCircle2, FileText } from "lucide-react";
+import { ArrowLeft, ArrowRight, Bot, CheckCircle2, FileText } from "lucide-react";
 
 import { Dokument } from "@/components/akademie/dokument";
 import { Textinhalt } from "@/components/akademie/textinhalt";
@@ -38,7 +38,7 @@ export default async function LektionSeite({
 
   if (!(await darfLektion(stand.userId, id))) notFound();
 
-  const [lektion, konto, fortschritt, uebungen, umgebung, mitWasserzeichen, mitXp] = await Promise.all([
+  const [lektion, konto, fortschritt, uebungen, umgebung, mitWasserzeichen, mitXp, mitTutor] = await Promise.all([
     db.learningLesson.findUnique({
       where: { id },
       include: {
@@ -64,6 +64,7 @@ export default async function LektionSeite({
     ladeUmgebung(stand.userId, id),
     istFreigegeben("wasserzeichen"),
     istFreigegeben("aktivitaets_xp"),
+    istFreigegeben("ki_tutor"),
   ]);
   if (!lektion || !konto) notFound();
 
@@ -162,6 +163,19 @@ export default async function LektionSeite({
             </form>
           )}
         </div>
+      )}
+
+      {mitTutor && (
+        <Link
+          href={`/akademie/tutor?lektion=${id}`}
+          className="mt-8 flex items-center gap-3 rounded-xl border border-[#1a2840] bg-[#0c1520] px-5 py-4 text-sm text-[#c9d4e4] transition-colors hover:border-[#00b8ff]/50"
+        >
+          <Bot size={17} className="shrink-0 text-[#00b8ff]" />
+          <span className="min-w-0 flex-1">
+            Frage zu dieser Lektion?
+            <span className="block text-[12px] text-[#5b6b7f]">Der Tutor antwortet aus dem Kurs und zeigt die Stelle.</span>
+          </span>
+        </Link>
       )}
 
       {uebungen.length > 0 && (

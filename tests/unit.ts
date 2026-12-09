@@ -57,6 +57,7 @@ import { baumstand, ebenen, gueltigeKanten, leseVoraussetzungen, ordneAn, schlie
 import { HOECHSTENS_AUF_EINMAL, anstehend, auszeichnungen, errungenschaften, leseGefeiert, type Lage } from "../src/lib/akademie/errungenschaften";
 import { alsAnteil, bereinigeEinstufung, inWochen, lernpfad, profil as kompetenzprofil } from "../src/lib/akademie/profil";
 import { ausschnitt, enthaeltAlle, fundstelle, hebeHervor, ordne, varianten, zerlegeAnfrage } from "../src/lib/akademie/suche";
+import { baueTutoranfrage, bewertePassage, fragewoerter, genannteQuellen, leseQuellen, quellenFuer, stuecke, waehlePassagen, type Passage } from "../src/lib/akademie/tutor";
 import {
   SPIELE,
   geheWeg,
@@ -3202,6 +3203,72 @@ test("Treffer stehen nach Gruppen, Titeltreffer vorn", () => {
   const t = (gruppe: string, titel: string) => ({ gruppe, titel, text: "", href: titel });
   const sortiert = ordne([t("Lexikon", "Token"), t("Meine Notizen", "Lektion 1"), t("Lektionen", "Was ist ein Kontextfenster"), t("Lektionen", "Token zählen")], ["token"]);
   assert.deepEqual(sortiert.map((x) => x.titel), ["Token zählen", "Was ist ein Kontextfenster", "Token", "Lektion 1"]);
+});
+
+
+// ——— Academy: Tutor ———
+
+const KURS: Passage[] = [
+  { art: "video", titel: "Die Anatomie eines guten Auftrags", text: "Ein guter Auftrag an ein Sprachmodell hat sechs Bestandteile: Rolle, Zusammenhang, Aufgabe, Format, Zielgruppe, Beispiel.", href: "/akademie/lektion/l1?t=9", marke: "0:09", lektionId: "l1" },
+  { art: "text", titel: "Wo die Zeit bleibt", text: "Der größte Zeitfresser ist selten der, über den am meisten geklagt wird.", href: "/akademie/lektion/l2", lektionId: "l2" },
+  { art: "lexikon", titel: "Lexikon: Halluzination", text: "Eine Antwort, die überzeugend klingt und falsch ist.", href: "/akademie/lexikon#h" },
+  { art: "video", titel: "Wo die Zeit bleibt", text: "Fehlt ein Bestandteil im Auftrag, rät das Modell.", href: "/akademie/lektion/l2?t=40", marke: "0:40", lektionId: "l2" },
+];
+
+test("aus einer Frage bleiben die Worte, auf die es ankommt", () => {
+  assert.deepEqual(fragewoerter("Was sind eigentlich die Bestandteile von einem guten Auftrag?"), ["bestandteile", "guten", "auftrag"]);
+  // Umlaute werden angeglichen, damit die Frage zur Stelle passt, wie auch immer sie geschrieben ist.
+  assert.deepEqual(fragewoerter("Größter Zeitfresser"), ["groesster", "zeitfresser"]);
+  assert.deepEqual(fragewoerter("Und wie ist das?"), []);
+});
+
+test("zu einer Frage werden die passenden Stellen gewählt — und nur die", () => {
+  const stellen = waehlePassagen(KURS, "Welche Bestandteile hat ein guter Auftrag?");
+  assert.deepEqual(stellen.map((p) => p.href), ["/akademie/lektion/l1?t=9", "/akademie/lektion/l2?t=40"]);
+  // Der Titel zählt doppelt, und Mehrzahl oder Beugung stören nicht.
+  assert.ok(bewertePassage(KURS[2], ["halluzinationen"]) === 2);
+  // Wer aus einer Lektion heraus fragt, bekommt deren Stellen zuerst.
+  assert.equal(waehlePassagen(KURS, "Welche Bestandteile hat ein Auftrag?", { lektionId: "l2" })[0].lektionId, "l2");
+  // Passt nichts, gibt es nichts — und damit keinen Aufruf beim Modell.
+  assert.deepEqual(waehlePassagen(KURS, "Wie wird das Wetter morgen in Hamburg?"), []);
+  assert.deepEqual(waehlePassagen(KURS, "Und wie ist das?"), []);
+});
+
+test("die Stellen für das Modell bleiben unter der Obergrenze", () => {
+  const viele = Array.from({ length: 20 }, (_, i) => ({ art: "text" as const, titel: `Auftrag ${i}`, text: "Auftrag ".repeat(100), href: `/akademie/lektion/x${i}` }));
+  const gewaehlt = waehlePassagen(viele, "Was ist ein Auftrag?", { max: 6, zeichenMax: 2000 });
+  assert.ok(gewaehlt.length >= 1 && gewaehlt.length <= 6);
+  assert.ok(gewaehlt.reduce((s, p) => s + p.text.length, 0) <= 2000);
+  // Die erste Stelle geht immer mit, auch wenn sie allein die Grenze sprengt.
+  assert.equal(waehlePassagen(viele, "Was ist ein Auftrag?", { zeichenMax: 10 }).length, 1);
+});
+
+test("die Anfrage an das Modell trennt Auszüge, Vorgeschichte und Frage", () => {
+  const anfrage = baueTutoranfrage("Und was ist mit dem Format?", KURS.slice(0, 2), { frage: "Welche Bestandteile?", antwort: "Sechs [1]." });
+  assert.ok(anfrage.includes("[1] Die Anatomie eines guten Auftrags (Video, ab 0:09)"));
+  assert.ok(anfrage.includes("[2] Wo die Zeit bleibt"));
+  assert.ok(anfrage.indexOf("AUSZÜGE AUS DEM KURS") < anfrage.indexOf("DIE FRAGE DAVOR") && anfrage.indexOf("DIE FRAGE DAVOR") < anfrage.indexOf("=== DIE FRAGE ==="));
+  assert.ok(!baueTutoranfrage("Frage?", KURS.slice(0, 1), null).includes("DIE FRAGE DAVOR"));
+});
+
+test("unter der Antwort stehen die Stellen, die sie nennt", () => {
+  assert.deepEqual(genannteQuellen("Sechs Teile [2], siehe auch [1] und nochmal [2]. Unsinn: [9] [0]", 3), [2, 1]);
+  const q = quellenFuer("Das steht im Video [1].", KURS.slice(0, 2));
+  assert.deepEqual(q, [{ nummer: 1, titel: "Die Anatomie eines guten Auftrags", href: "/akademie/lektion/l1?t=9", marke: "0:09" }]);
+  // Nennt die Antwort keine Nummer, stehen alle Stellen da — lieber eine zu viel als keine.
+  assert.equal(quellenFuer("Eine Antwort ohne Beleg.", KURS.slice(0, 2)).length, 2);
+  // Aus der Datenbank kommt nur zurück, was in die Academy führt.
+  assert.deepEqual(leseQuellen('[{"nummer":1,"titel":"A","href":"/akademie/lektion/l1"},{"nummer":2,"titel":"B","href":"https://example.com"},{"nummer":0,"titel":"C","href":"/akademie/x"}]').map((x) => x.nummer), [1]);
+  assert.deepEqual(leseQuellen("kaputt"), []);
+});
+
+test("ein langer Text wird an Absätzen geteilt", () => {
+  const text = `${"a".repeat(400)}\n\n${"b".repeat(400)}\n\n${"c".repeat(400)}\n\n${"d".repeat(2000)}`;
+  const teile = stuecke(text, 900);
+  assert.ok(teile.every((t) => t.length <= 900));
+  assert.equal(teile.join("").replace(/\n/g, "").length, 3200);
+  assert.ok(teile[0].includes("a") && teile[0].includes("b") && !teile[0].includes("c"));
+  assert.deepEqual(stuecke("  \n\n "), []);
 });
 
 console.log(`\n${passed} Tests bestanden.\n`);
