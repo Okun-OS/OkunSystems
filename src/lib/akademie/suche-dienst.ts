@@ -202,6 +202,8 @@ export async function suche(kreis: Sichtkreis, anfrage: string): Promise<{ worte
   for (const e of eintraege) {
     if (!istEintragsart(e.art)) continue;
     if (e.art === "vorteil" && !mitPartnern) continue;
+    // Eine Lernkarte ist eine Frage; ihr Treffer verriete die Antwort.
+    if (e.art === "karte") continue;
     const n = jeArt.get(e.art) ?? 0;
     if (n >= JE_QUELLE) continue;
     jeArt.set(e.art, n + 1);

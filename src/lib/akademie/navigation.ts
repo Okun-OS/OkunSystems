@@ -69,6 +69,10 @@ export async function navigationFuer(userId: string): Promise<Navgruppe[]> {
   if (gibt("arbeitsbuch")) {
     lernen.push({ href: "/akademie/arbeitsbuecher", label: "Arbeitsbücher", symbol: "arbeitsbuch" });
   }
+  // Karten sind die Begriffe des Lexikons und die Lernkarten zu den Lektionen.
+  if (gibt("begriff") || gibt("karte")) {
+    lernen.push({ href: "/akademie/wiederholen", label: "Wiederholen", symbol: "wiederholen" });
+  }
   if (pruefungen > 0) {
     lernen.push({ href: "/akademie/pruefung", label: "Prüfung und Zeugnis", symbol: "zeugnis" });
   }

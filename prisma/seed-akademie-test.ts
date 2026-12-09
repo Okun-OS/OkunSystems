@@ -450,6 +450,32 @@ Ton: {{ton}}.
     daten: { beispiel: "", verwandt: ["Kontextfenster [TEST]", "Ein Begriff, den es nicht gibt"] },
   },
   {
+    id: "test-ak-eintrag-karte-1",
+    art: "karte",
+    titel: "[TEST] Welche drei Angaben gehören in fast jeden Auftrag an ein Sprachmodell?",
+    kurz: "Die Rolle, die Aufgabe und das gewünschte Ergebnis.",
+    kategorie: "Grundlagen",
+    lektionId: "test-ak-lek-1-1",
+    daten: { erklaerung: "Fehlt eines davon, rät das Modell — und rät es falsch, sieht die Antwort trotzdem überzeugend aus." },
+  },
+  {
+    id: "test-ak-eintrag-karte-2",
+    art: "karte",
+    titel: "[TEST] Woran erkennen Sie, dass eine Antwort geprüft werden muss?",
+    kurz: "An Zahlen, Namen, Zitaten und Quellen — alles, was sich nachschlagen lässt.",
+    kategorie: "Grenzen",
+    daten: { erklaerung: "" },
+  },
+  {
+    id: "test-ak-eintrag-karte-3",
+    art: "karte",
+    titel: "[TEST] Was gehört nicht in einen Prompt?",
+    kurz: "Personenbezogene und vertrauliche Daten, für die es keine Freigabe gibt.",
+    kategorie: "Sicherheit",
+    lektionId: "test-ak-lek-2-1",
+    daten: { erklaerung: "Diese Karte hängt an einer Lektion und erscheint erst, wenn die Lektion abgeschlossen ist." },
+  },
+  {
     id: "test-ak-eintrag-neuigkeit-1",
     art: "neuigkeit",
     titel: "[TEST] Beispielmeldung: Ein Anbieter ändert seine Preise",
@@ -766,6 +792,7 @@ async function entfernen() {
   const eintragIds = EINTRAEGE.map((e) => e.id);
   await prisma.akademieMerker.deleteMany({ where: { art: "eintrag", zielId: { in: eintragIds } } });
   await prisma.akademieArbeitsbuchStand.deleteMany({ where: { eintragId: { in: eintragIds } } });
+  await prisma.akademieKarte.deleteMany({ where: { eintragId: { in: eintragIds } } });
   await prisma.akademieEintrag.deleteMany({ where: { id: { in: eintragIds } } });
   await prisma.akademieKompetenz.deleteMany({ where: { id: { in: KOMPETENZEN.map((k) => k.id) } } });
   const spielSchluessel = SPIELE.map((sp) => sp.schluessel);

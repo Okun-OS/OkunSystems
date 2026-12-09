@@ -87,10 +87,14 @@ export default async function AkademieVerwaltung() {
             , eingereichte{" "}
             <Link href="/admin/akademie/projekte" className="text-[#00b8ff] hover:underline">
               Projekte{wartend > 0 ? ` (${wartend} offen)` : ""}
-            </Link>{" "}
-            und{" "}
+            </Link>
+            ,{" "}
             <Link href="/admin/akademie/pruefungen" className="text-[#00b8ff] hover:underline">
               Prüfungen
+            </Link>{" "}
+            und{" "}
+            <Link href="/admin/akademie/erinnerungen" className="text-[#00b8ff] hover:underline">
+              Lernerinnerungen
             </Link>
             .
           </p>

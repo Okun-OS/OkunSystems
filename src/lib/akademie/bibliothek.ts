@@ -21,7 +21,7 @@ export type { Daten, Feld, Option, Spalte, Wert, Zeile } from "./felder";
  * neue Beschreibung und keine neue Verwaltungsseite.
  */
 
-export const ARTEN = ["prompt", "rahmen", "werkzeug", "ablauf", "arbeitsbuch", "begriff", "neuigkeit", "vorteil"] as const;
+export const ARTEN = ["prompt", "rahmen", "werkzeug", "ablauf", "arbeitsbuch", "begriff", "karte", "neuigkeit", "vorteil"] as const;
 export type Eintragsart = (typeof ARTEN)[number];
 
 export function istEintragsart(wert: string): wert is Eintragsart {
@@ -267,6 +267,25 @@ export const BESCHREIBUNG: Record<Eintragsart, Artbeschreibung> = {
       { schluessel: "verwandt", label: "Verwandte Begriffe", art: "liste", hilfe: "Je Zeile ein Begriff, so geschrieben wie sein Titel." },
     ],
   },
+  karte: {
+    art: "karte",
+    einzahl: "Lernkarte",
+    mehrzahl: "Lernkarten",
+    pfad: "/akademie/wiederholen",
+    kurzLabel: "Die Antwort, kurz",
+    inhaltLabel: null,
+    mitDatum: false,
+    mitDetailseite: false,
+    felder: [
+      {
+        schluessel: "erklaerung",
+        label: "Erklärung zur Antwort",
+        art: "text",
+        hilfe:
+          "Der Titel ist die Frage, das Feld darüber die Antwort. Hängt die Karte an einer Lektion, kommt sie erst dran, wenn die Lektion abgeschlossen ist. Die Begriffe des Lexikons sind von selbst Lernkarten.",
+      },
+    ],
+  },
   neuigkeit: {
     art: "neuigkeit",
     einzahl: "Neuigkeit",
@@ -344,6 +363,7 @@ export function fehltZurVeroeffentlichung(
   if (art === "begriff" && !eintrag.kurz?.trim()) fehlt.push("Erklärung in einem Satz");
   if (art === "neuigkeit" && !eintrag.datum) fehlt.push("Datum");
   if (art === "vorteil" && !eintrag.kurz?.trim()) fehlt.push("Der Vorteil");
+  if (art === "karte" && !eintrag.kurz?.trim()) fehlt.push("Die Antwort");
   return fehlt;
 }
 

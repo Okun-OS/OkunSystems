@@ -57,6 +57,7 @@ import { baumstand, ebenen, gueltigeKanten, leseVoraussetzungen, ordneAn, schlie
 import { HOECHSTENS_AUF_EINMAL, anstehend, auszeichnungen, errungenschaften, leseGefeiert, type Lage } from "../src/lib/akademie/errungenschaften";
 import { alsAnteil, bereinigeEinstufung, inWochen, lernpfad, profil as kompetenzprofil } from "../src/lib/akademie/profil";
 import { ausschnitt, enthaeltAlle, fundstelle, hebeHervor, ordne, varianten, zerlegeAnfrage } from "../src/lib/akademie/suche";
+import { ERINNERUNG_BIS_TAGE, NEU_JE_TAG, PAUSEN, SITZUNG_MAX, naechsterStand, sitzung, sollErinnern, verteilung, type Kandidat, type Stand } from "../src/lib/akademie/wiederholung";
 import { baueTutoranfrage, bewertePassage, fragewoerter, genannteQuellen, leseQuellen, quellenFuer, stuecke, waehlePassagen, type Passage } from "../src/lib/akademie/tutor";
 import {
   SPIELE,
@@ -3269,6 +3270,121 @@ test("ein langer Text wird an Absätzen geteilt", () => {
   assert.equal(teile.join("").replace(/\n/g, "").length, 3200);
   assert.ok(teile[0].includes("a") && teile[0].includes("b") && !teile[0].includes("c"));
   assert.deepEqual(stuecke("  \n\n "), []);
+});
+
+// ——— Wiederholen ———
+
+const TAG = 24 * 60 * 60 * 1000;
+const HEUTE = new Date("2026-12-09T10:00:00");
+const vor = (tage: number) => new Date(HEUTE.getTime() - tage * TAG);
+const kandidat = (id: string, art: "begriff" | "karte" = "karte"): Kandidat => ({ id, art, frage: `Frage ${id}`, antwort: `Antwort ${id}`, erklaerung: "" });
+const kartenstand = (eintragId: string, fach: number, faelligVor: number, angelegtVor = 30): Stand => ({ eintragId, fach, faelligAm: vor(faelligVor), createdAt: vor(angelegtVor) });
+
+test("eine gewusste Karte wandert ein Fach weiter, eine verfehlte fängt vorn an", () => {
+  // Neu und gewusst: erstes Fach, morgen wieder.
+  assert.deepEqual(naechsterStand(0, true, HEUTE), { fach: 1, faelligAm: new Date(HEUTE.getTime() + PAUSEN[0] * TAG) });
+  assert.deepEqual(naechsterStand(1, true, HEUTE), { fach: 2, faelligAm: new Date(HEUTE.getTime() + PAUSEN[1] * TAG) });
+  // Im letzten Fach bleibt sie, mit der längsten Pause.
+  assert.deepEqual(naechsterStand(5, true, HEUTE), { fach: 5, faelligAm: new Date(HEUTE.getTime() + 35 * TAG) });
+  assert.equal(naechsterStand(99, true, HEUTE).fach, 5);
+  // Verfehlt: zurück ins erste Fach, und noch heute wieder dran.
+  const zurueck = naechsterStand(4, false, HEUTE);
+  assert.equal(zurueck.fach, 1);
+  assert.ok(zurueck.faelligAm.getTime() - HEUTE.getTime() < TAG / 2);
+  // Die Pausen wachsen von Fach zu Fach.
+  assert.ok(PAUSEN.every((p, i) => i === 0 || p > PAUSEN[i - 1]));
+});
+
+test("eine Karte, die noch nicht dran war, steigt nicht auf", () => {
+  // Verfehlt und in derselben Sitzung gewusst: Sie bleibt im ersten Fach und kommt morgen.
+  assert.deepEqual(naechsterStand(1, true, HEUTE, false), { fach: 1, faelligAm: new Date(HEUTE.getTime() + PAUSEN[0] * TAG) });
+  // War sie dran, steigt sie wie gewohnt.
+  assert.equal(naechsterStand(1, true, HEUTE, true).fach, 2);
+  // Auch weiter hinten: zu früh gewusst heißt, die Pause beginnt neu, das Fach bleibt.
+  assert.deepEqual(naechsterStand(3, true, HEUTE, false), { fach: 3, faelligAm: new Date(HEUTE.getTime() + PAUSEN[2] * TAG) });
+  // Verfehlt bleibt verfehlt, ob dran oder nicht.
+  assert.equal(naechsterStand(3, false, HEUTE, false).fach, 1);
+  // Eine neue Karte hat kein Fach, in dem sie bleiben könnte.
+  assert.equal(naechsterStand(0, true, HEUTE, false).fach, 1);
+});
+
+test("eine Sitzung zeigt erst das Fällige, das Älteste zuerst, dann Neues", () => {
+  const karten = ["a", "b", "c", "d"].map((id) => kandidat(id));
+  const s = sitzung(karten, [kartenstand("a", 2, 1), kartenstand("b", 3, 5), kartenstand("c", 4, -3)], HEUTE);
+  // b ist am längsten überfällig, c ist noch nicht dran, d ist neu.
+  assert.deepEqual(s.karten.map((k) => k.id), ["b", "a", "d"]);
+  assert.deepEqual(s.karten.map((k) => k.fach), [3, 2, 0]);
+  assert.deepEqual([s.faellig, s.neu, s.gesamt, s.gelernt], [2, 1, 4, 3]);
+});
+
+test("an einem Tag kommen nur begrenzt viele neue Karten dazu", () => {
+  const viele = Array.from({ length: 30 }, (_, i) => kandidat(`k${i}`));
+  assert.equal(sitzung(viele, [], HEUTE).karten.length, NEU_JE_TAG);
+  // Fünf sind heute schon dazugekommen — dann bleiben drei.
+  const heute = Array.from({ length: 5 }, (_, i) => ({ eintragId: `k${i}`, fach: 1, faelligAm: new Date(HEUTE.getTime() + TAG), createdAt: new Date(HEUTE.getTime() - 60 * 60 * 1000) }));
+  const rest = sitzung(viele, heute, HEUTE);
+  assert.equal(rest.neu, NEU_JE_TAG - 5);
+  assert.deepEqual(rest.karten.map((k) => k.id), ["k5", "k6", "k7"]);
+  // Ist das Tagesmaß voll, kommt nichts Neues mehr — Fälliges schon.
+  const voll = Array.from({ length: NEU_JE_TAG }, (_, i) => ({ eintragId: `k${i}`, fach: 1, faelligAm: i === 0 ? vor(0.01) : new Date(HEUTE.getTime() + TAG), createdAt: new Date(HEUTE.getTime() - 60 * 60 * 1000) }));
+  assert.deepEqual(sitzung(viele, voll, HEUTE).karten.map((k) => k.id), ["k0"]);
+});
+
+test("eine Sitzung hat eine Obergrenze, und fremde Stände zählen nicht", () => {
+  const viele = Array.from({ length: 40 }, (_, i) => kandidat(`k${i}`));
+  const alleFaellig = viele.map((k, i) => kartenstand(k.id, 1, i + 1));
+  const s = sitzung(viele, alleFaellig, HEUTE);
+  assert.equal(s.karten.length, SITZUNG_MAX);
+  assert.equal(s.faellig, 40);
+  // Ein Stand zu einer Karte, die es für dieses Konto nicht mehr gibt, bringt keine Karte hervor.
+  const fremd = sitzung([kandidat("a")], [kartenstand("gibt-es-nicht", 3, 2)], HEUTE);
+  assert.deepEqual(fremd.karten.map((k) => k.id), ["a"]);
+  assert.equal(fremd.gelernt, 0);
+});
+
+test("der Karteikasten zählt je Fach, was darin liegt", () => {
+  assert.deepEqual(verteilung([{ fach: 1 }, { fach: 1 }, { fach: 3 }, { fach: 5 }, { fach: 9 }], 8), [3, 2, 0, 1, 0, 2]);
+  assert.deepEqual(verteilung([], 0), [0, 0, 0, 0, 0, 0]);
+});
+
+test("erinnert wird nur auf Wunsch, nach einer Woche Pause und höchstens wöchentlich", () => {
+  const lage = { gewuenscht: true, zuletztGelernt: vor(8), zuletztErinnert: null, offeneSchritte: 3, faelligeKarten: 0, jetzt: HEUTE };
+  assert.equal(sollErinnern(lage), true);
+  assert.equal(sollErinnern({ ...lage, gewuenscht: false }), false);
+  // Wer vor drei Tagen gelernt hat, braucht keine Erinnerung.
+  assert.equal(sollErinnern({ ...lage, zuletztGelernt: vor(3) }), false);
+  // Wer nie angefangen hat, wird nicht an etwas erinnert, das er nie begonnen hat.
+  assert.equal(sollErinnern({ ...lage, zuletztGelernt: null }), false);
+  // Die letzte Erinnerung ist vier Tage her — die nächste kommt frühestens nach sieben.
+  assert.equal(sollErinnern({ ...lage, zuletztErinnert: vor(4) }), false);
+  assert.equal(sollErinnern({ ...lage, zuletztGelernt: vor(15), zuletztErinnert: vor(7) }), true);
+  // Nichts mehr zu tun: keine Post. Fällige Karten allein genügen aber als Anlass.
+  assert.equal(sollErinnern({ ...lage, offeneSchritte: 0 }), false);
+  assert.equal(sollErinnern({ ...lage, offeneSchritte: 0, faelligeKarten: 4 }), true);
+});
+
+test("nach vier Wochen ohne Besuch hören die Erinnerungen auf", () => {
+  const lage = { gewuenscht: true, zuletztErinnert: null, offeneSchritte: 3, faelligeKarten: 0, jetzt: HEUTE };
+  assert.equal(sollErinnern({ ...lage, zuletztGelernt: vor(ERINNERUNG_BIS_TAGE - 1) }), true);
+  assert.equal(sollErinnern({ ...lage, zuletztGelernt: vor(ERINNERUNG_BIS_TAGE + 1) }), false);
+  // Zwischen Tag 7 und Tag 30 liegen bei wöchentlichem Abstand höchstens vier Nachrichten.
+  let gesendet = 0;
+  let zuletztErinnert: Date | null = null;
+  const start = vor(0);
+  for (let tag = 0; tag <= 90; tag++) {
+    const jetzt = new Date(start.getTime() + tag * TAG);
+    if (sollErinnern({ gewuenscht: true, zuletztGelernt: start, zuletztErinnert, offeneSchritte: 1, faelligeKarten: 0, jetzt })) {
+      gesendet++;
+      zuletztErinnert = jetzt;
+    }
+  }
+  assert.equal(gesendet, 4);
+});
+
+test("eine Lernkarte braucht Frage und Antwort", () => {
+  const frage = { titel: "Was ist ein Prompt?", inhalt: null, datum: null };
+  assert.deepEqual(fehltZurVeroeffentlichung("karte", { ...frage, kurz: "" }, leseDaten("karte", {})), ["Die Antwort"]);
+  assert.deepEqual(fehltZurVeroeffentlichung("karte", { ...frage, kurz: "Der Auftrag an das Modell." }, leseDaten("karte", {})), []);
 });
 
 console.log(`\n${passed} Tests bestanden.\n`);

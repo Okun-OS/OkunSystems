@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { ArrowRight, CheckCircle2, Clock, Laptop, Lock, Play, ShieldCheck } from "lucide-react";
+import { ArrowRight, CheckCircle2, Clock, Laptop, Lock, Play, Repeat, ShieldCheck } from "lucide-react";
 
 import { db } from "@/lib/db";
+import { sichtkreis } from "@/lib/akademie/bibliothek-dienst";
 import { kursprofile } from "@/lib/akademie/profil-dienst";
+import { faelligeKarten } from "@/lib/akademie/wiederholung-dienst";
 import { SLOTS } from "@/lib/akademie/zugang";
 
 import { registriereGeraet } from "./aktionen";
@@ -58,14 +60,16 @@ export default async function AkademieStart() {
     );
   }
 
-  const [bereiche, fortschritt, profile] = await Promise.all([
+  const [bereiche, fortschritt, profile, kreis] = await Promise.all([
     meinLernstoff(stand.berechtigungen),
     db.lessonProgress.findMany({
       where: { userId: stand.userId },
       select: { lessonId: true, status: true, progressPct: true },
     }),
     kursprofile(stand.userId),
+    sichtkreis(stand.userId),
   ]);
+  const karten = kreis ? await faelligeKarten(kreis) : { jetzt: 0, gesamt: 0 };
   // Der nächste Schritt aus dem Lernpfad — des ersten Kurses, in dem noch etwas aussteht.
   const naechster = profile.find((p) => p.schritte.length > 0)?.schritte[0] ?? null;
   const standJeLektion = new Map(fortschritt.map((f) => [f.lessonId, f]));
@@ -109,6 +113,19 @@ export default async function AkademieStart() {
               {naechster.art === "lektion" ? "Lektion" : "Übung"} · ca. {naechster.minuten} min · {naechster.grund}
             </span>
           </span>
+        </Link>
+      )}
+
+      {karten.jetzt > 0 && (
+        <Link
+          href="/akademie/wiederholen"
+          className={`group mb-10 flex items-center gap-3 rounded-xl border border-[#1a2840] bg-[#0c1520] px-5 py-3.5 transition-colors hover:border-[#00b8ff]/50 ${naechster ? "-mt-6" : ""}`}
+        >
+          <Repeat size={15} className="shrink-0 text-[#00b8ff]" />
+          <span className="flex-1 text-[13px] text-[#c9d4e4]">
+            {karten.jetzt === 1 ? "Eine Karte ist" : `${karten.jetzt} Karten sind`} zum Wiederholen dran — ein paar Minuten.
+          </span>
+          <ArrowRight size={14} className="shrink-0 text-[#5b6b7f] transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" />
         </Link>
       )}
 

@@ -62,6 +62,7 @@ model User {
   akademieProjekte      AkademieProjekt[]
   akademieEinstufungen  AkademieEinstufung[]
   akademieTutorfragen   AkademieTutorFrage[]
+  akademieKarten        AkademieKarte[]
   akademieAbrufe        AkademieAbruf[]
   akademieEinstellung   AkademieEinstellung?
   akademiePruefungslaeufe AkademiePruefungslauf[]
@@ -2855,6 +2856,8 @@ model AkademieEinstellung {
   erinnerungen Boolean @default(false)
   /// Wann die Neuigkeiten zuletzt angesehen wurden — fuer „neu seit".
   neuigkeitenGesehenAm DateTime?
+  /// Wann die letzte Lernerinnerung hinausging — damit es bei einer je Woche bleibt.
+  erinnertAm DateTime?
   /// Was schon gewuerdigt wurde — Stufen, Module, Auszeichnungen — als
   /// JSON-Liste von Schluesseln. Null heisst: noch nie abgeglichen.
   gefeiert String?
@@ -2997,6 +3000,7 @@ model AkademieEintrag {
 
   abrufe          AkademieAbruf[]
   arbeitsbuchstand AkademieArbeitsbuchStand[]
+  karten           AkademieKarte[]
 
   @@index([art, sichtbar, position])
   @@index([lektionId])
@@ -3177,4 +3181,29 @@ model AkademieTutorFrage {
   createdAt DateTime @default(now())
 
   @@index([userId, createdAt])
+}
+
+/// Der Stand einer Lernkarte bei einer Person.
+///
+/// Die Karte selbst ist ein Eintrag der Bibliothek — ein Begriff des Lexikons
+/// oder eine eigens geschriebene Lernkarte. Hier steht nur, in welchem Fach
+/// sie bei dieser Person liegt und wann sie wieder dran ist.
+model AkademieKarte {
+  id        String          @id @default(cuid())
+  userId    String
+  user      User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  eintragId String
+  eintrag   AkademieEintrag @relation(fields: [eintragId], references: [id], onDelete: Cascade)
+
+  /// Das Fach, 1 bis 5. Je hoeher, desto laenger die Pause bis zur naechsten Wiederholung.
+  fach      Int      @default(1)
+  faelligAm DateTime
+  gewusst   Int      @default(0)
+  verfehlt  Int      @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, eintragId])
+  @@index([userId, faelligAm])
 }

@@ -64,8 +64,9 @@ export default async function EinstellungenSeite({
             <span>
               <span className="block text-sm text-[#c9d4e4]">Erinnerung per E-Mail</span>
               <span className="block text-[11.5px] text-[#5b6b7f] leading-relaxed mt-0.5">
-                Eine kurze Nachricht, wenn Sie eine Woche nicht gelernt haben. Höchstens eine in
-                der Woche, jederzeit hier abschaltbar.
+                Eine kurze Nachricht mit Ihrem nächsten Schritt, wenn Sie eine Woche nicht gelernt
+                haben. Höchstens eine in der Woche; nach vier Wochen hören sie von selbst auf.
+                Abschaltbar hier oder über den Link in jeder Nachricht.
               </span>
             </span>
           </label>

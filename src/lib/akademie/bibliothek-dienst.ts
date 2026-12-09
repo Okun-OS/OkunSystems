@@ -228,7 +228,8 @@ export async function eintraegeZurLektion(
   lektionId: string
 ): Promise<{ id: string; art: Eintragsart; titel: string; kurz: string | null; pfad: string }[]> {
   const zeilenDb = await db.akademieEintrag.findMany({
-    where: { lektionId, ...woSichtbar(kreis) },
+    // Lernkarten gehören in den Karteikasten — unter der Lektion stünde ihre Antwort offen da.
+    where: { lektionId, art: { not: "karte" }, ...woSichtbar(kreis) },
     orderBy: REIHENFOLGE,
     select: { id: true, art: true, titel: true, kurz: true },
   });

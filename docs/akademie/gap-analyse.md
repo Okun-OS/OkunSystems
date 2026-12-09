@@ -46,7 +46,7 @@ noch ein Mailversand liegt).
 | 17 | AI Playground | **vorhanden, nicht gegen das echte Modell geprüft** (Block I) | Auftrag ausführen, auf Wunsch neben einem kleineren Modell. 15 Läufe je Person und Tag; der Vergleich zählt doppelt. Nichts wird gespeichert außer dem Verbrauch. Schalter standardmäßig aus. |
 | 18 | KI-Lexikon, AI Update Center | **vorhanden** (Block C) | Lexikon mit Querverweisen; Updates von Hand gepflegt, mit „neu seit dem letzten Besuch". Kein automatischer Nachrichteneinzug. |
 | 19 | Globale Volltextsuche | **vorhanden** (Block H) | Palette mit Strg/⌘+K über Lektionen, Gesprochenes im Video (mit Sprung an die Stelle), Materialien, Übungen, Bibliothek und Eigenes. Im Wortlaut der Bibliotheks-Prompts wird bewusst nicht gesucht. Einfache Textsuche in der Datenbank, kein Suchindex — reicht für einige tausend Einträge. |
-| 20 | Wiederholung, Lernerinnerungen | fehlt | |
+| 20 | Wiederholung, Lernerinnerungen | **vorhanden; Mailversand nicht verifiziert** (Block J) | Karteikasten mit fünf Fächern und wachsenden Pausen (1, 3, 7, 16, 35 Tage). Karten sind die Begriffe des Lexikons und eigens geschriebene Lernkarten; eine Karte zu einer Lektion erscheint erst, wenn die Lektion abgeschlossen ist. Höchstens 8 neue Karten am Tag, 25 je Sitzung. Erinnerungen nur auf Wunsch des Lernenden, frühestens nach 7 Tagen ohne Lernen, höchstens wöchentlich, nach 30 Tagen nicht mehr; Abmeldelink ohne Anmeldung. Schalter standardmäßig aus. Der Versand braucht den Mailschlüssel und einen täglichen Zeitplan — beides richtet der Betreiber ein; bis dahin Probelauf und Anstoß von Hand in der Verwaltung. Hier nur als Probelauf geprüft, es ist keine Nachricht verschickt worden. |
 | 21 | Sicherheit, Lizenz, Kopierschutz | teilweise | siehe unten |
 
 ## Schalter ohne Funktion
@@ -64,6 +64,7 @@ Schalter ist:
 | `musterloesungen` | Nichts dahinter. — **behoben (D)**: Lösung nach dem Bestehen oder nach drei Fehlversuchen, in der Prüfung nie. |
 | `skilltree`, `aktivitaets_xp` | Werden nicht gelesen. — **behoben (A)** |
 | `bewertete_aufgaben` | Nur als Voraussetzung der Prüfung wirksam. — **behoben (A)**: aus heißt Rückmeldung ohne Punkte und ohne Bestehen. |
+| `erinnerungen` | Zeigte nur ein Häkchen in den Einstellungen, verschickt wurde nichts. — **behoben (J)**; standardmäßig aus. |
 
 ## Sicherheit und Kopierschutz im Einzelnen
 
