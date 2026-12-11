@@ -1,0 +1,424 @@
+{
+  "id": "10.01",
+  "moduleId": "10",
+  "type": "animated_video",
+  "template": "motion",
+  "version": 1,
+  "status": "draft",
+  "locale": "de-DE",
+  "title": "Was Automatisierung wirklich bedeutet",
+  "workingTitle": "The Automated Business",
+  "practiceCase": "Was läuft automatisch?",
+  "minutes": 6,
+  "learningObjectives": [
+    "Du unterscheidest in einem Ablauf feste Regeln von sprachlicher Interpretation.",
+    "Du erklärst, warum Automatisierung nicht dasselbe ist wie KI.",
+    "Du benennst für einen Schritt, ob ihn eine Regel, ein Modell oder ein Mensch erledigen sollte."
+  ],
+  "sections": [
+    {
+      "type": "intro",
+      "title": "Einstieg",
+      "problem": "Bei jeder neuen Anfrage wird ein Ordner angelegt und eine individuelle Antwort verfasst.",
+      "body": "Diesen Satz sagt jemand bei Talvera Teamevents in der Wochenbesprechung — mit dem Zusatz: „Das soll künftig automatisch laufen.“\n\nEr klingt nach einer Aufgabe. Es sind zwei, und sie haben wenig miteinander zu tun. An ihnen lässt sich zeigen, was Automatisierung ist — und was sie mit KI zu tun hat und was nicht.\n\nDie Animation dauert gut dreieinhalb Minuten. An einer Stelle hält sie an und fragt dich etwas — nimm dir die Zeit."
+    },
+    {
+      "type": "stage",
+      "title": "Animation",
+      "instruction": "Leertaste startet und hält an, die Pfeiltasten springen fünf Sekunden, M schaltet den Ton. Unter der Animation stehen Kapitel und Transkript. Die Stimme ist synthetisch erzeugt; der Sprechertext läuft als Untertitel mit."
+    },
+    {
+      "type": "transfer",
+      "title": "Übertragung",
+      "question": "Welcher Schritt in deinem Ablauf ist eine feste Regel — und wo wird Sprache gedeutet?",
+      "hint": "Nimm einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele. Was würdest du genauso machen, und an welcher Stelle brauchst du eine andere Entscheidung?"
+    }
+  ],
+  "assets": [
+    {
+      "id": "sprecher",
+      "kind": "audio",
+      "path": "10.01/sprecher.mp3"
+    }
+  ],
+  "runtimeAi": false,
+  "completionPolicy": "self_mark",
+  "featureFlags": [
+    "interaktive_lektionen"
+  ],
+  "sources": [
+    {
+      "title": "n8n Documentation",
+      "url": "https://docs.n8n.io/",
+      "note": "Vertiefung; genannt in der Produktionsmappe 10.01. Abruf nicht geprüft."
+    },
+    {
+      "title": "Produktionsmappe 10.01 · Arbeitsfassung 01",
+      "note": "Praxisfall „Was läuft automatisch?“, Auftrag und Musterlösung."
+    }
+  ],
+  "review": {
+    "editorial": false,
+    "technical": false,
+    "legal": false
+  },
+  "alternative": "# Was Automatisierung wirklich bedeutet\n\nAutomatisierung heißt nicht, dass ein Computer alles übernimmt. Es heißt: Jeder Schritt eines Ablaufs bekommt das Werkzeug, das zu ihm passt. Und „Automatisierung“ ist nicht dasselbe wie „KI“ — die meisten automatisierten Schritte brauchen kein Sprachmodell.\n\n## Der Praxisfall: Was läuft automatisch?\n\nBei Talvera Teamevents sagt jemand in der Wochenbesprechung: **„Bei jeder neuen Anfrage wird ein Ordner angelegt und eine individuelle Antwort verfasst.“** Das soll künftig automatisch laufen.\n\nIn diesem einen Satz stecken zwei sehr verschiedene Tätigkeiten, verbunden durch ein „und“. Die Aufgabe: **Trenne feste Regeln von sprachlicher Interpretation.**\n\n## Feste Regeln\n\nEine feste Regel liefert für dieselbe Eingabe immer dasselbe Ergebnis. Du kannst sie vollständig aufschreiben, bevor der erste Fall kommt.\n\nDer Ordner ist so ein Fall: Kommt eine neue Anfrage, lege einen Ordner mit ihrer Nummer an. Aus A17 wird der Ordner A17 — heute, morgen und beim tausendsten Mal. **Den Ordner kann eine Regel aus der Anfrage-ID erzeugen.**\n\n## Sprachliche Interpretation\n\nDie Antwort ist etwas anderes. Jede Anfrage ist freier Text, und was richtig ist, hängt davon ab, was gemeint ist. „Wir planen im Mai, vielleicht auch erst im Juni“ lässt sich mit keiner Regel beantworten, die jemand vorab aufgeschrieben hat.\n\n**Für den Antworttext hilft ein Modell.** Es liest die Anfrage und entwirft eine Antwort für genau diesen Fall — zum Beispiel mit einer Rückfrage nach dem Ort, der in der Anfrage fehlt. Wichtig ist das Wort Entwurf: Das Modell schlägt vor, es verschickt nichts.\n\n## Drei Sorten von Schritten\n\n- **Regel:** legt den Ordner aus der Anfrage-ID an.\n- **Modell:** entwirft den Antworttext.\n- **Mensch:** gibt die Antwort frei, bevor sie hinausgeht. **Die Freigabe bleibt beim Team.**\n\n## Die Gegenprobe\n\nUnd wenn man einfach alles dem Sprachmodell gibt — auch den Ordner? Das ginge. Aber es wäre langsamer und teurer, und das Ergebnis wäre nicht verlässlich jedes Mal gleich. **Ein Sprachmodell fürs Anlegen eines Ordners wäre unnötig.**\n\nDie Regel für jeden Ablauf: Nimm das einfachste Werkzeug, das den Schritt sicher erledigt.\n\n## Das nimmst du mit\n\n- Automatisieren heißt: jedem Schritt das passende Werkzeug geben.\n- Feste Regeln für alles, was sich vollständig aufschreiben lässt.\n- Ein Modell dort, wo Sprache gedeutet oder formuliert wird.\n- Ein Mensch dort, wo etwas hinausgeht.\n\nDie Beispielantwort in der Animation ist schematisch und stammt nicht von einem Modell. Talvera Teamevents ist ein erfundenes Unternehmen.\n",
+  "next": "10.02",
+  "content": {
+    "fps": 30,
+    "ton": "sprecher",
+    "szenen": [
+      {
+        "id": "titel",
+        "art": "titel",
+        "dauer": 11,
+        "kapitel": "Einstieg",
+        "kennung": "10.01",
+        "titel": "Was Automatisierung wirklich bedeutet",
+        "untertitel": "Regel, Modell, Mensch — wer erledigt welchen Schritt?",
+        "sprecher": [
+          {
+            "at": 0.6,
+            "text": "Automatisierung heißt nicht, dass ein Computer alles übernimmt."
+          },
+          {
+            "at": 5.4,
+            "text": "Es heißt: Jeder Schritt bekommt das Werkzeug, das zu ihm passt."
+          }
+        ]
+      },
+      {
+        "id": "fall",
+        "art": "fallstudie",
+        "dauer": 22,
+        "ueberschrift": "Ein Satz aus der Wochenbesprechung",
+        "absender": "Talvera Teamevents · Wochenbesprechung",
+        "nachricht": "Bei jeder neuen Anfrage wird ein Ordner angelegt und eine individuelle Antwort verfasst.",
+        "markierung": "ein Ordner angelegt und eine individuelle Antwort verfasst",
+        "notizen": [
+          {
+            "at": 11.5,
+            "text": "Soll automatisch laufen"
+          },
+          {
+            "at": 15.0,
+            "text": "Zwei Tätigkeiten — verbunden durch ein „und“"
+          }
+        ],
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Bei Talvera Teamevents sagt jemand in der Wochenbesprechung:"
+          },
+          {
+            "at": 4.8,
+            "text": "Bei jeder neuen Anfrage wird ein Ordner angelegt und eine individuelle Antwort verfasst."
+          },
+          {
+            "at": 11.2,
+            "text": "Das soll künftig automatisch laufen."
+          },
+          {
+            "at": 14.2,
+            "text": "Aber in diesem einen Satz stecken zwei sehr verschiedene Tätigkeiten."
+          }
+        ]
+      },
+      {
+        "id": "hand-auto",
+        "art": "vergleich",
+        "dauer": 18,
+        "ueberschrift": "Derselbe Ablauf, zweimal",
+        "spalten": [
+          {
+            "titel": "Von Hand",
+            "kern": "Jemand legt den Ordner an, liest die Anfrage und schreibt die Antwort.",
+            "urteil": "Jede Anfrage wartet, bis jemand Zeit hat.",
+            "ton": "tief"
+          },
+          {
+            "titel": "Automatisiert",
+            "kern": "Der Ordner entsteht sofort, ein Entwurf der Antwort liegt bereit.",
+            "urteil": "Ein Mensch prüft und gibt frei.",
+            "ton": "lernen"
+          }
+        ],
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Heute macht das jemand von Hand: Ordner anlegen, Anfrage lesen, Antwort schreiben."
+          },
+          {
+            "at": 6.8,
+            "text": "Automatisiert entsteht der Ordner sofort, und ein Entwurf liegt bereit."
+          },
+          {
+            "at": 12.2,
+            "text": "Die Frage ist nur: Wer oder was erledigt welchen Schritt?"
+          }
+        ]
+      },
+      {
+        "id": "denkpause",
+        "art": "frage",
+        "dauer": 10,
+        "ueberschrift": "Denkpause",
+        "haltepunkt": true,
+        "frage": "Was in diesem Satz ist eine feste Regel — und was braucht Sprachverständnis?",
+        "hinweis": "Halte kurz an und trenne die beiden Tätigkeiten.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Halte hier für einen Moment an. Trenne feste Regeln von sprachlicher Interpretation."
+          },
+          {
+            "at": 7.0,
+            "text": "Schreib deine Lösung ruhig auf."
+          }
+        ]
+      },
+      {
+        "id": "regel-begriff",
+        "art": "definition",
+        "dauer": 15,
+        "kapitel": "Feste Regeln",
+        "begriff": "Feste Regel",
+        "erklaerung": "Dieselbe Eingabe führt immer zum selben Ergebnis. Die Regel lässt sich vollständig aufschreiben, bevor der erste Fall kommt.",
+        "beispiel": "Neue Anfrage A17 → Ordner „A17“ anlegen.",
+        "ton": "regel",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Eine feste Regel liefert für dieselbe Eingabe immer dasselbe Ergebnis."
+          },
+          {
+            "at": 5.8,
+            "text": "Du kannst sie vollständig aufschreiben, bevor der erste Fall kommt."
+          },
+          {
+            "at": 11.0,
+            "text": "Dafür braucht es kein Sprachmodell."
+          }
+        ]
+      },
+      {
+        "id": "regel-demo",
+        "art": "demo_regel",
+        "dauer": 23,
+        "ueberschrift": "Der Ordner: eine Regel genügt",
+        "eingabe": "Neue Anfrage: A17",
+        "regeln": [
+          {
+            "wenn": "Neue Anfrage",
+            "dann": "Ordner mit der Anfrage-ID anlegen"
+          }
+        ],
+        "sonst": "nichts tun",
+        "fazit": "Den Ordner erzeugt eine Regel aus der Anfrage-ID.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Der Ordner ist so ein Fall."
+          },
+          {
+            "at": 3.6,
+            "text": "Die Regel lautet: Kommt eine neue Anfrage, lege einen Ordner mit ihrer Nummer an."
+          },
+          {
+            "at": 10.8,
+            "text": "Aus A17 wird der Ordner A17 — heute, morgen und beim tausendsten Mal."
+          },
+          {
+            "at": 18.2,
+            "text": "Den Ordner erzeugt eine Regel aus der Anfrage-ID."
+          }
+        ]
+      },
+      {
+        "id": "sprache-begriff",
+        "art": "definition",
+        "dauer": 16,
+        "kapitel": "Sprache",
+        "begriff": "Sprachliche Interpretation",
+        "erklaerung": "Die Eingabe ist freier Text. Was richtig ist, hängt davon ab, was gemeint ist — das lässt sich nicht vollständig vorab aufschreiben.",
+        "beispiel": "„Wir planen im Mai, vielleicht auch erst im Juni.“",
+        "ton": "generativ",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Die Antwort ist etwas anderes."
+          },
+          {
+            "at": 3.4,
+            "text": "Jede Anfrage ist freier Text, und was richtig ist, hängt davon ab, was gemeint ist."
+          },
+          {
+            "at": 11.0,
+            "text": "Das lässt sich nicht vorab vollständig aufschreiben."
+          }
+        ]
+      },
+      {
+        "id": "modell-demo",
+        "art": "demo_generator",
+        "dauer": 25,
+        "ueberschrift": "Die Antwort: hier hilft ein Modell",
+        "eingabe": "Wir planen ein Teamevent für zwölf Personen im Mai. Was kostet das?",
+        "ausgabe": "Vielen Dank für Ihre Anfrage. Für zwölf Personen im Mai stellen wir Ihnen gern ein Angebot zusammen. An welchem Ort soll das Teamevent stattfinden?",
+        "fazit": "Für den Antworttext hilft ein Modell — als Entwurf.",
+        "hinweis": "Schematische Darstellung — keine Ausgabe eines echten Modells.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Hier hilft ein Sprachmodell."
+          },
+          {
+            "at": 3.2,
+            "text": "Es liest die Anfrage und entwirft eine Antwort, die zu genau diesem Fall passt."
+          },
+          {
+            "at": 10.4,
+            "text": "Zum Beispiel mit einer Rückfrage nach dem Ort, der in der Anfrage fehlt."
+          },
+          {
+            "at": 17.0,
+            "text": "Wichtig ist das Wort Entwurf: Das Modell schlägt vor, es verschickt nichts."
+          }
+        ]
+      },
+      {
+        "id": "drei-sorten",
+        "art": "prozess",
+        "dauer": 21,
+        "kapitel": "Auflösung",
+        "ueberschrift": "Drei Sorten von Schritten",
+        "schritte": [
+          {
+            "titel": "Regel",
+            "text": "Legt den Ordner aus der Anfrage-ID an.",
+            "ton": "regel"
+          },
+          {
+            "titel": "Modell",
+            "text": "Entwirft den Antworttext.",
+            "ton": "generativ"
+          },
+          {
+            "titel": "Mensch",
+            "text": "Gibt die Antwort frei, bevor sie hinausgeht.",
+            "ton": "lernen"
+          }
+        ],
+        "fazit": "Die Freigabe bleibt beim Team.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Damit hat der Ablauf drei Sorten von Schritten."
+          },
+          {
+            "at": 4.8,
+            "text": "Eine Regel legt den Ordner an. Ein Modell entwirft den Antworttext."
+          },
+          {
+            "at": 10.8,
+            "text": "Und ein Mensch gibt die Antwort frei, bevor sie hinausgeht."
+          },
+          {
+            "at": 16.2,
+            "text": "Die Freigabe bleibt beim Team."
+          }
+        ]
+      },
+      {
+        "id": "gegenprobe",
+        "art": "vergleich",
+        "dauer": 26,
+        "ueberschrift": "Gegenprobe: ein Sprachmodell für den Ordner?",
+        "spalten": [
+          {
+            "titel": "Regel",
+            "kern": "Aus A17 wird immer der Ordner A17.",
+            "urteil": "Schnell, günstig, jedes Mal gleich.",
+            "ton": "regel"
+          },
+          {
+            "titel": "Sprachmodell",
+            "kern": "Könnte den Ordner auch anlegen — und ihn jedes Mal etwas anders benennen.",
+            "urteil": "Unnötig: langsamer, teurer, nicht verlässlich gleich.",
+            "ton": "generativ"
+          }
+        ],
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Und wenn man einfach alles dem Sprachmodell gibt — auch den Ordner?"
+          },
+          {
+            "at": 6.4,
+            "text": "Das ginge. Aber es wäre langsamer und teurer, und das Ergebnis wäre nicht verlässlich jedes Mal gleich."
+          },
+          {
+            "at": 15.4,
+            "text": "Ein Sprachmodell fürs Anlegen eines Ordners wäre unnötig."
+          },
+          {
+            "at": 20.4,
+            "text": "Nimm das einfachste Werkzeug, das den Schritt sicher erledigt."
+          }
+        ]
+      },
+      {
+        "id": "fazit",
+        "art": "zusammenfassung",
+        "dauer": 21,
+        "kapitel": "Zusammenfassung",
+        "ueberschrift": "Das nimmst du mit",
+        "punkte": [
+          "Automatisieren heißt: jedem Schritt das passende Werkzeug geben.",
+          "Feste Regeln für alles, was sich vollständig aufschreiben lässt.",
+          "Ein Modell dort, wo Sprache gedeutet oder formuliert wird.",
+          "Ein Mensch dort, wo etwas hinausgeht."
+        ],
+        "ausblick": "Weiter mit 10.02 · Geschäftsprozesse erkennen und analysieren",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Automatisieren heißt: jedem Schritt das passende Werkzeug geben."
+          },
+          {
+            "at": 5.4,
+            "text": "Feste Regeln für alles, was sich vollständig aufschreiben lässt."
+          },
+          {
+            "at": 10.4,
+            "text": "Ein Modell dort, wo Sprache gedeutet oder formuliert wird."
+          },
+          {
+            "at": 15.6,
+            "text": "Und ein Mensch dort, wo etwas hinausgeht."
+          }
+        ]
+      },
+      {
+        "id": "transfer",
+        "art": "frage",
+        "dauer": 14,
+        "kapitel": "Übertragung",
+        "ueberschrift": "Jetzt dein Fall",
+        "haltepunkt": false,
+        "frage": "Welcher Schritt in deinem Ablauf ist eine feste Regel — und wo wird Sprache gedeutet?",
+        "hinweis": "Nimm einen eigenen Fall und ersetze die Angaben durch erfundene.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Nimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele."
+          },
+          {
+            "at": 7.0,
+            "text": "Welcher Schritt ist eine feste Regel — und wo wird Sprache gedeutet?"
+          }
+        ]
+      }
+    ]
+  }
+}

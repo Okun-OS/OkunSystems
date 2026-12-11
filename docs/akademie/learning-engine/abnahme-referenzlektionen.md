@@ -210,8 +210,11 @@ gemessen.
    die Originale geprüft und mit Fundstelle versehen (dabei eine Aussage
    korrigiert: Die Dartmouth-Konferenz fand 1956 statt, der Begriff stammt
    aus dem Antrag von 1955). Alle Beispielausgaben in 03.02 und 03.06 sind
-   redaktionell geschrieben und so gekennzeichnet; echte Modellausgaben
-   gibt es nicht. Die Prompt-Muster in 03.06 sind an keinem Modell erprobt.
+   und 03.08 sind redaktionell geschrieben und so gekennzeichnet; echte
+   Modellausgaben gibt es nicht. Die Prompt-Muster in 03.06, die Fassungen
+   in 03.08 und die Musterkarte in 03.10 sind an keinem Modell erprobt. Die
+   Zahlen im Explorer von 01.05 stammen aus einem Zählmodell über 45
+   Übungssätzen und sind dort als solche ausgewiesen.
 3. **Rechtliche Prüfung steht aus.** Die Anzeige „erreicht“ und das
    Zeitziel der Prozesskarte sind deshalb aus (Schalter „Selbstkontrolle in
    Lektionen“). Ob interaktive Lektionen den Charakter des Angebots ändern,
@@ -220,8 +223,8 @@ gemessen.
    Telefone, Bildschirmleser, eine fachfremde Testperson, die
    Produktionsumgebung. Das lässt sich in der Entwicklungsumgebung nicht
    nachholen. Die automatische Barrierefreiheitsprüfung (axe, WCAG 2 A/AA)
-   über 19 Zustände in allen sechs Lektionen ist ohne Befund; sie ersetzt
-   keinen Bildschirmleser.
+   über 31 Zustände in neun Lektionen ist ohne Befund; sie ersetzt keinen
+   Bildschirmleser.
 5. **Anrede.** Entschieden: Der Lernstoff duzt — Lektionen, Übungen, Spiele,
    Notizen, Tutor. Der Rahmen der Plattform (Konto, Geräte, Kauf,
    Einstellungen) siezt weiterhin.
@@ -235,15 +238,19 @@ gemessen.
 
 ## 5. Was eine weitere Lektion braucht
 
-| Vorlage | Kennungen | Was zu schreiben ist | Was zu bauen ist |
-|---|---|---|---|
-| `motion` | 19 weitere | Sprechertext mit Zeitmarken, Szenen aus den zwölf Arten, Quellen, Textfassung; danach Ton erzeugen | nichts — außer 10.03 (Szene „Datenpakete“) |
-| `workflow-lab` | 03.06, 10.02, 10.04, 10.10 liegen vor | — | — |
-| `prompt-studio` | 03.02 liegt vor | — | — |
-| weitere Vorlagen | übrige Kennungen | — | je Vorlage Engine, Oberfläche, Schema |
+| Vorlage | Liegt vor | Was eine weitere Lektion braucht |
+|---|---|---|
+| `motion` | 01.04, 10.01 | 18 weitere Kennungen: Sprechertext mit Zeitmarken, Szenen aus den zwölf Arten, Quellen, Textfassung; danach Ton erzeugen. Zu bauen ist nichts — außer für 10.03 die Szene „Datenpakete“ |
+| `workflow-lab` | 03.06, 10.02, 10.04, 10.10 | nur eine Lektionsdatei |
+| `prompt-studio` | 03.02 | nur eine Lektionsdatei |
+| `prompt-test` | 03.08 | nur eine Lektionsdatei |
+| `llm-explorer` | 01.05 | nur eine Lektionsdatei (eigener Übungstext) |
+| `vorlagen` | 03.10 | nur eine Lektionsdatei |
+| weitere Vorlagen | — | je Vorlage Engine, Oberfläche, Schema: Rechner, Szenario, Workspace, Datenlabor, Agent, Sicherheit, Vergleich, Datenbank, Software — zusammen 28 Kennungen |
 
 Die Zuordnung je Kennung und der Stand stehen im Katalog
-(`content/akademie/katalog.json`) und in der Verwaltung.
+(`content/akademie/katalog.json`) und in der Verwaltung. Von 55 Kennungen
+liegen zehn als Datei vor; für 27 gibt es die Vorlage.
 
 ## 6. Rückweg
 
@@ -262,8 +269,12 @@ berührt.
 | Kennung | Dateiversion | Technik | Redaktion | Recht | Offene Mängel |
 |---|---|---|---|---|---|
 | 01.04 | 2 | geprüft wie in Abschnitt 2 und 9, 11.12.2026 | offen | offen | Stimme anhören und entscheiden; Lizenz der Stimme prüfen |
+| 01.05 | 1 | geprüft wie in Abschnitt 9, 11.12.2026 | offen | offen | Abgrenzung zum echten Sprachmodell fachlich abnehmen; Übungstext lesen |
 | 03.02 | 1 | geprüft wie in Abschnitt 2, 11.12.2026 | offen | offen | Beispielausgaben redaktionell abnehmen; entscheiden, ob echte Modellausgaben erhoben werden |
 | 03.06 | 1 | geprüft wie in Abschnitt 9, 11.12.2026 | offen | offen | Beispielausgaben und Prompt-Muster redaktionell abnehmen |
+| 03.08 | 1 | geprüft wie in Abschnitt 9, 11.12.2026 | offen | offen | Beispielausgaben und Urteile der Redaktion abnehmen; Abgleich mit dem eigenen Urteil erst nach rechtlicher Prüfung |
+| 03.10 | 1 | geprüft wie in Abschnitt 9, 11.12.2026 | offen | offen | Musterkarte und Änderungsvorschlag redaktionell abnehmen |
+| 10.01 | 1 | geprüft wie in Abschnitt 9, 11.12.2026 | offen | offen | Stimme anhören; Sprechertext redaktionell abnehmen |
 | 10.02 | 1 | geprüft wie in Abschnitt 9, 11.12.2026 | offen | offen | Annahmen zu den Zeiten redaktionell abnehmen |
 | 10.04 | 1 | geprüft wie in Abschnitt 2, 11.12.2026 | offen | offen | Selbstkontrolle erst nach rechtlicher Prüfung |
 | 10.10 | 1 | geprüft wie in Abschnitt 9, 11.12.2026 | offen | offen | Abschnitt zur Sicherheit fachlich abnehmen |
@@ -278,6 +289,7 @@ als ungeprüfte Testdaten gekennzeichnet.
 - [ ] Die Lektion im Kurs angelegt (als Textlektion oder mit dem gerenderten Video)
 - [ ] Datei an der Kurslektion aufgenommen, Vorschau angesehen
 - [ ] `npm run test:lernen` grün
+- [ ] `npm run test:lernen-browser` gegen die Zielumgebung grün
 - [ ] Laufzeitkosten-Test gegen die Zielumgebung ohne Verstoß
 - [ ] Redaktion: Lernziel, Aussagen, Beispiele, Quellen, Sprache
 - [ ] Bei Animationen: Video vollständig angesehen, Ton und Untertitel geprüft
@@ -326,7 +338,7 @@ Stand: 11. Dezember 2026, nach der ersten Lieferung. Weiterhin gilt:
   Tonspur im Video ist mit der Aufnahme deckungsgleich (Pausen an denselben
   Stellen, auf die Millisekunde).
 
-### Drei weitere Lektionen
+### Drei weitere Lektionen auf der Werkbank
 
 **10.10 — Fehlerbehandlung, Sicherheit und Monitoring („Der zweite
 Versuch“).** Vier Stufen: der stille Abbruch; Zeitüberschreitung und
@@ -358,20 +370,103 @@ Dafür ist die Werkbank gewachsen — ohne dass 10.04 sich ändert:
 - **Zeiten je Schritt:** Wartezeit und Bearbeitung, Durchlaufzeit als
   Balken neben einem Vergleichswert, Prozesskarte als Textdatei.
 
+### Drei weitere Vorlagen und ihre Lektionen
+
+**03.08 — Prompts testen, bewerten und optimieren („Ein Testfall reicht
+nicht“), Vorlage `prompt-test`.** Vier Fassungen eines Prompts, drei
+Testfälle (Normalfall, Leerfall, Grenzfall), zwölf vorbereitete Antworten.
+Wer lernt, urteilt je Feld selbst; die Seite zählt die Bilanz und zeigt
+Regressionen. Dazu: verdecktes Bewerten ohne Namen und in gemischter
+Reihenfolge, eigene Testfälle, Testprotokoll als Markdown mit Spalten für
+Modell und Datum.
+
+**01.05 — Wie moderne Sprachmodelle funktionieren („Wie endet der Satz?“),
+Vorlage `llm-explorer`.** Vier Stationen: Tokens, Kontextfenster,
+Verteilung über das nächste Token, Ziehen mit Temperatur und Seed. Es
+rechnet ein Zählmodell über 45 Übungssätzen im Browser — kein Sprachmodell,
+kein Aufruf nach draußen; das steht dauerhaft über der Bühne. Die
+Abnahmepunkte des Auftrags sind als Tests vorhanden: jede Verteilung ergibt
+1; derselbe Seed ergibt denselben Text; unbekannter Kontext wird benannt;
+was außerhalb des Fensters liegt, zählt nicht; bei Temperatur 0 bleibt das
+Maximum.
+
+**03.10 — Ein eigenes professionelles Prompt-System aufbauen („Die eigene
+Vorlagenbibliothek“), Vorlage `vorlagen`.** Drei Fassungen derselben
+Vorlage mit markierten Abweichungen; die Musterkarte P-01 mit Variablen,
+Beispiel und Abnahmetest; ein Änderungsvorschlag im Wortvergleich mit
+Version 1; eine eigene Bibliothek mit Karten, Kategorien, Versionen,
+Export und Übernahme in die bestehende Prompt Library.
+
+03.08 und 03.10 waren für das Prompt Studio vorgesehen. Beide haben eine
+eigene Vorlage bekommen: Eine Testmatrix und eine Kartenverwaltung in das
+Studio von 03.02 zu zwängen, hätte dieses für seine eigene Lektion
+schlechter gemacht.
+
+### Die erste weitere Animation
+
+**10.01 — Was Automatisierung wirklich bedeutet („Was läuft
+automatisch?“).** 3:42 Minuten, zwölf Szenen aus den vorhandenen
+Szenenarten, 39 Sprecherzeilen mit 377 Wörtern, sechs Kapitel, eine
+Denkpause. Die Tonspur ist mit demselben Werkzeug und derselben
+Arbeitsstimme entstanden wie die von 01.04; keine Zeile musste beschleunigt
+werden. Zu bauen war dafür nichts — die Lektion ist eine Datei und eine
+Aufnahme. Damit ist der Weg für die übrigen 18 Animationen erprobt; sie
+sind Schreibarbeit, keine Entwicklungsarbeit (außer 10.03).
+
+### Nichts geht beim Verlassen verloren
+
+Beim Bau des Browser-Tests fiel auf: Wer innerhalb von gut einer Sekunde
+nach der letzten Änderung die Seite neu lud oder den Tab schloss, verlor
+diese letzte Änderung. Behoben auf zwei Wegen, die sich ergänzen:
+
+- **Beim Schließen und Wegwechseln** geht der letzte Stand als „Beacon“ an
+  eine eigene Adresse (`/api/akademie/lektionsstand/…`) — die eine Art
+  Anfrage, die ein Browser beim Verlassen noch zustellt. Dort gelten
+  dieselben Prüfungen wie beim gewöhnlichen Speichern, und die Anfrage muss
+  von der Academy selbst kommen.
+- **Beim Neuladen** hilft das allein nicht: Der Server hat die neue Seite
+  schon ausgeliefert, bevor die alte sich verabschiedet. Deshalb liegt der
+  jüngste, noch unbestätigte Stand zusätzlich im Speicher des Tabs. Er hat
+  beim Laden Vorrang, wird dem Server nachgereicht und gelöscht, sobald
+  dieser ihn hat. Er verlässt den Tab nicht und endet mit ihm.
+
+Der Browser-Test lädt jede Lektion unmittelbar nach der letzten Änderung
+neu und verlangt, dass der Stand da ist.
+
+### Die Browser-Abnahme liegt im Repository
+
+`npm run test:lernen-browser` (`tests/lernen-browser.ts`) öffnet jede
+genannte Lektion, liest ihre Kennung von der Seite, lädt die zugehörige
+Datei und prüft, ob die Oberfläche tut, was die Engine für diese Datei
+ausrechnet: Die Werkbank muss je Stufe dort landen, wo die Engine landet;
+der Prüfstand dieselbe Bilanz zählen; der Explorer dieselbe Verteilung
+zeigen. Damit gilt der Test auch für jede künftige Lektionsdatei einer
+bekannten Vorlage. Er braucht keine neue Abhängigkeit (Puppeteer ist schon
+da) und ein Testkonto.
+
 ### Was geprüft wurde
 
 | Prüfung | Ergebnis |
 |---|---|
-| `npm run test:lernen` | 55 von 55 — neu: Ton und Assets, unbestätigte Ausführung und Dublette, Zeiten und Prozesskarte, KI-Schritt und Abhängigkeiten, und für jede Werkbank-Lektion: Start ungelöst, Auflösung trifft |
+| `npm run test:lernen` | 69 von 69 — neu: Ton und Assets; unbestätigte Ausführung und Dublette; Zeiten und Prozesskarte; KI-Schritt und Abhängigkeiten; Prüfstand; Sprachmodell; Vorlagenkarte; für jede Werkbank-Lektion: Start ungelöst, Auflösung trifft; für 01.05, 03.08 und 03.10: Die Datei trägt, was ihre Auflösungstexte behaupten |
 | `npm run test:unit` | 279 von 279 |
 | Typprüfung, Lint der geänderten Dateien, `next build` | ohne Befund |
-| Browser, die drei neuen Lektionen (Desktop, Selbstkontrolle an, Telefonbreite) | 50 von 50 |
+| `npm run test:lernen-browser` über neun Lektionen, zweimal nacheinander | 130 von 130 |
+| `npm run test:lernen-browser` und Laufzeitkosten für 10.01 | 9 von 9; kein Verstoß |
+| Browser, 03.06 · 10.02 · 10.10 (Desktop, Selbstkontrolle an, Telefonbreite) | 50 von 50 |
+| Browser, 01.05 · 03.08 · 03.10 (Desktop, Selbstkontrolle an, Telefonbreite) | 41 von 41 |
 | Browser, die drei Referenzlektionen, erneut auf dem neuen Stand | 66 von 66 |
 | Navigation, langsame und fehlende Verbindung, erneut | 11 von 11 |
 | Ton und Auslieferung | 18 von 18 |
-| Barrierefreiheit (axe, WCAG 2 A/AA), 19 Zustände in sechs Lektionen | ohne Befund |
-| Laufzeitkosten über alle sechs Lektionen | kein Verstoß: kein fremder Host, kein KI-Dienst, kein Schlüssel, alle Bühnen ohne Netz bedienbar |
+| Barrierefreiheit (axe, WCAG 2 A/AA), 31 Zustände in neun Lektionen | ohne Befund |
+| Laufzeitkosten über alle neun Lektionen | kein Verstoß: kein fremder Host, kein KI-Dienst, kein Schlüssel, alle Bühnen ohne Netz bedienbar |
 
-Die einzige Anfrage, die mit dem Ton dazugekommen ist, geht an den eigenen
-Server (`/api/akademie/lektionsasset`).
+Zwei Adressen sind dazugekommen, beide auf dem eigenen Server: die
+Auslieferung der Sprecheraufnahme (`/api/akademie/lektionsasset`) und das
+Sichern beim Verlassen (`/api/akademie/lektionsstand`).
+
+Die Zahlen dieser Tabelle stammen aus dem letzten Durchlauf auf dem Stand,
+der übergeben wird. Die Abnahmen der Zeilen fünf bis neun liefen mit dem
+Testwerkzeug der Entwicklungsumgebung und liegen nicht im Repository; die
+Zeile vier ist der Test, der dort liegt.
 

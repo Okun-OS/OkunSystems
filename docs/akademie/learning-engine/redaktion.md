@@ -203,9 +203,29 @@ node scripts/akademie/laufzeitkosten-test.mjs \
 schreibt mit, was das Netz berührt. Mit `--gegenprobe` beweist der Test, dass
 er einen verbotenen Aufruf bemerkt.
 
+```
+OKUN_TEST_EMAIL=… OKUN_TEST_PASSWORT=… \
+npm run test:lernen-browser -- --basis https://<Adresse> --lektionen <ID>,<ID>,…
+```
+
+öffnet jede Lektion im Browser und vergleicht, was auf der Seite steht, mit
+dem, was die Engine für die Lektionsdatei ausrechnet: wo jeder Testfall der
+Werkbank landet, welche Bilanz der Prüfstand zählt, welche Fortsetzung im
+Explorer vorn liegt. Dazu: Telefonbreite, sofortiges Neuladen, Fehler in
+der Konsole. Der Test liest die Dateien aus dem Repository — er passt also
+nur, wenn dort dieselbe Fassung liegt, die in der Verwaltung aufgenommen
+ist. Er bedient die Lektionen und verändert dabei den Lernstand des Kontos;
+dafür ein Testkonto nehmen.
+
+Beide Browser-Tests brauchen ein Konto mit Zugang zu den Lektionen und ohne
+zweiten Faktor. Die Zugangsdaten stehen nur in der Umgebung des einen
+Aufrufs.
+
 ## Was Code braucht
 
-- eine neue Vorlage (zum Beispiel Rechner, Szenario, Datenlabor),
+- eine neue Vorlage (zum Beispiel Rechner, Szenario, Datenlabor) — es gibt
+  sechs: Animation, Prompt Studio, Werkbank, Prüfstand, LLM Explorer,
+  Vorlagenbibliothek,
 - eine neue Szenenart in Animationen,
 - eine neue Schrittart oder Regelart.
 

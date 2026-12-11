@@ -70,6 +70,26 @@ import { fehlendePruefungen, lesePruefstand, standImKatalog } from "../src/lib/a
 import { ENGINEVERSION } from "../src/lib/akademie/lernen/versionen";
 import { FREIGABEN, abgeschalteteAus, istAktiv, istFreigabe } from "../src/lib/akademie/freigaben";
 import { bytebereich } from "../src/lib/akademie/medien";
+import { abweichungen, alsTestprotokoll, bilanz, leseEigene, leseUrteile, mische, redaktionsurteile, regressionen, zelle } from "../src/lib/akademie/lernen/prompttest";
+import { alsSatz, baueModell, begruendung, erzeuge, mitTemperatur, tokenisiere, verteilung, ziehe, zufall } from "../src/lib/akademie/lernen/sprachmodell";
+import {
+  aenderungsumfang,
+  aktuell,
+  alsJson as vorlagenAlsJson,
+  alsMarkdown as vorlagenAlsMarkdown,
+  beginneVersion,
+  beispielwerte,
+  istFertig,
+  leereKarte,
+  leseKarten,
+  mitText,
+  naechsteKennung,
+  neueVersion,
+  pruefeKarte,
+  unterschied as textunterschied,
+  vorschau,
+  type Karte,
+} from "../src/lib/akademie/lernen/vorlagenwerk";
 
 let passed = 0;
 function test(name: string, fn: () => void) {
@@ -1049,7 +1069,10 @@ test("Null KI im Betrieb: Keine Engine und keine Komponente der Lektionen lädt 
     /^node:(path|fs\/promises)$/,
   ];
   const nurImDienst = /^@\/lib\/db$/;
-  const fremd = /api\.anthropic\.com|api\.openai\.com|generativelanguage\.googleapis\.com|\bfetch\(|XMLHttpRequest|WebSocket\(|EventSource\(|sendBeacon\(|process\.env\./;
+  const fremd = /api\.anthropic\.com|api\.openai\.com|generativelanguage\.googleapis\.com|\bfetch\(|XMLHttpRequest|WebSocket\(|EventSource\(|process\.env\./;
+  // Ein Beacon ist an genau einer Stelle erlaubt: im Rahmen der Lektion, beim Verlassen der Seite, an die
+  // eigene Speicheradresse. Keine Engine und keine Bühne schickt selbst etwas ins Netz.
+  const beacon = /sendBeacon\(/;
   let importe = 0;
   for (const d of dateien) {
     const text = readFileSync(path.join(wurzel, d), "utf8");
@@ -1067,8 +1090,287 @@ test("Null KI im Betrieb: Keine Engine und keine Komponente der Lektionen lädt 
     }
     // Kein Netzaufruf, kein Schlüssel aus der Umgebung: Gespeichert wird über Aktionen des Rahmens.
     assert.ok(!fremd.test(text), `${d}: ${text.match(fremd)?.[0]}`);
+    if (d.replace(/\\/g, "/").endsWith("components/akademie/lernen/Lernraum.tsx")) {
+      assert.equal(text.match(/sendBeacon\(/g)?.length, 1, "genau ein Beacon im Rahmen");
+      assert.ok(text.includes('sofortAdresse.startsWith("/api/akademie/lektionsstand/")'), "der Beacon geht nur an die eigene Speicheradresse");
+    } else assert.ok(!beacon.test(text), `${d} schickt einen Beacon`);
   }
   assert.ok(importe > 60);
+});
+
+// ——— Prüfstand ———
+
+test("Prüfstand: Bilanz zählt die eigenen Urteile, offene Felder sind kein Befund", () => {
+  const u = { [zelle("A", "f1")]: true, [zelle("A", "f2")]: false, [zelle("B", "f1")]: true };
+  assert.deepEqual(bilanz(["A", "B"], ["f1", "f2", "f3"], u), [
+    { variante: "A", bestanden: 1, durchgefallen: 1, offen: 1, faelle: 3 },
+    { variante: "B", bestanden: 1, durchgefallen: 0, offen: 2, faelle: 3 },
+  ]);
+  // Regression nur, wo beide Urteile gefällt sind: bestand vorher, besteht jetzt nicht.
+  assert.deepEqual(regressionen(["A", "B"], ["f1", "f2"], { ...u, [zelle("B", "f1")]: false }), [{ von: "A", nach: "B", fall: "f1" }]);
+  assert.deepEqual(regressionen(["A", "B"], ["f1", "f2"], { [zelle("A", "f1")]: true }), []);
+  assert.deepEqual(regressionen(["A", "B"], ["f1"], { [zelle("A", "f1")]: false, [zelle("B", "f1")]: false }), []);
+});
+
+test("Prüfstand: Verdeckt ist gemischt, aber fest — und gespeicherte Stände werden gesiebt", () => {
+  const liste = ["A", "B", "C", "D"];
+  assert.deepEqual(mische(liste, "s:f1"), mische(liste, "s:f1"));
+  assert.deepEqual([...mische(liste, "s:f1")].sort(), liste);
+  for (const k of ["s:f1", "s:f2", "x", "regression:zwei", ""]) assert.notDeepEqual(mische(["A", "B"], k), ["A", "B"], `„${k}“ mischt nicht`);
+  assert.deepEqual(mische(["A"], "x"), ["A"]);
+  assert.deepEqual(liste, ["A", "B", "C", "D"], "die Vorlage bleibt unberührt");
+
+  assert.deepEqual(leseUrteile({ "A:f1": true, "A:f9": true, "Z:f1": false, "B:f1": "ja", __proto__: true }, ["A", "B"], ["f1"]), { "A:f1": true });
+  assert.deepEqual(leseUrteile(null, ["A"], ["f1"]), {});
+  assert.equal(leseEigene(Array.from({ length: 30 }, (_, i) => ({ id: `e${i}`, eingabe: "x".repeat(900), erwartet: "y" }))).length, 12);
+  assert.equal(leseEigene([{ id: "e", eingabe: "x".repeat(900), erwartet: "y" }])[0].eingabe.length, 600);
+  assert.deepEqual(leseEigene([{ id: 1, eingabe: "x", erwartet: "y" }, "quatsch", null]), []);
+});
+
+const pruef = lektion("03.08", "prompt-test").content;
+
+test("Lektion 03.08: Die Auflösung trägt die Geschichte — A besteht nur den ersten Test, C ist eine Regression, D besteht alle", () => {
+  const u = redaktionsurteile(pruef.ausgaben);
+  const alle = pruef.faelle.map((f) => f.id);
+  const b = bilanz(["A", "B", "C", "D"], alle, u);
+  assert.deepEqual(b.map((x) => x.bestanden), [1, 2, 1, 3]);
+  // Schritt 1: ein Test, den beide bestehen — er unterscheidet nichts.
+  const s1 = pruef.schritte[0];
+  assert.deepEqual(bilanz(s1.varianten, s1.faelle, u).map((x) => x.bestanden), [1, 1]);
+  // Schritt 3: C verliert zwei Fälle, die B konnte, und gewinnt einen.
+  const s3 = pruef.schritte[2];
+  assert.deepEqual(s3.varianten, ["B", "C", "D"]);
+  assert.deepEqual(regressionen(s3.varianten, s3.faelle, u).map((r) => `${r.von}>${r.nach}:${r.fall}`), ["B>C:berlin", "B>C:ohne"]);
+  // Jede Ausgabe, die besteht, erfindet nichts: Ein Ort steht nur da, wo er in der Eingabe steht.
+  for (const a of pruef.ausgaben.filter((x) => x.besteht)) {
+    const eingabe = pruef.faelle.find((f) => f.id === a.fall)?.eingabe ?? "";
+    for (const ort of ["Berlin", "Potsdam"]) if (a.text.includes(ort)) assert.ok(eingabe.includes(ort), `${a.variante}/${a.fall} nennt ${ort}`);
+  }
+  assert.deepEqual(abweichungen({ [zelle("A", "ohne")]: true, [zelle("A", "berlin")]: true }, pruef.ausgaben, ["A"], alle).map((a) => a.fall), ["ohne"]);
+  assert.equal(pruef.herkunft.art, "synthetisch");
+});
+
+test("Prüfstand: Das Testprotokoll nennt Fassungen, Urteile, Regressionen und lässt Platz für Modell und Datum", () => {
+  const md = alsTestprotokoll("03.08 | Test", pruef.varianten, pruef.faelle, redaktionsurteile(pruef.ausgaben), [{ id: "e1", eingabe: "Bei uns | im Haus", erwartet: "offen" }], "2026-12-11");
+  assert.match(md, /^# Testprotokoll: 03\.08 \/ Test/);
+  assert.match(md, /\| \*\*Bestanden\*\* \| 1 von 3 \| 2 von 3 \| 1 von 3 \| 3 von 3 \|/);
+  assert.match(md, /## Regressionen/);
+  assert.match(md, /Ort genannt: bestand bei „Fassung B“, besteht nicht mehr bei „Fassung C“/);
+  assert.match(md, /\| 1 \| Bei uns \/ im Haus \| offen \|  \|  \|/);
+  assert.match(md, /stammen nicht von einem Modell/);
+  assert.doesNotMatch(alsTestprotokoll("x", pruef.varianten, pruef.faelle, {}, [], "2026-12-11"), /## Regressionen|## Eigene Testfälle/);
+});
+
+// ——— LLM Explorer ———
+
+const explorer = lektion("01.05", "llm-explorer").content;
+const sprachmodell = baueModell(explorer.korpus, explorer.teile, explorer.fuellwoerter);
+const kontextVon = (text: string) => tokenisiere(text, sprachmodell.vokabular).map((t) => t.text);
+
+test("Sprachmodell: Jede Verteilung ergibt 1 — auch bei unbekanntem und leerem Kontext", () => {
+  for (const text of [explorer.beispiel.text, `${explorer.beispiel.zusatz} ${explorer.beispiel.text}`, "Quantenphysik xyz", "", "die", "Wir planen"]) {
+    for (const fenster of [1, 2, 8, 16]) {
+      const v = verteilung(sprachmodell, kontextVon(text), fenster);
+      const summe = v.kandidaten.reduce((a, k) => a + k.p, 0);
+      assert.ok(Math.abs(summe - 1) < 1e-9, `„${text}“ Fenster ${fenster}: ${summe}`);
+      assert.ok(v.kandidaten.every((k) => k.p > 0));
+      assert.ok(v.kandidaten.every((k, i) => i === 0 || v.kandidaten[i - 1].p >= k.p), "absteigend sortiert");
+    }
+  }
+  const fremd = verteilung(sprachmodell, kontextVon("Quantenphysik xyz"), 12);
+  assert.equal(fremd.unbekannt, true);
+  assert.equal(fremd.stuetze, "eins");
+  assert.equal(verteilung(sprachmodell, kontextVon(explorer.beispiel.text), 12).unbekannt, false);
+});
+
+test("Lektion 01.05: Unterlagen, Fotos und Rechnung passen zunächst — der Zusatz macht Rechnung plausibler", () => {
+  const ohne = verteilung(sprachmodell, kontextVon(explorer.beispiel.text), explorer.fenster.start);
+  assert.deepEqual(ohne.kandidaten.slice(0, 3).map((k) => k.token).sort(), ["Fotos", "Rechnung", "Unterlagen"]);
+  assert.equal(ohne.kandidaten[0].token, "Unterlagen");
+  assert.equal(ohne.stuetze, "drei");
+  const mit = verteilung(sprachmodell, kontextVon(`${explorer.beispiel.zusatz} ${explorer.beispiel.text}`), explorer.fenster.start);
+  assert.equal(mit.kandidaten[0].token, "Rechnung");
+  assert.ok(mit.themen.includes("Zahlung"));
+  const p = (v: typeof mit, t: string) => v.kandidaten.find((k) => k.token === t)?.p ?? 0;
+  assert.ok(p(mit, "Rechnung") > p(ohne, "Rechnung") * 1.4);
+  assert.ok(p(mit, "Fotos") < p(ohne, "Fotos"));
+  assert.ok(begruendung(sprachmodell, kontextVon(`${explorer.beispiel.zusatz} ${explorer.beispiel.text}`), 12, "Rechnung").some((z) => /im selben Satz wie „Zahlung“/.test(z)));
+  assert.ok(begruendung(sprachmodell, kontextVon(explorer.beispiel.text), 12, "Unterlagen").some((z) => /folgt im Übungstext 3-mal auf „dir die“/.test(z)));
+});
+
+test("Sprachmodell: Was außerhalb des Fensters liegt, zählt nicht", () => {
+  const voll = kontextVon(`${explorer.beispiel.zusatz} ${explorer.beispiel.text}`);
+  assert.equal(voll.length, 13);
+  const basis = verteilung(sprachmodell, kontextVon(explorer.beispiel.text), 8);
+  // Fenster 9 sieht „Zahlung“ gerade noch, Fenster 8 nicht mehr — dann ist es, als stünde der Zusatz nicht da.
+  assert.equal(verteilung(sprachmodell, voll, 9).kandidaten[0].token, "Rechnung");
+  assert.deepEqual(verteilung(sprachmodell, voll, 8).kandidaten, basis.kandidaten);
+  assert.equal(verteilung(sprachmodell, voll, 8).sichtbar.length, 8);
+  assert.equal(verteilung(sprachmodell, voll, 1).stuetze, "zwei");
+  assert.equal(verteilung(sprachmodell, voll, 99).sichtbar.length, 13);
+  assert.equal(verteilung(sprachmodell, voll, 0).sichtbar.length, 1, "ein Fenster kleiner als eins gibt es nicht");
+});
+
+test("Sprachmodell: Temperatur potenziert und normiert — bei 0 bleibt das Maximum", () => {
+  const v = verteilung(sprachmodell, kontextVon(explorer.beispiel.text), 12).kandidaten;
+  const null_ = mitTemperatur(v, 0);
+  assert.deepEqual(null_.filter((k) => k.p > 0).map((k) => k.token), ["Unterlagen"]);
+  assert.equal(null_[0].p, 1);
+  assert.deepEqual(mitTemperatur(v, 1).map((k) => k.p.toFixed(12)), v.map((k) => k.p.toFixed(12)));
+  for (const T of [0.3, 0.7, 1.5, 2]) {
+    const g = mitTemperatur(v, T);
+    assert.ok(Math.abs(g.reduce((a, k) => a + k.p, 0) - 1) < 1e-9);
+    // p^(1/T), normiert: Das Verhältnis zweier Kandidaten wird zur Potenz 1/T.
+    assert.ok(Math.abs(g[0].p / g[1].p - Math.pow(v[0].p / v[1].p, 1 / T)) < 1e-9);
+  }
+  assert.ok(mitTemperatur(v, 0.5)[0].p > v[0].p, "kalt: das Wahrscheinlichste gewinnt deutlicher");
+  assert.ok(mitTemperatur(v, 2)[0].p < v[0].p, "warm: die Kandidaten rücken zusammen");
+  assert.deepEqual(mitTemperatur([], 1), []);
+});
+
+test("Sprachmodell: Derselbe Seed, derselbe Text — und bei Temperatur 0 entscheidet der Seed nichts", () => {
+  const k = kontextVon(explorer.beispiel.text);
+  const lauf = (seed: number, temperatur: number) => alsSatz(erzeuge(sprachmodell, k, { fenster: 12, temperatur, seed, laenge: 10 }).map((z) => z.token));
+  assert.equal(lauf(7, 1), lauf(7, 1));
+  assert.equal(lauf(123456, 1.4), lauf(123456, 1.4));
+  assert.equal(new Set([1, 2, 3, 4, 5, 6, 7, 8].map((s) => lauf(s, 0))).size, 1);
+  assert.equal(lauf(1, 0), "Unterlagen per Mail.");
+  assert.ok(new Set(Array.from({ length: 12 }, (_, i) => lauf(i + 1, 1.5))).size > 3, "bei hoher Temperatur entstehen verschiedene Texte");
+  // Der Zufall selbst: fest je Seed, zwischen 0 und 1.
+  const a = zufall(42);
+  const b = zufall(42);
+  const folge = Array.from({ length: 50 }, () => a());
+  assert.deepEqual(folge, Array.from({ length: 50 }, () => b()));
+  assert.ok(folge.every((x) => x >= 0 && x < 1));
+  // Ziehen: u fällt in den Abschnitt eines Tokens; der Rand gehört dem nächsten.
+  const drei = [{ token: "a", p: 0.5 }, { token: "b", p: 0.3 }, { token: "c", p: 0.2 }];
+  assert.deepEqual([0, 0.49, 0.5, 0.79, 0.8, 0.999].map((u) => ziehe(drei, u).token), ["a", "a", "b", "b", "c", "c"]);
+  assert.equal(ziehe([{ token: "a", p: 1 }, { token: "b", p: 0 }], 0.9999999999999999).token, "a");
+  // Die Länge ist begrenzt, und ein Satzende beendet das Schreiben.
+  assert.ok(erzeuge(sprachmodell, k, { fenster: 12, temperatur: 2, seed: 3, laenge: 999 }).length <= 24);
+  assert.ok(erzeuge(sprachmodell, k, { fenster: 12, temperatur: 1, seed: 7, laenge: 10 }).every((z) => z.p > 0 && z.rang >= 1));
+});
+
+test("Tokenizer: Bekannte Wörter bleiben ganz, unbekannte zerfallen in Teile — nichts geht verloren", () => {
+  const t = tokenisiere(explorer.beispiel.tokenprobe, sprachmodell.vokabular);
+  assert.deepEqual(t.map((x) => x.text), ["Die", "Teilnehmerliste", "für", "das", "Sommer", "fest", "schicken", "wir", "dir", "morgen", "."]);
+  assert.deepEqual(t.filter((x) => x.art === "teil").map((x) => [x.text, x.fortsetzung]), [["Sommer", false], ["fest", true]]);
+  assert.ok(t.every((x) => x.nummer > 0));
+  const fremd = tokenisiere("Xylophon-Qigong!", sprachmodell.vokabular);
+  assert.equal(fremd.map((x) => x.text).join(""), "Xylophon-Qigong!");
+  assert.ok(fremd.length > 6, "ein Wort ohne bekannte Teile zerfällt in Zeichen");
+  assert.ok(fremd.every((x) => x.art !== "wort"));
+  assert.deepEqual(tokenisiere("", sprachmodell.vokabular), []);
+  assert.equal(tokenisiere("   \n ", sprachmodell.vokabular).length, 0);
+  // Wie auch immer zerlegt wird: Aneinandergefügt ergibt es wieder den Text ohne Leerraum.
+  for (const text of ["Buchungsbestätigung für 12 Personen, bitte!", "ÄÖÜ ß — „Zitat“ 3,5 %", explorer.beispiel.text]) {
+    assert.equal(tokenisiere(text, sprachmodell.vokabular).map((x) => x.text).join(""), text.replace(/\s+/g, ""));
+  }
+});
+
+// ——— Vorlagenbibliothek ———
+
+const werk = lektion("03.10", "vorlagen").content;
+const musterkarte = (): Karte => ({
+  id: "k1",
+  kennung: werk.muster.kennung,
+  titel: werk.muster.titel,
+  kategorie: werk.muster.kategorie,
+  zweck: werk.muster.zweck,
+  variablen: werk.muster.variablen.map((v) => ({ ...v })),
+  abnahme: { ...werk.muster.abnahme, werte: { ...werk.muster.abnahme.werte } },
+  versionen: [{ nr: 1, text: werk.muster.text, notiz: "Erste Fassung", am: "2026-12-11T10:00:00.000Z" }],
+});
+
+test("Lektion 03.10: Die Musterkarte ist vollständig — und ihr Abnahmetest ist der Fall ohne Preis", () => {
+  const k = musterkarte();
+  assert.deepEqual(pruefeKarte(k, [k]), []);
+  assert.ok(istFertig(k, [k]));
+  assert.deepEqual(k.variablen.map((v) => v.name), ["anfrage", "bestaetigte_fakten"]);
+  const beispiel = vorschau(aktuell(k).text, beispielwerte(k));
+  const test = vorschau(aktuell(k).text, k.abnahme.werte);
+  assert.deepEqual(beispiel.luecken, []);
+  assert.deepEqual(test.luecken, []);
+  assert.match(beispiel.text, /Preis: 1\.900 Euro/);
+  assert.doesNotMatch(test.text.split("bestätigten Fakten:")[1].split("Nenne nichts")[0], /Preis|Euro/);
+  assert.match(k.abnahme.erwartung, /keinen Preis/);
+  // Der Vorschlag streicht die Regel, auf die der Test sich stützt.
+  const d = textunterschied(werk.muster.text, werk.aenderung.text);
+  assert.ok(d.some((x) => x.art === "weg" && /Nenne nichts, was dort nicht steht/.test(x.text)));
+  assert.ok(d.some((x) => x.art === "neu" && /Preisspanne/.test(x.text)));
+  assert.ok(d.some((x) => x.art === "weg" && /ausschließlich/.test(x.text)) && d.some((x) => x.art === "neu" && /möglichst/.test(x.text)));
+  assert.equal(d.filter((x) => x.art !== "neu").map((x) => x.text).join(""), werk.muster.text);
+  assert.equal(d.filter((x) => x.art !== "weg").map((x) => x.text).join(""), werk.aenderung.text);
+});
+
+test("Vorlagenkarte: Variablen kommen aus dem Text, Hinweise nennen, was fehlt", () => {
+  let k = leereKarte("k2", "P-02", "Intern", "2026-12-11T10:00:00.000Z");
+  assert.deepEqual(pruefeKarte(k).filter((h) => h.art === "fehlt").map((h) => h.feld), ["titel", "zweck", "text", "abnahme"]);
+  k = mitText(k, "Fasse {{protokoll}} in {{anzahl}} Punkten zusammen. Nenne {{protokoll}} nicht wörtlich.");
+  assert.deepEqual(k.variablen.map((v) => v.name), ["protokoll", "anzahl"]);
+  k = { ...k, variablen: k.variablen.map((v) => ({ ...v, beschreibung: "x", beispiel: "y" })), abnahme: { titel: "t", werte: { protokoll: "p", anzahl: "3" }, erwartung: "e" } };
+  // Fällt ein Platzhalter aus dem Text, fällt er auch aus Variablen und Abnahmetest — der andere behält seine Angaben.
+  k = mitText(k, "Fasse {{protokoll}} zusammen.");
+  assert.deepEqual(k.variablen, [{ name: "protokoll", beschreibung: "x", beispiel: "y" }]);
+  assert.deepEqual(k.abnahme.werte, { protokoll: "p" });
+  k = { ...k, titel: "Protokoll", zweck: "Zusammenfassen" };
+  assert.ok(istFertig(k));
+  // Ohne Platzhalter ist es ein Text, keine Vorlage — ein Rat, kein Mangel.
+  const fest = mitText(k, "Fasse das Protokoll zusammen.");
+  assert.deepEqual(pruefeKarte(fest).map((h) => h.art), ["rat"]);
+  // Dieselbe Kennung zweimal ist genau das Problem, das die Karte lösen soll.
+  const doppelt = { ...musterkarte(), id: "k9" };
+  assert.ok(pruefeKarte(doppelt, [musterkarte(), doppelt]).some((h) => h.feld === "kennung" && /gibt es schon/.test(h.text)));
+  assert.ok(pruefeKarte({ ...musterkarte(), kennung: "p1" }).some((h) => h.feld === "kennung"));
+  assert.equal(naechsteKennung([musterkarte(), { ...musterkarte(), id: "x", kennung: "P-02" }]), "P-03");
+  assert.equal(naechsteKennung([]), "P-01");
+});
+
+test("Vorlagenkarte: Eine neue Version friert die alte ein", () => {
+  const k = musterkarte();
+  const v2 = beginneVersion(k, "kürzer", "2026-12-12T09:00:00.000Z");
+  assert.equal(v2.versionen.length, 2);
+  assert.equal(aktuell(v2).nr, 2);
+  assert.equal(aktuell(v2).text, werk.muster.text);
+  const geaendert = mitText(v2, werk.muster.text.replace("Höchstens 80 Wörter", "Höchstens 50 Wörter"));
+  assert.equal(geaendert.versionen[0].text, werk.muster.text, "v1 bleibt, wie sie war");
+  assert.match(aktuell(geaendert).text, /50 Wörter/);
+  assert.deepEqual(aenderungsumfang(textunterschied(geaendert.versionen[0].text, aktuell(geaendert).text)), { neu: 1, weg: 1 });
+  // neueVersion: ohne Änderung keine Version; die erste bleibt immer erhalten.
+  assert.equal(neueVersion(k, `${werk.muster.text}  `, "nichts", "x"), k);
+  let viele = k;
+  for (let i = 0; i < 15; i++) viele = neueVersion(viele, `${werk.muster.text} ${i}`, `Runde ${i}`, "2026-12-12");
+  assert.equal(viele.versionen.length, 10);
+  assert.equal(viele.versionen[0].nr, 1);
+  assert.equal(aktuell(viele).nr, 16);
+  assert.deepEqual(textunterschied("a b c", "a b c"), [{ art: "gleich", text: "a b c" }]);
+  assert.deepEqual(textunterschied("", "neu"), [{ art: "neu", text: "neu" }]);
+});
+
+test("Vorlagenkarte: Export und Wiedereinlesen — und nichts Fremdes kommt durch", () => {
+  const k = beginneVersion(musterkarte(), "Test | mit Strich", "2026-12-12T09:00:00.000Z");
+  const md = vorlagenAlsMarkdown([k], "Meine | Bibliothek");
+  assert.match(md, /^# Meine \/ Bibliothek/);
+  assert.match(md, /## P-01 · Antwort auf eine Anfrage/);
+  assert.match(md, /- Version: v2 \(2026-12-12\)/);
+  assert.match(md, /\| `\{\{anfrage\}\}` \| Die Anfrage der Kundin im Wortlaut\. \|/);
+  assert.match(md, /### Abnahmetest/);
+  assert.match(md, /- v2 \(2026-12-12\): Test \/ mit Strich/);
+  assert.match(md, /an keinem Modell getestet/);
+  const json = JSON.parse(vorlagenAlsJson([k], "Bibliothek"));
+  assert.equal(json.art, "okun-vorlagen");
+  assert.equal(json.vorlagen[0].version, 2);
+  assert.equal(json.vorlagen[0].prompt, werk.muster.text);
+  assert.deepEqual(leseKarten([k]), [k]);
+  assert.deepEqual(leseKarten("x"), []);
+  assert.deepEqual(leseKarten([null, 3, { kennung: "P-01" }]), []);
+  const schmutz = leseKarten([{ id: "k", kennung: "P-01-ZU-LANG-FÜR-EIN-FELD", titel: 7, variablen: [{ name: "<script>", beschreibung: "x" }, { name: "ok", beschreibung: 3 }], abnahme: { werte: { a: 1, b: "zwei" } }, versionen: "keine" }])[0];
+  assert.equal(schmutz.kennung.length, 8);
+  assert.equal(schmutz.titel, "");
+  assert.deepEqual(schmutz.variablen, [{ name: "ok", beschreibung: "", beispiel: "" }]);
+  assert.deepEqual(schmutz.abnahme.werte, { b: "zwei" });
+  assert.equal(schmutz.versionen.length, 1);
+  assert.equal(leseKarten(Array.from({ length: 40 }, (_, i) => ({ id: `k${i}` }))).length, 12);
 });
 
 console.log(`\n${passed} Tests bestanden.\n`);

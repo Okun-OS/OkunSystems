@@ -22,7 +22,7 @@ Der Dateiname ist die Kennung: `10.04.json` enthält `"id": "10.04"`.
 | `id` | ja | Kennung wie `10.04` |
 | `moduleId` | ja | die ersten zwei Ziffern der Kennung; weicht sie ab, wird die Datei abgewiesen |
 | `type` | ja | `animated_video` (Vorlage `motion`) oder `interactive` (alle anderen) |
-| `template` | ja | `motion`, `prompt-studio` oder `workflow-lab` — unbekannte Vorlagen werden abgewiesen |
+| `template` | ja | `motion`, `prompt-studio`, `workflow-lab`, `prompt-test`, `llm-explorer` oder `vorlagen` — unbekannte Vorlagen werden abgewiesen |
 | `version` | ja | Zähler der Datei, ab 1. Die Redaktion erhöht ihn bei jeder inhaltlichen Änderung |
 | `status` | ja | `draft`, `review` oder `approved` — eine Angabe der Redaktion; veröffentlicht wird in der Verwaltung |
 | `locale` | ja | `de-DE` |
@@ -201,6 +201,83 @@ Teilschritts ist ein Feld des Szenarios; jeder genannte Testfall und jeder
 genannte Teilschritt existiert; vorbereitete Werte gehören zu Feldern, die
 der Teilschritt liefert; jedes erwartete Ergebnis ist eine Aktion oder ein
 Laufende.
+
+### 3.4 `prompt-test` — der Prüfstand
+
+Mehrere Fassungen eines Prompts gegen mehrere Testfälle. Wer lernt, urteilt
+selbst je Feld: besteht oder besteht nicht. Die Seite zählt die eigenen
+Urteile und zeigt Regressionen — Fälle, die eine Fassung bestand und ihre
+Nachfolgerin nicht mehr.
+
+| Feld | Inhalt |
+|---|---|
+| `aufgabe` | was der Prompt leisten soll |
+| `varianten` | 2–5 Fassungen in der Reihenfolge ihrer Entstehung: `id`, `name`, `prompt`, wahlweise `aenderung` |
+| `faelle` | 2–8 Testfälle: `id`, `titel`, `eingabe`, `erwartet`, wahlweise `warum` (erscheint mit der Auflösung) |
+| `ausgaben` | je Paar aus Fassung und Testfall eine vorbereitete Antwort: `variante`, `fall`, `text`, `besteht` und `begruendung` (das Urteil der Redaktion, erscheint mit der Auflösung) |
+| `herkunft` | eine Angabe für alle Antworten, in derselben Form wie im Prompt Studio |
+| `schritte` | 1–4 Schritte: `id`, `titel`, `kurz`, `einfuehrung`, `auftrag`, `aufloesung`, wahlweise `tipp`; `varianten` und `faelle` wählen aus, was der Schritt zeigt |
+| `eigene` | `einfuehrung`, `auftrag`, `grenzen`, wahlweise ein `beispiel` (`eingabe`, `erwartet`) für eigene Testfälle |
+
+Geprüft wird: keine doppelte Fassung, kein doppelter Testfall; jede Ausgabe
+gehört zu einer Fassung und einem Testfall; für jedes Paar, das ein Schritt
+zeigt, gibt es eine Ausgabe. Ob die eigenen Urteile mit denen der Redaktion
+übereinstimmen, zeigt die Seite nur bei eingeschalteter Selbstkontrolle.
+Eigene Testfälle haben keine Antworten — hier antwortet kein Modell; das
+Testprotokoll (Markdown) lässt dafür Spalten für Ergebnis, Modell und Datum.
+
+### 3.5 `llm-explorer`
+
+Ein Zählmodell über einem kleinen Übungstext, das im Browser rechnet: Tokens,
+Kontextfenster, Verteilung über das nächste Token, Ziehen mit Temperatur
+und Seed. Es ist kein Sprachmodell und ruft keines auf.
+
+| Feld | Inhalt |
+|---|---|
+| `hinweis` | die Abgrenzung zum echten Sprachmodell; steht dauerhaft über der Bühne |
+| `korpus` | 12–200 Sätze: der Übungstext, aus dem gezählt wird |
+| `teile` | Wortteile für den vereinfachten Tokenizer (für Wörter, die im Übungstext nicht vorkommen) |
+| `fuellwoerter` | Wörter ohne Thema (der, und, für …): Sie verschieben keine Verteilung |
+| `beispiel` | `text` (der Satzanfang), `zusatz` (ein Satz, der sich davor einschalten lässt), `tokenprobe` (der Text der ersten Station) |
+| `fenster` | `start` und `max` des Kontextfensters in Tokens |
+| `seed` | Startwert des Zufalls |
+| `abschnitte` | für `tokens`, `kontext`, `verteilung`, `sampling` je `einfuehrung`, `auftrag`, `aufloesung`, wahlweise `tipp` |
+
+Wie gerechnet wird: Gezählt wird, welches Token auf die letzten ein bis
+zwei folgt und welche Tokens im selben Satz stehen wie die Inhaltswörter im
+Fenster; beides wird verrechnet und auf 1 gebracht. Die Temperatur
+potenziert jede Wahrscheinlichkeit mit 1/T und normiert neu; bei 0 bleibt
+das Maximum. Derselbe Seed ergibt dieselbe Folge. Was außerhalb des
+Fensters liegt, zählt nicht.
+
+Wer den Übungstext ändert, ändert die Zahlen. Der Test `tests/lernen.ts`
+hält fest, was die Lektion 01.05 behauptet: welche drei Fortsetzungen vorn
+liegen, dass der Zusatz die Reihenfolge dreht und ab welcher Fenstergröße
+er wirkungslos ist. Schlägt er nach einer Änderung fehl, stimmen Übungstext
+und Auflösungstexte nicht mehr zusammen.
+
+### 3.6 `vorlagen` — die Vorlagenbibliothek
+
+Von mehreren Fassungen derselben Vorlage zur Vorlagenkarte und zu einer
+eigenen kleinen Bibliothek.
+
+| Feld | Inhalt |
+|---|---|
+| `kategorien` | 2–8 Kategorien, aus denen eine Karte wählt |
+| `fassungen` | 2–4 Fassungen, wie sie verstreut liegen: `von`, `ort`, `text`, `auffaellig` (erscheint mit der Auflösung) |
+| `muster` | die Musterkarte: `kennung` (Form `P-01`), `titel`, `kategorie`, `zweck`, `text` mit `{{Platzhaltern}}`, `variablen` (`name`, `beschreibung`, `beispiel`), `abnahme` (`titel`, `werte` je Variable, `erwartung`) |
+| `aenderung` | ein Änderungsvorschlag zur Musterkarte: `von`, `text`, `begruendung` |
+| `ziel` | so viele vollständige eigene Karten sind das Ziel (Standard 3) |
+| `schritte` | für `fassungen`, `karte`, `aenderung`, `bibliothek` je `einfuehrung`, `auftrag`, `aufloesung`, wahlweise `tipp` |
+| `grenzen` | was die Bibliothek nicht kann |
+
+Geprüft wird: Die Kategorie der Musterkarte steht in der Liste; der
+Abnahmetest nennt nur Variablen der Karte. Die Seite prüft an eigenen
+Karten, ob etwas fehlt (Kennung, Titel, Kategorie, Zweck, Prompt,
+Beschreibung der Variablen, Abnahmetest). Sie führt keine Vorlage aus.
+Eigene Karten liegen im Lernstand der Lektion (höchstens 12 Karten mit je
+10 Versionen) und lassen sich als Markdown oder JSON mitnehmen oder einzeln
+in die Prompt Library legen.
 
 ## 4. Was eine Lektionsdatei nicht kann
 

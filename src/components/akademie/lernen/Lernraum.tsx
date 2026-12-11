@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import dynamic from "next/dynamic";
 import { ArrowLeft, ArrowRight, BookOpenText, Check, CircleSlash, Clock, Loader2, RotateCcw, Target } from "lucide-react";
 
@@ -18,11 +18,17 @@ const laedt = () => (
 const Werkbank = dynamic(() => import("./werkbank/Werkbank").then((m) => m.Werkbank), { loading: laedt });
 const Studio = dynamic(() => import("./studio/Studio").then((m) => m.Studio), { loading: laedt });
 const Buehne = dynamic(() => import("./buehne/Buehne").then((m) => m.Buehne), { loading: laedt });
+const Pruefstand = dynamic(() => import("./pruefstand/Pruefstand").then((m) => m.Pruefstand), { loading: laedt });
+const Explorer = dynamic(() => import("./explorer/Explorer").then((m) => m.Explorer), { loading: laedt });
+const Vorlagenwerk = dynamic(() => import("./bibliothek/Vorlagenwerk").then((m) => m.Vorlagenwerk), { loading: laedt });
 
 const FORMAT: Record<Lektionsinhalt["template"], string> = {
   motion: "Animiertes Erklärvideo",
   "prompt-studio": "Interaktive Lernumgebung",
   "workflow-lab": "Interaktive Lernumgebung",
+  "prompt-test": "Interaktive Lernumgebung",
+  "llm-explorer": "Interaktive Lernumgebung",
+  vorlagen: "Interaktive Lernumgebung",
 };
 
 type Gespeichert = { buehne?: unknown; transfer?: string; abschnitt?: number };
@@ -38,6 +44,56 @@ type Gespeichert = { buehne?: unknown; transfer?: string; abschnitt?: number };
 const juengster = new Map<string, Gespeichert>();
 
 /**
+ * Der Stand, den der Server noch nicht bestätigt hat — im Speicher dieses Tabs.
+ *
+ * Gespeichert wird mit kurzer Wartezeit. Wer in dieser Zeit neu lädt, bekäme
+ * vom Server die Seite mit dem Stand von vorher: Der Server hat sie schon
+ * ausgeliefert, bevor die alte Seite sich verabschieden konnte. Deshalb liegt
+ * der jüngste, noch unbestätigte Stand zusätzlich hier. Er wird beim Laden
+ * einmal gelesen, hat Vorrang vor dem Stand des Servers und wird gelöscht,
+ * sobald der Server ihn hat. Er verlässt den Tab nicht und endet mit ihm.
+ */
+const TABSPEICHER = "okun-lektion:";
+const beimLaden = new Map<string, Gespeichert | null>();
+
+function unbestaetigt(schluessel: string | undefined, engine: number): Gespeichert | null {
+  if (!schluessel || typeof window === "undefined") return null;
+  if (!beimLaden.has(schluessel)) {
+    let wert: Gespeichert | null = null;
+    try {
+      const o = JSON.parse(window.sessionStorage.getItem(TABSPEICHER + schluessel) ?? "null") as { e?: unknown; d?: unknown } | null;
+      // Nur, was dieselbe Engine geschrieben hat — ein Stand aus einer älteren Fassung der Seite wird nicht gedeutet.
+      if (o && o.e === engine && o.d && typeof o.d === "object") wert = o.d as Gespeichert;
+    } catch {
+      wert = null;
+    }
+    beimLaden.set(schluessel, wert);
+  }
+  return beimLaden.get(schluessel) ?? null;
+}
+
+function merkeImTab(schluessel: string | undefined, engine: number, daten: Gespeichert) {
+  if (!schluessel) return;
+  try {
+    window.sessionStorage.setItem(TABSPEICHER + schluessel, JSON.stringify({ e: engine, d: daten }));
+  } catch {
+    // Voll oder gesperrt: Dann bleibt es beim Speichern auf dem Server.
+  }
+}
+
+function vergissImTab(schluessel: string | undefined) {
+  if (!schluessel) return;
+  beimLaden.set(schluessel, null);
+  try {
+    window.sessionStorage.removeItem(TABSPEICHER + schluessel);
+  } catch {
+    // nichts zu tun
+  }
+}
+
+const keinAbo = () => () => {};
+
+/**
  * Der Rahmen einer programmierten Lektion.
  *
  * Immer derselbe Weg: wozu, woran es hängt, wie es geht, selbst machen,
@@ -46,20 +102,19 @@ const juengster = new Map<string, Gespeichert>();
  *
  * Nichts hier prüft oder benotet. Wer abschließt, sagt es selbst.
  */
-export function Lernraum({
-  lektion,
-  fassung,
-  gespeichert,
-  selbstkontrolle,
-  vorschau,
-  speichere,
-  loesche,
-  inBibliothek,
-  wasserzeichen,
-  merkschluessel,
-  assetBasis,
-  assetAnhang = "",
-}: {
+export function Lernraum(eigenschaften: Eigenschaften) {
+  const { merkschluessel, vorschau, lektion } = eigenschaften;
+  // Auf dem Server und beim ersten Zeichnen gibt es keinen Tabspeicher; danach meldet React, was dort lag,
+  // und der Rahmen beginnt mit diesem Stand neu.
+  const entwurf = useSyncExternalStore(
+    keinAbo,
+    () => (vorschau ? null : unbestaetigt(merkschluessel, ENGINEVERSION[lektion.template])),
+    () => null
+  );
+  return <Rahmen key={entwurf ? "tab" : "server"} {...eigenschaften} entwurf={entwurf} />;
+}
+
+type Eigenschaften = {
   lektion: Lektionsinhalt;
   fassung: number;
   gespeichert: unknown;
@@ -76,9 +131,31 @@ export function Lernraum({
   assetBasis?: string;
   /** Was an die Adresse eines Assets angehängt wird, zum Beispiel die Fassung in der Vorschau. */
   assetAnhang?: string;
-}) {
+  /**
+   * Wohin der letzte Stand geht, wenn die Seite verlassen wird — eine Adresse dieser Academy.
+   * Ohne sie (Vorschau der Verwaltung) wird beim Verlassen über den gewöhnlichen Weg gespeichert.
+   */
+  sofortAdresse?: string;
+};
+
+function Rahmen({
+  lektion,
+  fassung,
+  gespeichert,
+  selbstkontrolle,
+  vorschau,
+  speichere,
+  loesche,
+  inBibliothek,
+  wasserzeichen,
+  merkschluessel,
+  assetBasis,
+  assetAnhang = "",
+  sofortAdresse,
+  entwurf,
+}: Eigenschaften & { entwurf: Gespeichert | null }) {
   const [start] = useState<Gespeichert>(
-    () => (merkschluessel ? juengster.get(merkschluessel) : undefined) ?? ((gespeichert && typeof gespeichert === "object" ? gespeichert : {}) as Gespeichert)
+    () => (merkschluessel ? juengster.get(merkschluessel) : undefined) ?? entwurf ?? ((gespeichert && typeof gespeichert === "object" ? gespeichert : {}) as Gespeichert)
   );
   const buehnenindex = lektion.sections.findIndex((s) => s.type === "stage");
   const [abschnitt, setAbschnitt] = useState(() =>
@@ -98,46 +175,82 @@ export function Lernraum({
   // Was als Nächstes gespeichert wird — damit es beim Verlassen der Seite noch hinausgeht.
   const ausstehend = useRef<Gespeichert | null>(null);
   const sende = useRef<(daten: Gespeichert) => Promise<boolean>>(async () => false);
+  // Beim Verlassen der Seite bricht der Browser gewöhnliche Anfragen ab. Ein „Beacon“ stellt er noch zu.
+  const sendeBeimGehen = useRef<(daten: Gespeichert) => boolean>(() => false);
   useEffect(() => {
     sende.current = (daten) => (speichere ? speichere(fassung, ENGINEVERSION[lektion.template], daten).catch(() => false) : Promise.resolve(false));
-  }, [speichere, fassung, lektion.template]);
+    sendeBeimGehen.current = (daten) => {
+      // Nur an die eigene Speicheradresse dieser Lektion — nie an etwas, das von außen hereingereicht wird.
+      if (!speichere || !sofortAdresse || !sofortAdresse.startsWith("/api/akademie/lektionsstand/") || typeof navigator === "undefined" || !navigator.sendBeacon) return false;
+      try {
+        const koerper = JSON.stringify({ vorlage: lektion.template, fassung, engine: ENGINEVERSION[lektion.template], daten });
+        return navigator.sendBeacon(sofortAdresse, new Blob([koerper], { type: "application/json" }));
+      } catch {
+        return false;
+      }
+    };
+  }, [speichere, fassung, lektion.template, sofortAdresse]);
 
   const sichere = useCallback(
     (teil: Gespeichert) => {
       if (vorschau || !speichere) return;
       const daten: Gespeichert = { buehne: buehnenstand.current, ...teil };
       if (merkschluessel) juengster.set(merkschluessel, daten);
+      merkeImTab(merkschluessel, ENGINEVERSION[lektion.template], daten);
       ausstehend.current = daten;
       if (uhr.current) clearTimeout(uhr.current);
       setStatus("speichert");
       uhr.current = setTimeout(async () => {
         uhr.current = null;
-        ausstehend.current = null;
         const ok = await sende.current(daten);
+        // Erst mit der Antwort gilt der Stand als angekommen. Wird die Seite vorher verlassen, bricht der
+        // Browser die Anfrage ab — dann steht der Stand noch aus und geht beim Verlassen noch einmal hinaus.
+        if (ok && ausstehend.current === daten) {
+          ausstehend.current = null;
+          vergissImTab(merkschluessel);
+        }
         setStatus(ok ? "gespeichert" : "fehler");
       }, 1200);
     },
-    [vorschau, speichere, merkschluessel]
+    [vorschau, speichere, merkschluessel, lektion.template]
   );
 
-  // Wer die Lektion verlässt, bevor die Wartezeit um ist, soll nichts verlieren: Der letzte Stand geht
-  // sofort hinaus — beim Wechsel auf eine andere Seite der Academy und wenn das Fenster in den Hintergrund geht.
+  // Begann der Rahmen mit einem Stand aus dem Tab, kennt der Server ihn womöglich noch nicht: nachreichen.
   useEffect(() => {
-    const sofort = () => {
+    if (!entwurf || vorschau) return;
+    let aktuell = true;
+    void sende.current(entwurf).then((ok) => {
+      if (ok && aktuell && ausstehend.current === null) vergissImTab(merkschluessel);
+    });
+    return () => {
+      aktuell = false;
+    };
+  }, [entwurf, vorschau, merkschluessel]);
+
+  // Wer die Lektion verlässt, bevor die Wartezeit um ist, soll nichts verlieren: Der letzte Stand geht
+  // sofort hinaus. Beim Wechsel auf eine andere Seite der Academy lebt die Seite weiter — da genügt der
+  // gewöhnliche Weg. Wird der Tab geschlossen, neu geladen oder in den Hintergrund gelegt, geht der Stand
+  // als Beacon hinaus; gelingt das nicht, bleibt der gewöhnliche Weg als Versuch.
+  useEffect(() => {
+    const sofort = (seiteGeht: boolean) => {
       if (uhr.current) clearTimeout(uhr.current);
       uhr.current = null;
-      if (ausstehend.current) void sende.current(ausstehend.current);
+      const daten = ausstehend.current;
       ausstehend.current = null;
+      if (!daten) return;
+      if (seiteGeht && sendeBeimGehen.current(daten)) return;
+      void sende.current(daten);
     };
     const verborgen = () => {
-      if (document.visibilityState === "hidden") sofort();
+      if (document.visibilityState === "hidden") sofort(true);
     };
+    const geht = () => sofort(true);
     document.addEventListener("visibilitychange", verborgen);
-    window.addEventListener("pagehide", sofort);
+    window.addEventListener("pagehide", geht);
     return () => {
       document.removeEventListener("visibilitychange", verborgen);
-      window.removeEventListener("pagehide", sofort);
-      sofort();
+      window.removeEventListener("pagehide", geht);
+      sofort(false);
     };
   }, []);
 
@@ -161,7 +274,7 @@ export function Lernraum({
   const aktuell = lektion.sections[abschnitt];
 
   return (
-    <div ref={kopf} className="scroll-mt-6">
+    <div ref={kopf} className="scroll-mt-6" data-lektion={lektion.id} data-vorlage={lektion.template} data-speicherstand={status}>
       {/* ——— Kopf: was das ist und wozu ——— */}
       <header className="relative mb-6 overflow-hidden rounded-2xl border border-[#1a2840] bg-[#0c1520]">
         <div className="pointer-events-none absolute -right-24 -top-28 h-64 w-64 rounded-full bg-[#00b8ff]/[0.07] blur-3xl" aria-hidden />
@@ -255,6 +368,13 @@ export function Lernraum({
             )}
             {lektion.template === "prompt-studio" && (
               <Studio key={runde} inhalt={lektion.content} gespeichert={buehnenanfang} onStand={aufBuehnenstand} titel={lektion.title} inBibliothek={vorschau ? undefined : inBibliothek} />
+            )}
+            {lektion.template === "prompt-test" && (
+              <Pruefstand key={runde} inhalt={lektion.content} gespeichert={buehnenanfang} onStand={aufBuehnenstand} selbstkontrolle={selbstkontrolle} titel={lektion.title} />
+            )}
+            {lektion.template === "llm-explorer" && <Explorer key={runde} inhalt={lektion.content} gespeichert={buehnenanfang} onStand={aufBuehnenstand} titel={lektion.title} />}
+            {lektion.template === "vorlagen" && (
+              <Vorlagenwerk key={runde} inhalt={lektion.content} gespeichert={buehnenanfang} onStand={aufBuehnenstand} titel={lektion.title} inBibliothek={vorschau ? undefined : inBibliothek} />
             )}
             {lektion.template === "motion" && (
               <Buehne
@@ -354,6 +474,7 @@ export function Lernraum({
                     uhr.current = null;
                     ausstehend.current = null;
                     if (merkschluessel) juengster.delete(merkschluessel);
+                    vergissImTab(merkschluessel);
                     await loesche();
                     buehnenstand.current = null;
                     setTransfer("");

@@ -1,0 +1,412 @@
+/**
+ * Browser-Abnahme der programmierten Lektionen.
+ *
+ *   OKUN_TEST_EMAIL=… OKUN_TEST_PASSWORT=… \
+ *   npx tsx tests/lernen-browser.ts --basis http://localhost:3000 --lektionen <ID>,<ID>,…
+ *
+ * Öffnet jede genannte Lektion als Lernende, liest ihre Kennung von der
+ * Seite, lädt die zugehörige Datei aus `content/akademie/lektionen/` und
+ * prüft, ob die Oberfläche tut, was die Engine für diese Datei ausrechnet:
+ * Die Werkbank muss je Stufe dort landen, wo die Engine landet; der
+ * Prüfstand muss dieselbe Bilanz zählen; der Explorer dieselbe Verteilung
+ * zeigen. So gilt der Test für jede Lektionsdatei einer bekannten Vorlage,
+ * auch für die, die es noch nicht gibt.
+ *
+ * Geprüft wird in dem Browser, den Puppeteer startet (Chromium). Das Konto
+ * braucht Zugang zu den Lektionen und darf keinen zweiten Faktor haben. Der
+ * Test bedient die Lektionen und verändert dabei den Lernstand dieses
+ * Kontos — also ein Testkonto nehmen. Die Zugangsdaten stehen nur in der
+ * Umgebung dieses einen Aufrufs.
+ *
+ * Endet mit Code 1, sobald ein Prüfpunkt nicht besteht.
+ */
+import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
+
+import puppeteer, { type Page } from "puppeteer";
+
+import { kapitelliste, untertitel } from "../src/lib/akademie/lernen/motion";
+import { bilanz, redaktionsurteile, regressionen } from "../src/lib/akademie/lernen/prompttest";
+import { leseLektion, type Lektionsinhalt } from "../src/lib/akademie/lernen/schema";
+import { alsSatz, baueModell, erzeuge, tokenisiere, verteilung } from "../src/lib/akademie/lernen/sprachmodell";
+import { vorschau } from "../src/lib/akademie/lernen/vorlagenwerk";
+import { alsDauer, ergebnisVon, fuehreAlleAus, fuehreAus, pruefeWorkflow, zeitVon, type Testfall } from "../src/lib/akademie/lernen/workflow";
+
+const a = process.argv.slice(2);
+const wert = (name: string, ersatz: string) => {
+  const i = a.indexOf(`--${name}`);
+  return i >= 0 && a[i + 1] && !a[i + 1].startsWith("--") ? a[i + 1] : ersatz;
+};
+const basis = wert("basis", "http://localhost:3000").replace(/\/$/, "");
+const ids = wert("lektionen", "").split(",").map((x) => x.trim()).filter(Boolean);
+const email = process.env.OKUN_TEST_EMAIL;
+const passwort = process.env.OKUN_TEST_PASSWORT;
+if (ids.length === 0) {
+  console.error("\nEs fehlt --lektionen <ID>,<ID>,… (die IDs der Lektionen, nicht die Kennungen).\n");
+  process.exit(2);
+}
+if (!email || !passwort) {
+  console.error("\nEs fehlen OKUN_TEST_EMAIL und OKUN_TEST_PASSWORT in der Umgebung dieses Aufrufs.\n");
+  process.exit(2);
+}
+
+let bestanden = 0;
+const durchgefallen: string[] = [];
+let lektionsname = "";
+function pruefe(name: string, ok: boolean, detail = "") {
+  if (ok) bestanden++;
+  else durchgefallen.push(`${lektionsname} · ${name}`);
+  console.log(`  ${ok ? "✓" : "✗"} ${name}${!ok && detail ? ` — ${detail}` : ""}`);
+}
+
+const warte = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const flach = (t: string | null | undefined) => (t ?? "").replace(/\s+/g, " ").trim();
+const kurz = (t: string, n = 140) => (t.length > n ? `${t.slice(0, n)}…` : t);
+
+/** Sichtbarer Text des ersten Treffers — leer, wenn es ihn nicht gibt. */
+const text = (seite: Page, wo: string) => seite.evaluate((s) => (document.querySelector(s) as HTMLElement | null)?.innerText ?? "", wo).then(flach);
+const anzahl = (seite: Page, wo: string) => seite.evaluate((s) => document.querySelectorAll(s).length, wo);
+const keinQuerrollen = (seite: Page) => seite.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
+
+/** Einen sichtbaren, nicht gesperrten Knopf oder Reiter anhand seiner Beschriftung klicken. Sagt, ob es ihn gab. */
+async function klicke(seite: Page, muster: RegExp, innerhalb = "body", pause = 350): Promise<boolean> {
+  const da = await seite.evaluate(
+    (quelle, schalter, wurzel) => {
+      const r = new RegExp(quelle, schalter);
+      const knopf = [...document.querySelectorAll<HTMLButtonElement>(`${wurzel} button, ${wurzel} [role="tab"]`)].find((b) => {
+        if (b.disabled || b.offsetParent === null) return false;
+        return r.test((b.getAttribute("aria-label") ?? "").trim()) || r.test((b.textContent ?? "").replace(/\s+/g, " ").trim());
+      });
+      if (!knopf) return false;
+      knopf.scrollIntoView({ block: "center" });
+      knopf.click();
+      return true;
+    },
+    muster.source,
+    muster.flags,
+    innerhalb
+  );
+  if (da) await warte(pause);
+  return da;
+}
+
+/** Einen Regler oder ein Zahlenfeld so setzen, dass React es bemerkt. */
+async function setze(seite: Page, wo: string, neu: string | number) {
+  await seite.evaluate(
+    (s, v) => {
+      const el = document.querySelector(s) as HTMLInputElement | null;
+      if (!el) return;
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set?.call(el, String(v));
+      el.dispatchEvent(new Event("input", { bubbles: true }));
+      el.dispatchEvent(new Event("change", { bubbles: true }));
+    },
+    wo,
+    neu
+  );
+  await warte(250);
+}
+
+async function haken(seite: Page, wo: string, an: boolean) {
+  await seite.evaluate(
+    (s, soll) => {
+      const el = document.querySelector(s) as HTMLInputElement | null;
+      if (el && el.checked !== soll) el.click();
+    },
+    wo,
+    an
+  );
+  await warte(250);
+}
+
+const escapeRegex = (t: string) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const enthaelt = (t: string) => new RegExp(escapeRegex(t));
+
+function ladeDatei(kennung: string): Lektionsinhalt | null {
+  const datei = path.join(process.cwd(), "content", "akademie", "lektionen", `${kennung}.json`);
+  if (!existsSync(datei)) return null;
+  const gelesen = leseLektion(JSON.parse(readFileSync(datei, "utf8")));
+  return gelesen.ok ? gelesen.lektion : null;
+}
+
+// ——— Je Vorlage ———
+
+const FESTE_ERGEBNISSE: Record<string, string> = {
+  fehler: "Fehler",
+  abgefangen: "Fehler abgefangen",
+  wartet: "wartet auf Freigabe",
+  nichts: "nichts ausgelöst",
+  schon_erledigt: "schon erledigt",
+  doppelt: "doppelt ausgeführt",
+};
+
+async function pruefeWerkbank(seite: Page, l: Extract<Lektionsinhalt, { template: "workflow-lab" }>) {
+  const c = l.content;
+  const band = 'nav[aria-label="Stufen der Werkbank"]';
+  const tabelle = 'section[aria-label="Alle Testfälle"] table tbody tr';
+  pruefe(`${c.stufen.length} Stufen`, (await anzahl(seite, `${band} button`)) === c.stufen.length);
+  const name = (key: string) => FESTE_ERGEBNISSE[key] ?? c.aktionen.find((x) => x.key === key)?.label ?? key;
+  for (const [i, s] of c.stufen.entries()) {
+    await seite.evaluate((b, n) => (document.querySelectorAll<HTMLButtonElement>(`${b} button`)[n])?.click(), band, i);
+    await warte(400);
+    const faelle = s.testfaelle.map((id) => c.testfaelle.find((t) => t.id === id) as Testfall);
+    // Eigener Ablauf im Ausgangszustand: Der Lauf endet, wie die Engine es für den ersten Testfall ausrechnet.
+    await klicke(seite, /^Zurücksetzen$/);
+    if (pruefeWorkflow(s.start, c).every((b) => b.art !== "fehler")) {
+      const soll = fuehreAus(s.start, faelle[0], c).endeText;
+      await klicke(seite, /^Ausführen$/, "body", 700);
+      const protokoll = await text(seite, 'section[aria-label="Protokoll des Laufs"]');
+      pruefe(`Stufe ${i + 1}: der Ausgangsablauf endet wie berechnet`, protokoll.includes(flach(soll)), `erwartet „${kurz(soll, 90)}“ · steht da „${kurz(protokoll.slice(-160), 160)}“`);
+    }
+    // Die Auflösung: Jeder Testfall landet in der Übersicht dort, wo die Engine ihn hinrechnet.
+    await klicke(seite, /^Mit der Auflösung vergleichen$/);
+    await klicke(seite, /^(Alle prüfen|Neu prüfen)$/, "body", 500);
+    const zeilen = await seite.evaluate((s2) => [...document.querySelectorAll(s2)].map((tr) => [...tr.querySelectorAll("td")].map((td) => (td as HTMLElement).innerText.replace(/\s+/g, " ").trim())), tabelle);
+    const laeufe = fuehreAlleAus(s.aufloesung.workflow, faelle, c);
+    const falsch: string[] = [];
+    laeufe.forEach((lauf, n) => {
+      const z = zeilen[n] ?? [];
+      if (!(z[1] ?? "").startsWith(name(ergebnisVon(lauf)))) falsch.push(`${faelle[n].id}: erwartet „${name(ergebnisVon(lauf))}“, steht da „${z[1] ?? "—"}“`);
+      if (s.zeiten && !(z[2] ?? "").startsWith(alsDauer(zeitVon(lauf).gesamt))) falsch.push(`${faelle[n].id}: Zeit ${alsDauer(zeitVon(lauf).gesamt)} erwartet, steht da „${z[2] ?? "—"}“`);
+    });
+    pruefe(`Stufe ${i + 1}: die Auflösung trifft ${laeufe.length} ${laeufe.length === 1 ? "Testfall" : "Testfälle"} wie berechnet`, zeilen.length === laeufe.length && falsch.length === 0, falsch.join(" · ") || `${zeilen.length} Zeilen`);
+    // Die Liste zeigt dieselben Schritte wie die Fläche.
+    await klicke(seite, /^Liste$/);
+    const inListe = await seite.evaluate(() => [...document.querySelectorAll("ol > li h4")].filter((h) => (h as HTMLElement).offsetParent !== null).length);
+    pruefe(`Stufe ${i + 1}: die Listenansicht zeigt alle ${s.aufloesung.workflow.knoten.length} Schritte`, inListe === s.aufloesung.workflow.knoten.length, `${inListe} in der Liste`);
+    await klicke(seite, /^Fläche$/);
+    await klicke(seite, /^(Zurück zu meinem Ablauf|Auflösung ausblenden)$/);
+  }
+  return async () => {
+    const aktiv = await text(seite, `${band} [aria-current="step"]`);
+    return aktiv.includes(c.stufen[c.stufen.length - 1].titel) ? null : `aktive Stufe: „${aktiv}“`;
+  };
+}
+
+async function pruefeStudio(seite: Page, l: Extract<Lektionsinhalt, { template: "prompt-studio" }>) {
+  const c = l.content;
+  const band = '[role="tablist"][aria-label="Schritte im Studio"]';
+  pruefe("drei Schritte im Studio", (await anzahl(seite, `${band} [role="tab"]`)) === 3);
+  await klicke(seite, /Anatomie/, band);
+  pruefe(`Anatomie: ${c.bausteine.length} Bausteine stehen zur Wahl`, (await text(seite, 'section[aria-label="Bausteine"]')).length > 0 && c.bausteine.every((b) => b.label.length > 0));
+  const bausteine = await text(seite, 'section[aria-label="Bausteine"]');
+  pruefe("Anatomie: jeder Baustein der Datei ist beschriftet", c.bausteine.every((b) => bausteine.toLowerCase().includes(b.label.toLowerCase())), kurz(bausteine));
+  await klicke(seite, /Vergleichen/, band);
+  const seitentext = flach(await seite.evaluate(() => (document.querySelector("[data-lektion]") as HTMLElement).innerText));
+  const erste = c.vergleiche[0].fassungen[0];
+  pruefe("Vergleich: die vorbereitete Ausgabe der ersten Fassung steht da", seitentext.includes(flach(erste.ausgabe).slice(0, 60)), kurz(erste.ausgabe, 60));
+  pruefe("Vergleich: jede Ausgabe trägt ihre Herkunft", /keine Antwort eines Modells|Vorbereitete Modellausgabe/.test(seitentext));
+  await klicke(seite, /Dein Prompt/, band);
+  return async () => ((await seite.evaluate((b) => document.querySelector(`${b} [aria-selected="true"]`)?.textContent ?? "", band)).includes("Dein Prompt") ? null : "der Reiter „Dein Prompt“ ist nicht mehr gewählt");
+}
+
+async function pruefeBuehne(seite: Page, l: Extract<Lektionsinhalt, { template: "motion" }>) {
+  const c = l.content;
+  pruefe("die Animation steht auf der Seite", (await anzahl(seite, '[aria-label^="Animation:"]')) === 1);
+  const kapitel = kapitelliste(c.szenen);
+  pruefe(`${kapitel.length} Kapitel`, (await anzahl(seite, 'nav[aria-label="Kapitel"] button')) === kapitel.length, `${await anzahl(seite, 'nav[aria-label="Kapitel"] button')} auf der Seite`);
+  const zeilen = untertitel(c.szenen);
+  const transkript = await text(seite, 'section[aria-label="Transkript"]');
+  pruefe(`das Transkript enthält den Sprechertext (${zeilen.length} Zeilen)`, zeilen.length > 0 && [zeilen[0], zeilen[zeilen.length - 1]].every((z) => transkript.includes(flach(z.text))), kurz(transkript));
+  if (c.ton) {
+    const quelle = await seite.evaluate(() => document.querySelector("audio")?.getAttribute("src") ?? document.querySelector("audio source")?.getAttribute("src") ?? "");
+    const antwort = quelle
+      ? await seite.evaluate(async (u) => {
+          // Dieselbe Herkunft, dieselbe Anmeldung: Der Test fragt die Aufnahme so ab, wie der Browser sie lädt.
+          const r = await fetch(u, { headers: { Range: "bytes=0-1023" } });
+          return { status: r.status, typ: r.headers.get("content-type") ?? "" };
+        }, quelle)
+      : { status: 0, typ: "" };
+    pruefe("die Sprecheraufnahme wird angemeldet ausgeliefert, auch in Teilen", antwort.status === 206 && antwort.typ.startsWith("audio/"), `${antwort.status} ${antwort.typ} · ${quelle}`);
+  }
+  return null;
+}
+
+async function pruefePruefstand(seite: Page, l: Extract<Lektionsinhalt, { template: "prompt-test" }>) {
+  const c = l.content;
+  const band = '[role="tablist"][aria-label="Schritte im Prüfstand"]';
+  pruefe(`${c.schritte.length + 1} Schritte im Prüfstand`, (await anzahl(seite, `${band} [role="tab"]`)) === c.schritte.length + 1);
+  const urteile = redaktionsurteile(c.ausgaben);
+  // Der Schritt mit den meisten Feldern trägt die Bilanz.
+  const s = [...c.schritte].sort((x, y) => y.varianten.length * y.faelle.length - x.varianten.length * x.faelle.length)[0];
+  await klicke(seite, enthaelt(s.titel), band);
+  if ((await text(seite, "main")).includes("bleibt die Bilanz zu")) await klicke(seite, /^Verdeckt bewerten$/);
+  await klicke(seite, /^Urteile dieser Runde löschen$/);
+  for (const v of s.varianten) {
+    const vname = c.varianten.find((x) => x.id === v)?.name ?? v;
+    for (const [n, f] of s.faelle.entries()) {
+      await seite.evaluate(
+        (label, knopf) => {
+          const gruppe = document.querySelector(`[aria-label="${label}"]`);
+          const b = [...(gruppe?.querySelectorAll("button") ?? [])].find((x) => (x.textContent ?? "").trim() === knopf);
+          if (b && b.getAttribute("aria-pressed") !== "true") b.click();
+        },
+        `Dein Urteil: ${vname}, Testfall ${n + 1}`,
+        urteile[`${v}:${f}`] ? "besteht" : "besteht nicht"
+      );
+    }
+  }
+  await warte(400);
+  const bil = await text(seite, 'section[aria-label="Bilanz"]');
+  const soll = bilanz(s.varianten, s.faelle, urteile);
+  const falsch = soll.filter((b) => !bil.includes(`${c.varianten.find((x) => x.id === b.variante)?.name} ${b.bestanden} von ${b.faelle} bestanden`)).map((b) => `${b.variante}: ${b.bestanden} von ${b.faelle}`);
+  pruefe(`„${s.titel}“: die Bilanz zählt wie berechnet`, falsch.length === 0, `${falsch.join(", ")} · steht da „${kurz(bil, 200)}“`);
+  const reg = regressionen(s.varianten, s.faelle, urteile).length;
+  pruefe(`„${s.titel}“: ${reg} ${reg === 1 ? "Regression" : "Regressionen"} wie berechnet`, (bil.match(/Regression:/g) ?? []).length === reg);
+  await klicke(seite, /^Mit der Auflösung vergleichen$/);
+  pruefe("die Auflösung nennt das Urteil der Redaktion", /Redaktion: besteht/.test(await text(seite, "main")));
+  await klicke(seite, /^Auflösung ausblenden$/);
+  return async () => ((await seite.evaluate((b) => document.querySelector(`${b} [aria-selected="true"]`)?.textContent ?? "", band)).includes(s.titel) ? null : `der Schritt „${s.titel}“ ist nicht mehr gewählt`);
+}
+
+async function pruefeExplorer(seite: Page, l: Extract<Lektionsinhalt, { template: "llm-explorer" }>) {
+  const c = l.content;
+  const band = '[role="tablist"][aria-label="Stationen im Explorer"]';
+  const modell = baueModell(c.korpus, c.teile, c.fuellwoerter);
+  const kontext = (t: string) => tokenisiere(t, modell.vokabular).map((x) => x.text);
+  pruefe("der Hinweis „Übungsmodell“ steht über der Bühne", (await text(seite, "main")).includes("Übungsmodell."));
+  await klicke(seite, /Tokens/, band);
+  await klicke(seite, /^Beispiel$/);
+  const tokens = tokenisiere(c.beispiel.tokenprobe, modell.vokabular).length;
+  pruefe(`Tokens: der Beispieltext zerfällt in ${tokens} Tokens`, (await anzahl(seite, 'section[aria-label="Tokenisierung"] ol li')) === tokens);
+  await klicke(seite, /Kontext/, band);
+  await klicke(seite, /^Satz aus dem Praxisfall$/);
+  await setze(seite, "#ex-fenster", c.fenster.start);
+  const vorn = () => text(seite, 'section[aria-label="Wahrscheinlichste Fortsetzungen"] ol li');
+  await haken(seite, 'section[aria-label="Kontext einstellen"] input[type="checkbox"]', false);
+  const ohne = verteilung(modell, kontext(c.beispiel.text), c.fenster.start).kandidaten[0].token;
+  pruefe(`Kontext: ohne Zusatz liegt „${ohne}“ vorn`, (await vorn()).startsWith(ohne), await vorn());
+  await haken(seite, 'section[aria-label="Kontext einstellen"] input[type="checkbox"]', true);
+  const mit = verteilung(modell, kontext(`${c.beispiel.zusatz} ${c.beispiel.text}`), c.fenster.start).kandidaten[0].token;
+  pruefe(`Kontext: mit Zusatz liegt „${mit}“ vorn`, (await vorn()).startsWith(mit), await vorn());
+  await haken(seite, 'section[aria-label="Kontext einstellen"] input[type="checkbox"]', false);
+  await klicke(seite, /Ziehen/, band);
+  await setze(seite, "#ex-temperatur", 0);
+  await setze(seite, "#ex-laenge", 10);
+  const soll = alsSatz(erzeuge(modell, kontext(c.beispiel.text), { fenster: c.fenster.start, temperatur: 0, seed: 1, laenge: 10 }).map((z) => z.token));
+  const ergebnis = await text(seite, 'section[aria-label="Ergebnis des Ziehens"]');
+  pruefe("Ziehen: bei Temperatur 0 entsteht der berechnete Text", ergebnis.includes(`${flach(c.beispiel.text)} ${soll}`), `erwartet „${soll}“ · ${kurz(ergebnis, 200)}`);
+  await klicke(seite, /^Neu würfeln$/);
+  pruefe("Ziehen: bei Temperatur 0 ändert Würfeln nichts", (await text(seite, 'section[aria-label="Ergebnis des Ziehens"]')).includes(`${flach(c.beispiel.text)} ${soll}`));
+  return async () => ((await seite.evaluate((b) => document.querySelector(`${b} [aria-selected="true"]`)?.textContent ?? "", band)).includes("Ziehen") ? null : "die Station „Ziehen“ ist nicht mehr gewählt");
+}
+
+async function pruefeVorlagen(seite: Page, l: Extract<Lektionsinhalt, { template: "vorlagen" }>) {
+  const c = l.content;
+  const band = '[role="tablist"][aria-label="Schritte der Vorlagenbibliothek"]';
+  pruefe("vier Schritte", (await anzahl(seite, `${band} [role="tab"]`)) === 4);
+  await klicke(seite, /Drei Fassungen/, band);
+  pruefe(`${c.fassungen.length} Fassungen nebeneinander`, (await anzahl(seite, 'section[aria-label^="Fassung von"]')) === c.fassungen.length);
+  await klicke(seite, /Die Karte/, band);
+  await klicke(seite, /^Abnahmetest$/);
+  const karte = await text(seite, `section[aria-label="Vorlagenkarte ${c.muster.kennung}"]`);
+  const soll = flach(vorschau(c.muster.text, c.muster.abnahme.werte).text);
+  pruefe("Die Karte: im Abnahmetest steht der berechnete Text", karte.includes(soll), kurz(soll, 100));
+  await klicke(seite, /Eine Änderung/, band);
+  pruefe("Eine Änderung: der Vergleich markiert Neues und Entferntes", (await anzahl(seite, 'section[aria-label="Vorschlag im Vergleich mit Version 1"] ins')) > 0 && (await anzahl(seite, 'section[aria-label="Vorschlag im Vergleich mit Version 1"] del')) > 0);
+  await klicke(seite, /Deine Bibliothek/, band);
+  const karten = () => anzahl(seite, 'nav[aria-label="Deine Karten"] li button');
+  const vorher = await karten();
+  if (await klicke(seite, /^Musterkarte kopieren$/)) {
+    pruefe("Deine Bibliothek: eine kopierte Musterkarte kommt dazu und ist vollständig", (await karten()) === vorher + 1 && (await text(seite, "main")).includes("Die Karte ist vollständig"));
+    await klicke(seite, /^Karte löschen$/);
+    pruefe("Deine Bibliothek: die Karte lässt sich wieder löschen", (await karten()) === vorher);
+  } else pruefe("Deine Bibliothek: Musterkarte kopieren", false, "der Knopf ist gesperrt — die Bibliothek des Testkontos ist voll");
+  return async () => ((await seite.evaluate((b) => document.querySelector(`${b} [aria-selected="true"]`)?.textContent ?? "", band)).includes("Deine Bibliothek") ? null : "der Schritt „Deine Bibliothek“ ist nicht mehr gewählt");
+}
+
+// ——— Ablauf ———
+
+async function haupt(email: string, passwort: string): Promise<number> {
+  const browser = await puppeteer.launch({ headless: true, executablePath: process.env.PUPPETEER_EXECUTABLE_PATH || undefined, args: ["--no-sandbox"], defaultViewport: { width: 1440, height: 1000 } });
+  try {
+    const seite = await browser.newPage();
+    // Ohne Laufanimationen: Die Werkbank zeigt das Ergebnis sofort, die Prüfung wartet nicht auf Bewegung.
+    await seite.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }]);
+    let fehler: string[] = [];
+    seite.on("pageerror", (e) => fehler.push(`Seitenfehler: ${(e as Error).message}`));
+    seite.on("console", (m) => {
+      if (m.type() === "error") fehler.push(`Konsole: ${m.text().slice(0, 200)}`);
+    });
+
+    await seite.goto(`${basis}/login`, { waitUntil: "networkidle0" });
+    await seite.type('input[type="email"]', email);
+    await seite.type('input[type="password"]', passwort);
+    await Promise.all([seite.waitForNavigation({ waitUntil: "networkidle0", timeout: 30_000 }).catch(() => null), seite.click('button[type="submit"]')]);
+    await seite.goto(`${basis}/akademie`, { waitUntil: "networkidle0" });
+    if (await klicke(seite, /^Gerät anmelden$/)) await warte(2500);
+
+    for (const id of ids) {
+      fehler = [];
+      const adresse = `${basis}/akademie/lektion/${encodeURIComponent(id)}`;
+      await seite.goto(adresse, { waitUntil: "networkidle0" });
+      const kennung = await seite.evaluate(() => document.querySelector("[data-lektion]")?.getAttribute("data-lektion") ?? "");
+      lektionsname = kennung || id;
+      console.log(`\n${lektionsname}${kennung ? "" : " — keine programmierte Lektion auf dieser Seite"}`);
+      if (!kennung) {
+        pruefe("die Seite zeigt eine programmierte Lektion", false, "Schalter aus, kein Zugang oder keine veröffentlichte Fassung");
+        continue;
+      }
+      const l = ladeDatei(kennung);
+      if (!l) {
+        pruefe(`content/akademie/lektionen/${kennung}.json liegt vor und ist gültig`, false);
+        continue;
+      }
+      const vorlage = await seite.evaluate(() => document.querySelector("[data-lektion]")?.getAttribute("data-vorlage") ?? "");
+      pruefe(`Vorlage „${l.template}“ wie in der Datei`, vorlage === l.template, `auf der Seite: ${vorlage}`);
+
+      // ——— Rahmen ———
+      const rahmen = flach(await seite.evaluate(() => (document.querySelector("[data-lektion]") as HTMLElement).innerText));
+      pruefe("der Rahmen zeigt Titel des Praxisfalls, Lernziele und den Hinweis „kein KI-Modell“", l.learningObjectives.every((z) => rahmen.includes(flach(z))) && rahmen.includes("rechnet kein KI-Modell") && (!l.practiceCase || rahmen.includes(l.practiceCase)));
+      pruefe(`${l.sections.length} Abschnitte in der Navigation`, (await anzahl(seite, 'nav[aria-label="Abschnitte der Lektion"] button')) === l.sections.length);
+      const buehne = l.sections.findIndex((s) => s.type === "stage");
+      const oeffneBuehne = async () => {
+        await seite.evaluate((n) => document.querySelectorAll<HTMLButtonElement>('nav[aria-label="Abschnitte der Lektion"] button')[n]?.click(), buehne);
+        await warte(1000);
+      };
+      await oeffneBuehne();
+
+      // ——— Bühne ———
+      let nachNeuladen: (() => Promise<string | null>) | null = null;
+      if (l.template === "workflow-lab") nachNeuladen = await pruefeWerkbank(seite, l);
+      else if (l.template === "prompt-studio") nachNeuladen = await pruefeStudio(seite, l);
+      else if (l.template === "motion") nachNeuladen = await pruefeBuehne(seite, l);
+      else if (l.template === "prompt-test") nachNeuladen = await pruefePruefstand(seite, l);
+      else if (l.template === "llm-explorer") nachNeuladen = await pruefeExplorer(seite, l);
+      else if (l.template === "vorlagen") nachNeuladen = await pruefeVorlagen(seite, l);
+
+      // ——— Telefonbreite ———
+      await seite.setViewport({ width: 390, height: 844 });
+      await warte(400);
+      pruefe("bei Telefonbreite rollt nichts seitlich", await keinQuerrollen(seite));
+      await seite.setViewport({ width: 1440, height: 1000 });
+      await warte(300);
+
+      // ——— Speichern und Wiederkommen ———
+      // Ohne zu warten: Die letzte Änderung ist noch nicht gespeichert, wenn die Seite neu geladen wird.
+      // Sie muss trotzdem da sein — der Rahmen schickt sie beim Verlassen hinterher.
+      if (nachNeuladen) {
+        await seite.goto(adresse, { waitUntil: "networkidle0" });
+        await warte(900);
+        const offen = await seite.evaluate(() => document.querySelector('nav[aria-label="Abschnitte der Lektion"] [aria-current]')?.textContent ?? "");
+        if (!flach(offen).includes(l.sections[buehne].title)) await oeffneBuehne();
+        const befund = await nachNeuladen();
+        pruefe("nach dem Neuladen ist der Stand wieder da", befund === null, befund ?? "");
+      }
+      pruefe("keine Fehler in der Konsole", fehler.length === 0, fehler.slice(0, 3).join(" | "));
+    }
+  } finally {
+    await browser.close();
+  }
+
+  console.log(`\n${bestanden} bestanden, ${durchgefallen.length} nicht bestanden`);
+  if (durchgefallen.length > 0) console.log(durchgefallen.map((d) => `  ✗ ${d}`).join("\n"));
+  return durchgefallen.length > 0 ? 1 : 0;
+}
+
+haupt(email, passwort).then(
+  (code) => process.exit(code),
+  (fehler) => {
+    console.error(fehler);
+    process.exit(1);
+  }
+);

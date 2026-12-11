@@ -411,12 +411,119 @@ const workflowLab = z
     });
   });
 
+// ——— Gemeinsam: Texte eines Schritts ———
+
+const schritttexte = {
+  einfuehrung: text(10, 800),
+  auftrag: text(10, 600),
+  aufloesung: text(10, 1400),
+  tipp: text(5, 400).optional(),
+};
+const kennung = z.string().regex(/^[a-z0-9][a-z0-9_-]{0,29}$/i, "Buchstaben, Ziffern, Strich");
+
+// ——— Prompt-Prüfstand ———
+
+const promptTest = z
+  .object({
+    /** Was der Prompt leisten soll — steht über der Matrix. */
+    aufgabe: text(10, 500),
+    varianten: z.array(z.object({ id: kennung, name: text(2, 60), prompt: text(10, 1500), aenderung: text(5, 300).optional() })).min(2).max(5),
+    faelle: z.array(z.object({ id: kennung, titel: text(2, 80), eingabe: text(3, 600), erwartet: text(2, 300), warum: text(5, 400).optional() })).min(2).max(8),
+    /** Je Fassung und Testfall eine vorbereitete Ausgabe — mit dem Urteil der Redaktion für die Auflösung. */
+    ausgaben: z.array(z.object({ variante: kennung, fall: kennung, text: text(1, 1200), besteht: z.boolean(), begruendung: text(5, 400) })).max(40),
+    herkunft,
+    schritte: z
+      .array(z.object({ id: kennung, titel: text(2, 60), kurz: text(2, 60), ...schritttexte, varianten: z.array(kennung).min(1).max(5), faelle: z.array(kennung).min(1).max(8) }))
+      .min(1)
+      .max(4),
+    eigene: z.object({ einfuehrung: text(10, 800), auftrag: text(10, 600), grenzen: text(10, 600), beispiel: z.object({ eingabe: text(3, 600), erwartet: text(2, 300) }).optional() }),
+  })
+  .superRefine((p, ctx) => {
+    const varianten = new Set(p.varianten.map((v) => v.id));
+    const faelle = new Set(p.faelle.map((f) => f.id));
+    if (varianten.size !== p.varianten.length) ctx.addIssue({ code: "custom", path: ["varianten"], message: "Eine Fassung kommt doppelt vor." });
+    if (faelle.size !== p.faelle.length) ctx.addIssue({ code: "custom", path: ["faelle"], message: "Ein Testfall kommt doppelt vor." });
+    const da = new Set<string>();
+    p.ausgaben.forEach((a, i) => {
+      if (!varianten.has(a.variante)) ctx.addIssue({ code: "custom", path: ["ausgaben", i, "variante"], message: `Die Fassung „${a.variante}“ gibt es nicht.` });
+      if (!faelle.has(a.fall)) ctx.addIssue({ code: "custom", path: ["ausgaben", i, "fall"], message: `Den Testfall „${a.fall}“ gibt es nicht.` });
+      if (da.has(`${a.variante}:${a.fall}`)) ctx.addIssue({ code: "custom", path: ["ausgaben", i], message: "Für dieses Paar gibt es schon eine Ausgabe." });
+      da.add(`${a.variante}:${a.fall}`);
+    });
+    p.schritte.forEach((x, i) => {
+      for (const v of x.varianten) if (!varianten.has(v)) ctx.addIssue({ code: "custom", path: ["schritte", i, "varianten"], message: `Die Fassung „${v}“ gibt es nicht.` });
+      for (const f of x.faelle) if (!faelle.has(f)) ctx.addIssue({ code: "custom", path: ["schritte", i, "faelle"], message: `Den Testfall „${f}“ gibt es nicht.` });
+      for (const v of x.varianten) for (const f of x.faelle) {
+        if (varianten.has(v) && faelle.has(f) && !da.has(`${v}:${f}`)) ctx.addIssue({ code: "custom", path: ["schritte", i], message: `Für „${v}“ und „${f}“ fehlt die vorbereitete Ausgabe.` });
+      }
+    });
+  });
+
+// ——— LLM Explorer ———
+
+const llmExplorer = z
+  .object({
+    /** Die Abgrenzung zum echten Sprachmodell — steht dauerhaft über der Bühne. */
+    hinweis: text(20, 500),
+    /** Der Übungstext: Aus diesen Sätzen zählt das Modell. */
+    korpus: z.array(text(5, 200)).min(12).max(200),
+    /** Wortteile für den vereinfachten Tokenizer. */
+    teile: z.array(z.string().regex(/^[\p{L}]{2,14}$/u)).max(80).default([]),
+    /** Wörter ohne Thema — sie verschieben keine Verteilung. */
+    fuellwoerter: z.array(z.string().regex(/^[\p{L}]{1,14}$/u)).max(80).default([]),
+    beispiel: z.object({ text: text(3, 200), zusatz: text(3, 160), tokenprobe: text(3, 200) }),
+    fenster: z.object({ start: z.number().int().min(1).max(32), max: z.number().int().min(2).max(32) }),
+    seed: z.number().int().min(1).max(999999).default(7),
+    abschnitte: z.object({ tokens: z.object(schritttexte), kontext: z.object(schritttexte), verteilung: z.object(schritttexte), sampling: z.object(schritttexte) }),
+  })
+  .superRefine((l, ctx) => {
+    if (l.fenster.start > l.fenster.max) ctx.addIssue({ code: "custom", path: ["fenster"], message: "Das Fenster beginnt größer, als es werden darf." });
+  });
+
+// ——— Vorlagenbibliothek ———
+
+const variablenname = z.string().regex(/^[\p{L}\p{N}_-]{1,30}$/u);
+const vorlagenkarte = z.object({
+  kennung: z.string().regex(/^[A-Z]{1,3}-\d{2}$/, "Kennung wie P-01"),
+  titel: text(2, 80),
+  kategorie: text(2, 40),
+  zweck: text(5, 300),
+  /** Der Prompt mit {{Platzhaltern}}. */
+  text: text(10, 2000),
+  variablen: z.array(z.object({ name: variablenname, beschreibung: text(2, 160), beispiel: z.string().max(400) })).max(10),
+  abnahme: z.object({ titel: text(2, 80), werte: z.record(z.string(), z.string().max(400)), erwartung: text(5, 300) }),
+});
+
+const vorlagen = z
+  .object({
+    kategorien: z.array(text(2, 40)).min(2).max(8),
+    /** Dieselbe Vorlage, wie sie bei drei Leuten liegt — der Ausgangspunkt. */
+    fassungen: z.array(z.object({ von: text(2, 40), ort: text(2, 60), text: text(10, 1200), auffaellig: text(5, 300) })).min(2).max(4),
+    muster: vorlagenkarte,
+    /** Der Änderungsvorschlag, an dem der Vergleich mit Version 1 geübt wird. */
+    aenderung: z.object({ von: text(2, 40), text: text(10, 2000), begruendung: text(5, 300) }),
+    /** So viele eigene Karten sind das Ziel der Lektion. */
+    ziel: z.number().int().min(1).max(6).default(3),
+    schritte: z.object({ fassungen: z.object(schritttexte), karte: z.object(schritttexte), aenderung: z.object(schritttexte), bibliothek: z.object(schritttexte) }),
+    grenzen: text(10, 600),
+  })
+  .superRefine((v, ctx) => {
+    if (!v.kategorien.includes(v.muster.kategorie)) ctx.addIssue({ code: "custom", path: ["muster", "kategorie"], message: "Die Kategorie der Musterkarte steht nicht in der Liste." });
+    const namen = new Set(v.muster.variablen.map((x) => x.name));
+    for (const k of Object.keys(v.muster.abnahme.werte)) {
+      if (!namen.has(k)) ctx.addIssue({ code: "custom", path: ["muster", "abnahme", "werte", k], message: `„${k}“ ist keine Variable der Musterkarte.` });
+    }
+  });
+
 // ——— Die Lektion ———
 
 const lektionRoh = z.discriminatedUnion("template", [
   z.object({ ...kopf, type: z.literal("animated_video"), template: z.literal("motion"), content: motion }),
   z.object({ ...kopf, type: z.literal("interactive"), template: z.literal("prompt-studio"), content: promptStudio }),
   z.object({ ...kopf, type: z.literal("interactive"), template: z.literal("workflow-lab"), content: workflowLab }),
+  z.object({ ...kopf, type: z.literal("interactive"), template: z.literal("prompt-test"), content: promptTest }),
+  z.object({ ...kopf, type: z.literal("interactive"), template: z.literal("llm-explorer"), content: llmExplorer }),
+  z.object({ ...kopf, type: z.literal("interactive"), template: z.literal("vorlagen"), content: vorlagen }),
 ]);
 
 export const lektionsinhalt = lektionRoh.superRefine((l, ctx) => {
@@ -437,15 +544,22 @@ export type MotionInhalt = z.infer<typeof motion>;
 export type Szene = MotionInhalt["szenen"][number];
 export type PromptStudioInhalt = z.infer<typeof promptStudio>;
 export type WorkflowLabInhalt = z.infer<typeof workflowLab>;
+export type PromptTestInhalt = z.infer<typeof promptTest>;
+export type LlmExplorerInhalt = z.infer<typeof llmExplorer>;
+export type VorlagenInhalt = z.infer<typeof vorlagen>;
+export type Vorlagenkarte = z.infer<typeof vorlagenkarte>;
 export type Herkunft = z.infer<typeof herkunft>;
 
-export const VORLAGEN = ["motion", "prompt-studio", "workflow-lab"] as const;
+export const VORLAGEN = ["motion", "prompt-studio", "workflow-lab", "prompt-test", "llm-explorer", "vorlagen"] as const;
 export type Vorlage = (typeof VORLAGEN)[number];
 
 export const VORLAGENNAME: Record<Vorlage, string> = {
   motion: "Animiertes Erklärvideo",
   "prompt-studio": "Interaktive Lernumgebung · Prompt Studio",
   "workflow-lab": "Interaktive Lernumgebung · Automation Sandbox",
+  "prompt-test": "Interaktive Lernumgebung · Prompt-Prüfstand",
+  "llm-explorer": "Interaktive Lernumgebung · LLM Explorer",
+  vorlagen: "Interaktive Lernumgebung · Vorlagenbibliothek",
 };
 
 export type Schemafehler = { pfad: string; text: string };

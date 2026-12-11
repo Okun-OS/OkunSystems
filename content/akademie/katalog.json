@@ -33,7 +33,7 @@
       "kernkonzept": "Tokenisierung, Kontextfenster, nächste Tokens, Temperatur; lokales N-Gramm-Modell mit kleinem Korpus und reproduzierbarem Zufallsseed.",
       "abnahme": "Teilnehmer verändert Kontext und Temperatur und erklärt Unterschiede; klar vom echten LLM abgrenzen.",
       "vorlage": "llm-explorer",
-      "vorlageGebaut": false
+      "vorlageGebaut": true
     },
     {
       "id": "02.01",
@@ -120,9 +120,8 @@
       "arbeitstitel": "Prompt Testing Lab",
       "kernkonzept": "Versionen, mehrere Testfälle, erwartete Kriterien, vorbereitete Antworten, Bewertungsmatrix.",
       "abnahme": "Regressionen erkennen; nicht nur einen guten Einzelfall bewerten.",
-      "vorlage": "prompt-studio",
-      "vorlageGebaut": true,
-      "luecke": "Testfallmatrix über mehrere Fälle fehlt in der Vorlage."
+      "vorlage": "prompt-test",
+      "vorlageGebaut": true
     },
     {
       "id": "03.10",
@@ -132,9 +131,8 @@
       "arbeitstitel": "Personal Prompt Workspace",
       "kernkonzept": "Vorlagen, Kategorien, Variablen, Versionen, Wiederverwendung und Export.",
       "abnahme": "Mindestens drei wiederverwendbare Arbeitsvorlagen erstellen.",
-      "vorlage": "prompt-studio",
-      "vorlageGebaut": true,
-      "luecke": "Kategorien und Vorlagenverwaltung fehlen in der Vorlage."
+      "vorlage": "vorlagen",
+      "vorlageGebaut": true
     },
     {
       "id": "04.02",

@@ -182,6 +182,37 @@ async function bediene(seite) {
     await klicke("Fassung sichern", /^Fassung sichern$/, 400);
     await klicke("Reiter „Anatomie“", /Anatomie/, 400, studio);
   }
+  // Prüfstand
+  const pruefstand = '[role="tablist"][aria-label="Schritte im Prüfstand"]';
+  if (await klicke("Reiter „Drei Tests“", /Drei Tests/, 500, pruefstand)) {
+    await klicke("Urteil fällen", /^besteht$/, 300);
+    await klicke("Zweites Urteil fällen", /^besteht nicht$/, 300);
+    await klicke("Verdeckt bewerten", /^Verdeckt bewerten$/, 300);
+    await klicke("Auflösung ansehen", /^Mit der Auflösung vergleichen$/, 400);
+    await klicke("Reiter „Eigene Fälle“", /Eigene Fälle/, 500, pruefstand);
+    await klicke("Beispiel einsetzen", /^Ein Beispiel einsetzen$/, 300);
+    await klicke("In die Testliste", /^In die Testliste$/, 300);
+  }
+  // Explorer
+  const explorer = '[role="tablist"][aria-label="Stationen im Explorer"]';
+  if (await klicke("Station „Kontext“", /Kontext/, 500, explorer)) {
+    await klicke("Station „Verteilung“", /Verteilung/, 500, explorer);
+    await klicke("Auflösung ansehen", /^Mit der Auflösung vergleichen$/, 300);
+    await klicke("Station „Ziehen“", /Ziehen/, 500, explorer);
+    await klicke("Neu würfeln", /^Neu würfeln$/, 300);
+    await klicke("Noch einmal würfeln", /^Neu würfeln$/, 300);
+    await klicke("Station „Tokens“", /Tokens/, 400, explorer);
+  }
+  // Vorlagenbibliothek
+  const bibliothek = '[role="tablist"][aria-label="Schritte der Vorlagenbibliothek"]';
+  if (await klicke("Reiter „Die Karte“", /Die Karte/, 500, bibliothek)) {
+    await klicke("Abnahmetest einsetzen", /^Abnahmetest$/, 300);
+    await klicke("Reiter „Eine Änderung“", /Eine Änderung/, 500, bibliothek);
+    await klicke("Auflösung ansehen", /^Mit der Auflösung vergleichen$/, 300);
+    await klicke("Reiter „Deine Bibliothek“", /Deine Bibliothek/, 500, bibliothek);
+    await klicke("Musterkarte kopieren", /^Musterkarte kopieren$/, 400);
+    await klicke("Neue Karte", /^Neue Karte$/, 400);
+  }
   // Bühne
   if (await klicke("Animation abspielen", /^(Animation abspielen|Abspielen|Von vorn)$/, 2500)) {
     await klicke("Anhalten", /^Anhalten$/, 200);
