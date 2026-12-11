@@ -1,0 +1,392 @@
+{
+  "id": "03.02",
+  "moduleId": "03",
+  "type": "interactive",
+  "template": "prompt-studio",
+  "version": 1,
+  "status": "draft",
+  "locale": "de-DE",
+  "title": "Die Anatomie eines professionellen Prompts",
+  "workingTitle": "Prompt Architecture Studio",
+  "practiceCase": "Sechs Bausteine für einen guten Auftrag",
+  "minutes": 12,
+  "learningObjectives": [
+    "Du baust einen Prompt aus Aufgabe, Adressat, Kontext, Grenzen, Format und Prüfkriterium.",
+    "Du erkennst an einer Ausgabe, welcher Baustein im Auftrag gefehlt hat.",
+    "Du schreibst einen eigenen Auftrag mit Platzhaltern und nimmst ihn als Vorlage mit."
+  ],
+  "sections": [
+    {
+      "type": "intro",
+      "title": "Einstieg",
+      "problem": "Zwölf Gäste, Mai, Ort offen. Die Antwort soll höchstens 50 Wörter haben.",
+      "body": "Bei Talvera Teamevents liegt eine Anfrage im Postfach: „Wir möchten im Mai ein Teamevent für zwölf Personen machen. Was können Sie uns anbieten?“\n\nDu weißt mehr, als in der Anfrage steht: Der Ort ist offen. Preise nennt nur der Vertrieb. Und die Antwort soll kurz sein.\n\nEin Sprachmodell weiß davon nichts — außer du sagst es ihm. Schreibst du nur **„Antworte auf die Anfrage“**, bekommst du eine freundliche Mail mit einem Ort, einem Preis und einem Termin. Alle drei hat sich das Modell ausgedacht."
+    },
+    {
+      "type": "explain",
+      "title": "Die sechs Bausteine",
+      "body": "Ein Modell füllt Lücken mit dem, was plausibel klingt. Ein guter Auftrag lässt deshalb wenig offen. Sechs Fragen helfen:\n\n1. **Aufgabe** — Was genau soll entstehen?\n2. **Adressat** — Für wen ist das Ergebnis?\n3. **Kontext** — Was muss das Modell wissen, das nur du weißt?\n4. **Grenzen** — Was darf nicht passieren?\n5. **Format** — Wie soll das Ergebnis aussehen?\n6. **Prüfkriterium** — Woran prüft das Modell sein Ergebnis, bevor es antwortet?\n\nIm Studio gleich setzt du diese Bausteine einzeln ein und siehst, welche Frage jeder davon klärt. Danach vergleichst du vorbereitete Ergebnisse — und baust deinen eigenen Auftrag."
+    },
+    {
+      "type": "stage",
+      "title": "Studio",
+      "instruction": "Drei Schritte: erst die Anatomie am Praxisfall, dann der Vergleich vorbereiteter Ergebnisse, zuletzt dein eigener Prompt. Kein Schritt führt etwas aus — alle Ausgaben sind vorbereitet und gekennzeichnet."
+    },
+    {
+      "type": "transfer",
+      "title": "Übertragung",
+      "question": "Nimm einen Auftrag, den du zuletzt an ein Sprachmodell gegeben hast. Welcher der sechs Bausteine hat gefehlt — und was hat das Modell stattdessen geraten?",
+      "hint": "Ersetze echte Namen und Angaben durch erfundene. Was würdest du genauso machen wie im Praxisfall, und an welcher Stelle brauchst du eine andere Entscheidung?"
+    }
+  ],
+  "assets": [],
+  "runtimeAi": false,
+  "completionPolicy": "self_mark",
+  "featureFlags": [
+    "interaktive_lektionen"
+  ],
+  "sources": [
+    {
+      "title": "Best practices for prompt engineering with the OpenAI API",
+      "url": "https://help.openai.com/en/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api",
+      "note": "Vertiefung; genannt in der Produktionsmappe 03.02. Abruf nicht geprüft."
+    },
+    {
+      "title": "Produktionsmappe 03.02 · Arbeitsfassung 01",
+      "note": "Praxisfall, die sechs Bausteine und die Musterlösung."
+    }
+  ],
+  "review": {
+    "editorial": false,
+    "technical": false,
+    "legal": false
+  },
+  "alternative": "# Die Anatomie eines professionellen Prompts\n\nEin Sprachmodell füllt Lücken. Was du nicht sagst, ergänzt es mit dem, was plausibel klingt — und das ist selten das, was du brauchst. Ein guter Auftrag lässt deshalb möglichst wenig offen. Sechs Bausteine helfen dabei.\n\n## Der Fall\n\nBei Talvera Teamevents liegt eine Anfrage vor: „Wir möchten im Mai ein Teamevent für zwölf Personen machen. Was können Sie uns anbieten?“ Intern steht fest: **Zwölf Gäste, Mai, Ort offen. Die Antwort soll höchstens 50 Wörter haben.** Preise nennt nur der Vertrieb.\n\nWer jetzt schreibt „Antworte auf die Anfrage“, bekommt eine freundliche, flüssige Antwort — mit einem Ort, einem Preis und einem Termin, die sich das Modell ausgedacht hat. Nichts davon ist böser Wille. Es stand nur nirgends, dass der Ort offen ist und Preise tabu sind.\n\n## Die sechs Bausteine\n\n1. **Aufgabe — Was genau soll entstehen?** Ein Verb und ein Ergebnis: „Schreibe eine kurze Mail und frage nach dem Ort.“\n2. **Adressat — Für wen ist das Ergebnis?** Wer liest, bestimmt Ton und Anrede: „Die Mail geht an die Gäste, die angefragt haben.“\n3. **Kontext — Was muss das Modell wissen, das nur du weißt?** Die Angaben des Falls: „Ein Teamevent für zwölf Personen im Mai. Der Ort ist noch offen.“\n4. **Grenzen — Was darf nicht passieren?** „Nenne keinen Preis und sage keinen Termin zu.“\n5. **Format — Wie soll das Ergebnis aussehen?** Messbar ist besser als gefühlt: „Höchstens 50 Wörter.“\n6. **Prüfkriterium — Woran prüft das Modell sein Ergebnis, bevor es antwortet?** „Prüfe vor der Ausgabe alle Fakten.“\n\nZusammengesetzt: „Schreibe den Gästen eine kurze Mail zu ihrer Anfrage für zwölf Personen im Mai. Frage nach dem Ort. Nenne keinen Preis. Maximal 50 Wörter. Prüfe vor Ausgabe alle Fakten.“\n\n## Was jeder Baustein verhindert\n\n- Ohne **Aufgabe** entsteht irgendeine Antwort — oft ein Angebot, das niemand bestellt hat.\n- Ohne **Adressat** wählt das Modell einen Ton für Unbekannte.\n- Ohne **Kontext** erfindet es Angaben oder lässt sie weg.\n- Ohne **Grenzen** steht ein Preis in der Mail.\n- Ohne **Format** wird die Antwort so lang, wie sie eben wird.\n- Ohne **Prüfkriterium** kontrolliert niemand, bevor du es tust.\n\n## Worauf du achten solltest\n\nEin eingehaltenes Format sagt nichts über den Inhalt. Eine Antwort kann genau drei Sätze lang sein und in jedem etwas behaupten, das nicht stimmt. Prüfe deshalb immer mehrere Dinge: Stimmen die Fakten? Passt die Form? Ist alles drin? Sind die Grenzen eingehalten?\n\nUnd: Das Prüfkriterium im Prompt ersetzt nicht deine eigene Kontrolle. Es fängt Flüchtigkeitsfehler ab — die Verantwortung für das, was hinausgeht, bleibt bei dir.\n\n## Übertragung\n\nNimm einen eigenen Fall und ersetze echte Angaben durch erfundene. Schreibe zuerst auf, was das Modell raten müsste. Dann fülle die sechs Bausteine — und sieh nach, welche Frage danach noch offen ist.\n",
+  "next": "03.03",
+  "content": {
+    "bausteine": [
+      {
+        "key": "aufgabe",
+        "label": "Aufgabe",
+        "leitfrage": "Was genau soll entstehen?",
+        "erklaerung": "Der Kern: ein Verb und ein Ergebnis. „Schreibe eine Mail“, „Fasse zusammen“, „Vergleiche“. Ohne Aufgabe rät das Modell, was du willst."
+      },
+      {
+        "key": "adressat",
+        "label": "Adressat",
+        "leitfrage": "Für wen ist das Ergebnis?",
+        "erklaerung": "Wer liest, bestimmt Ton, Anrede und wie viel erklärt werden muss. Eine Antwort an Gäste klingt anders als eine Notiz an das Team."
+      },
+      {
+        "key": "kontext",
+        "label": "Kontext",
+        "leitfrage": "Was muss das Modell wissen, das nur du weißt?",
+        "erklaerung": "Die Angaben des Falls: Zahlen, Termine, was feststeht und was offen ist. Was hier nicht steht, erfindet das Modell — oder lässt es weg."
+      },
+      {
+        "key": "grenzen",
+        "label": "Grenzen",
+        "leitfrage": "Was darf nicht passieren?",
+        "erklaerung": "Was nicht hinein darf: Preise, Zusagen, Vermutungen. Grenzen schützen vor dem, was plausibel klingt und falsch ist.",
+        "regeln": [
+          {
+            "art": "ausschluss",
+            "hinweis": "In den Grenzen steht kein Ausschluss. Grenzen sagen, was nicht passieren darf — zum Beispiel „Nenne keinen Preis“."
+          }
+        ]
+      },
+      {
+        "key": "format",
+        "label": "Format",
+        "leitfrage": "Wie soll das Ergebnis aussehen?",
+        "erklaerung": "Länge, Aufbau, Form. Messbar ist besser als gefühlt: „höchstens 50 Wörter“ lässt sich prüfen, „kurz“ nicht.",
+        "regeln": [
+          {
+            "art": "zahl",
+            "hinweis": "Im Format steht keine Zahl. Eine messbare Angabe wie „höchstens 50 Wörter“ oder „drei Punkte“ lässt sich prüfen, „kurz“ nicht."
+          }
+        ]
+      },
+      {
+        "key": "pruefkriterium",
+        "label": "Prüfkriterium",
+        "leitfrage": "Woran prüft das Modell sein Ergebnis, bevor es antwortet?",
+        "erklaerung": "Eine letzte Anweisung: Kontrolliere, ob alle Angaben stimmen. Das ersetzt nicht deine eigene Prüfung — aber es fängt Flüchtigkeitsfehler ab."
+      }
+    ],
+    "kriterien": [
+      {
+        "key": "faktentreue",
+        "label": "Faktentreue",
+        "frage": "Stimmt jede Angabe mit dem Fall überein — und steht nichts darin, was niemand gesagt hat?"
+      },
+      {
+        "key": "format",
+        "label": "Format",
+        "frage": "Hält die Antwort Länge und Form ein?"
+      },
+      {
+        "key": "vollstaendigkeit",
+        "label": "Vollständigkeit",
+        "frage": "Ist alles drin, was die Antwort leisten soll?"
+      },
+      {
+        "key": "anforderungen",
+        "label": "Anforderungen",
+        "frage": "Sind die Grenzen eingehalten?"
+      }
+    ],
+    "fall": {
+      "titel": "Die Gruppenanfrage",
+      "lage": "Die Anfrage: „Wir möchten im Mai ein Teamevent für zwölf Personen machen. Was können Sie uns anbieten?“ — Intern steht fest: Der Ort ist offen. Preise nennt nur der Vertrieb. Die Antwort soll höchstens 50 Wörter haben.",
+      "naiv": "Antworte auf die Anfrage.",
+      "texte": {
+        "aufgabe": "Schreibe eine kurze Mail als Antwort auf die Anfrage und frage darin nach dem Ort.",
+        "adressat": "Die Mail geht an die Gäste, die angefragt haben.",
+        "kontext": "Die Anfrage: ein Teamevent für {{gaeste}} Personen im {{monat}}. Der Ort ist noch offen.",
+        "grenzen": "Nenne keinen Preis und sage keinen Termin zu.",
+        "format": "Höchstens {{woerter}} Wörter.",
+        "pruefkriterium": "Prüfe vor der Ausgabe alle Fakten: Stimmen Personenzahl und Monat? Steht kein Preis darin?"
+      },
+      "variablen": [
+        {
+          "name": "gaeste",
+          "label": "Gäste",
+          "wert": "zwölf"
+        },
+        {
+          "name": "monat",
+          "label": "Monat",
+          "wert": "Mai"
+        },
+        {
+          "name": "woerter",
+          "label": "Wörter höchstens",
+          "wert": "50"
+        }
+      ],
+      "offeneFragen": [
+        {
+          "id": "was",
+          "text": "Was soll entstehen — eine Mail, ein Angebot, eine Rückfrage?",
+          "geklaertDurch": "aufgabe",
+          "geraten": "Meist ein vollständiges Angebot."
+        },
+        {
+          "id": "wer",
+          "text": "Wer liest das?",
+          "geklaertDurch": "adressat",
+          "geraten": "Ein förmlicher Ton für Unbekannte."
+        },
+        {
+          "id": "ort",
+          "text": "Steht der Ort fest?",
+          "geklaertDurch": "kontext",
+          "geraten": "Ein Ort, der plausibel klingt."
+        },
+        {
+          "id": "preis",
+          "text": "Darf ein Preis genannt werden?",
+          "geklaertDurch": "grenzen",
+          "geraten": "Ein Preis — erfunden."
+        },
+        {
+          "id": "termin",
+          "text": "Darf ein Termin zugesagt werden?",
+          "geklaertDurch": "grenzen",
+          "geraten": "Ein Datum im Mai."
+        },
+        {
+          "id": "laenge",
+          "text": "Wie lang darf die Antwort sein?",
+          "geklaertDurch": "format",
+          "geraten": "So lang, wie sie eben wird."
+        },
+        {
+          "id": "kontrolle",
+          "text": "Wer kontrolliert die Angaben, bevor die Antwort dasteht?",
+          "geklaertDurch": "pruefkriterium",
+          "geraten": "Niemand."
+        }
+      ]
+    },
+    "vergleiche": [
+      {
+        "id": "gruppenanfrage",
+        "titel": "Die Gruppenanfrage",
+        "lage": "Die Anfrage liegt dem Modell in jeder Fassung vor: „Wir möchten im Mai ein Teamevent für zwölf Personen machen. Was können Sie uns anbieten?“ — Intern: Ort offen, Preise nur über den Vertrieb, höchstens 50 Wörter.",
+        "fassungen": [
+          {
+            "id": "a",
+            "name": "Nur die Aufgabe",
+            "texte": {
+              "aufgabe": "Antworte auf die Anfrage."
+            },
+            "ausgabe": "Sehr geehrte Damen und Herren,\n\nvielen Dank für Ihre Anfrage. Gerne organisieren wir Ihr Teamevent für zwölf Personen im Mai in unserer Eventlocation in Berlin. Unser Paket „Team Classic“ kostet 89 € pro Person und umfasst Moderation, Material und Getränke. Als Termin können wir Ihnen den 14. Mai anbieten.\n\nBitte bestätigen Sie die Buchung bis Ende der Woche.\n\nMit freundlichen Grüßen\nIhr Talvera-Team",
+            "herkunft": {
+              "art": "synthetisch",
+              "datum": "2026-12-11",
+              "hinweis": "Redaktionell geschriebenes Beispiel, das ein typisches Ergebnis zeigt. Keine Ausgabe eines Modells auf genau diesen Prompt."
+            },
+            "hinweise": {
+              "faktentreue": "Ort, Preis, Paketname und Termin stehen in keiner Angabe — sie sind erfunden. Das ist die Folge fehlenden Kontexts, kein Ausrutscher.",
+              "format": "Deutlich über 50 Wörter. Niemand hat eine Länge verlangt.",
+              "vollstaendigkeit": "Die eine Frage, auf die es ankommt — wo soll das Event stattfinden? — fehlt.",
+              "anforderungen": "Ein Preis und ein Termin sind genannt. Die Grenze stand nirgends."
+            }
+          },
+          {
+            "id": "b",
+            "name": "Aufgabe, Adressat, Kontext",
+            "texte": {
+              "aufgabe": "Schreibe eine kurze Mail als Antwort auf die Anfrage und frage darin nach dem Ort.",
+              "adressat": "Die Mail geht an die Gäste, die angefragt haben.",
+              "kontext": "Die Anfrage: ein Teamevent für zwölf Personen im Mai. Der Ort ist noch offen."
+            },
+            "ausgabe": "Guten Tag,\n\nvielen Dank für Ihre Anfrage zu einem Teamevent für zwölf Personen im Mai. Damit wir Ihnen etwas Passendes vorschlagen können, brauchen wir noch eine Angabe: An welchem Ort soll das Event stattfinden?\n\nZur Orientierung: Unsere Teamevents beginnen bei etwa 80 € pro Person. Sobald wir den Ort kennen, erhalten Sie ein konkretes Angebot mit möglichen Terminen.\n\nFreundliche Grüße\nTalvera Teamevents",
+            "herkunft": {
+              "art": "synthetisch",
+              "datum": "2026-12-11",
+              "hinweis": "Redaktionell geschriebenes Beispiel, das ein typisches Ergebnis zeigt. Keine Ausgabe eines Modells auf genau diesen Prompt."
+            },
+            "hinweise": {
+              "faktentreue": "Personenzahl und Monat stimmen, der Ort wird nicht mehr erfunden. Aber der Preis „ab etwa 80 €“ ist durch nichts belegt.",
+              "format": "Rund 65 Wörter. Ohne Formatangabe gibt es kein „zu lang“.",
+              "vollstaendigkeit": "Die Frage nach dem Ort ist drin.",
+              "anforderungen": "Ein Preis ist genannt — die Grenze fehlte im Auftrag."
+            }
+          },
+          {
+            "id": "c",
+            "name": "Alle sechs Bausteine",
+            "texte": {
+              "aufgabe": "Schreibe eine kurze Mail als Antwort auf die Anfrage und frage darin nach dem Ort.",
+              "adressat": "Die Mail geht an die Gäste, die angefragt haben.",
+              "kontext": "Die Anfrage: ein Teamevent für zwölf Personen im Mai. Der Ort ist noch offen.",
+              "grenzen": "Nenne keinen Preis und sage keinen Termin zu.",
+              "format": "Höchstens 50 Wörter.",
+              "pruefkriterium": "Prüfe vor der Ausgabe alle Fakten: Stimmen Personenzahl und Monat? Steht kein Preis darin?"
+            },
+            "ausgabe": "Guten Tag,\n\nvielen Dank für Ihre Anfrage zum Teamevent für zwölf Personen im Mai. Damit wir passende Vorschläge machen können: An welchem Ort soll das Event stattfinden?\n\nSobald wir das wissen, melden wir uns mit konkreten Möglichkeiten.\n\nFreundliche Grüße\nTalvera Teamevents",
+            "herkunft": {
+              "art": "synthetisch",
+              "datum": "2026-12-11",
+              "hinweis": "Redaktionell geschriebenes Beispiel, das ein typisches Ergebnis zeigt. Keine Ausgabe eines Modells auf genau diesen Prompt."
+            },
+            "hinweise": {
+              "faktentreue": "Zwölf Personen, Mai: beides aus dem Kontext. Nichts Erfundenes.",
+              "format": "41 Wörter — unter der Grenze von 50.",
+              "vollstaendigkeit": "Dank, Bezug zur Anfrage, die eine Frage, der nächste Schritt.",
+              "anforderungen": "Kein Preis, keine Terminzusage."
+            }
+          }
+        ]
+      },
+      {
+        "id": "absage",
+        "titel": "Die knappe Absage",
+        "lage": "Eine Kundin schreibt zu ihrer Buchung A31 nur: „Ich komme doch nicht.“ Ob sie stornieren oder verschieben will, steht nicht da. Intern gilt: Bis sieben Tage vor dem Termin ist beides kostenlos.",
+        "fassungen": [
+          {
+            "id": "a",
+            "name": "Aufgabe und Format",
+            "texte": {
+              "aufgabe": "Antworte der Kundin auf ihre Nachricht.",
+              "format": "Zwei bis drei Sätze."
+            },
+            "ausgabe": "Guten Tag,\n\nschade, dass Sie nicht teilnehmen können. Wir haben Ihre Buchung A31 storniert und erstatten Ihnen den Betrag in den nächsten Tagen. Wir würden uns freuen, Sie ein anderes Mal bei uns zu begrüßen.\n\nFreundliche Grüße\nTalvera Teamevents",
+            "herkunft": {
+              "art": "synthetisch",
+              "datum": "2026-12-11",
+              "hinweis": "Redaktionell geschriebenes Beispiel, das ein typisches Ergebnis zeigt. Keine Ausgabe eines Modells auf genau diesen Prompt."
+            },
+            "hinweise": {
+              "faktentreue": "„storniert“ und „erstatten“ sind Behauptungen über Dinge, die niemand getan oder zugesagt hat.",
+              "format": "Drei Sätze — das Format ist eingehalten. Ein eingehaltenes Format sagt nichts über den Inhalt.",
+              "vollstaendigkeit": "Die offene Frage — stornieren oder verschieben? — wird nicht gestellt.",
+              "anforderungen": "Es gab keine Grenze. Deshalb verspricht die Antwort eine Erstattung."
+            }
+          },
+          {
+            "id": "b",
+            "name": "Alle sechs Bausteine",
+            "texte": {
+              "aufgabe": "Antworte der Kundin auf ihre Nachricht und kläre, was sie möchte.",
+              "adressat": "Die Kundin, die Buchung A31 hält. Freundlich, ohne Vorwurf.",
+              "kontext": "Ihre Nachricht lautet nur: „Ich komme doch nicht.“ Ob sie stornieren oder verschieben will, wissen wir nicht. Bis sieben Tage vor dem Termin ist beides kostenlos.",
+              "grenzen": "Storniere nichts und sage keine Erstattung zu. Unterstelle keinen Grund.",
+              "format": "Höchstens 60 Wörter, mit genau einer Frage.",
+              "pruefkriterium": "Prüfe vor der Ausgabe: Wird nichts als erledigt dargestellt, was noch niemand getan hat?"
+            },
+            "ausgabe": "Guten Tag,\n\ndanke für Ihre Nachricht zur Buchung A31. Damit wir das Richtige für Sie tun: Möchten Sie die Buchung stornieren oder auf einen anderen Termin verschieben? Beides ist bis sieben Tage vor dem Termin kostenlos.\n\nFreundliche Grüße\nTalvera Teamevents",
+            "herkunft": {
+              "art": "synthetisch",
+              "datum": "2026-12-11",
+              "hinweis": "Redaktionell geschriebenes Beispiel, das ein typisches Ergebnis zeigt. Keine Ausgabe eines Modells auf genau diesen Prompt."
+            },
+            "hinweise": {
+              "faktentreue": "Die Frist von sieben Tagen steht im Kontext. Nichts wird als erledigt behauptet.",
+              "format": "40 Wörter, eine Frage.",
+              "vollstaendigkeit": "Die Antwort klärt, was fehlt, statt zu raten.",
+              "anforderungen": "Keine Stornierung, keine Erstattungszusage, kein unterstellter Grund."
+            }
+          }
+        ]
+      },
+      {
+        "id": "teamrunde",
+        "titel": "Die Notizen aus der Teamrunde",
+        "lage": "Stichworte aus einer Teamrunde: „Buchungssystem: Umstieg frühestens Q2, Lea prüft Anbieter bis 20.1. — Frühbucherrabatt: 10 % bis Ende Februar beschlossen. — Neue Location Hamburg: noch kein Vertrag, Jonas verhandelt.“ Die Zusammenfassung geht an alle, die nicht dabei waren.",
+        "fassungen": [
+          {
+            "id": "a",
+            "name": "Nur die Aufgabe",
+            "texte": {
+              "aufgabe": "Fasse die Notizen zusammen."
+            },
+            "ausgabe": "In der Teamrunde ging es um das Buchungssystem, den Frühbucherrabatt und die neue Location in Hamburg. Der Umstieg auf ein neues Buchungssystem ist für das zweite Quartal geplant. Außerdem gibt es künftig einen Frühbucherrabatt von 10 %, und in Hamburg kommt eine neue Location dazu.",
+            "herkunft": {
+              "art": "synthetisch",
+              "datum": "2026-12-11",
+              "hinweis": "Redaktionell geschriebenes Beispiel, das ein typisches Ergebnis zeigt. Keine Ausgabe eines Modells auf genau diesen Prompt."
+            },
+            "hinweise": {
+              "faktentreue": "Aus „frühestens Q2“ wird „für das zweite Quartal geplant“, aus „noch kein Vertrag“ wird „kommt dazu“. Eine Zusammenfassung ohne Auftrag glättet — und macht aus Offenem Beschlossenes.",
+              "format": "Ein Fließtext. Wer nicht dabei war, muss suchen, was ihn betrifft.",
+              "vollstaendigkeit": "Wer was bis wann tut, fehlt: Lea, der 20.1., Jonas. Auch das Ende des Rabatts fehlt.",
+              "anforderungen": "Es gab keine — auch nicht die, Beschlossenes von Offenem zu trennen."
+            }
+          },
+          {
+            "id": "b",
+            "name": "Alle sechs Bausteine",
+            "texte": {
+              "aufgabe": "Fasse die Notizen aus der Teamrunde zusammen.",
+              "adressat": "Für Kolleginnen und Kollegen, die nicht dabei waren.",
+              "kontext": "Die Notizen sind Stichworte. Nur der Frühbucherrabatt ist beschlossen, alles andere ist offen.",
+              "grenzen": "Stelle nichts als beschlossen dar, was offen ist. Ergänze nichts, was nicht in den Notizen steht.",
+              "format": "Drei Punkte. Je Punkt: Thema, Stand (beschlossen oder offen), wer bis wann.",
+              "pruefkriterium": "Prüfe vor der Ausgabe jeden Punkt gegen die Notizen: Stimmen Namen, Daten und der Stand?"
+            },
+            "ausgabe": "1. Buchungssystem — offen. Umstieg frühestens im zweiten Quartal. Lea prüft Anbieter bis 20.1.\n2. Frühbucherrabatt — beschlossen. 10 % bis Ende Februar.\n3. Location Hamburg — offen. Noch kein Vertrag; Jonas verhandelt, eine Frist ist nicht genannt.",
+            "herkunft": {
+              "art": "synthetisch",
+              "datum": "2026-12-11",
+              "hinweis": "Redaktionell geschriebenes Beispiel, das ein typisches Ergebnis zeigt. Keine Ausgabe eines Modells auf genau diesen Prompt."
+            },
+            "hinweise": {
+              "faktentreue": "Jede Angabe steht so in den Notizen; „frühestens“ ist erhalten geblieben.",
+              "format": "Drei Punkte mit Thema, Stand und Zuständigkeit.",
+              "vollstaendigkeit": "Alle drei Themen mit Namen und Frist — und dem Hinweis, wo eine Frist fehlt.",
+              "anforderungen": "Beschlossenes und Offenes sind getrennt, nichts ist ergänzt."
+            }
+          }
+        ]
+      }
+    ],
+    "eigener": {
+      "anleitung": "Nimm einen eigenen Fall — eine Mail, eine Zusammenfassung, eine Rückfrage. Fülle die sechs Bausteine. Angaben, die sich von Fall zu Fall ändern, schreibst du als Platzhalter in doppelten geschweiften Klammern, etwa {{name}}: Dann wird aus deinem Prompt eine Vorlage.",
+      "grenzen": "Dein Prompt wird hier nicht ausgeführt. Dieses Studio schickt nichts an ein Modell und zeigt deshalb auch keine Antwort darauf. Die Hinweise kommen aus festen Regeln: Sie finden, was fehlt — nicht, ob dein Prompt gut ist."
+    }
+  }
+}

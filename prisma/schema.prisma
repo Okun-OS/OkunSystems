@@ -65,6 +65,7 @@ model User {
   akademieKarten        AkademieKarte[]
   akademieMedienabrufe  AkademieMedienabruf[]
   akademieDownloads     AkademieDownload[]
+  akademieLektionsstaende AkademieLektionsstand[]
   akademieAbrufe        AkademieAbruf[]
   akademieEinstellung   AkademieEinstellung?
   akademiePruefungslaeufe AkademiePruefungslauf[]
@@ -886,6 +887,8 @@ model LearningLesson {
   akademieMaterial    AkademieMaterial[]
   akademieNotizen     AkademieNotiz[]
   akademieEintraege   AkademieEintrag[]
+  akademieInhalte     AkademieLektionsinhalt[]
+  akademieStaende     AkademieLektionsstand[]
 }
 
 model LearningTag {
@@ -3268,4 +3271,59 @@ model AkademieDownload {
 
   @@index([userId, createdAt])
   @@index([materialId, createdAt])
+}
+
+/// Der programmierte Inhalt einer Lektion — eine Fassung.
+///
+/// Eine Lektion kann viele Fassungen haben, veroeffentlicht ist hoechstens
+/// eine. Ein Rueckweg ist das Veroeffentlichen einer aelteren Fassung;
+/// geloescht wird nichts.
+model AkademieLektionsinhalt {
+  id        String         @id @default(cuid())
+  lektionId String
+  lektion   LearningLesson @relation(fields: [lektionId], references: [id], onDelete: Cascade)
+
+  /// Die redaktionelle Kennung, etwa "10.04".
+  kennung String
+  /// motion | prompt-studio | workflow-lab
+  vorlage String
+  /// Fortlaufend je Lektion.
+  fassung Int
+  /// entwurf | veroeffentlicht | abgeloest
+  zustand String @default("entwurf")
+  /// Die gepruefte Lektionsdatei.
+  daten   Json
+  /// Die drei Pruefungen — Redaktion, Technik, Recht — je mit Wer und Wann.
+  pruefung Json?
+  notiz    String?
+
+  erstelltVonId     String?
+  createdAt         DateTime  @default(now())
+  veroeffentlichtAm DateTime?
+
+  @@unique([lektionId, fassung])
+  @@index([lektionId, zustand])
+  @@index([kennung])
+}
+
+/// Was jemand in einer interaktiven Lektion gebaut hat.
+///
+/// Gehoert dem Konto und nur ihm. Passt der Stand nicht mehr zur Engine,
+/// wird er nicht geladen — die Lektion beginnt dann im Ausgangszustand.
+model AkademieLektionsstand {
+  id        String         @id @default(cuid())
+  userId    String
+  user      User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lektionId String
+  lektion   LearningLesson @relation(fields: [lektionId], references: [id], onDelete: Cascade)
+
+  vorlage       String
+  engineVersion Int
+  inhaltFassung Int
+  daten         Json
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, lektionId])
 }

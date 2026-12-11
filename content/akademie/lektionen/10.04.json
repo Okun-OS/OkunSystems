@@ -1,0 +1,1385 @@
+{
+  "id": "10.04",
+  "moduleId": "10",
+  "type": "interactive",
+  "template": "workflow-lab",
+  "version": 1,
+  "status": "draft",
+  "locale": "de-DE",
+  "title": "Trigger, Aktionen, Bedingungen und Datenflüsse",
+  "workingTitle": "Automation Sandbox",
+  "practiceCase": "Welcher Zweig ist richtig?",
+  "minutes": 10,
+  "learningObjectives": [
+    "Du erklärst, was Auslöser, Aktion, Bedingung und Datenfluss in einer Automatisierung sind.",
+    "Du baust einen Ablauf, der erst die Vollständigkeit prüft und danach verzweigt.",
+    "Du liest ein Laufprotokoll und findest darin, warum ein Testfall im falschen Zweig landet."
+  ],
+  "sections": [
+    {
+      "type": "intro",
+      "title": "Einstieg",
+      "problem": "A17 hat zwölf Plätze und keinen Ort. A18 hat acht Plätze und Ort Berlin.",
+      "body": "Zwei Anfragen an Talvera Teamevents, zwei Regeln: Ohne Ort gibt es kein Angebot, sondern eine Rückfrage. Und mehr als zehn Plätze sind eine Gruppe.\n\nDas klingt nach zwei einfachen Prüfungen. Die Frage ist nur: **Welche kommt zuerst?** Die Antwort entscheidet, ob A17 eine Rückfrage bekommt — oder ein Gruppenangebot für einen Ort, den niemand kennt.\n\nIn dieser Lektion baust du den Ablauf selbst, schickst beide Anfragen hindurch und liest im Protokoll, was passiert ist."
+    },
+    {
+      "type": "explain",
+      "title": "Die vier Bestandteile",
+      "body": "Jede Automatisierung, in jedem Werkzeug, besteht aus denselben vier Dingen:\n\n- **Auslöser:** Etwas passiert, und der Ablauf beginnt — hier geht eine Anfrage ein.\n- **Aktion:** Der Ablauf tut etwas — einen Eintrag anlegen, einen Entwurf schreiben.\n- **Bedingung:** Eine Frage mit zwei Ausgängen, ja und nein. An ihr teilt sich der Weg.\n- **Datenfluss:** Von Schritt zu Schritt wandert ein Datenpaket mit den Angaben der Anfrage. Jeder Schritt bekommt, was der vorige weitergibt.\n\nIn der Werkbank gleich ist alles **simuliert**: Eine Aktion schreibt eine Zeile ins Protokoll, sie verschickt nichts und legt nirgendwo etwas an. Talvera Teamevents ist ein erfundenes Unternehmen, die Anfragen sind erfunden."
+    },
+    {
+      "type": "stage",
+      "title": "Werkbank",
+      "instruction": "Fünf Stufen, jede baut auf der vorigen auf. Verbinde Schritte, indem du einen Ausgang anklickst und dann den Schritt, zu dem er führen soll. Auf kleinen Bildschirmen und mit der Tastatur arbeitest du am besten in der Listenansicht."
+    },
+    {
+      "type": "transfer",
+      "title": "Übertragung",
+      "question": "Nimm einen Ablauf aus deinem eigenen Alltag — eine Anfrage, eine Bestellung, eine Bewerbung. Welche Angaben müssen da sein, bevor irgendetwas entschieden werden kann? Und welche Entscheidung kommt erst danach?",
+      "hint": "Ersetze echte Namen und Angaben durch erfundene. Was würdest du genauso prüfen wie bei A17, und wo brauchst du eine andere Reihenfolge?"
+    }
+  ],
+  "assets": [],
+  "runtimeAi": false,
+  "completionPolicy": "self_mark",
+  "featureFlags": [
+    "interaktive_lektionen"
+  ],
+  "sources": [
+    {
+      "title": "n8n Documentation",
+      "url": "https://docs.n8n.io/",
+      "note": "Vertiefung; genannt in der Produktionsmappe 10.04. Abruf nicht geprüft."
+    },
+    {
+      "title": "Produktionsmappe 10.04 · Arbeitsfassung 01",
+      "note": "Praxisfall, Auftrag und Musterlösung."
+    }
+  ],
+  "review": {
+    "editorial": false,
+    "technical": false,
+    "legal": false
+  },
+  "alternative": "# Trigger, Aktionen, Bedingungen und Datenflüsse\n\nJede Automatisierung besteht aus denselben vier Dingen. Wenn du sie auseinanderhalten kannst, kannst du jeden Ablauf lesen — egal in welchem Werkzeug er gebaut ist.\n\n## Die vier Bestandteile\n\n- **Auslöser (Trigger):** Etwas passiert, und der Ablauf beginnt. Eine Anfrage geht über das Formular ein, eine Mail kommt an, eine Uhrzeit ist erreicht. Ohne Auslöser läuft nichts.\n- **Aktion:** Der Ablauf tut etwas: einen Eintrag anlegen, einen Entwurf schreiben, jemanden benachrichtigen.\n- **Bedingung:** Eine Frage mit zwei Ausgängen, ja und nein. An ihr teilt sich der Weg.\n- **Datenfluss:** Von Schritt zu Schritt wandert ein Datenpaket — die Angaben aus der Anfrage. Jeder Schritt bekommt, was der vorige weitergibt, und nichts sonst.\n\n## Felder müssen zugeordnet werden\n\nZwei Systeme nennen dieselbe Sache selten gleich. Das Formular schreibt `teilnehmer` und `stadt`, das Angebotssystem erwartet „Plätze“ und „Ort“. Ein Schritt dazwischen ordnet zu, was wohin gehört. Fehlt er, kommt die Aktion ohne ihre Pflichtangaben an und schlägt fehl — obwohl die Angaben da sind, nur unter anderem Namen.\n\n## Der Praxisfall: Welcher Zweig ist richtig?\n\nZwei Anfragen liegen vor. **A17 hat zwölf Plätze und keinen Ort. A18 hat acht Plätze und den Ort Berlin.** Zwei Regeln sollen gelten: Ohne Ort gibt es kein Angebot, sondern eine Rückfrage. Und mehr als zehn Plätze sind eine Gruppe.\n\nDie Frage ist, in welcher Reihenfolge der Ablauf prüft.\n\n**Erst die Größe, dann die Vollständigkeit:** A17 hat zwölf Plätze, also geht es in den Gruppenzweig. Dort soll ein Gruppenangebot entstehen — aber der Ort fehlt. Die Aktion schlägt fehl. A17 ist zu früh im Gruppenangebot gelandet.\n\n**Erst die Vollständigkeit, dann die Größe:** A17 hat keinen Ort, also geht eine Rückfrage hinaus. A18 ist vollständig, hat acht Plätze und läuft in den Standardzweig.\n\nDie Regel dahinter: **Prüfe zuerst, ob alles da ist, was die folgenden Schritte brauchen. Erst dann entscheide.** Eine Bedingung, die auf ein leeres Feld trifft, ist nicht wahr und nicht falsch — sie lässt sich nicht prüfen. Ein Ablauf entscheidet dann trotzdem, und zwar für „nein“.\n\n## Die Gegenprobe\n\nVollständigkeit heißt: alle Pflichtangaben, nicht nur eine. Eine Anfrage mit Ort, aber ohne Platzzahl besteht die Prüfung „Ort ausgefüllt?“ und fällt bei „mehr als zehn Plätze?“ auf nein — sie bekäme ein Standardangebot ohne Platzzahl.\n\nUnd: Ab wann eine Gruppe eine Gruppe ist, legt ein Mensch fest. „Mehr als zehn“ und „mindestens zehn“ unterscheiden sich genau bei einer Anfrage mit zehn Plätzen. Der Ablauf führt aus, was du hineinschreibst.\n\n## Das Protokoll lesen\n\nJeder Lauf hinterlässt ein Protokoll: welcher Schritt, mit welchen Daten hinein, mit welchen heraus, über welchen Ausgang. Wenn eine Anfrage im falschen Zweig landet, steht dort, an welcher Bedingung sie abgebogen ist und mit welchem Wert. Dort beginnt jede Fehlersuche.\n",
+  "next": "10.05",
+  "content": {
+    "welt": {
+      "firma": "Talvera Teamevents GmbH",
+      "hinweis": "Ein erfundenes Unternehmen mit erfundenen Anfragen. Alle Aktionen sind simuliert: Es wird nichts verschickt und nichts angelegt."
+    },
+    "felder": [
+      {
+        "key": "anfrage",
+        "label": "Anfrage",
+        "art": "text"
+      },
+      {
+        "key": "kontakt",
+        "label": "Kontakt",
+        "art": "text"
+      },
+      {
+        "key": "betreff",
+        "label": "Betreff",
+        "art": "text"
+      },
+      {
+        "key": "teilnehmer",
+        "label": "teilnehmer (Formular)",
+        "art": "zahl"
+      },
+      {
+        "key": "stadt",
+        "label": "stadt (Formular)",
+        "art": "text"
+      },
+      {
+        "key": "monat",
+        "label": "Monat",
+        "art": "text"
+      },
+      {
+        "key": "plaetze",
+        "label": "Plätze",
+        "art": "zahl"
+      },
+      {
+        "key": "ort",
+        "label": "Ort",
+        "art": "text"
+      },
+      {
+        "key": "kategorie",
+        "label": "Kategorie",
+        "art": "text"
+      }
+    ],
+    "aktionen": [
+      {
+        "key": "crm_vermerk",
+        "label": "Im CRM vermerken",
+        "pflicht": [
+          "anfrage"
+        ],
+        "ergebnis": "Im CRM steht jetzt: Anfrage {{anfrage}} ist eingegangen."
+      },
+      {
+        "key": "rueckfrage",
+        "label": "Rückfrage entwerfen",
+        "pflicht": [
+          "anfrage",
+          "kontakt"
+        ],
+        "ergebnis": "Entwurf an {{kontakt}}: „Zu Ihrer Anfrage {{anfrage}} fehlt uns noch eine Angabe.“"
+      },
+      {
+        "key": "standardangebot",
+        "label": "Standardangebot erstellen",
+        "pflicht": [
+          "anfrage",
+          "plaetze",
+          "ort"
+        ],
+        "ergebnis": "Standardangebot für {{plaetze}} Plätze in {{ort}} zu {{anfrage}} liegt als Entwurf bereit."
+      },
+      {
+        "key": "gruppenangebot",
+        "label": "Gruppenangebot anfragen",
+        "pflicht": [
+          "anfrage",
+          "plaetze",
+          "ort"
+        ],
+        "ergebnis": "Gruppenangebot für {{plaetze}} Plätze in {{ort}} zu {{anfrage}} ist beim Veranstaltungsteam angefragt."
+      },
+      {
+        "key": "buchhaltung",
+        "label": "An die Buchhaltung geben",
+        "pflicht": [
+          "anfrage"
+        ],
+        "ergebnis": "{{anfrage}} liegt im Eingang der Buchhaltung."
+      },
+      {
+        "key": "support",
+        "label": "Support-Ticket anlegen",
+        "pflicht": [
+          "anfrage"
+        ],
+        "ergebnis": "Ticket zu {{anfrage}} angelegt: „{{betreff}}“."
+      }
+    ],
+    "testfaelle": [
+      {
+        "id": "A17",
+        "titel": "A17 · zwölf Plätze, Ort offen",
+        "beschreibung": "Teamevent im Mai für zwölf Personen. Zum Ort steht nichts in der Anfrage.",
+        "daten": {
+          "anfrage": "A17",
+          "kontakt": "j.albers@kunde.example",
+          "betreff": "Teamevent im Mai",
+          "teilnehmer": 12,
+          "stadt": null,
+          "monat": "Mai"
+        },
+        "vorbereitet": {
+          "kategorie": "Anfrage",
+          "sicherheit": 0.94
+        },
+        "freigabe": "freigegeben"
+      },
+      {
+        "id": "A18",
+        "titel": "A18 · acht Plätze, Berlin",
+        "beschreibung": "Workshop im Juni für acht Personen in Berlin.",
+        "daten": {
+          "anfrage": "A18",
+          "kontakt": "m.brandt@kundin.example",
+          "betreff": "Workshop im Juni",
+          "teilnehmer": 8,
+          "stadt": "Berlin",
+          "monat": "Juni"
+        },
+        "vorbereitet": {
+          "kategorie": "Anfrage",
+          "sicherheit": 0.96
+        },
+        "freigabe": "freigegeben"
+      },
+      {
+        "id": "A19",
+        "titel": "A19 · genau zehn Plätze, Hamburg",
+        "beschreibung": "Der Grenzfall: Sind zehn schon eine Gruppe?",
+        "daten": {
+          "anfrage": "A19",
+          "kontakt": "t.okafor@kunde.example",
+          "betreff": "Abteilungsausflug",
+          "teilnehmer": 10,
+          "stadt": "Hamburg",
+          "monat": "September"
+        },
+        "vorbereitet": {
+          "kategorie": "Anfrage",
+          "sicherheit": 0.91
+        },
+        "freigabe": "freigegeben"
+      },
+      {
+        "id": "A20",
+        "titel": "A20 · Platzzahl fehlt, Köln",
+        "beschreibung": "Der Ort steht da, die Zahl der Teilnehmenden nicht.",
+        "daten": {
+          "anfrage": "A20",
+          "kontakt": "s.demir@kundin.example",
+          "betreff": "Event in Köln",
+          "teilnehmer": null,
+          "stadt": "Köln",
+          "monat": "Oktober"
+        },
+        "vorbereitet": {
+          "kategorie": "Anfrage",
+          "sicherheit": 0.89
+        },
+        "freigabe": "freigegeben"
+      },
+      {
+        "id": "A22",
+        "titel": "A22 · vierzehn Plätze, München",
+        "beschreibung": "Eine vollständige Anfrage für eine Gruppe.",
+        "daten": {
+          "anfrage": "A22",
+          "kontakt": "k.yilmaz@kundin.example",
+          "betreff": "Sommerfest",
+          "teilnehmer": 14,
+          "stadt": "München",
+          "monat": "August"
+        },
+        "vorbereitet": {
+          "kategorie": "Anfrage",
+          "sicherheit": 0.95
+        },
+        "freigabe": "freigegeben"
+      },
+      {
+        "id": "A17b",
+        "titel": "A17 kommt ein zweites Mal",
+        "beschreibung": "Dieselbe Anfrage, noch einmal abgeschickt — eine Dublette.",
+        "daten": {
+          "anfrage": "A17",
+          "kontakt": "j.albers@kunde.example",
+          "betreff": "Teamevent im Mai",
+          "teilnehmer": 12,
+          "stadt": null,
+          "monat": "Mai"
+        },
+        "vorbereitet": {
+          "kategorie": "Anfrage",
+          "sicherheit": 0.94
+        },
+        "freigabe": "freigegeben"
+      },
+      {
+        "id": "A21",
+        "titel": "A21 · das Angebotssystem antwortet nicht",
+        "beschreibung": "Sechs Plätze in Leipzig. Das Angebotssystem reagiert zweimal nicht, beim dritten Mal schon.",
+        "daten": {
+          "anfrage": "A21",
+          "kontakt": "p.nowak@kunde.example",
+          "betreff": "Kleines Teamevent",
+          "teilnehmer": 6,
+          "stadt": "Leipzig",
+          "monat": "Juli"
+        },
+        "vorbereitet": {
+          "kategorie": "Anfrage",
+          "sicherheit": 0.95
+        },
+        "freigabe": "freigegeben",
+        "stoerung": {
+          "aktion": "standardangebot",
+          "fehlversuche": 2
+        }
+      },
+      {
+        "id": "R1",
+        "titel": "R1 · eine Rechnung",
+        "beschreibung": "Ein Lieferant schickt seine Rechnung an dieselbe Adresse.",
+        "daten": {
+          "anfrage": "R1",
+          "kontakt": "rechnung@lieferant.example",
+          "betreff": "Rechnung 2026-1187",
+          "teilnehmer": null,
+          "stadt": null,
+          "monat": null
+        },
+        "vorbereitet": {
+          "kategorie": "Rechnung",
+          "sicherheit": 0.97
+        }
+      },
+      {
+        "id": "S1",
+        "titel": "S1 · eine Supportfrage",
+        "beschreibung": "Eine Kundin kommt nicht in ihre Buchungsübersicht.",
+        "daten": {
+          "anfrage": "S1",
+          "kontakt": "l.weber@kundin.example",
+          "betreff": "Zugang zur Buchungsübersicht funktioniert nicht",
+          "teilnehmer": null,
+          "stadt": null,
+          "monat": null
+        },
+        "vorbereitet": {
+          "kategorie": "Support",
+          "sicherheit": 0.88
+        }
+      }
+    ],
+    "stufen": [
+      {
+        "id": "ausloeser",
+        "titel": "Auslöser und Aktion",
+        "einfuehrung": "Jede Automatisierung beginnt mit einem Auslöser: Etwas passiert — hier geht eine Anfrage über das Formular ein. Darauf folgt mindestens eine Aktion. Dazwischen wandert ein Datenpaket mit den Angaben der Anfrage.",
+        "auftrag": "Verbinde den Auslöser mit der Aktion „Im CRM vermerken“. Lass A18 durchlaufen und öffne im Protokoll den ersten Schritt: Das ist das Datenpaket, mit dem alles Weitere arbeitet.",
+        "palette": [],
+        "start": {
+          "schema": 1,
+          "knoten": [
+            {
+              "id": "t1",
+              "art": "trigger",
+              "titel": "Neue Anfrage",
+              "x": 60,
+              "y": 150
+            },
+            {
+              "id": "a1",
+              "art": "aktion",
+              "titel": "Im CRM vermerken",
+              "x": 400,
+              "y": 150,
+              "aktion": "crm_vermerk"
+            }
+          ],
+          "kanten": []
+        },
+        "testfaelle": [
+          "A18",
+          "A17"
+        ],
+        "erwartet": [
+          {
+            "testfall": "A18",
+            "ergebnis": "crm_vermerk"
+          },
+          {
+            "testfall": "A17",
+            "ergebnis": "crm_vermerk"
+          }
+        ],
+        "aufloesung": {
+          "text": "Eine Verbindung genügt: vom Ausgang des Auslösers zur Aktion. Beide Anfragen werden vermerkt — der Ablauf unterscheidet noch nichts. Im Protokoll siehst du, dass das Formular die Felder `teilnehmer` und `stadt` nennt. Das wird gleich wichtig.",
+          "workflow": {
+            "schema": 1,
+            "knoten": [
+              {
+                "id": "t1",
+                "art": "trigger",
+                "titel": "Neue Anfrage",
+                "x": 60,
+                "y": 150
+              },
+              {
+                "id": "a1",
+                "art": "aktion",
+                "titel": "Im CRM vermerken",
+                "x": 400,
+                "y": 150,
+                "aktion": "crm_vermerk"
+              }
+            ],
+            "kanten": [
+              {
+                "id": "t1-weiter-a1",
+                "von": "t1",
+                "ausgang": "weiter",
+                "nach": "a1"
+              }
+            ]
+          }
+        },
+        "tipp": "Klicke auf den Punkt rechts am Auslöser und danach auf die Aktion."
+      },
+      {
+        "id": "zuordnen",
+        "titel": "Daten zuordnen",
+        "einfuehrung": "Zwei Systeme nennen dieselbe Sache selten gleich. Das Formular schreibt `teilnehmer` und `stadt`. Die Aktion „Standardangebot erstellen“ erwartet Plätze und Ort. Ein Schritt dazwischen ordnet zu, was wohin gehört.",
+        "auftrag": "Lass A18 laufen und lies die Fehlermeldung. Wähle dann den Schritt „Daten zuordnen“ aus und ordne zu: Plätze kommt aus teilnehmer, Ort kommt aus stadt. Lass A18 noch einmal laufen.",
+        "palette": [],
+        "start": {
+          "schema": 1,
+          "knoten": [
+            {
+              "id": "t1",
+              "art": "trigger",
+              "titel": "Neue Anfrage",
+              "x": 60,
+              "y": 150
+            },
+            {
+              "id": "z1",
+              "art": "transform",
+              "titel": "Daten zuordnen",
+              "x": 330,
+              "y": 150,
+              "zuordnungen": []
+            },
+            {
+              "id": "a1",
+              "art": "aktion",
+              "titel": "Standardangebot erstellen",
+              "x": 600,
+              "y": 150,
+              "aktion": "standardangebot"
+            }
+          ],
+          "kanten": [
+            {
+              "id": "t1-weiter-z1",
+              "von": "t1",
+              "ausgang": "weiter",
+              "nach": "z1"
+            },
+            {
+              "id": "z1-weiter-a1",
+              "von": "z1",
+              "ausgang": "weiter",
+              "nach": "a1"
+            }
+          ]
+        },
+        "testfaelle": [
+          "A18"
+        ],
+        "erwartet": [
+          {
+            "testfall": "A18",
+            "ergebnis": "standardangebot"
+          }
+        ],
+        "aufloesung": {
+          "text": "Zwei Zuordnungen: Plätze ← teilnehmer, Ort ← stadt. Vorher waren die Angaben da, aber unter einem Namen, den die Aktion nicht kennt — sie meldete „Pflichtfeld fehlt“. Das ist einer der häufigsten Fehler in echten Automatisierungen: Die Daten sind vorhanden, nur nicht dort, wo der nächste Schritt sie sucht.",
+          "workflow": {
+            "schema": 1,
+            "knoten": [
+              {
+                "id": "t1",
+                "art": "trigger",
+                "titel": "Neue Anfrage",
+                "x": 60,
+                "y": 150
+              },
+              {
+                "id": "z1",
+                "art": "transform",
+                "titel": "Daten zuordnen",
+                "x": 330,
+                "y": 150,
+                "zuordnungen": [
+                  {
+                    "ziel": "plaetze",
+                    "quelle": "teilnehmer"
+                  },
+                  {
+                    "ziel": "ort",
+                    "quelle": "stadt"
+                  }
+                ]
+              },
+              {
+                "id": "a1",
+                "art": "aktion",
+                "titel": "Standardangebot erstellen",
+                "x": 600,
+                "y": 150,
+                "aktion": "standardangebot"
+              }
+            ],
+            "kanten": [
+              {
+                "id": "t1-weiter-z1",
+                "von": "t1",
+                "ausgang": "weiter",
+                "nach": "z1"
+              },
+              {
+                "id": "z1-weiter-a1",
+                "von": "z1",
+                "ausgang": "weiter",
+                "nach": "a1"
+              }
+            ]
+          }
+        },
+        "tipp": "Klicke den Schritt „Daten zuordnen“ an. Unter der Fläche erscheinen seine Einstellungen."
+      },
+      {
+        "id": "vollstaendig",
+        "titel": "Vollständigkeit prüfen",
+        "einfuehrung": "A17 hat zwölf Plätze und keinen Ort. Ohne Ort gibt es kein Angebot — also darf A17 die Angebots-Aktion gar nicht erst erreichen. Eine Bedingung teilt den Weg: Ist der Ort ausgefüllt? Ja führt zum Angebot, nein zu einer Rückfrage.",
+        "auftrag": "Füge eine Bedingung hinzu, die prüft, ob der Ort ausgefüllt ist. Führe „ja“ zum Standardangebot und „nein“ zur Rückfrage. Prüfe mit A17 und A18.",
+        "palette": [
+          "bedingung"
+        ],
+        "start": {
+          "schema": 1,
+          "knoten": [
+            {
+              "id": "t1",
+              "art": "trigger",
+              "titel": "Neue Anfrage",
+              "x": 30,
+              "y": 150
+            },
+            {
+              "id": "z1",
+              "art": "transform",
+              "titel": "Daten zuordnen",
+              "x": 250,
+              "y": 150,
+              "zuordnungen": [
+                {
+                  "ziel": "plaetze",
+                  "quelle": "teilnehmer"
+                },
+                {
+                  "ziel": "ort",
+                  "quelle": "stadt"
+                }
+              ]
+            },
+            {
+              "id": "a1",
+              "art": "aktion",
+              "titel": "Standardangebot erstellen",
+              "x": 730,
+              "y": 60,
+              "aktion": "standardangebot"
+            },
+            {
+              "id": "a2",
+              "art": "aktion",
+              "titel": "Rückfrage entwerfen",
+              "x": 730,
+              "y": 250,
+              "aktion": "rueckfrage"
+            }
+          ],
+          "kanten": [
+            {
+              "id": "t1-weiter-z1",
+              "von": "t1",
+              "ausgang": "weiter",
+              "nach": "z1"
+            },
+            {
+              "id": "z1-weiter-a1",
+              "von": "z1",
+              "ausgang": "weiter",
+              "nach": "a1"
+            }
+          ]
+        },
+        "testfaelle": [
+          "A17",
+          "A18"
+        ],
+        "erwartet": [
+          {
+            "testfall": "A17",
+            "ergebnis": "rueckfrage"
+          },
+          {
+            "testfall": "A18",
+            "ergebnis": "standardangebot"
+          }
+        ],
+        "aufloesung": {
+          "text": "Die Bedingung „Ort ist ausgefüllt“ sitzt zwischen Zuordnung und Aktionen. A17 biegt bei „nein“ ab und bekommt eine Rückfrage. A18 geht bei „ja“ weiter zum Standardangebot. Wichtig ist die Stelle: Die Bedingung prüft das Feld Ort — also muss sie nach der Zuordnung stehen, die dieses Feld erst füllt.",
+          "workflow": {
+            "schema": 1,
+            "knoten": [
+              {
+                "id": "t1",
+                "art": "trigger",
+                "titel": "Neue Anfrage",
+                "x": 30,
+                "y": 150
+              },
+              {
+                "id": "z1",
+                "art": "transform",
+                "titel": "Daten zuordnen",
+                "x": 250,
+                "y": 150,
+                "zuordnungen": [
+                  {
+                    "ziel": "plaetze",
+                    "quelle": "teilnehmer"
+                  },
+                  {
+                    "ziel": "ort",
+                    "quelle": "stadt"
+                  }
+                ]
+              },
+              {
+                "id": "b1",
+                "art": "bedingung",
+                "titel": "Ort ausgefüllt?",
+                "x": 480,
+                "y": 150,
+                "feld": "ort",
+                "operator": "vorhanden",
+                "wert": ""
+              },
+              {
+                "id": "a1",
+                "art": "aktion",
+                "titel": "Standardangebot erstellen",
+                "x": 730,
+                "y": 60,
+                "aktion": "standardangebot"
+              },
+              {
+                "id": "a2",
+                "art": "aktion",
+                "titel": "Rückfrage entwerfen",
+                "x": 730,
+                "y": 250,
+                "aktion": "rueckfrage"
+              }
+            ],
+            "kanten": [
+              {
+                "id": "t1-weiter-z1",
+                "von": "t1",
+                "ausgang": "weiter",
+                "nach": "z1"
+              },
+              {
+                "id": "z1-weiter-b1",
+                "von": "z1",
+                "ausgang": "weiter",
+                "nach": "b1"
+              },
+              {
+                "id": "b1-ja-a1",
+                "von": "b1",
+                "ausgang": "ja",
+                "nach": "a1"
+              },
+              {
+                "id": "b1-nein-a2",
+                "von": "b1",
+                "ausgang": "nein",
+                "nach": "a2"
+              }
+            ]
+          }
+        },
+        "tipp": "Die Verbindung von „Daten zuordnen“ zum Standardangebot muss weichen: Ziehe sie neu zur Bedingung."
+      },
+      {
+        "id": "reihenfolge",
+        "titel": "Welcher Zweig ist richtig?",
+        "einfuehrung": "Eine zweite Regel kommt dazu: Mehr als zehn Plätze sind eine Gruppe und bekommen ein Gruppenangebot. Dieser Ablauf prüft zuerst die Größe und erst danach den Ort. Schau dir an, was das für A17 bedeutet.",
+        "auftrag": "Lass A17 laufen: Wo landet die Anfrage, und was sagt das Protokoll? Baue den Ablauf dann so um, dass zuerst die Vollständigkeit geprüft wird und danach die Gruppengrenze zehn. Prüfe mit A17 und A18 — und sieh dir danach A22, A19 und A20 an.",
+        "palette": [
+          "bedingung"
+        ],
+        "start": {
+          "schema": 1,
+          "knoten": [
+            {
+              "id": "t1",
+              "art": "trigger",
+              "titel": "Neue Anfrage",
+              "x": 30,
+              "y": 200
+            },
+            {
+              "id": "z1",
+              "art": "transform",
+              "titel": "Daten zuordnen",
+              "x": 240,
+              "y": 200,
+              "zuordnungen": [
+                {
+                  "ziel": "plaetze",
+                  "quelle": "teilnehmer"
+                },
+                {
+                  "ziel": "ort",
+                  "quelle": "stadt"
+                }
+              ]
+            },
+            {
+              "id": "b2",
+              "art": "bedingung",
+              "titel": "Mehr als zehn Plätze?",
+              "x": 450,
+              "y": 200,
+              "feld": "plaetze",
+              "operator": "groesser",
+              "wert": "10"
+            },
+            {
+              "id": "b1",
+              "art": "bedingung",
+              "titel": "Ort ausgefüllt?",
+              "x": 670,
+              "y": 300,
+              "feld": "ort",
+              "operator": "vorhanden",
+              "wert": ""
+            },
+            {
+              "id": "a3",
+              "art": "aktion",
+              "titel": "Gruppenangebot anfragen",
+              "x": 670,
+              "y": 60,
+              "aktion": "gruppenangebot"
+            },
+            {
+              "id": "a1",
+              "art": "aktion",
+              "titel": "Standardangebot erstellen",
+              "x": 890,
+              "y": 220,
+              "aktion": "standardangebot"
+            },
+            {
+              "id": "a2",
+              "art": "aktion",
+              "titel": "Rückfrage entwerfen",
+              "x": 890,
+              "y": 370,
+              "aktion": "rueckfrage"
+            }
+          ],
+          "kanten": [
+            {
+              "id": "t1-weiter-z1",
+              "von": "t1",
+              "ausgang": "weiter",
+              "nach": "z1"
+            },
+            {
+              "id": "z1-weiter-b2",
+              "von": "z1",
+              "ausgang": "weiter",
+              "nach": "b2"
+            },
+            {
+              "id": "b2-ja-a3",
+              "von": "b2",
+              "ausgang": "ja",
+              "nach": "a3"
+            },
+            {
+              "id": "b2-nein-b1",
+              "von": "b2",
+              "ausgang": "nein",
+              "nach": "b1"
+            },
+            {
+              "id": "b1-ja-a1",
+              "von": "b1",
+              "ausgang": "ja",
+              "nach": "a1"
+            },
+            {
+              "id": "b1-nein-a2",
+              "von": "b1",
+              "ausgang": "nein",
+              "nach": "a2"
+            }
+          ]
+        },
+        "testfaelle": [
+          "A17",
+          "A18",
+          "A22",
+          "A19",
+          "A20"
+        ],
+        "erwartet": [
+          {
+            "testfall": "A17",
+            "ergebnis": "rueckfrage"
+          },
+          {
+            "testfall": "A18",
+            "ergebnis": "standardangebot"
+          },
+          {
+            "testfall": "A22",
+            "ergebnis": "gruppenangebot"
+          },
+          {
+            "testfall": "A19",
+            "ergebnis": "standardangebot"
+          }
+        ],
+        "aufloesung": {
+          "text": "A17 führt zur Rückfrage. A18 führt in den Standardzweig. Würden wir zuerst nur die Größe prüfen, käme A17 trotz fehlender Ortsangabe zu früh ins Gruppenangebot.\n\nDie Gegenprobe: A20 hat einen Ort, aber keine Platzzahl. „Mehr als zehn Plätze?“ lässt sich dann nicht prüfen, der Ablauf entscheidet für „nein“ — und das Standardangebot scheitert an der fehlenden Zahl. Vollständigkeit heißt: alle Pflichtangaben, nicht nur eine.\n\nUnd A19 mit genau zehn Plätzen: „Mehr als zehn“ schickt sie in den Standardzweig, „mindestens zehn“ in die Gruppe. Welche Grenze gilt, entscheidet kein Ablauf — das legt ein Mensch fest.",
+          "workflow": {
+            "schema": 1,
+            "knoten": [
+              {
+                "id": "t1",
+                "art": "trigger",
+                "titel": "Neue Anfrage",
+                "x": 30,
+                "y": 200
+              },
+              {
+                "id": "z1",
+                "art": "transform",
+                "titel": "Daten zuordnen",
+                "x": 240,
+                "y": 200,
+                "zuordnungen": [
+                  {
+                    "ziel": "plaetze",
+                    "quelle": "teilnehmer"
+                  },
+                  {
+                    "ziel": "ort",
+                    "quelle": "stadt"
+                  }
+                ]
+              },
+              {
+                "id": "b1",
+                "art": "bedingung",
+                "titel": "Ort ausgefüllt?",
+                "x": 450,
+                "y": 200,
+                "feld": "ort",
+                "operator": "vorhanden",
+                "wert": ""
+              },
+              {
+                "id": "b2",
+                "art": "bedingung",
+                "titel": "Mehr als zehn Plätze?",
+                "x": 670,
+                "y": 110,
+                "feld": "plaetze",
+                "operator": "groesser",
+                "wert": "10"
+              },
+              {
+                "id": "a3",
+                "art": "aktion",
+                "titel": "Gruppenangebot anfragen",
+                "x": 890,
+                "y": 40,
+                "aktion": "gruppenangebot"
+              },
+              {
+                "id": "a1",
+                "art": "aktion",
+                "titel": "Standardangebot erstellen",
+                "x": 890,
+                "y": 190,
+                "aktion": "standardangebot"
+              },
+              {
+                "id": "a2",
+                "art": "aktion",
+                "titel": "Rückfrage entwerfen",
+                "x": 890,
+                "y": 360,
+                "aktion": "rueckfrage"
+              }
+            ],
+            "kanten": [
+              {
+                "id": "t1-weiter-z1",
+                "von": "t1",
+                "ausgang": "weiter",
+                "nach": "z1"
+              },
+              {
+                "id": "z1-weiter-b1",
+                "von": "z1",
+                "ausgang": "weiter",
+                "nach": "b1"
+              },
+              {
+                "id": "b1-nein-a2",
+                "von": "b1",
+                "ausgang": "nein",
+                "nach": "a2"
+              },
+              {
+                "id": "b1-ja-b2",
+                "von": "b1",
+                "ausgang": "ja",
+                "nach": "b2"
+              },
+              {
+                "id": "b2-ja-a3",
+                "von": "b2",
+                "ausgang": "ja",
+                "nach": "a3"
+              },
+              {
+                "id": "b2-nein-a1",
+                "von": "b2",
+                "ausgang": "nein",
+                "nach": "a1"
+              }
+            ]
+          }
+        },
+        "tipp": "Du musst nichts löschen. Löse die Verbindungen und ziehe sie neu: erst „Ort ausgefüllt?“, dahinter „Mehr als zehn Plätze?“."
+      },
+      {
+        "id": "frei",
+        "titel": "Freie Werkbank",
+        "einfuehrung": "Alle Bausteine, alle Testfälle. Dazu kommen drei, die du noch nicht kennst: „Einordnen“ sortiert eine Nachricht in eine Kategorie (hier mit vorbereitetem Ergebnis), „Freigabe“ lässt einen Menschen entscheiden, und „Fehler abfangen“ sorgt dafür, dass ein Fehler nicht unbemerkt bleibt.",
+        "auftrag": "Baue einen Ablauf, der alle neun Testfälle sinnvoll behandelt: Anfragen vollständig prüfen, Gruppen erkennen, Rechnungen zur Buchhaltung, Supportfragen ins Ticket — und nichts doppelt, wenn A17 ein zweites Mal ankommt. Exportiere deinen Ablauf, wenn er steht.",
+        "palette": [
+          "transform",
+          "klassifikation",
+          "bedingung",
+          "aktion",
+          "freigabe",
+          "fehler"
+        ],
+        "start": {
+          "schema": 1,
+          "knoten": [
+            {
+              "id": "t1",
+              "art": "trigger",
+              "titel": "Neue Anfrage",
+              "x": 30,
+              "y": 200
+            },
+            {
+              "id": "z1",
+              "art": "transform",
+              "titel": "Daten zuordnen",
+              "x": 240,
+              "y": 200,
+              "zuordnungen": [
+                {
+                  "ziel": "plaetze",
+                  "quelle": "teilnehmer"
+                },
+                {
+                  "ziel": "ort",
+                  "quelle": "stadt"
+                }
+              ]
+            },
+            {
+              "id": "b1",
+              "art": "bedingung",
+              "titel": "Ort ausgefüllt?",
+              "x": 450,
+              "y": 200,
+              "feld": "ort",
+              "operator": "vorhanden",
+              "wert": ""
+            },
+            {
+              "id": "b2",
+              "art": "bedingung",
+              "titel": "Mehr als zehn Plätze?",
+              "x": 670,
+              "y": 110,
+              "feld": "plaetze",
+              "operator": "groesser",
+              "wert": "10"
+            },
+            {
+              "id": "a3",
+              "art": "aktion",
+              "titel": "Gruppenangebot anfragen",
+              "x": 890,
+              "y": 40,
+              "aktion": "gruppenangebot"
+            },
+            {
+              "id": "a1",
+              "art": "aktion",
+              "titel": "Standardangebot erstellen",
+              "x": 890,
+              "y": 190,
+              "aktion": "standardangebot"
+            },
+            {
+              "id": "a2",
+              "art": "aktion",
+              "titel": "Rückfrage entwerfen",
+              "x": 890,
+              "y": 360,
+              "aktion": "rueckfrage"
+            }
+          ],
+          "kanten": [
+            {
+              "id": "t1-weiter-z1",
+              "von": "t1",
+              "ausgang": "weiter",
+              "nach": "z1"
+            },
+            {
+              "id": "z1-weiter-b1",
+              "von": "z1",
+              "ausgang": "weiter",
+              "nach": "b1"
+            },
+            {
+              "id": "b1-nein-a2",
+              "von": "b1",
+              "ausgang": "nein",
+              "nach": "a2"
+            },
+            {
+              "id": "b1-ja-b2",
+              "von": "b1",
+              "ausgang": "ja",
+              "nach": "b2"
+            },
+            {
+              "id": "b2-ja-a3",
+              "von": "b2",
+              "ausgang": "ja",
+              "nach": "a3"
+            },
+            {
+              "id": "b2-nein-a1",
+              "von": "b2",
+              "ausgang": "nein",
+              "nach": "a1"
+            }
+          ]
+        },
+        "testfaelle": [
+          "A17",
+          "A18",
+          "A22",
+          "A19",
+          "A20",
+          "A17b",
+          "A21",
+          "R1",
+          "S1"
+        ],
+        "erwartet": [
+          {
+            "testfall": "A17",
+            "ergebnis": "rueckfrage"
+          },
+          {
+            "testfall": "A18",
+            "ergebnis": "standardangebot"
+          },
+          {
+            "testfall": "A22",
+            "ergebnis": "gruppenangebot"
+          },
+          {
+            "testfall": "A19",
+            "ergebnis": "standardangebot"
+          },
+          {
+            "testfall": "A20",
+            "ergebnis": "rueckfrage"
+          },
+          {
+            "testfall": "A17b",
+            "ergebnis": "schon_erledigt"
+          },
+          {
+            "testfall": "A21",
+            "ergebnis": "standardangebot"
+          },
+          {
+            "testfall": "R1",
+            "ergebnis": "buchhaltung"
+          },
+          {
+            "testfall": "S1",
+            "ergebnis": "support"
+          }
+        ],
+        "aufloesung": {
+          "text": "Eine von vielen Lösungen: erst einordnen, dann nach Kategorie trennen. Anfragen laufen durch Zuordnung und zwei Vollständigkeitsprüfungen, bevor die Gruppengrenze entscheidet. Jede Aktion ist auf „höchstens einmal je Anfrage“ gestellt — kommt A17 ein zweites Mal, geht keine zweite Rückfrage hinaus. Gruppen gibt erst der Vertrieb frei. Das Standardangebot versucht es bei Zeitüberschreitung bis zu zwei weitere Male, und was dann noch scheitert, landet beim Team statt im Nichts.",
+          "workflow": {
+            "schema": 1,
+            "knoten": [
+              {
+                "id": "t1",
+                "art": "trigger",
+                "titel": "Neue Nachricht",
+                "x": 30,
+                "y": 300
+              },
+              {
+                "id": "e1",
+                "art": "klassifikation",
+                "titel": "Einordnen",
+                "x": 245,
+                "y": 300,
+                "zielfeld": "kategorie"
+              },
+              {
+                "id": "b3",
+                "art": "bedingung",
+                "titel": "Ist es eine Anfrage?",
+                "x": 460,
+                "y": 300,
+                "feld": "kategorie",
+                "operator": "gleich",
+                "wert": "Anfrage"
+              },
+              {
+                "id": "z1",
+                "art": "transform",
+                "titel": "Daten zuordnen",
+                "x": 690,
+                "y": 190,
+                "zuordnungen": [
+                  {
+                    "ziel": "plaetze",
+                    "quelle": "teilnehmer"
+                  },
+                  {
+                    "ziel": "ort",
+                    "quelle": "stadt"
+                  }
+                ]
+              },
+              {
+                "id": "b1",
+                "art": "bedingung",
+                "titel": "Ort ausgefüllt?",
+                "x": 905,
+                "y": 190,
+                "feld": "ort",
+                "operator": "vorhanden",
+                "wert": ""
+              },
+              {
+                "id": "b4",
+                "art": "bedingung",
+                "titel": "Plätze ausgefüllt?",
+                "x": 1120,
+                "y": 120,
+                "feld": "plaetze",
+                "operator": "vorhanden",
+                "wert": ""
+              },
+              {
+                "id": "b2",
+                "art": "bedingung",
+                "titel": "Mehr als zehn Plätze?",
+                "x": 1335,
+                "y": 50,
+                "feld": "plaetze",
+                "operator": "groesser",
+                "wert": "10"
+              },
+              {
+                "id": "f1",
+                "art": "freigabe",
+                "titel": "Vertrieb gibt Gruppen frei",
+                "x": 1560,
+                "y": 20,
+                "wer": "Vertriebsleitung"
+              },
+              {
+                "id": "a3",
+                "art": "aktion",
+                "titel": "Gruppenangebot anfragen",
+                "x": 1785,
+                "y": 20,
+                "aktion": "gruppenangebot",
+                "einmalJe": "anfrage"
+              },
+              {
+                "id": "a1",
+                "art": "aktion",
+                "titel": "Standardangebot erstellen",
+                "x": 1560,
+                "y": 150,
+                "aktion": "standardangebot",
+                "einmalJe": "anfrage",
+                "wiederholungen": 2
+              },
+              {
+                "id": "a2",
+                "art": "aktion",
+                "titel": "Rückfrage entwerfen",
+                "x": 1335,
+                "y": 290,
+                "aktion": "rueckfrage",
+                "einmalJe": "anfrage"
+              },
+              {
+                "id": "b5",
+                "art": "bedingung",
+                "titel": "Ist es eine Rechnung?",
+                "x": 690,
+                "y": 430,
+                "feld": "kategorie",
+                "operator": "gleich",
+                "wert": "Rechnung"
+              },
+              {
+                "id": "a4",
+                "art": "aktion",
+                "titel": "An die Buchhaltung geben",
+                "x": 905,
+                "y": 400,
+                "aktion": "buchhaltung",
+                "einmalJe": "anfrage"
+              },
+              {
+                "id": "a5",
+                "art": "aktion",
+                "titel": "Support-Ticket anlegen",
+                "x": 905,
+                "y": 520,
+                "aktion": "support",
+                "einmalJe": "anfrage"
+              },
+              {
+                "id": "x1",
+                "art": "fehler",
+                "titel": "Team benachrichtigen",
+                "x": 1785,
+                "y": 200
+              }
+            ],
+            "kanten": [
+              {
+                "id": "t1-weiter-e1",
+                "von": "t1",
+                "ausgang": "weiter",
+                "nach": "e1"
+              },
+              {
+                "id": "e1-weiter-b3",
+                "von": "e1",
+                "ausgang": "weiter",
+                "nach": "b3"
+              },
+              {
+                "id": "b3-ja-z1",
+                "von": "b3",
+                "ausgang": "ja",
+                "nach": "z1"
+              },
+              {
+                "id": "b3-nein-b5",
+                "von": "b3",
+                "ausgang": "nein",
+                "nach": "b5"
+              },
+              {
+                "id": "z1-weiter-b1",
+                "von": "z1",
+                "ausgang": "weiter",
+                "nach": "b1"
+              },
+              {
+                "id": "b1-nein-a2",
+                "von": "b1",
+                "ausgang": "nein",
+                "nach": "a2"
+              },
+              {
+                "id": "b1-ja-b4",
+                "von": "b1",
+                "ausgang": "ja",
+                "nach": "b4"
+              },
+              {
+                "id": "b4-nein-a2",
+                "von": "b4",
+                "ausgang": "nein",
+                "nach": "a2"
+              },
+              {
+                "id": "b4-ja-b2",
+                "von": "b4",
+                "ausgang": "ja",
+                "nach": "b2"
+              },
+              {
+                "id": "b2-ja-f1",
+                "von": "b2",
+                "ausgang": "ja",
+                "nach": "f1"
+              },
+              {
+                "id": "b2-nein-a1",
+                "von": "b2",
+                "ausgang": "nein",
+                "nach": "a1"
+              },
+              {
+                "id": "f1-freigegeben-a3",
+                "von": "f1",
+                "ausgang": "freigegeben",
+                "nach": "a3"
+              },
+              {
+                "id": "f1-abgelehnt-a2",
+                "von": "f1",
+                "ausgang": "abgelehnt",
+                "nach": "a2"
+              },
+              {
+                "id": "b5-ja-a4",
+                "von": "b5",
+                "ausgang": "ja",
+                "nach": "a4"
+              },
+              {
+                "id": "b5-nein-a5",
+                "von": "b5",
+                "ausgang": "nein",
+                "nach": "a5"
+              },
+              {
+                "id": "a1-fehler-x1",
+                "von": "a1",
+                "ausgang": "fehler",
+                "nach": "x1"
+              },
+              {
+                "id": "a3-fehler-x1",
+                "von": "a3",
+                "ausgang": "fehler",
+                "nach": "x1"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

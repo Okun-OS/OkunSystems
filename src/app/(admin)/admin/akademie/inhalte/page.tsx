@@ -5,6 +5,7 @@ import { ArrowLeft, Captions, FileText, ListVideo, Paperclip, Target, Video } fr
 import { auth } from "@/auth";
 import { db } from "@/lib/db";
 import { kapitelAusJson } from "@/lib/akademie/lektion";
+import { inhaltsuebersicht } from "@/lib/akademie/lernen/dienst";
 
 export const dynamic = "force-dynamic";
 
@@ -40,6 +41,8 @@ export default async function InhalteSeite() {
       },
     },
   });
+
+  const programme = await inhaltsuebersicht(kapitel.flatMap((k) => k.lessons.map((l) => l.id)));
 
   const zeichen = "inline-flex items-center gap-1 text-[10.5px]";
 
@@ -107,7 +110,17 @@ export default async function InhalteSeite() {
                             <span className="ml-2 text-[10.5px] text-[#5b6b7f]">Entwurf</span>
                           )}
                         </span>
-                        {!hatInhalt && <span className="text-[10.5px] text-[#f59e0b] shrink-0">ohne Inhalt</span>}
+                        {programme.has(l.id) && (
+                          <span
+                            className={`shrink-0 rounded-md border px-1.5 py-0.5 font-mono text-[10px] ${
+                              programme.get(l.id)!.veroeffentlicht != null ? "border-[#4ade80]/40 text-[#4ade80]" : "border-[#f59e0b]/40 text-[#f59e0b]"
+                            }`}
+                            title={programme.get(l.id)!.veroeffentlicht != null ? "Programmierte Lektion, veröffentlicht" : "Programmierte Lektion, Entwurf"}
+                          >
+                            {programme.get(l.id)!.kennung}
+                          </span>
+                        )}
+                        {!hatInhalt && !programme.get(l.id)?.veroeffentlicht && <span className="text-[10.5px] text-[#f59e0b] shrink-0">ohne Inhalt</span>}
                         <span className={`${zeichen} ${marken ? "text-[#8b9bb0]" : "text-[#3a4a5f]"}`} title="Videokapitel">
                           <ListVideo size={12} /> {marken}
                         </span>

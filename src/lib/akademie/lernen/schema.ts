@@ -1,0 +1,405 @@
+/**
+ * Das Schema der programmierten Lektionen.
+ *
+ * Eine Lektion ist eine Datei, kein Code: Kopf, Abschnitte und — je nach
+ * Vorlage — die Szenen einer Animation, die Fälle eines Prompt Studios oder
+ * die Stufen einer Werkbank. Dieses Schema ist die einzige Stelle, die
+ * entscheidet, ob eine Datei eine Lektion ist.
+ *
+ * Nur auf dem Server und in Tests verwenden — die Oberfläche bekommt
+ * geprüfte Daten und importiert von hier nur Typen.
+ */
+import { z } from "zod";
+import { de } from "zod/locales";
+
+import { KNOTENARTEN, OPERATOREN } from "./workflow";
+
+export const INHALT_SCHEMA = 1;
+
+const text = (min = 1, max = 4000) => z.string().trim().min(min).max(max);
+
+// ——— Kopf ———
+
+const quelle = z.object({
+  title: text(3, 300),
+  url: z.string().url().optional(),
+  /** Stand, Fundstelle oder Einschränkung. */
+  note: text(1, 300).optional(),
+});
+
+const abschnitt = z.discriminatedUnion("type", [
+  /** Einstieg: das Problem, an dem die Lektion hängt. */
+  z.object({ type: z.literal("intro"), title: text(2, 120), problem: text(10, 600), body: text(10) }),
+  z.object({ type: z.literal("explain"), title: text(2, 120), body: text(10) }),
+  /** Die Bühne: Animation oder Lernumgebung der Vorlage. */
+  z.object({ type: z.literal("stage"), title: text(2, 120), instruction: text(5, 600).optional() }),
+  z.object({ type: z.literal("transfer"), title: text(2, 120), question: text(10, 600), hint: text(5, 600).optional() }),
+]);
+
+const kopf = {
+  id: z.string().regex(/^\d{2}\.\d{2}$/, "Kennung wie 10.04"),
+  moduleId: z.string().regex(/^\d{2}$/),
+  version: z.number().int().min(1),
+  status: z.enum(["draft", "review", "approved"]),
+  locale: z.literal("de-DE"),
+  title: text(3, 160),
+  workingTitle: text(2, 80).optional(),
+  practiceCase: text(2, 160).optional(),
+  minutes: z.number().int().min(1).max(60),
+  learningObjectives: z.array(text(8, 240)).min(1).max(5),
+  sections: z.array(abschnitt).min(2).max(8),
+  /**
+   * Dateien, die zur Lektion gehören. Der Weg ist relativ zu `content/akademie/assets/`;
+   * beim Aufnehmen wird geprüft, dass jede genannte Datei dort liegt.
+   */
+  assets: z
+    .array(z.object({ id: text(1, 60), kind: z.enum(["audio", "video", "image", "vtt"]), path: z.string().regex(/^[A-Za-z0-9][A-Za-z0-9._/-]{2,200}$/, "nur Buchstaben, Ziffern, Punkt, Strich und Schrägstrich") }))
+    .default([]),
+  /** Muss `false` sein: Zur Laufzeit rechnet kein Modell. `true` weist das Schema ab. */
+  runtimeAi: z.literal(false),
+  completionPolicy: z.enum(["self_mark", "end_reached"]),
+  featureFlags: z.array(text(2, 60)).default(["interaktive_lektionen"]),
+  sources: z.array(quelle).max(30),
+  review: z.object({ editorial: z.boolean(), technical: z.boolean(), legal: z.boolean() }),
+  /**
+   * Die vollständige Erklärung in Textform.
+   *
+   * Sie steht da, wenn die Interaktion abgeschaltet ist — und sie ist, was
+   * Suche und Tutor von dieser Lektion kennen.
+   */
+  alternative: text(400, 20000),
+  /** Die Kennung der Lektion, die im Kurs folgt. */
+  next: z.string().regex(/^\d{2}\.\d{2}$/).optional(),
+};
+
+// ——— Animation ———
+
+const sprecher = z.array(z.object({ at: z.number().min(0), text: text(2, 220) })).default([]);
+const szenenkopf = {
+  id: text(1, 40),
+  dauer: z.number().positive().max(120),
+  kapitel: text(2, 60).optional(),
+  sprecher,
+};
+/** Pflichthinweis an allem, was wie eine Modellausgabe aussieht. */
+const schematisch = text(10, 200);
+
+const szene = z.discriminatedUnion("art", [
+  z.object({ ...szenenkopf, art: z.literal("titel"), kennung: text(1, 20).optional(), titel: text(2, 90), untertitel: text(2, 140).optional() }),
+  z.object({ ...szenenkopf, art: z.literal("definition"), begriff: text(2, 60), erklaerung: text(5, 240), beispiel: text(3, 200).optional(), ton: z.enum(["regel", "lernen", "tief", "generativ"]).default("regel") }),
+  z.object({
+    ...szenenkopf,
+    art: z.literal("fallstudie"),
+    ueberschrift: text(2, 90),
+    absender: text(1, 80).optional(),
+    nachricht: text(2, 300),
+    /** Die Stelle, auf die es ankommt — wird unterstrichen. */
+    markierung: text(1, 120).optional(),
+    notizen: z.array(z.object({ at: z.number().min(0), text: text(2, 160) })).max(4).default([]),
+  }),
+  z.object({ ...szenenkopf, art: z.literal("frage"), ueberschrift: text(2, 90), frage: text(5, 240), hinweis: text(3, 200).optional(), haltepunkt: z.boolean().default(false) }),
+  z.object({
+    ...szenenkopf,
+    art: z.literal("zeitstrahl"),
+    ueberschrift: text(2, 90),
+    von: z.number().int(),
+    bis: z.number().int(),
+    epochen: z.array(z.object({ von: z.number().int(), bis: z.number().int(), titel: text(2, 40), ton: z.enum(["regel", "lernen", "tief", "generativ"]) })).max(6),
+    ereignisse: z.array(z.object({ jahr: z.number().int(), titel: text(2, 60), text: text(3, 160), at: z.number().min(0), ton: z.enum(["regel", "lernen", "tief", "generativ"]).optional() })).min(1).max(8),
+    /** Jahre früherer Ereignisse — sie bleiben als kleine Marken stehen. */
+    spuren: z.array(z.number().int()).max(16).default([]),
+  }),
+  z.object({
+    ...szenenkopf,
+    art: z.literal("demo_regel"),
+    ueberschrift: text(2, 90),
+    eingabe: text(2, 200),
+    regeln: z.array(z.object({ wenn: text(1, 40), dann: text(1, 60) })).min(1).max(5),
+    /** Was gilt, wenn keine Regel greift. */
+    sonst: text(1, 60),
+    fazit: text(3, 200),
+  }),
+  z.object({
+    ...szenenkopf,
+    art: z.literal("demo_klassifikator"),
+    ueberschrift: text(2, 90),
+    eingabe: text(2, 200),
+    beispiele: z.array(z.object({ text: text(2, 90), label: text(1, 30) })).min(2).max(6),
+    verteilung: z.array(z.object({ label: text(1, 30), anteil: z.number().min(0).max(1) })).min(2).max(5),
+    fazit: text(3, 200),
+    hinweis: schematisch,
+  }),
+  z.object({ ...szenenkopf, art: z.literal("demo_generator"), ueberschrift: text(2, 90), eingabe: text(2, 200), ausgabe: text(5, 400), fazit: text(3, 200), hinweis: schematisch }),
+  z.object({ ...szenenkopf, art: z.literal("netzwerk"), ueberschrift: text(2, 90), schichten: z.array(z.number().int().min(1).max(8)).min(3).max(7), eingang: text(1, 40), ausgang: text(1, 40), fazit: text(3, 200) }),
+  z.object({
+    ...szenenkopf,
+    art: z.literal("vergleich"),
+    ueberschrift: text(2, 90),
+    spalten: z.array(z.object({ titel: text(2, 50), zeit: text(1, 40).optional(), kern: text(3, 160), urteil: text(2, 120), ton: z.enum(["regel", "lernen", "tief", "generativ"]) })).min(2).max(3),
+  }),
+  z.object({ ...szenenkopf, art: z.literal("prozess"), ueberschrift: text(2, 90), schritte: z.array(z.object({ titel: text(2, 40), text: text(3, 120), ton: z.enum(["regel", "lernen", "tief", "generativ"]) })).min(2).max(4), fazit: text(3, 200) }),
+  z.object({ ...szenenkopf, art: z.literal("zusammenfassung"), ueberschrift: text(2, 90), punkte: z.array(text(3, 160)).min(2).max(5), ausblick: text(3, 160).optional() }),
+]);
+
+const motion = z
+  .object({
+    /** Bilder je Sekunde beim Rendern zu einem Video. */
+    fps: z.number().int().min(12).max(60).default(30),
+    szenen: z.array(szene).min(2).max(40),
+  })
+  .superRefine((m, ctx) => {
+    const ids = new Set<string>();
+    m.szenen.forEach((s, i) => {
+      if (ids.has(s.id)) ctx.addIssue({ code: "custom", path: ["szenen", i, "id"], message: `Die Szene „${s.id}“ gibt es zweimal.` });
+      ids.add(s.id);
+      s.sprecher.forEach((z, j) => {
+        if (z.at >= s.dauer) ctx.addIssue({ code: "custom", path: ["szenen", i, "sprecher", j, "at"], message: "Die Zeile beginnt nach dem Ende der Szene." });
+      });
+      if (s.art === "demo_klassifikator") {
+        const summe = s.verteilung.reduce((a, v) => a + v.anteil, 0);
+        if (Math.abs(summe - 1) > 0.001) ctx.addIssue({ code: "custom", path: ["szenen", i, "verteilung"], message: `Die Anteile ergeben ${summe.toFixed(3)}, nicht 1.` });
+      }
+      if (s.art === "fallstudie" && s.markierung && !s.nachricht.includes(s.markierung)) {
+        ctx.addIssue({ code: "custom", path: ["szenen", i, "markierung"], message: "Die markierte Stelle kommt in der Nachricht nicht vor." });
+      }
+      if (s.art === "zeitstrahl") {
+        if (s.bis <= s.von) ctx.addIssue({ code: "custom", path: ["szenen", i, "bis"], message: "Der Zeitstrahl endet vor seinem Anfang." });
+        s.ereignisse.forEach((e, j) => {
+          if (e.jahr < s.von || e.jahr > s.bis) ctx.addIssue({ code: "custom", path: ["szenen", i, "ereignisse", j, "jahr"], message: `${e.jahr} liegt außerhalb des Zeitstrahls.` });
+        });
+      }
+    });
+  });
+
+// ——— Prompt Studio ———
+
+const herkunft = z.discriminatedUnion("art", [
+  /** Redaktionell geschriebenes Beispiel — keine Ausgabe eines Modells. */
+  z.object({ art: z.literal("synthetisch"), datum: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), hinweis: text(10, 300) }),
+  /**
+   * Tatsächliche Ausgabe eines Modells — einmal bei der Produktion erzeugt, nie im Betrieb.
+   * Dokumentiert mit dem, was man braucht, um sie nachzuvollziehen: Modell, Datum und der Prompt im Wortlaut.
+   */
+  z.object({ art: z.literal("modell"), modell: text(2, 80), datum: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), prompt: text(10, 8000), hinweis: text(3, 300).optional() }),
+]);
+
+const baustein = z.object({
+  key: z.string().regex(/^[a-z_]{2,30}$/),
+  label: text(2, 40),
+  leitfrage: text(5, 160),
+  erklaerung: text(10, 400),
+  regeln: z.array(z.object({ art: z.enum(["zahl", "ausschluss", "frage"]), hinweis: text(10, 300) })).max(3).optional(),
+});
+
+const bausteintexte = z.record(z.string(), z.string().max(1200));
+
+const promptStudio = z
+  .object({
+    bausteine: z.array(baustein).min(3).max(8),
+    kriterien: z.array(z.object({ key: z.string().regex(/^[a-z_]{2,30}$/), label: text(2, 40), frage: text(5, 200) })).min(2).max(6),
+    /** Der Fall, an dem die Bausteine eingeführt werden. */
+    fall: z.object({
+      titel: text(2, 90),
+      lage: text(5, 400),
+      /** Der Auftrag, wie ihn jemand ohne Übung schreibt. */
+      naiv: text(3, 300),
+      texte: bausteintexte,
+      variablen: z.array(z.object({ name: z.string().regex(/^[\p{L}\p{N}_-]{1,30}$/u), label: text(1, 40), wert: z.string().max(200) })).max(8).default([]),
+      /** Was ein Modell raten müsste — und welcher Baustein es klärt. */
+      offeneFragen: z.array(z.object({ id: text(1, 30), text: text(5, 160), geklaertDurch: text(2, 30), geraten: text(3, 200) })).min(3).max(10),
+    }),
+    /** Vorbereitete Vergleiche: je Fall mindestens zwei Fassungen mit Ausgabe. */
+    vergleiche: z
+      .array(
+        z.object({
+          id: text(1, 30),
+          titel: text(2, 90),
+          lage: text(5, 400),
+          fassungen: z
+            .array(
+              z.object({
+                id: text(1, 30),
+                name: text(2, 60),
+                texte: bausteintexte,
+                ausgabe: text(5, 1500),
+                herkunft,
+                /** Je Kriterium ein Hinweis, worauf man beim Vergleichen achten kann. */
+                hinweise: z.record(z.string(), text(5, 400)),
+              })
+            )
+            .min(2)
+            .max(4),
+        })
+      )
+      .min(3)
+      .max(6),
+    eigener: z.object({ anleitung: text(10, 600), grenzen: text(10, 600) }),
+  })
+  .superRefine((p, ctx) => {
+    const keys = new Set(p.bausteine.map((b) => b.key));
+    const kriterien = new Set(p.kriterien.map((k) => k.key));
+    const pruefeTexte = (texte: Record<string, string>, pfad: (string | number)[]) => {
+      for (const k of Object.keys(texte)) {
+        if (!keys.has(k)) ctx.addIssue({ code: "custom", path: [...pfad, k], message: `„${k}“ ist kein Baustein dieser Lektion.` });
+      }
+    };
+    pruefeTexte(p.fall.texte, ["fall", "texte"]);
+    p.fall.offeneFragen.forEach((f, i) => {
+      if (!keys.has(f.geklaertDurch)) ctx.addIssue({ code: "custom", path: ["fall", "offeneFragen", i, "geklaertDurch"], message: `„${f.geklaertDurch}“ ist kein Baustein.` });
+    });
+    p.vergleiche.forEach((v, i) =>
+      v.fassungen.forEach((f, j) => {
+        pruefeTexte(f.texte, ["vergleiche", i, "fassungen", j, "texte"]);
+        for (const k of Object.keys(f.hinweise)) {
+          if (!kriterien.has(k)) ctx.addIssue({ code: "custom", path: ["vergleiche", i, "fassungen", j, "hinweise", k], message: `„${k}“ ist kein Kriterium.` });
+        }
+      })
+    );
+  });
+
+// ——— Workflow-Werkbank ———
+
+const wert = z.union([z.string().max(300), z.number(), z.boolean(), z.null()]);
+
+const knoten = z.object({
+  id: z.string().regex(/^[a-z][a-z0-9_-]{0,23}$/),
+  art: z.enum(KNOTENARTEN),
+  titel: text(1, 80),
+  x: z.number().min(0).max(2000),
+  y: z.number().min(0).max(1400),
+  zuordnungen: z.array(z.object({ ziel: z.string().max(40), quelle: z.string().max(200), fest: z.boolean().optional() })).max(12).optional(),
+  feld: z.string().max(40).optional(),
+  operator: z.enum(OPERATOREN).optional(),
+  wert: z.string().max(80).optional(),
+  aktion: z.string().max(40).optional(),
+  einmalJe: z.string().max(40).optional(),
+  wiederholungen: z.number().int().min(0).max(5).optional(),
+  zielfeld: z.string().max(40).optional(),
+  wer: z.string().max(60).optional(),
+});
+
+const workflow = z.object({
+  schema: z.literal(1),
+  knoten: z.array(knoten).max(40),
+  kanten: z.array(z.object({ id: text(1, 80), von: text(1, 24), ausgang: text(1, 20), nach: text(1, 24) })).max(80),
+});
+
+const workflowLab = z
+  .object({
+    welt: z.object({ firma: text(2, 80), hinweis: text(10, 300) }),
+    felder: z.array(z.object({ key: z.string().regex(/^[a-z_]{2,30}$/), label: text(1, 40), art: z.enum(["text", "zahl"]) })).min(1).max(16),
+    aktionen: z.array(z.object({ key: z.string().regex(/^[a-z_]{2,30}$/), label: text(2, 60), pflicht: z.array(z.string()).max(6), ergebnis: text(3, 240) })).min(1).max(12),
+    testfaelle: z
+      .array(
+        z.object({
+          id: text(1, 20),
+          titel: text(2, 80),
+          beschreibung: text(3, 240).optional(),
+          daten: z.record(z.string(), wert),
+          vorbereitet: z.object({ kategorie: text(1, 40).optional(), sicherheit: z.number().min(0).max(1).optional() }).optional(),
+          freigabe: z.enum(["freigegeben", "abgelehnt"]).optional(),
+          stoerung: z.object({ aktion: text(2, 30), fehlversuche: z.number().int().min(1).max(5) }).optional(),
+        })
+      )
+      .min(1)
+      .max(12),
+    stufen: z
+      .array(
+        z.object({
+          id: text(1, 30),
+          titel: text(2, 80),
+          /** Was diese Stufe zeigt, in zwei, drei Sätzen. */
+          einfuehrung: text(10, 700),
+          auftrag: text(10, 500),
+          /** Welche Knotenarten hier hinzugefügt werden dürfen. */
+          palette: z.array(z.enum(KNOTENARTEN)).max(7),
+          start: workflow,
+          testfaelle: z.array(text(1, 20)).min(1).max(12),
+          /** Woran sich messen lässt, ob der Auftrag erfüllt ist — je Testfall das Ergebnis. */
+          erwartet: z.array(z.object({ testfall: text(1, 20), ergebnis: text(2, 30) })).max(12).default([]),
+          aufloesung: z.object({ text: text(10, 900), workflow }),
+          tipp: text(5, 400).optional(),
+        })
+      )
+      .min(1)
+      .max(8),
+  })
+  .superRefine((l, ctx) => {
+    const faelle = new Set(l.testfaelle.map((t) => t.id));
+    const aktionen = new Set(l.aktionen.map((a) => a.key));
+    const felder = new Set(l.felder.map((f) => f.key));
+    l.aktionen.forEach((a, i) =>
+      a.pflicht.forEach((p) => {
+        if (!felder.has(p)) ctx.addIssue({ code: "custom", path: ["aktionen", i, "pflicht"], message: `Das Pflichtfeld „${p}“ ist kein Feld dieses Szenarios.` });
+      })
+    );
+    l.stufen.forEach((s, i) => {
+      s.testfaelle.forEach((t) => {
+        if (!faelle.has(t)) ctx.addIssue({ code: "custom", path: ["stufen", i, "testfaelle"], message: `Den Testfall „${t}“ gibt es nicht.` });
+      });
+      s.erwartet.forEach((e, j) => {
+        if (!faelle.has(e.testfall)) ctx.addIssue({ code: "custom", path: ["stufen", i, "erwartet", j], message: `Den Testfall „${e.testfall}“ gibt es nicht.` });
+        if (!aktionen.has(e.ergebnis) && !["fehler", "abgefangen", "wartet", "nichts", "schon_erledigt"].includes(e.ergebnis)) {
+          ctx.addIssue({ code: "custom", path: ["stufen", i, "erwartet", j], message: `„${e.ergebnis}“ ist weder eine Aktion noch ein Laufende.` });
+        }
+      });
+    });
+  });
+
+// ——— Die Lektion ———
+
+const lektionRoh = z.discriminatedUnion("template", [
+  z.object({ ...kopf, type: z.literal("animated_video"), template: z.literal("motion"), content: motion }),
+  z.object({ ...kopf, type: z.literal("interactive"), template: z.literal("prompt-studio"), content: promptStudio }),
+  z.object({ ...kopf, type: z.literal("interactive"), template: z.literal("workflow-lab"), content: workflowLab }),
+]);
+
+export const lektionsinhalt = lektionRoh.superRefine((l, ctx) => {
+  if (l.sections.filter((s) => s.type === "stage").length !== 1) {
+    ctx.addIssue({ code: "custom", path: ["sections"], message: "Eine Lektion hat genau eine Bühne (Abschnitt vom Typ „stage“)." });
+  }
+  if (l.moduleId !== l.id.slice(0, 2)) {
+    ctx.addIssue({ code: "custom", path: ["moduleId"], message: "Die Modulnummer passt nicht zur Kennung." });
+  }
+});
+
+export type Lektionsinhalt = z.infer<typeof lektionsinhalt>;
+export type Abschnitt = Lektionsinhalt["sections"][number];
+export type MotionInhalt = z.infer<typeof motion>;
+export type Szene = MotionInhalt["szenen"][number];
+export type PromptStudioInhalt = z.infer<typeof promptStudio>;
+export type WorkflowLabInhalt = z.infer<typeof workflowLab>;
+export type Herkunft = z.infer<typeof herkunft>;
+
+export const VORLAGEN = ["motion", "prompt-studio", "workflow-lab"] as const;
+export type Vorlage = (typeof VORLAGEN)[number];
+
+export const VORLAGENNAME: Record<Vorlage, string> = {
+  motion: "Animiertes Erklärvideo",
+  "prompt-studio": "Interaktive Lernumgebung · Prompt Studio",
+  "workflow-lab": "Interaktive Lernumgebung · Automation Sandbox",
+};
+
+export type Schemafehler = { pfad: string; text: string };
+
+/**
+ * Eine Datei prüfen.
+ *
+ * Gibt die Lektion zurück — oder die Liste dessen, was nicht stimmt, mit der
+ * Stelle. Eine unbekannte Vorlage ist ein Fehler wie jeder andere: Sie wird
+ * abgewiesen, nicht geraten.
+ */
+export function leseLektion(roh: unknown): { ok: true; lektion: Lektionsinhalt } | { ok: false; fehler: Schemafehler[] } {
+  // Die Meldungen liest die Redaktion — also auf Deutsch, und nur für diese Prüfung.
+  const ergebnis = lektionsinhalt.safeParse(roh, { error: de().localeError });
+  if (ergebnis.success) return { ok: true, lektion: ergebnis.data };
+  return {
+    ok: false,
+    fehler: ergebnis.error.issues.slice(0, 40).map((i) => {
+      const pfad = i.path.join(".") || "(Datei)";
+      if (pfad === "template") return { pfad, text: `Unbekannte oder fehlende Vorlage. Es gibt: ${VORLAGEN.join(", ")}.` };
+      if (pfad === "runtimeAi") return { pfad, text: "Muss false sein: Eine Lektion ruft im Betrieb kein KI-Modell auf." };
+      return { pfad, text: i.message };
+    }),
+  };
+}

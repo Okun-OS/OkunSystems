@@ -1,0 +1,697 @@
+{
+  "id": "01.04",
+  "moduleId": "01",
+  "type": "animated_video",
+  "template": "motion",
+  "version": 1,
+  "status": "draft",
+  "locale": "de-DE",
+  "title": "Die Geschichte und Evolution der KI",
+  "workingTitle": "AI Through Time",
+  "practiceCase": "Drei Generationen am selben Satz",
+  "minutes": 6,
+  "learningObjectives": [
+    "Du unterscheidest regelbasierte, lernende und generative KI an einem Beispiel.",
+    "Du erklärst, warum eine Wortregel eine Absage übersieht, die ein Klassifikator erkennt.",
+    "Du ordnest ein, was sich mit dem Transformer von 2017 geändert hat."
+  ],
+  "sections": [
+    {
+      "type": "intro",
+      "title": "Einstieg",
+      "problem": "„Ich komme doch nicht“ enthält das Wort Storno nicht.",
+      "body": "Eine Kundin schreibt vier Wörter. Kein „Storno“, kein „absagen“, kein „kündigen“ — und trotzdem weißt du sofort, was sie meint.\n\nGenau an solchen Sätzen lässt sich zeigen, was Künstliche Intelligenz in siebzig Jahren gelernt hat: erst Regeln befolgen, dann Muster erkennen, schließlich Sprache erzeugen.\n\nDie Animation dauert gut vier Minuten. An einer Stelle hält sie an und fragt dich etwas — nimm dir die Zeit."
+    },
+    {
+      "type": "stage",
+      "title": "Animation",
+      "instruction": "Leertaste startet und hält an, die Pfeiltasten springen fünf Sekunden. Unter der Animation stehen Kapitel und Transkript. Eine Sprecheraufnahme gibt es in dieser Fassung noch nicht — der Sprechertext läuft als Untertitel mit."
+    },
+    {
+      "type": "transfer",
+      "title": "Übertragung",
+      "question": "Wo reicht bei dir eine Regel — und wo brauchst du ein gelerntes Muster oder eine formulierte Antwort?",
+      "hint": "Nimm einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele. Was würdest du genauso machen, und an welcher Stelle brauchst du eine andere Entscheidung?"
+    }
+  ],
+  "assets": [],
+  "runtimeAi": false,
+  "completionPolicy": "self_mark",
+  "featureFlags": [
+    "interaktive_lektionen"
+  ],
+  "sources": [
+    {
+      "title": "Turing, A. M. (1950): Computing Machinery and Intelligence. Mind 59 (236), 433–460."
+    },
+    {
+      "title": "McCarthy, J.; Minsky, M.; Rochester, N.; Shannon, C. (1955): A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence."
+    },
+    {
+      "title": "Weizenbaum, J. (1966): ELIZA — A Computer Program for the Study of Natural Language Communication Between Man and Machine. Communications of the ACM 9 (1), 36–45."
+    },
+    {
+      "title": "Rumelhart, D.; Hinton, G.; Williams, R. (1986): Learning representations by back-propagating errors. Nature 323, 533–536."
+    },
+    {
+      "title": "Sahami, M.; Dumais, S.; Heckerman, D.; Horvitz, E. (1998): A Bayesian Approach to Filtering Junk E-Mail. AAAI Workshop on Learning for Text Categorization."
+    },
+    {
+      "title": "Campbell, M.; Hoane, A. J.; Hsu, F. (2002): Deep Blue. Artificial Intelligence 134 (1–2), 57–83."
+    },
+    {
+      "title": "Krizhevsky, A.; Sutskever, I.; Hinton, G. (2012): ImageNet Classification with Deep Convolutional Neural Networks. Advances in Neural Information Processing Systems 25."
+    },
+    {
+      "title": "Vaswani, A. et al. (2017): Attention Is All You Need.",
+      "url": "https://arxiv.org/abs/1706.03762",
+      "note": "Genannt in der Produktionsmappe 01.04."
+    },
+    {
+      "title": "OpenAI (2022): Introducing ChatGPT.",
+      "note": "Ankündigung vom 30. November 2022."
+    },
+    {
+      "title": "Produktionsmappe 01.04 · Arbeitsfassung 01",
+      "note": "Praxisfall und Musterlösung. Alle Jahreszahlen und bibliografischen Angaben vor Veröffentlichung redaktionell prüfen."
+    }
+  ],
+  "review": {
+    "editorial": false,
+    "technical": false,
+    "legal": false
+  },
+  "alternative": "# Die Geschichte und Evolution der KI\n\nSiebzig Jahre KI-Geschichte lassen sich an einem einzigen Satz erzählen. Bei Talvera Teamevents — einem erfundenen Unternehmen — kommt eine Nachricht an: **„Ich komme doch nicht.“** Das Wort Storno steht nicht darin, auch nicht „absagen“ oder „kündigen“. Du verstehst trotzdem sofort, was gemeint ist. Wie bringt man das einer Maschine bei? Drei Generationen von KI geben drei verschiedene Antworten.\n\n## Generation 1: Regeln\n\n1950 stellt Alan Turing die Frage, ob Maschinen denken können. 1956 bekommt das Feld auf einer Konferenz in Dartmouth seinen Namen: Künstliche Intelligenz. Die frühen Systeme arbeiten mit Regeln, die Menschen aufschreiben. Das Programm ELIZA antwortet 1966 nach festen Textmustern und wirkt dabei verständiger, als es ist. Und noch 1997 gewinnt der Schachcomputer Deep Blue mit enormer Rechenkraft und von Menschen entworfenen Bewertungsregeln.\n\n**Am Satz:** Die Regel lautet „Wenn das Wort Storno vorkommt, ist es eine Absage“. Die Maschine sucht — und findet nichts. Auch mit weiteren Regeln für „absagen“ und „kündigen“ rutscht der Satz durch. **Eine Wortregel übersieht die Absage.** Sprache hat zu viele Wege, dasselbe zu sagen.\n\n## Generation 2: Lernen aus Beispielen\n\nDie zweite Generation dreht die Sache um: Statt Regeln aufzuschreiben, zeigt man der Maschine Beispiele. 1986 wird ein Verfahren bekannt, mit dem neuronale Netze aus ihren Fehlern lernen. Ende der 1990er-Jahre lernen Spamfilter aus tausenden markierten Mails, Werbung zu erkennen. 2012 zeigt ein tiefes neuronales Netz bei der Bilderkennung, wie weit dieser Ansatz trägt.\n\n**Am Satz:** Das Programm bekommt viele Nachrichten, jede mit einem Etikett — Absage, Umbuchung, Zusage. Daraus lernt es Muster, auch für Sätze, die es nie gesehen hat. Für „Ich komme doch nicht“ sagt es: sehr wahrscheinlich eine Absage. **Ein trainierter Klassifikator kann die Absicht erkennen.** Antworten kann er nicht; er wählt nur ein Etikett.\n\n## Generation 3: Sprache erzeugen\n\n2017 erscheint der Transformer, **ein wichtiger Architekturwechsel** für die Verarbeitung von Sprache. Modelle werden seitdem mit riesigen Textmengen vortrainiert und können Sprache nicht nur einordnen, sondern erzeugen. Seit Ende 2022 nutzen Millionen Menschen solche Modelle im Alltag.\n\n**Am Satz:** Ein generatives Modell erkennt die Absage und kann darauf antworten, zum Beispiel mit einer Rückfrage: stornieren oder verschieben? **Ein generatives Modell kann zusätzlich eine Rückfrage schreiben.** Das klingt verständig. Aber das Modell erzeugt, was wahrscheinlich passt — nicht, was sicher stimmt. Die Prüfung bleibt deshalb bei dir.\n\n## Heute: zusammen statt nacheinander\n\nKeine Generation hat die vorige abgelöst. **Diese Verfahren werden heute kombiniert:** Eine Regel filtert das Eindeutige, schnell und vorhersagbar. Ein Klassifikator ordnet ein, worum es geht. Ein generatives Modell formuliert einen Entwurf. Und ein Mensch prüft, bevor etwas hinausgeht.\n\nDie Epochen überlappen. Die Jahreszahlen markieren, wann etwas Neues dazukam — nicht, wann das Alte verschwand.\n\n## Übertragung\n\nNimm einen eigenen Fall und ersetze die Angaben durch erfundene. Wo reicht eine Regel? An welcher Stelle brauchst du ein gelerntes Muster — und wo eine formulierte Antwort?\n\nDie Beispiele in dieser Lektion sind schematisch und erfunden; sie zeigen das Prinzip, keine Messung eines echten Systems.\n",
+  "next": "01.05",
+  "content": {
+    "fps": 30,
+    "szenen": [
+      {
+        "id": "titel",
+        "art": "titel",
+        "dauer": 11,
+        "kapitel": "Einstieg",
+        "kennung": "01.04",
+        "titel": "Die Geschichte und Evolution der KI",
+        "untertitel": "Drei Generationen am selben Satz",
+        "sprecher": [
+          {
+            "at": 0.6,
+            "text": "Siebzig Jahre KI-Geschichte – erzählt an einem einzigen Satz."
+          },
+          {
+            "at": 5.0,
+            "text": "Am Ende weißt du, warum ein Chatbot heute kann, woran Programme lange gescheitert sind."
+          }
+        ]
+      },
+      {
+        "id": "fall",
+        "art": "fallstudie",
+        "dauer": 22,
+        "ueberschrift": "Eine Nachricht im Postfach",
+        "absender": "Kundin · Buchung A31",
+        "nachricht": "Ich komme doch nicht.",
+        "markierung": "komme doch nicht",
+        "notizen": [
+          {
+            "at": 8.6,
+            "text": "Kein „Storno“"
+          },
+          {
+            "at": 10.6,
+            "text": "Kein „absagen“, kein „kündigen“"
+          },
+          {
+            "at": 14.0,
+            "text": "Und trotzdem: eine Absage"
+          }
+        ],
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Bei Talvera Teamevents kommt eine Nachricht an. Vier Wörter."
+          },
+          {
+            "at": 5.0,
+            "text": "„Ich komme doch nicht.“"
+          },
+          {
+            "at": 8.0,
+            "text": "Das Wort Storno steht nicht darin. Auch nicht absagen oder kündigen."
+          },
+          {
+            "at": 13.5,
+            "text": "Du verstehst trotzdem sofort, was gemeint ist. Die Frage ist: Wie bringt man das einer Maschine bei?"
+          }
+        ]
+      },
+      {
+        "id": "denkpause",
+        "art": "frage",
+        "dauer": 10,
+        "ueberschrift": "Denkpause",
+        "haltepunkt": true,
+        "frage": "Woran erkennst du, dass das eine Absage ist?",
+        "hinweis": "Halte kurz an und schreib deine erste Antwort auf.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Halte hier für einen Moment an. Woran erkennst du selbst, dass das eine Absage ist?"
+          },
+          {
+            "at": 7.0,
+            "text": "Schreib es ruhig auf, bevor es weitergeht."
+          }
+        ]
+      },
+      {
+        "id": "zeit-1",
+        "art": "zeitstrahl",
+        "dauer": 26,
+        "kapitel": "Generation 1: Regeln",
+        "ueberschrift": "Die erste Generation schreibt Regeln",
+        "von": 1945,
+        "bis": 2026,
+        "epochen": [
+          {
+            "von": 1950,
+            "bis": 1986,
+            "titel": "Symbolische KI",
+            "ton": "regel"
+          },
+          {
+            "von": 1986,
+            "bis": 2012,
+            "titel": "Maschinelles Lernen",
+            "ton": "lernen"
+          },
+          {
+            "von": 2012,
+            "bis": 2017,
+            "titel": "Deep Learning",
+            "ton": "tief"
+          },
+          {
+            "von": 2017,
+            "bis": 2026,
+            "titel": "Generative KI",
+            "ton": "generativ"
+          }
+        ],
+        "spuren": [],
+        "ereignisse": [
+          {
+            "jahr": 1950,
+            "titel": "Alan Turing",
+            "text": "fragt, ob Maschinen denken können.",
+            "at": 1.5
+          },
+          {
+            "jahr": 1956,
+            "titel": "Dartmouth",
+            "text": "Das Feld bekommt seinen Namen: Künstliche Intelligenz.",
+            "at": 7.8
+          },
+          {
+            "jahr": 1966,
+            "titel": "ELIZA",
+            "text": "Ein Programm antwortet nach festen Textmustern.",
+            "at": 13.4
+          },
+          {
+            "jahr": 1997,
+            "titel": "Deep Blue",
+            "text": "gewinnt im Schach — mit Rechenkraft und entworfenen Regeln.",
+            "at": 19.8,
+            "ton": "regel"
+          }
+        ],
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "1950 stellt Alan Turing die Frage, ob Maschinen denken können."
+          },
+          {
+            "at": 7.5,
+            "text": "1956 bekommt das Feld seinen Namen: Künstliche Intelligenz."
+          },
+          {
+            "at": 13.0,
+            "text": "Die erste Generation arbeitet mit Regeln, die Menschen aufschreiben. ELIZA antwortet 1966 nach festen Textmustern."
+          },
+          {
+            "at": 19.5,
+            "text": "Und noch 1997 gewinnt Deep Blue im Schach mit enormer Rechenkraft und von Menschen entworfenen Bewertungsregeln."
+          }
+        ]
+      },
+      {
+        "id": "regel",
+        "art": "demo_regel",
+        "dauer": 24,
+        "ueberschrift": "Generation 1 am Satz: die Wortregel",
+        "eingabe": "Ich komme doch nicht.",
+        "regeln": [
+          {
+            "wenn": "Storno",
+            "dann": "Absage"
+          },
+          {
+            "wenn": "absagen",
+            "dann": "Absage"
+          },
+          {
+            "wenn": "kündigen",
+            "dann": "Absage"
+          }
+        ],
+        "sonst": "nicht erkannt",
+        "fazit": "Eine Wortregel übersieht die Absage.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "So sieht das am Satz aus. Die Regel lautet: Wenn das Wort Storno vorkommt, ist es eine Absage."
+          },
+          {
+            "at": 7.5,
+            "text": "Die Maschine sucht – und findet nichts."
+          },
+          {
+            "at": 11.5,
+            "text": "Also schreibt jemand weitere Regeln dazu: absagen, kündigen. Unser Satz rutscht trotzdem durch."
+          },
+          {
+            "at": 18.0,
+            "text": "Eine Wortregel übersieht die Absage. Sprache hat zu viele Wege, dasselbe zu sagen."
+          }
+        ]
+      },
+      {
+        "id": "zeit-2",
+        "art": "zeitstrahl",
+        "dauer": 22,
+        "kapitel": "Generation 2: Lernen",
+        "ueberschrift": "Die zweite Generation lernt aus Beispielen",
+        "von": 1945,
+        "bis": 2026,
+        "epochen": [
+          {
+            "von": 1950,
+            "bis": 1986,
+            "titel": "Symbolische KI",
+            "ton": "regel"
+          },
+          {
+            "von": 1986,
+            "bis": 2012,
+            "titel": "Maschinelles Lernen",
+            "ton": "lernen"
+          },
+          {
+            "von": 2012,
+            "bis": 2017,
+            "titel": "Deep Learning",
+            "ton": "tief"
+          },
+          {
+            "von": 2017,
+            "bis": 2026,
+            "titel": "Generative KI",
+            "ton": "generativ"
+          }
+        ],
+        "spuren": [
+          1950,
+          1956,
+          1966,
+          1997
+        ],
+        "ereignisse": [
+          {
+            "jahr": 1986,
+            "titel": "Backpropagation",
+            "text": "Neuronale Netze lernen aus ihren Fehlern.",
+            "at": 1.5
+          },
+          {
+            "jahr": 1998,
+            "titel": "Spamfilter",
+            "text": "Programme lernen an markierten Mails, was Werbung ist.",
+            "at": 8.3
+          },
+          {
+            "jahr": 2012,
+            "titel": "AlexNet",
+            "text": "Ein tiefes Netz erkennt Bilder deutlich besser als alles zuvor.",
+            "at": 14.8
+          }
+        ],
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Die zweite Generation dreht die Sache um. Statt Regeln aufzuschreiben, zeigt man der Maschine Beispiele."
+          },
+          {
+            "at": 8.0,
+            "text": "Ende der Neunziger lernen Spamfilter so, Werbung zu erkennen – aus tausenden markierten Mails."
+          },
+          {
+            "at": 14.5,
+            "text": "2012 zeigt ein tiefes neuronales Netz, wie weit das trägt: Es erkennt Bilder deutlich besser als alles zuvor."
+          }
+        ]
+      },
+      {
+        "id": "klassifikator",
+        "art": "demo_klassifikator",
+        "dauer": 26,
+        "ueberschrift": "Generation 2 am Satz: der Klassifikator",
+        "eingabe": "Ich komme doch nicht.",
+        "beispiele": [
+          {
+            "text": "Wir schaffen es leider nicht.",
+            "label": "Absage"
+          },
+          {
+            "text": "Können wir den Termin verschieben?",
+            "label": "Umbuchung"
+          },
+          {
+            "text": "Passt, wir sind dabei!",
+            "label": "Zusage"
+          },
+          {
+            "text": "Bei uns hat sich etwas geändert, wir sind raus.",
+            "label": "Absage"
+          }
+        ],
+        "verteilung": [
+          {
+            "label": "Absage",
+            "anteil": 0.91
+          },
+          {
+            "label": "Umbuchung",
+            "anteil": 0.06
+          },
+          {
+            "label": "Zusage",
+            "anteil": 0.03
+          }
+        ],
+        "fazit": "Ein trainierter Klassifikator kann die Absicht erkennen.",
+        "hinweis": "Schematische Darstellung mit erfundenen Werten — keine Messung und keine Ausgabe eines echten Modells.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Wir zeigen dem Programm viele Nachrichten, jede mit einem Etikett: Absage, Umbuchung, Zusage."
+          },
+          {
+            "at": 7.5,
+            "text": "Daraus lernt es Muster – auch für Sätze, die es nie gesehen hat."
+          },
+          {
+            "at": 13.0,
+            "text": "Für unseren Satz sagt es: sehr wahrscheinlich eine Absage. Ganz ohne das Wort Storno."
+          },
+          {
+            "at": 19.5,
+            "text": "Ein trainierter Klassifikator kann die Absicht erkennen. Antworten kann er nicht – er wählt nur ein Etikett."
+          }
+        ]
+      },
+      {
+        "id": "zeit-3",
+        "art": "zeitstrahl",
+        "dauer": 20,
+        "kapitel": "Generation 3: Erzeugen",
+        "ueberschrift": "Die dritte Generation erzeugt Sprache",
+        "von": 1945,
+        "bis": 2026,
+        "epochen": [
+          {
+            "von": 1950,
+            "bis": 1986,
+            "titel": "Symbolische KI",
+            "ton": "regel"
+          },
+          {
+            "von": 1986,
+            "bis": 2012,
+            "titel": "Maschinelles Lernen",
+            "ton": "lernen"
+          },
+          {
+            "von": 2012,
+            "bis": 2017,
+            "titel": "Deep Learning",
+            "ton": "tief"
+          },
+          {
+            "von": 2017,
+            "bis": 2026,
+            "titel": "Generative KI",
+            "ton": "generativ"
+          }
+        ],
+        "spuren": [
+          1950,
+          1956,
+          1966,
+          1986,
+          1997,
+          1998,
+          2012
+        ],
+        "ereignisse": [
+          {
+            "jahr": 2017,
+            "titel": "Transformer",
+            "text": "„Attention Is All You Need“: eine neue Architektur für Sprache.",
+            "at": 1.5
+          },
+          {
+            "jahr": 2018,
+            "titel": "Vortrainierte Sprachmodelle",
+            "text": "Modelle lernen aus riesigen Textmengen.",
+            "at": 8.3
+          },
+          {
+            "jahr": 2022,
+            "titel": "ChatGPT",
+            "text": "Generative KI kommt im Alltag an.",
+            "at": 14.3
+          }
+        ],
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "2017 kommt der Transformer: ein wichtiger Architekturwechsel für die Verarbeitung von Sprache."
+          },
+          {
+            "at": 8.0,
+            "text": "Modelle werden mit riesigen Textmengen vortrainiert – und können Sprache nicht nur einordnen, sondern erzeugen."
+          },
+          {
+            "at": 14.0,
+            "text": "Seit Ende 2022 nutzen Millionen Menschen solche Modelle im Alltag."
+          }
+        ]
+      },
+      {
+        "id": "netz",
+        "art": "netzwerk",
+        "dauer": 12,
+        "ueberschrift": "Was ein Sprachmodell tut",
+        "schichten": [
+          4,
+          6,
+          6,
+          6,
+          3
+        ],
+        "eingang": "Wörter bisher",
+        "ausgang": "nächstes Wort",
+        "fazit": "Es sagt Wort für Wort voraus, was als Nächstes passt.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Vereinfacht gesagt: Ein solches Modell sagt Wort für Wort voraus, was als Nächstes passt."
+          },
+          {
+            "at": 7.0,
+            "text": "Wie das genau geht, siehst du in der nächsten Lektion."
+          }
+        ]
+      },
+      {
+        "id": "generator",
+        "art": "demo_generator",
+        "dauer": 24,
+        "ueberschrift": "Generation 3 am Satz: das generative Modell",
+        "eingabe": "Ich komme doch nicht.",
+        "ausgabe": "Schade, dass es nicht klappt. Sollen wir Ihre Buchung stornieren – oder möchten Sie auf einen anderen Termin verschieben?",
+        "fazit": "Ein generatives Modell kann zusätzlich eine Rückfrage schreiben.",
+        "hinweis": "Schematische Darstellung — keine Ausgabe eines echten Modells.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Ein generatives Modell erkennt nicht nur die Absage. Es kann darauf antworten."
+          },
+          {
+            "at": 6.5,
+            "text": "Zum Beispiel mit einer Rückfrage: stornieren oder verschieben?"
+          },
+          {
+            "at": 12.0,
+            "text": "Das klingt verständig. Aber das Modell erzeugt, was wahrscheinlich passt – nicht, was sicher stimmt."
+          },
+          {
+            "at": 18.5,
+            "text": "Deshalb bleibt die Prüfung bei dir. Dazu mehr in Lektion 01.06."
+          }
+        ]
+      },
+      {
+        "id": "vergleich",
+        "art": "vergleich",
+        "dauer": 22,
+        "kapitel": "Auflösung",
+        "ueberschrift": "Drei Generationen am selben Satz",
+        "spalten": [
+          {
+            "titel": "Wortregel",
+            "zeit": "seit den 1950ern",
+            "kern": "Sucht nach festgelegten Wörtern.",
+            "urteil": "Übersieht die Absage.",
+            "ton": "regel"
+          },
+          {
+            "titel": "Klassifikator",
+            "zeit": "seit den 1990ern im Alltag",
+            "kern": "Lernt Muster aus markierten Beispielen.",
+            "urteil": "Erkennt die Absicht.",
+            "ton": "lernen"
+          },
+          {
+            "titel": "Generatives Modell",
+            "zeit": "seit 2017",
+            "kern": "Erzeugt Text, Wort für Wort.",
+            "urteil": "Schreibt zusätzlich eine Rückfrage.",
+            "ton": "generativ"
+          }
+        ],
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Derselbe Satz, drei Generationen. Die Wortregel übersieht die Absage."
+          },
+          {
+            "at": 6.5,
+            "text": "Der trainierte Klassifikator erkennt die Absicht."
+          },
+          {
+            "at": 11.0,
+            "text": "Das generative Modell schreibt zusätzlich eine Rückfrage."
+          },
+          {
+            "at": 16.0,
+            "text": "Keine Generation hat die vorige abgelöst."
+          }
+        ]
+      },
+      {
+        "id": "zusammen",
+        "art": "prozess",
+        "dauer": 20,
+        "ueberschrift": "Heute arbeiten sie zusammen",
+        "schritte": [
+          {
+            "titel": "Regel",
+            "text": "Filtert das Eindeutige: schnell und vorhersagbar.",
+            "ton": "regel"
+          },
+          {
+            "titel": "Klassifikator",
+            "text": "Ordnet ein, worum es geht.",
+            "ton": "lernen"
+          },
+          {
+            "titel": "Generatives Modell",
+            "text": "Formuliert einen Entwurf.",
+            "ton": "generativ"
+          },
+          {
+            "titel": "Mensch",
+            "text": "Prüft und gibt frei.",
+            "ton": "tief"
+          }
+        ],
+        "fazit": "Diese Verfahren werden heute kombiniert.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "In der Praxis werden diese Verfahren heute kombiniert."
+          },
+          {
+            "at": 5.5,
+            "text": "Eine Regel filtert das Eindeutige. Ein Klassifikator ordnet ein. Ein generatives Modell formuliert den Entwurf."
+          },
+          {
+            "at": 13.0,
+            "text": "Und ein Mensch prüft, bevor etwas hinausgeht."
+          }
+        ]
+      },
+      {
+        "id": "fazit",
+        "art": "zusammenfassung",
+        "dauer": 18,
+        "kapitel": "Zusammenfassung",
+        "ueberschrift": "Das nimmst du mit",
+        "punkte": [
+          "Regeln finden nur, was jemand vorher aufgeschrieben hat.",
+          "Gelernte Muster erkennen auch, was anders formuliert ist.",
+          "Generative Modelle erzeugen Antworten — wahrscheinlich passend, nicht garantiert richtig.",
+          "In der Praxis arbeiten alle drei zusammen, mit einem Menschen am Ende."
+        ],
+        "ausblick": "Weiter mit 01.05 · Wie moderne Sprachmodelle funktionieren",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Regeln finden nur, was jemand vorher aufgeschrieben hat. Gelernte Muster erkennen auch, was anders formuliert ist."
+          },
+          {
+            "at": 8.0,
+            "text": "Generative Modelle erzeugen Antworten – wahrscheinlich passend, nicht garantiert richtig."
+          },
+          {
+            "at": 13.5,
+            "text": "Und in der Praxis arbeiten alle drei zusammen."
+          }
+        ]
+      },
+      {
+        "id": "transfer",
+        "art": "frage",
+        "dauer": 14,
+        "kapitel": "Übertragung",
+        "ueberschrift": "Jetzt dein Fall",
+        "haltepunkt": false,
+        "frage": "Wo reicht bei dir eine Regel – und wo brauchst du ein gelerntes Muster oder eine formulierte Antwort?",
+        "hinweis": "Nimm einen eigenen Fall und ersetze die Angaben durch erfundene.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Nimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele."
+          },
+          {
+            "at": 6.5,
+            "text": "Wo reicht eine Regel? Und an welcher Stelle brauchst du ein gelerntes Muster oder eine formulierte Antwort?"
+          }
+        ]
+      }
+    ]
+  }
+}

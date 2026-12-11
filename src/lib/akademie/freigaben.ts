@@ -26,9 +26,13 @@ export const FREIGABEN = [
   { schluessel: "aktivitaets_xp", label: "XP und Stufen anzeigen", gruppe: "Lernen", standard: true },
   { schluessel: "skilltree", label: "Kompetenzbaum", gruppe: "Lernen", standard: true },
   { schluessel: "projekte_privat", label: "Persönliches Portfolio", gruppe: "Lernen", standard: true },
+  // Aus heißt: Diese Lektionen erscheinen in ihrer Textfassung — nichts verschwindet.
+  { schluessel: "interaktive_lektionen", label: "Programmierte Lektionen (Animationen und interaktive Lernumgebungen)", gruppe: "Lernen", standard: true },
   // Bewertetes Lernen
   { schluessel: "bewertete_aufgaben", label: "Punkte und Bestehen bei Übungen", gruppe: "Bewertet", standard: true },
   { schluessel: "projekt_review", label: "Projektbewertung durch Menschen", gruppe: "Bewertet", standard: true },
+  // Bewertungsfunktionen erst nach Freigabe: Ohne diesen Schalter zeigt eine Lernumgebung Folgen und Auflösung, aber kein „erreicht“.
+  { schluessel: "lektion_selbstkontrolle", label: "Lernumgebungen zeigen an, ob ein Übungsziel erreicht ist", gruppe: "Bewertet", standard: false },
   { schluessel: "abschlusspruefung", label: "Abschlussprüfung", gruppe: "Bewertet", standard: true },
   { schluessel: "zertifikat", label: "Leistungszertifikat", gruppe: "Bewertet", standard: true },
   { schluessel: "zertifikat_verifikation", label: "Öffentliche Verifikation", gruppe: "Bewertet", standard: true },
@@ -69,6 +73,7 @@ const BRAUCHT: Partial<Record<Freigabeschluessel, Freigabeschluessel[]>> = {
   geraetecode: ["geraetebindung"],
   projekt_review: ["projekte_privat"],
   team_fortschritt: ["team_sitze"],
+  lektion_selbstkontrolle: ["interaktive_lektionen"],
 };
 
 export function istFreigabe(wert: string): wert is Freigabeschluessel {

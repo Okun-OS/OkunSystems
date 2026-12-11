@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { ArrowDown, ArrowLeft, ArrowUp, Eye, EyeOff, Trash2 } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Eye, EyeOff, Sparkles, Trash2 } from "lucide-react";
 
 import { auth } from "@/auth";
 import { db } from "@/lib/db";
@@ -12,6 +12,8 @@ import {
   leseKapitel,
   leseUntertitel,
 } from "@/lib/akademie/lektion";
+
+import { inhaltsuebersicht } from "@/lib/akademie/lernen/dienst";
 
 import { loescheMaterial, schalteMaterial, speichereZusatz, verschiebeMaterial } from "./actions";
 import { Materialformular } from "./Materialformular";
@@ -48,6 +50,7 @@ export default async function LektionVerwaltung({ params }: { params: Promise<{ 
     }),
   ]);
   if (!lektion) notFound();
+  const programm = (await inhaltsuebersicht([id])).get(id) ?? null;
 
   const kapitel = kapitelAusJson(zusatz?.kapitel);
   const cues = zusatz?.untertitel ? leseUntertitel(zusatz.untertitel) : [];
@@ -77,6 +80,22 @@ export default async function LektionVerwaltung({ params }: { params: Promise<{ 
           </Link>
         </p>
       </div>
+
+      <Link
+        href={`/admin/akademie/lektion/${id}/programm`}
+        className="mb-6 flex items-center gap-4 rounded-xl border border-[#1a2840] bg-[#0c1520] px-6 py-4 transition-colors hover:border-[#00b8ff]/40"
+      >
+        <Sparkles size={18} className="shrink-0 text-[#00b8ff]" />
+        <span className="min-w-0 flex-1">
+          <span className="block text-sm font-semibold text-[#f0f0f0]">Programmierte Lektion</span>
+          <span className="block text-xs text-[#888]">
+            {programm
+              ? `${programm.kennung} · ${programm.veroeffentlicht != null ? `Fassung ${programm.veroeffentlicht} veröffentlicht` : "noch nicht veröffentlicht"}${programm.entwurf ? " · ein Entwurf wartet" : ""}`
+              : "Animation oder interaktive Lernumgebung an dieser Lektion — noch keine aufgenommen."}
+          </span>
+        </span>
+        <ArrowRight size={15} className="shrink-0 text-[#5b6b7f]" />
+      </Link>
 
       <form action={speichereZusatz} className={karte}>
         <input type="hidden" name="lektionId" value={id} />

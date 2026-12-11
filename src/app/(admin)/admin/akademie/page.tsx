@@ -92,9 +92,13 @@ export default async function AkademieVerwaltung() {
             <Link href="/admin/akademie/pruefungen" className="text-[#00b8ff] hover:underline">
               Prüfungen
             </Link>{" "}
-            und{" "}
+            ,{" "}
             <Link href="/admin/akademie/erinnerungen" className="text-[#00b8ff] hover:underline">
               Lernerinnerungen
+            </Link>{" "}
+            und{" "}
+            <Link href="/admin/akademie/lektionsinhalte" className="text-[#00b8ff] hover:underline">
+              programmierte Lektionen
             </Link>
             .
           </p>

@@ -11,8 +11,13 @@
  * Läuft bewusst nicht beim Start der Anwendung mit — Testinhalte kommen nur
  * auf ausdrücklichen Wunsch in eine Datenbank.
  */
+import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
+
 import { PrismaClient } from "../src/generated/prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
+
+import { leseLektion } from "../src/lib/akademie/lernen/schema";
 
 const prisma = new PrismaClient({
   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL }),
@@ -37,7 +42,58 @@ const KAPITEL = [
       { id: "test-ak-lek-2-1", titel: "[TEST] Wo die Zeit bleibt", art: "video", minuten: 11 },
     ],
   },
+  {
+    id: "test-ak-kap-3",
+    titel: "[TEST] Referenzlektionen der Learning Engine",
+    lektionen: [
+      { id: "test-ak-lek-r-0104", titel: "[TEST] 01.04 · Die Geschichte und Evolution der KI", art: "text", minuten: 6 },
+      { id: "test-ak-lek-r-0302", titel: "[TEST] 03.02 · Die Anatomie eines professionellen Prompts", art: "text", minuten: 12 },
+      { id: "test-ak-lek-r-1004", titel: "[TEST] 10.04 · Trigger, Aktionen, Bedingungen und Datenflüsse", art: "text", minuten: 10 },
+    ],
+  },
 ];
+
+/** Welche Lektionsdatei an welcher Testlektion hängt. */
+const REFERENZEN: Record<string, string> = {
+  "test-ak-lek-r-0104": "01.04",
+  "test-ak-lek-r-0302": "03.02",
+  "test-ak-lek-r-1004": "10.04",
+};
+
+/**
+ * Die Referenzlektionen aus dem Repository einspielen.
+ *
+ * In der Testumgebung gelten sie sofort als veröffentlicht — ohne die drei
+ * Prüfungen, die die Verwaltung sonst verlangt, und mit einem Vermerk, der
+ * das sagt. Nur Konten mit dem Testprodukt sehen sie.
+ */
+async function spieleReferenzenEin() {
+  let n = 0;
+  for (const [lektionId, kennung] of Object.entries(REFERENZEN)) {
+    const datei = path.join(process.cwd(), "content", "akademie", "lektionen", `${kennung}.json`);
+    if (!existsSync(datei)) continue;
+    const gelesen = leseLektion(JSON.parse(readFileSync(datei, "utf8")));
+    if (!gelesen.ok) {
+      console.warn(`Lektionsdatei ${kennung} ist nicht gültig:`, gelesen.fehler.slice(0, 3));
+      continue;
+    }
+    await prisma.akademieLektionsinhalt.deleteMany({ where: { lektionId } });
+    await prisma.akademieLektionsinhalt.create({
+      data: {
+        lektionId,
+        kennung,
+        vorlage: gelesen.lektion.template,
+        fassung: 1,
+        zustand: "veroeffentlicht",
+        daten: gelesen.lektion,
+        notiz: "[TEST] Für die Testumgebung ohne redaktionelle, technische und rechtliche Prüfung veröffentlicht.",
+        veroeffentlichtAm: new Date(),
+      },
+    });
+    n++;
+  }
+  console.log(`Referenzlektionen: ${n} eingespielt — ungeprüft, nur im Testprodukt.`);
+}
 
 const VTT = `WEBVTT
 
@@ -855,6 +911,8 @@ async function anlegen() {
       });
     }
   }
+
+  await spieleReferenzenEin();
 
   await prisma.akademieLektionZusatz.upsert({
     where: { lektionId: "test-ak-lek-1-1" },

@@ -1,0 +1,45 @@
+# Laufzeitkosten-Test
+
+Stand: 2026-12-11T17:59:48.036Z · Server: http://localhost:3123 · 3 Lektion(en) · 29 gesperrte KI-Dienste
+
+**Ergebnis: kein Verstoß.** Kein Aufruf eines KI-Dienstes, kein Schlüssel im Browser, die Bühnen laufen ohne Netz.
+
+| Lektion | Anfragen | fremde Hosts | bedient | ohne Netz bedient | Verstöße |
+|---|---|---|---|---|---|
+| [TEST] 01.04 · Die Geschichte und Evolution der KI | 56 | keine | 3 | 3 | keine |
+| [TEST] 03.02 · Die Anatomie eines professionellen Prompts | 69 | keine | 8 | 8 | keine |
+| [TEST] 10.04 · Trigger, Aktionen, Bedingungen und Datenflüsse | 69 | keine | 7 | 7 | keine |
+
+## Gewöhnliche Anfragen der Academy
+
+Was eine Lektion beim Laden und Bedienen an den eigenen Server schickt — nichts davon erreicht einen KI-Dienst.
+
+### [TEST] 01.04 · Die Geschichte und Evolution der KI
+
+- 34 × Seitenwechsel (Vorabladen)
+- 18 × ausgelieferter Code und Schrift
+- 2 × Anmeldung
+- 1 × Seite oder Datei
+- 1 × Serveraktion (Speichern, Fortschritt)
+
+### [TEST] 03.02 · Die Anatomie eines professionellen Prompts
+
+- 46 × Seitenwechsel (Vorabladen)
+- 18 × ausgelieferter Code und Schrift
+- 2 × Anmeldung
+- 1 × Seite oder Datei
+- 1 × Serveraktion (Speichern, Fortschritt)
+
+Ohne Netz versucht (und gescheitert, ohne die Bühne zu stören):
+- 1 × Serveraktion (Speichern, Fortschritt)
+
+### [TEST] 10.04 · Trigger, Aktionen, Bedingungen und Datenflüsse
+
+- 44 × Seitenwechsel (Vorabladen)
+- 19 × ausgelieferter Code und Schrift
+- 2 × Anmeldung
+- 2 × Serveraktion (Speichern, Fortschritt)
+- 1 × Seite oder Datei
+
+Ohne Netz versucht (und gescheitert, ohne die Bühne zu stören):
+- 1 × Serveraktion (Speichern, Fortschritt)

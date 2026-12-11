@@ -3,15 +3,20 @@ import { notFound, redirect } from "next/navigation";
 import { ArrowLeft, ArrowRight, Bot, CheckCircle2, FileText } from "lucide-react";
 
 import { Dokument } from "@/components/akademie/dokument";
+import { Lernraum } from "@/components/akademie/lernen/Lernraum";
 import { Textinhalt } from "@/components/akademie/textinhalt";
 import { db } from "@/lib/db";
+import { istAktiv, istFreigabe } from "@/lib/akademie/freigaben";
 import { ladeUmgebung } from "@/lib/akademie/lektionsdaten";
+import { aktiverInhalt, meinLektionsstand } from "@/lib/akademie/lernen/dienst";
+import { ENGINEVERSION } from "@/lib/akademie/lernen/versionen";
 import { aufgabenZurLektion, eigenerKontext } from "@/lib/akademie/uebung";
 import { wache } from "@/lib/akademie/wache";
 import { wasserzeichen } from "@/lib/akademie/zugang";
-import { darfLektion, istFreigegeben } from "@/lib/akademie/zugriff";
+import { abgeschaltete, darfLektion, istFreigegeben } from "@/lib/akademie/zugriff";
 
 import { schliesseLektionAb } from "./abschluss";
+import { lektionsstandLoeschen, lektionsstandSpeichern, promptUebernehmen } from "./lernen-aktionen";
 import { Lektionsraum } from "./Lektionsraum";
 import { Uebung } from "./Uebung";
 
@@ -75,6 +80,22 @@ export default async function LektionSeite({
 
   const art = lektion.contentType === "pdf" ? "pdf" : lektion.contentType === "text" ? "text" : "video";
 
+  /*
+    Hängt an der Lektion ein programmierter Inhalt — eine Animation oder eine
+    Lernumgebung —, tritt er an die Stelle von Video, PDF oder Text. Aber nur,
+    wenn eine Fassung veröffentlicht ist und alle Schalter stehen, die sie
+    nennt. Sonst zeigt die Lektion, was sie ohnehin hat; ist das nichts, steht
+    dort die ausgeschriebene Erklärung aus der Fassung.
+  */
+  const [inhalt, aus] = await Promise.all([aktiverInhalt(id), abgeschaltete()]);
+  const schalterAn =
+    inhalt !== null &&
+    istAktiv("interaktive_lektionen", aus) &&
+    inhalt.lektion.featureFlags.every((f) => istFreigabe(f) && istAktiv(f, aus));
+  const programm = schalterAn ? inhalt : null;
+  const gespeichert = programm ? await meinLektionsstand(stand.userId, id, programm.lektion.template) : null;
+  const ersatztext = !programm && inhalt && art === "text" && !umgebung.text ? inhalt.lektion.alternative : null;
+
   // Die Seite kennt nur die eigene Adresse des Videos. Was dahinter liegt,
   // gibt es erst nach einer Prüfung bei jedem Abruf — siehe /api/akademie/video.
   const video =
@@ -87,7 +108,7 @@ export default async function LektionSeite({
   const abgeschlossen = fortschritt?.status === "completed";
 
   return (
-    <div className="max-w-[900px]">
+    <div className={programm ? "max-w-[1180px]" : "max-w-[900px]"}>
       <Link
         href="/akademie"
         className="text-[#5b6b7f] hover:text-[#c9d4e4] text-xs flex items-center gap-1 mb-4"
@@ -99,30 +120,53 @@ export default async function LektionSeite({
         {lektion.title}
       </h1>
 
-      {art === "video" && !video && (
+      {programm && (
+        <div className="mt-4">
+          <Lernraum
+            lektion={programm.lektion}
+            fassung={programm.fassung}
+            gespeichert={gespeichert && gespeichert.engineVersion === ENGINEVERSION[programm.lektion.template] ? gespeichert.daten : null}
+            selbstkontrolle={istAktiv("lektion_selbstkontrolle", aus)}
+            merkschluessel={`${stand.userId}:${id}:${programm.fassung}`}
+            vorschau={false}
+            speichere={lektionsstandSpeichern.bind(null, id, programm.lektion.template)}
+            loesche={lektionsstandLoeschen.bind(null, id)}
+            inBibliothek={promptUebernehmen.bind(null, id)}
+            wasserzeichen={mitWasserzeichen ? wasserzeichen(konto.name, konto.email) : null}
+          />
+        </div>
+      )}
+
+      {!programm && art === "video" && !video && (
         <div className="bg-[#0c1520] border border-[#1a2840] rounded-xl p-8 text-center mt-4">
           <FileText size={20} className="text-[#5b6b7f] mx-auto mb-3" />
           <p className="text-[#888] text-sm">Für diese Lektion liegt noch kein Video bereit.</p>
         </div>
       )}
 
-      {art === "pdf" && lektion.r2Key && (
+      {!programm && art === "pdf" && lektion.r2Key && (
         <div className="mt-4">
           <Dokument quelle={`/api/akademie/lektion-datei/${id}`} titel={lektion.title} />
         </div>
       )}
 
-      {art === "text" && umgebung.text && (
+      {ersatztext && (
+        <div className="mt-5 bg-[#0c1520] border border-[#1a2840] rounded-xl p-6 sm:p-8">
+          <Textinhalt text={ersatztext} />
+        </div>
+      )}
+
+      {!programm && art === "text" && umgebung.text && (
         <div className="mt-5 bg-[#0c1520] border border-[#1a2840] rounded-xl p-6 sm:p-8">
           <Textinhalt text={umgebung.text} />
         </div>
       )}
 
-      {(art !== "video" || video) && (
+      {(programm || art !== "video" || video) && (
         <Lektionsraum
           lektionId={id}
           titel={lektion.title}
-          quelle={video}
+          quelle={programm ? null : video}
           wasserzeichen={mitWasserzeichen ? wasserzeichen(konto.name, konto.email) : null}
           startBei={fortschritt?.progressPct ?? 0}
           startSekunde={startSekunde}
@@ -140,7 +184,7 @@ export default async function LektionSeite({
 
       {/* Text und PDF haben kein Ende, das sich messen ließe — der Lernende
           sagt selbst, wann er fertig ist. */}
-      {art !== "video" && (
+      {(programm || art !== "video") && (
         <div className="mt-6">
           {abgeschlossen ? (
             <p className="flex items-center gap-2 text-sm text-[#4ade80]">
@@ -153,7 +197,7 @@ export default async function LektionSeite({
                 type="submit"
                 className="bg-[#00b8ff] text-black font-semibold text-sm rounded-lg px-5 py-2.5 hover:bg-[#33c7ff] transition-colors"
               >
-                Als gelesen abschließen
+                {programm ? "Lektion abschließen" : "Als gelesen abschließen"}
               </button>
             </form>
           )}
