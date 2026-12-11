@@ -74,8 +74,8 @@ function Reihenfolge({ karte, marken, fest, laeuft, schicke }: Teil<Extract<Spie
 
   return (
     <div>
-      <p className="mb-3 text-[11px] text-[#5b6b7f]">
-        Ziehen Sie die Schritte an ihre Stelle — oder nutzen Sie die Pfeile.
+      <p className="mb-3 text-[11px] text-[#7b8da5]">
+        Zieh die Schritte an ihre Stelle — oder nutze die Pfeile.
       </p>
       <ol className="space-y-1.5">
         {folge.map((id, i) => (
@@ -98,7 +98,7 @@ function Reihenfolge({ karte, marken, fest, laeuft, schicke }: Teil<Extract<Spie
               gezogen === id
             )} ${fest ? "" : "cursor-grab active:cursor-grabbing"}`}
           >
-            <span className="w-5 shrink-0 text-center font-mono text-[11px] text-[#5b6b7f]">{i + 1}</span>
+            <span className="w-5 shrink-0 text-center font-mono text-[11px] text-[#7b8da5]">{i + 1}</span>
             {!fest && <GripVertical size={14} className="shrink-0 text-[#3a4b63]" aria-hidden />}
             <span className="min-w-0 flex-1 text-[13px] leading-snug text-[#c9d4e4]">{text(id)}</span>
             <Markenzeichen marke={marken[id]} />
@@ -109,7 +109,7 @@ function Reihenfolge({ karte, marken, fest, laeuft, schicke }: Teil<Extract<Spie
                   onClick={() => versetze(i, i - 1)}
                   disabled={i === 0}
                   aria-label={`„${text(id)}“ eine Stelle nach oben`}
-                  className="rounded p-1.5 text-[#5b6b7f] hover:text-[#c9d4e4] disabled:opacity-30"
+                  className="rounded p-1.5 text-[#7b8da5] hover:text-[#c9d4e4] disabled:opacity-30"
                 >
                   <ArrowUp size={14} />
                 </button>
@@ -118,7 +118,7 @@ function Reihenfolge({ karte, marken, fest, laeuft, schicke }: Teil<Extract<Spie
                   onClick={() => versetze(i, i + 1)}
                   disabled={i === folge.length - 1}
                   aria-label={`„${text(id)}“ eine Stelle nach unten`}
-                  className="rounded p-1.5 text-[#5b6b7f] hover:text-[#c9d4e4] disabled:opacity-30"
+                  className="rounded p-1.5 text-[#7b8da5] hover:text-[#c9d4e4] disabled:opacity-30"
                 >
                   <ArrowDown size={14} />
                 </button>
@@ -159,11 +159,11 @@ function Zuordnung({ karte, marken, fest, laeuft, schicke }: Teil<Extract<Spielk
 
   return (
     <div>
-      <p className="mb-3 text-[11px] text-[#5b6b7f]" aria-live="polite">
+      <p className="mb-3 text-[11px] text-[#7b8da5]" aria-live="polite">
         {gewaehlt !== null
           ? "Jetzt das Fach wählen, in das die Karte gehört."
           : offen.length > 0
-            ? "Wählen Sie eine Karte, dann das Fach. Eine abgelegte Karte lässt sich durch Antippen zurückholen."
+            ? "Wähle eine Karte, dann das Fach. Eine abgelegte Karte lässt sich durch Antippen zurückholen."
             : "Alle Karten liegen. Antippen holt eine zurück."}
       </p>
 
@@ -208,7 +208,7 @@ function Zuordnung({ karte, marken, fest, laeuft, schicke }: Teil<Extract<Spielk
                 {f.beschreibung && <span className="block text-[11.5px] leading-snug text-[#8a9bb0]">{f.beschreibung}</span>}
               </button>
               {drin.length === 0 ? (
-                <p className="rounded-md border border-dashed border-[#1a2840] px-3 py-2.5 text-[11px] text-[#4a5568]">leer</p>
+                <p className="rounded-md border border-dashed border-[#1a2840] px-3 py-2.5 text-[11px] text-[#7b8da5]">leer</p>
               ) : (
                 <ul className="space-y-1.5">
                   {drin.map((k) => (
@@ -267,7 +267,7 @@ function Fehlersuche({ karte, marken, fest, laeuft, schicke }: Teil<Extract<Spie
       {karte.einleitung && (
         <p className="mb-3 whitespace-pre-wrap text-[13px] leading-relaxed text-[#8a9bb0]">{karte.einleitung}</p>
       )}
-      <p className="mb-3 text-[11px] text-[#5b6b7f]" aria-live="polite">
+      <p className="mb-3 text-[11px] text-[#7b8da5]" aria-live="polite">
         {karte.anzahl === 1 ? "Eine Stelle ist zu finden" : `${karte.anzahl} Stellen sind zu finden`} · {markiert.size} markiert
       </p>
       <ul className="space-y-1.5">
@@ -283,7 +283,7 @@ function Fehlersuche({ karte, marken, fest, laeuft, schicke }: Teil<Extract<Spie
                 markiert.has(z.id)
               )}`}
             >
-              <span className="w-5 shrink-0 pt-0.5 text-center font-mono text-[11px] text-[#5b6b7f]">{i + 1}</span>
+              <span className="w-5 shrink-0 pt-0.5 text-center font-mono text-[11px] text-[#7b8da5]">{i + 1}</span>
               <span className="min-w-0 flex-1 whitespace-pre-wrap text-[13px] leading-relaxed text-[#c9d4e4]">{z.text}</span>
               <Markenzeichen marke={marken[z.id]} />
             </button>
@@ -325,7 +325,7 @@ function Kennzahlen({
         const unterschied = wert - k.start;
         return (
           <div key={k.name} className="rounded-lg border border-[#1a2840] bg-[#080c14] px-3 py-2.5">
-            <dt className="text-[10px] uppercase tracking-wider text-[#5b6b7f]">{k.name}</dt>
+            <dt className="text-[10px] uppercase tracking-wider text-[#7b8da5]">{k.name}</dt>
             <dd className="font-mono text-sm text-[#f0f0f0]">
               {zahlText(wert, k.einheit)}
               {unterschied !== 0 && (
@@ -382,7 +382,7 @@ function Entscheidung({
         body: JSON.stringify({ aufgabeId, wahl: neu }),
       });
       if (!antwort.ok) {
-        setHinweis("Die Folge ließ sich nicht abrufen. Versuchen Sie es noch einmal.");
+        setHinweis("Die Folge ließ sich nicht abrufen. Versuch es noch einmal.");
         return;
       }
       const daten = (await antwort.json()) as { folge: string; kennzahlen: number[] };
@@ -403,9 +403,9 @@ function Entscheidung({
         <ol className="space-y-2.5">
           {verlauf.map((v, i) => (
             <li key={i} className="rounded-lg border border-[#1a2840] bg-[#080c14] p-3.5">
-              <p className="mb-1 font-mono text-[10px] uppercase tracking-wider text-[#5b6b7f]">Runde {i + 1}</p>
+              <p className="mb-1 font-mono text-[10px] uppercase tracking-wider text-[#7b8da5]">Runde {i + 1}</p>
               <p className="mb-2 text-[12.5px] leading-relaxed text-[#8a9bb0]">{v.lage}</p>
-              <p className="mb-1 text-[12.5px] text-[#f0f0f0]">Ihre Wahl: {v.gewaehlt}</p>
+              <p className="mb-1 text-[12.5px] text-[#f0f0f0]">Deine Wahl: {v.gewaehlt}</p>
               {v.folge && <p className="text-[12.5px] leading-relaxed text-[#c9d4e4]">{v.folge}</p>}
             </li>
           ))}
@@ -420,7 +420,7 @@ function Entscheidung({
 
       {zeigeFolge && letzteFolge ? (
         <div className="rounded-lg border border-[#00b8ff]/30 bg-[#00b8ff]/[0.04] p-4" aria-live="polite">
-          <p className="mb-1 font-mono text-[10px] uppercase tracking-wider text-[#5b6b7f]">Was daraus folgt</p>
+          <p className="mb-1 font-mono text-[10px] uppercase tracking-wider text-[#7b8da5]">Was daraus folgt</p>
           <p className="mb-3 whitespace-pre-wrap text-[13px] leading-relaxed text-[#c9d4e4]">
             {letzteFolge.folge || "Diese Entscheidung bleibt ohne besondere Folgen."}
           </p>
@@ -443,7 +443,7 @@ function Entscheidung({
         </div>
       ) : (
         <div>
-          <p className="mb-1 font-mono text-[10px] uppercase tracking-wider text-[#5b6b7f]">
+          <p className="mb-1 font-mono text-[10px] uppercase tracking-wider text-[#7b8da5]">
             Runde {runde + 1} von {karte.runden.length}
           </p>
           <p className="mb-3 whitespace-pre-wrap text-[13px] leading-relaxed text-[#c9d4e4]">{karte.runden[runde].lage}</p>
@@ -464,7 +464,7 @@ function Entscheidung({
             ))}
           </ul>
           {wartet && (
-            <p className="mt-2 flex items-center gap-2 text-[11px] text-[#5b6b7f]">
+            <p className="mt-2 flex items-center gap-2 text-[11px] text-[#7b8da5]">
               <Loader2 size={12} className="animate-spin motion-reduce:animate-none" /> Einen Moment …
             </p>
           )}
@@ -492,11 +492,11 @@ function Reparatur({ karte, marken, fest, laeuft, schicke }: Teil<Extract<Spielk
   return (
     <div>
       <div className="mb-4 rounded-lg border border-[#12203a] bg-[#080c14] p-4">
-        <p className="mb-1.5 font-mono text-[10px] uppercase tracking-wider text-[#5b6b7f]">Der Prompt</p>
+        <p className="mb-1.5 font-mono text-[10px] uppercase tracking-wider text-[#7b8da5]">Der Prompt</p>
         <p className="whitespace-pre-wrap font-mono text-[13px] leading-relaxed text-[#c9d4e4]">{karte.prompt}</p>
         {karte.ziel && (
           <p className="mt-3 border-t border-[#12203a] pt-3 text-[12.5px] leading-relaxed text-[#8a9bb0]">
-            <span className="text-[#5b6b7f]">Gedacht war: </span>
+            <span className="text-[#7b8da5]">Gedacht war: </span>
             {karte.ziel}
           </p>
         )}
@@ -505,7 +505,7 @@ function Reparatur({ karte, marken, fest, laeuft, schicke }: Teil<Extract<Spielk
       <fieldset className="mb-5">
         <legend className="mb-2 text-[13px] font-semibold text-[#f0f0f0]">
           1 · Was fehlt ihm?{" "}
-          <span className="font-normal text-[#5b6b7f]">
+          <span className="font-normal text-[#7b8da5]">
             ({karte.anzahl === 1 ? "eine Schwäche trifft zu" : `${karte.anzahl} treffen zu`})
           </span>
         </legend>
@@ -631,7 +631,7 @@ export function Spiel({
       // und Erfahrung in der Leiste, und was erreicht wurde, wird gewürdigt.
       if (laufId || daten.bestanden) router.refresh();
     } catch {
-      setFehler("Keine Verbindung. Ihre Antwort steht noch da.");
+      setFehler("Keine Verbindung. Deine Antwort steht noch da.");
     } finally {
       setLaeuft(false);
     }
@@ -663,7 +663,7 @@ export function Spiel({
       </div>
 
       {laeuft && (
-        <p className="mt-3 flex items-center gap-2 text-xs text-[#5b6b7f]">
+        <p className="mt-3 flex items-center gap-2 text-xs text-[#7b8da5]">
           <Loader2 size={13} className="animate-spin motion-reduce:animate-none" /> Wird ausgewertet …
         </p>
       )}
@@ -693,7 +693,7 @@ export function Spiel({
                   {ergebnis.bestanden ? (
                     <CheckCircle2 size={14} className="text-[#3ddc97]" />
                   ) : (
-                    <span className="text-[11px] text-[#5b6b7f]">bestanden ab {schwelle}</span>
+                    <span className="text-[11px] text-[#7b8da5]">bestanden ab {schwelle}</span>
                   )}
                 </p>
               )}

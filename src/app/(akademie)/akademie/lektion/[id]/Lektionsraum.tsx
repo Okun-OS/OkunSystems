@@ -191,7 +191,7 @@ export function Lektionsraum({
             <button
               onClick={() => setOffen(null)}
               aria-label="Schließen"
-              className="rounded-md p-1 text-[#5b6b7f] hover:text-[#f0f0f0]"
+              className="rounded-md p-1 text-[#7b8da5] hover:text-[#f0f0f0]"
             >
               <X size={15} />
             </button>
@@ -217,7 +217,7 @@ export function Lektionsraum({
               >
                 <Symbol size={13} />
                 {r.label}
-                {r.zahl ? <span className="text-[10.5px] text-[#52687f]">{r.zahl}</span> : null}
+                {r.zahl ? <span className="text-[10.5px] text-[#7b8da5]">{r.zahl}</span> : null}
                 {an && <span className="absolute inset-x-2 -bottom-px h-[2px] rounded-full bg-[#00b8ff]" />}
               </button>
             );
@@ -250,7 +250,7 @@ export function Lektionsraum({
               ))}
               {stellen.length > 0 && (
                 <li className="pt-3">
-                  <p className="mb-2 font-mono text-[9px] uppercase tracking-[0.22em] text-[#4d6078]">
+                  <p className="mb-2 font-mono text-[9px] uppercase tracking-[0.22em] text-[#7b8da5]">
                     Gemerkte Stellen
                   </p>
                   <div className="flex flex-wrap gap-1.5">
@@ -266,7 +266,7 @@ export function Lektionsraum({
                               if (await merkerLoeschen(s.id)) setStellen((b) => b.filter((x) => x.id !== s.id));
                             })
                           }
-                          className="rounded p-0.5 text-[#52687f] hover:text-[#ff6b6b]"
+                          className="rounded p-0.5 text-[#7b8da5] hover:text-[#ff6b6b]"
                         >
                           <X size={11} />
                         </button>
@@ -303,7 +303,7 @@ export function Lektionsraum({
                     prefetch={false}
                     className="flex items-start gap-3 rounded-lg border border-[#16263d] px-3.5 py-3 transition-colors hover:border-[#2a3a52]"
                   >
-                    <span className="mt-0.5 w-[76px] shrink-0 font-mono text-[9px] uppercase tracking-[0.18em] text-[#4d6078]">
+                    <span className="mt-0.5 w-[76px] shrink-0 font-mono text-[9px] uppercase tracking-[0.18em] text-[#7b8da5]">
                       {e.art}
                     </span>
                     <span className="min-w-0 flex-1">
@@ -352,7 +352,7 @@ function Materialzeile({ material, onAnsehen }: { material: MaterialKarte; onAns
       </span>
       <div className="min-w-0 flex-1">
         <p className="truncate text-[13px] text-[#dce9f6]">{material.titel}</p>
-        {unterzeile && <p className="truncate text-[11.5px] text-[#5b6b7f]">{unterzeile}</p>}
+        {unterzeile && <p className="truncate text-[11.5px] text-[#7b8da5]">{unterzeile}</p>}
       </div>
       <div className="flex shrink-0 items-center gap-1">
         {material.hatDatei && istPdf && (
@@ -410,7 +410,7 @@ function Promptkarte({ material }: { material: MaterialKarte }) {
         </button>
       </div>
       {material.beschreibung && (
-        <p className="px-3.5 pt-2.5 text-[11.5px] text-[#5b6b7f]">{material.beschreibung}</p>
+        <p className="px-3.5 pt-2.5 text-[11.5px] text-[#7b8da5]">{material.beschreibung}</p>
       )}
       <pre className="whitespace-pre-wrap px-3.5 py-3 font-mono text-[12px] leading-relaxed text-[#c9d4e4]">
         {material.inhalt}
@@ -440,15 +440,15 @@ function Transkript({
   return (
     <div>
       <label className="mb-4 flex items-center gap-2 rounded-lg border border-[#16263d] bg-[#080c14] px-3 py-2">
-        <Search size={13} className="text-[#52687f]" />
+        <Search size={13} className="text-[#7b8da5]" />
         <input
           value={suche}
           onChange={(e) => setSuche(e.target.value)}
           placeholder="Im Transkript suchen"
-          className="w-full bg-transparent text-[13px] text-[#f0f0f0] placeholder-[#4a5568] outline-none"
+          className="w-full bg-transparent text-[13px] text-[#f0f0f0] placeholder-[#7b8da5] outline-none"
         />
       </label>
-      {sichtbar.length === 0 && <p className="text-[12px] text-[#5b6b7f]">Nichts gefunden.</p>}
+      {sichtbar.length === 0 && <p className="text-[12px] text-[#7b8da5]">Nichts gefunden.</p>}
       <div className="max-h-[420px] space-y-3 overflow-y-auto pr-1">
         {sichtbar.map((a) => {
           const aktuell = !begriff && absaetze[jetzt] === a;
@@ -457,7 +457,7 @@ function Transkript({
               <button
                 onClick={() => onSprung?.(a.t)}
                 disabled={!onSprung}
-                className="mt-0.5 w-11 shrink-0 text-left font-mono text-[11px] text-[#00b8ff] disabled:text-[#52687f]"
+                className="mt-0.5 w-11 shrink-0 text-left font-mono text-[11px] text-[#00b8ff] disabled:text-[#7b8da5]"
               >
                 {formatZeit(a.t)}
               </button>
@@ -513,8 +513,8 @@ function Notizen({
           value={text}
           onChange={(e) => setText(e.target.value)}
           rows={3}
-          placeholder="Was wollen Sie behalten?"
-          className="w-full resize-y rounded-lg border border-[#1a2840] bg-[#080c14] px-3.5 py-2.5 text-[13px] text-[#f0f0f0] placeholder-[#4a5568] focus:border-[#00b8ff] focus:outline-none"
+          placeholder="Was willst du behalten?"
+          className="w-full resize-y rounded-lg border border-[#1a2840] bg-[#080c14] px-3.5 py-2.5 text-[13px] text-[#f0f0f0] placeholder-[#7b8da5] focus:border-[#00b8ff] focus:outline-none"
         />
         <div className="mt-2 flex items-center justify-between gap-3">
           {zeit ? (
@@ -541,7 +541,7 @@ function Notizen({
       </form>
 
       {notizen.length === 0 ? (
-        <p className="text-[12px] text-[#5b6b7f]">Noch keine Notiz zu dieser Lektion.</p>
+        <p className="text-[12px] text-[#7b8da5]">Noch keine Notiz zu dieser Lektion.</p>
       ) : (
         <ul className="space-y-2">
           {notizen.map((n) => (
@@ -555,7 +555,7 @@ function Notizen({
                     {formatZeit(n.sekunde)}
                   </button>
                 ) : (
-                  <span className="text-[10.5px] text-[#52687f]">ohne Stelle</span>
+                  <span className="text-[10.5px] text-[#7b8da5]">ohne Stelle</span>
                 )}
                 <span className="flex items-center gap-1">
                   <button
@@ -564,7 +564,7 @@ function Notizen({
                       setBearbeitet(n.id);
                       setEntwurf(n.text);
                     }}
-                    className="rounded p-1 text-[#52687f] hover:text-[#c9d4e4]"
+                    className="rounded p-1 text-[#7b8da5] hover:text-[#c9d4e4]"
                   >
                     <Pencil size={12} />
                   </button>
@@ -575,7 +575,7 @@ function Notizen({
                         if (await notizLoeschen(n.id)) setNotizen((b) => b.filter((x) => x.id !== n.id));
                       })
                     }
-                    className="rounded p-1 text-[#52687f] hover:text-[#ff6b6b]"
+                    className="rounded p-1 text-[#7b8da5] hover:text-[#ff6b6b]"
                   >
                     <Trash2 size={12} />
                   </button>

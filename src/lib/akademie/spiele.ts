@@ -444,7 +444,7 @@ function werteReihenfolge(d: Daten, antwort: Record<string, unknown>, schluessel
   const ids = texte(antwort.folge);
   const plaetze = ids.map((id) => Number(id));
   if (plaetze.length !== n || new Set(plaetze).size !== n || plaetze.some((p) => !Number.isInteger(p) || p < 0 || p >= n)) {
-    return { fehler: "Bitte ordnen Sie alle Schritte." };
+    return { fehler: "Bitte ordne alle Schritte." };
   }
   // Wo jeder Schritt hingehört, in der Reihenfolge, in der er gelegt wurde.
   const gelegt = plaetze.map((p) => mischung[p]);
@@ -469,7 +469,7 @@ function werteReihenfolge(d: Daten, antwort: Record<string, unknown>, schluessel
       punkte,
       staerken: [alles ? "Die Reihenfolge stimmt." : `${stimmig.size} von ${n} Schritten stehen in der richtigen Abfolge.`],
       luecken,
-      naechsterSchritt: alles ? "" : "Fragen Sie sich bei jedem Schritt: Was muss vorliegen, bevor er beginnen kann?",
+      naechsterSchritt: alles ? "" : "Frag dich bei jedem Schritt: Was muss vorliegen, bevor er beginnen kann?",
     },
   };
 }
@@ -487,7 +487,7 @@ function werteZuordnung(d: Daten, antwort: Record<string, unknown>, schluessel: 
   for (let platz = 0; platz < karten.length; platz++) {
     const fach = Number(zuordnung[String(platz)]);
     if (!Number.isInteger(fach) || fach < 0 || fach >= faecher.length || zuordnung[String(platz)] === "") {
-      return { fehler: "Bitte ordnen Sie alle Karten zu." };
+      return { fehler: "Bitte ordne alle Karten zu." };
     }
     const karte = karten[mischung[platz]];
     abgelegt[mischung[platz]] = fach;
@@ -506,7 +506,7 @@ function werteZuordnung(d: Daten, antwort: Record<string, unknown>, schluessel: 
       staerken: [richtige === karten.length ? "Alles liegt im richtigen Fach." : `${richtige} von ${karten.length} Karten liegen richtig.`],
       luecken,
       naechsterSchritt:
-        richtige === karten.length ? "" : "Lesen Sie die Beschreibung der Fächer noch einmal: Wer entscheidet, wer führt aus, wer prüft?",
+        richtige === karten.length ? "" : "Lies die Beschreibung der Fächer noch einmal: Wer entscheidet, wer führt aus, wer prüft?",
     },
   };
 }
@@ -520,7 +520,7 @@ export function trefferquote(treffer: number, fehlalarme: number, zuFinden: numb
 function werteFehlersuche(d: Daten, antwort: Record<string, unknown>): Spielurteil | { fehler: string } {
   const z = zeilen(d, "zeilen");
   const markiert = new Set(texte(antwort.markiert).map(Number).filter((i) => Number.isInteger(i) && i >= 0 && i < z.length));
-  if (markiert.size === 0) return { fehler: "Markieren Sie mindestens eine Stelle." };
+  if (markiert.size === 0) return { fehler: "Markiere mindestens eine Stelle." };
 
   const zuFinden = z.filter((x) => jaNein(x, "fehler")).length;
   const marken: Spielurteil["marken"] = {};
@@ -543,7 +543,7 @@ function werteFehlersuche(d: Daten, antwort: Record<string, unknown>): Spielurte
     }
   }
   const uebersehen = zuFinden - treffer;
-  if (uebersehen > 0) luecken.push(uebersehen === 1 ? "Eine Stelle haben Sie übersehen." : `${uebersehen} Stellen haben Sie übersehen.`);
+  if (uebersehen > 0) luecken.push(uebersehen === 1 ? "Eine Stelle hast du übersehen." : `${uebersehen} Stellen hast du übersehen.`);
   const punkte = trefferquote(treffer, fehlalarme, zuFinden);
   return {
     punkte,
@@ -555,9 +555,9 @@ function werteFehlersuche(d: Daten, antwort: Record<string, unknown>): Spielurte
       luecken,
       naechsterSchritt:
         uebersehen > 0
-          ? "Lesen Sie die übrigen Abschnitte noch einmal — mit der Frage, was dabei das Haus verlässt oder ungeprüft bleibt."
+          ? "Lies die übrigen Abschnitte noch einmal — mit der Frage, was dabei das Haus verlässt oder ungeprüft bleibt."
           : fehlalarme > 0
-            ? "Nicht alles, was ungewohnt aussieht, ist ein Problem. Fragen Sie sich, was konkret schiefgehen könnte."
+            ? "Nicht alles, was ungewohnt aussieht, ist ein Problem. Frag dich, was konkret schiefgehen könnte."
             : "",
     },
   };
@@ -604,9 +604,9 @@ export function geheWeg(d: Daten, wahl: readonly string[], schluessel: string): 
 function werteEntscheidung(d: Daten, antwort: Record<string, unknown>, schluessel: string): Spielurteil | { fehler: string } {
   const runden = zeilen(d, "runden");
   const wahl = texte(antwort.wahl);
-  if (wahl.length !== runden.length) return { fehler: "Bitte entscheiden Sie jede Runde." };
+  if (wahl.length !== runden.length) return { fehler: "Bitte entscheide jede Runde." };
   const weg = geheWeg(d, wahl, schluessel);
-  if (!weg) return { fehler: "Bitte entscheiden Sie jede Runde." };
+  if (!weg) return { fehler: "Bitte entscheide jede Runde." };
 
   const punkte = klemme(weg.punkte.reduce((s, p) => s + p, 0) / runden.length);
   const marken: Spielurteil["marken"] = {};
@@ -627,7 +627,7 @@ function werteEntscheidung(d: Daten, antwort: Record<string, unknown>, schluesse
       punkte,
       staerken,
       luecken,
-      naechsterSchritt: luecken.length > 0 ? "Lesen Sie die Folgen noch einmal — und spielen Sie die Runde mit der anderen Möglichkeit durch." : "",
+      naechsterSchritt: luecken.length > 0 ? "Lies die Folgen noch einmal — und spiel die Runde mit der anderen Möglichkeit durch." : "",
     },
   };
 }
@@ -640,9 +640,9 @@ function werteReparatur(d: Daten, antwort: Record<string, unknown>, schluessel: 
 
   const angekreuzt = [...new Set(texte(antwort.maengel).map(Number))].filter((p) => Number.isInteger(p) && p >= 0 && p < maengel.length);
   const fassungPlatz = typeof antwort.fassung === "string" && antwort.fassung !== "" ? Number(antwort.fassung) : NaN;
-  if (angekreuzt.length === 0) return { fehler: "Kreuzen Sie an, was dem Prompt fehlt." };
+  if (angekreuzt.length === 0) return { fehler: "Kreuze an, was dem Prompt fehlt." };
   if (!Number.isInteger(fassungPlatz) || fassungPlatz < 0 || fassungPlatz >= fassungen.length) {
-    return { fehler: "Wählen Sie die Fassung, die Sie für die beste halten." };
+    return { fehler: "Wähle die Fassung, die du für die beste hältst." };
   }
 
   const zuFinden = maengel.filter((m) => jaNein(m, "zutrifft")).length;
@@ -665,7 +665,7 @@ function werteReparatur(d: Daten, antwort: Record<string, unknown>, schluessel: 
     }
   }
   const uebersehen = zuFinden - treffer;
-  if (uebersehen > 0) luecken.push(uebersehen === 1 ? "Eine Schwäche haben Sie übersehen." : `${uebersehen} Schwächen haben Sie übersehen.`);
+  if (uebersehen > 0) luecken.push(uebersehen === 1 ? "Eine Schwäche hast du übersehen." : `${uebersehen} Schwächen hast du übersehen.`);
 
   const gewaehlt = fassungen[fMischung[fassungPlatz]];
   const fassungPunkte = klemme(zahl(gewaehlt, "punkte"));
@@ -687,7 +687,7 @@ function werteReparatur(d: Daten, antwort: Record<string, unknown>, schluessel: 
       staerken,
       luecken,
       naechsterSchritt:
-        punkte >= 100 ? "" : "Halten Sie die Fassungen gegen das Ziel: Welche sagt, für wen, in welcher Form und mit welchen Grenzen?",
+        punkte >= 100 ? "" : "Halte die Fassungen gegen das Ziel: Welche sagt, für wen, in welcher Form und mit welchen Grenzen?",
     },
   };
 }

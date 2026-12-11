@@ -91,11 +91,11 @@ export function Uebung({
   async function schicken(e: React.FormEvent) {
     e.preventDefault();
     if (istEngpass && wahl === null) {
-      setFehler("Wählen Sie zuerst einen Schritt.");
+      setFehler("Wähle zuerst einen Schritt.");
       return;
     }
     if (text.trim().length < 10) {
-      setFehler("Schreiben Sie ein paar Sätze mehr.");
+      setFehler("Schreib ein paar Sätze mehr.");
       return;
     }
     setFehler(null);
@@ -135,7 +135,7 @@ export function Uebung({
       // die Zahl muss stimmen, sobald eine beantwortet ist.
       if (laufId || daten.bestanden) router.refresh();
     } catch {
-      setFehler("Keine Verbindung. Ihr Text steht noch da.");
+      setFehler("Keine Verbindung. Dein Text steht noch da.");
     } finally {
       setLaeuft(false);
     }
@@ -148,7 +148,7 @@ export function Uebung({
           <Target size={16} className="text-[#00b8ff] shrink-0" />
           <h3 className="text-[#f0f0f0] font-semibold text-sm truncate">{titel}</h3>
         </div>
-        <span className="text-[11px] text-[#5b6b7f] shrink-0">
+        <span className="text-[11px] text-[#7b8da5] shrink-0">
           {spiel && <span className="mr-2 text-[#8a9bb0]">{spiel.name}</span>}
           {geschafft ? "geschafft" : xp !== null ? `${xp} XP ab ${schwelle} Punkten` : ""}
         </span>
@@ -161,12 +161,12 @@ export function Uebung({
 
       {laeufe.map((l, i) => (
         <div key={i} className="mb-5 border-l-2 border-[#1a2840] pl-4">
-          <p className="text-[11px] uppercase tracking-wide text-[#5b6b7f] mb-2">
-            {l.runde === 1 ? "Ihr erster Auftrag" : "Ihr überarbeiteter Auftrag"}
+          <p className="text-[11px] uppercase tracking-wide text-[#7b8da5] mb-2">
+            {l.runde === 1 ? "Dein erster Auftrag" : "Dein überarbeiteter Auftrag"}
           </p>
           <p className="text-[12.5px] text-[#8b9bb0] whitespace-pre-wrap mb-3">{l.eingabe}</p>
 
-          <p className="text-[11px] uppercase tracking-wide text-[#5b6b7f] mb-2 flex items-center gap-1.5">
+          <p className="text-[11px] uppercase tracking-wide text-[#7b8da5] mb-2 flex items-center gap-1.5">
             <Sparkles size={11} /> {istEngpass ? "Der Ablauf in Zahlen" : "Was dabei herauskam"}
           </p>
           <div className="bg-[#080c14] border border-[#12203a] rounded-lg p-4 mb-3">
@@ -222,13 +222,13 @@ export function Uebung({
       ) : geschafft ? (
         <div className="flex items-center gap-2 text-[#4ade80] text-sm">
           <CheckCircle2 size={15} />
-          <span>Geschafft. Sie können die Übung jederzeit wiederholen.</span>
+          <span>Geschafft. Du kannst die Übung jederzeit wiederholen.</span>
         </div>
       ) : (
         <form onSubmit={schicken}>
           {zweiteRunde && (
             <p className="text-[12px] text-[#00b8ff] mb-2">
-              Jetzt noch einmal — mit dem, was Ihnen aufgefallen ist.
+              Jetzt noch einmal — mit dem, was dir aufgefallen ist.
             </p>
           )}
 
@@ -253,7 +253,7 @@ export function Uebung({
                       className="accent-[#00b8ff]"
                     />
                     <span className="text-[12.5px] text-[#c9d4e4] flex-1 min-w-0">{s.name}</span>
-                    <span className="text-[11px] text-[#5b6b7f] shrink-0">
+                    <span className="text-[11px] text-[#7b8da5] shrink-0">
                       {s.minuten} min × {s.jeMonat} = {stunden} h
                       {!s.vonHand && " · läuft automatisch"}
                     </span>
@@ -265,8 +265,8 @@ export function Uebung({
 
           {eigenerKontext && eigenerKontext.length > 0 && (
             <div className="mb-3 rounded-lg border border-[#12203a] bg-[#080c14] px-3 py-2.5">
-              <p className="text-[10px] uppercase tracking-wide text-[#5b6b7f] mb-1.5">
-                Aus Ihrem Blueprint — falls es hilft
+              <p className="text-[10px] uppercase tracking-wide text-[#7b8da5] mb-1.5">
+                Aus deinem Blueprint — falls es hilft
               </p>
               <ul className="space-y-0.5">
                 {eigenerKontext.map((k, i) => (
@@ -283,16 +283,16 @@ export function Uebung({
             rows={5}
             placeholder={
               istEngpass
-                ? "Warum dieser Schritt zuerst? Rechnen Sie mit den Zahlen."
+                ? "Warum dieser Schritt zuerst? Rechne mit den Zahlen."
                 : zweiteRunde
-                  ? "Ihr überarbeiteter Auftrag…"
+                  ? "Dein überarbeiteter Auftrag…"
                   : art === "eigener_betrieb"
-                    ? "Ihr Fall und Ihr Auftrag — mit Zahlen, Programmen und Beteiligten…"
-                    : "Schreiben Sie den Auftrag…"
+                    ? "Dein Fall und dein Auftrag — mit Zahlen, Programmen und Beteiligten…"
+                    : "Schreib den Auftrag…"
             }
             disabled={laeuft}
             className="w-full bg-[#080c14] border border-[#1a2840] rounded-lg px-4 py-3 text-sm
-              text-[#f0f0f0] placeholder-[#4a5568] focus:border-[#00b8ff] focus:outline-none
+              text-[#f0f0f0] placeholder-[#7b8da5] focus:border-[#00b8ff] focus:outline-none
               disabled:opacity-60 resize-y"
           />
           {fehler && <p className="text-[#ff6b6b] text-xs mt-2">{fehler}</p>}

@@ -222,7 +222,7 @@ export function Spieler({
       }
     }
     if (!eigene || anlaeufe.current >= 3) {
-      setZustand({ art: "fehler", text: "Das Video ließ sich nicht laden. Bitte laden Sie die Seite neu." });
+      setZustand({ art: "fehler", text: "Das Video ließ sich nicht laden. Bitte lade die Seite neu." });
       return;
     }
     anlaeufe.current += 1;
@@ -327,7 +327,7 @@ export function Spieler({
             Auf einem anderen Gerät läuft gerade eine Wiedergabe
           </p>
           <p className="text-[#888] text-xs leading-relaxed">
-            Ihr Zugang spielt auf einem Gerät gleichzeitig. Beenden Sie die andere Wiedergabe —
+            Dein Zugang spielt auf einem Gerät gleichzeitig. Beende die andere Wiedergabe —
             der Platz wird spätestens anderthalb Minuten danach frei.
           </p>
           <button

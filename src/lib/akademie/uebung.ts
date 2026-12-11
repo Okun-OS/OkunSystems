@@ -302,12 +302,12 @@ export async function reicheEin({
   const text = eingabe.trim();
   if (!spiel) {
     if (text.length < 10) {
-      return { art: "fehler", text: "Schreiben Sie ein paar Sätze mehr." };
+      return { art: "fehler", text: "Schreib ein paar Sätze mehr." };
     }
     // Eine Obergrenze, damit niemand aus Versehen ein Buch durch das Modell
     // schickt.
     if (text.length > 6000) {
-      return { art: "fehler", text: "Das ist zu lang — fassen Sie sich kürzer." };
+      return { art: "fehler", text: "Das ist zu lang — fass dich kürzer." };
     }
   }
 
@@ -402,7 +402,7 @@ export async function reicheEin({
       const konfig = leseEngpass(aufgabe.konfig);
       if (!konfig) return { art: "fehler", text: "Diese Übung ist nicht vollständig eingerichtet." };
       if (typeof wahl !== "number" || wahl < 0 || wahl >= konfig.schritte.length) {
-        return { art: "fehler", text: "Bitte wählen Sie zuerst einen Schritt." };
+        return { art: "fehler", text: "Bitte wähle zuerst einen Schritt." };
       }
 
       // Die Wahl zählt die Software aus; das Modell liest nur die Begründung.
@@ -497,7 +497,7 @@ export async function reicheEin({
     console.error("[akademie] Übung fehlgeschlagen:", fehler);
     return {
       art: "fehler",
-      text: "Die Auswertung hat nicht geklappt. Versuchen Sie es gleich noch einmal — Ihr Text ist nicht verloren.",
+      text: "Die Auswertung hat nicht geklappt. Versuch es gleich noch einmal — dein Text ist nicht verloren.",
     };
   }
 }
