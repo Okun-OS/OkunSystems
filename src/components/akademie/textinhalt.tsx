@@ -61,7 +61,7 @@ export function Textinhalt({ text }: { text: string }) {
           return (
             <Liste
               key={i}
-              className={`my-4 space-y-1.5 pl-5 ${b.geordnet ? "list-decimal" : "list-disc"} marker:text-[#52687f]`}
+              className={`my-4 space-y-1.5 pl-5 ${b.geordnet ? "list-decimal" : "list-disc"} marker:text-[#7b8da5]`}
             >
               {b.punkte.map((p, k) => (
                 <li key={k}><Zeile stuecke={p} /></li>

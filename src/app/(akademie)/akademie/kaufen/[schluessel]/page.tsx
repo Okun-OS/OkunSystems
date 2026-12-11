@@ -72,7 +72,7 @@ export default async function KaufSeite({
                 >
                   <Check size={14} className="text-[#00b8ff] shrink-0" />
                   <span className="text-sm text-[#c9d4e4] flex-1 min-w-0 truncate">{k.title}</span>
-                  <span className="text-[11px] text-[#5b6b7f] shrink-0">
+                  <span className="text-[11px] text-[#7b8da5] shrink-0">
                     {k._count.lessons} Lektionen
                   </span>
                 </div>
@@ -84,7 +84,7 @@ export default async function KaufSeite({
 
       <aside className="bg-[#0c1520] border border-[#1a2840] rounded-xl p-6 md:sticky md:top-24">
         <p className="text-3xl font-bold text-[#f0f0f0]">{formatCents(produkt.preisCents)}</p>
-        <p className="text-[11px] text-[#5b6b7f] mt-1 mb-6">
+        <p className="text-[11px] text-[#7b8da5] mt-1 mb-6">
           Einmalzahlung inkl. MwSt. · dauerhafter Zugang
           {produkt.updatesMonate
             ? ` · Updates ${produkt.updatesMonate} Monate`
@@ -115,14 +115,14 @@ export default async function KaufSeite({
         <div className="mt-6 pt-5 border-t border-[#12203a] space-y-2.5">
           {lektionen > 0 && (
             <p className="text-[11px] text-[#8b9bb0] flex items-center gap-2">
-              <Clock size={12} className="text-[#5b6b7f]" /> {lektionen} Lektionen
+              <Clock size={12} className="text-[#7b8da5]" /> {lektionen} Lektionen
             </p>
           )}
           <p className="text-[11px] text-[#8b9bb0] flex items-center gap-2">
-            <Monitor size={12} className="text-[#5b6b7f]" /> Bis zu {SLOTS} eigene Geräte
+            <Monitor size={12} className="text-[#7b8da5]" /> Bis zu {SLOTS} eigene Geräte
           </p>
           <p className="text-[11px] text-[#8b9bb0] flex items-center gap-2">
-            <ShieldCheck size={12} className="text-[#5b6b7f]" /> Persönlicher Zugang
+            <ShieldCheck size={12} className="text-[#7b8da5]" /> Persönlicher Zugang
           </p>
         </div>
       </aside>

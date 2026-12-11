@@ -297,7 +297,7 @@ export function Werkbank({
       {/* ——— Worum es in dieser Stufe geht ——— */}
       <div key={stufe.id} className="ak-auf mb-5 grid gap-3 lg:grid-cols-[1.15fr_1fr]">
         <div className="rounded-xl border border-[#1a2840] bg-[#0c1520] p-5">
-          <p className="mb-1.5 font-mono text-[9px] uppercase tracking-[0.22em] text-[#5b6b7f]">
+          <p className="mb-1.5 font-mono text-[9px] uppercase tracking-[0.22em] text-[#7b8da5]">
             Stufe {stufenindex + 1} von {inhalt.stufen.length}
           </p>
           <h3 className="mb-2 text-[17px] font-semibold text-[#f0f0f0]">{stufe.titel}</h3>
@@ -395,7 +395,7 @@ export function Werkbank({
 
       {/* ——— Laufen lassen: über der Fläche, damit man sieht, was passiert ——— */}
       <div className="mb-2.5 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border border-[#1a2840] bg-[#0c1520] px-3.5 py-2.5">
-        <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#5b6b7f]" id="wb-testfall">
+        <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#7b8da5]" id="wb-testfall">
           Testfall
         </span>
         <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-labelledby="wb-testfall">
@@ -472,7 +472,7 @@ export function Werkbank({
         />
       </div>
 
-      <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-[#5b6b7f]">
+      <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-[#7b8da5]">
         {fehler.length === 0 ? (
           <span className="inline-flex items-center gap-1 text-[#3ddc97]/80">
             <Check size={11} /> Der Ablauf ist lauffähig
@@ -562,7 +562,7 @@ export function Werkbank({
           <div className={`overflow-x-auto ${matrixFrisch ? "" : "opacity-50"}`}>
             <table className="w-full min-w-[460px] text-left text-[12.5px]">
               <thead>
-                <tr className="border-b border-[#12203a] font-mono text-[9px] uppercase tracking-[0.18em] text-[#5b6b7f]">
+                <tr className="border-b border-[#12203a] font-mono text-[9px] uppercase tracking-[0.18em] text-[#7b8da5]">
                   <th className="py-1.5 pr-3 font-normal">Testfall</th>
                   <th className="py-1.5 pr-3 font-normal">Ergebnis</th>
                   <th className="py-1.5 pr-3 font-normal">Weg</th>
@@ -607,7 +607,7 @@ export function Werkbank({
                               <span className="text-[#f5a524]">erwartet: {aktionsname(ab.erwartet)}</span>
                             )
                           ) : (
-                            <span className="text-[#5b6b7f]">—</span>
+                            <span className="text-[#7b8da5]">—</span>
                           )}
                         </td>
                       )}
@@ -617,7 +617,7 @@ export function Werkbank({
               </tbody>
             </table>
             {!matrixFrisch && <p className="mt-2 text-[11.5px] text-[#8a9bb0]">Der Ablauf hat sich seitdem geändert — „Neu prüfen“ zeigt den aktuellen Stand.</p>}
-            {matrixFrisch && <p className="mt-2 text-[11px] text-[#5b6b7f]">Ein Klick auf einen Testfall zeigt seinen Weg auf der Fläche und im Protokoll.</p>}
+            {matrixFrisch && <p className="mt-2 text-[11px] text-[#7b8da5]">Ein Klick auf einen Testfall zeigt seinen Weg auf der Fläche und im Protokoll.</p>}
           </div>
         ) : (
           <p className="text-[12.5px] leading-relaxed text-[#8a9bb0]">

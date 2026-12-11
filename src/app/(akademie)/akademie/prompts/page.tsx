@@ -47,10 +47,10 @@ export default async function PromptSeite({
 
       <nav className="mb-6 flex gap-6 border-b border-[#12203a]" aria-label="Ansicht">
         <Link href="/akademie/prompts" aria-current={eigene ? undefined : "page"} className={reiter(!eigene)}>
-          Bibliothek <span className="text-[#5b6b7f]">{karten.length}</span>
+          Bibliothek <span className="text-[#7b8da5]">{karten.length}</span>
         </Link>
         <Link href="/akademie/prompts?ansicht=eigene" aria-current={eigene ? "page" : undefined} className={reiter(eigene)}>
-          Meine Prompts <span className="text-[#5b6b7f]">{meine.length}</span>
+          Meine Prompts <span className="text-[#7b8da5]">{meine.length}</span>
         </Link>
       </nav>
 
@@ -72,7 +72,7 @@ export default async function PromptSeite({
         <ul className="grid gap-3 sm:grid-cols-2">
           {meine.map((p) => (
             <li key={p.id} className="relative rounded-xl border border-[#1a2840] bg-[#0c1520] p-5 hover:border-[#2a3d5c]">
-              {p.kategorie && <p className="mb-1 text-[11px] text-[#5b6b7f]">{p.kategorie}</p>}
+              {p.kategorie && <p className="mb-1 text-[11px] text-[#7b8da5]">{p.kategorie}</p>}
               <h2 className="mb-2 text-[15px] font-semibold text-[#f0f0f0]">
                 <Link href={`/akademie/prompts/eigene/${p.id}`} className="after:absolute after:inset-0 hover:text-[#00b8ff]">
                   {p.titel}
@@ -81,7 +81,7 @@ export default async function PromptSeite({
               <p className="mb-3 line-clamp-3 whitespace-pre-wrap font-mono text-[12px] leading-relaxed text-[#8a9bb0]">
                 {p.anfang}
               </p>
-              <p className="text-[11px] text-[#5b6b7f]">
+              <p className="text-[11px] text-[#7b8da5]">
                 {p.versionen === 1 ? "1 Stand" : `${p.versionen} Stände`} · zuletzt{" "}
                 {new Date(p.geaendert).toLocaleDateString("de-DE")}
               </p>

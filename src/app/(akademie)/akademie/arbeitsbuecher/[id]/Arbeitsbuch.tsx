@@ -6,7 +6,7 @@ import { CheckCircle2, FileDown, Loader2 } from "lucide-react";
 import { SKALA, fortschritt, type Abschnitt, type Antwort, type Antworten } from "@/lib/akademie/arbeitsbuch";
 
 const feld =
-  "w-full rounded-lg border border-[#1a2840] bg-[#080c14] px-3 py-2.5 text-sm text-[#f0f0f0] placeholder-[#4a5568] focus:border-[#00b8ff] focus:outline-none";
+  "w-full rounded-lg border border-[#1a2840] bg-[#080c14] px-3 py-2.5 text-sm text-[#f0f0f0] placeholder-[#7b8da5] focus:border-[#00b8ff] focus:outline-none";
 
 /** Wie lange nach dem letzten Tastendruck gewartet wird, bevor gespeichert wird. */
 const PAUSE_MS = 1200;
@@ -110,7 +110,7 @@ export function Arbeitsbuch({
             >
               <div className="ak-fuellen h-full rounded-full bg-[#00b8ff]" style={{ width: `${anteil}%` }} />
             </div>
-            <p className="mt-1.5 text-[11px] text-[#5b6b7f]" aria-live="polite">
+            <p className="mt-1.5 text-[11px] text-[#7b8da5]" aria-live="polite">
               {f.beantwortet} von {f.von} ausgefüllt ·{" "}
               {stand.art === "laeuft" ? (
                 <span className="inline-flex items-center gap-1 text-[#8a9bb0]">
@@ -170,7 +170,7 @@ export function Arbeitsbuch({
                     <p id={beschriftung} className="mb-1 text-sm font-medium text-[#f0f0f0]">
                       {fr.frage}
                     </p>
-                    {fr.hilfe && <p className="mb-3 text-[12px] leading-relaxed text-[#5b6b7f]">{fr.hilfe}</p>}
+                    {fr.hilfe && <p className="mb-3 text-[12px] leading-relaxed text-[#7b8da5]">{fr.hilfe}</p>}
                     {!fr.hilfe && <div className="mb-2" />}
 
                     {fr.art === "text" && (
@@ -250,7 +250,7 @@ export function Arbeitsbuch({
                             </label>
                           ))}
                         </div>
-                        <p className="mt-1.5 flex w-[232px] justify-between text-[10.5px] text-[#5b6b7f]">
+                        <p className="mt-1.5 flex w-[232px] justify-between text-[10.5px] text-[#7b8da5]">
                           <span>trifft nicht zu</span>
                           <span>trifft voll zu</span>
                         </p>

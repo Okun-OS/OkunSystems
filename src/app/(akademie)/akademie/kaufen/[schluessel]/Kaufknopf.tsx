@@ -25,7 +25,7 @@ export function Kaufknopf({
   const [fehler, setFehler] = useState<string | null>(null);
 
   const feld =
-    "w-full bg-[#080c14] border border-[#1a2840] rounded-lg px-3.5 py-2.5 text-sm text-[#f0f0f0] placeholder-[#4a5568] focus:border-[#00b8ff] focus:outline-none";
+    "w-full bg-[#080c14] border border-[#1a2840] rounded-lg px-3.5 py-2.5 text-sm text-[#f0f0f0] placeholder-[#7b8da5] focus:border-[#00b8ff] focus:outline-none";
 
   async function zurKasse(e: React.FormEvent) {
     e.preventDefault();
@@ -73,7 +73,7 @@ export function Kaufknopf({
         <label className="flex items-center justify-between gap-3 text-xs text-[#8b9bb0] pt-1">
           <span>
             Zugänge für Kolleginnen und Kollegen
-            <span className="text-[#5b6b7f]">
+            <span className="text-[#7b8da5]">
               {" "}
               (je {(sitzPreisCents / 100).toFixed(2).replace(".", ",")} €)
             </span>
@@ -99,7 +99,7 @@ export function Kaufknopf({
         {laeuft && <Loader2 size={15} className="animate-spin" />}
         {laeuft ? "Kasse öffnet…" : `${preisText} — jetzt kaufen`}
       </button>
-      <p className="text-[11px] text-[#5b6b7f] leading-relaxed">
+      <p className="text-[11px] text-[#7b8da5] leading-relaxed">
         Nach der Zahlung legen wir Ihr Konto an und schicken die Zugangsdaten an die angegebene
         Adresse. Der Zugang ist persönlich.
       </p>

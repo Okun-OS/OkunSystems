@@ -115,22 +115,22 @@ export default async function WerkzeugEinzelseite({ params }: { params: Promise<
         </h2>
         <dl className="grid gap-x-6 gap-y-3 text-[13px] sm:grid-cols-3">
           <div>
-            <dt className="text-[11px] text-[#5b6b7f]">Sitz des Anbieters</dt>
+            <dt className="text-[11px] text-[#7b8da5]">Sitz des Anbieters</dt>
             <dd className="text-[#c9d4e4]">{w.sitz || "Nicht bekannt"}</dd>
           </div>
           <div>
-            <dt className="text-[11px] text-[#5b6b7f]">Verarbeitung in der EU möglich</dt>
+            <dt className="text-[11px] text-[#7b8da5]">Verarbeitung in der EU möglich</dt>
             <dd className="text-[#c9d4e4]">{dreiwertLabel(w.euHosting)}</dd>
           </div>
           <div>
-            <dt className="text-[11px] text-[#5b6b7f]">Auftragsverarbeitungsvertrag</dt>
+            <dt className="text-[11px] text-[#7b8da5]">Auftragsverarbeitungsvertrag</dt>
             <dd className="text-[#c9d4e4]">{dreiwertLabel(w.avv)}</dd>
           </div>
         </dl>
         {w.datenschutzHinweis && (
           <p className="mt-4 whitespace-pre-wrap text-[13px] leading-relaxed text-[#8a9bb0]">{w.datenschutzHinweis}</p>
         )}
-        <p className="mt-4 text-[11px] leading-relaxed text-[#5b6b7f]">
+        <p className="mt-4 text-[11px] leading-relaxed text-[#7b8da5]">
           {w.stand ? `Stand der Angaben: ${w.stand}. ` : ""}
           Anbieter ändern ihre Bedingungen. Vor dem Einsatz mit personenbezogenen oder vertraulichen Daten
           prüfen Sie bitte die aktuellen Unterlagen des Anbieters — diese Angaben ersetzen keine eigene
@@ -158,7 +158,7 @@ export default async function WerkzeugEinzelseite({ params }: { params: Promise<
               </span>
             )}
           </div>
-          <p className="mt-3 text-[11px] leading-relaxed text-[#5b6b7f]">
+          <p className="mt-3 text-[11px] leading-relaxed text-[#7b8da5]">
             OKUN kann für Abschlüsse über diesen Link eine Vergütung erhalten. Auf die Einschätzung oben hat
             das keinen Einfluss.
           </p>

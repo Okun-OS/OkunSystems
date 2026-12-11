@@ -271,7 +271,7 @@ export function Buehne({
                 {spielt ? <Pause size={17} /> : amEnde ? <RotateCcw size={16} /> : <Play size={17} />}
               </button>
               <span className="ml-1 font-mono text-[11px] text-[#8a9bb0]">
-                {zeitmarke(zeit)} <span className="text-[#5b6b7f]">/ {zeitmarke(plan.gesamt)}</span>
+                {zeitmarke(zeit)} <span className="text-[#7b8da5]">/ {zeitmarke(plan.gesamt)}</span>
               </span>
               <span className="ml-3 hidden truncate text-[12px] text-[#8a9bb0] sm:block">{[...kapitel].reverse().find((k) => k.zeit <= zeit)?.titel}</span>
               <span className="flex-1" />
@@ -326,7 +326,7 @@ export function Buehne({
               </button>
             </div>
             <p className="mt-3 max-w-[90ch] text-[14px] leading-relaxed text-[#dde6f2]">{(szene.sprecher ?? []).map((z) => z.text).join(" ")}</p>
-            {reduziert && gewaehlt === null && <p className="mt-2 text-[11.5px] text-[#5b6b7f]">Standbilder, weil Bewegung reduziert ist. Die Animation lässt sich trotzdem abspielen.</p>}
+            {reduziert && gewaehlt === null && <p className="mt-2 text-[11.5px] text-[#7b8da5]">Standbilder, weil Bewegung reduziert ist. Die Animation lässt sich trotzdem abspielen.</p>}
           </div>
         )}
       </div>
@@ -334,14 +334,14 @@ export function Buehne({
       {/* ——— Kapitel und Transkript ——— */}
       <div className="mt-4 grid gap-4 lg:grid-cols-[0.8fr_1.6fr]">
         <nav aria-label="Kapitel" className="rounded-xl border border-[#1a2840] bg-[#0c1520] p-4">
-          <p className="mb-2 font-mono text-[9px] uppercase tracking-[0.22em] text-[#5b6b7f]">Kapitel · {kennung}</p>
+          <p className="mb-2 font-mono text-[9px] uppercase tracking-[0.22em] text-[#7b8da5]">Kapitel · {kennung}</p>
           <ol className="space-y-0.5">
             {kapitel.map((k, i) => {
               const an = zeit >= k.zeit && (i === kapitel.length - 1 || zeit < kapitel[i + 1].zeit);
               return (
                 <li key={k.zeit}>
                   <button type="button" onClick={() => springe(k.zeit)} aria-current={an ? "true" : undefined} className={`flex w-full items-center gap-3 rounded-lg px-2.5 py-1.5 text-left text-[13px] ${an ? "bg-[#12203a] text-[#f0f0f0]" : "text-[#8a9bb0] hover:text-[#c9d4e4]"}`}>
-                    <span className={`font-mono text-[10.5px] ${an ? "text-[#00b8ff]" : "text-[#5b6b7f]"}`}>{zeitmarke(k.zeit)}</span>
+                    <span className={`font-mono text-[10.5px] ${an ? "text-[#00b8ff]" : "text-[#7b8da5]"}`}>{zeitmarke(k.zeit)}</span>
                     {k.titel}
                   </button>
                 </li>
@@ -350,14 +350,14 @@ export function Buehne({
           </ol>
         </nav>
         <section aria-label="Transkript" className="rounded-xl border border-[#1a2840] bg-[#0c1520] p-4">
-          <p className="mb-2 font-mono text-[9px] uppercase tracking-[0.22em] text-[#5b6b7f]">Transkript · Sprechertext</p>
+          <p className="mb-2 font-mono text-[9px] uppercase tracking-[0.22em] text-[#7b8da5]">Transkript · Sprechertext</p>
           <ol className="max-h-[300px] space-y-0.5 overflow-y-auto pr-1">
             {absaetze.map((a, i) => {
               const an = zeit >= a.zeit && (i === absaetze.length - 1 || zeit < absaetze[i + 1].zeit);
               return (
                 <li key={a.zeit}>
                   <button type="button" onClick={() => springe(a.zeit)} className={`flex w-full items-start gap-3 rounded-lg px-2.5 py-1.5 text-left text-[13px] leading-relaxed ${an ? "bg-[#12203a] text-[#f0f0f0]" : "text-[#8a9bb0] hover:text-[#c9d4e4]"}`}>
-                    <span className={`mt-0.5 shrink-0 font-mono text-[10.5px] ${an ? "text-[#00b8ff]" : "text-[#5b6b7f]"}`}>{zeitmarke(a.zeit)}</span>
+                    <span className={`mt-0.5 shrink-0 font-mono text-[10.5px] ${an ? "text-[#00b8ff]" : "text-[#7b8da5]"}`}>{zeitmarke(a.zeit)}</span>
                     <span>{a.text}</span>
                   </button>
                 </li>

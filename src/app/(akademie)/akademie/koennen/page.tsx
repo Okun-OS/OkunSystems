@@ -98,7 +98,7 @@ export default async function KoennenSeite() {
               />
             </div>
             {stufe.bis !== null && (
-              <p className="text-[11px] text-[#5b6b7f] mt-2">
+              <p className="text-[11px] text-[#7b8da5] mt-2">
                 Noch {stufe.bis - stand.xp} XP bis zur nächsten Stufe.
               </p>
             )}
@@ -125,7 +125,7 @@ export default async function KoennenSeite() {
                     {a.titel}
                     <span className="sr-only">{a.erreicht ? " — erreicht" : " — noch offen"}</span>
                   </span>
-                  <span className="block text-[11.5px] text-[#5b6b7f]">{a.bedingung}</span>
+                  <span className="block text-[11.5px] text-[#7b8da5]">{a.bedingung}</span>
                 </span>
               </li>
             ))}
@@ -136,7 +136,7 @@ export default async function KoennenSeite() {
       {baeume.map((b) => (
         <section key={b.produktName} className="mb-10">
           <h2 className="mb-1 text-sm font-semibold text-[#f0f0f0]">Kompetenzbaum</h2>
-          <p className="mb-4 text-xs text-[#5b6b7f]">
+          <p className="mb-4 text-xs text-[#7b8da5]">
             {b.produktName} · {b.karten.filter((k) => k.zustand === "gemeistert").length} von {b.karten.length} Kompetenzen
             gemeistert
           </p>
@@ -180,7 +180,7 @@ export default async function KoennenSeite() {
                           </span>
                         )}
                         {mitXp && (
-                          <span className="text-[11px] text-[#5b6b7f] shrink-0">{a.xp} XP</span>
+                          <span className="text-[11px] text-[#7b8da5] shrink-0">{a.xp} XP</span>
                         )}
                       </>
                     );

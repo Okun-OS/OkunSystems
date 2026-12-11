@@ -75,7 +75,7 @@ export default async function ProjekteSeite({ searchParams }: { searchParams: Pr
                 <span className={`rounded border px-1.5 py-0.5 text-[10px] ${FARBE[p.status]}`}>{STATUS_LABEL[p.status]}</span>
               </div>
               {p.ausgangslage && <p className="line-clamp-2 text-[13px] leading-relaxed text-[#8a9bb0]">{p.ausgangslage}</p>}
-              <p className="mt-2 text-[11px] text-[#5b6b7f]">zuletzt geändert am {p.geaendert.toLocaleDateString("de-DE")}</p>
+              <p className="mt-2 text-[11px] text-[#7b8da5]">zuletzt geändert am {p.geaendert.toLocaleDateString("de-DE")}</p>
             </li>
           ))}
         </ul>
@@ -91,7 +91,7 @@ export default async function ProjekteSeite({ searchParams }: { searchParams: Pr
                 required
                 maxLength={160}
                 placeholder="z. B. Angebote in der halben Zeit schreiben"
-                className="flex-1 rounded-lg border border-[#1a2840] bg-[#080c14] px-3 py-2.5 text-sm text-[#f0f0f0] placeholder-[#4a5568] focus:border-[#00b8ff] focus:outline-none"
+                className="flex-1 rounded-lg border border-[#1a2840] bg-[#080c14] px-3 py-2.5 text-sm text-[#f0f0f0] placeholder-[#7b8da5] focus:border-[#00b8ff] focus:outline-none"
               />
               <button className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#00b8ff] px-4 py-2.5 text-xs font-semibold text-black hover:bg-[#33c7ff]">
                 <Plus size={14} /> Anlegen

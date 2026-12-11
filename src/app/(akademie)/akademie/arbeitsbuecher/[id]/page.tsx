@@ -49,7 +49,7 @@ export default async function ArbeitsbuchSeite({ params }: { params: Promise<{ i
         fertigAmAnfang={stand.fertigAm !== null}
         speichern={arbeitsbuchSpeichern}
       />
-      <p className="mt-8 text-[11px] leading-relaxed text-[#5b6b7f]">
+      <p className="mt-8 text-[11px] leading-relaxed text-[#7b8da5]">
         Was Sie hier schreiben, gehört Ihnen und ist nur für Sie sichtbar. Das PDF trägt Ihren Namen und das Datum.
       </p>
     </div>

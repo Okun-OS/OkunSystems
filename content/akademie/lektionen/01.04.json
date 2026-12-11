@@ -42,25 +42,36 @@
   ],
   "sources": [
     {
-      "title": "Turing, A. M. (1950): Computing Machinery and Intelligence. Mind 59 (236), 433–460."
+      "title": "Turing, A. M. (1950): Computing Machinery and Intelligence. Mind 59 (236), 433–460.",
+      "url": "https://www.jstor.org/stable/2251299",
+      "note": "Erschienen im Oktober 1950."
     },
     {
-      "title": "McCarthy, J.; Minsky, M.; Rochester, N.; Shannon, C. (1955): A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence."
+      "title": "McCarthy, J.; Minsky, M.; Rochester, N.; Shannon, C. (1955): A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence.",
+      "url": "https://ojs.aaai.org/index.php/aimagazine/article/view/1904",
+      "note": "Datiert auf den 31. August 1955, Nachdruck im AI Magazine. Der Antrag prägt den Begriff; die Konferenz fand im Sommer 1956 statt."
     },
     {
-      "title": "Weizenbaum, J. (1966): ELIZA — A Computer Program for the Study of Natural Language Communication Between Man and Machine. Communications of the ACM 9 (1), 36–45."
+      "title": "Weizenbaum, J. (1966): ELIZA — A Computer Program for the Study of Natural Language Communication Between Man and Machine. Communications of the ACM 9 (1), 36–45.",
+      "url": "https://doi.org/10.1145/365153.365168"
     },
     {
-      "title": "Rumelhart, D.; Hinton, G.; Williams, R. (1986): Learning representations by back-propagating errors. Nature 323, 533–536."
+      "title": "Rumelhart, D.; Hinton, G.; Williams, R. (1986): Learning representations by back-propagating errors. Nature 323, 533–536.",
+      "url": "https://doi.org/10.1038/323533a0"
     },
     {
-      "title": "Sahami, M.; Dumais, S.; Heckerman, D.; Horvitz, E. (1998): A Bayesian Approach to Filtering Junk E-Mail. AAAI Workshop on Learning for Text Categorization."
+      "title": "Sahami, M.; Dumais, S.; Heckerman, D.; Horvitz, E. (1998): A Bayesian Approach to Filtering Junk E-Mail. AAAI-98 Workshop on Learning for Text Categorization, Technical Report WS-98-05, 55–62.",
+      "url": "https://cdn.aaai.org/Workshops/1998/WS-98-05/WS98-05-009.pdf"
     },
     {
-      "title": "Campbell, M.; Hoane, A. J.; Hsu, F. (2002): Deep Blue. Artificial Intelligence 134 (1–2), 57–83."
+      "title": "Campbell, M.; Hoane, A. J.; Hsu, F. (2002): Deep Blue. Artificial Intelligence 134 (1–2), 57–83.",
+      "url": "https://www.ibm.com/history/deep-blue",
+      "note": "Der Link führt zur Darstellung von IBM. Deep Blue gewann 1997 gegen Garri Kasparow mit 3½ zu 2½."
     },
     {
-      "title": "Krizhevsky, A.; Sutskever, I.; Hinton, G. (2012): ImageNet Classification with Deep Convolutional Neural Networks. Advances in Neural Information Processing Systems 25."
+      "title": "Krizhevsky, A.; Sutskever, I.; Hinton, G. (2012): ImageNet Classification with Deep Convolutional Neural Networks. Advances in Neural Information Processing Systems 25.",
+      "url": "https://papers.nips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html",
+      "note": "Wettbewerb ILSVRC 2012: Top-5-Fehler 15,3 Prozent, der Zweitplatzierte 26,2 Prozent."
     },
     {
       "title": "Vaswani, A. et al. (2017): Attention Is All You Need.",
@@ -68,12 +79,13 @@
       "note": "Genannt in der Produktionsmappe 01.04."
     },
     {
-      "title": "OpenAI (2022): Introducing ChatGPT.",
-      "note": "Ankündigung vom 30. November 2022."
+      "title": "OpenAI (2022): Vorstellung von ChatGPT.",
+      "url": "https://openai.com/index/chatgpt/",
+      "note": "Veröffentlicht am 30. November 2022."
     },
     {
       "title": "Produktionsmappe 01.04 · Arbeitsfassung 01",
-      "note": "Praxisfall und Musterlösung. Alle Jahreszahlen und bibliografischen Angaben vor Veröffentlichung redaktionell prüfen."
+      "note": "Praxisfall und Musterlösung. Jahreszahlen und Literaturangaben am 11.12.2026 gegen die verlinkten Quellen geprüft; die redaktionelle Abnahme steht aus."
     }
   ],
   "review": {
@@ -81,7 +93,7 @@
     "technical": false,
     "legal": false
   },
-  "alternative": "# Die Geschichte und Evolution der KI\n\nSiebzig Jahre KI-Geschichte lassen sich an einem einzigen Satz erzählen. Bei Talvera Teamevents — einem erfundenen Unternehmen — kommt eine Nachricht an: **„Ich komme doch nicht.“** Das Wort Storno steht nicht darin, auch nicht „absagen“ oder „kündigen“. Du verstehst trotzdem sofort, was gemeint ist. Wie bringt man das einer Maschine bei? Drei Generationen von KI geben drei verschiedene Antworten.\n\n## Generation 1: Regeln\n\n1950 stellt Alan Turing die Frage, ob Maschinen denken können. 1956 bekommt das Feld auf einer Konferenz in Dartmouth seinen Namen: Künstliche Intelligenz. Die frühen Systeme arbeiten mit Regeln, die Menschen aufschreiben. Das Programm ELIZA antwortet 1966 nach festen Textmustern und wirkt dabei verständiger, als es ist. Und noch 1997 gewinnt der Schachcomputer Deep Blue mit enormer Rechenkraft und von Menschen entworfenen Bewertungsregeln.\n\n**Am Satz:** Die Regel lautet „Wenn das Wort Storno vorkommt, ist es eine Absage“. Die Maschine sucht — und findet nichts. Auch mit weiteren Regeln für „absagen“ und „kündigen“ rutscht der Satz durch. **Eine Wortregel übersieht die Absage.** Sprache hat zu viele Wege, dasselbe zu sagen.\n\n## Generation 2: Lernen aus Beispielen\n\nDie zweite Generation dreht die Sache um: Statt Regeln aufzuschreiben, zeigt man der Maschine Beispiele. 1986 wird ein Verfahren bekannt, mit dem neuronale Netze aus ihren Fehlern lernen. Ende der 1990er-Jahre lernen Spamfilter aus tausenden markierten Mails, Werbung zu erkennen. 2012 zeigt ein tiefes neuronales Netz bei der Bilderkennung, wie weit dieser Ansatz trägt.\n\n**Am Satz:** Das Programm bekommt viele Nachrichten, jede mit einem Etikett — Absage, Umbuchung, Zusage. Daraus lernt es Muster, auch für Sätze, die es nie gesehen hat. Für „Ich komme doch nicht“ sagt es: sehr wahrscheinlich eine Absage. **Ein trainierter Klassifikator kann die Absicht erkennen.** Antworten kann er nicht; er wählt nur ein Etikett.\n\n## Generation 3: Sprache erzeugen\n\n2017 erscheint der Transformer, **ein wichtiger Architekturwechsel** für die Verarbeitung von Sprache. Modelle werden seitdem mit riesigen Textmengen vortrainiert und können Sprache nicht nur einordnen, sondern erzeugen. Seit Ende 2022 nutzen Millionen Menschen solche Modelle im Alltag.\n\n**Am Satz:** Ein generatives Modell erkennt die Absage und kann darauf antworten, zum Beispiel mit einer Rückfrage: stornieren oder verschieben? **Ein generatives Modell kann zusätzlich eine Rückfrage schreiben.** Das klingt verständig. Aber das Modell erzeugt, was wahrscheinlich passt — nicht, was sicher stimmt. Die Prüfung bleibt deshalb bei dir.\n\n## Heute: zusammen statt nacheinander\n\nKeine Generation hat die vorige abgelöst. **Diese Verfahren werden heute kombiniert:** Eine Regel filtert das Eindeutige, schnell und vorhersagbar. Ein Klassifikator ordnet ein, worum es geht. Ein generatives Modell formuliert einen Entwurf. Und ein Mensch prüft, bevor etwas hinausgeht.\n\nDie Epochen überlappen. Die Jahreszahlen markieren, wann etwas Neues dazukam — nicht, wann das Alte verschwand.\n\n## Übertragung\n\nNimm einen eigenen Fall und ersetze die Angaben durch erfundene. Wo reicht eine Regel? An welcher Stelle brauchst du ein gelerntes Muster — und wo eine formulierte Antwort?\n\nDie Beispiele in dieser Lektion sind schematisch und erfunden; sie zeigen das Prinzip, keine Messung eines echten Systems.\n",
+  "alternative": "# Die Geschichte und Evolution der KI\n\nSiebzig Jahre KI-Geschichte lassen sich an einem einzigen Satz erzählen. Bei Talvera Teamevents — einem erfundenen Unternehmen — kommt eine Nachricht an: **„Ich komme doch nicht.“** Das Wort Storno steht nicht darin, auch nicht „absagen“ oder „kündigen“. Du verstehst trotzdem sofort, was gemeint ist. Wie bringt man das einer Maschine bei? Drei Generationen von KI geben drei verschiedene Antworten.\n\n## Generation 1: Regeln\n\n1950 stellt Alan Turing die Frage, ob Maschinen denken können. 1956 begründet eine Sommerkonferenz in Dartmouth das Feld; den Namen „Künstliche Intelligenz“ hatte ihr Antrag ein Jahr zuvor geprägt. Die frühen Systeme arbeiten mit Regeln, die Menschen aufschreiben. Das Programm ELIZA antwortet 1966 nach festen Textmustern und wirkt dabei verständiger, als es ist. Und noch 1997 gewinnt der Schachcomputer Deep Blue mit enormer Rechenkraft und von Menschen entworfenen Bewertungsregeln.\n\n**Am Satz:** Die Regel lautet „Wenn das Wort Storno vorkommt, ist es eine Absage“. Die Maschine sucht — und findet nichts. Auch mit weiteren Regeln für „absagen“ und „kündigen“ rutscht der Satz durch. **Eine Wortregel übersieht die Absage.** Sprache hat zu viele Wege, dasselbe zu sagen.\n\n## Generation 2: Lernen aus Beispielen\n\nDie zweite Generation dreht die Sache um: Statt Regeln aufzuschreiben, zeigt man der Maschine Beispiele. 1986 wird ein Verfahren bekannt, mit dem neuronale Netze aus ihren Fehlern lernen. Ende der 1990er-Jahre lernen Spamfilter aus tausenden markierten Mails, Werbung zu erkennen. 2012 zeigt ein tiefes neuronales Netz bei der Bilderkennung, wie weit dieser Ansatz trägt.\n\n**Am Satz:** Das Programm bekommt viele Nachrichten, jede mit einem Etikett — Absage, Umbuchung, Zusage. Daraus lernt es Muster, auch für Sätze, die es nie gesehen hat. Für „Ich komme doch nicht“ sagt es: sehr wahrscheinlich eine Absage. **Ein trainierter Klassifikator kann die Absicht erkennen.** Antworten kann er nicht; er wählt nur ein Etikett.\n\n## Generation 3: Sprache erzeugen\n\n2017 erscheint der Transformer, **ein wichtiger Architekturwechsel** für die Verarbeitung von Sprache. Modelle werden seitdem mit riesigen Textmengen vortrainiert und können Sprache nicht nur einordnen, sondern erzeugen. Seit Ende 2022 nutzen Millionen Menschen solche Modelle im Alltag.\n\n**Am Satz:** Ein generatives Modell erkennt die Absage und kann darauf antworten, zum Beispiel mit einer Rückfrage: stornieren oder verschieben? **Ein generatives Modell kann zusätzlich eine Rückfrage schreiben.** Das klingt verständig. Aber das Modell erzeugt, was wahrscheinlich passt — nicht, was sicher stimmt. Die Prüfung bleibt deshalb bei dir.\n\n## Heute: zusammen statt nacheinander\n\nKeine Generation hat die vorige abgelöst. **Diese Verfahren werden heute kombiniert:** Eine Regel filtert das Eindeutige, schnell und vorhersagbar. Ein Klassifikator ordnet ein, worum es geht. Ein generatives Modell formuliert einen Entwurf. Und ein Mensch prüft, bevor etwas hinausgeht.\n\nDie Epochen überlappen. Die Jahreszahlen markieren, wann etwas Neues dazukam — nicht, wann das Alte verschwand.\n\n## Übertragung\n\nNimm einen eigenen Fall und ersetze die Angaben durch erfundene. Wo reicht eine Regel? An welcher Stelle brauchst du ein gelerntes Muster — und wo eine formulierte Antwort?\n\nDie Beispiele in dieser Lektion sind schematisch und erfunden; sie zeigen das Prinzip, keine Messung eines echten Systems.\n",
   "next": "01.05",
   "content": {
     "fps": 30,
@@ -210,7 +222,7 @@
           {
             "jahr": 1956,
             "titel": "Dartmouth",
-            "text": "Das Feld bekommt seinen Namen: Künstliche Intelligenz.",
+            "text": "Eine Sommerkonferenz begründet das Feld — unter dem Namen „Künstliche Intelligenz“.",
             "at": 7.8
           },
           {
@@ -234,7 +246,7 @@
           },
           {
             "at": 7.5,
-            "text": "1956 bekommt das Feld seinen Namen: Künstliche Intelligenz."
+            "text": "1956 begründet eine Sommerkonferenz in Dartmouth das Feld – unter dem Namen Künstliche Intelligenz."
           },
           {
             "at": 13.0,

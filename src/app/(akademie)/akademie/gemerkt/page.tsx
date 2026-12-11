@@ -87,17 +87,17 @@ export default async function GemerktSeite() {
                 ) : (
                   // Der Eintrag wurde zurückgezogen. Der Merker bleibt stehen, damit
                   // man weiß, was fehlt — und ihn selbst entfernen kann.
-                  <span className="flex-1 min-w-0 truncate text-sm text-[#5b6b7f]">
+                  <span className="flex-1 min-w-0 truncate text-sm text-[#7b8da5]">
                     {m.titel} <span className="text-[11px]">· nicht mehr verfügbar</span>
                   </span>
                 )}
-                {eintrag && <span className="text-[11px] text-[#5b6b7f] shrink-0">{eintrag.art}</span>}
+                {eintrag && <span className="text-[11px] text-[#7b8da5] shrink-0">{eintrag.art}</span>}
                 {m.sekunde !== null && (
-                  <span className="font-mono text-[11px] text-[#5b6b7f] shrink-0">{formatZeit(m.sekunde)}</span>
+                  <span className="font-mono text-[11px] text-[#7b8da5] shrink-0">{formatZeit(m.sekunde)}</span>
                 )}
                 <form action={entferneMerker}>
                   <input type="hidden" name="id" value={m.id} />
-                  <button className="text-[11px] text-[#5b6b7f] hover:text-[#ff6b6b] shrink-0">Entfernen</button>
+                  <button className="text-[11px] text-[#7b8da5] hover:text-[#ff6b6b] shrink-0">Entfernen</button>
                 </form>
               </li>
             );

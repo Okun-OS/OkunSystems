@@ -6,7 +6,7 @@ import { ArrowDown, ArrowUp, Plus, Trash2 } from "lucide-react";
 import type { Spalte, Zeile } from "@/lib/akademie/felder";
 
 const feld =
-  "w-full bg-[#080c14] border border-[#1a2840] rounded-lg px-3 py-2 text-sm text-[#f0f0f0] placeholder-[#4a5568] focus:border-[#00b8ff] focus:outline-none";
+  "w-full bg-[#080c14] border border-[#1a2840] rounded-lg px-3 py-2 text-sm text-[#f0f0f0] placeholder-[#7b8da5] focus:border-[#00b8ff] focus:outline-none";
 
 function leer(spalten: readonly Spalte[]): Zeile {
   const zeile: Zeile = {};
@@ -57,7 +57,7 @@ function Zeilenfeld({
               {einheit} {i + 1}
             </legend>
             <div className="mb-3 flex items-center gap-1">
-              <span className="mr-auto font-mono text-[11px] text-[#5b6b7f]">
+              <span className="mr-auto font-mono text-[11px] text-[#7b8da5]">
                 {einheit} {i + 1}
               </span>
               <button
@@ -65,7 +65,7 @@ function Zeilenfeld({
                 onClick={() => schiebe(i, -1)}
                 disabled={i === 0}
                 aria-label={`${einheit} ${i + 1} nach oben`}
-                className="rounded p-1 text-[#5b6b7f] hover:text-[#c9d4e4] disabled:opacity-30"
+                className="rounded p-1 text-[#7b8da5] hover:text-[#c9d4e4] disabled:opacity-30"
               >
                 <ArrowUp size={14} />
               </button>
@@ -74,7 +74,7 @@ function Zeilenfeld({
                 onClick={() => schiebe(i, 1)}
                 disabled={i === zeilen.length - 1}
                 aria-label={`${einheit} ${i + 1} nach unten`}
-                className="rounded p-1 text-[#5b6b7f] hover:text-[#c9d4e4] disabled:opacity-30"
+                className="rounded p-1 text-[#7b8da5] hover:text-[#c9d4e4] disabled:opacity-30"
               >
                 <ArrowDown size={14} />
               </button>
@@ -82,7 +82,7 @@ function Zeilenfeld({
                 type="button"
                 onClick={() => onChange(zeilen.filter((_, k) => k !== i))}
                 aria-label={`${einheit} ${i + 1} entfernen`}
-                className="rounded p-1 text-[#5b6b7f] hover:text-[#ff6b6b]"
+                className="rounded p-1 text-[#7b8da5] hover:text-[#ff6b6b]"
               >
                 <Trash2 size={14} />
               </button>

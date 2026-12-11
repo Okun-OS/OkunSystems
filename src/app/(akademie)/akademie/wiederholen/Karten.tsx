@@ -79,7 +79,7 @@ export function Karten({
 
   return (
     <div onKeyDown={taste}>
-      <p className="mb-3 flex items-center justify-between text-[11px] text-[#5b6b7f]" aria-live="polite">
+      <p className="mb-3 flex items-center justify-between text-[11px] text-[#7b8da5]" aria-live="polite">
         <span>
           Noch {stapel.length} {stapel.length === 1 ? "Karte" : "Karten"}
         </span>
@@ -87,7 +87,7 @@ export function Karten({
       </p>
 
       <div key={`${karte.id}-${stapel.length}`} className="ak-auf rounded-xl border border-[#1a2840] bg-[#0c1520] p-6 sm:p-8">
-        <p className="mb-2 font-mono text-[9px] uppercase tracking-[0.22em] text-[#5b6b7f]">
+        <p className="mb-2 font-mono text-[9px] uppercase tracking-[0.22em] text-[#7b8da5]">
           {karte.art === "begriff" ? "Aus dem Lexikon" : "Lernkarte"}
         </p>
         <h2 className="text-[19px] font-semibold leading-snug text-[#f0f0f0]">{karte.frage}</h2>
@@ -132,7 +132,7 @@ export function Karten({
         )}
       </div>
 
-      <p className="mt-3 hidden text-[10.5px] text-[#5b6b7f] sm:block" aria-hidden>
+      <p className="mt-3 hidden text-[10.5px] text-[#7b8da5] sm:block" aria-hidden>
         {offen ? "J oder 2: gewusst · N oder 1: nicht gewusst" : "Leertaste: Antwort zeigen"}
       </p>
       {hinweis && (

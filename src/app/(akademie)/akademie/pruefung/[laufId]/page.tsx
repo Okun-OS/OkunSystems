@@ -79,7 +79,7 @@ export default async function LaufSeite({ params }: { params: Promise<{ laufId: 
             <Award size={30} className="absolute inset-0 m-auto text-[#4ade80]" aria-hidden />
           </div>
         ) : (
-          <Award size={24} className="mx-auto mb-4 text-[#5b6b7f]" aria-hidden />
+          <Award size={24} className="mx-auto mb-4 text-[#7b8da5]" aria-hidden />
         )}
         <h1 className="text-xl font-bold text-[#f0f0f0] mb-2">
           {lauf.bestanden ? "Bestanden" : "Diesmal nicht"}
@@ -96,7 +96,7 @@ export default async function LaufSeite({ params }: { params: Promise<{ laufId: 
           </Link>
         )}
         {!lauf.bestanden && (
-          <p className="text-[11px] text-[#5b6b7f]">
+          <p className="text-[11px] text-[#7b8da5]">
             Ein neuer Anlauf ist morgen möglich. Bis dahin lohnt sich das Üben.
           </p>
         )}
@@ -137,7 +137,7 @@ export default async function LaufSeite({ params }: { params: Promise<{ laufId: 
               <span className="text-sm text-[#8b9bb0] flex-1 min-w-0 truncate">
                 {i + 1}. {a.titel}
               </span>
-              <span className="text-[11px] text-[#5b6b7f] shrink-0">beantwortet</span>
+              <span className="text-[11px] text-[#7b8da5] shrink-0">beantwortet</span>
             </div>
           ) : (
             <Uebung
@@ -164,7 +164,7 @@ export default async function LaufSeite({ params }: { params: Promise<{ laufId: 
           type="submit"
           disabled={offen.length > 0}
           className="bg-[#00b8ff] text-black font-semibold text-sm rounded-lg px-5 py-2.5
-            hover:bg-[#33c7ff] transition-colors disabled:bg-[#1a2840] disabled:text-[#5b6b7f]"
+            hover:bg-[#33c7ff] transition-colors disabled:bg-[#1a2840] disabled:text-[#7b8da5]"
         >
           {offen.length > 0
             ? `Noch ${offen.length} ${offen.length === 1 ? "Aufgabe" : "Aufgaben"} offen`

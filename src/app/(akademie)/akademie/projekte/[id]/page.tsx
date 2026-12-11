@@ -12,9 +12,9 @@ import { projektEinreichen, projektLoeschen, projektSpeichern, projektZurueckzie
 export const dynamic = "force-dynamic";
 
 const feld =
-  "w-full rounded-lg border border-[#1a2840] bg-[#080c14] px-3 py-2.5 text-sm text-[#f0f0f0] placeholder-[#4a5568] focus:border-[#00b8ff] focus:outline-none disabled:opacity-70";
+  "w-full rounded-lg border border-[#1a2840] bg-[#080c14] px-3 py-2.5 text-sm text-[#f0f0f0] placeholder-[#7b8da5] focus:border-[#00b8ff] focus:outline-none disabled:opacity-70";
 const beschriftung = "mb-1 block text-sm font-medium text-[#f0f0f0]";
-const hilfe = "mb-2 block text-[12px] leading-relaxed text-[#5b6b7f]";
+const hilfe = "mb-2 block text-[12px] leading-relaxed text-[#7b8da5]";
 
 /** Ein Projekt: schreiben, speichern, einreichen — und lesen, was zurückkam. */
 export default async function ProjektSeite({
@@ -34,12 +34,12 @@ export default async function ProjektSeite({
 
   return (
     <div className="max-w-[820px]">
-      <Link href="/akademie/projekte" className="mb-5 inline-flex items-center gap-1 text-xs text-[#5b6b7f] hover:text-[#c9d4e4]">
+      <Link href="/akademie/projekte" className="mb-5 inline-flex items-center gap-1 text-xs text-[#7b8da5] hover:text-[#c9d4e4]">
         <ArrowLeft size={14} /> Meine Projekte
       </Link>
       <div className="mb-6 flex flex-wrap items-start gap-3">
         <div className="mr-auto min-w-0">
-          <p className="mb-1 text-[11px] text-[#5b6b7f]">{STATUS_LABEL[p.status]}</p>
+          <p className="mb-1 text-[11px] text-[#7b8da5]">{STATUS_LABEL[p.status]}</p>
           <h1 className="text-2xl font-bold text-[#f0f0f0]">{p.titel}</h1>
         </div>
         <a
@@ -125,7 +125,7 @@ export default async function ProjektSeite({
           </div>
         )}
         {offen && mitReview && (
-          <p className="mt-3 text-[11px] leading-relaxed text-[#5b6b7f]">
+          <p className="mt-3 text-[11px] leading-relaxed text-[#7b8da5]">
             Beim Einreichen liest ein Mensch bei OKUN Ihr Projekt und schreibt Ihnen zurück. Bis dahin lässt es sich
             nicht ändern; zurückziehen können Sie es jederzeit. Schreiben Sie nichts hinein, was Ihren Betrieb nicht
             verlassen darf. Nötig sind je mindestens {MINDESTENS} Zeichen zu Ausgangslage, Vorgehen und Ergebnis.

@@ -14,7 +14,7 @@ export const dynamic = "force-dynamic";
 const BEDEUTUNG: Record<string, { label: string; farbe: string }> = {
   hoch: { label: "Betrifft die meisten", farbe: "border-[#00b8ff]/40 text-[#00b8ff] bg-[#00b8ff]/[0.06]" },
   mittel: { label: "Gut zu wissen", farbe: "border-[#1a2840] text-[#8a9bb0]" },
-  niedrig: { label: "Am Rand", farbe: "border-[#1a2840] text-[#5b6b7f]" },
+  niedrig: { label: "Am Rand", farbe: "border-[#1a2840] text-[#7b8da5]" },
 };
 
 /**
@@ -62,7 +62,7 @@ export default async function NeuigkeitenSeite() {
             const quelle = zeichen(e.daten, "quelle");
             return (
               <li key={e.id} id={e.id} className="scroll-mt-6 rounded-xl border border-[#1a2840] bg-[#0c1520] p-5 target:border-[#00b8ff]/60">
-                <p className="mb-2 flex flex-wrap items-center gap-2 text-[11px] text-[#5b6b7f]">
+                <p className="mb-2 flex flex-wrap items-center gap-2 text-[11px] text-[#7b8da5]">
                   {e.datum && (
                     <time dateTime={e.datum.toISOString().slice(0, 10)}>
                       {e.datum.toLocaleDateString("de-DE", { day: "numeric", month: "long", year: "numeric" })}
@@ -86,7 +86,7 @@ export default async function NeuigkeitenSeite() {
                 )}
                 {wasTun && (
                   <div className="mt-4 rounded-lg border border-[#12203a] bg-[#080c14] p-4">
-                    <p className="mb-1 text-[11px] text-[#5b6b7f]">Was das für Ihre Arbeit heißt</p>
+                    <p className="mb-1 text-[11px] text-[#7b8da5]">Was das für Ihre Arbeit heißt</p>
                     <p className="whitespace-pre-wrap text-[13px] leading-relaxed text-[#c9d4e4]">{wasTun}</p>
                   </div>
                 )}

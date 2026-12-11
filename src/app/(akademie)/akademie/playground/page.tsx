@@ -35,7 +35,7 @@ export default async function PlaygroundSeite({ searchParams }: { searchParams: 
         <FlaskConical size={18} className="text-[#00b8ff]" />
         <h1 className="text-2xl font-bold text-[#f0f0f0]">AI Playground</h1>
       </div>
-      <p className="mb-6 max-w-[720px] text-[12.5px] leading-relaxed text-[#5b6b7f]">
+      <p className="mb-6 max-w-[720px] text-[12.5px] leading-relaxed text-[#7b8da5]">
         Ihr Auftrag wird zur Ausführung an einen KI-Dienst (Anthropic) übermittelt und hier nicht gespeichert.
         Schreiben Sie nichts hinein, was Ihren Betrieb nicht verlassen darf — keine Namen, keine Kundendaten, keine
         Zugangsdaten.

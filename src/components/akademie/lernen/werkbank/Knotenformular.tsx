@@ -71,7 +71,7 @@ export function Knotenformular({
                     </option>
                   ))}
                 </select>
-                <span className="font-mono text-[11px] text-[#5b6b7f]" aria-hidden>
+                <span className="font-mono text-[11px] text-[#7b8da5]" aria-hidden>
                   ←
                 </span>
                 <select
@@ -90,7 +90,7 @@ export function Knotenformular({
                 <button
                   type="button"
                   onClick={() => onAendere({ zuordnungen: zuordnungen.filter((_, j) => j !== i) })}
-                  className="rounded-md p-1.5 text-[#5b6b7f] hover:text-[#ff6b6b]"
+                  className="rounded-md p-1.5 text-[#7b8da5] hover:text-[#ff6b6b]"
                   aria-label={`Zuordnung ${i + 1} entfernen`}
                 >
                   <Trash2 size={13} />

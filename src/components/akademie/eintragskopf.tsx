@@ -29,12 +29,12 @@ export function Eintragskopf({
 }) {
   return (
     <header className="mb-7">
-      <Link href={zurueck} className="mb-5 inline-flex items-center gap-1 text-xs text-[#5b6b7f] hover:text-[#c9d4e4]">
+      <Link href={zurueck} className="mb-5 inline-flex items-center gap-1 text-xs text-[#7b8da5] hover:text-[#c9d4e4]">
         <ArrowLeft size={14} /> {zurueckLabel}
       </Link>
       <div className="flex items-start gap-4">
         <div className="min-w-0 flex-1">
-          <p className="mb-1.5 flex flex-wrap items-center gap-2 text-[11px] text-[#5b6b7f]">
+          <p className="mb-1.5 flex flex-wrap items-center gap-2 text-[11px] text-[#7b8da5]">
             {kategorie && <span>{kategorie}</span>}
             {istTest && (
               <span className="rounded border border-[#f5a524]/40 px-1.5 py-0.5 text-[10px] text-[#f5a524]">Testinhalt</span>

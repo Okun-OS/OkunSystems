@@ -69,7 +69,7 @@ export default async function LernpfadSeite({ searchParams }: { searchParams: Pr
             <li key={w}>
               <h2 className="mb-2.5 flex items-baseline gap-2 text-sm font-semibold text-[#f0f0f0]">
                 {w === 0 ? "Diese Woche" : `Woche ${w + 1}`}
-                <span className="font-mono text-[11px] font-normal text-[#5b6b7f]">
+                <span className="font-mono text-[11px] font-normal text-[#7b8da5]">
                   ca. {woche.reduce((s, x) => s + x.minuten, 0)} min
                 </span>
               </h2>
@@ -89,9 +89,9 @@ export default async function LernpfadSeite({ searchParams }: { searchParams: Pr
                       )}
                       <span className="min-w-0 flex-1">
                         <span className="block truncate text-sm text-[#f0f0f0]">{s.titel}</span>
-                        <span className="block truncate text-[11.5px] text-[#5b6b7f]">{s.grund}</span>
+                        <span className="block truncate text-[11.5px] text-[#7b8da5]">{s.grund}</span>
                       </span>
-                      <span className="shrink-0 font-mono text-[11px] text-[#5b6b7f]">{s.minuten} min</span>
+                      <span className="shrink-0 font-mono text-[11px] text-[#7b8da5]">{s.minuten} min</span>
                     </Link>
                   </li>
                 ))}

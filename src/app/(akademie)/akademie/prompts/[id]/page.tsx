@@ -49,7 +49,7 @@ export default async function PromptEinzelseite({ params }: { params: Promise<{ 
         merken={eintragMerken}
       >
         {(stufe || modell) && (
-          <p className="mt-3 text-[11px] text-[#5b6b7f]">
+          <p className="mt-3 text-[11px] text-[#7b8da5]">
             {[stufe, modell && `Gedacht für: ${modell}`].filter(Boolean).join(" · ")}
           </p>
         )}

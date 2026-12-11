@@ -63,7 +63,7 @@ export default async function PruefungsSeite({
             {p.beschreibung && (
               <p className="text-[#888] text-xs leading-relaxed mb-3">{p.beschreibung}</p>
             )}
-            <p className="text-[11px] text-[#5b6b7f] mb-5">
+            <p className="text-[11px] text-[#7b8da5] mb-5">
               {p.aufgaben.length} Aufgaben · bestanden ab {p.bestehenAb} Punkten im Schnitt
             </p>
 

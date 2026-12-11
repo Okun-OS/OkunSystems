@@ -25,7 +25,7 @@ export default async function AkademieStart() {
   if (stand.art === "kein_zugang") {
     return (
       <div className={`${karte} max-w-[560px] mx-auto text-center`}>
-        <Lock size={22} className="text-[#5b6b7f] mx-auto mb-4" />
+        <Lock size={22} className="text-[#7b8da5] mx-auto mb-4" />
         <h1 className="text-lg font-semibold text-[#f0f0f0] mb-2">Noch kein Kurs auf diesem Konto</h1>
         <p className="text-[#888] text-sm leading-relaxed">
           Sobald ein Kauf verbucht ist, erscheint der Kurs hier. Haben Sie gerade bezahlt und sehen
@@ -53,7 +53,7 @@ export default async function AkademieStart() {
             Gerät anmelden
           </button>
         </form>
-        <p className="text-[11px] text-[#5b6b7f] mt-4 leading-relaxed">
+        <p className="text-[11px] text-[#7b8da5] mt-4 leading-relaxed">
           Zum Bestätigen schicken wir einen Code an Ihre E-Mail-Adresse. Der Zugang ist persönlich.
         </p>
       </div>
@@ -107,7 +107,7 @@ export default async function AkademieStart() {
             <ArrowRight size={18} className="transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" />
           </span>
           <span className="min-w-0 flex-1">
-            <span className="block font-mono text-[9px] uppercase tracking-[0.22em] text-[#5b6b7f]">Ihr nächster Schritt</span>
+            <span className="block font-mono text-[9px] uppercase tracking-[0.22em] text-[#7b8da5]">Ihr nächster Schritt</span>
             <span className="block truncate text-[15px] font-semibold text-[#f0f0f0]">{naechster.titel}</span>
             <span className="block truncate text-[12px] text-[#8a9bb0]">
               {naechster.art === "lektion" ? "Lektion" : "Übung"} · ca. {naechster.minuten} min · {naechster.grund}
@@ -125,7 +125,7 @@ export default async function AkademieStart() {
           <span className="flex-1 text-[13px] text-[#c9d4e4]">
             {karten.jetzt === 1 ? "Eine Karte ist" : `${karten.jetzt} Karten sind`} zum Wiederholen dran — ein paar Minuten.
           </span>
-          <ArrowRight size={14} className="shrink-0 text-[#5b6b7f] transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" />
+          <ArrowRight size={14} className="shrink-0 text-[#7b8da5] transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" />
         </Link>
       )}
 
@@ -144,7 +144,7 @@ export default async function AkademieStart() {
             <section key={kapitel.id}>
               <h2 className="text-[#f0f0f0] font-semibold text-sm mb-1">{kapitel.title}</h2>
               {kapitel.description && (
-                <p className="text-[#5b6b7f] text-xs mb-4 max-w-[640px] leading-relaxed">
+                <p className="text-[#7b8da5] text-xs mb-4 max-w-[640px] leading-relaxed">
                   {kapitel.description}
                 </p>
               )}
@@ -161,7 +161,7 @@ export default async function AkademieStart() {
                       {abgeschlossen ? (
                         <CheckCircle2 size={16} className="text-[#4ade80] shrink-0" />
                       ) : (
-                        <Play size={16} className="text-[#5b6b7f] group-hover:text-[#00b8ff] shrink-0" />
+                        <Play size={16} className="text-[#7b8da5] group-hover:text-[#00b8ff] shrink-0" />
                       )}
                       <span className="text-sm text-[#c9d4e4] flex-1 min-w-0 truncate">
                         {lektion.title}
@@ -170,7 +170,7 @@ export default async function AkademieStart() {
                         <span className="text-[11px] text-[#00b8ff] shrink-0">{s.progressPct} %</span>
                       )}
                       {lektion.estimatedMinutes && (
-                        <span className="text-[11px] text-[#5b6b7f] shrink-0 flex items-center gap-1">
+                        <span className="text-[11px] text-[#7b8da5] shrink-0 flex items-center gap-1">
                           <Clock size={11} /> {lektion.estimatedMinutes} min
                         </span>
                       )}
@@ -178,7 +178,7 @@ export default async function AkademieStart() {
                   );
                 })}
                 {kapitel.lessons.length === 0 && (
-                  <p className="text-[#5b6b7f] text-xs">Noch keine Lektion freigegeben.</p>
+                  <p className="text-[#7b8da5] text-xs">Noch keine Lektion freigegeben.</p>
                 )}
               </div>
             </section>
@@ -186,7 +186,7 @@ export default async function AkademieStart() {
         )}
       </div>
 
-      <div className="mt-12 flex items-start gap-2.5 text-[11px] text-[#5b6b7f] leading-relaxed max-w-[640px]">
+      <div className="mt-12 flex items-start gap-2.5 text-[11px] text-[#7b8da5] leading-relaxed max-w-[640px]">
         <ShieldCheck size={13} className="shrink-0 mt-0.5" />
         <p>
           Ihr Zugang ist persönlich und läuft auf bis zu {SLOTS} Geräten, eines davon gleichzeitig.

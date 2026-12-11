@@ -48,7 +48,7 @@ export function Anatomie({
       {/* ——— Bausteine ——— */}
       <section aria-label="Bausteine">
         <div className="mb-3 rounded-xl border border-[#1a2840] bg-[#0c1520] p-4">
-          <p className="mb-1.5 font-mono text-[9px] uppercase tracking-[0.22em] text-[#5b6b7f]">Die Lage</p>
+          <p className="mb-1.5 font-mono text-[9px] uppercase tracking-[0.22em] text-[#7b8da5]">Die Lage</p>
           <p className="text-[13px] leading-relaxed text-[#c9d4e4]">{fall.lage}</p>
         </div>
         <ul className="space-y-1.5">
@@ -111,8 +111,8 @@ export function Anatomie({
       {/* ——— Der Auftrag ——— */}
       <section aria-label="Der Auftrag" className="rounded-xl border border-[#1a2840] bg-[#0c1520] p-5">
         <div className="mb-3 flex items-center justify-between gap-3">
-          <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-[#5b6b7f]">Der Auftrag an das Modell</p>
-          <p className="font-mono text-[10px] text-[#5b6b7f]">
+          <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-[#7b8da5]">Der Auftrag an das Modell</p>
+          <p className="font-mono text-[10px] text-[#7b8da5]">
             {an.length} von {bausteine.length} Bausteinen
           </p>
         </div>
@@ -122,9 +122,9 @@ export function Anatomie({
           variablen={variablen}
           leer={
             <div className="rounded-lg border border-dashed border-[#33496b] px-4 py-6">
-              <p className="mb-1 font-mono text-[8.5px] uppercase tracking-[0.2em] text-[#5b6b7f]">So schreibt man ohne Übung</p>
+              <p className="mb-1 font-mono text-[8.5px] uppercase tracking-[0.2em] text-[#7b8da5]">So schreibt man ohne Übung</p>
               <p className="text-[17px] italic text-[#8a9bb0]">{fall.naiv}</p>
-              <p className="mt-3 text-[12px] leading-relaxed text-[#5b6b7f]">Setze links einen Baustein ein — und sieh rechts zu, welche Frage er dem Modell abnimmt.</p>
+              <p className="mt-3 text-[12px] leading-relaxed text-[#7b8da5]">Setze links einen Baustein ein — und sieh rechts zu, welche Frage er dem Modell abnimmt.</p>
             </div>
           }
         />
@@ -160,7 +160,7 @@ export function Anatomie({
             >
               {kopiert ? <Check size={12} className="text-[#3ddc97]" /> : <Copy size={12} />} {kopiert ? "Kopiert" : "Auftrag kopieren"}
             </button>
-            <span className="font-mono text-[10px] text-[#5b6b7f]">{woerter(gesetzt.text)} Wörter</span>
+            <span className="font-mono text-[10px] text-[#7b8da5]">{woerter(gesetzt.text)} Wörter</span>
           </div>
         )}
       </section>
@@ -168,10 +168,10 @@ export function Anatomie({
       {/* ——— Was das Modell raten muss ——— */}
       <section aria-label="Was das Modell raten muss" className="rounded-xl border border-[#1a2840] bg-[#0c1520] p-5">
         <div className="mb-3 flex items-end justify-between gap-3">
-          <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-[#5b6b7f]">Was das Modell raten muss</p>
+          <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-[#7b8da5]">Was das Modell raten muss</p>
           <p className="font-mono text-[22px] leading-none" style={{ color: offen.length === 0 ? "#3ddc97" : "#f5a524" }} aria-live="polite">
             {offen.length}
-            <span className="text-[11px] text-[#5b6b7f]"> / {fall.offeneFragen.length}</span>
+            <span className="text-[11px] text-[#7b8da5]"> / {fall.offeneFragen.length}</span>
           </p>
         </div>
         <div className="mb-4 h-1 overflow-hidden rounded-full bg-[#12203a]">
@@ -188,7 +188,7 @@ export function Anatomie({
               <li key={f.id} className={`flex items-start gap-2.5 rounded-lg px-2.5 py-2 transition-colors motion-reduce:transition-none ${geklaert ? "" : "bg-[#f5a524]/[0.05]"}`}>
                 {geklaert ? <Check size={14} className="mt-0.5 shrink-0 text-[#3ddc97]" /> : <CircleHelp size={14} className="mt-0.5 shrink-0 text-[#f5a524]" />}
                 <span className="min-w-0">
-                  <span className={`block text-[13px] leading-snug ${geklaert ? "text-[#5b6b7f] line-through decoration-[#33496b]" : "text-[#f0f0f0]"}`}>{f.text}</span>
+                  <span className={`block text-[13px] leading-snug ${geklaert ? "text-[#7b8da5] line-through decoration-[#33496b]" : "text-[#f0f0f0]"}`}>{f.text}</span>
                   <span className="block text-[11.5px] leading-snug text-[#8a9bb0]">
                     {geklaert ? (
                       <>

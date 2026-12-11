@@ -34,10 +34,10 @@ export default async function AkademieLayout({ children }: { children: React.Rea
   const fuss = (
     <footer className="border-t border-[#12203a] px-6 py-5">
       <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-        <Link href="/impressum" className="text-xs text-[#5b6b7f] hover:text-[#c9d4e4]">
+        <Link href="/impressum" className="text-xs text-[#7b8da5] hover:text-[#c9d4e4]">
           Impressum
         </Link>
-        <Link href="/datenschutz" className="text-xs text-[#5b6b7f] hover:text-[#c9d4e4]">
+        <Link href="/datenschutz" className="text-xs text-[#7b8da5] hover:text-[#c9d4e4]">
           Datenschutz
         </Link>
       </div>

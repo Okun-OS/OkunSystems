@@ -116,13 +116,13 @@ export function Katalog({
       <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center">
         <label className="relative flex-1">
           <span className="sr-only">Suchen</span>
-          <Search size={15} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#5b6b7f]" />
+          <Search size={15} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#7b8da5]" />
           <input
             type="search"
             value={suche}
             onChange={(e) => setSuche(e.target.value)}
             placeholder={`${einheit} durchsuchen`}
-            className="w-full rounded-lg border border-[#1a2840] bg-[#0c1520] py-2.5 pl-9 pr-3 text-sm text-[#f0f0f0] placeholder-[#4a5568] focus:border-[#00b8ff] focus:outline-none"
+            className="w-full rounded-lg border border-[#1a2840] bg-[#0c1520] py-2.5 pl-9 pr-3 text-sm text-[#f0f0f0] placeholder-[#7b8da5] focus:border-[#00b8ff] focus:outline-none"
           />
         </label>
         <button
@@ -154,7 +154,7 @@ export function Katalog({
         </div>
       )}
 
-      <p className="mb-3 text-[11px] text-[#5b6b7f]" aria-live="polite">
+      <p className="mb-3 text-[11px] text-[#7b8da5]" aria-live="polite">
         {treffer.length} von {karten.length} {einheit}
       </p>
 
@@ -187,7 +187,7 @@ export function Katalog({
               >
                 <div className="mb-2 flex items-start gap-3">
                   <div className="min-w-0 flex-1">
-                    {k.kategorie && <p className="mb-1 text-[11px] text-[#5b6b7f]">{k.kategorie}</p>}
+                    {k.kategorie && <p className="mb-1 text-[11px] text-[#7b8da5]">{k.kategorie}</p>}
                     <h2 className="text-[15px] font-semibold leading-snug text-[#f0f0f0]">
                       {/* Kein Vorabladen: Das Öffnen eines Eintrags wird gezählt. */}
                       <Link href={`${basis}/${k.id}`} prefetch={false} className="after:absolute after:inset-0 hover:text-[#00b8ff]">
@@ -201,7 +201,7 @@ export function Katalog({
                     aria-pressed={k.gemerkt}
                     aria-label={k.gemerkt ? `${k.titel} nicht mehr merken` : `${k.titel} merken`}
                     className={`relative z-10 -mr-1 -mt-1 rounded-md p-1.5 transition-colors ${
-                      k.gemerkt ? "text-[#00b8ff]" : "text-[#4a5568] hover:text-[#c9d4e4]"
+                      k.gemerkt ? "text-[#00b8ff]" : "text-[#7b8da5] hover:text-[#c9d4e4]"
                     }`}
                   >
                     {k.gemerkt ? <BookmarkCheck size={17} /> : <Bookmark size={17} />}
@@ -220,7 +220,7 @@ export function Katalog({
                     </span>
                   ))}
                   {k.tags.slice(0, 3).map((t) => (
-                    <span key={t} className="text-[10px] text-[#5b6b7f]">
+                    <span key={t} className="text-[10px] text-[#7b8da5]">
                       #{t}
                     </span>
                   ))}
@@ -256,7 +256,7 @@ export function Katalog({
             type="button"
             onClick={() => setAuswahl([])}
             aria-label="Auswahl leeren"
-            className="rounded-md p-1.5 text-[#5b6b7f] hover:text-[#c9d4e4]"
+            className="rounded-md p-1.5 text-[#7b8da5] hover:text-[#c9d4e4]"
           >
             <X size={15} />
           </button>

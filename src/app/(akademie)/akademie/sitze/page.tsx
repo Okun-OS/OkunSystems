@@ -33,7 +33,7 @@ export default async function SitzeSeite({
   if (staende.length === 0) {
     return (
       <div className="bg-[#0c1520] border border-[#1a2840] rounded-xl p-6 max-w-[520px] mx-auto">
-        <Users size={20} className="text-[#5b6b7f] mb-4" />
+        <Users size={20} className="text-[#7b8da5] mb-4" />
         <h1 className="text-lg font-semibold text-[#f0f0f0] mb-2">Keine weiteren Sitze</h1>
         <p className="text-[#888] text-sm leading-relaxed">
           Ihr Zugang gilt für Sie persönlich. Wenn Kolleginnen und Kollegen mitlernen sollen,
@@ -48,7 +48,7 @@ export default async function SitzeSeite({
   }
 
   const feld =
-    "w-full bg-[#080c14] border border-[#1a2840] rounded-lg px-3 py-2 text-sm text-[#f0f0f0] placeholder-[#4a5568] focus:border-[#00b8ff] focus:outline-none";
+    "w-full bg-[#080c14] border border-[#1a2840] rounded-lg px-3 py-2 text-sm text-[#f0f0f0] placeholder-[#7b8da5] focus:border-[#00b8ff] focus:outline-none";
 
   return (
     <div className="max-w-[620px] mx-auto">
@@ -73,7 +73,7 @@ export default async function SitzeSeite({
           <div key={s.kaufId} className="bg-[#0c1520] border border-[#1a2840] rounded-xl p-6">
             <div className="flex items-center justify-between gap-4 mb-5">
               <h2 className="text-[#f0f0f0] font-semibold text-sm">{s.produktName}</h2>
-              <span className="text-[11px] text-[#5b6b7f]">
+              <span className="text-[11px] text-[#7b8da5]">
                 {s.belegt} von {s.plaetze} belegt
               </span>
             </div>
@@ -81,7 +81,7 @@ export default async function SitzeSeite({
             <div className="space-y-2 mb-5">
               <div className="flex items-center justify-between gap-4 border-b border-[#12203a] pb-2">
                 <span className="text-xs text-[#c9d4e4]">Sie</span>
-                <span className="text-[11px] text-[#5b6b7f]">Käufer</span>
+                <span className="text-[11px] text-[#7b8da5]">Käufer</span>
               </div>
               {s.vergeben.map((v) => (
                 <div
@@ -90,7 +90,7 @@ export default async function SitzeSeite({
                 >
                   <div className="min-w-0">
                     <p className="text-xs text-[#c9d4e4] truncate">{v.name ?? v.email}</p>
-                    <p className="text-[11px] text-[#5b6b7f] truncate">
+                    <p className="text-[11px] text-[#7b8da5] truncate">
                       {v.email} · seit {v.seit.toLocaleDateString("de-DE")}
                     </p>
                     {mitFortschritt &&
@@ -103,7 +103,7 @@ export default async function SitzeSeite({
                           {v.fortschritt.bestanden ? " · Prüfung bestanden" : ""}
                         </p>
                       ) : (
-                        <p className="mt-1 text-[11px] text-[#5b6b7f]">Fortschritt nicht freigegeben</p>
+                        <p className="mt-1 text-[11px] text-[#7b8da5]">Fortschritt nicht freigegeben</p>
                       ))}
                   </div>
                   <form action={holeSitzZurueck}>
@@ -140,7 +140,7 @@ export default async function SitzeSeite({
                 </div>
               </form>
             ) : (
-              <p className="text-[11px] text-[#5b6b7f] border-t border-[#12203a] pt-5">
+              <p className="text-[11px] text-[#7b8da5] border-t border-[#12203a] pt-5">
                 Alle Sitze sind belegt. Nehmen Sie einen zurück, um ihn neu zu vergeben.
               </p>
             )}

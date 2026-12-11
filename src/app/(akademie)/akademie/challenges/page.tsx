@@ -55,7 +55,7 @@ export default async function ChallengeSeite() {
           <section key={titel} className="mb-8">
             <h2 className="mb-3 flex items-baseline gap-2 text-sm font-semibold text-[#f0f0f0]">
               {titel}
-              <span className="text-[11px] font-normal text-[#5b6b7f]">
+              <span className="text-[11px] font-normal text-[#7b8da5]">
                 {aufgaben.filter((a) => a.bestanden).length} / {aufgaben.length}
                 {aufgaben[0].spiel === null && " · mit KI-Auswertung"}
               </span>
@@ -74,14 +74,14 @@ export default async function ChallengeSeite() {
                     )}
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-sm text-[#c9d4e4]">{a.titel}</span>
-                      <span className="block truncate text-[11px] text-[#5b6b7f]">
+                      <span className="block truncate text-[11px] text-[#7b8da5]">
                         {a.lektionTitel ? `${a.kapitel} · ${a.lektionTitel}` : "Freie Challenge"}
                       </span>
                     </span>
                     {a.letztePunkte !== null && !a.bestanden && (
                       <span className="shrink-0 text-[11px] text-[#f5a524]">zuletzt {a.letztePunkte} Punkte</span>
                     )}
-                    {mitXp && <span className="shrink-0 font-mono text-[11px] text-[#5b6b7f]">{a.xp} XP</span>}
+                    {mitXp && <span className="shrink-0 font-mono text-[11px] text-[#7b8da5]">{a.xp} XP</span>}
                   </Link>
                 </li>
               ))}

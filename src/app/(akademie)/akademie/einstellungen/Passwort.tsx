@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 const feld =
-  "w-full bg-[#080c14] border border-[#1a2840] rounded-lg px-3.5 py-2.5 text-sm text-[#f0f0f0] placeholder-[#4a5568] focus:border-[#00b8ff] focus:outline-none";
+  "w-full bg-[#080c14] border border-[#1a2840] rounded-lg px-3.5 py-2.5 text-sm text-[#f0f0f0] placeholder-[#7b8da5] focus:border-[#00b8ff] focus:outline-none";
 
 /**
  * Das Passwort ändern.

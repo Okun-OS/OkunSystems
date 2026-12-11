@@ -99,7 +99,7 @@ export default async function AblaufEinzelseite({ params }: { params: Promise<{ 
                 {s.prompt && (
                   <div className="mt-3 rounded-lg border border-[#12203a] bg-[#080c14]">
                     <div className="flex items-center justify-between gap-3 border-b border-[#12203a] px-3.5 py-2">
-                      <span className="text-[11px] text-[#5b6b7f]">Prompt zu diesem Schritt</span>
+                      <span className="text-[11px] text-[#7b8da5]">Prompt zu diesem Schritt</span>
                       <Kopierknopf text={s.prompt} klein />
                     </div>
                     <pre className="max-h-[280px] overflow-auto whitespace-pre-wrap break-words p-3.5 font-mono text-[12px] leading-relaxed text-[#c9d4e4]">

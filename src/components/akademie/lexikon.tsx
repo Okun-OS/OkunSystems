@@ -60,13 +60,13 @@ export function Lexikon({ begriffe }: { begriffe: Begriff[] }) {
     <div>
       <label className="relative mb-4 block max-w-[440px]">
         <span className="sr-only">Begriff suchen</span>
-        <Search size={15} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#5b6b7f]" />
+        <Search size={15} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#7b8da5]" />
         <input
           type="search"
           value={suche}
           onChange={(e) => setSuche(e.target.value)}
           placeholder="Begriff suchen"
-          className="w-full rounded-lg border border-[#1a2840] bg-[#0c1520] py-2.5 pl-9 pr-3 text-sm text-[#f0f0f0] placeholder-[#4a5568] focus:border-[#00b8ff] focus:outline-none"
+          className="w-full rounded-lg border border-[#1a2840] bg-[#0c1520] py-2.5 pl-9 pr-3 text-sm text-[#f0f0f0] placeholder-[#7b8da5] focus:border-[#00b8ff] focus:outline-none"
         />
       </label>
 
@@ -84,7 +84,7 @@ export function Lexikon({ begriffe }: { begriffe: Begriff[] }) {
         </nav>
       )}
 
-      <p className="mb-4 text-[11px] text-[#5b6b7f]" aria-live="polite">
+      <p className="mb-4 text-[11px] text-[#7b8da5]" aria-live="polite">
         {treffer.length} von {begriffe.length} Begriffen
       </p>
 
@@ -116,12 +116,12 @@ export function Lexikon({ begriffe }: { begriffe: Begriff[] }) {
                     )}
                     {x.beispiel && (
                       <p className="mt-3 border-l-2 border-[#1a2840] pl-3 text-[13px] leading-relaxed text-[#8a9bb0]">
-                        <span className="text-[#5b6b7f]">Beispiel: </span>
+                        <span className="text-[#7b8da5]">Beispiel: </span>
                         {x.beispiel}
                       </p>
                     )}
                     {x.verwandt.length > 0 && (
-                      <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] text-[#5b6b7f]">
+                      <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] text-[#7b8da5]">
                         Siehe auch:
                         {x.verwandt.map((v) => {
                           const ziel = anker.get(fuerSuche(v));

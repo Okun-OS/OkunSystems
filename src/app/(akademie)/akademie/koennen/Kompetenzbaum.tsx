@@ -26,7 +26,7 @@ const FARBE: Record<Zustand, { ring: string; kern: string; text: string; label: 
   gemeistert: { ring: "#3ddc97", kern: "bg-[#0e2a20] border-[#3ddc97]/60", text: "text-[#3ddc97]", label: "gemeistert" },
   in_arbeit: { ring: "#00b8ff", kern: "bg-[#0a1c2c] border-[#00b8ff]/60", text: "text-[#00b8ff]", label: "in Arbeit" },
   offen: { ring: "#00b8ff", kern: "bg-[#0c1520] border-[#2a3d5c]", text: "text-[#c9d4e4]", label: "offen" },
-  wartet: { ring: "#3a4b63", kern: "bg-[#0a0f18] border-[#1a2840]", text: "text-[#5b6b7f]", label: "kommt später" },
+  wartet: { ring: "#3a4b63", kern: "bg-[#0a0f18] border-[#1a2840]", text: "text-[#7b8da5]", label: "kommt später" },
 };
 
 /**
@@ -133,7 +133,7 @@ export function Kompetenzbaum({ knoten, anordnung }: { knoten: Baumknoten[]; ano
         </div>
       </div>
 
-      <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-[11px] text-[#5b6b7f]" aria-label="Legende">
+      <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-[11px] text-[#7b8da5]" aria-label="Legende">
         <li className="flex items-center gap-1.5">
           <span className="h-2 w-2 rounded-full bg-[#3ddc97]" /> gemeistert
         </li>

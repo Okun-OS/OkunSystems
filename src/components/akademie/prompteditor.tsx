@@ -10,7 +10,7 @@ import { Kopierknopf } from "./kopierknopf";
 import { Promptwerkstatt } from "./promptwerkstatt";
 
 const feld =
-  "w-full rounded-lg border border-[#1a2840] bg-[#080c14] px-3 py-2 text-sm text-[#f0f0f0] placeholder-[#4a5568] focus:border-[#00b8ff] focus:outline-none";
+  "w-full rounded-lg border border-[#1a2840] bg-[#080c14] px-3 py-2 text-sm text-[#f0f0f0] placeholder-[#7b8da5] focus:border-[#00b8ff] focus:outline-none";
 
 /**
  * Einen eigenen Prompt schreiben.
@@ -126,7 +126,7 @@ export function Prompteditor({
             <Save size={14} /> {laeuft ? "Wird gespeichert …" : id === null ? "Anlegen" : "Speichern"}
           </button>
           {!mitPlatzhaltern && text.trim() && <Kopierknopf text={() => text} />}
-          <p className={`text-[11px] ${meldung?.fehler ? "text-[#ff6b6b]" : "text-[#5b6b7f]"}`} aria-live="polite">
+          <p className={`text-[11px] ${meldung?.fehler ? "text-[#ff6b6b]" : "text-[#7b8da5]"}`} aria-live="polite">
             {meldung?.text}
           </p>
         </div>

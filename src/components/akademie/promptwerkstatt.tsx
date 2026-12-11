@@ -9,7 +9,7 @@ import { alsText, offene, setzeEin, type Platzhalter } from "@/lib/akademie/vorl
 import { Kopierknopf } from "./kopierknopf";
 
 const feld =
-  "w-full rounded-lg border border-[#1a2840] bg-[#080c14] px-3 py-2 text-sm text-[#f0f0f0] placeholder-[#4a5568] focus:border-[#00b8ff] focus:outline-none";
+  "w-full rounded-lg border border-[#1a2840] bg-[#080c14] px-3 py-2 text-sm text-[#f0f0f0] placeholder-[#7b8da5] focus:border-[#00b8ff] focus:outline-none";
 
 /**
  * Einen Prompt mit Platzhaltern ausfüllen und mitnehmen.
@@ -93,7 +93,7 @@ export function Promptwerkstatt({
               </label>
             ))}
           </div>
-          <p className="mt-4 text-[11px] leading-relaxed text-[#5b6b7f]">
+          <p className="mt-4 text-[11px] leading-relaxed text-[#7b8da5]">
             Was Sie hier eintragen, bleibt in Ihrem Browser und wird nicht gespeichert.
           </p>
         </div>
@@ -133,7 +133,7 @@ export function Promptwerkstatt({
           )}
         </div>
 
-        <p className="mt-3 text-[11px] text-[#5b6b7f]" aria-live="polite">
+        <p className="mt-3 text-[11px] text-[#7b8da5]" aria-live="polite">
           {offen.length > 0
             ? `Noch offen: ${offen.map((n) => beschriftung[n] ?? n).join(", ")}`
             : platzhalter.length > 0

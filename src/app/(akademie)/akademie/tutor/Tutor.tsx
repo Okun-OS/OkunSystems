@@ -93,7 +93,7 @@ export function Tutor({
                           prefetch={false}
                           className="group flex items-center gap-2.5 rounded-md px-1 py-1 text-[12.5px] text-[#8a9bb0] hover:text-[#f0f0f0]"
                         >
-                          <span className="font-mono text-[11px] text-[#5b6b7f]">[{q.nummer}]</span>
+                          <span className="font-mono text-[11px] text-[#7b8da5]">[{q.nummer}]</span>
                           {q.marke && <PlayCircle size={13} className="shrink-0 text-[#00b8ff]" aria-hidden />}
                           <span className="min-w-0 flex-1 truncate group-hover:underline">{q.titel}</span>
                           {q.marke && <span className="shrink-0 font-mono text-[11px] text-[#00b8ff]">{q.marke}</span>}
@@ -111,7 +111,7 @@ export function Tutor({
 
       <form onSubmit={sende} className="sticky bottom-4 rounded-xl border border-[#1f3049] bg-[#0a121d]/95 p-3 shadow-[0_12px_40px_rgba(0,0,0,.5)] backdrop-blur">
         {lektion && (
-          <p className="mb-2 px-1 text-[11px] text-[#5b6b7f]">
+          <p className="mb-2 px-1 text-[11px] text-[#7b8da5]">
             Sie fragen aus der Lektion „{lektion.titel}“ — Stellen daraus haben Vorrang.
           </p>
         )}
@@ -128,7 +128,7 @@ export function Tutor({
               maxLength={FRAGE_MAX}
               disabled={laeuft || rest <= 0}
               placeholder={rest <= 0 ? "Für heute sind alle Fragen gestellt." : "Ihre Frage zum Kurs …"}
-              className="w-full resize-none bg-transparent px-2 py-1.5 text-sm text-[#f0f0f0] placeholder-[#4a5568] focus:outline-none disabled:opacity-60"
+              className="w-full resize-none bg-transparent px-2 py-1.5 text-sm text-[#f0f0f0] placeholder-[#7b8da5] focus:outline-none disabled:opacity-60"
             />
           </label>
           <button
@@ -140,7 +140,7 @@ export function Tutor({
             {laeuft ? <Loader2 size={17} className="animate-spin motion-reduce:animate-none" /> : <SendHorizontal size={17} />}
           </button>
         </div>
-        <p className="mt-2 flex flex-wrap items-center gap-x-3 px-1 text-[11px] text-[#5b6b7f]" aria-live="polite">
+        <p className="mt-2 flex flex-wrap items-center gap-x-3 px-1 text-[11px] text-[#7b8da5]" aria-live="polite">
           <span>
             Noch {rest} von {grenze} Fragen heute
           </span>
@@ -157,7 +157,7 @@ export function Tutor({
           }}
           className="mt-6"
         >
-          <button className="inline-flex items-center gap-1.5 text-[11px] text-[#5b6b7f] hover:text-[#ff6b6b]">
+          <button className="inline-flex items-center gap-1.5 text-[11px] text-[#7b8da5] hover:text-[#ff6b6b]">
             <Trash2 size={12} /> Verlauf löschen
           </button>
         </form>

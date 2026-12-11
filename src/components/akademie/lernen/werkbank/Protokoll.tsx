@@ -13,7 +13,7 @@ function Paket({ vorher, nachher, szenario }: { vorher: Daten; nachher: Daten; s
     return i < 0 ? 999 : i;
   };
   const schluessel = [...new Set([...Object.keys(vorher), ...Object.keys(nachher)])].sort((a, b) => rang(a) - rang(b));
-  if (schluessel.length === 0) return <p className="text-[11.5px] text-[#5b6b7f]">Noch leer.</p>;
+  if (schluessel.length === 0) return <p className="text-[11.5px] text-[#7b8da5]">Noch leer.</p>;
   return (
     <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
       {schluessel.map((s) => {
@@ -22,7 +22,7 @@ function Paket({ vorher, nachher, szenario }: { vorher: Daten; nachher: Daten; s
         return (
           <div key={s} className="contents">
             <dt className="font-mono text-[10.5px] text-[#8a9bb0]">{szenario.felder.find((f) => f.key === s)?.label ?? s}</dt>
-            <dd className={`font-mono text-[11px] ${istLeer(w) ? "text-[#5b6b7f]" : neu ? "text-[#3ddc97]" : "text-[#c9d4e4]"}`}>
+            <dd className={`font-mono text-[11px] ${istLeer(w) ? "text-[#7b8da5]" : neu ? "text-[#3ddc97]" : "text-[#c9d4e4]"}`}>
               {istLeer(w) ? "— leer" : String(w)}
               {neu && !istLeer(w) && <span className="ml-1.5 text-[9.5px] text-[#3ddc97]/80">neu</span>}
             </dd>
@@ -62,17 +62,17 @@ export function Protokoll({ lauf, bis, szenario, fertig }: { lauf: Lauf; bis: nu
                     </span>
                     <span className={`block text-[12px] leading-snug ${s.status === "fehler" ? "text-[#ff9c9c]" : "text-[#c9d4e4]"}`}>{s.meldung}</span>
                   </span>
-                  <span className="shrink-0 font-mono text-[10px] text-[#5b6b7f]">
+                  <span className="shrink-0 font-mono text-[10px] text-[#7b8da5]">
                     {s.ausgangsport ? `→ ${AUSGANGSNAME[s.ausgangsport] ?? s.ausgangsport}` : "Ende"}
                   </span>
                 </summary>
                 <div className="space-y-2.5 border-t border-[#12203a] px-3 py-2.5">
                   {s.begruendung && <p className="text-[12px] leading-relaxed text-[#8a9bb0]">{s.begruendung}</p>}
                   <div>
-                    <p className="mb-1 font-mono text-[9px] uppercase tracking-[0.18em] text-[#5b6b7f]">Datenpaket nach diesem Schritt</p>
+                    <p className="mb-1 font-mono text-[9px] uppercase tracking-[0.18em] text-[#7b8da5]">Datenpaket nach diesem Schritt</p>
                     <Paket vorher={s.eingang} nachher={s.ausgang} szenario={szenario} />
                   </div>
-                  <p className="font-mono text-[10px] text-[#5b6b7f]">
+                  <p className="font-mono text-[10px] text-[#7b8da5]">
                     Dauer (simuliert): {s.dauerMs} ms{s.versuche && s.versuche > 1 ? ` · ${s.versuche} Versuche` : ""}
                   </p>
                 </div>

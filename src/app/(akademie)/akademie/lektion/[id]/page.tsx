@@ -111,7 +111,7 @@ export default async function LektionSeite({
     <div className={programm ? "max-w-[1180px]" : "max-w-[900px]"}>
       <Link
         href="/akademie"
-        className="text-[#5b6b7f] hover:text-[#c9d4e4] text-xs flex items-center gap-1 mb-4"
+        className="text-[#7b8da5] hover:text-[#c9d4e4] text-xs flex items-center gap-1 mb-4"
       >
         <ArrowLeft size={14} /> {lektion.chapter.title}
       </Link>
@@ -139,7 +139,7 @@ export default async function LektionSeite({
 
       {!programm && art === "video" && !video && (
         <div className="bg-[#0c1520] border border-[#1a2840] rounded-xl p-8 text-center mt-4">
-          <FileText size={20} className="text-[#5b6b7f] mx-auto mb-3" />
+          <FileText size={20} className="text-[#7b8da5] mx-auto mb-3" />
           <p className="text-[#888] text-sm">Für diese Lektion liegt noch kein Video bereit.</p>
         </div>
       )}
@@ -212,7 +212,7 @@ export default async function LektionSeite({
           <Bot size={17} className="shrink-0 text-[#00b8ff]" />
           <span className="min-w-0 flex-1">
             Frage zu dieser Lektion?
-            <span className="block text-[12px] text-[#5b6b7f]">Der Tutor antwortet aus dem Kurs und zeigt die Stelle.</span>
+            <span className="block text-[12px] text-[#7b8da5]">Der Tutor antwortet aus dem Kurs und zeigt die Stelle.</span>
           </span>
         </Link>
       )}

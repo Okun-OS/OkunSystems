@@ -50,7 +50,7 @@ export default async function EinstellungenSeite({
           />
           <span>
             <span className="block text-sm text-[#c9d4e4]">Animationen</span>
-            <span className="block text-[11.5px] text-[#5b6b7f] leading-relaxed mt-0.5">
+            <span className="block text-[11.5px] text-[#7b8da5] leading-relaxed mt-0.5">
               Bewegung beim Levelaufstieg, beim Abschluss eines Moduls und im Kompetenzbaum. Ist
               in Ihrem Gerät „Bewegung reduzieren“ eingestellt, bleiben sie ohnehin aus.
             </span>
@@ -68,7 +68,7 @@ export default async function EinstellungenSeite({
             />
             <span>
               <span className="block text-sm text-[#c9d4e4]">Erinnerung per E-Mail</span>
-              <span className="block text-[11.5px] text-[#5b6b7f] leading-relaxed mt-0.5">
+              <span className="block text-[11.5px] text-[#7b8da5] leading-relaxed mt-0.5">
                 Eine kurze Nachricht mit Ihrem nächsten Schritt, wenn Sie eine Woche nicht gelernt
                 haben. Höchstens eine in der Woche; nach vier Wochen hören sie von selbst auf.
                 Abschaltbar hier oder über den Link in jeder Nachricht.
@@ -91,7 +91,7 @@ export default async function EinstellungenSeite({
                 <span className="block text-sm text-[#c9d4e4]">
                   Lernfortschritt mit {geber.map((g) => g.name ?? g.email).join(" und ")} teilen
                 </span>
-                <span className="block text-[11.5px] text-[#5b6b7f] leading-relaxed mt-0.5">
+                <span className="block text-[11.5px] text-[#7b8da5] leading-relaxed mt-0.5">
                   Ihr Zugang wurde für Sie gekauft. Wenn Sie zustimmen, sieht die Person, die ihn gekauft
                   hat: wie viele Lektionen Sie abgeschlossen haben, wann Sie zuletzt gelernt haben und ob
                   Sie die Prüfung bestanden haben. Nichts sonst — keine Antworten, keine Punkte, keine

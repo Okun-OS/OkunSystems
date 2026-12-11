@@ -155,7 +155,7 @@ export function Studio({
                 <m.Symbol size={16} />
               </span>
               <span className="min-w-0">
-                <span className="hidden font-mono text-[9px] uppercase tracking-[0.2em] text-[#5b6b7f] sm:block">Schritt {i + 1}</span>
+                <span className="hidden font-mono text-[9px] uppercase tracking-[0.2em] text-[#7b8da5] sm:block">Schritt {i + 1}</span>
                 <span className={`block text-[12.5px] font-semibold sm:text-[14px] ${an ? "text-[#f0f0f0]" : "text-[#c9d4e4]"}`}>{m.name}</span>
                 <span className="hidden truncate text-[11.5px] text-[#8a9bb0] sm:block">{m.kurz}</span>
               </span>

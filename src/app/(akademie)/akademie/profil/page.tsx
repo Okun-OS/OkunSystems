@@ -93,7 +93,7 @@ export default async function ProfilSeite({
                     <li key={z.id} className="rounded-xl border border-[#1a2840] bg-[#0c1520] p-4 sm:p-5">
                       <div className="mb-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
                         <h2 className="mr-auto text-sm font-semibold text-[#f0f0f0]">{z.titel}</h2>
-                        <span className="font-mono text-[11px] text-[#5b6b7f]">
+                        <span className="font-mono text-[11px] text-[#7b8da5]">
                           {z.bestanden} von {z.von} Übungen
                         </span>
                       </div>
@@ -125,7 +125,7 @@ export default async function ProfilSeite({
                   );
                 })}
               </ul>
-              <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-[11px] text-[#5b6b7f]" aria-label="Legende">
+              <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-[11px] text-[#7b8da5]" aria-label="Legende">
                 <li className="flex items-center gap-1.5">
                   <span className="h-1.5 w-4 rounded-full bg-[#00b8ff]" /> in Übungen nachgewiesen
                 </li>
@@ -138,7 +138,7 @@ export default async function ProfilSeite({
                   </li>
                 )}
               </ul>
-              <p className="mt-4 text-[12px] text-[#5b6b7f]">
+              <p className="mt-4 text-[12px] text-[#7b8da5]">
                 {p.erste && `Erste Einstufung am ${tag(p.erste.am)}`}
                 {p.einstufungen > 1 && p.neueste && ` · zuletzt am ${tag(p.neueste.am)}`}
                 {!zeigeFormular && (

@@ -161,7 +161,7 @@ export function Lernraum({
         <div className="pointer-events-none absolute -right-24 -top-28 h-64 w-64 rounded-full bg-[#00b8ff]/[0.07] blur-3xl" aria-hidden />
         <div className="relative grid gap-5 p-6 sm:p-7 lg:grid-cols-[1fr_1.05fr]">
           <div>
-            <p className="mb-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px] uppercase tracking-[0.2em] text-[#5b6b7f]">
+            <p className="mb-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px] uppercase tracking-[0.2em] text-[#7b8da5]">
               <span className="rounded border border-[#00b8ff]/40 px-1.5 py-0.5 text-[#00b8ff]">{lektion.id}</span>
               <span>{FORMAT[lektion.template]}</span>
               <span className="inline-flex items-center gap-1">
@@ -171,10 +171,10 @@ export function Lernraum({
             {lektion.practiceCase && (
               <>
                 <p className="text-[11px] text-[#8a9bb0]">Der Praxisfall</p>
-                <p className="text-[19px] font-semibold leading-snug text-[#f0f0f0]">{lektion.practiceCase}</p>
+                <h2 className="text-[19px] font-semibold leading-snug text-[#f0f0f0]">{lektion.practiceCase}</h2>
               </>
             )}
-            <p className="mt-3 flex items-start gap-1.5 text-[11.5px] leading-relaxed text-[#5b6b7f]">
+            <p className="mt-3 flex items-start gap-1.5 text-[11.5px] leading-relaxed text-[#7b8da5]">
               <CircleSlash size={12} className="mt-0.5 shrink-0" />
               In dieser Lektion rechnet kein KI-Modell. Beispiele und Daten sind vorbereitet, erfunden und als solche gekennzeichnet.
             </p>
@@ -208,12 +208,12 @@ export function Lernraum({
                   an ? "bg-[#12203a] font-semibold text-[#f0f0f0]" : "text-[#8a9bb0] hover:text-[#c9d4e4]"
                 }`}
               >
-                <span className={`font-mono text-[10px] ${an ? "text-[#00b8ff]" : "text-[#5b6b7f]"}`}>{String(i + 1).padStart(2, "0")}</span>
+                <span className={`font-mono text-[10px] ${an ? "text-[#00b8ff]" : "text-[#7b8da5]"}`}>{String(i + 1).padStart(2, "0")}</span>
                 {s.title}
               </button>
             );
           })}
-          <span className="ml-auto flex shrink-0 items-center pl-3 font-mono text-[10px] text-[#5b6b7f]" aria-live="polite">
+          <span className="ml-auto flex shrink-0 items-center pl-3 font-mono text-[10px] text-[#7b8da5]" aria-live="polite">
             {vorschau ? "Vorschau · nichts wird gespeichert" : status === "speichert" ? "speichert …" : status === "gespeichert" ? "gespeichert" : status === "fehler" ? "nicht gespeichert" : ""}
           </span>
         </nav>
@@ -221,6 +221,8 @@ export function Lernraum({
 
       {/* ——— Der Abschnitt ——— */}
       <div key={abschnitt} className={aktuell.type === "stage" ? "" : "ak-auf"}>
+        {/* Für alle, die mit Überschriften durch die Seite gehen: Jeder Abschnitt hat eine. */}
+        <h2 className="sr-only">{aktuell.title}</h2>
         {aktuell.type === "intro" && (
           <div className="grid gap-5 lg:grid-cols-[0.9fr_1.1fr]">
             <figure className="relative self-start overflow-hidden rounded-2xl border border-[#00b8ff]/30 bg-[#00b8ff]/[0.04] p-6 sm:p-7">
@@ -273,9 +275,9 @@ export function Lernraum({
                   sichere({ transfer: e.target.value, abschnitt });
                 }}
                 placeholder="Schreib auf, was du übertragen würdest. Ohne echte Namen und Angaben."
-                className="w-full resize-y rounded-lg border border-[#1a2840] bg-[#080c14] px-3 py-2.5 text-[13.5px] leading-relaxed text-[#f0f0f0] placeholder-[#4a5568] focus:border-[#00b8ff] focus:outline-none"
+                className="w-full resize-y rounded-lg border border-[#1a2840] bg-[#080c14] px-3 py-2.5 text-[13.5px] leading-relaxed text-[#f0f0f0] placeholder-[#7b8da5] focus:border-[#00b8ff] focus:outline-none"
               />
-              <p className="mt-2 text-[11.5px] leading-relaxed text-[#5b6b7f]">Niemand liest oder bewertet diese Antwort. Sie wird gespeichert, damit du sie wiederfindest.</p>
+              <p className="mt-2 text-[11.5px] leading-relaxed text-[#7b8da5]">Niemand liest oder bewertet diese Antwort. Sie wird gespeichert, damit du sie wiederfindest.</p>
             </div>
           </div>
         )}
@@ -319,7 +321,7 @@ export function Lernraum({
                 ) : (
                   <span className="text-[#c9d4e4]">{q.title}</span>
                 )}
-                {q.note && <span className="text-[#5b6b7f]"> — {q.note}</span>}
+                {q.note && <span className="text-[#7b8da5]"> — {q.note}</span>}
               </li>
             ))}
           </ul>

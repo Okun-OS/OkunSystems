@@ -20,7 +20,7 @@ export default async function ChallengeEinzelseite({ params }: { params: Promise
 
   return (
     <div className="max-w-[760px]">
-      <Link href="/akademie/challenges" className="mb-5 inline-flex items-center gap-1 text-xs text-[#5b6b7f] hover:text-[#c9d4e4]">
+      <Link href="/akademie/challenges" className="mb-5 inline-flex items-center gap-1 text-xs text-[#7b8da5] hover:text-[#c9d4e4]">
         <ArrowLeft size={14} /> Challenges
       </Link>
       <Uebung

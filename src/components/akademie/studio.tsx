@@ -22,7 +22,7 @@ export type StudioRahmen = {
 };
 
 const feld =
-  "w-full rounded-lg border border-[#1a2840] bg-[#080c14] px-3 py-2 text-sm text-[#f0f0f0] placeholder-[#4a5568] focus:border-[#00b8ff] focus:outline-none";
+  "w-full rounded-lg border border-[#1a2840] bg-[#080c14] px-3 py-2 text-sm text-[#f0f0f0] placeholder-[#7b8da5] focus:border-[#00b8ff] focus:outline-none";
 
 /**
  * Das Prompt Studio.
@@ -153,9 +153,9 @@ export function Studio({
                 <span className="mb-1 flex items-baseline gap-2 text-xs text-[#c9d4e4]">
                   {f.label}
                   {f.pflicht ? (
-                    <span className="text-[10px] text-[#5b6b7f]">Pflicht</span>
+                    <span className="text-[10px] text-[#7b8da5]">Pflicht</span>
                   ) : (
-                    <span className="text-[10px] text-[#5b6b7f]">freiwillig</span>
+                    <span className="text-[10px] text-[#7b8da5]">freiwillig</span>
                   )}
                 </span>
                 {f.art === "text" ? (
@@ -184,7 +184,7 @@ export function Studio({
                     className={feld}
                   />
                 )}
-                {f.hilfe && <span className="mt-1 block text-[11px] leading-relaxed text-[#5b6b7f]">{f.hilfe}</span>}
+                {f.hilfe && <span className="mt-1 block text-[11px] leading-relaxed text-[#7b8da5]">{f.hilfe}</span>}
               </label>
             ))}
           </div>
@@ -211,7 +211,7 @@ export function Studio({
                   style={{ width: `${anteil}%` }}
                 />
               </div>
-              <p className="mt-1.5 text-[11px] text-[#5b6b7f]" aria-live="polite">
+              <p className="mt-1.5 text-[11px] text-[#7b8da5]" aria-live="polite">
                 {stand.fehlt.length === 0
                   ? "Alle Pflichtangaben stehen."
                   : `${stand.erfuellt} von ${stand.von} Pflichtangaben — es fehlt: ${stand.fehlt.join(", ")}`}
@@ -256,7 +256,7 @@ export function Studio({
             </button>
           </div>
           {meldung && <p className="mt-2 text-[11px] text-[#ff6b6b]">{meldung}</p>}
-          <p className="mt-3 text-[11px] leading-relaxed text-[#5b6b7f]">
+          <p className="mt-3 text-[11px] leading-relaxed text-[#7b8da5]">
             Das Studio setzt den Text zusammen, ohne ihn an eine KI zu schicken. Ihre Eingaben bleiben im
             Browser, bis Sie den Prompt speichern.
           </p>

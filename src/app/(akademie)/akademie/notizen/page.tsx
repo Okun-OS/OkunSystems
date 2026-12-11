@@ -40,7 +40,7 @@ export default async function NotizenSeite() {
         <div className="space-y-8">
           {lektionen.map((l) => (
             <section key={l.id}>
-              <p className="text-[11px] text-[#5b6b7f] mb-1">{l.chapter.title}</p>
+              <p className="text-[11px] text-[#7b8da5] mb-1">{l.chapter.title}</p>
               <Link
                 href={`/akademie/lektion/${l.id}`}
                 className="text-[#f0f0f0] font-semibold text-sm hover:text-[#00b8ff]"

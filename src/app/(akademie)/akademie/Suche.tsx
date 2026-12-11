@@ -121,7 +121,7 @@ export function Suche({ offen, schliesse }: { offen: boolean; schliesse: () => v
           {laedt ? (
             <Loader2 size={17} className="shrink-0 animate-spin text-[#00b8ff] motion-reduce:animate-none" />
           ) : (
-            <Search size={17} className="shrink-0 text-[#5b6b7f]" />
+            <Search size={17} className="shrink-0 text-[#7b8da5]" />
           )}
           <input
             autoFocus
@@ -136,14 +136,14 @@ export function Suche({ offen, schliesse }: { offen: boolean; schliesse: () => v
             onKeyDown={taste}
             maxLength={80}
             placeholder="Lektionen, Prompts, Begriffe, eigene Notizen …"
-            className="h-14 min-w-0 flex-1 bg-transparent text-[15px] text-[#f0f0f0] placeholder-[#4a5568] focus:outline-none"
+            className="h-14 min-w-0 flex-1 bg-transparent text-[15px] text-[#f0f0f0] placeholder-[#7b8da5] focus:outline-none"
           />
-          <kbd className="hidden shrink-0 rounded border border-[#1a2840] px-1.5 py-0.5 font-mono text-[10px] text-[#5b6b7f] sm:block">Esc</kbd>
+          <kbd className="hidden shrink-0 rounded border border-[#1a2840] px-1.5 py-0.5 font-mono text-[10px] text-[#7b8da5] sm:block">Esc</kbd>
         </div>
 
         <div className="min-h-0 flex-1 overflow-y-auto">
           {zuKurz ? (
-            <p className="px-5 py-6 text-[13px] leading-relaxed text-[#5b6b7f]">
+            <p className="px-5 py-6 text-[13px] leading-relaxed text-[#7b8da5]">
               Gesucht wird in Lektionen und dem, was in den Videos gesagt wird, in Materialien, Übungen und der
               Bibliothek — und in Ihren eigenen Notizen, Prompts und Projekten.
             </p>
@@ -155,7 +155,7 @@ export function Suche({ offen, schliesse }: { offen: boolean; schliesse: () => v
             <ul id="suchtreffer" ref={liste} role="listbox" aria-label="Treffer" className="py-2">
               {gruppen.map((g) => (
                 <li key={g.name} role="presentation">
-                  <p className="px-5 pb-1 pt-3 font-mono text-[9px] uppercase tracking-[0.22em] text-[#4d6078]">{g.name}</p>
+                  <p className="px-5 pb-1 pt-3 font-mono text-[9px] uppercase tracking-[0.22em] text-[#7b8da5]">{g.name}</p>
                   <ul role="group" aria-label={g.name}>
                     {g.treffer.map(({ t, nr }) => (
                       <li
@@ -197,7 +197,7 @@ export function Suche({ offen, schliesse }: { offen: boolean; schliesse: () => v
                           )}
                         </span>
                         {t.marke && <span className="shrink-0 font-mono text-[11px] text-[#00b8ff]">{t.marke}</span>}
-                        {nr === aktiv && <CornerDownLeft size={13} className="shrink-0 text-[#5b6b7f]" aria-hidden />}
+                        {nr === aktiv && <CornerDownLeft size={13} className="shrink-0 text-[#7b8da5]" aria-hidden />}
                       </li>
                     ))}
                   </ul>
@@ -207,7 +207,7 @@ export function Suche({ offen, schliesse }: { offen: boolean; schliesse: () => v
           )}
         </div>
 
-        <p className="hidden border-t border-[#12203a] px-5 py-2.5 text-[10.5px] text-[#5b6b7f] sm:block" aria-hidden>
+        <p className="hidden border-t border-[#12203a] px-5 py-2.5 text-[10.5px] text-[#7b8da5] sm:block" aria-hidden>
           ↑ ↓ wählen · Enter öffnen · Esc schließen
         </p>
         <p className="sr-only" role="status" aria-live="polite">

@@ -42,7 +42,7 @@ export default async function EigenerPromptSeite({
     <div className="max-w-[920px]">
       <Link
         href="/akademie/prompts?ansicht=eigene"
-        className="mb-5 inline-flex items-center gap-1 text-xs text-[#5b6b7f] hover:text-[#c9d4e4]"
+        className="mb-5 inline-flex items-center gap-1 text-xs text-[#7b8da5] hover:text-[#c9d4e4]"
       >
         <ArrowLeft size={14} /> Meine Prompts
       </Link>
@@ -79,8 +79,8 @@ export default async function EigenerPromptSeite({
                 <li key={v.nummer} className="rounded-lg border border-[#1a2840] bg-[#0c1520]">
                   <details>
                     <summary className="flex cursor-pointer flex-wrap items-center gap-x-3 gap-y-1 px-4 py-3 text-sm text-[#c9d4e4]">
-                      <span className="font-mono text-[11px] text-[#5b6b7f]">Stand {v.nummer}</span>
-                      <span className="text-[11px] text-[#5b6b7f]">{datum(v.am)}</span>
+                      <span className="font-mono text-[11px] text-[#7b8da5]">Stand {v.nummer}</span>
+                      <span className="text-[11px] text-[#7b8da5]">{datum(v.am)}</span>
                       {v.notiz && <span className="text-[12px] text-[#8a9bb0]">{v.notiz}</span>}
                       {i === 0 && (
                         <span className="ml-auto rounded border border-[#00b8ff]/40 px-1.5 py-0.5 text-[10px] text-[#00b8ff]">

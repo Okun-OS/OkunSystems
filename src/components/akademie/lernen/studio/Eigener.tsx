@@ -87,7 +87,7 @@ export function Eigener({
               maxLength={120}
               placeholder="Name deines Prompts"
               onChange={(e) => onAendere({ ...eigener, titel: e.target.value })}
-              className="min-w-0 flex-1 rounded-lg border border-[#1a2840] bg-[#0c1520] px-3 py-2 text-[14px] font-semibold text-[#f0f0f0] placeholder-[#4a5568] focus:border-[#00b8ff] focus:outline-none"
+              className="min-w-0 flex-1 rounded-lg border border-[#1a2840] bg-[#0c1520] px-3 py-2 text-[14px] font-semibold text-[#f0f0f0] placeholder-[#7b8da5] focus:border-[#00b8ff] focus:outline-none"
             />
             <button
               type="button"
@@ -132,7 +132,7 @@ export function Eigener({
                   maxLength={1200}
                   onChange={(e) => setze(b.key, { text: e.target.value, an: e.target.value.trim() ? true : s.an })}
                   placeholder={inhalt.fall.texte[b.key] ? `Zum Beispiel: ${inhalt.fall.texte[b.key]}` : ""}
-                  className="w-full resize-y rounded-lg border border-[#12203a] bg-[#080c14] px-3 py-2 text-[13.5px] leading-relaxed text-[#f0f0f0] placeholder-[#3d4a5c] focus:border-[#00b8ff] focus:outline-none"
+                  className="w-full resize-y rounded-lg border border-[#12203a] bg-[#080c14] px-3 py-2 text-[13.5px] leading-relaxed text-[#f0f0f0] placeholder-[#7b8da5] focus:border-[#00b8ff] focus:outline-none"
                 />
               </div>
             );
@@ -162,14 +162,14 @@ export function Eigener({
         <section aria-label="Dein Prompt" className="space-y-3 xl:sticky xl:top-4 xl:self-start">
           <div className="rounded-xl border border-[#1a2840] bg-[#0c1520] p-5">
             <div className="mb-3 flex items-center justify-between gap-3">
-              <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-[#5b6b7f]">Dein Prompt</p>
-              <p className="font-mono text-[10px] text-[#5b6b7f]">{woerter(gesetzt.text)} Wörter</p>
+              <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-[#7b8da5]">Dein Prompt</p>
+              <p className="font-mono text-[10px] text-[#7b8da5]">{woerter(gesetzt.text)} Wörter</p>
             </div>
             <Auftragstext
               bausteine={bausteine}
               stand={eigener.stand}
               variablen={eigener.variablen}
-              leer={<p className="rounded-lg border border-dashed border-[#33496b] px-4 py-6 text-[13px] text-[#5b6b7f]">Noch leer. Schreib links in einen Baustein — hier setzt sich dein Prompt zusammen.</p>}
+              leer={<p className="rounded-lg border border-dashed border-[#33496b] px-4 py-6 text-[13px] text-[#7b8da5]">Noch leer. Schreib links in einen Baustein — hier setzt sich dein Prompt zusammen.</p>}
             />
             <div className="mt-4 flex flex-wrap gap-1.5">
               <button type="button" disabled={leer} className={knopf} onClick={async () => sag(await kopiere(gesetzt.text), "In der Zwischenablage.")}>
@@ -205,7 +205,7 @@ export function Eigener({
           </div>
 
           <div className="rounded-xl border border-[#1a2840] bg-[#0c1520] p-5">
-            <p className="mb-2.5 font-mono text-[9px] uppercase tracking-[0.22em] text-[#5b6b7f]">Hinweise aus festen Regeln</p>
+            <p className="mb-2.5 font-mono text-[9px] uppercase tracking-[0.22em] text-[#7b8da5]">Hinweise aus festen Regeln</p>
             {hinweise.length === 0 ? (
               <p className="flex items-start gap-2 text-[12.5px] leading-relaxed text-[#9be8c6]">
                 <Check size={14} className="mt-0.5 shrink-0" /> Alle sechs Bausteine sind gesetzt, kein Platzhalter ist offen. Ob der Prompt trägt, zeigt erst ein Versuch mit einem Modell — und deine Prüfung des Ergebnisses.
@@ -214,7 +214,7 @@ export function Eigener({
               <ul className="space-y-1.5">
                 {hinweise.map((h, i) => (
                   <li key={i} className="flex items-start gap-2 text-[12.5px] leading-relaxed text-[#c9d4e4]">
-                    <CircleAlert size={13} className={`mt-0.5 shrink-0 ${h.art === "fehlt" ? "text-[#5b6b7f]" : "text-[#f5a524]"}`} />
+                    <CircleAlert size={13} className={`mt-0.5 shrink-0 ${h.art === "fehlt" ? "text-[#7b8da5]" : "text-[#f5a524]"}`} />
                     {h.text}
                   </li>
                 ))}
@@ -231,7 +231,7 @@ export function Eigener({
 
           <div className="rounded-xl border border-[#1a2840] bg-[#0c1520] p-5">
             <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
-              <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-[#5b6b7f]">
+              <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-[#7b8da5]">
                 Fassungen ({eigener.fassungen.length}/{FASSUNGEN_MAX})
               </p>
               <div className="flex gap-1.5">
@@ -267,7 +267,7 @@ export function Eigener({
                   <li key={f.id} className="flex flex-wrap items-center gap-2 rounded-lg border border-[#12203a] px-3 py-1.5">
                     <span className="min-w-0 flex-1 truncate text-[12.5px] text-[#c9d4e4]">
                       {f.name}
-                      <span className="ml-2 font-mono text-[10px] text-[#5b6b7f]">{new Date(f.am).toLocaleString("de-DE", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}</span>
+                      <span className="ml-2 font-mono text-[10px] text-[#7b8da5]">{new Date(f.am).toLocaleString("de-DE", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}</span>
                     </span>
                     <button type="button" className="text-[11.5px] text-[#00b8ff] hover:underline" onClick={() => setVergleichMit(vergleichMit === f.id ? null : f.id)} aria-pressed={vergleichMit === f.id}>
                       {vergleichMit === f.id ? "Vergleich aus" : "vergleichen"}
@@ -277,7 +277,7 @@ export function Eigener({
                     </button>
                     <button
                       type="button"
-                      className="text-[#5b6b7f] hover:text-[#ff6b6b]"
+                      className="text-[#7b8da5] hover:text-[#ff6b6b]"
                       aria-label={`${f.name} löschen`}
                       onClick={() => {
                         onAendere({ ...eigener, fassungen: eigener.fassungen.filter((x) => x.id !== f.id) });
@@ -298,7 +298,7 @@ export function Eigener({
                 <ul className="flex flex-wrap gap-1.5">
                   {bausteine.map((b) => {
                     const d = diff[b.key];
-                    const ton = d === "gleich" ? "border-[#1f3252] text-[#5b6b7f]" : d === "entfernt" ? "border-[#ff6b6b]/50 text-[#ff9c9c]" : d === "neu" ? "border-[#3ddc97]/50 text-[#9be8c6]" : "border-[#f5a524]/50 text-[#f5c46b]";
+                    const ton = d === "gleich" ? "border-[#1f3252] text-[#7b8da5]" : d === "entfernt" ? "border-[#ff6b6b]/50 text-[#ff9c9c]" : d === "neu" ? "border-[#3ddc97]/50 text-[#9be8c6]" : "border-[#f5a524]/50 text-[#f5c46b]";
                     return (
                       <li key={b.key} className={`rounded-md border px-2 py-0.5 text-[11px] ${ton}`}>
                         {b.label}: {UNTERSCHIED[d]}

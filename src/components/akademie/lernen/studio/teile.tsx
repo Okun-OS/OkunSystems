@@ -66,8 +66,8 @@ export function Auftragstext({
       })}
       {fehlende.map((b) => (
         <div key={b.key} className="rounded-lg border border-dashed border-[#1f3252] py-2 pl-4 pr-3">
-          <span className="mb-0.5 block font-mono text-[8.5px] uppercase tracking-[0.2em] text-[#4a5568]">{b.label} · fehlt</span>
-          <p className="text-[12.5px] leading-snug text-[#5b6b7f]">{b.leitfrage} — das muss das Modell raten.</p>
+          <span className="mb-0.5 block font-mono text-[8.5px] uppercase tracking-[0.2em] text-[#7b8da5]">{b.label} · fehlt</span>
+          <p className="text-[12.5px] leading-snug text-[#7b8da5]">{b.leitfrage} — das muss das Modell raten.</p>
         </div>
       ))}
     </div>

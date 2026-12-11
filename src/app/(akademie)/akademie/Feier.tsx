@@ -103,7 +103,7 @@ export function Feier({
             <Symbol size={22} className="absolute inset-0 m-auto text-[#00b8ff]" aria-hidden />
           </div>
           <div className="min-w-0 flex-1">
-            <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-[#5b6b7f]">{label}</p>
+            <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-[#7b8da5]">{label}</p>
             <p className="text-[15px] font-semibold leading-snug text-[#f0f0f0]">{aktuell.titel}</p>
             <p className="truncate text-[12.5px] text-[#8a9bb0]">{aktuell.text}</p>
           </div>
@@ -111,13 +111,13 @@ export function Feier({
             type="button"
             onClick={() => setGeschlossen((alt) => new Set(alt).add(aktuell.schluessel))}
             aria-label="Schließen"
-            className="-mr-1 -mt-1 self-start rounded-md p-1.5 text-[#5b6b7f] hover:text-[#c9d4e4]"
+            className="-mr-1 -mt-1 self-start rounded-md p-1.5 text-[#7b8da5] hover:text-[#c9d4e4]"
           >
             <X size={15} />
           </button>
         </div>
         {offen.length > 1 && (
-          <p className="mt-2 text-right text-[10px] text-[#5b6b7f]">und {offen.length - 1} weitere</p>
+          <p className="mt-2 text-right text-[10px] text-[#7b8da5]">und {offen.length - 1} weitere</p>
         )}
         {!angehalten && (
           <span

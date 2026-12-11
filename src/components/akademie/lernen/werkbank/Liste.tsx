@@ -75,7 +75,7 @@ export function Liste({
             </details>
 
             {AUSGAENGE[k.art].length === 0 ? (
-              <p className="text-[11.5px] text-[#5b6b7f]">Hier endet der Lauf.</p>
+              <p className="text-[11.5px] text-[#7b8da5]">Hier endet der Lauf.</p>
             ) : (
               <div className="space-y-2">
                 {AUSGAENGE[k.art].map((port) => {

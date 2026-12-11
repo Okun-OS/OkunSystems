@@ -3,9 +3,9 @@ import { jaNein, liste, zahl, zeichen, zeilen, type Daten, type Feld } from "@/l
 import { Zeileneditor } from "./zeileneditor";
 
 const feld =
-  "w-full bg-[#080c14] border border-[#1a2840] rounded-lg px-3 py-2 text-sm text-[#f0f0f0] placeholder-[#4a5568] focus:border-[#00b8ff] focus:outline-none";
+  "w-full bg-[#080c14] border border-[#1a2840] rounded-lg px-3 py-2 text-sm text-[#f0f0f0] placeholder-[#7b8da5] focus:border-[#00b8ff] focus:outline-none";
 const beschriftung = "mb-1 block text-xs text-[#c9d4e4]";
-const hilfe = "mt-1 block text-[11px] leading-relaxed text-[#5b6b7f]";
+const hilfe = "mt-1 block text-[11px] leading-relaxed text-[#7b8da5]";
 
 /**
  * Die Felder einer Art als Formular.
@@ -31,7 +31,7 @@ export function Felderformular({
           return (
             <div key={f.schluessel}>
               <p className={beschriftung}>{f.label}</p>
-              {f.hilfe && <p className="mb-3 text-[11px] leading-relaxed text-[#5b6b7f]">{f.hilfe}</p>}
+              {f.hilfe && <p className="mb-3 text-[11px] leading-relaxed text-[#7b8da5]">{f.hilfe}</p>}
               <Zeileneditor name={name} spalten={f.spalten} anfang={zeilen(daten, f.schluessel)} einheit={f.einheit} />
             </div>
           );

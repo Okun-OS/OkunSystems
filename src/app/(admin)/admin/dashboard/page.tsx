@@ -130,7 +130,7 @@ export default async function AdminDashboardPage() {
             <div className="space-y-2">
               {[
                 { href: "/admin/kunden/neu", icon: Users, label: "Kunden anlegen" },
-                { href: "/admin/analysen", icon: TrendingUp, label: "Analyse starten" },
+                { href: "/admin/kunden", icon: TrendingUp, label: "Analyse starten" },
                 { href: "/admin/termine", icon: CalendarDays, label: "Termin erstellen" },
                 { href: "/admin/dokumente", icon: FolderKanban, label: "Dokument hochladen" },
               ].map((action) => (

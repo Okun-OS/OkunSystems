@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 type Spalte = { e: Volleintrag; w: Werkzeug };
 
 function Liste({ punkte }: { punkte: string[] }) {
-  if (punkte.length === 0) return <span className="text-[#5b6b7f]">—</span>;
+  if (punkte.length === 0) return <span className="text-[#7b8da5]">—</span>;
   return (
     <ul className="space-y-1.5">
       {punkte.map((p) => (
@@ -40,7 +40,7 @@ export default async function VergleichSeite({ searchParams }: { searchParams: P
   }
 
   const zurueck = (
-    <Link href="/akademie/werkzeuge" className="mb-5 inline-flex items-center gap-1 text-xs text-[#5b6b7f] hover:text-[#c9d4e4]">
+    <Link href="/akademie/werkzeuge" className="mb-5 inline-flex items-center gap-1 text-xs text-[#7b8da5] hover:text-[#c9d4e4]">
       <ArrowLeft size={14} /> AI Tool Directory
     </Link>
   );
@@ -80,12 +80,12 @@ export default async function VergleichSeite({ searchParams }: { searchParams: P
         <table className="w-full min-w-[640px] border-collapse text-left text-[13px]">
           <thead>
             <tr className="bg-[#0c1520]">
-              <th scope="col" className="sticky left-0 z-10 w-[168px] bg-[#0c1520] p-4 align-bottom text-[11px] font-normal text-[#5b6b7f]">
+              <th scope="col" className="sticky left-0 z-10 w-[168px] bg-[#0c1520] p-4 align-bottom text-[11px] font-normal text-[#7b8da5]">
                 Werkzeug
               </th>
               {spalten.map((s) => (
                 <th key={s.e.id} scope="col" className="p-4 align-bottom">
-                  {s.e.kategorie && <span className="mb-1 block text-[11px] font-normal text-[#5b6b7f]">{s.e.kategorie}</span>}
+                  {s.e.kategorie && <span className="mb-1 block text-[11px] font-normal text-[#7b8da5]">{s.e.kategorie}</span>}
                   <Link href={`/akademie/werkzeuge/${s.e.id}`} prefetch={false} className="text-[15px] font-semibold text-[#f0f0f0] hover:text-[#00b8ff]">
                     {s.e.titel}
                   </Link>
@@ -109,7 +109,7 @@ export default async function VergleichSeite({ searchParams }: { searchParams: P
           </tbody>
         </table>
       </div>
-      <p className="mt-4 max-w-[640px] text-[11px] leading-relaxed text-[#5b6b7f]">
+      <p className="mt-4 max-w-[640px] text-[11px] leading-relaxed text-[#7b8da5]">
         Die Angaben zum Datenschutz geben wieder, was zum genannten Stand bekannt war. Sie ersetzen keine
         eigene Prüfung der aktuellen Unterlagen des Anbieters.
       </p>

@@ -67,11 +67,11 @@ export default async function WiederholenSeite() {
                   />
                 </div>
                 <p className="font-mono text-sm text-[#f0f0f0]">{n}</p>
-                <p className="text-[10px] leading-tight text-[#5b6b7f]">{i === 0 ? "noch nicht gezeigt" : `Fach ${i} · ${PAUSEN[i - 1]} T.`}</p>
+                <p className="text-[10px] leading-tight text-[#7b8da5]">{i === 0 ? "noch nicht gezeigt" : `Fach ${i} · ${PAUSEN[i - 1]} T.`}</p>
               </li>
             ))}
           </ol>
-          <p className="mt-3 text-[11.5px] leading-relaxed text-[#5b6b7f]">
+          <p className="mt-3 text-[11.5px] leading-relaxed text-[#7b8da5]">
             {stand.gelernt} von {stand.gesamt} Karten liegen im zweiten Fach oder weiter hinten. Die Zahl unter jedem
             Fach ist die Pause in Tagen, bis eine Karte daraus wiederkommt. Gewusst heißt ein Fach weiter, nicht
             gewusst zurück ins erste.

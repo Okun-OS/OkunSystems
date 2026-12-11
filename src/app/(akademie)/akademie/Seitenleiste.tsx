@@ -123,7 +123,7 @@ export function Seitenleiste({
     <button
       type="button"
       onClick={oeffneSuche}
-      className="mx-3 mt-4 flex items-center gap-2.5 rounded-lg border border-[#16263d] bg-[#0a121d] px-3 py-2 text-left text-[12.5px] text-[#5b6b7f] transition-colors hover:border-[#2a3d5c] hover:text-[#8b9bb0]"
+      className="mx-3 mt-4 flex items-center gap-2.5 rounded-lg border border-[#16263d] bg-[#0a121d] px-3 py-2 text-left text-[12.5px] text-[#7b8da5] transition-colors hover:border-[#2a3d5c] hover:text-[#8b9bb0]"
     >
       <Search size={14} />
       <span className="flex-1">Suchen</span>
@@ -138,7 +138,7 @@ export function Seitenleiste({
     <nav className="flex-1 overflow-y-auto px-3 py-5" aria-label="Academy">
       {gruppen.map((g) => (
         <div key={g.titel} className="mb-6 last:mb-0">
-          <p className="px-3 mb-2 font-mono text-[9px] uppercase tracking-[0.22em] text-[#4d6078]">
+          <p className="px-3 mb-2 font-mono text-[9px] uppercase tracking-[0.22em] text-[#7b8da5]">
             {g.titel}
           </p>
           <ul className="space-y-0.5">
@@ -162,7 +162,7 @@ export function Seitenleiste({
                     )}
                     <Symbol
                       size={15}
-                      className={aktiv ? "text-[#00b8ff]" : "text-[#52687f] group-hover:text-[#8b9bb0]"}
+                      className={aktiv ? "text-[#00b8ff]" : "text-[#7b8da5] group-hover:text-[#8b9bb0]"}
                     />
                     <span className="truncate">{p.label}</span>
                   </Link>
@@ -192,7 +192,7 @@ export function Seitenleiste({
             <span className="truncate text-[11.5px] text-[#c9d4e4] group-hover:text-[#f0f0f0]">
               Stufe {stufe.nummer} · {stufe.name}
             </span>
-            <span className="shrink-0 font-mono text-[10px] text-[#5b6b7f]">
+            <span className="shrink-0 font-mono text-[10px] text-[#7b8da5]">
               {stufe.xp}
               {stufe.bis !== null ? ` / ${stufe.bis}` : ""} XP
             </span>
@@ -218,7 +218,7 @@ export function Seitenleiste({
         <span className="truncate text-xs text-[#8b9bb0]">{name ?? "Angemeldet"}</span>
         <button
           onClick={() => signOut({ callbackUrl: "/login" })}
-          className="flex items-center gap-1.5 text-[11px] text-[#5b6b7f] hover:text-[#c9d4e4] transition-colors"
+          className="flex items-center gap-1.5 text-[11px] text-[#7b8da5] hover:text-[#c9d4e4] transition-colors"
         >
           <LogOut size={12} /> Abmelden
         </button>

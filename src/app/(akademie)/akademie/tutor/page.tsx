@@ -37,7 +37,7 @@ export default async function TutorSeite({ searchParams }: { searchParams: Promi
         <Bot size={18} className="text-[#00b8ff]" />
         <h1 className="text-2xl font-bold text-[#f0f0f0]">AI Tutor</h1>
       </div>
-      <p className="mb-6 text-[12.5px] leading-relaxed text-[#5b6b7f]">
+      <p className="mb-6 text-[12.5px] leading-relaxed text-[#7b8da5]">
         Ihre Frage und die passenden Kursstellen werden zur Beantwortung an einen KI-Dienst (Anthropic) übermittelt.
         Schreiben Sie nichts hinein, was Ihren Betrieb nicht verlassen darf — keine Namen, keine Kundendaten. Der
         Verlauf ist nur für Sie sichtbar und lässt sich jederzeit löschen.

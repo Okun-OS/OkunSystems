@@ -52,7 +52,7 @@ export default async function VorteileSeite() {
                     <span className="rounded border border-[#f5a524]/40 px-1.5 py-0.5 normal-case tracking-normal">Testinhalt</span>
                   )}
                 </p>
-                {anbieter && <p className="mb-1 text-[11px] text-[#5b6b7f]">{anbieter}</p>}
+                {anbieter && <p className="mb-1 text-[11px] text-[#7b8da5]">{anbieter}</p>}
                 <h2 className="mb-2 text-[15px] font-semibold text-[#f0f0f0]">{e.titel}</h2>
                 {e.kurz && <p className="mb-3 text-[13px] leading-relaxed text-[#c9d4e4]">{e.kurz}</p>}
                 {e.inhalt && (
@@ -81,7 +81,7 @@ export default async function VorteileSeite() {
                     </a>
                   )}
                 </div>
-                {gueltigBis && <p className="mt-3 text-[11px] text-[#5b6b7f]">Gültig bis {gueltigBis}</p>}
+                {gueltigBis && <p className="mt-3 text-[11px] text-[#7b8da5]">Gültig bis {gueltigBis}</p>}
               </li>
             );
           })}

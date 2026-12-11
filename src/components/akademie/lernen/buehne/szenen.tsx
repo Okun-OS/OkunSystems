@@ -25,7 +25,7 @@ type Ton = keyof typeof TON;
 
 const WEISS = "#f4f7fb";
 const GRAU = "#8a9bb0";
-const MATT = "#5b6b7f";
+const MATT = "#7b8da5";
 const BLAU = "#00b8ff";
 const FLAECHE = "#0c1520";
 const LINIE = "#1f3252";
@@ -86,7 +86,7 @@ function Titel({ s, t }: { s: Extract<Szene, { art: "titel" }>; t: number }) {
             </span>
           </Auf>
         )}
-        <h1 style={{ marginTop: 38, fontSize: 112, lineHeight: 1.04, fontWeight: 700, color: WEISS, letterSpacing: "-0.03em" }}>
+        <p style={{ marginTop: 38, fontSize: 112, lineHeight: 1.04, fontWeight: 700, color: WEISS, letterSpacing: "-0.03em" }}>
           {woerter.map((w, i) => {
             const p = ein(t, 0.45 + i * 0.09, 0.6);
             return (
@@ -95,7 +95,7 @@ function Titel({ s, t }: { s: Extract<Szene, { art: "titel" }>; t: number }) {
               </span>
             );
           })}
-        </h1>
+        </p>
         {s.untertitel && (
           <Auf t={t} ab={1.5} style={{ marginTop: 40, display: "flex", alignItems: "center", gap: 24 }}>
             <span style={{ width: 90 * ein(t, 1.5, 0.7), height: 5, borderRadius: 3, background: BLAU }} />
@@ -115,7 +115,7 @@ function Definition({ s, t }: { s: Extract<Szene, { art: "definition" }>; t: num
     <div style={{ position: "absolute", left: 120, top: 250, right: 120 }}>
       <Auf t={t} ab={0.3}>
         <p style={{ fontSize: 30, color: farbe, fontFamily: "var(--font-geist-mono), monospace", letterSpacing: "0.2em", textTransform: "uppercase" }}>Begriff</p>
-        <h2 style={{ marginTop: 14, fontSize: 118, fontWeight: 700, color: WEISS, letterSpacing: "-0.03em", lineHeight: 1.05 }}>{s.begriff}</h2>
+        <p style={{ marginTop: 14, fontSize: 118, fontWeight: 700, color: WEISS, letterSpacing: "-0.03em", lineHeight: 1.05 }}>{s.begriff}</p>
       </Auf>
       <Auf t={t} ab={1.2} style={{ marginTop: 44, maxWidth: 1400 }}>
         <p style={{ fontSize: 50, lineHeight: 1.3, color: "#dde6f2" }}>{s.erklaerung}</p>
@@ -662,7 +662,7 @@ function Zusammenfassung({ s, t, dauer }: { s: Extract<Szene, { art: "zusammenfa
   return (
     <div style={{ position: "absolute", left: 120, top: 170, right: 120 }}>
       <Auf t={t} ab={0.2}>
-        <h2 style={{ fontSize: 86, fontWeight: 700, color: WEISS, letterSpacing: "-0.03em" }}>{s.ueberschrift}</h2>
+        <p style={{ fontSize: 86, fontWeight: 700, color: WEISS, letterSpacing: "-0.03em" }}>{s.ueberschrift}</p>
       </Auf>
       <div style={{ marginTop: 54, display: "flex", flexDirection: "column", gap: 32 }}>
         {s.punkte.map((punkt, i) => {
