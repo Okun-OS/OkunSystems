@@ -120,6 +120,39 @@ export async function assetVorhanden(weg: string): Promise<boolean> {
   return stat(ziel).then((s) => s.isFile()).catch(() => false);
 }
 
+const ASSETTYP: Record<string, string> = {
+  ".mp3": "audio/mpeg",
+  ".m4a": "audio/mp4",
+  ".wav": "audio/wav",
+  ".ogg": "audio/ogg",
+  ".mp4": "video/mp4",
+  ".webm": "video/webm",
+  ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".webp": "image/webp",
+  ".svg": "image/svg+xml",
+  ".vtt": "text/vtt; charset=utf-8",
+};
+
+/**
+ * Die Datei zu einem Asset einer Lektion — oder nichts.
+ *
+ * Der Weg kommt aus einer geprüften Lektionsdatei, nie aus der Anfrage. Trotzdem wird er hier noch
+ * einmal gegen den Ordner gehalten: Was nicht darunter liegt, gibt es nicht.
+ */
+export async function assetDatei(lektion: Lektionsinhalt, assetId: string): Promise<{ pfad: string; groesse: number; typ: string } | null> {
+  const asset = lektion.assets.find((a) => a.id === assetId);
+  if (!asset) return null;
+  const ziel = path.resolve(ASSETS, asset.path);
+  if (!ziel.startsWith(ASSETS + path.sep)) return null;
+  const typ = ASSETTYP[path.extname(ziel).toLowerCase()];
+  if (!typ) return null;
+  const info = await stat(ziel).catch(() => null);
+  if (!info?.isFile()) return null;
+  return { pfad: ziel, groesse: info.size, typ };
+}
+
 export async function leseDatei(kennung: string): Promise<string | null> {
   if (!/^\d{2}\.\d{2}$/.test(kennung)) return null;
   return readFile(path.join(ORDNER, `${kennung}.json`), "utf8").catch(() => null);
@@ -287,8 +320,11 @@ export async function importiere({ lektionId, text, userId }: { lektionId: strin
     ids.add(a.id);
     if (!(await assetVorhanden(a.path))) fehler.push({ pfad: "assets", text: `Zum Asset „${a.id}“ fehlt die Datei content/akademie/assets/${a.path}.` });
   }
-  if (lektion.template === "motion") {
-    hinweise.push("Im Browser läuft die Animation ohne Ton, mit Untertiteln. Eine Sprecheraufnahme legt das Renderskript in das Video (--ton).");
+  for (const a of lektion.assets) {
+    if (!ASSETTYP[path.extname(a.path).toLowerCase()]) fehler.push({ pfad: "assets", text: `Das Asset „${a.id}“ hat eine Dateiart, die nicht ausgeliefert wird (${path.extname(a.path) || "ohne Endung"}).` });
+  }
+  if (lektion.template === "motion" && !lektion.content.ton) {
+    hinweise.push("Ohne Sprecheraufnahme: Die Animation läuft stumm, mit Untertiteln.");
   }
   if (!lektion.review.editorial) hinweise.push("Die Datei gilt selbst als redaktionell ungeprüft.");
   if (lektion.sources.length === 0) hinweise.push("Die Datei nennt keine Quellen.");

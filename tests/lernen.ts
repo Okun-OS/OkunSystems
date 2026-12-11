@@ -14,7 +14,10 @@ import path from "node:path";
 import {
   SCHRITTLIMIT,
   WORKFLOW_SCHEMA,
+  alsDauer,
   alsExport,
+  alsProzesskarte,
+  doppelteAktionen,
   ergebnisVon,
   fuehreAlleAus,
   fuehreAus,
@@ -24,7 +27,9 @@ import {
   mitKante,
   ohneKnoten,
   pruefeWorkflow,
+  trifftZeitziel,
   werteBedingungAus,
+  zeitVon,
   type Knoten,
   type Szenario,
   type Testfall,
@@ -64,6 +69,7 @@ import { VORLAGEN, leseLektion, type Lektionsinhalt } from "../src/lib/akademie/
 import { fehlendePruefungen, lesePruefstand, standImKatalog } from "../src/lib/akademie/lernen/pruefung";
 import { ENGINEVERSION } from "../src/lib/akademie/lernen/versionen";
 import { FREIGABEN, abgeschalteteAus, istAktiv, istFreigabe } from "../src/lib/akademie/freigaben";
+import { bytebereich } from "../src/lib/akademie/medien";
 
 let passed = 0;
 function test(name: string, fn: () => void) {
@@ -255,6 +261,154 @@ test("Dublette: Dieselbe Anfrage löst kein zweites Mal aus", () => {
   assert.deepEqual(fuehreAlleAus(ohneSchutz, [fall("A17", { anfrage: "A17" }), fall("A17b", { anfrage: "A17" })], SZENARIO).map((l) => l.aktionen.length), [1, 1]);
   // Ein einzelner Lauf ohne Vorgeschichte kennt die Dublette nicht.
   assert.equal(ergebnisVon(fuehreAus(einmal, fall("A17b", { anfrage: "A17" }), SZENARIO)), "rueckfrage");
+});
+
+test("Ausgeführt, aber unbestätigt: Blindes Wiederholen legt doppelt an — erst nachsehen nicht", () => {
+  const ablauf = (rest: Partial<Knoten>): Workflow => ({
+    schema: WORKFLOW_SCHEMA,
+    knoten: [k("t", "trigger"), k("a", "aktion", { aktion: "rueckfrage", ...rest }), k("x", "fehler")],
+    kanten: [kante("t", "weiter", "a"), kante("a", "fehler", "x")],
+  });
+  const a17 = fall("A17", { anfrage: "A17" }, { stoerung: { aktion: "rueckfrage", fehlversuche: 1, wirkt: true } });
+
+  // Ohne Wiederholung: Der Entwurf ist angelegt, der Ablauf meldet trotzdem einen Fehler.
+  const ohne = fuehreAus(ablauf({}), a17, SZENARIO);
+  assert.equal(ohne.ende, "abgefangen");
+  assert.equal(ohne.aktionen.length, 1);
+  assert.equal(ohne.aktionen[0].unbestaetigt, true);
+  assert.match(ohne.schritte.find((s) => s.knotenId === "a")?.begruendung ?? "", /ohne dass der Ablauf es weiß/);
+
+  // Blind wiederholt: zwei Entwürfe zur selben Anfrage.
+  const blind = fuehreAus(ablauf({ wiederholungen: 2 }), a17, SZENARIO);
+  assert.equal(blind.aktionen.length, 2);
+  assert.equal(doppelteAktionen(blind), 1);
+  assert.equal(ergebnisVon(blind), "doppelt");
+  assert.equal(blind.schritte.find((s) => s.knotenId === "a")?.verlauf?.length, 2);
+
+  // Erst nachsehen, dann wiederholen: ein Entwurf, verknüpft statt neu angelegt.
+  const sicher = fuehreAus(ablauf({ wiederholungen: 2, einmalJe: "anfrage" }), a17, SZENARIO);
+  assert.equal(sicher.aktionen.length, 1);
+  assert.equal(ergebnisVon(sicher), "rueckfrage");
+  assert.equal(sicher.ende, "fertig");
+  assert.match(sicher.schritte.find((s) => s.knotenId === "a")?.verlauf?.[1] ?? "", /Verknüpft statt neu angelegt/);
+  assert.equal(sicher.schritte.find((s) => s.knotenId === "a")?.versuche, 2);
+
+  // Antwortet das System gar nicht, gibt es nichts zu verknüpfen: Nach dem Limit geht der Fall in die Prüfung.
+  const tot = fall("A23", { anfrage: "A23" }, { stoerung: { aktion: "rueckfrage", fehlversuche: 5 } });
+  const amLimit = fuehreAus(ablauf({ wiederholungen: 2, einmalJe: "anfrage" }), tot, SZENARIO);
+  assert.equal(amLimit.ende, "abgefangen");
+  assert.equal(amLimit.aktionen.length, 0);
+  assert.equal(amLimit.schritte.find((s) => s.knotenId === "a")?.versuche, 3);
+  assert.equal(ergebnisVon(amLimit), "abgefangen");
+
+  // Und alles zusammen bleibt reproduzierbar.
+  assert.deepEqual(fuehreAus(ablauf({ wiederholungen: 2 }), a17, SZENARIO), blind);
+});
+
+test("Prozesskarte: Durchlaufzeit ist Warten plus Arbeiten — und meist vor allem Warten", () => {
+  const ist: Workflow = {
+    schema: WORKFLOW_SCHEMA,
+    knoten: [k("t", "trigger", { minutenWarten: 120 }), k("lesen", "aktion", { aktion: "rueckfrage", minutenAktiv: 3 }), k("tippen", "aktion", { aktion: "rueckfrage", minutenAktiv: 2 })],
+    kanten: [kante("t", "weiter", "lesen"), kante("lesen", "weiter", "tippen")],
+  };
+  const lauf = fuehreAus(ist, fall("A17", { anfrage: "A17" }), SZENARIO);
+  assert.deepEqual(zeitVon(lauf), { aktiv: 5, warten: 120, gesamt: 125 });
+  assert.deepEqual(lauf.schritte[0].minuten, { aktiv: 0, warten: 120 });
+  assert.equal(trifftZeitziel(lauf, { gesamtBis: 30 }), false);
+  assert.equal(trifftZeitziel(lauf, { gesamtAb: 125, gesamtBis: 125, aktivAb: 5, aktivBis: 5 }), true);
+  // Wer nur das Übertragen streicht, spart zwei Minuten; wer das Warten angeht, zwei Stunden.
+  const ohneTippen = fuehreAus({ ...ist, knoten: ist.knoten.filter((x) => x.id !== "tippen"), kanten: [ist.kanten[0]] }, fall("A17", { anfrage: "A17" }), SZENARIO);
+  assert.equal(zeitVon(ohneTippen).gesamt, 123);
+  const direkt = fuehreAus({ ...ist, knoten: ist.knoten.map((x) => (x.id === "t" ? { ...x, minutenWarten: 5 } : x)) }, fall("A17", { anfrage: "A17" }), SZENARIO);
+  assert.equal(zeitVon(direkt).gesamt, 10);
+  assert.equal(trifftZeitziel(direkt, { gesamtBis: 30 }), true);
+  // Ein Schritt, der nie erreicht wird, zählt nicht mit; ein Ablauf ohne Zeiten hat keine.
+  assert.deepEqual(zeitVon(fuehreAus(VERZWEIGT, fall("x", { anfrage: "x", plaetze: 3, ort: "Kiel" }), SZENARIO)), { aktiv: 0, warten: 0, gesamt: 0 });
+  assert.equal(alsDauer(5), "5 Min.");
+  assert.equal(alsDauer(120), "2 Std.");
+  assert.equal(alsDauer(125), "2 Std. 5 Min.");
+  // Zeiten überstehen Export und Import.
+  const zurueck = leseImport(alsExport(ist, "Ist"));
+  assert.ok("workflow" in zurueck && zurueck.workflow.knoten[0].minutenWarten === 120 && zurueck.workflow.knoten[1].minutenAktiv === 3);
+});
+
+test("KI-Schritt: liefert Vorbereitetes — und arbeitet erst, wenn sein Zwischenergebnis da ist", () => {
+  const sz: Szenario = {
+    felder: [
+      { key: "nachricht", label: "Nachricht", art: "text" },
+      { key: "personen", label: "Personen", art: "zahl" },
+      { key: "offen", label: "Offene Punkte", art: "text" },
+      { key: "entwurf", label: "Entwurf", art: "text" },
+      { key: "entwurfsart", label: "Art des Entwurfs", art: "text" },
+    ],
+    aktionen: [{ key: "ablegen", label: "Ablegen", pflicht: ["entwurf"], ergebnis: "Abgelegt: {{entwurf}}" }],
+    schritte: [
+      { key: "extrahieren", label: "Fakten extrahieren", braucht: ["nachricht"], liefert: ["personen"] },
+      { key: "markieren", label: "Unsicherheiten markieren", braucht: ["personen"], liefert: ["offen"] },
+      { key: "fragen", label: "Rückfrage formulieren", braucht: ["offen"], liefert: ["entwurf", "entwurfsart"] },
+    ],
+  };
+  const t: Testfall = {
+    id: "A24",
+    titel: "A24",
+    daten: { nachricht: "Wie viele wir sind, steht noch nicht fest." },
+    vorbereitet: { schritte: { extrahieren: { personen: null }, markieren: { offen: "Personenzahl: nicht genannt" }, fragen: { entwurf: "Mit wie vielen Personen?", entwurfsart: "Rückfrage" } } },
+  };
+  const plan = (reihe: string[]): Workflow => ({
+    schema: WORKFLOW_SCHEMA,
+    knoten: [k("t", "trigger"), ...reihe.map((key) => k(key, "ki", { schritt: key })), k("a", "aktion", { aktion: "ablegen" })],
+    kanten: [kante("t", "weiter", reihe[0]), ...reihe.slice(1).map((key, i) => kante(reihe[i], "weiter", key)), kante(reihe.at(-1) as string, "weiter", "a")],
+  });
+
+  const richtig = fuehreAus(plan(["extrahieren", "markieren", "fragen"]), t, sz);
+  assert.equal(richtig.ende, "fertig");
+  // Leer geliefert ist auch geliefert: Die Extraktion fand keine Zahl, der nächste Schritt darf trotzdem arbeiten.
+  assert.equal(richtig.schritte[1].ausgang.personen, null);
+  assert.equal(richtig.schritte[2].ausgang.offen, "Personenzahl: nicht genannt");
+  assert.match(richtig.schritte[1].begruendung ?? "", /rechnet kein Modell/);
+  assert.equal(richtig.aktionen[0].ergebnis, "Abgelegt: Mit wie vielen Personen?");
+  assert.deepEqual(
+    gleicheAb([richtig], [{ testfall: "A24", ergebnis: "ablegen", daten: { feld: "entwurfsart", wert: "rückfrage" } }]).map((x) => x.trifft),
+    [true]
+  );
+  assert.deepEqual(
+    gleicheAb([richtig], [{ testfall: "A24", ergebnis: "ablegen", daten: { feld: "entwurfsart", wert: "Bestätigung" } }]).map((x) => x.trifft),
+    [false]
+  );
+
+  // Falsche Reihenfolge: Markieren vor Extrahieren.
+  const falsch = fuehreAus(plan(["markieren", "extrahieren", "fragen"]), t, sz);
+  assert.equal(falsch.ende, "fehler");
+  assert.match(falsch.schritte[1].meldung, /kann noch nicht arbeiten: „Personen“ hat noch kein Schritt geliefert/);
+  assert.equal(falsch.aktionen.length, 0);
+
+  // Ohne gewählten oder mit unbekanntem Teilschritt ist der Plan nicht lauffähig.
+  const leer = plan(["extrahieren"]);
+  leer.knoten[1] = { ...leer.knoten[1], schritt: undefined };
+  assert.ok(pruefeWorkflow(leer, sz).some((b) => b.art === "fehler" && /weiß noch nicht/.test(b.text)));
+  leer.knoten[1] = { ...leer.knoten[1], schritt: "gibtsnicht" };
+  assert.ok(pruefeWorkflow(leer, sz).some((b) => b.art === "fehler" && /den es hier nicht gibt/.test(b.text)));
+  // Der Teilschritt übersteht Export und Import.
+  const zurueck = leseImport(alsExport(plan(["extrahieren", "markieren", "fragen"]), "Plan"));
+  assert.ok("workflow" in zurueck && zurueck.workflow.knoten[1].schritt === "extrahieren");
+});
+
+test("Prozesskarte: Schritte, Summen, Vergleich und ein Plan zum Ausfüllen", () => {
+  const w: Workflow = {
+    schema: WORKFLOW_SCHEMA,
+    knoten: [k("t", "trigger"), k("lesen", "aktion", { titel: "Anfrage | lesen", aktion: "rueckfrage", minutenWarten: 15, minutenAktiv: 3 }), k("tippen", "aktion", { aktion: "rueckfrage", minutenAktiv: 2 })],
+    kanten: [kante("t", "weiter", "lesen"), kante("lesen", "weiter", "tippen")],
+  };
+  const karte = alsProzesskarte(fuehreAus(w, fall("A17", { anfrage: "A17" }), SZENARIO), "10.02 · Soll", { titel: "Ist-Prozess", gesamt: 125, aktiv: 5 });
+  assert.match(karte, /^# Prozesskarte: 10\.02 · Soll/);
+  // Ein senkrechter Strich im Titel darf die Tabelle nicht zerlegen.
+  assert.match(karte, /\| 2 \| Anfrage \/ lesen \| Aktion \| 15 Min\. \| 3 Min\. \|/);
+  assert.match(karte, /- Durchlaufzeit: 20 Min\./);
+  assert.match(karte, /- Anteil der Wartezeit: 75 %/);
+  assert.match(karte, /- Veränderung der Durchlaufzeit: −1 Std\. 45 Min\./);
+  assert.match(karte, /- Veränderung der Bearbeitung: unverändert/);
+  assert.match(karte, /## Verbesserungsplan/);
+  assert.match(karte, /keine Messung/);
 });
 
 test("Einordnen nimmt vorbereitete Daten; Freigabe hält an oder folgt der Entscheidung", () => {
@@ -580,6 +734,33 @@ test("Herkunft: Eine Modellausgabe gilt nur mit Modell, Datum und Prompt im Wort
   assert.equal(mit({ art: "geraten" }), false);
 });
 
+test("Ton: Die Sprecheraufnahme muss als Audio unter den Assets stehen", () => {
+  type Film = { assets: { id: string; kind: string; path: string }[]; content: { ton?: string } };
+  const mit = (aendere: (f: Film) => void) => {
+    const roh = structuredClone(datei("01.04")) as Film;
+    aendere(roh);
+    return leseLektion(roh).ok;
+  };
+  assert.equal(mit((f) => { f.assets = [{ id: "sprecher", kind: "audio", path: "01.04/sprecher.mp3" }]; f.content.ton = "sprecher"; }), true);
+  assert.equal(mit((f) => { f.assets = []; delete f.content.ton; }), true, "ohne Ton ist die Lektion gültig — sie läuft dann stumm");
+  assert.equal(mit((f) => { f.assets = []; f.content.ton = "sprecher"; }), false, "Ton genannt, aber kein Asset");
+  assert.equal(mit((f) => { f.assets = [{ id: "sprecher", kind: "image", path: "01.04/bild.png" }]; f.content.ton = "sprecher"; }), false, "das Asset ist kein Audio");
+  assert.equal(mit((f) => { f.assets = [{ id: "sprecher", kind: "audio", path: "../../geheim.mp3" }]; f.content.ton = "sprecher"; }), false, "der Weg verlässt den Ordner");
+  assert.equal(mit((f) => { f.assets = [{ id: "sprecher", kind: "audio", path: "/etc/passwd" }]; f.content.ton = "sprecher"; }), false, "absolute Wege gibt es nicht");
+});
+
+test("Bereichsanfragen: genau die gemeinten Bytes, nichts hinter dem Ende", () => {
+  assert.deepEqual(bytebereich("bytes=0-", 1000), { von: 0, bis: 999 });
+  assert.deepEqual(bytebereich("bytes=200-299", 1000), { von: 200, bis: 299 });
+  assert.deepEqual(bytebereich("bytes=900-5000", 1000), { von: 900, bis: 999 });
+  assert.deepEqual(bytebereich("bytes=-100", 1000), { von: 900, bis: 999 });
+  assert.deepEqual(bytebereich("bytes=-5000", 1000), { von: 0, bis: 999 });
+  for (const unsinn of [null, "", "bytes=", "bytes=-", "bytes=1000-", "bytes=5-2", "bytes=0-1,5-9", "items=0-5", "bytes=a-b", "bytes=-0"]) {
+    assert.equal(bytebereich(unsinn, 1000), null, String(unsinn));
+  }
+  assert.equal(bytebereich("bytes=0-", 0), null);
+});
+
 test("Eine Verteilung, die nicht 1 ergibt, ist keine", () => {
   const film = structuredClone(datei("01.04")) as { content: { szenen: { art: string; verteilung?: { anteil: number }[] }[] } };
   const szene = film.content.szenen.find((s) => s.art === "demo_klassifikator");
@@ -782,6 +963,30 @@ test("Jede Lektionsdatei steht im Katalog — mit derselben Vorlage und demselbe
     assert.equal(eintrag.titel, gelesen.lektion.title);
     assert.equal(eintrag.format, gelesen.lektion.type === "animated_video" ? "A" : "I");
   }
+});
+
+test("Jede Werkbank-Lektion: Die Auflösung erfüllt den Auftrag, der Ausgangsablauf noch nicht", () => {
+  const dateien = readdirSync(path.join(ORDNER, "lektionen")).filter((n) => n.endsWith(".json"));
+  let stufen = 0;
+  for (const name of dateien) {
+    const gelesen = leseLektion(datei(name.replace(/\.json$/, "")));
+    if (!gelesen.ok || gelesen.lektion.template !== "workflow-lab") continue;
+    const c = gelesen.lektion.content;
+    for (const s of c.stufen) {
+      const wo = `${name} · ${s.id}`;
+      const faelle = s.testfaelle.map((id) => c.testfaelle.find((t) => t.id === id) as Testfall);
+      const erfuellt = (w: Workflow) => {
+        const laeufe = fuehreAlleAus(w, faelle, c);
+        return gleicheAb(laeufe, s.erwartet).every((a) => a.trifft) && (!s.zeitziel || laeufe.every((l) => trifftZeitziel(l, s.zeitziel as NonNullable<typeof s.zeitziel>)));
+      };
+      assert.deepEqual(pruefeWorkflow(s.start, c).filter((b) => b.art === "fehler"), [], `${wo}: Der Ausgangsablauf läuft nicht`);
+      assert.deepEqual(pruefeWorkflow(s.aufloesung.workflow, c).filter((b) => b.art === "fehler"), [], `${wo}: Die Auflösung läuft nicht`);
+      assert.ok(erfuellt(s.aufloesung.workflow), `${wo}: Die Auflösung erfüllt den Auftrag nicht`);
+      if (s.erwartet.length > 0 || s.zeitziel) assert.ok(!erfuellt(s.start), `${wo}: Der Auftrag ist schon am Anfang erfüllt`);
+      stufen++;
+    }
+  }
+  assert.ok(stufen >= 16);
 });
 
 test("Fertig zählt nur, was veröffentlicht ist", () => {

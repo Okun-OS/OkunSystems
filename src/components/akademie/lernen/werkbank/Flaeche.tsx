@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Maximize2, Minus, Plus, X } from "lucide-react";
 
-import { AUSGAENGE, AUSGANGSNAME, KNOTENNAME, kanteErlaubt, type Knoten, type Szenario, type Workflow } from "@/lib/akademie/lernen/workflow";
+import { AUSGAENGE, AUSGANGSNAME, KNOTENNAME, alsDauer, kanteErlaubt, type Knoten, type Szenario, type Workflow } from "@/lib/akademie/lernen/workflow";
 
 import { FARBE, KB, KH, SYMBOL, ausgangspunkt, bahn, eingangspunkt, kurzfassung, type Punkt } from "./optik";
 
@@ -29,6 +29,7 @@ export function Flaeche({
   szenario,
   auswahl,
   nurLesen,
+  zeiten = false,
   laufbild,
   onAuswahl,
   onBewege,
@@ -40,6 +41,8 @@ export function Flaeche({
   szenario: Szenario;
   auswahl: { art: "knoten" | "kante"; id: string } | null;
   nurLesen: boolean;
+  /** Prozesskarte: Wartezeit und Bearbeitung stehen an jedem Schritt. */
+  zeiten?: boolean;
   laufbild: Laufbild | null;
   onAuswahl: (a: { art: "knoten" | "kante"; id: string } | null) => void;
   onBewege: (id: string, x: number, y: number) => void;
@@ -269,7 +272,7 @@ export function Flaeche({
               key={k.id}
               data-knoten={k.id}
               role="group"
-              aria-label={`${KNOTENNAME[k.art]}: ${k.titel}. ${kurzfassung(k, szenario)}`}
+              aria-label={`${KNOTENNAME[k.art]}: ${k.titel}. ${kurzfassung(k, szenario)}${zeiten && k.art !== "trigger" ? `. Wartezeit davor ${alsDauer(k.minutenWarten ?? 0)}, Bearbeitung ${alsDauer(k.minutenAktiv ?? 0)}` : ""}`}
               style={{
                 left: k.x,
                 top: k.y,
@@ -304,6 +307,13 @@ export function Flaeche({
                 <span className="mt-0.5 line-clamp-2 text-[13px] font-semibold leading-[1.2] text-[#f0f0f0]">{k.titel}</span>
                 <span className="mt-0.5 line-clamp-1 text-[10.5px] leading-tight text-[#8a9bb0]">{kurzfassung(k, szenario)}</span>
               </button>
+
+              {zeiten && k.art !== "trigger" && (
+                <span aria-hidden className="pointer-events-none absolute -bottom-[19px] left-2 flex gap-1 whitespace-nowrap font-mono text-[9.5px]">
+                  <span className={`rounded border px-1.5 py-px ${k.minutenWarten ? "border-[#f5a524]/40 bg-[#1a1408] text-[#f5c46b]" : "border-[#1a2840] bg-[#0c1520] text-[#7b8da5]"}`}>wartet {alsDauer(k.minutenWarten ?? 0)}</span>
+                  <span className={`rounded border px-1.5 py-px ${k.minutenAktiv ? "border-[#3ddc97]/40 bg-[#08160f] text-[#9be8c6]" : "border-[#1a2840] bg-[#0c1520] text-[#7b8da5]"}`}>Arbeit {alsDauer(k.minutenAktiv ?? 0)}</span>
+                </span>
+              )}
 
               {k.art !== "trigger" && (
                 <span

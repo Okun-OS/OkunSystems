@@ -46,7 +46,7 @@ export default async function Vorschau({
           </Link>
         )}
       </div>
-      <Lernraum lektion={inhalt.lektion} fassung={inhalt.fassung} gespeichert={null} selbstkontrolle={mit} vorschau wasserzeichen={null} />
+      <Lernraum lektion={inhalt.lektion} fassung={inhalt.fassung} gespeichert={null} selbstkontrolle={mit} vorschau wasserzeichen={null} assetBasis={`/api/akademie/lektionsasset/${id}`} assetAnhang={`?fassung=${inhalt.fassung}`} />
     </div>
   );
 }

@@ -71,8 +71,16 @@ Prompts tragen ihre eigene Schemanummer (`"schema": 1`).
 ### 3.1 `motion` — animiertes Erklärvideo
 
 ```json
-{ "fps": 30, "szenen": [ … ] }
+{ "fps": 30, "ton": "sprecher", "szenen": [ … ] }
 ```
+
+`ton` ist wahlweise: die `id` eines Assets der Art `audio` — die
+Sprecheraufnahme über die ganze Länge. Fehlt das Feld, läuft die Animation
+stumm mit Untertiteln. Die Aufnahme liegt unter
+`content/akademie/assets/<Kennung>/`, wird nur angemeldeten Personen mit
+Zugang zur Lektion ausgeliefert und nie öffentlich. Wie sie entsteht, steht
+in `redaktion.md`. Für die Aussprache von Namen und Fachwörtern gibt es eine
+gemeinsame Liste: `content/akademie/aussprache.json`.
 
 Jede Szene hat `id` (einmalig), `dauer` in Sekunden, wahlweise `kapitel`
 (beginnt ein Kapitel) und `sprecher`: Zeilen mit `at` (Sekunde in der Szene)
@@ -141,30 +149,58 @@ Prompt Library.
 | `welt` | `firma` und `hinweis` (dass die Firma erfunden ist) |
 | `felder` | die Datenfelder des Szenarios: `key`, `label`, `art` (`text`, `zahl`) |
 | `aktionen` | simulierte Aktionen: `key`, `label`, `pflicht` (Felder, ohne die sie fehlschlägt), `ergebnis` (Protokolltext mit `{{feld}}`) |
-| `testfaelle` | `id`, `titel`, `daten`; wahlweise `vorbereitet` (Ergebnis für „Einordnen“), `freigabe`, `stoerung` (`aktion`, `fehlversuche`) |
-| `stufen` | 1–8 Stufen: `titel`, `einfuehrung`, `auftrag`, `palette` (erlaubte Schrittarten), `start` (Ablauf), `testfaelle`, `erwartet`, `aufloesung` (`text`, `workflow`), wahlweise `tipp` |
+| `schritte` | wahlweise: Teilschritte, die in einem echten Ablauf ein Sprachmodell erledigen würde — `key`, `label`, `braucht` (Felder, die ein früherer Schritt geliefert haben muss), `liefert`, wahlweise `hinweis` (Pflichthinweis, wenn das Ergebnis wie eine Modellausgabe aussieht) |
+| `testfaelle` | `id`, `titel`, `daten`; wahlweise `vorbereitet` (`kategorie` und `sicherheit` für „Einordnen“; `schritte`: je Teilschritt die Werte, die er für diesen Testfall liefert), `freigabe`, `stoerung` (`aktion`, `fehlversuche`, wahlweise `wirkt`) |
+| `stufen` | 1–8 Stufen: `titel`, `einfuehrung`, `auftrag`, `palette` (erlaubte Schrittarten), `start` (Ablauf), `testfaelle` (in dieser Reihenfolge; der erste ist vorausgewählt), `erwartet`, `aufloesung` (`text`, `workflow`), wahlweise `tipp`, `erweitert`, `zeiten`, `zeitziel`, `vergleich` |
+
+**Störungen.** `stoerung` lässt eine Aktion die ersten Male nicht antworten.
+Ohne `wirkt` passiert dabei nichts; mit `wirkt: true` wird die Aktion
+ausgeführt, nur die Bestätigung bleibt aus. Wiederholt ein Ablauf dann
+blind, legt er doppelt an — das Ergebnis des Laufs heißt `doppelt`. Ist die
+Aktion auf `einmalJe` gestellt, sieht sie vor jedem neuen Versuch nach und
+verknüpft, was schon da ist.
+
+**Zeiten.** Mit `zeiten: true` wird die Stufe zur Prozesskarte: Jeder
+Schritt außer dem Auslöser bekommt `minutenWarten` (Wartezeit davor) und
+`minutenAktiv` (Bearbeitung), der Lauf zählt beides zur Durchlaufzeit
+zusammen. `vergleich` (`titel`, `gesamt`, `aktiv`) stellt einen festen Wert
+daneben, zum Beispiel den Ist-Prozess. `zeitziel` (`gesamtBis`, `gesamtAb`,
+`aktivBis`, `aktivAb`, in Minuten) ist das Ziel der Stufe; angezeigt und
+abgeglichen wird es nur bei eingeschalteter Selbstkontrolle.
+
+`erweitert: true` zeigt die Einstellungen gegen Dubletten und
+Zeitüberschreitung auch in Stufen mit kleiner Palette (sonst erst ab fünf
+Schrittarten).
 
 Ein Ablauf (`start`, `aufloesung.workflow`) besteht aus `knoten` und
-`kanten`. Sieben Schrittarten:
+`kanten`. Acht Schrittarten:
 
 | `art` | Ausgänge | Einstellungen |
 |---|---|---|
 | `trigger` | `weiter` | — |
 | `transform` | `weiter` | `zuordnungen`: `ziel`, `quelle`; mit `fest: true` ist die Quelle ein Text mit `{{feld}}` |
 | `klassifikation` | `weiter` | `zielfeld`; schreibt das vorbereitete Ergebnis des Testfalls — es rechnet kein Modell |
+| `ki` | `weiter`, `fehler` | `schritt`: Schlüssel eines Teilschritts. Schreibt dessen vorbereitete Werte ins Datenpaket — es rechnet kein Modell. Fehlt ein Feld aus `braucht`, schlägt der Schritt fehl: Sein Zwischenergebnis hat noch niemand geliefert |
 | `bedingung` | `ja`, `nein` | `feld`, `operator`, `wert` |
 | `aktion` | `weiter`, `fehler` | `aktion`; wahlweise `einmalJe` (Schutz vor Dubletten), `wiederholungen` |
 | `freigabe` | `freigegeben`, `abgelehnt` | `wer` |
 | `fehler` | — | fängt einen Fehler ab |
 
 `erwartet` nennt je Testfall das Ergebnis: den Schlüssel einer Aktion oder
-`fehler`, `abgefangen`, `wartet`, `schon_erledigt`, `nichts`. Der Test
-`tests/lernen.ts` verlangt von jeder Lektionsdatei: Der Startzustand jeder
-Stufe verfehlt `erwartet`, die Auflösung trifft es vollständig.
+`fehler`, `abgefangen`, `wartet`, `schon_erledigt`, `nichts`, `doppelt`.
+Wahlweise mit `daten` (`feld`, `wert`): Dann muss am Ende des Laufs
+zusätzlich dieses Feld diesen Wert haben — für Abläufe, in denen dieselbe
+Aktion Verschiedenes ablegen kann. Eine Stufe, in der nur beobachtet wird,
+lässt `erwartet` leer. Der Test `tests/lernen.ts` verlangt von jeder
+Lektionsdatei: Start und Auflösung jeder Stufe sind lauffähig; hat die Stufe
+ein `erwartet` oder ein `zeitziel`, verfehlt der Startzustand es und die
+Auflösung trifft es vollständig.
 
-Geprüft wird außerdem: Jedes Pflichtfeld einer Aktion ist ein Feld des
-Szenarios; jeder genannte Testfall existiert; jedes erwartete Ergebnis ist
-eine Aktion oder ein Laufende.
+Geprüft wird außerdem: Jedes Pflichtfeld einer Aktion und jedes Feld eines
+Teilschritts ist ein Feld des Szenarios; jeder genannte Testfall und jeder
+genannte Teilschritt existiert; vorbereitete Werte gehören zu Feldern, die
+der Teilschritt liefert; jedes erwartete Ergebnis ist eine Aktion oder ein
+Laufende.
 
 ## 4. Was eine Lektionsdatei nicht kann
 

@@ -19,6 +19,7 @@ export function Knotenformular({
   knoten,
   szenario,
   erweitert,
+  zeiten = false,
   nurLesen,
   onAendere,
   onEntferne,
@@ -27,6 +28,8 @@ export function Knotenformular({
   szenario: Szenario;
   /** Zeigt auch die Einstellungen gegen Dubletten und Zeitüberschreitung. */
   erweitert: boolean;
+  /** Prozesskarte: Jeder Schritt hat eine Wartezeit davor und eine Bearbeitungszeit. */
+  zeiten?: boolean;
   nurLesen: boolean;
   onAendere: (teil: Partial<Knoten>) => void;
   onEntferne: (() => void) | null;
@@ -34,6 +37,10 @@ export function Knotenformular({
   const id = `kf-${knoten.id}`;
   const aktion = szenario.aktionen.find((a) => a.key === knoten.aktion);
   const zuordnungen = knoten.zuordnungen ?? [];
+  const minuten = (roh: string) => {
+    const n = Math.floor(Number(roh.replace(",", ".")));
+    return Number.isFinite(n) && n > 0 ? Math.min(100000, n) : 0;
+  };
 
   return (
     <fieldset disabled={nurLesen} className="space-y-3.5">
@@ -45,6 +52,48 @@ export function Knotenformular({
         </label>
         <input id={`${id}-titel`} className={feldKlasse} value={knoten.titel} maxLength={80} onChange={(e) => onAendere({ titel: e.target.value })} />
       </div>
+
+      {zeiten && knoten.art !== "trigger" && (
+        <div>
+          <div className="grid gap-2 sm:grid-cols-2">
+            <div>
+              <label htmlFor={`${id}-warten`} className={beschriftung}>
+                Wartezeit davor (Minuten)
+              </label>
+              <input
+                id={`${id}-warten`}
+                type="number"
+                inputMode="numeric"
+                min={0}
+                max={100000}
+                step={1}
+                className={feldKlasse}
+                value={knoten.minutenWarten ?? 0}
+                onChange={(e) => onAendere({ minutenWarten: minuten(e.target.value) })}
+              />
+            </div>
+            <div>
+              <label htmlFor={`${id}-aktiv`} className={beschriftung}>
+                Bearbeitung (Minuten)
+              </label>
+              <input
+                id={`${id}-aktiv`}
+                type="number"
+                inputMode="numeric"
+                min={0}
+                max={100000}
+                step={1}
+                className={feldKlasse}
+                value={knoten.minutenAktiv ?? 0}
+                onChange={(e) => onAendere({ minutenAktiv: minuten(e.target.value) })}
+              />
+            </div>
+          </div>
+          <p className="mt-1.5 text-[12px] leading-relaxed text-[#8a9bb0]">
+            Wartezeit ist die Zeit, in der der Vorgang liegt, bevor jemand diesen Schritt beginnt. Bearbeitung ist die Zeit, in der wirklich jemand daran arbeitet.
+          </p>
+        </div>
+      )}
 
       {knoten.art === "trigger" && (
         <p className="text-[12px] leading-relaxed text-[#8a9bb0]">
@@ -117,6 +166,51 @@ export function Knotenformular({
         </p>
       )}
 
+      {knoten.art === "ki" &&
+        (() => {
+          const teilschritte = szenario.schritte ?? [];
+          const t = teilschritte.find((x) => x.key === knoten.schritt);
+          const namen = (keys: string[]) => keys.map((f) => szenario.felder.find((x) => x.key === f)?.label ?? f).join(", ");
+          return (
+            <div className="space-y-2">
+              <div>
+                <label htmlFor={`${id}-schritt`} className={beschriftung}>
+                  Welche Teilaufgabe erledigt dieser Schritt?
+                </label>
+                <select
+                  id={`${id}-schritt`}
+                  className={feldKlasse}
+                  value={knoten.schritt ?? ""}
+                  onChange={(e) => {
+                    const neu = teilschritte.find((x) => x.key === e.target.value)?.label;
+                    const folgt = knoten.titel === "Neuer KI-Schritt" || knoten.titel === t?.label;
+                    onAendere({ schritt: e.target.value || undefined, ...(neu && folgt ? { titel: neu } : {}) });
+                  }}
+                >
+                  <option value="">wählen …</option>
+                  {teilschritte.map((x) => (
+                    <option key={x.key} value={x.key}>
+                      {x.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              {t && (
+                <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-[12px] leading-relaxed">
+                  <dt className="text-[#8a9bb0]">Braucht</dt>
+                  <dd className="text-[#c9d4e4]">{t.braucht.length === 0 ? "nichts Bestimmtes" : namen(t.braucht)}</dd>
+                  <dt className="text-[#8a9bb0]">Liefert</dt>
+                  <dd className="text-[#c9d4e4]">{namen(t.liefert)}</dd>
+                </dl>
+              )}
+              <p className="text-[12px] leading-relaxed text-[#8a9bb0]">
+                In einem echten Ablauf säße hier ein Sprachmodell mit einem Prompt für genau diese Teilaufgabe. In dieser Übung ist das Ergebnis je Testfall vorbereitet — hier rechnet kein
+                Modell.{t?.hinweis ? ` ${t.hinweis}` : ""}
+              </p>
+            </div>
+          );
+        })()}
+
       {knoten.art === "bedingung" && (
         <div className="grid gap-2 sm:grid-cols-[1.1fr_1.2fr_0.8fr]">
           <div>
@@ -162,7 +256,17 @@ export function Knotenformular({
             <label htmlFor={`${id}-aktion`} className={beschriftung}>
               Was soll geschehen?
             </label>
-            <select id={`${id}-aktion`} className={feldKlasse} value={knoten.aktion ?? ""} onChange={(e) => onAendere({ aktion: e.target.value })}>
+            <select
+              id={`${id}-aktion`}
+              className={feldKlasse}
+              value={knoten.aktion ?? ""}
+              onChange={(e) => {
+                // Trägt der Schritt noch seinen Platzhalternamen (oder den der alten Aktion), bekommt er den der neuen.
+                const neu = szenario.aktionen.find((a) => a.key === e.target.value)?.label;
+                const folgt = knoten.titel === "Neue Aktion" || knoten.titel === aktion?.label;
+                onAendere({ aktion: e.target.value, ...(neu && folgt ? { titel: neu } : {}) });
+              }}
+            >
               <option value="">wählen …</option>
               {szenario.aktionen.map((a) => (
                 <option key={a.key} value={a.key}>
@@ -178,6 +282,7 @@ export function Knotenformular({
             </p>
           )}
           {erweitert && (
+            <>
             <div className="grid gap-2 sm:grid-cols-2">
               <div>
                 <label htmlFor={`${id}-einmal`} className={beschriftung}>
@@ -205,6 +310,12 @@ export function Knotenformular({
                 </select>
               </div>
             </div>
+            <p className="text-[12px] leading-relaxed text-[#8a9bb0]">
+              {knoten.einmalJe
+                ? "Mit der Begrenzung sieht der Schritt vor jedem neuen Versuch nach, ob es das Ergebnis schon gibt — und verknüpft es, statt ein zweites anzulegen."
+                : "Ohne Begrenzung legt jeder neue Versuch neu an — auch dann, wenn der erste längst ausgeführt war und nur die Bestätigung fehlte."}
+            </p>
+            </>
           )}
         </div>
       )}

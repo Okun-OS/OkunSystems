@@ -3,7 +3,7 @@
   "moduleId": "01",
   "type": "animated_video",
   "template": "motion",
-  "version": 1,
+  "version": 2,
   "status": "draft",
   "locale": "de-DE",
   "title": "Die Geschichte und Evolution der KI",
@@ -25,7 +25,7 @@
     {
       "type": "stage",
       "title": "Animation",
-      "instruction": "Leertaste startet und hält an, die Pfeiltasten springen fünf Sekunden. Unter der Animation stehen Kapitel und Transkript. Eine Sprecheraufnahme gibt es in dieser Fassung noch nicht — der Sprechertext läuft als Untertitel mit."
+      "instruction": "Leertaste startet und hält an, die Pfeiltasten springen fünf Sekunden, M schaltet den Ton. Unter der Animation stehen Kapitel und Transkript. Die Stimme ist synthetisch erzeugt; der Sprechertext läuft als Untertitel mit."
     },
     {
       "type": "transfer",
@@ -34,7 +34,13 @@
       "hint": "Nimm einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele. Was würdest du genauso machen, und an welcher Stelle brauchst du eine andere Entscheidung?"
     }
   ],
-  "assets": [],
+  "assets": [
+    {
+      "id": "sprecher",
+      "kind": "audio",
+      "path": "01.04/sprecher.mp3"
+    }
+  ],
   "runtimeAi": false,
   "completionPolicy": "self_mark",
   "featureFlags": [
@@ -97,6 +103,7 @@
   "next": "01.05",
   "content": {
     "fps": 30,
+    "ton": "sprecher",
     "szenen": [
       {
         "id": "titel",
@@ -180,7 +187,7 @@
       {
         "id": "zeit-1",
         "art": "zeitstrahl",
-        "dauer": 26,
+        "dauer": 34,
         "kapitel": "Generation 1: Regeln",
         "ueberschrift": "Die erste Generation schreibt Regeln",
         "von": 1945,
@@ -223,19 +230,19 @@
             "jahr": 1956,
             "titel": "Dartmouth",
             "text": "Eine Sommerkonferenz begründet das Feld — unter dem Namen „Künstliche Intelligenz“.",
-            "at": 7.8
+            "at": 7.3
           },
           {
             "jahr": 1966,
             "titel": "ELIZA",
             "text": "Ein Programm antwortet nach festen Textmustern.",
-            "at": 13.4
+            "at": 19.0
           },
           {
             "jahr": 1997,
             "titel": "Deep Blue",
             "text": "gewinnt im Schach — mit Rechenkraft und entworfenen Regeln.",
-            "at": 19.8,
+            "at": 24.9,
             "ton": "regel"
           }
         ],
@@ -245,15 +252,15 @@
             "text": "1950 stellt Alan Turing die Frage, ob Maschinen denken können."
           },
           {
-            "at": 7.5,
+            "at": 7.0,
             "text": "1956 begründet eine Sommerkonferenz in Dartmouth das Feld – unter dem Namen Künstliche Intelligenz."
           },
           {
-            "at": 13.0,
+            "at": 15.5,
             "text": "Die erste Generation arbeitet mit Regeln, die Menschen aufschreiben. ELIZA antwortet 1966 nach festen Textmustern."
           },
           {
-            "at": 19.5,
+            "at": 24.6,
             "text": "Und noch 1997 gewinnt Deep Blue im Schach mit enormer Rechenkraft und von Menschen entworfenen Bewertungsregeln."
           }
         ]

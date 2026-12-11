@@ -14,7 +14,8 @@
  *   node scripts/akademie/render-lektion.mjs \
  *     --basis http://localhost:3000 --lektion <Lektions-ID> --fassung 2 --aus ./render
  *
- * Wahlweise: --ton aufnahme.wav (Sprecheraufnahme in das Video legen) ·
+ * Hat die Lektion eine Sprecheraufnahme, liegt sie von selbst im Video.
+ * Wahlweise: --ton aufnahme.wav (eine andere Aufnahme) · --ohne-ton ·
  * --untertitel (ins Bild einbrennen) · --von 10 --bis 40
  * (Ausschnitt in Sekunden) · --bild 5 (Sekunde des Vorschaubilds) ·
  * --arbeiter 4 (gleichzeitige Fenster) · --crf 17 (Güte, kleiner ist besser)
@@ -44,6 +45,7 @@ function argumente() {
     aus: path.resolve(wert("aus", "./render")),
     untertitel: a.includes("--untertitel"),
     ton: wert("ton", null),
+    ohneTon: a.includes("--ohne-ton"),
     von: Number(wert("von", "0")),
     bis: wert("bis", null) === null ? null : Number(wert("bis", "0")),
     bild: Number(wert("bild", "5")),
@@ -131,6 +133,25 @@ const arbeit = path.join(opt.aus, `.${stamm}-teile`);
 await rm(arbeit, { recursive: true, force: true });
 await mkdir(arbeit, { recursive: true });
 
+// Die Sprecheraufnahme der Lektion — über denselben geschützten Weg, auf dem Lernende sie hören.
+if (!opt.ton && !opt.ohneTon && lektion.content?.ton) {
+  const asset = lektion.assets?.find((x) => x.id === lektion.content.ton);
+  const roh = await erste.evaluate(async (u) => {
+    const r = await fetch(u);
+    if (!r.ok) return null;
+    const bytes = new Uint8Array(await r.arrayBuffer());
+    let binaer = "";
+    for (let i = 0; i < bytes.length; i += 0x8000) binaer += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+    return btoa(binaer);
+  }, `${opt.basis}/api/akademie/lektionsasset/${encodeURIComponent(opt.lektion)}/${encodeURIComponent(lektion.content.ton)}?fassung=${opt.fassung}`);
+  if (roh) {
+    opt.ton = path.join(arbeit, `ton${path.extname(asset?.path ?? ".mp3")}`);
+    await writeFile(opt.ton, Buffer.from(roh, "base64"));
+  } else {
+    console.warn("Die Sprecheraufnahme der Lektion ließ sich nicht laden — das Video entsteht ohne Ton.");
+  }
+}
+
 console.log(`${lektion.id} „${lektion.title}“ · Fassung ${opt.fassung} · ${anzahl} Bilder (${(anzahl / fps).toFixed(1)} s bei ${fps} Bildern/s) · ${opt.arbeiter} Fenster`);
 
 // ——— Rendern: jedes Fenster einen zusammenhängenden Abschnitt ———
@@ -205,7 +226,7 @@ const zusammen = spawnSync(
   "ffmpeg",
   [
     "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", liste,
-    ...(opt.ton ? ["-i", opt.ton, "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-af", "apad", "-shortest"] : ["-c", "copy"]),
+    ...(opt.ton ? ["-ss", String(von), "-i", opt.ton, "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-af", "apad", "-shortest"] : ["-c", "copy"]),
     "-movflags", "+faststart", mp4,
   ],
   { stdio: "inherit" }
@@ -215,7 +236,7 @@ let tonlaenge = null;
 if (opt.ton) {
   const p = spawnSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", opt.ton], { encoding: "utf8" });
   tonlaenge = p.status === 0 ? Number(p.stdout.trim()) : null;
-  const bildlaenge = anzahl / fps;
+  const bildlaenge = gesamt;
   if (tonlaenge !== null && Math.abs(tonlaenge - bildlaenge) > 1.5) {
     console.warn(`\nAchtung: Die Aufnahme dauert ${tonlaenge.toFixed(1)} s, das Bild ${bildlaenge.toFixed(1)} s. Die Zeitmarken des Sprechertexts gelten für das Bild —\nweicht die Aufnahme ab, laufen Ton und Bild auseinander. Dann die Szenendauern in der Lektionsdatei an die Aufnahme anpassen und neu rendern.`);
   }
@@ -246,7 +267,7 @@ dateien.push(`${stamm}.json`);
 
 // ——— Begleitzettel: woraus dieses Video entstanden ist ———
 const video = await readFile(mp4);
-const pruefung = spawnSync("ffprobe", ["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=codec_name,width,height,r_frame_rate,nb_frames,pix_fmt:format=duration,size", "-of", "json", mp4], { encoding: "utf8" });
+const pruefung = spawnSync("ffprobe", ["-v", "error", "-show_entries", "stream=codec_type,codec_name,width,height,r_frame_rate,nb_frames,pix_fmt,sample_rate,channels,duration:format=duration,size", "-of", "json", mp4], { encoding: "utf8" });
 const zettel = {
   kennung: lektion.id,
   titel: lektion.title,

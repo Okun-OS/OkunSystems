@@ -145,6 +145,11 @@ const motion = z
   .object({
     /** Bilder je Sekunde beim Rendern zu einem Video. */
     fps: z.number().int().min(12).max(60).default(30),
+    /**
+     * Die Sprecheraufnahme: Kennung eines Assets der Art `audio`, so lang wie die Animation.
+     * Fehlt sie, läuft die Animation stumm mit Untertiteln.
+     */
+    ton: text(1, 60).optional(),
     szenen: z.array(szene).min(2).max(40),
   })
   .superRefine((m, ctx) => {
@@ -276,6 +281,9 @@ const knoten = z.object({
   wiederholungen: z.number().int().min(0).max(5).optional(),
   zielfeld: z.string().max(40).optional(),
   wer: z.string().max(60).optional(),
+  schritt: z.string().max(40).optional(),
+  minutenAktiv: z.number().int().min(0).max(100000).optional(),
+  minutenWarten: z.number().int().min(0).max(100000).optional(),
 });
 
 const workflow = z.object({
@@ -289,6 +297,20 @@ const workflowLab = z
     welt: z.object({ firma: text(2, 80), hinweis: text(10, 300) }),
     felder: z.array(z.object({ key: z.string().regex(/^[a-z_]{2,30}$/), label: text(1, 40), art: z.enum(["text", "zahl"]) })).min(1).max(16),
     aktionen: z.array(z.object({ key: z.string().regex(/^[a-z_]{2,30}$/), label: text(2, 60), pflicht: z.array(z.string()).max(6), ergebnis: text(3, 240) })).min(1).max(12),
+    /** Teilschritte, die in einem echten Ablauf ein Modell erledigen würde — hier mit vorbereiteten Ergebnissen. */
+    schritte: z
+      .array(
+        z.object({
+          key: z.string().regex(/^[a-z_]{2,30}$/),
+          label: text(2, 60),
+          braucht: z.array(z.string()).max(6),
+          liefert: z.array(z.string()).min(1).max(6),
+          /** Pflichthinweis, wenn das vorbereitete Ergebnis wie eine Modellausgabe aussieht. */
+          hinweis: text(5, 240).optional(),
+        })
+      )
+      .max(12)
+      .default([]),
     testfaelle: z
       .array(
         z.object({
@@ -296,9 +318,17 @@ const workflowLab = z
           titel: text(2, 80),
           beschreibung: text(3, 240).optional(),
           daten: z.record(z.string(), wert),
-          vorbereitet: z.object({ kategorie: text(1, 40).optional(), sicherheit: z.number().min(0).max(1).optional() }).optional(),
+          vorbereitet: z
+            .object({
+              kategorie: text(1, 40).optional(),
+              sicherheit: z.number().min(0).max(1).optional(),
+              /** Je KI-Schritt, was er für diesen Testfall liefert — vorbereitet, nicht berechnet. */
+              schritte: z.record(z.string(), z.record(z.string(), wert)).optional(),
+            })
+            .optional(),
           freigabe: z.enum(["freigegeben", "abgelehnt"]).optional(),
-          stoerung: z.object({ aktion: text(2, 30), fehlversuche: z.number().int().min(1).max(5) }).optional(),
+          /** Mit `wirkt`: ausgeführt, aber ohne Bestätigung — wer blind wiederholt, legt doppelt an. */
+          stoerung: z.object({ aktion: text(2, 30), fehlversuche: z.number().int().min(1).max(5), wirkt: z.boolean().optional() }).optional(),
         })
       )
       .min(1)
@@ -316,9 +346,17 @@ const workflowLab = z
           start: workflow,
           testfaelle: z.array(text(1, 20)).min(1).max(12),
           /** Woran sich messen lässt, ob der Auftrag erfüllt ist — je Testfall das Ergebnis. */
-          erwartet: z.array(z.object({ testfall: text(1, 20), ergebnis: text(2, 30) })).max(12).default([]),
+          erwartet: z.array(z.object({ testfall: text(1, 20), ergebnis: text(2, 30), daten: z.object({ feld: text(2, 30), wert: text(1, 80) }).optional() })).max(12).default([]),
           aufloesung: z.object({ text: text(10, 900), workflow }),
           tipp: text(5, 400).optional(),
+          /** Zeigt die Einstellungen gegen Dubletten und Zeitüberschreitung — sonst erst ab fünf Knotenarten in der Palette. */
+          erweitert: z.boolean().optional(),
+          /** Prozesskarte: Jeder Schritt bekommt Bearbeitungs- und Wartezeit, der Lauf zählt sie zusammen. */
+          zeiten: z.boolean().default(false),
+          /** Woran sich messen lässt, ob der Prozess schnell genug ist — in Minuten, je Testfall dieser Stufe. */
+          zeitziel: z.object({ gesamtBis: z.number().min(0).optional(), gesamtAb: z.number().min(0).optional(), aktivBis: z.number().min(0).optional(), aktivAb: z.number().min(0).optional() }).optional(),
+          /** Ein fester Vergleichswert, neben dem der eigene Lauf steht — zum Beispiel der Ist-Prozess. */
+          vergleich: z.object({ titel: text(2, 40), gesamt: z.number().min(0), aktiv: z.number().min(0) }).optional(),
         })
       )
       .min(1)
@@ -333,14 +371,41 @@ const workflowLab = z
         if (!felder.has(p)) ctx.addIssue({ code: "custom", path: ["aktionen", i, "pflicht"], message: `Das Pflichtfeld „${p}“ ist kein Feld dieses Szenarios.` });
       })
     );
+    const teilschritte = new Set(l.schritte.map((x) => x.key));
+    l.schritte.forEach((x, i) =>
+      [...x.braucht, ...x.liefert].forEach((f) => {
+        if (!felder.has(f)) ctx.addIssue({ code: "custom", path: ["schritte", i], message: `„${f}“ ist kein Feld dieses Szenarios.` });
+      })
+    );
+    l.testfaelle.forEach((t, i) => {
+      for (const [key, werte] of Object.entries(t.vorbereitet?.schritte ?? {})) {
+        const schritt = l.schritte.find((x) => x.key === key);
+        if (!schritt) ctx.addIssue({ code: "custom", path: ["testfaelle", i, "vorbereitet", "schritte", key], message: `Den Teilschritt „${key}“ gibt es nicht.` });
+        else {
+          for (const f of Object.keys(werte)) {
+            if (!schritt.liefert.includes(f)) ctx.addIssue({ code: "custom", path: ["testfaelle", i, "vorbereitet", "schritte", key, f], message: `„${f}“ liefert dieser Teilschritt nicht.` });
+          }
+        }
+      }
+    });
     l.stufen.forEach((s, i) => {
+      for (const [name, w] of [["start", s.start], ["aufloesung", s.aufloesung.workflow]] as const) {
+        w.knoten.forEach((k, j) => {
+          if (k.art === "ki" && k.schritt && !teilschritte.has(k.schritt)) {
+            ctx.addIssue({ code: "custom", path: ["stufen", i, name, "knoten", j, "schritt"], message: `Den Teilschritt „${k.schritt}“ gibt es nicht.` });
+          }
+        });
+      }
       s.testfaelle.forEach((t) => {
         if (!faelle.has(t)) ctx.addIssue({ code: "custom", path: ["stufen", i, "testfaelle"], message: `Den Testfall „${t}“ gibt es nicht.` });
       });
       s.erwartet.forEach((e, j) => {
         if (!faelle.has(e.testfall)) ctx.addIssue({ code: "custom", path: ["stufen", i, "erwartet", j], message: `Den Testfall „${e.testfall}“ gibt es nicht.` });
-        if (!aktionen.has(e.ergebnis) && !["fehler", "abgefangen", "wartet", "nichts", "schon_erledigt"].includes(e.ergebnis)) {
+        if (!aktionen.has(e.ergebnis) && !["fehler", "abgefangen", "wartet", "nichts", "schon_erledigt", "doppelt"].includes(e.ergebnis)) {
           ctx.addIssue({ code: "custom", path: ["stufen", i, "erwartet", j], message: `„${e.ergebnis}“ ist weder eine Aktion noch ein Laufende.` });
+        }
+        if (e.daten && !felder.has(e.daten.feld)) {
+          ctx.addIssue({ code: "custom", path: ["stufen", i, "erwartet", j, "daten"], message: `„${e.daten.feld}“ ist kein Feld dieses Szenarios.` });
         }
       });
     });
@@ -360,6 +425,9 @@ export const lektionsinhalt = lektionRoh.superRefine((l, ctx) => {
   }
   if (l.moduleId !== l.id.slice(0, 2)) {
     ctx.addIssue({ code: "custom", path: ["moduleId"], message: "Die Modulnummer passt nicht zur Kennung." });
+  }
+  if (l.template === "motion" && l.content.ton && !l.assets.some((a) => a.id === l.content.ton && a.kind === "audio")) {
+    ctx.addIssue({ code: "custom", path: ["content", "ton"], message: `Die Sprecheraufnahme „${l.content.ton}“ steht nicht als Audio unter den Assets.` });
   }
 });
 

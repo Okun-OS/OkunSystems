@@ -67,38 +67,92 @@ erhalten, solange die Engine dieselbe ist. Fehlt in der neuen Fassung eine
 Stufe oder ein Baustein, auf den sich ein gespeicherter Stand bezieht,
 beginnt dieser Teil im Ausgangszustand.
 
-## Animationen: Video, Untertitel, Sprechertext
+## Animationen: Ton, Video, Untertitel, Sprechertext
 
 Die Animation läuft im Browser direkt aus der Datei — scharf in jeder Größe,
 mit Kapiteln, Untertiteln, Denkpausen und Standbildern für alle, die
-Bewegung reduziert haben. Im Browser hat sie keinen Ton.
+Bewegung reduziert haben. Nennt die Datei eine Sprecheraufnahme
+(`content.ton`), läuft sie mit: Der Ton gibt den Takt vor, das Bild folgt
+ihm. Wer den Ton nicht möchte, schaltet ihn mit dem Knopf „Ton“ oder der
+Taste M ab; Untertitel und Transkript bleiben vollständig. Lässt sich die
+Aufnahme nicht laden, läuft die Animation stumm weiter.
 
-Für ein Video mit Ton gibt es das Renderskript. Es läuft auf dem Rechner
-der Redaktion, einmal je Fassung:
+### Die Sprecheraufnahme
+
+Sie ist eine einzige Audiodatei über die ganze Länge der Animation und liegt
+unter `content/akademie/assets/<Kennung>/sprecher.mp3`. In der Lektionsdatei
+steht sie zweimal: unter `assets` (`id`, `kind: "audio"`, `path`) und als
+`content.ton` mit derselben `id`. Ausgeliefert wird sie nur an angemeldete
+Personen mit Zugang zur Lektion — nie über eine öffentliche Adresse.
+
+Es gibt zwei Wege zu dieser Datei:
+
+**Eine Person spricht.** Der Sprechertext mit Zeitmarken lässt sich auf der
+Seite „Programmierte Lektion“ herunterladen. Die Zeitmarken gelten für das
+Bild: Wer aufnimmt, spricht entlang dieser Marken. Die fertige Aufnahme
+ersetzt die Datei unter demselben Namen; danach die Lektion neu importieren.
+
+**Eine Arbeitsstimme aus dem Text.** Das Skript
+`scripts/akademie/sprecher-erzeugen.py` liest die Sprecherzeilen der Datei,
+erzeugt jede Zeile mit einer lokalen Sprachsynthese und setzt sie genau an
+ihre Zeitmarke:
+
+```
+python scripts/akademie/sprecher-erzeugen.py \
+  --lektion content/akademie/lektionen/01.04.json \
+  --stimme <Weg zur Stimmdatei>.onnx
+```
+
+- Das läuft **einmal, auf dem Rechner der Redaktion** — nicht auf dem Server
+  und nie, während jemand lernt. Im Betrieb wird nur die fertige Datei
+  abgespielt; es gibt keinen Aufruf einer Sprachsynthese.
+- Voraussetzungen: Python mit dem Paket `piper-tts`, eine Stimmdatei und
+  ffmpeg. Das Skript ruft keinen Dienst im Netz auf.
+- Passt eine Zeile nicht in ihre Lücke, spricht das Skript sie etwas
+  schneller; reicht auch das nicht, bricht es ab und nennt die Zeilen. Dann
+  die Szene in der Datei verlängern oder den Satz kürzen. `--nur-pruefen`
+  zeigt das, ohne eine Datei zu schreiben.
+- Neben der Aufnahme entsteht `sprecher.json`: je Zeile Soll- und Ist-Zeit,
+  die verwendete Stimme und das Tempo.
+- **Aussprache.** Namen und Fachwörter, die die Stimme falsch liest, stehen
+  in `content/akademie/aussprache.json` — links das Wort, rechts, wie es
+  gesprochen werden soll. Die Liste gilt für alle Lektionen. Untertitel und
+  Transkript zeigen weiterhin die richtige Schreibung.
+- **Rechte.** Vor einer Veröffentlichung gehört die Lizenz der verwendeten
+  Stimme ins Freigabeprotokoll (Recht). Die Aufnahme zu 01.04 ist mit der
+  Stimme „Thorsten“ entstanden; ihre Modellkarte nennt den Datensatz
+  Thorsten-Voice unter CC0 und als Ausgangspunkt des Trainings eine
+  englische Stimme. Ob das für den geplanten Einsatz genügt, ist eine
+  rechtliche Prüfung, keine technische — bis dahin gilt die Aufnahme als
+  Arbeitsstimme.
+
+### Das Video
+
+Für ein Video zum Herunterladen oder als Rückfallebene gibt es das
+Renderskript. Es läuft auf dem Rechner der Redaktion, einmal je Fassung:
 
 ```
 OKUN_RENDER_EMAIL=… OKUN_RENDER_PASSWORT=… \
 node scripts/akademie/render-lektion.mjs \
   --basis https://<Adresse der Academy> --lektion <Lektions-ID> --fassung <Nummer> \
-  --aus ./render --ton sprecher.wav
+  --aus ./render
 ```
 
 Es entstehen: MP4 (1920 × 1080), Untertitel (VTT), Sprechertext,
-Vorschaubild, die Lektionsdatei und ein Begleitzettel mit Prüfsumme.
-`--ton` ist freiwillig; ohne entsteht ein stummes Video. `--untertitel`
-brennt die Untertitel ins Bild, `--von` und `--bis` rendern einen Ausschnitt.
+Vorschaubild, die Lektionsdatei und ein Begleitzettel mit Prüfsumme. Hat die
+Lektion eine Sprecheraufnahme, holt das Skript sie selbst und legt sie unter
+das Bild. `--ton <Datei>` nimmt stattdessen eine andere Aufnahme,
+`--ohne-ton` rendert stumm. `--untertitel` brennt die Untertitel ins Bild,
+`--von` und `--bis` rendern einen Ausschnitt.
 
 - Die **Lektions-ID** steht in der Adresse der Verwaltungsseite der Lektion,
   nicht zu verwechseln mit der Kennung (`01.04`).
 - Das Konto muss ein Verwaltungskonto ohne zweiten Faktor sein. Die
   Zugangsdaten stehen nur in der Umgebung dieses einen Aufrufs.
 - Voraussetzungen: Node und ffmpeg.
-
-**Sprecheraufnahme.** Der Sprechertext mit Zeitmarken lässt sich auf der
-Seite „Programmierte Lektion“ herunterladen. Die Zeitmarken gelten für das
-Bild: Wer aufnimmt, spricht entlang dieser Marken. Weicht die Aufnahme um
-mehr als anderthalb Sekunden von der Bildlänge ab, warnt das Skript — dann
-die Szenendauern in der Datei an die Aufnahme anpassen und neu rendern.
+- Weicht die Aufnahme um mehr als anderthalb Sekunden von der Bildlänge ab,
+  warnt das Skript — dann die Szenendauern in der Datei an die Aufnahme
+  anpassen und neu rendern.
 
 **Das Video in den Kurs bringen.** In der Learning Library als Video der
 Lektion hochladen; die VTT-Datei in der Verwaltung der Lektion unter

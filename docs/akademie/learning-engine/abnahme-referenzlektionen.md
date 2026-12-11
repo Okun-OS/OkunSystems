@@ -9,6 +9,12 @@ keine Kaufbarkeit ist geändert.**
 Der Bericht trennt drei Dinge: was gebaut ist, was geprüft ist und mit
 welchem Ergebnis, und was offen bleibt.
 
+> **Nachtrag.** Nach der ersten Lieferung sind die offenen Punkte
+> abgearbeitet und weitere Lektionen dazugekommen. Was sich dadurch geändert
+> hat, steht in [Abschnitt 9](#9-nachtrag-offene-punkte-und-zweite-welle);
+> die Abschnitte 4, 5 und 7 sind auf dem neuen Stand. Die Zahlen in den
+> Abschnitten 1 bis 3 beschreiben die erste Lieferung.
+
 ## 1. Was vorliegt
 
 ### 01.04 — Die Geschichte und Evolution der KI („AI Through Time“)
@@ -189,44 +195,55 @@ gemessen.
 
 ## 4. Bekannte Einschränkungen
 
-1. **Kein Ton.** Es gibt keine Sprecheraufnahme. Im Browser läuft 01.04
-   stumm mit Untertiteln; das Renderskript kann eine Aufnahme ins Video
-   legen (an einem Probeausschnitt mit Testton geprüft). Ton synchron zur
-   Bühne im Browser ist nicht gebaut.
-2. **Inhalte sind redaktionell ungeprüft.** Alle drei Dateien tragen
-   `status: draft`. Die Jahreszahlen und Literaturangaben in 01.04 sind
-   nicht einzeln gegen die Originale geprüft. Die Beispielausgaben in 03.02
-   sind redaktionell geschrieben und so gekennzeichnet; echte
-   Modellausgaben gibt es nicht.
-3. **Rechtliche Prüfung steht aus.** Die Anzeige „erreicht“ ist deshalb
-   aus. Ob interaktive Lektionen den Charakter des Angebots ändern, ist
-   nicht Gegenstand dieser Lieferung.
+1. **Die Stimme ist eine Arbeitsstimme.** 01.04 hat jetzt Ton — im Browser
+   und im Video. Er stammt aus einer lokalen Sprachsynthese (Stimme
+   „Thorsten“), nicht von einer Sprecherin oder einem Sprecher. Geprüft ist,
+   was sich messen lässt: Jede Zeile beginnt an ihrer Zeitmarke, Bild und
+   Ton laufen zusammen, die Aussprache der Fachwörter ist über eine Liste
+   festgelegt. **Nicht geprüft ist, wie sie klingt** — das kann nur ein
+   Mensch beurteilen. Die Lizenzkette der Stimme (Datensatz CC0, trainiert
+   auf Grundlage einer englischen Stimme) gehört vor einer Veröffentlichung
+   in die rechtliche Prüfung. Eine eigene Aufnahme ersetzt die Datei unter
+   demselben Namen.
+2. **Inhalte sind redaktionell ungeprüft.** Alle Dateien tragen
+   `status: draft`. In 01.04 sind Jahreszahlen und Literaturangaben gegen
+   die Originale geprüft und mit Fundstelle versehen (dabei eine Aussage
+   korrigiert: Die Dartmouth-Konferenz fand 1956 statt, der Begriff stammt
+   aus dem Antrag von 1955). Alle Beispielausgaben in 03.02 und 03.06 sind
+   redaktionell geschrieben und so gekennzeichnet; echte Modellausgaben
+   gibt es nicht. Die Prompt-Muster in 03.06 sind an keinem Modell erprobt.
+3. **Rechtliche Prüfung steht aus.** Die Anzeige „erreicht“ und das
+   Zeitziel der Prozesskarte sind deshalb aus (Schalter „Selbstkontrolle in
+   Lektionen“). Ob interaktive Lektionen den Charakter des Angebots ändern,
+   ist nicht Gegenstand dieser Lieferung.
 4. **Nur Chromium, nur lokal.** Nicht geprüft: Safari, Firefox, echte
-   Telefone, Bildschirmleser, eine fachfremde Testperson.
-5. **Die Browser-Abnahme ist nicht Teil des Repositorys.** Sie lief mit dem
-   Testwerkzeug der Entwicklungsumgebung. Im Repository liegen die
-   Engine-Tests und der Laufzeitkosten-Test.
-6. **Anrede.** Die Lektionen duzen (Vorgabe des Auftrags), der Rahmen der
-   Academy siezt (frühere Vorgabe).
-7. **Assets.** Die Prüfung beim Import ist da; eine geschützte Auslieferung
-   für Asset-Dateien aus `content/akademie/assets/` gibt es noch nicht,
-   weil keine der drei Lektionen eine braucht.
-8. **Produktionszeit.** Der Auftrag verlangt, die Produktionszeit zu messen.
-   Gemessen ist die Renderdauer. Wie lange eine Redaktion für Sprechertext,
+   Telefone, Bildschirmleser, eine fachfremde Testperson, die
+   Produktionsumgebung. Das lässt sich in der Entwicklungsumgebung nicht
+   nachholen. Die automatische Barrierefreiheitsprüfung (axe, WCAG 2 A/AA)
+   über 19 Zustände in allen sechs Lektionen ist ohne Befund; sie ersetzt
+   keinen Bildschirmleser.
+5. **Anrede.** Entschieden: Der Lernstoff duzt — Lektionen, Übungen, Spiele,
+   Notizen, Tutor. Der Rahmen der Plattform (Konto, Geräte, Kauf,
+   Einstellungen) siezt weiterhin.
+6. **Produktionszeit.** Gemessen ist die Renderdauer: 510 Sekunden für
+   4:39 Minuten Video mit Ton. Wie lange eine Redaktion für Sprechertext,
    Szenenplan und Abnahme einer Lektion braucht, lässt sich aus dieser
    Lieferung nicht ableiten.
+7. **Zeiten und Störungen sind Annahmen.** Die Minuten in 10.02 und die
+   Zeitüberschreitungen in 10.10 sind Eigenschaften der Übung, keine
+   Messwerte; beide Lektionen sagen das an Ort und Stelle.
 
 ## 5. Was eine weitere Lektion braucht
 
 | Vorlage | Kennungen | Was zu schreiben ist | Was zu bauen ist |
 |---|---|---|---|
-| `motion` | 19 weitere | Sprechertext mit Zeitmarken, Szenen aus den zwölf Arten, Quellen, Textfassung | nichts — außer 10.03 (Szene „Datenpakete“) |
-| `prompt-studio` | 03.08, 03.10 | Bausteine, Fälle, Fassungen mit Ausgabe und Herkunft | 03.08: Testfallmatrix; 03.10: Kategorien |
-| `workflow-lab` | 03.06, 10.02, 10.10 | Felder, Aktionen, Testfälle, Stufen mit Auflösung | 10.02: Zeiten je Schritt; 03.06 und 10.10: nichts |
-| zehn weitere Vorlagen | 28 Kennungen | — | je Vorlage Engine, Oberfläche, Schema |
+| `motion` | 19 weitere | Sprechertext mit Zeitmarken, Szenen aus den zwölf Arten, Quellen, Textfassung; danach Ton erzeugen | nichts — außer 10.03 (Szene „Datenpakete“) |
+| `workflow-lab` | 03.06, 10.02, 10.04, 10.10 liegen vor | — | — |
+| `prompt-studio` | 03.02 liegt vor | — | — |
+| weitere Vorlagen | übrige Kennungen | — | je Vorlage Engine, Oberfläche, Schema |
 
-Die Zuordnung je Kennung steht im Katalog (`content/akademie/katalog.json`)
-und in der Verwaltung.
+Die Zuordnung je Kennung und der Stand stehen im Katalog
+(`content/akademie/katalog.json`) und in der Verwaltung.
 
 ## 6. Rückweg
 
@@ -244,13 +261,16 @@ berührt.
 
 | Kennung | Dateiversion | Technik | Redaktion | Recht | Offene Mängel |
 |---|---|---|---|---|---|
-| 01.04 | 1 | geprüft wie oben, 11.12.2026 | offen | offen | Ton fehlt; Jahreszahlen und Quellen prüfen |
-| 03.02 | 1 | geprüft wie oben, 11.12.2026 | offen | offen | Beispielausgaben redaktionell abnehmen; entscheiden, ob echte Modellausgaben erhoben werden |
-| 10.04 | 1 | geprüft wie oben, 11.12.2026 | offen | offen | Selbstkontrolle erst nach rechtlicher Prüfung |
+| 01.04 | 2 | geprüft wie in Abschnitt 2 und 9, 11.12.2026 | offen | offen | Stimme anhören und entscheiden; Lizenz der Stimme prüfen |
+| 03.02 | 1 | geprüft wie in Abschnitt 2, 11.12.2026 | offen | offen | Beispielausgaben redaktionell abnehmen; entscheiden, ob echte Modellausgaben erhoben werden |
+| 03.06 | 1 | geprüft wie in Abschnitt 9, 11.12.2026 | offen | offen | Beispielausgaben und Prompt-Muster redaktionell abnehmen |
+| 10.02 | 1 | geprüft wie in Abschnitt 9, 11.12.2026 | offen | offen | Annahmen zu den Zeiten redaktionell abnehmen |
+| 10.04 | 1 | geprüft wie in Abschnitt 2, 11.12.2026 | offen | offen | Selbstkontrolle erst nach rechtlicher Prüfung |
+| 10.10 | 1 | geprüft wie in Abschnitt 9, 11.12.2026 | offen | offen | Abschnitt zur Sicherheit fachlich abnehmen |
 
 Das verbindliche Protokoll führt die Verwaltung je Fassung, mit Namen und
-Zeit. In der Testumgebung sind die drei Fassungen ohne Häkchen eingespielt
-und als ungeprüfte Testdaten gekennzeichnet.
+Zeit. In der Testumgebung sind die Fassungen ohne Häkchen eingespielt und
+als ungeprüfte Testdaten gekennzeichnet.
 
 ## 8. Checkliste vor einer Veröffentlichung
 
@@ -266,3 +286,92 @@ und als ungeprüfte Testdaten gekennzeichnet.
 - [ ] Auf einem echten Telefon und in Safari geöffnet
 - [ ] Drei Häkchen gesetzt, veröffentlicht
 - [ ] Werbeaussagen zählen nur veröffentlichte Lektionen
+
+## 9. Nachtrag: offene Punkte und zweite Welle
+
+Stand: 11. Dezember 2026, nach der ersten Lieferung. Weiterhin gilt:
+**nichts veröffentlicht, nichts im echten Kurs, keine Kaufbarkeit geändert.**
+
+### Was aus den offenen Punkten geworden ist
+
+| Punkt der ersten Lieferung | Stand |
+|---|---|
+| Kein Ton | Erledigt als Arbeitsstimme: Erzeugung aus dem Sprechertext, Ton im Browser, geschützte Auslieferung, Ton im Video. Anhören und Lizenz sind offen (Abschnitt 4, Punkt 1) |
+| Jahreszahlen und Quellen in 01.04 | Geprüft, Fundstellen eingetragen, eine Aussage korrigiert |
+| Anrede uneinheitlich | Entschieden und umgesetzt: Lernstoff Du, Rahmen Sie |
+| Barrierefreiheit nur von Hand | Automatische Prüfung ohne Befund, nachdem Kontraste (260 Stellen) und Überschriftenfolge korrigiert sind |
+| Geschützte Auslieferung für Assets fehlt | Gebaut: nur angemeldet, nur mit Zugang zur Lektion, nur Dateien, die die Fassung nennt |
+| Toter Link im Verwaltungs-Dashboard | Behoben |
+| Lizenz von Remotion ungeklärt | Nachgeschlagen: für Unternehmen ab vier Beschäftigten kostenpflichtig. Die eigene Bühne bleibt, es fällt keine Lizenz an |
+| Safari, Firefox, Telefone, Bildschirmleser, Produktion | Unverändert offen — hier nicht prüfbar |
+| Rechtliche Prüfung | Unverändert offen — Selbstkontrolle bleibt aus |
+
+### Ton
+
+- `scripts/akademie/sprecher-erzeugen.py` erzeugt aus den Sprecherzeilen
+  eine Aufnahme über die ganze Länge. Es läuft einmal bei der Produktion,
+  auf dem Rechner der Redaktion, ohne Netz. **Im Betrieb wird nur die
+  fertige Datei abgespielt** — der Laufzeitkosten-Test bestätigt das.
+- 01.04: 44 Zeilen, größte Abweichung vom Plan 0,04 Sekunden, 279 Sekunden,
+  2,8 MB. Eine Szene wurde dafür von 26 auf 34 Sekunden verlängert, weil
+  die Jahreszahlen ausgesprochen länger sind als gelesen.
+- Im Browser gibt der Ton den Takt vor; das Bild folgt ihm auf etwa
+  0,05 Sekunden — geprüft bei Start, Pause, Kapitelsprung, Tempo 1,25 und
+  an der Denkpause. Ton aus über Knopf oder Taste M. Fällt die Datei aus,
+  läuft die Animation stumm weiter.
+- Auslieferung (18 Prüfpunkte, alle bestanden): ohne Anmeldung 401; mit
+  Zugang die Datei, auch in Teilen; unbekannte Datei, Lektion ohne Assets
+  und ein Ausbruchsversuch aus dem Ordner 404; Schalter aus 403.
+- Video mit Ton: 1920 × 1080, 30 Bilder/s, 279 Sekunden, 34 MB; die
+  Tonspur im Video ist mit der Aufnahme deckungsgleich (Pausen an denselben
+  Stellen, auf die Millisekunde).
+
+### Drei weitere Lektionen
+
+**10.10 — Fehlerbehandlung, Sicherheit und Monitoring („Der zweite
+Versuch“).** Vier Stufen: der stille Abbruch; Zeitüberschreitung und
+begrenzte Wiederholung; ausgeführt ohne Bestätigung — blindes Wiederholen
+legt doppelt an, erst nachsehen verknüpft; Fehlersuche im Protokoll. Dazu
+ein Abschnitt zu Monitoring und Sicherheit.
+
+**03.06 — Komplexe Aufgaben systematisch zerlegen („Erst extrahieren, dann
+schreiben“).** Vier Stufen: die Antwort in einem Zug und was sie verdeckt;
+zerlegen in Extraktion und Prüfung mit sichtbaren Zwischenergebnissen;
+zwei Fehler in der Reihenfolge finden; Freigabe einbauen und den Plan
+exportieren.
+
+**10.02 — Geschäftsprozesse erkennen und analysieren („Den Ist-Prozess
+sichtbar machen“).** Drei Stufen: Wartezeit und Bearbeitung eintragen
+(125 Minuten, davon fünf Arbeit); das Abtippen streichen (zwei Minuten
+gespart) gegen direkte Zuweisung (105 Minuten gespart); der Engpass an
+einer Übergabe. Export der Prozesskarte mit Verbesserungsplan.
+
+Dafür ist die Werkbank gewachsen — ohne dass 10.04 sich ändert:
+
+- **Störungen mit Wirkung:** Eine Aktion kann ausgeführt sein, ohne dass
+  die Bestätigung ankommt. Der Lauf zeigt jeden Versuch einzeln und nennt
+  eine Dublette beim Namen.
+- **KI-Schritt:** ein Teilschritt mit vorbereitetem Ergebnis je Testfall
+  und mit Abhängigkeiten — er arbeitet erst, wenn ein früherer Schritt
+  sein Zwischenergebnis geliefert hat. Es rechnet kein Modell; jede
+  Beispielausgabe ist als solche gekennzeichnet.
+- **Zeiten je Schritt:** Wartezeit und Bearbeitung, Durchlaufzeit als
+  Balken neben einem Vergleichswert, Prozesskarte als Textdatei.
+
+### Was geprüft wurde
+
+| Prüfung | Ergebnis |
+|---|---|
+| `npm run test:lernen` | 55 von 55 — neu: Ton und Assets, unbestätigte Ausführung und Dublette, Zeiten und Prozesskarte, KI-Schritt und Abhängigkeiten, und für jede Werkbank-Lektion: Start ungelöst, Auflösung trifft |
+| `npm run test:unit` | 279 von 279 |
+| Typprüfung, Lint der geänderten Dateien, `next build` | ohne Befund |
+| Browser, die drei neuen Lektionen (Desktop, Selbstkontrolle an, Telefonbreite) | 50 von 50 |
+| Browser, die drei Referenzlektionen, erneut auf dem neuen Stand | 66 von 66 |
+| Navigation, langsame und fehlende Verbindung, erneut | 11 von 11 |
+| Ton und Auslieferung | 18 von 18 |
+| Barrierefreiheit (axe, WCAG 2 A/AA), 19 Zustände in sechs Lektionen | ohne Befund |
+| Laufzeitkosten über alle sechs Lektionen | kein Verstoß: kein fremder Host, kein KI-Dienst, kein Schlüssel, alle Bühnen ohne Netz bedienbar |
+
+Die einzige Anfrage, die mit dem Ton dazugekommen ist, geht an den eigenen
+Server (`/api/akademie/lektionsasset`).
+

@@ -2,7 +2,7 @@
 
 import { CircleAlert, CircleCheck, CircleDashed, CirclePause } from "lucide-react";
 
-import { AUSGANGSNAME, KNOTENNAME, istLeer, type Daten, type Lauf, type Szenario } from "@/lib/akademie/lernen/workflow";
+import { AUSGANGSNAME, KNOTENNAME, alsDauer, doppelteAktionen, istLeer, zeitVon, type Daten, type Lauf, type Szenario } from "@/lib/akademie/lernen/workflow";
 
 import { FARBE } from "./optik";
 
@@ -40,8 +40,11 @@ function Paket({ vorher, nachher, szenario }: { vorher: Daten; nachher: Daten; s
  * Was ein Schritt geändert hat, ist grün — so sieht man den Datenfluss,
  * statt ihn sich vorzustellen.
  */
-export function Protokoll({ lauf, bis, szenario, fertig }: { lauf: Lauf; bis: number; szenario: Szenario; fertig: boolean }) {
+export function Protokoll({ lauf, bis, szenario, fertig, zeiten = false }: { lauf: Lauf; bis: number; szenario: Szenario; fertig: boolean; zeiten?: boolean }) {
   const sichtbar = lauf.schritte.slice(0, bis + 1);
+  const zeit = zeitVon(lauf);
+  const doppelt = doppelteAktionen(lauf) > 0;
+  const unbemerkt = lauf.aktionen.some((a) => a.unbestaetigt);
   return (
     <div aria-live="polite">
       <ol className="space-y-1.5">
@@ -67,13 +70,27 @@ export function Protokoll({ lauf, bis, szenario, fertig }: { lauf: Lauf; bis: nu
                   </span>
                 </summary>
                 <div className="space-y-2.5 border-t border-[#12203a] px-3 py-2.5">
+                  {s.verlauf && (
+                    <ol className="space-y-1" aria-label="Verlauf der Versuche">
+                      {s.verlauf.map((v, j) => {
+                        const schlecht = /keine (Antwort|Bestätigung)/.test(v);
+                        return (
+                          <li key={j} className={`rounded-md border px-2.5 py-1.5 text-[12px] leading-snug ${schlecht ? "border-[#f5a524]/30 bg-[#f5a524]/[0.05] text-[#f5c46b]" : "border-[#3ddc97]/25 bg-[#3ddc97]/[0.04] text-[#9be8c6]"}`}>
+                            {v}
+                          </li>
+                        );
+                      })}
+                    </ol>
+                  )}
                   {s.begruendung && <p className="text-[12px] leading-relaxed text-[#8a9bb0]">{s.begruendung}</p>}
                   <div>
                     <p className="mb-1 font-mono text-[9px] uppercase tracking-[0.18em] text-[#7b8da5]">Datenpaket nach diesem Schritt</p>
                     <Paket vorher={s.eingang} nachher={s.ausgang} szenario={szenario} />
                   </div>
                   <p className="font-mono text-[10px] text-[#7b8da5]">
-                    Dauer (simuliert): {s.dauerMs} ms{s.versuche && s.versuche > 1 ? ` · ${s.versuche} Versuche` : ""}
+                    {zeiten
+                      ? `Wartezeit davor: ${alsDauer(s.minuten?.warten ?? 0)} · Bearbeitung: ${alsDauer(s.minuten?.aktiv ?? 0)}`
+                      : `Dauer (simuliert): ${s.dauerMs} ms${s.versuche && s.versuche > 1 ? ` · ${s.versuche} Versuche` : ""}`}
                   </p>
                 </div>
               </details>
@@ -84,16 +101,17 @@ export function Protokoll({ lauf, bis, szenario, fertig }: { lauf: Lauf; bis: nu
       {fertig && (
         <p
           className={`mt-3 rounded-lg border px-3 py-2 text-[12.5px] leading-relaxed ${
-            lauf.ende === "fehler" || lauf.ende === "schrittlimit"
+            lauf.ende === "fehler" || lauf.ende === "schrittlimit" || doppelt
               ? "border-[#ff6b6b]/40 bg-[#ff6b6b]/[0.06] text-[#ff9c9c]"
-              : lauf.ende === "fertig"
+              : lauf.ende === "fertig" && !unbemerkt
                 ? "border-[#3ddc97]/30 bg-[#3ddc97]/[0.05] text-[#9be8c6]"
                 : "border-[#f5a524]/30 bg-[#f5a524]/[0.05] text-[#f5c46b]"
           }`}
         >
           {lauf.endeText}
           <span className="ml-2 font-mono text-[10.5px] opacity-80">
-            {lauf.schritte.length} {lauf.schritte.length === 1 ? "Schritt" : "Schritte"} · {lauf.dauerMs} ms simuliert
+            {lauf.schritte.length} {lauf.schritte.length === 1 ? "Schritt" : "Schritte"} ·{" "}
+            {zeiten ? `${alsDauer(zeit.gesamt)} Durchlaufzeit, davon ${alsDauer(zeit.aktiv)} Bearbeitung` : `${lauf.dauerMs} ms simuliert`}
           </span>
         </p>
       )}

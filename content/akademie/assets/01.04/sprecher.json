@@ -1,0 +1,362 @@
+{
+  "kennung": "01.04",
+  "dateiversion": 2,
+  "stimme": "de_DE-thorsten-high",
+  "grundtempo": 1.0,
+  "sekunden": 279.0,
+  "woerterJeSekunde": 2.69,
+  "zeilen": [
+    {
+      "szene": "titel",
+      "ab": 0.6,
+      "dauer": 3.55,
+      "luecke": 4.22,
+      "dehnung": 1.0,
+      "gesprochen": "Siebzig Jahre K I-Geschichte , erzählt an einem einzigen Satz."
+    },
+    {
+      "szene": "titel",
+      "ab": 5.0,
+      "dauer": 4.3,
+      "luecke": 6.32,
+      "dehnung": 1.0,
+      "gesprochen": "Am Ende weißt du, warum ein Tschättbott heute kann, woran Programme lange gescheitert sind."
+    },
+    {
+      "szene": "fall",
+      "ab": 11.5,
+      "dauer": 3.41,
+      "luecke": 4.32,
+      "dehnung": 1.0,
+      "gesprochen": "Bei Talwera Tiem-Iwents kommt eine Nachricht an. Vier Wörter."
+    },
+    {
+      "szene": "fall",
+      "ab": 16.0,
+      "dauer": 0.84,
+      "luecke": 2.82,
+      "dehnung": 1.0,
+      "gesprochen": "Ich komme doch nicht."
+    },
+    {
+      "szene": "fall",
+      "ab": 19.0,
+      "dauer": 3.57,
+      "luecke": 5.32,
+      "dehnung": 1.0,
+      "gesprochen": "Das Wort Storno steht nicht darin. Auch nicht absagen oder kündigen."
+    },
+    {
+      "szene": "fall",
+      "ab": 24.5,
+      "dauer": 5.27,
+      "luecke": 8.82,
+      "dehnung": 1.0,
+      "gesprochen": "Du verstehst trotzdem sofort, was gemeint ist. Die Frage ist: Wie bringt man das einer Maschine bei?"
+    },
+    {
+      "szene": "denkpause",
+      "ab": 33.5,
+      "dauer": 4.54,
+      "luecke": 6.32,
+      "dehnung": 1.0,
+      "gesprochen": "Halte hier für einen Moment an. Woran erkennst du selbst, dass das eine Absage ist?"
+    },
+    {
+      "szene": "denkpause",
+      "ab": 40.0,
+      "dauer": 2.41,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Schreib es ruhig auf, bevor es weitergeht."
+    },
+    {
+      "szene": "zeit-1",
+      "ab": 43.5,
+      "dauer": 4.86,
+      "luecke": 6.32,
+      "dehnung": 1.0,
+      "gesprochen": "1950 stellt Ällen Tschuring die Frage, ob Maschinen denken können."
+    },
+    {
+      "szene": "zeit-1",
+      "ab": 50.0,
+      "dauer": 7.55,
+      "luecke": 8.32,
+      "dehnung": 1.0,
+      "gesprochen": "1956 begründet eine Sommerkonferenz in Dartmes das Feld , unter dem Namen Künstliche Intelligenz."
+    },
+    {
+      "szene": "zeit-1",
+      "ab": 58.5,
+      "dauer": 8.66,
+      "luecke": 8.92,
+      "dehnung": 1.0,
+      "gesprochen": "Die erste Generation arbeitet mit Regeln, die Menschen aufschreiben. Eleisa antwortet 1966 nach festen Textmustern."
+    },
+    {
+      "szene": "zeit-1",
+      "ab": 67.6,
+      "dauer": 7.65,
+      "luecke": 9.72,
+      "dehnung": 1.0,
+      "gesprochen": "Und noch 1997 gewinnt Diep Bluh im Schach mit enormer Rechenkraft und von Menschen entworfenen Bewertungsregeln."
+    },
+    {
+      "szene": "regel",
+      "ab": 77.5,
+      "dauer": 5.28,
+      "luecke": 6.82,
+      "dehnung": 1.0,
+      "gesprochen": "So sieht das am Satz aus. Die Regel lautet: Wenn das Wort Storno vorkommt, ist es eine Absage."
+    },
+    {
+      "szene": "regel",
+      "ab": 84.5,
+      "dauer": 1.96,
+      "luecke": 3.82,
+      "dehnung": 1.0,
+      "gesprochen": "Die Maschine sucht , und findet nichts."
+    },
+    {
+      "szene": "regel",
+      "ab": 88.5,
+      "dauer": 5.4,
+      "luecke": 6.32,
+      "dehnung": 1.0,
+      "gesprochen": "Also schreibt jemand weitere Regeln dazu: absagen, kündigen. Unser Satz rutscht trotzdem durch."
+    },
+    {
+      "szene": "regel",
+      "ab": 95.0,
+      "dauer": 4.38,
+      "luecke": 6.32,
+      "dehnung": 1.0,
+      "gesprochen": "Eine Wortregel übersieht die Absage. Sprache hat zu viele Wege, dasselbe zu sagen."
+    },
+    {
+      "szene": "zeit-2",
+      "ab": 101.5,
+      "dauer": 5.52,
+      "luecke": 7.32,
+      "dehnung": 1.0,
+      "gesprochen": "Die zweite Generation dreht die Sache um. Statt Regeln aufzuschreiben, zeigt man der Maschine Beispiele."
+    },
+    {
+      "szene": "zeit-2",
+      "ab": 109.0,
+      "dauer": 4.81,
+      "luecke": 6.32,
+      "dehnung": 1.0,
+      "gesprochen": "Ende der Neunziger lernen Spämmfilter so, Werbung zu erkennen , aus tausenden markierten Mails."
+    },
+    {
+      "szene": "zeit-2",
+      "ab": 115.5,
+      "dauer": 6.6,
+      "luecke": 7.82,
+      "dehnung": 1.0,
+      "gesprochen": "2012 zeigt ein tiefes neuronales Netz, wie weit das trägt: Es erkennt Bilder deutlich besser als alles zuvor."
+    },
+    {
+      "szene": "klassifikator",
+      "ab": 123.5,
+      "dauer": 5.23,
+      "luecke": 6.82,
+      "dehnung": 1.0,
+      "gesprochen": "Wir zeigen dem Programm viele Nachrichten, jede mit einem Etikett: Absage, Umbuchung, Zusage."
+    },
+    {
+      "szene": "klassifikator",
+      "ab": 130.5,
+      "dauer": 3.31,
+      "luecke": 5.32,
+      "dehnung": 1.0,
+      "gesprochen": "Daraus lernt es Muster , auch für Sätze, die es nie gesehen hat."
+    },
+    {
+      "szene": "klassifikator",
+      "ab": 136.0,
+      "dauer": 4.67,
+      "luecke": 6.32,
+      "dehnung": 1.0,
+      "gesprochen": "Für unseren Satz sagt es: sehr wahrscheinlich eine Absage. Ganz ohne das Wort Storno."
+    },
+    {
+      "szene": "klassifikator",
+      "ab": 142.5,
+      "dauer": 5.32,
+      "luecke": 6.82,
+      "dehnung": 1.0,
+      "gesprochen": "Ein trainierter Klassifikator kann die Absicht erkennen. Antworten kann er nicht , er wählt nur ein Etikett."
+    },
+    {
+      "szene": "zeit-3",
+      "ab": 149.5,
+      "dauer": 5.61,
+      "luecke": 7.32,
+      "dehnung": 1.0,
+      "gesprochen": "2017 kommt der Transformer: ein wichtiger Architekturwechsel für die Verarbeitung von Sprache."
+    },
+    {
+      "szene": "zeit-3",
+      "ab": 157.0,
+      "dauer": 5.62,
+      "luecke": 5.82,
+      "dehnung": 0.937,
+      "gesprochen": "Modelle werden mit riesigen Textmengen vortrainiert , und können Sprache nicht nur einordnen, sondern erzeugen."
+    },
+    {
+      "szene": "zeit-3",
+      "ab": 163.0,
+      "dauer": 5.07,
+      "luecke": 6.32,
+      "dehnung": 1.0,
+      "gesprochen": "Seit Ende 2022 nutzen Millionen Menschen solche Modelle im Alltag."
+    },
+    {
+      "szene": "netz",
+      "ab": 169.5,
+      "dauer": 4.97,
+      "luecke": 6.32,
+      "dehnung": 1.0,
+      "gesprochen": "Vereinfacht gesagt: Ein solches Modell sagt Wort für Wort voraus, was als Nächstes passt."
+    },
+    {
+      "szene": "netz",
+      "ab": 176.0,
+      "dauer": 2.76,
+      "luecke": 5.32,
+      "dehnung": 1.0,
+      "gesprochen": "Wie das genau geht, siehst du in der nächsten Lektion."
+    },
+    {
+      "szene": "generator",
+      "ab": 181.5,
+      "dauer": 4.43,
+      "luecke": 5.82,
+      "dehnung": 1.0,
+      "gesprochen": "Ein generatives Modell erkennt nicht nur die Absage. Es kann darauf antworten."
+    },
+    {
+      "szene": "generator",
+      "ab": 187.5,
+      "dauer": 2.85,
+      "luecke": 5.32,
+      "dehnung": 1.0,
+      "gesprochen": "Zum Beispiel mit einer Rückfrage: stornieren oder verschieben?"
+    },
+    {
+      "szene": "generator",
+      "ab": 193.0,
+      "dauer": 5.19,
+      "luecke": 6.32,
+      "dehnung": 1.0,
+      "gesprochen": "Das klingt verständig. Aber das Modell erzeugt, was wahrscheinlich passt , nicht, was sicher stimmt."
+    },
+    {
+      "szene": "generator",
+      "ab": 199.5,
+      "dauer": 3.87,
+      "luecke": 5.82,
+      "dehnung": 1.0,
+      "gesprochen": "Deshalb bleibt die Prüfung bei dir. Dazu mehr in Lektion 1 Punkt 6."
+    },
+    {
+      "szene": "vergleich",
+      "ab": 205.5,
+      "dauer": 4.12,
+      "luecke": 5.82,
+      "dehnung": 1.0,
+      "gesprochen": "Derselbe Satz, drei Generationen. Die Wortregel übersieht die Absage."
+    },
+    {
+      "szene": "vergleich",
+      "ab": 211.5,
+      "dauer": 2.45,
+      "luecke": 4.32,
+      "dehnung": 1.0,
+      "gesprochen": "Der trainierte Klassifikator erkennt die Absicht."
+    },
+    {
+      "szene": "vergleich",
+      "ab": 216.0,
+      "dauer": 2.72,
+      "luecke": 4.82,
+      "dehnung": 1.0,
+      "gesprochen": "Das generative Modell schreibt zusätzlich eine Rückfrage."
+    },
+    {
+      "szene": "vergleich",
+      "ab": 221.0,
+      "dauer": 2.26,
+      "luecke": 6.32,
+      "dehnung": 1.0,
+      "gesprochen": "Keine Generation hat die vorige abgelöst."
+    },
+    {
+      "szene": "zusammen",
+      "ab": 227.5,
+      "dauer": 3.05,
+      "luecke": 4.82,
+      "dehnung": 1.0,
+      "gesprochen": "In der Praxis werden diese Verfahren heute kombiniert."
+    },
+    {
+      "szene": "zusammen",
+      "ab": 232.5,
+      "dauer": 5.95,
+      "luecke": 7.32,
+      "dehnung": 1.0,
+      "gesprochen": "Eine Regel filtert das Eindeutige. Ein Klassifikator ordnet ein. Ein generatives Modell formuliert den Entwurf."
+    },
+    {
+      "szene": "zusammen",
+      "ab": 240.0,
+      "dauer": 2.42,
+      "luecke": 7.32,
+      "dehnung": 1.0,
+      "gesprochen": "Und ein Mensch prüft, bevor etwas hinausgeht."
+    },
+    {
+      "szene": "fazit",
+      "ab": 247.5,
+      "dauer": 6.06,
+      "luecke": 7.32,
+      "dehnung": 1.0,
+      "gesprochen": "Regeln finden nur, was jemand vorher aufgeschrieben hat. Gelernte Muster erkennen auch, was anders formuliert ist."
+    },
+    {
+      "szene": "fazit",
+      "ab": 255.0,
+      "dauer": 4.59,
+      "luecke": 5.32,
+      "dehnung": 1.0,
+      "gesprochen": "Generative Modelle erzeugen Antworten , wahrscheinlich passend, nicht garantiert richtig."
+    },
+    {
+      "szene": "fazit",
+      "ab": 260.5,
+      "dauer": 2.41,
+      "luecke": 4.82,
+      "dehnung": 1.0,
+      "gesprochen": "Und in der Praxis arbeiten alle drei zusammen."
+    },
+    {
+      "szene": "transfer",
+      "ab": 265.5,
+      "dauer": 4.02,
+      "luecke": 5.82,
+      "dehnung": 1.0,
+      "gesprochen": "Nimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele."
+    },
+    {
+      "szene": "transfer",
+      "ab": 271.5,
+      "dauer": 5.07,
+      "luecke": 7.32,
+      "dehnung": 1.0,
+      "gesprochen": "Wo reicht eine Regel? Und an welcher Stelle brauchst du ein gelerntes Muster oder eine formulierte Antwort?"
+    }
+  ]
+}

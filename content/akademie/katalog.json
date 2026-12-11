@@ -299,8 +299,7 @@
       "kernkonzept": "Ist- und Soll-Prozess mit Knoten, Bearbeitungszeit, Wartezeit, Übergaben und Engpässen modellieren.",
       "abnahme": "Prozesskarte und Verbesserungsplan exportieren.",
       "vorlage": "workflow-lab",
-      "vorlageGebaut": true,
-      "luecke": "Bearbeitungs- und Wartezeiten je Knoten fehlen in der Vorlage."
+      "vorlageGebaut": true
     },
     {
       "id": "10.03",

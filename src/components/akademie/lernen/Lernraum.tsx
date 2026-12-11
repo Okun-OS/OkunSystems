@@ -57,6 +57,8 @@ export function Lernraum({
   inBibliothek,
   wasserzeichen,
   merkschluessel,
+  assetBasis,
+  assetAnhang = "",
 }: {
   lektion: Lektionsinhalt;
   fassung: number;
@@ -70,6 +72,10 @@ export function Lernraum({
   wasserzeichen: string | null;
   /** Konto, Lektion und Fassung in einem — unter diesem Namen merkt sich das Fenster den jüngsten Stand. */
   merkschluessel?: string;
+  /** Wo die Dateien dieser Lektion ausgeliefert werden — dahinter folgt die Kennung des Assets. */
+  assetBasis?: string;
+  /** Was an die Adresse eines Assets angehängt wird, zum Beispiel die Fassung in der Vorschau. */
+  assetAnhang?: string;
 }) {
   const [start] = useState<Gespeichert>(
     () => (merkschluessel ? juengster.get(merkschluessel) : undefined) ?? ((gespeichert && typeof gespeichert === "object" ? gespeichert : {}) as Gespeichert)
@@ -250,7 +256,16 @@ export function Lernraum({
             {lektion.template === "prompt-studio" && (
               <Studio key={runde} inhalt={lektion.content} gespeichert={buehnenanfang} onStand={aufBuehnenstand} titel={lektion.title} inBibliothek={vorschau ? undefined : inBibliothek} />
             )}
-            {lektion.template === "motion" && <Buehne key={runde} inhalt={lektion.content} titel={lektion.title} kennung={lektion.id} wasserzeichen={wasserzeichen} />}
+            {lektion.template === "motion" && (
+              <Buehne
+                key={runde}
+                inhalt={lektion.content}
+                titel={lektion.title}
+                kennung={lektion.id}
+                wasserzeichen={wasserzeichen}
+                ton={assetBasis && lektion.content.ton ? `${assetBasis}/${encodeURIComponent(lektion.content.ton)}${assetAnhang}` : null}
+              />
+            )}
           </div>
         )}
 

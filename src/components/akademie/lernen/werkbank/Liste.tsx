@@ -1,6 +1,6 @@
 "use client";
 
-import { AUSGAENGE, AUSGANGSNAME, KNOTENNAME, inReihenfolge, kanteErlaubt, type Knoten, type Szenario, type Workflow } from "@/lib/akademie/lernen/workflow";
+import { AUSGAENGE, AUSGANGSNAME, KNOTENNAME, alsDauer, inReihenfolge, kanteErlaubt, type Knoten, type Szenario, type Workflow } from "@/lib/akademie/lernen/workflow";
 
 import type { Laufbild } from "./Flaeche";
 import { Knotenformular } from "./Knotenformular";
@@ -18,6 +18,7 @@ export function Liste({
   szenario,
   nurLesen,
   erweitert,
+  zeiten = false,
   laufbild,
   onAendere,
   onEntferne,
@@ -29,6 +30,7 @@ export function Liste({
   szenario: Szenario;
   nurLesen: boolean;
   erweitert: boolean;
+  zeiten?: boolean;
   laufbild: Laufbild | null;
   onAendere: (id: string, teil: Partial<Knoten>) => void;
   onEntferne: (id: string) => void;
@@ -57,6 +59,12 @@ export function Liste({
                 </p>
                 <h4 className="text-[14px] font-semibold text-[#f0f0f0]">{k.titel}</h4>
                 <p className="text-[11.5px] text-[#8a9bb0]">{kurzfassung(k, szenario)}</p>
+                {zeiten && k.art !== "trigger" && (
+                  <p className="mt-1 font-mono text-[10.5px] text-[#8a9bb0]">
+                    <span className={k.minutenWarten ? "text-[#f5c46b]" : ""}>wartet {alsDauer(k.minutenWarten ?? 0)}</span> ·{" "}
+                    <span className={k.minutenAktiv ? "text-[#9be8c6]" : ""}>Arbeit {alsDauer(k.minutenAktiv ?? 0)}</span>
+                  </p>
+                )}
               </div>
             </div>
 
@@ -67,6 +75,7 @@ export function Liste({
                   knoten={k}
                   szenario={szenario}
                   erweitert={erweitert}
+                  zeiten={zeiten}
                   nurLesen={nurLesen}
                   onAendere={(teil) => onAendere(k.id, teil)}
                   onEntferne={k.art === "trigger" || nurLesen ? null : () => onEntferne(k.id)}

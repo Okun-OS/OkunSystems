@@ -73,6 +73,24 @@ export function gueltigkeitSekunden(minuten: number | null | undefined): number 
 }
 
 /** Nur Bereichsangaben, wie ein Browser sie schickt — nichts anderes geht an den Speicher. */
+/**
+ * Welche Bytes eine Bereichsanfrage meint — für Dateien, die der Server selbst ausliefert.
+ *
+ * Genau ein Bereich, drei Formen: „ab hier", „von bis" und „die letzten n". Alles andere,
+ * und alles hinter dem Ende der Datei, ist kein gültiger Bereich.
+ */
+export function bytebereich(kopf: string | null, groesse: number): { von: number; bis: number } | null {
+  const m = kopf?.trim().match(/^bytes=(\d*)-(\d*)$/);
+  if (!m || (m[1] === "" && m[2] === "") || !(groesse > 0)) return null;
+  if (m[1] === "") {
+    const letzte = Number(m[2]);
+    return letzte > 0 ? { von: Math.max(0, groesse - letzte), bis: groesse - 1 } : null;
+  }
+  const von = Number(m[1]);
+  const bis = m[2] === "" ? groesse - 1 : Math.min(Number(m[2]), groesse - 1);
+  return von < groesse && bis >= von ? { von, bis } : null;
+}
+
 export function bereich(kopf: string | null): string | null {
   if (!kopf) return null;
   const rein = kopf.trim();

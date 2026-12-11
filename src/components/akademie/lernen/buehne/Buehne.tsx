@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { flushSync } from "react-dom";
-import { ChevronLeft, ChevronRight, Film, Images, Maximize, Minimize, Pause, Play, RotateCcw, Subtitles } from "lucide-react";
+import { ChevronLeft, ChevronRight, Film, Images, Maximize, Minimize, Pause, Play, RotateCcw, Subtitles, Volume2, VolumeX } from "lucide-react";
 
 import { kapitelliste, szeneBei, transkript, untertitel, untertitelBei, zeitmarke, zeitplan } from "@/lib/akademie/lernen/motion";
 import type { MotionInhalt } from "@/lib/akademie/lernen/schema";
@@ -33,6 +33,10 @@ declare global {
  * selbst an, und wer Bewegung reduziert hat, bekommt dieselben Bilder als
  * Standbilder zum Durchblättern.
  *
+ * Gibt es eine Tonspur, läuft sie mit — und gibt dann den Takt vor: Das Bild
+ * folgt der Stelle, an der der Ton ist. Fehlt sie oder lädt sie nicht, läuft
+ * die Animation stumm mit Untertiteln weiter.
+ *
  * Mit `nurBild` zeigt sie allein das Bild in voller Größe — so rendert ein
  * Skript daraus Bild für Bild ein Video.
  */
@@ -41,6 +45,7 @@ export function Buehne({
   titel,
   kennung,
   wasserzeichen,
+  ton = null,
   nurBild = false,
   mitUntertiteln = true,
 }: {
@@ -48,6 +53,8 @@ export function Buehne({
   titel: string;
   kennung: string;
   wasserzeichen: string | null;
+  /** Adresse der Sprecheraufnahme — so lang wie die Animation. */
+  ton?: string | null;
   nurBild?: boolean;
   mitUntertiteln?: boolean;
 }) {
@@ -65,6 +72,9 @@ export function Buehne({
   const [haelt, setHaelt] = useState<string | null>(null);
   const [gewaehlt, setGewaehlt] = useState<"film" | "standbild" | null>(null);
   const [massstab, setMassstab] = useState(0.5);
+  const [stumm, setStumm] = useState(false);
+  const [tonFehlt, setTonFehlt] = useState(false);
+  const mitTon = Boolean(ton) && !nurBild && !tonFehlt;
 
   const reduziert = useSyncExternalStore(abonniereBewegung, bewegungReduziert, () => false);
   const modus = gewaehlt ?? (reduziert ? "standbild" : "film");
@@ -78,6 +88,25 @@ export function Buehne({
     uhr.current = t;
     setZeit(t);
   }, []);
+
+  // Der Ton. Gestartet wird er im selben Handgriff wie die Animation — manche Browser lassen ihn sonst nicht anlaufen.
+  const audio = useRef<HTMLAudioElement | null>(null);
+  const starteTon = useCallback((t: number) => {
+    const a = audio.current;
+    if (!a) return;
+    if (Math.abs(a.currentTime - t) > 0.05) a.currentTime = t;
+    void a.play().catch(() => {
+      /* ohne Ton läuft die Animation trotzdem */
+    });
+  }, []);
+  const stoppeTon = useCallback(() => audio.current?.pause(), []);
+  useEffect(() => {
+    if (audio.current) audio.current.playbackRate = tempo;
+  }, [tempo, mitTon]);
+  useEffect(() => {
+    if (audio.current) audio.current.muted = stumm;
+  }, [stumm, mitTon]);
+  useEffect(() => () => audio.current?.pause(), []);
 
   // Die Fläche ist immer 1920 × 1080 und wird als Ganzes eingepasst.
   useEffect(() => {
@@ -115,7 +144,10 @@ export function Buehne({
       const dt = vorher === null ? 0 : Math.min(0.1, (jetzt - vorher) / 1000) * tempo;
       vorher = jetzt;
       const z = uhr.current;
-      const neu = z + dt;
+      // Läuft der Ton, gibt er die Zeit vor; muss er nachladen, wartet das Bild auf ihn.
+      const a = audio.current;
+      const tonLaeuft = a !== null && !a.paused && !a.ended && a.error === null;
+      const neu = tonLaeuft ? (a.readyState >= 3 ? Math.max(z, a.currentTime) : z) : z + dt;
       // Eine Denkpause hält die Animation an — einmal, und nur beim Abspielen.
       for (const e of plan.eintraege) {
         const s = szenen[e.index];
@@ -124,12 +156,14 @@ export function Buehne({
           stelle(e.ende - 0.5);
           setHaelt(s.id);
           setSpielt(false);
+          stoppeTon();
           return;
         }
       }
       if (neu >= plan.gesamt) {
         stelle(plan.gesamt - 0.001);
         setSpielt(false);
+        stoppeTon();
         return;
       }
       stelle(neu);
@@ -137,7 +171,7 @@ export function Buehne({
     };
     bild = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(bild);
-  }, [spielt, tempo, plan, szenen, stelle]);
+  }, [spielt, tempo, plan, szenen, stelle, stoppeTon]);
 
   const { index, lokal } = szeneBei(plan.eintraege, zeit);
   const szene = szenen[index];
@@ -146,7 +180,9 @@ export function Buehne({
 
   const springe = useCallback(
     (t: number) => {
-      stelle(Math.max(0, Math.min(plan.gesamt - 0.001, t)));
+      const ziel = Math.max(0, Math.min(plan.gesamt - 0.001, t));
+      stelle(ziel);
+      if (audio.current) audio.current.currentTime = ziel;
       setHaelt(null);
     },
     [plan.gesamt, stelle]
@@ -158,8 +194,10 @@ export function Buehne({
       stelle(0);
       uebergangen.current.clear();
     }
+    if (spielt) stoppeTon();
+    else starteTon(amEnde ? 0 : uhr.current);
     setSpielt(!spielt);
-  }, [amEnde, spielt, stelle]);
+  }, [amEnde, spielt, stelle, starteTon, stoppeTon]);
 
   function aufTaste(e: React.KeyboardEvent) {
     if (e.target instanceof HTMLInputElement) return;
@@ -178,6 +216,8 @@ export function Buehne({
       void (document.fullscreenElement ? document.exitFullscreen() : rahmen.current?.requestFullscreen());
     } else if (e.key.toLowerCase() === "u") {
       setUntertitelAn((u) => !u);
+    } else if (e.key.toLowerCase() === "m" && mitTon) {
+      setStumm((x) => !x);
     }
   }
 
@@ -211,6 +251,7 @@ export function Buehne({
 
   return (
     <div>
+      {ton && !tonFehlt && <audio ref={audio} src={ton} preload="auto" onError={() => setTonFehlt(true)} className="hidden" />}
       <div
         ref={rahmen}
         tabIndex={0}
@@ -283,6 +324,11 @@ export function Buehne({
               >
                 {String(tempo).replace(".", ",")}×
               </button>
+              {mitTon && (
+                <button type="button" onClick={() => setStumm((x) => !x)} className={`${knopf} ${stumm ? "" : "text-[#00b8ff]"}`} aria-pressed={!stumm} aria-label="Ton">
+                  {stumm ? <VolumeX size={17} /> : <Volume2 size={17} />}
+                </button>
+              )}
               <button type="button" onClick={() => setUntertitelAn((u) => !u)} className={`${knopf} ${untertitelAn ? "text-[#00b8ff]" : ""}`} aria-pressed={untertitelAn} aria-label="Untertitel">
                 <Subtitles size={17} />
               </button>
@@ -290,6 +336,7 @@ export function Buehne({
                 type="button"
                 onClick={() => {
                   setSpielt(false);
+                  stoppeTon();
                   setGewaehlt("standbild");
                 }}
                 className={knopf}

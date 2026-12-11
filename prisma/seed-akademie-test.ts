@@ -49,6 +49,9 @@ const KAPITEL = [
       { id: "test-ak-lek-r-0104", titel: "[TEST] 01.04 · Die Geschichte und Evolution der KI", art: "text", minuten: 6 },
       { id: "test-ak-lek-r-0302", titel: "[TEST] 03.02 · Die Anatomie eines professionellen Prompts", art: "text", minuten: 12 },
       { id: "test-ak-lek-r-1004", titel: "[TEST] 10.04 · Trigger, Aktionen, Bedingungen und Datenflüsse", art: "text", minuten: 10 },
+      { id: "test-ak-lek-r-0306", titel: "[TEST] 03.06 · Komplexe Aufgaben systematisch zerlegen", art: "text", minuten: 10 },
+      { id: "test-ak-lek-r-1002", titel: "[TEST] 10.02 · Geschäftsprozesse erkennen und analysieren", art: "text", minuten: 10 },
+      { id: "test-ak-lek-r-1010", titel: "[TEST] 10.10 · Fehlerbehandlung, Sicherheit und Monitoring", art: "text", minuten: 12 },
     ],
   },
 ];
@@ -58,6 +61,9 @@ const REFERENZEN: Record<string, string> = {
   "test-ak-lek-r-0104": "01.04",
   "test-ak-lek-r-0302": "03.02",
   "test-ak-lek-r-1004": "10.04",
+  "test-ak-lek-r-0306": "03.06",
+  "test-ak-lek-r-1002": "10.02",
+  "test-ak-lek-r-1010": "10.10",
 };
 
 /**

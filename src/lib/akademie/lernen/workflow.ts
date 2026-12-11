@@ -21,13 +21,14 @@ const TIMEOUT_MS = 2000;
 export type Wert = string | number | boolean | null;
 export type Daten = Record<string, Wert>;
 
-export const KNOTENARTEN = ["trigger", "transform", "klassifikation", "bedingung", "aktion", "freigabe", "fehler"] as const;
+export const KNOTENARTEN = ["trigger", "transform", "klassifikation", "ki", "bedingung", "aktion", "freigabe", "fehler"] as const;
 export type Knotenart = (typeof KNOTENARTEN)[number];
 
 export const KNOTENNAME: Record<Knotenart, string> = {
   trigger: "Auslöser",
   transform: "Daten zuordnen",
   klassifikation: "Einordnen",
+  ki: "KI-Schritt",
   bedingung: "Bedingung",
   aktion: "Aktion",
   freigabe: "Freigabe",
@@ -39,6 +40,7 @@ export const AUSGAENGE: Record<Knotenart, readonly string[]> = {
   trigger: ["weiter"],
   transform: ["weiter"],
   klassifikation: ["weiter"],
+  ki: ["weiter", "fehler"],
   bedingung: ["ja", "nein"],
   aktion: ["weiter", "fehler"],
   freigabe: ["freigegeben", "abgelehnt"],
@@ -111,6 +113,12 @@ export type Knoten = {
   zielfeld?: string;
   /** freigabe: wer freigibt */
   wer?: string;
+  /** ki: Schlüssel eines Teilschritts aus dem Szenario */
+  schritt?: string;
+  /** Prozesskarte: so viele Minuten arbeitet jemand an diesem Schritt */
+  minutenAktiv?: number;
+  /** Prozesskarte: so viele Minuten liegt der Vorgang, bevor dieser Schritt beginnt */
+  minutenWarten?: number;
 };
 
 export type Kante = { id: string; von: string; ausgang: string; nach: string };
@@ -125,7 +133,21 @@ export type Aktionsart = {
   /** Was die Aktion im Protokoll hinterlässt, mit {{feld}}-Platzhaltern. */
   ergebnis: string;
 };
-export type Szenario = { felder: Feld[]; aktionen: Aktionsart[] };
+/**
+ * Ein Teilschritt, den in einem echten Ablauf ein Sprachmodell erledigen würde.
+ *
+ * Hier rechnet keines: Was der Schritt liefert, ist je Testfall vorbereitet. Wichtig ist, was er
+ * braucht — ein Schritt, dessen Zwischenergebnisse noch niemand geliefert hat, kann nicht arbeiten.
+ */
+export type Teilschritt = {
+  key: string;
+  label: string;
+  /** Diese Felder muss ein früherer Schritt geliefert haben — auch leer zählt als geliefert. */
+  braucht: string[];
+  liefert: string[];
+  hinweis?: string;
+};
+export type Szenario = { felder: Feld[]; aktionen: Aktionsart[]; schritte?: Teilschritt[] };
 
 export type Testfall = {
   id: string;
@@ -134,11 +156,16 @@ export type Testfall = {
   /** Was der Auslöser liefert. */
   daten: Daten;
   /** Vorbereitetes Ergebnis für „Einordnen" — kein Modell rechnet zur Laufzeit. */
-  vorbereitet?: { kategorie?: string; sicherheit?: number };
+  vorbereitet?: { kategorie?: string; sicherheit?: number; schritte?: Record<string, Daten> };
   /** Vorbereitete Entscheidung für eine Freigabe. */
   freigabe?: "freigegeben" | "abgelehnt";
-  /** Eine Aktion antwortet die ersten Male nicht. */
-  stoerung?: { aktion: string; fehlversuche: number };
+  /**
+   * Eine Aktion antwortet die ersten Male nicht.
+   *
+   * Mit `wirkt` ist es die heimtückische Sorte: Die Aktion wird ausgeführt, nur die Bestätigung
+   * kommt nicht an. Wer dann blind wiederholt, legt doppelt an.
+   */
+  stoerung?: { aktion: string; fehlversuche: number; wirkt?: boolean };
 };
 
 // ——— Werte lesen ———
@@ -328,6 +355,12 @@ export function pruefeWorkflow(w: Workflow, szenario: Szenario): Befund[] {
         befunde.push({ art: "fehler", text: `„${k.titel}“ nennt eine Aktion, die es hier nicht gibt.`, knotenId: k.id });
       }
     }
+    if (k.art === "ki") {
+      if (!k.schritt) befunde.push({ art: "fehler", text: `„${k.titel}“ weiß noch nicht, was zu tun ist.`, knotenId: k.id });
+      else if (!(szenario.schritte ?? []).some((x) => x.key === k.schritt)) {
+        befunde.push({ art: "fehler", text: `„${k.titel}“ nennt einen Teilschritt, den es hier nicht gibt.`, knotenId: k.id });
+      }
+    }
     if (k.art === "transform" && (k.zuordnungen ?? []).some((z) => !z.ziel.trim())) {
       befunde.push({ art: "fehler", text: `In „${k.titel}“ hat eine Zuordnung kein Zielfeld.`, knotenId: k.id });
     }
@@ -362,9 +395,21 @@ export type Schritt = {
   /** Simulierte Dauer — eine Größenordnung, keine Messung. */
   dauerMs: number;
   versuche?: number;
+  /** Was bei jedem Versuch geschah — wenn es mehr als einen gab. */
+  verlauf?: string[];
+  /** Prozesskarte: Minuten an diesem Schritt. */
+  minuten?: { aktiv: number; warten: number };
 };
 
-export type Ausgefuehrt = { knotenId: string; aktion: string; label: string; ergebnis: string; schluessel: string | null };
+export type Ausgefuehrt = {
+  knotenId: string;
+  aktion: string;
+  label: string;
+  ergebnis: string;
+  schluessel: string | null;
+  /** Ausgeführt, aber die Bestätigung kam nie an — der Ablauf weiß nichts davon. */
+  unbestaetigt?: boolean;
+};
 
 export type Laufende = "fertig" | "ohne_aktion" | "fehler" | "abgefangen" | "wartet" | "schrittlimit";
 
@@ -394,14 +439,25 @@ export function fuehreAus(w: Workflow, testfall: Testfall, szenario: Szenario, o
   const gedaechtnis = optionen.gedaechtnis ?? new Set<string>();
   const schritte: Schritt[] = [];
   const aktionen: Ausgefuehrt[] = [];
-  const fertig = (ende: Laufende, endeText: string): Lauf => ({
-    testfallId: testfall.id,
-    schritte,
-    ende,
-    endeText,
-    aktionen,
-    dauerMs: schritte.reduce((s, x) => s + x.dauerMs, 0),
-  });
+  const fertig = (ende: Laufende, endeText: string): Lauf => {
+    const unbemerkt = aktionen.filter((a) => a.unbestaetigt).length;
+    const mehrfach = aktionen.length - new Set(aktionen.map((a) => a.knotenId)).size;
+    // Ein Lauf kann „durch" sein und trotzdem Schaden hinterlassen haben — das gehört in den Schlusssatz.
+    const zusatz =
+      mehrfach > 0
+        ? ` Achtung: Dieselbe Aktion wurde ${mehrfach + 1}-mal ausgeführt — es gibt jetzt eine Dublette.`
+        : unbemerkt > 0 && ende !== "fertig"
+          ? " Die Aktion wurde dabei ausgeführt, nur die Bestätigung fehlt — wer jetzt von Hand neu anlegt, erzeugt eine Dublette."
+          : "";
+    return {
+      testfallId: testfall.id,
+      schritte,
+      ende,
+      endeText: endeText + zusatz,
+      aktionen,
+      dauerMs: schritte.reduce((s, x) => s + x.dauerMs, 0),
+    };
+  };
 
   const start = w.knoten.find((k) => k.art === "trigger");
   if (!start) return fertig("fehler", "Es gibt keinen Auslöser.");
@@ -422,6 +478,8 @@ export function fuehreAus(w: Workflow, testfall: Testfall, szenario: Szenario, o
     let begruendung: string | undefined;
     let dauerMs = 0;
     let versuche: number | undefined;
+    let schrittverlauf: string[] | undefined;
+    const minuten = k.minutenAktiv || k.minutenWarten ? { aktiv: Math.max(0, k.minutenAktiv ?? 0), warten: Math.max(0, k.minutenWarten ?? 0) } : undefined;
 
     if (k.art === "trigger") {
       daten = { ...testfall.daten };
@@ -457,6 +515,37 @@ export function fuehreAus(w: Workflow, testfall: Testfall, szenario: Szenario, o
       begruendung = "Vorbereitetes Ergebnis: In dieser Übung rechnet kein Modell.";
       dauerMs = 380;
       port = "weiter";
+    } else if (k.art === "ki") {
+      const art = (szenario.schritte ?? []).find((x) => x.key === k.schritt);
+      dauerMs = 900;
+      if (!art) {
+        status = "fehler";
+        meldung = "Dieser Schritt ist nicht eingerichtet.";
+        port = "fehler";
+      } else {
+        // „Geliefert" heißt: Ein früherer Schritt hat das Feld angelegt — auch wenn er nichts gefunden hat.
+        const fehlt = art.braucht.filter((f) => !(f in daten));
+        if (fehlt.length > 0) {
+          status = "fehler";
+          meldung = `${art.label} kann noch nicht arbeiten: ${fehlt.map((f) => `„${feldname(szenario, f)}“`).join(", ")} hat noch kein Schritt geliefert.`;
+          begruendung = "Dieser Schritt baut auf einem Zwischenergebnis auf. Der Schritt, der es liefert, muss vorher laufen.";
+          dauerMs = 2;
+          port = "fehler";
+        } else {
+          const fertig = testfall.vorbereitet?.schritte?.[art.key] ?? {};
+          const neu: Daten = { ...daten };
+          for (const f of art.liefert) neu[f] = istLeer(fertig[f]) ? null : (fertig[f] as Wert);
+          daten = neu;
+          const gefuellt = art.liefert.filter((f) => !istLeer(neu[f])).length;
+          meldung =
+            gefuellt === art.liefert.length
+              ? `${art.label}: ${art.liefert.map((f) => feldname(szenario, f)).join(", ")} geliefert.`
+              : `${art.label}: ${gefuellt} von ${art.liefert.length} ${art.liefert.length === 1 ? "Feld" : "Feldern"} gefüllt — der Rest bleibt leer.`;
+          begruendung = `Vorbereitetes Ergebnis: In dieser Übung rechnet kein Modell.${art.hinweis ? ` ${art.hinweis}` : ""}`;
+          port = "weiter";
+        }
+      }
+      if (status === "fehler") letzterFehler = meldung;
     } else if (k.art === "bedingung") {
       const erg = werteBedingungAus(daten, k.feld ?? "", k.operator ?? "vorhanden", k.wert ?? "", szenario);
       port = erg.erfuellt ? "ja" : "nein";
@@ -484,24 +573,59 @@ export function fuehreAus(w: Workflow, testfall: Testfall, szenario: Szenario, o
           meldung = `${art.label} schlägt fehl: ${fehlt.length === 1 ? "Pflichtfeld" : "Pflichtfelder"} ${fehlt.map((f) => `„${feldname(szenario, f)}“`).join(", ")} ${fehlt.length === 1 ? "fehlt" : "fehlen"}.`;
           port = "fehler";
         } else {
-          const stoert = testfall.stoerung?.aktion === art.key ? testfall.stoerung.fehlversuche : 0;
+          const stoerung = testfall.stoerung?.aktion === art.key ? testfall.stoerung : null;
+          const stoert = stoerung?.fehlversuche ?? 0;
           const erlaubt = 1 + Math.max(0, Math.floor(k.wiederholungen ?? 0));
-          if (stoert >= erlaubt) {
+          const ergebnis = alsText(setzeEin(art.ergebnis, alsTexte(daten)));
+          const fuehreDurch = (unbestaetigt: boolean) => {
+            aktionen.push({ knotenId: k.id, aktion: art.key, label: art.label, ergebnis, schluessel, ...(unbestaetigt ? { unbestaetigt: true } : {}) });
+            if (schluessel) gedaechtnis.add(schluessel);
+          };
+          const verlauf: string[] = [];
+          let gelungen = false;
+          let verknuepft = false;
+          let ohne = 0;
+          let n = 0;
+          while (n < erlaubt && !gelungen) {
+            n++;
+            // Vor jedem weiteren Versuch nachsehen, ob es das Ergebnis schon gibt — wenn die Aktion sich merkt, was sie getan hat.
+            if (n > 1 && schluessel && gedaechtnis.has(schluessel)) {
+              verlauf.push(`Versuch ${n}: erst nachgesehen — zu ${zeige(daten[k.einmalJe as string])} gibt es das Ergebnis schon. Verknüpft statt neu angelegt.`);
+              gelungen = true;
+              verknuepft = true;
+            } else if (n <= stoert) {
+              ohne++;
+              if (stoerung?.wirkt) {
+                fuehreDurch(true);
+                verlauf.push(`Versuch ${n}: keine Bestätigung (Zeitüberschreitung). Ausgeführt wurde trotzdem — der Ablauf weiß es nur nicht.`);
+              } else {
+                verlauf.push(`Versuch ${n}: keine Antwort (Zeitüberschreitung). Es wurde nichts ausgeführt.`);
+              }
+            } else {
+              fuehreDurch(false);
+              verlauf.push(n === 1 ? "Versuch 1: ausgeführt und bestätigt." : `Versuch ${n}: ausgeführt und bestätigt.`);
+              gelungen = true;
+            }
+          }
+          versuche = n;
+          dauerMs = ohne * TIMEOUT_MS + (gelungen ? 160 : 0);
+          const doppelt = aktionen.filter((x) => x.knotenId === k.id).length;
+          if (!gelungen) {
             status = "fehler";
-            versuche = erlaubt;
-            dauerMs = erlaubt * TIMEOUT_MS;
-            meldung = `${art.label}: keine Antwort nach ${erlaubt} ${erlaubt === 1 ? "Versuch" : "Versuchen"} (Zeitüberschreitung).`;
+            meldung = `${art.label}: keine ${stoerung?.wirkt ? "Bestätigung" : "Antwort"} nach ${erlaubt} ${erlaubt === 1 ? "Versuch" : "Versuchen"} (Zeitüberschreitung).`;
+            if (doppelt > 0) begruendung = `Dabei wurde ${doppelt === 1 ? "einmal" : `${doppelt}-mal`} ausgeführt, ohne dass der Ablauf es weiß.`;
             port = "fehler";
           } else {
-            versuche = stoert + 1;
-            dauerMs = stoert * TIMEOUT_MS + 160;
-            const ergebnis = alsText(setzeEin(art.ergebnis, alsTexte(daten)));
-            aktionen.push({ knotenId: k.id, aktion: art.key, label: art.label, ergebnis, schluessel });
-            if (schluessel) gedaechtnis.add(schluessel);
-            meldung = `${art.label} — simuliert, nichts wurde verschickt.`;
-            begruendung = stoert > 0 ? `${stoert} ${stoert === 1 ? "Versuch" : "Versuche"} ohne Antwort, dann gelungen. ${ergebnis}` : ergebnis;
+            meldung = verknuepft ? `${art.label}: schon vorhanden — verknüpft, nichts doppelt.` : `${art.label} — simuliert, nichts wurde verschickt.`;
+            begruendung =
+              doppelt > 1
+                ? `${doppelt}-mal ausgeführt: Jeder Versuch ohne Bestätigung hat trotzdem etwas angelegt. ${ergebnis}`
+                : ohne > 0 && !verknuepft
+                  ? `${ohne} ${ohne === 1 ? "Versuch" : "Versuche"} ohne Antwort, dann gelungen. ${ergebnis}`
+                  : ergebnis;
             port = "weiter";
           }
+          if (n > 1 || stoert > 0) schrittverlauf = verlauf;
         }
       }
       if (status === "fehler") letzterFehler = meldung;
@@ -516,12 +640,12 @@ export function fuehreAus(w: Workflow, testfall: Testfall, szenario: Szenario, o
       begruendung = "Vorbereitete Entscheidung des Testfalls.";
     } else {
       // Fehler abfangen: ein Ende, an dem jemand Bescheid weiß.
-      schritte.push({ nr: schritte.length + 1, knotenId: k.id, art: k.art, titel: k.titel, eingang, ausgang: { ...daten }, ausgangsport: null, kanteId: null, status: "ok", meldung: `Abgefangen: ${letzterFehler ?? "ein Fehler"}`, dauerMs: 2 });
+      schritte.push({ nr: schritte.length + 1, knotenId: k.id, art: k.art, titel: k.titel, eingang, ausgang: { ...daten }, ausgangsport: null, kanteId: null, status: "ok", meldung: `Abgefangen: ${letzterFehler ?? "ein Fehler"}`, dauerMs: 2, ...(minuten ? { minuten } : {}) });
       return fertig("abgefangen", "Ein Fehler ist aufgetreten und wurde abgefangen — jemand erfährt davon.");
     }
 
     const kante: Kante | undefined = port ? w.kanten.find((x) => x.von === k.id && x.ausgang === port) : undefined;
-    schritte.push({ nr: schritte.length + 1, knotenId: k.id, art: k.art, titel: k.titel, eingang, ausgang: { ...daten }, ausgangsport: port, kanteId: kante?.id ?? null, status, meldung, begruendung, dauerMs, versuche });
+    schritte.push({ nr: schritte.length + 1, knotenId: k.id, art: k.art, titel: k.titel, eingang, ausgang: { ...daten }, ausgangsport: port, kanteId: kante?.id ?? null, status, meldung, begruendung, dauerMs, versuche, ...(schrittverlauf ? { verlauf: schrittverlauf } : {}), ...(minuten ? { minuten } : {}) });
 
     if (!kante) {
       if (status === "fehler") return fertig("fehler", `Abgebrochen: ${meldung} Niemand fängt den Fehler ab.`);
@@ -542,8 +666,98 @@ export function fuehreAlleAus(w: Workflow, testfaelle: Testfall[], szenario: Sze
   return testfaelle.map((t) => fuehreAus(w, t, szenario, { gedaechtnis }));
 }
 
+/** Wie oft ein Schritt mehr als einmal ausgeführt hat — jede Wiederholung zählt eins. */
+export function doppelteAktionen(lauf: Lauf): number {
+  const je = new Map<string, number>();
+  for (const a of lauf.aktionen) je.set(a.knotenId, (je.get(a.knotenId) ?? 0) + 1);
+  return [...je.values()].reduce((s, n) => s + Math.max(0, n - 1), 0);
+}
+
+/**
+ * Die Zeiten eines Laufs auf der Prozesskarte.
+ *
+ * Durchlaufzeit ist, was vergeht, bis der Vorgang durch ist — Warten und Arbeiten zusammen. Wer nur
+ * die Arbeitszeit ansieht, übersieht meist den größeren Teil.
+ */
+export function zeitVon(lauf: Lauf): { aktiv: number; warten: number; gesamt: number } {
+  const aktiv = lauf.schritte.reduce((s, x) => s + (x.minuten?.aktiv ?? 0), 0);
+  const warten = lauf.schritte.reduce((s, x) => s + (x.minuten?.warten ?? 0), 0);
+  return { aktiv, warten, gesamt: aktiv + warten };
+}
+
+export type Zeitziel = { gesamtBis?: number; gesamtAb?: number; aktivBis?: number; aktivAb?: number };
+
+export function trifftZeitziel(lauf: Lauf, ziel: Zeitziel): boolean {
+  const z = zeitVon(lauf);
+  return (
+    (ziel.gesamtBis === undefined || z.gesamt <= ziel.gesamtBis) &&
+    (ziel.gesamtAb === undefined || z.gesamt >= ziel.gesamtAb) &&
+    (ziel.aktivBis === undefined || z.aktiv <= ziel.aktivBis) &&
+    (ziel.aktivAb === undefined || z.aktiv >= ziel.aktivAb)
+  );
+}
+
+/** Minuten, wie man sie sagt: „2 Std. 5 Min." statt „125 Minuten", wo es länger wird. */
+export function alsDauer(minuten: number): string {
+  const m = Math.round(minuten);
+  if (m < 60) return `${m} Min.`;
+  const std = Math.floor(m / 60);
+  const rest = m % 60;
+  return rest === 0 ? `${std} Std.` : `${std} Std. ${rest} Min.`;
+}
+
+/**
+ * Die Prozesskarte eines Laufs als Markdown — zum Mitnehmen in die eigene Dokumentation.
+ *
+ * Eine Zeile je durchlaufenem Schritt, Warten und Arbeiten getrennt, darunter die Summen.
+ */
+export function alsProzesskarte(lauf: Lauf, titel: string, vergleich?: { titel: string; gesamt: number; aktiv: number }): string {
+  const sauber = (t: string) => t.replace(/\|/g, "/").replace(/\s+/g, " ").trim();
+  const z = zeitVon(lauf);
+  const zeilen = [
+    `# Prozesskarte: ${sauber(titel)}`,
+    "",
+    "| Nr. | Schritt | Art | Wartezeit davor | Bearbeitung |",
+    "| --- | --- | --- | --- | --- |",
+    ...lauf.schritte.map((x) => `| ${x.nr} | ${sauber(x.titel)} | ${KNOTENNAME[x.art]} | ${alsDauer(x.minuten?.warten ?? 0)} | ${alsDauer(x.minuten?.aktiv ?? 0)} |`),
+    "",
+    `- Durchlaufzeit: ${alsDauer(z.gesamt)}`,
+    `- davon Wartezeit: ${alsDauer(z.warten)}`,
+    `- davon Bearbeitung: ${alsDauer(z.aktiv)}`,
+  ];
+  if (z.gesamt > 0) zeilen.push(`- Anteil der Wartezeit: ${Math.round((z.warten / z.gesamt) * 100)} %`);
+  if (vergleich) {
+    const d = z.gesamt - vergleich.gesamt;
+    const a = z.aktiv - vergleich.aktiv;
+    const mit = (n: number) => (n === 0 ? "unverändert" : `${n < 0 ? "−" : "+"}${alsDauer(Math.abs(n))}`);
+    zeilen.push(
+      "",
+      `## Vergleich mit „${sauber(vergleich.titel)}“`,
+      "",
+      `- ${sauber(vergleich.titel)}: ${alsDauer(vergleich.gesamt)} Durchlaufzeit, davon ${alsDauer(vergleich.aktiv)} Bearbeitung`,
+      `- Veränderung der Durchlaufzeit: ${mit(d)}`,
+      `- Veränderung der Bearbeitung: ${mit(a)}`
+    );
+  }
+  zeilen.push(
+    "",
+    "## Verbesserungsplan",
+    "",
+    "- Was sich ändert: ",
+    "- Welche Zeit dadurch kürzer werden soll (Warten oder Bearbeitung): ",
+    "- Annahme, die noch zu messen ist: ",
+    "- Pilot: Zeitraum, Ausgangswert, Abbruchkriterium: ",
+    "",
+    "Die Zeiten sind Annahmen aus einer Übung, keine Messung.",
+    ""
+  );
+  return zeilen.join("\n");
+}
+
 /** Die letzte tatsächlich ausgeführte Aktion eines Laufs — das, woran man sein Ergebnis misst. */
 export function ergebnisVon(lauf: Lauf): string {
+  // Dieselbe Aktion zweimal im selben Lauf: Das wiegt schwerer als alles andere — es ist nicht mehr zurückzuholen.
+  if (doppelteAktionen(lauf) > 0) return "doppelt";
   if (lauf.ende === "fehler" || lauf.ende === "schrittlimit") return "fehler";
   if (lauf.ende === "abgefangen") return "abgefangen";
   if (lauf.ende === "wartet") return "wartet";
@@ -551,21 +765,27 @@ export function ergebnisVon(lauf: Lauf): string {
   return lauf.aktionen.at(-1)?.aktion ?? "nichts";
 }
 
-export type Erwartung = { testfall: string; ergebnis: string };
+/** `daten`: Zusätzlich muss am Ende dieses Feld diesen Wert haben — wenn dieselbe Aktion Verschiedenes ablegen kann. */
+export type Erwartung = { testfall: string; ergebnis: string; daten?: { feld: string; wert: string } };
 
 /** Trifft der Ablauf, was die Aufgabe verlangt? Je Testfall eine Antwort. */
-export function gleicheAb(laeufe: Lauf[], erwartet: Erwartung[]): { testfall: string; erwartet: string; ist: string; trifft: boolean }[] {
+export function gleicheAb(
+  laeufe: Lauf[],
+  erwartet: Erwartung[]
+): { testfall: string; erwartet: string; ist: string; trifft: boolean; daten?: { feld: string; wert: string }; datenTreffen?: boolean }[] {
   return erwartet.map((e) => {
     const lauf = laeufe.find((l) => l.testfallId === e.testfall);
     const ist = lauf ? ergebnisVon(lauf) : "nichts";
-    return { testfall: e.testfall, erwartet: e.ergebnis, ist, trifft: ist === e.ergebnis };
+    const am_ende = lauf?.schritte.at(-1)?.ausgang ?? {};
+    const datenTreffen = !e.daten || String(am_ende[e.daten.feld] ?? "").trim().toLowerCase() === e.daten.wert.trim().toLowerCase();
+    return { testfall: e.testfall, erwartet: e.ergebnis, ist, trifft: ist === e.ergebnis && datenTreffen, ...(e.daten ? { daten: e.daten, datenTreffen } : {}) };
   });
 }
 
 // ——— Bearbeiten ———
 
 export function neueKennung(w: Workflow, art: Knotenart): string {
-  const kurz = { trigger: "t", transform: "z", klassifikation: "e", bedingung: "b", aktion: "a", freigabe: "f", fehler: "x" }[art];
+  const kurz = { trigger: "t", transform: "z", klassifikation: "e", ki: "k", bedingung: "b", aktion: "a", freigabe: "f", fehler: "x" }[art];
   let n = 1;
   while (w.knoten.some((k) => k.id === `${kurz}${n}`)) n++;
   return `${kurz}${n}`;
@@ -661,7 +881,10 @@ export function leseImport(text: string): { workflow: Workflow } | { fehler: str
     if (istText(r.einmalJe)) k.einmalJe = r.einmalJe.slice(0, 40);
     if (istText(r.zielfeld)) k.zielfeld = r.zielfeld.slice(0, 40);
     if (istText(r.wer)) k.wer = r.wer.slice(0, 60);
+    if (istText(r.schritt)) k.schritt = r.schritt.slice(0, 40);
     if (Number.isFinite(r.wiederholungen)) k.wiederholungen = Math.max(0, Math.min(5, Math.floor(Number(r.wiederholungen))));
+    if (Number.isFinite(r.minutenAktiv)) k.minutenAktiv = Math.max(0, Math.min(100000, Math.round(Number(r.minutenAktiv))));
+    if (Number.isFinite(r.minutenWarten)) k.minutenWarten = Math.max(0, Math.min(100000, Math.round(Number(r.minutenWarten))));
     if (Array.isArray(r.zuordnungen)) {
       k.zuordnungen = (r.zuordnungen as Record<string, unknown>[])
         .filter((z) => z && istText(z.ziel) && istText(z.quelle))

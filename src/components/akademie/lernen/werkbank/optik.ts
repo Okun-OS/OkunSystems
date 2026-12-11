@@ -4,6 +4,7 @@ import {
   GitBranch,
   LifeBuoy,
   Send,
+  Sparkles,
   Tags,
   UserCheck,
   Zap,
@@ -20,6 +21,7 @@ export const FARBE: Record<Knotenart, string> = {
   trigger: "#00b8ff",
   transform: "#8ad8ff",
   klassifikation: "#c9d4e4",
+  ki: "#c9d4e4",
   bedingung: "#f5a524",
   aktion: "#3ddc97",
   freigabe: "#f5a524",
@@ -30,6 +32,7 @@ export const SYMBOL: Record<Knotenart, LucideIcon> = {
   trigger: Zap,
   transform: ArrowLeftRight,
   klassifikation: Tags,
+  ki: Sparkles,
   bedingung: GitBranch,
   aktion: Send,
   freigabe: UserCheck,
@@ -77,6 +80,11 @@ export function kurzfassung(k: Knoten, szenario: Szenario): string {
     return n === 0 ? "Noch nichts zugeordnet" : `${n} ${n === 1 ? "Zuordnung" : "Zuordnungen"}`;
   }
   if (k.art === "klassifikation") return "Sortiert in eine Kategorie";
+  if (k.art === "ki") {
+    const t = (szenario.schritte ?? []).find((x) => x.key === k.schritt);
+    if (!t) return "Noch kein Teilschritt gewählt";
+    return `liefert ${t.liefert.map((f) => feld(f)).join(", ")}`;
+  }
   if (k.art === "bedingung") {
     if (!k.feld || !k.operator) return "Prüft noch nichts";
     return `${feld(k.feld)} ${OPERATORNAME[k.operator]}${OHNE_WERT.includes(k.operator) ? "" : ` ${k.wert ?? ""}`}`;

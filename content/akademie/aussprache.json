@@ -1,0 +1,21 @@
+{
+  "hinweis": "Wörter, die eine deutsche Stimme anders sprechen soll, als sie geschrieben werden. Links die Schreibweise im Sprechertext, rechts eine Umschrift nach deutschen Leseregeln. Gilt nur für die Vertonung; Untertitel und Transkript zeigen die Schreibweise.",
+  "woerter": {
+    "KI": "K I",
+    "ChatGPT": "Tschätt Dschie-Pie-Tie",
+    "Chatbot": "Tschättbott",
+    "Chatbots": "Tschättbotts",
+    "ELIZA": "Eleisa",
+    "Deep Blue": "Diep Bluh",
+    "Deep Learning": "Diep Lörning",
+    "AlexNet": "Alex Nett",
+    "Dartmouth": "Dartmes",
+    "Alan Turing": "Ällen Tschuring",
+    "Talvera": "Talwera",
+    "Teamevents": "Tiem-Iwents",
+    "Spamfilter": "Spämmfilter",
+    "Workflow": "Wörkfloh",
+    "Workflows": "Wörkflohs",
+    "API": "A P I"
+  }
+}

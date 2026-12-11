@@ -8,6 +8,7 @@ import {
   Download,
   Eye,
   EyeOff,
+  FileText,
   LayoutList,
   Lightbulb,
   ListChecks,
@@ -22,7 +23,9 @@ import {
 import type { WorkflowLabInhalt } from "@/lib/akademie/lernen/schema";
 import {
   KNOTENNAME,
+  alsDauer,
   alsExport,
+  alsProzesskarte,
   ergebnisVon,
   fuehreAlleAus,
   fuehreAus,
@@ -34,6 +37,8 @@ import {
   ohneKante,
   ohneKnoten,
   pruefeWorkflow,
+  trifftZeitziel,
+  zeitVon,
   type Knoten,
   type Knotenart,
   type Lauf,
@@ -45,6 +50,7 @@ import { Flaeche, type Laufbild } from "./Flaeche";
 import { Knotenformular } from "./Knotenformular";
 import { Liste } from "./Liste";
 import { Protokoll } from "./Protokoll";
+import { Zeitbild, zieltext } from "./Zeitbild";
 import { FARBE, SYMBOL, bewegungErlaubt } from "./optik";
 
 type Ansicht = "auto" | "flaeche" | "liste";
@@ -78,6 +84,7 @@ const NEU: Record<Knotenart, Partial<Knoten>> = {
   trigger: {},
   transform: { titel: "Daten zuordnen", zuordnungen: [] },
   klassifikation: { titel: "Einordnen", zielfeld: "kategorie" },
+  ki: { titel: "Neuer KI-Schritt" },
   bedingung: { titel: "Neue Bedingung" },
   aktion: { titel: "Neue Aktion" },
   freigabe: { titel: "Freigabe", wer: "" },
@@ -112,7 +119,7 @@ export function Werkbank({
   selbstkontrolle: boolean;
   titel: string;
 }) {
-  const szenario: Szenario = useMemo(() => ({ felder: inhalt.felder, aktionen: inhalt.aktionen }), [inhalt]);
+  const szenario: Szenario = useMemo(() => ({ felder: inhalt.felder, aktionen: inhalt.aktionen, schritte: inhalt.schritte }), [inhalt]);
   const [stand, setStand] = useState<Stand>(() => leseStand(gespeichert, inhalt));
   const [zeigtLoesung, setZeigtLoesung] = useState(false);
   const [auswahl, setAuswahl] = useState<{ art: "knoten" | "kante"; id: string } | null>(null);
@@ -129,15 +136,21 @@ export function Werkbank({
   const stufenindex = inhalt.stufen.indexOf(stufe);
   const eigener = stand.ablaeufe[stufe.id] ?? stufe.start;
   const workflow = zeigtLoesung ? stufe.aufloesung.workflow : eigener;
-  const faelle = inhalt.testfaelle.filter((t) => stufe.testfaelle.includes(t.id));
+  // In der Reihenfolge der Stufe: Der erste Testfall ist der, mit dem ihr Auftrag beginnt.
+  const faelle = stufe.testfaelle.map((id) => inhalt.testfaelle.find((t) => t.id === id)).filter((t): t is (typeof inhalt.testfaelle)[number] => Boolean(t));
   const fall = faelle.find((t) => t.id === fallId) ?? faelle[0];
-  const frei = stufe.palette.length >= 5;
+  const frei = stufe.erweitert ?? stufe.palette.length >= 5;
   const befunde = useMemo(() => pruefeWorkflow(workflow, szenario), [workflow, szenario]);
   const fehler = befunde.filter((b) => b.art === "fehler");
   const schluessel = JSON.stringify(workflow);
   const matrixFrisch = matrix?.schluessel === schluessel;
   const abgleich = matrix && selbstkontrolle && stufe.erwartet.length > 0 ? gleicheAb(matrix.laeufe, stufe.erwartet) : null;
-  const erreicht = Boolean(abgleich && matrixFrisch && abgleich.every((a) => a.trifft)) && !zeigtLoesung;
+  const zeitziel = selbstkontrolle ? stufe.zeitziel : undefined;
+  const zeitTrifft = matrix && zeitziel ? matrix.laeufe.every((l) => trifftZeitziel(l, zeitziel)) : null;
+  const erreicht =
+    Boolean(matrix && matrixFrisch && (abgleich !== null || zeitTrifft !== null) && (abgleich?.every((a) => a.trifft) ?? true) && (zeitTrifft ?? true)) && !zeigtLoesung;
+  // Prozesskarte: Die Zeit des gewählten Testfalls steht immer da — sie ändert sich mit jeder Eingabe.
+  const zeitlauf = stufe.zeiten && fall && fehler.length === 0 ? fuehreAus(workflow, fall, szenario) : null;
 
   // Speichern: nicht beim ersten Zeichnen, sondern wenn sich etwas geändert hat.
   useEffect(() => {
@@ -244,6 +257,19 @@ export function Werkbank({
     URL.revokeObjectURL(a.href);
   }
 
+  function exportiereKarte() {
+    if (!zeitlauf) {
+      setMeldung("Die Prozesskarte entsteht aus einem Lauf — der Ablauf ist noch nicht lauffähig.");
+      return;
+    }
+    const blob = new Blob([alsProzesskarte(zeitlauf, `${titel} · ${stufe.titel}`, stufe.vergleich)], { type: "text/markdown;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `prozesskarte-${stufe.id}.md`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  }
+
   async function importiere(f: File | undefined) {
     if (!f) return;
     if (f.size > 200_000) {
@@ -263,7 +289,7 @@ export function Werkbank({
   const flaecheKlasse = stand.ansicht === "liste" ? "hidden" : stand.ansicht === "flaeche" ? "block" : "hidden md:block";
   const listeKlasse = stand.ansicht === "flaeche" ? "hidden" : stand.ansicht === "liste" ? "block" : "block md:hidden";
   const aktionsname = (key: string) =>
-    ({ fehler: "Fehler", abgefangen: "Fehler abgefangen", wartet: "wartet auf Freigabe", nichts: "nichts ausgelöst", schon_erledigt: "schon erledigt" })[key] ??
+    ({ fehler: "Fehler", abgefangen: "Fehler abgefangen", wartet: "wartet auf Freigabe", nichts: "nichts ausgelöst", schon_erledigt: "schon erledigt", doppelt: "doppelt ausgeführt" })[key] ??
     szenario.aktionen.find((a) => a.key === key)?.label ??
     key;
 
@@ -355,6 +381,11 @@ export function Werkbank({
         <button type="button" onClick={exportiere} className={knopf} title="Den Ablauf als Datei sichern">
           <Download size={12} /> Export
         </button>
+        {stufe.zeiten && (
+          <button type="button" onClick={exportiereKarte} className={knopf} title="Schritte und Zeiten als Text sichern (Markdown)">
+            <FileText size={12} /> Prozesskarte
+          </button>
+        )}
         {!zeigtLoesung && (
           <>
             <button type="button" onClick={() => datei.current?.click()} className={knopf} title="Einen exportierten Ablauf laden">
@@ -446,6 +477,7 @@ export function Werkbank({
           szenario={szenario}
           auswahl={auswahl}
           nurLesen={zeigtLoesung}
+          zeiten={stufe.zeiten}
           laufbild={laufbild}
           onAuswahl={setAuswahl}
           onBewege={(id, x, y) => aendere((w) => mitKnoten(w, id, { x, y }))}
@@ -463,6 +495,7 @@ export function Werkbank({
           szenario={szenario}
           nurLesen={zeigtLoesung}
           erweitert={frei}
+          zeiten={stufe.zeiten}
           laufbild={laufbild}
           onAendere={(id, teil) => aendere((w) => mitKnoten(w, id, teil))}
           onEntferne={(id) => aendere((w) => ohneKnoten(w, id))}
@@ -498,6 +531,7 @@ export function Werkbank({
               knoten={gewaehlt}
               szenario={szenario}
               erweitert={frei}
+              zeiten={stufe.zeiten}
               nurLesen={zeigtLoesung}
               onAendere={(teil) => aendere((w) => mitKnoten(w, gewaehlt.id, teil))}
               onEntferne={
@@ -527,6 +561,7 @@ export function Werkbank({
               bis={wiedergabe.schritt}
               szenario={szenario}
               fertig={!wiedergabe.laeuft && wiedergabe.schritt === wiedergabe.lauf.schritte.length - 1}
+              zeiten={stufe.zeiten}
             />
           ) : (
             <p className="text-[12.5px] leading-relaxed text-[#8a9bb0]">
@@ -535,6 +570,16 @@ export function Werkbank({
           )}
         </section>
       </div>
+
+      {stufe.zeiten && (
+        <Zeitbild
+          eigene={zeitlauf ? zeitVon(zeitlauf) : null}
+          name={zeigtLoesung ? "Auflösung" : "Dein Ablauf"}
+          vergleich={stufe.vergleich}
+          ziel={zeitziel}
+          zielErreicht={Boolean(zeitziel && zeitlauf && trifftZeitziel(zeitlauf, zeitziel)) && !zeigtLoesung}
+        />
+      )}
 
       {/* ——— Alle Testfälle und die Auflösung ——— */}
       <section className="mt-4 rounded-xl border border-[#1a2840] bg-[#0c1520] p-5" aria-label="Alle Testfälle">
@@ -565,7 +610,7 @@ export function Werkbank({
                 <tr className="border-b border-[#12203a] font-mono text-[9px] uppercase tracking-[0.18em] text-[#7b8da5]">
                   <th className="py-1.5 pr-3 font-normal">Testfall</th>
                   <th className="py-1.5 pr-3 font-normal">Ergebnis</th>
-                  <th className="py-1.5 pr-3 font-normal">Weg</th>
+                  <th className="py-1.5 pr-3 font-normal">{stufe.zeiten ? "Zeit" : "Weg"}</th>
                   {abgleich && <th className="py-1.5 font-normal">Auftrag</th>}
                 </tr>
               </thead>
@@ -574,7 +619,8 @@ export function Werkbank({
                   const t = faelle.find((x) => x.id === l.testfallId);
                   const erg = ergebnisVon(l);
                   const ab = abgleich?.find((a) => a.testfall === l.testfallId);
-                  const schlecht = erg === "fehler";
+                  const schlecht = erg === "fehler" || erg === "doppelt";
+                  const zeit = zeitVon(l);
                   return (
                     <tr key={l.testfallId} className="border-b border-[#12203a] last:border-0">
                       <td className="py-2 pr-3 text-[#c9d4e4]">
@@ -591,10 +637,27 @@ export function Werkbank({
                       </td>
                       <td className={`py-2 pr-3 ${schlecht ? "text-[#ff9c9c]" : "text-[#f0f0f0]"}`}>
                         {aktionsname(erg)}
-                        {schlecht && <span className="block text-[11.5px] text-[#ff9c9c]/80">{l.schritte.at(-1)?.meldung}</span>}
+                        {schlecht && (
+                          <span className="block text-[11.5px] text-[#ff9c9c]/80">
+                            {erg === "doppelt" ? "Jeder Versuch ohne Bestätigung hat trotzdem angelegt." : l.schritte.at(-1)?.meldung}
+                          </span>
+                        )}
                       </td>
                       <td className="py-2 pr-3 font-mono text-[10.5px] text-[#8a9bb0]">
-                        {l.schritte.length} Schritte · {l.dauerMs} ms
+                        {stufe.zeiten ? (
+                          <>
+                            {alsDauer(zeit.gesamt)} · davon {alsDauer(zeit.aktiv)} Arbeit
+                            {zeitziel && (
+                              <span className={`block ${trifftZeitziel(l, zeitziel) ? "text-[#3ddc97]" : "text-[#f5a524]"}`}>
+                                {trifftZeitziel(l, zeitziel) ? "Zeitziel erreicht" : `Ziel: ${zieltext(zeitziel)}`}
+                              </span>
+                            )}
+                          </>
+                        ) : (
+                          <>
+                            {l.schritte.length} Schritte · {l.dauerMs} ms
+                          </>
+                        )}
                       </td>
                       {abgleich && (
                         <td className="py-2">
@@ -604,7 +667,10 @@ export function Werkbank({
                                 <Check size={13} /> erreicht
                               </span>
                             ) : (
-                              <span className="text-[#f5a524]">erwartet: {aktionsname(ab.erwartet)}</span>
+                              <span className="text-[#f5a524]">
+                                erwartet: {aktionsname(ab.erwartet)}
+                                {ab.daten ? ` · ${szenario.felder.find((f) => f.key === ab.daten?.feld)?.label ?? ab.daten.feld}: ${ab.daten.wert}` : ""}
+                              </span>
                             )
                           ) : (
                             <span className="text-[#7b8da5]">—</span>

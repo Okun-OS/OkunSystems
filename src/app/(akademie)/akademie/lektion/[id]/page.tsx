@@ -128,6 +128,7 @@ export default async function LektionSeite({
             gespeichert={gespeichert && gespeichert.engineVersion === ENGINEVERSION[programm.lektion.template] ? gespeichert.daten : null}
             selbstkontrolle={istAktiv("lektion_selbstkontrolle", aus)}
             merkschluessel={`${stand.userId}:${id}:${programm.fassung}`}
+            assetBasis={`/api/akademie/lektionsasset/${id}`}
             vorschau={false}
             speichere={lektionsstandSpeichern.bind(null, id, programm.lektion.template)}
             loesche={lektionsstandLoeschen.bind(null, id)}
