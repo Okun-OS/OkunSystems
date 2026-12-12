@@ -198,7 +198,7 @@
       "kernkonzept": "Synthetische Interviews codieren, Bedürfnisse gruppieren, Hypothesen und Belege zuordnen.",
       "abnahme": "Begründete Zielgruppenhypothese erstellen.",
       "vorlage": "datenlabor",
-      "vorlageGebaut": false
+      "vorlageGebaut": true
     },
     {
       "id": "07.08",
@@ -242,7 +242,7 @@
       "kernkonzept": "Synthetische Leads, Pipeline, Ereignisse, Dubletten, Regeln und Übergaben.",
       "abnahme": "Kontaktverlauf nachvollziehen und doppelte Aktionen verhindern.",
       "vorlage": "datenlabor",
-      "vorlageGebaut": false
+      "vorlageGebaut": true
     },
     {
       "id": "09.03",
@@ -275,7 +275,7 @@
       "kernkonzept": "Synthetische Daten und ungeeignete Stellvertretermerkmale vergleichen; Auswahlquoten und Grenzen erläutern.",
       "abnahme": "Unfaire Kriterien erkennen; keine realen Bewerber bewerten.",
       "vorlage": "datenlabor",
-      "vorlageGebaut": false
+      "vorlageGebaut": true
     },
     {
       "id": "10.01",
@@ -484,8 +484,8 @@
       "arbeitstitel": "Privacy Lab",
       "kernkonzept": "Synthetische Datenfelder und Datenflüsse prüfen, minimieren und Weitergabe begrenzen.",
       "abnahme": "Unnötige personenbezogene Daten erkennen.",
-      "vorlage": "sicherheit",
-      "vorlageGebaut": false,
+      "vorlage": "datenlabor",
+      "vorlageGebaut": true,
       "rechtspruefung": true
     },
     {

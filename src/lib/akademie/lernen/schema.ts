@@ -13,6 +13,7 @@ import { z } from "zod";
 import { de } from "zod/locales";
 
 import { SCHRIFTEN, pruefeMappe, type Bereich as Mappenbereich, type Groesse, type Regel as Mappenregel } from "./mappe";
+import { pruefeLabor, type Labor } from "./datenlabor";
 import { pruefeSzenario, type Fall } from "./szenario";
 import { pruefeMatrix } from "./matrix";
 import { pruefeRechner } from "./rechner";
@@ -1038,6 +1039,72 @@ const szenario = z
     if (letzter.wenn?.length) ctx.addIssue({ code: "custom", path: ["ausgaenge"], message: "Der letzte Ausgang hat keine Bedingung — er gilt, wenn kein anderer zutrifft." });
   });
 
+// ——— Datenlabor ———
+
+const spaltenname = rechnername;
+
+const datenlabor = z
+  .object({
+    /** Was dieses Labor nicht ist — steht dauerhaft über der Bühne. */
+    hinweis: text(20, 400),
+    /** Die erfundenen Tabellen: Spalten, Zeilen und die Fragen, die sich an sie stellen lassen. */
+    tabellen: z
+      .array(
+        z.object({
+          id: kennung,
+          titel: text(2, 40),
+          beschreibung: text(5, 300),
+          /** Wohin die Daten gehen sollen. */
+          ziel: text(3, 120),
+          /** Wie eine Zeile heißt: „Bestellung“, „Bestellungen“. */
+          zeile: z.object({ eins: text(2, 30), viele: text(2, 30) }),
+          spalten: z
+            .array(z.object({ key: spaltenname, label: text(2, 30), art: z.enum(["text", "zahl"]), merkmal: z.enum(["person", "vertraulich"]).optional(), einheit: text(1, 8).optional(), erklaerung: text(3, 80).optional() }))
+            .min(2)
+            .max(8),
+          zeilen: z.array(z.array(z.union([z.string().trim().min(1).max(60), z.number().finite()]))).min(2).max(12),
+          auswertungen: z
+            .array(
+              z.object({
+                id: kennung,
+                kurz: text(2, 40),
+                frage: text(5, 160),
+                gruppe: z.array(spaltenname).max(2),
+                mass: z.enum(["anzahl", "summe"]),
+                feld: spaltenname.optional(),
+                eindeutig: z.array(spaltenname).min(1).max(3).optional(),
+                vorzeichen: z.object({ spalte: spaltenname, negativ: z.array(text(1, 40)).min(1).max(4) }).optional(),
+                braucht: z.array(spaltenname).max(3).optional(),
+                einheit: text(1, 8).optional(),
+                hinweis: text(10, 300).optional(),
+                ohneSchluessel: text(10, 300).optional(),
+                ohneVorzeichen: text(10, 300).optional(),
+              })
+            )
+            .min(1)
+            .max(4),
+        })
+      )
+      .min(1)
+      .max(3),
+    /** Vorbereitete Stände: eine Tabelle, die gestrichenen Spalten, die gestellten Fragen. Der erste ist der Anfang. */
+    szenarien: z.array(z.object({ id: kennung, titel: text(2, 40), beschreibung: text(5, 300), tabelle: kennung, gestrichen: z.array(spaltenname).max(8), gefragt: z.array(kennung).max(4) })).min(2).max(8),
+    /** Was ein solches Labor nicht leisten kann — steht unter der Bühne und im Export. */
+    grenzen: z.array(text(5, 300)).min(1).max(8),
+    export: z.object({ datei: z.string().regex(/^[a-z0-9][a-z0-9-]{1,40}\.md$/), knopf: text(2, 30) }),
+    /** Die Schritte; `tabelle` nennt die Tabelle, an der ein Schritt arbeitet. */
+    schritte: z
+      .array(z.object({ id: kennung, titel: text(2, 60), kurz: text(2, 60), tabelle: kennung.optional(), ...schritttexte }))
+      .min(1)
+      .max(4),
+  })
+  .superRefine((m, ctx) => {
+    for (const f of pruefeLabor(m as Labor)) ctx.addIssue({ code: "custom", path: ["tabellen"], message: f });
+    m.schritte.forEach((s, i) => {
+      if (s.tabelle && !m.tabellen.some((t) => t.id === s.tabelle)) ctx.addIssue({ code: "custom", path: ["schritte", i, "tabelle"], message: `Die Tabelle „${s.tabelle}“ gibt es nicht.` });
+    });
+  });
+
 // ——— Die Lektion ———
 
 const lektionRoh = z.discriminatedUnion("template", [
@@ -1051,6 +1118,7 @@ const lektionRoh = z.discriminatedUnion("template", [
   z.object({ ...kopf, type: z.literal("interactive"), template: z.literal("matrix"), content: bewertungsmatrix }),
   z.object({ ...kopf, type: z.literal("interactive"), template: z.literal("workspace"), content: arbeitsmappe }),
   z.object({ ...kopf, type: z.literal("interactive"), template: z.literal("szenario"), content: szenario }),
+  z.object({ ...kopf, type: z.literal("interactive"), template: z.literal("datenlabor"), content: datenlabor }),
 ]);
 
 export const lektionsinhalt = lektionRoh.superRefine((l, ctx) => {
@@ -1078,10 +1146,11 @@ export type RechnerInhalt = z.infer<typeof rechner>;
 export type MatrixInhalt = z.infer<typeof bewertungsmatrix>;
 export type MappeInhalt = z.infer<typeof arbeitsmappe>;
 export type SzenarioInhalt = z.infer<typeof szenario>;
+export type DatenlaborInhalt = z.infer<typeof datenlabor>;
 export type Vorlagenkarte = z.infer<typeof vorlagenkarte>;
 export type Herkunft = z.infer<typeof herkunft>;
 
-export const VORLAGEN = ["motion", "prompt-studio", "workflow-lab", "prompt-test", "llm-explorer", "vorlagen", "rechner", "matrix", "workspace", "szenario"] as const;
+export const VORLAGEN = ["motion", "prompt-studio", "workflow-lab", "prompt-test", "llm-explorer", "vorlagen", "rechner", "matrix", "workspace", "szenario", "datenlabor"] as const;
 export type Vorlage = (typeof VORLAGEN)[number];
 
 export const VORLAGENNAME: Record<Vorlage, string> = {
@@ -1095,6 +1164,7 @@ export const VORLAGENNAME: Record<Vorlage, string> = {
   matrix: "Interaktive Lernumgebung · Bewertungsmatrix",
   workspace: "Interaktive Lernumgebung · Arbeitsmappe",
   szenario: "Interaktive Lernumgebung · Szenario",
+  datenlabor: "Interaktive Lernumgebung · Datenlabor",
 };
 
 export type Schemafehler = { pfad: string; text: string };

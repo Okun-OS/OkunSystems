@@ -334,6 +334,23 @@ async function bediene(seite) {
     await klicke("Einen Schritt zurücknehmen", /^Einen Schritt zurück$/, 300, 'section[aria-label="Weg"]');
     await klicke("Protokoll erzeugen", /\S/, 300, 'section[aria-label="Protokoll"]');
   }
+  // Datenlabor: eine Spalte streichen, eine Frage umstellen, den Bericht erzeugen.
+  const hake = (bereich) =>
+    seite
+      .evaluate((b) => {
+        const kasten = document.querySelector(`[aria-label^="Datenlabor"] section[aria-label="${b}"] input[type="checkbox"]`);
+        if (!kasten) return false;
+        kasten.click();
+        return true;
+      }, bereich)
+      .catch(() => false);
+  if (await hake("Spalten")) {
+    getan.push("Im Datenlabor eine Spalte streichen");
+    await warte(300);
+    if (await hake("Fragen")) getan.push("Im Datenlabor eine Frage umstellen");
+    await warte(300);
+    await klicke("Bericht erzeugen", /\S/, 300, '[aria-label^="Datenlabor"] section[aria-label="Prüfung"]');
+  }
   // Bühne
   if (await klicke("Animation abspielen", /^(Animation abspielen|Abspielen|Von vorn)$/, 2500)) {
     await klicke("Anhalten", /^Anhalten$/, 200);

@@ -1,6 +1,6 @@
 # Laufzeitkosten-Test
 
-Stand: 2026-12-12T06:03:50.229Z · Server: http://localhost:3123 · 45 Lektion(en) · 29 gesperrte KI-Dienste
+Stand: 2026-12-12T06:38:33.928Z · Server: http://localhost:3123 · 46 Lektion(en) · 29 gesperrte KI-Dienste
 
 **Ergebnis: kein Verstoß.** Kein Aufruf eines KI-Dienstes, kein Schlüssel im Browser, die Bühnen laufen ohne Netz.
 
@@ -40,10 +40,11 @@ Stand: 2026-12-12T06:03:50.229Z · Server: http://localhost:3123 · 45 Lektion(e
 | [TEST] 12.03 · No-Code, Low-Code und AI Coding | 72 | keine | 3 | 3 | keine |
 | [TEST] 12.05 · Von der Idee zum professionellen Softwarekonzept | 70 | keine | 7 | 7 | keine |
 | [TEST] 12.08 · Benutzerkonten, Authentifizierung und Sicherheit | 72 | keine | 3 | 3 | keine |
+| [TEST] 13.01 · Datenschutz beim Einsatz künstlicher Intelligenz | 68 | keine | 8 | 8 | keine |
 | [TEST] 13.02 · DSGVO und der europäische AI Act | 61 | keine | 3 | 3 | keine |
 | [TEST] 13.03 · Urheberrecht und KI-generierte Inhalte | 59 | keine | 4 | 4 | keine |
 | [TEST] 13.04 · Deepfakes, Manipulation und Desinformation | 61 | keine | 3 | 3 | keine |
-| [TEST] 13.05 · Prompt Injection und KI-Sicherheitsrisiken | 57 | keine | 4 | 4 | keine |
+| [TEST] 13.05 · Prompt Injection und KI-Sicherheitsrisiken | 59 | keine | 4 | 4 | keine |
 | [TEST] 14.01 · Den eigenen KI-Reifegrad bestimmen | 70 | keine | 6 | 6 | keine |
 | [TEST] 14.02 · Potenziale und Anwendungsfälle identifizieren | 70 | keine | 8 | 8 | keine |
 | [TEST] 14.03 · Wirtschaftlichkeit und KI-ROI berechnen | 70 | keine | 6 | 6 | keine |
@@ -397,6 +398,17 @@ Ohne Netz versucht (und gescheitert, ohne die Bühne zu stören):
 - 1 × Academy-Schnittstelle /api/akademie/lektionsasset
 - 1 × Serveraktion (Speichern, Fortschritt)
 
+### [TEST] 13.01 · Datenschutz beim Einsatz künstlicher Intelligenz
+
+- 44 × Seitenwechsel (Vorabladen)
+- 19 × ausgelieferter Code und Schrift
+- 2 × Anmeldung
+- 1 × Seite oder Datei
+- 1 × Serveraktion (Speichern, Fortschritt)
+
+Ohne Netz versucht (und gescheitert, ohne die Bühne zu stören):
+- 1 × Serveraktion (Speichern, Fortschritt)
+
 ### [TEST] 13.02 · DSGVO und der europäische AI Act
 
 - 36 × Seitenwechsel (Vorabladen)
@@ -428,7 +440,7 @@ Ohne Netz versucht (und gescheitert, ohne die Bühne zu stören):
 
 ### [TEST] 13.05 · Prompt Injection und KI-Sicherheitsrisiken
 
-- 34 × Seitenwechsel (Vorabladen)
+- 36 × Seitenwechsel (Vorabladen)
 - 18 × ausgelieferter Code und Schrift
 - 2 × Anmeldung
 - 1 × Seite oder Datei

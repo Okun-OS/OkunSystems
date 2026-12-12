@@ -591,6 +591,77 @@ auf einem Weg vor; in jedem Verlauf gibt es einen Weg, auf dem der Vermerk
 vollständig wird, und einen, auf dem er es nicht wird; die Textfassung
 nennt jede Grenze.
 
+### 3.11 `datenlabor` — die Tabelle und ihre Fragen
+
+Eine kleine, erfundene Tabelle — und die Frage, was davon hinausgehen muss.
+Lernende entscheiden je Spalte, ob sie mitgeht, und je Frage, ob sie
+gestellt ist. Das Labor rechnet daraus, was hinausgeht, was sich damit
+beantworten lässt und was unnötig mitgeht. Für Lektionen, in denen Daten vor
+einer Weitergabe auf das Nötige gebracht werden (13.01).
+
+| Feld | Inhalt |
+|---|---|
+| `hinweis` | was dieses Labor nicht ist — steht dauerhaft über der Bühne |
+| `tabellen` | 1–3 Tabellen: `id`, `titel`, `beschreibung`, `ziel` (wohin die Daten gehen sollen), `zeile` (wie eine Zeile heißt, Einzahl und Mehrzahl), 2–8 `spalten`, 2–12 `zeilen`, 1–4 `auswertungen` |
+| `spalten` | je Spalte `key`, `label`, `art` (`text` oder `zahl`), wahlweise `merkmal` (`person`: eine Angabe zu einer Person; `vertraulich`), `einheit`, `erklaerung` |
+| `zeilen` | je Zeile ein Wert je Spalte, in der Reihenfolge der Spalten — Zahlen als Zahl, alles andere als Text |
+| `auswertungen` | die Fragen, die sich an die Tabelle stellen lassen: `id`, `kurz`, `frage`, `gruppe` (0–2 Spalten; keine heißt: eine einzige Zahl), `mass` (`anzahl` oder `summe`), bei Summen `feld`; wahlweise `eindeutig`, `vorzeichen`, `braucht`, `einheit`, `hinweis`, `ohneSchluessel`, `ohneVorzeichen` |
+| `szenarien` | 2–8 vorbereitete Stände: `id`, `titel`, `beschreibung`, `tabelle`, `gestrichen` (Spalten), `gefragt` (Auswertungen). Der erste ist der Anfang |
+| `grenzen` | 1–8 Sätze: was ein solches Labor nicht leisten kann |
+| `export` | `datei` (Name der Markdown-Datei) und `knopf` |
+| `schritte` | 1–4 Schritte mit `einfuehrung`, `auftrag`, `aufloesung`, wahlweise `tipp`; `tabelle` nennt die Tabelle, an der ein Schritt arbeitet — beim Wechsel des Schritts wechselt die Bühne mit |
+
+**Was eine Frage braucht.** Zum Beantworten: die Spalten ihrer `gruppe`, bei
+Summen das `feld` und alles unter `braucht`. Fehlt davon eine, lässt sich
+die Frage nicht beantworten, und das Labor nennt die fehlende Spalte. Zum
+*richtigen* Beantworten außerdem: den Schlüssel (`eindeutig` — die Spalten,
+an denen doppelte Zeilen erkannt werden; die erste zählt) und die Spalte
+für das Vorzeichen (`vorzeichen`: eine Spalte und die Werte, bei denen
+abgezogen wird — etwa „Gutschrift“). Fehlt der Schlüssel, zählt die doppelte
+Zeile mit; fehlt das Vorzeichen, wird alles addiert. Das Labor rechnet dann
+trotzdem, zeigt das Ergebnis als falsch und stellt das richtige daneben —
+gerechnet mit allen Spalten. Die Sätze dazu stehen wahlweise in der Lektion
+(`ohneSchluessel`, `ohneVorzeichen`); sonst schreibt das Labor einen
+allgemeinen.
+
+**Die Prüfung** kennt drei Stände. *Die Frage geht so nicht auf:* Eine
+gestellte Frage lässt sich nicht oder nicht richtig beantworten — oder es
+ist keine gestellt. *Beantwortet, aber es geht mehr hinaus als nötig:* Jede
+Frage geht auf, doch mindestens eine Spalte geht mit, die keine gestellte
+Frage braucht. *Beantwortet, und nichts geht unnötig hinaus.* Eine unnötige
+Spalte mit Merkmal ist ein Befund, eine ohne Merkmal ein Hinweis; sparsam
+ist der Stand in beiden Fällen nicht. Braucht eine gestellte Frage eine
+Angabe zu einer Person, beanstandet das Labor die Spalte nicht — es sagt
+aber dazu, dass es nicht entscheidet, ob die Frage gestellt werden darf.
+Ein `hinweis` an der Auswertung steht da, sobald sie gestellt ist.
+
+**Gerechnet wird** über die Zeilen in ihrer Reihenfolge; die Gruppen stehen
+in der Reihenfolge ihres ersten Vorkommens. Zahlen werden auf zwei Stellen
+gerundet und deutsch geschrieben. Die Lage jeder Tabelle — was gestrichen
+und was gefragt ist — bleibt beim Wechsel der Tabelle stehen und wird mit
+dem Stand der Lektion gespeichert. Entspricht eine Lage genau einem
+vorbereiteten Stand, ist dieser als geladen markiert.
+
+**Der Export** ist eine Markdown-Datei: die gestellten Fragen, die Tabelle,
+wie sie hinausginge, die Auswertung (mit dem richtigen Ergebnis, wo das
+gerechnete nicht stimmt), die Prüfung und die Grenzen.
+
+Geprüft wird beim Einlesen: Tabellen, Spalten, Auswertungen und Stände sind
+eindeutig benannt; jede Zeile hat so viele Werte wie die Tabelle Spalten,
+Zahlen stehen in Zahlenspalten; jede Auswertung nennt Spalten, die es gibt,
+eine Summe hat eine Zahlenspalte, eine Anzahl weder Zahlenspalte noch
+Vorzeichen; jeder Stand nennt eine Tabelle, Spalten und Fragen, die es gibt;
+keine zwei Stände sind gleich; jede Tabelle hat einen Stand. Der Test
+verlangt außerdem für jede Labor-Lektion: Der Anfang ist nicht schon
+sparsam; unter den Ständen ist jeder der drei Stände der Prüfung vertreten;
+jede Tabelle hat einen sparsamen Stand, und der rechnet richtig; die
+Textfassung nennt die Fallkarte und jede Grenze.
+
+**Was das Labor nicht tut.** Es beurteilt keine Rechtsgrundlage und keinen
+Zweck; es anonymisiert nicht; welche Spalte zu einer Person gehört, gibt die
+Lektion vor. Das gehört in `hinweis` und `grenzen` — der Test verlangt, dass
+der Hinweis sagt, was das Labor *nicht* ist.
+
 ## 4. Was eine Lektionsdatei nicht kann
 
 - Kein Code, kein HTML, keine Skripte. Texte werden als Text gezeigt.

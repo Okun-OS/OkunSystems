@@ -28,6 +28,7 @@ import puppeteer, { type Page } from "puppeteer";
 import { kapitelliste, untertitel } from "../src/lib/akademie/lernen/motion";
 import { bilanz, redaktionsurteile, regressionen } from "../src/lib/akademie/lernen/prompttest";
 import { alsDokument, alsDruckseite, alsKontrast, bloecke, fundstellen, kennzahlenVon, kontrast, leseZustand, pruefe as pruefeStand, spannen, stelle, wortliste, type Bereich as Mappenbereich, type Groesse, type Regel as Mappenregel, type Wert as Mappenwert, type Zustand as Mappenzustand } from "../src/lib/akademie/lernen/mappe";
+import { STANDTEXT as LABORSTAND, alsBericht as alsLaborbericht, alsErgebnis as alsLaborergebnis, alsZahl as alsLaborzahl, alsZelle as alsLaborzelle, erkenne as erkenneLabor, lageVon as lageVonLabor, rechne as rechneLabor, reihe as reiheLabor, type Labor, type Lage } from "../src/lib/akademie/lernen/datenlabor";
 import { alleWege, alsProtokoll, spiele, type Fall } from "../src/lib/akademie/lernen/szenario";
 import { alsListe, leseGewichte, notenVon, rangfolge, satz, sensitivitaet, sichtbar, startgewichte, type Gewichte, type Kandidat, type Noten } from "../src/lib/akademie/lernen/matrix";
 import { alsZahl, berechne, leseWerte, rechenweg, startwerte, stufeVon } from "../src/lib/akademie/lernen/rechner";
@@ -668,6 +669,188 @@ async function pruefeSzenariolektion(seite: Page, l: Extract<Lektionsinhalt, { t
   };
 }
 
+/**
+ * Datenlabor: Jeder vorbereitete Stand zeigt die Tabelle, die Auswertung und
+ * die Prüfung so, wie die Engine sie für diese Lage berechnet. Von Hand — Haken
+ * für Haken — ergibt sich dasselbe; der Bericht ist der der Engine, und nach
+ * dem Neuladen steht die Lage wieder da.
+ */
+async function pruefeDatenlaborlektion(seite: Page, l: Extract<Lektionsinhalt, { template: "datenlabor" }>) {
+  const c = l.content;
+  const labor = c as Labor;
+  const band = '[role="tablist"][aria-label="Schritte im Datenlabor"]';
+  const geladen = () => seite.evaluate(() => document.querySelector("[data-geladen]")?.getAttribute("data-geladen") ?? "");
+  /** Steht auf der Seite, was die Engine für diese Lage berechnet? */
+  const zeigt = async (lage: Lage): Promise<string | null> => {
+    const soll = rechneLabor(labor, lage);
+    // In der Seite keine benannten Hilfsfunktionen: Der Übersetzer des Tests hängt ihnen einen Namen an, den der Browser nicht kennt.
+    const ist = await seite.evaluate(() => {
+      return {
+        tabelle: document.querySelector('[aria-label="Tabelle wählen"] [aria-pressed="true"]')?.textContent?.trim() ?? null,
+        spalten: [...document.querySelectorAll('section[aria-label="Spalten"] [data-spalte]')].map((x) => `${x.getAttribute("data-spalte")}:${x.getAttribute("data-bleibt")}:${(x.querySelector("input") as HTMLInputElement).checked ? 1 : 0}`),
+        fragen: [...document.querySelectorAll('section[aria-label="Fragen"] [data-frage]')].map((x) => `${x.getAttribute("data-frage")}:${x.getAttribute("data-gefragt")}:${(x.querySelector("input") as HTMLInputElement).checked ? 1 : 0}`),
+        kopf: [...document.querySelectorAll("table[data-ausgang] thead th")].map((x) => (x as HTMLElement).innerText.trim()),
+        zeilen: [...document.querySelectorAll("table[data-ausgang] tbody tr")].map((r) => [...r.querySelectorAll("td")].map((x) => (x as HTMLElement).innerText.replace(/\s+/g, " ").trim())),
+        bleiben: Number(document.querySelector("[data-bleiben]")?.getAttribute("data-bleiben")),
+        heikel: Number(document.querySelector("[data-heikel]")?.getAttribute("data-heikel")),
+        gestrichen: document.querySelector("[data-gestrichen]")?.getAttribute("data-gestrichen") ?? "",
+        antworten: [...document.querySelectorAll("[data-antwort]")].map((x) => ({
+          id: x.getAttribute("data-antwort"),
+          moeglich: x.getAttribute("data-moeglich"),
+          stimmt: x.getAttribute("data-stimmt"),
+          gesamt: x.getAttribute("data-gesamt"),
+          gruppen: [...x.querySelectorAll("[data-gruppe]")].map((g) => `${g.getAttribute("data-gruppe")}=${g.getAttribute("data-wert")}`),
+          text: (x as HTMLElement).innerText.replace(/\s+/g, " "),
+        })),
+        stand: document.querySelector("[data-stand]")?.getAttribute("data-stand") ?? "",
+        standtext: (document.querySelector("[data-stand]") as HTMLElement | null)?.innerText.replace(/\s+/g, " ") ?? "",
+        befunde: [...document.querySelectorAll("[data-befund]")].map((x) => `${x.getAttribute("data-stufe")}|${(x as HTMLElement).innerText.replace(/\s+/g, " ").trim()}`),
+        hinaus: (document.querySelector('section[aria-label="Was hinausgeht"]') as HTMLElement | null)?.innerText.replace(/\s+/g, " ") ?? "",
+      };
+    });
+    const t = soll.tabelle;
+    if (labor.tabellen.length > 1 && ist.tabelle !== t.titel) return `gewählt ist die Tabelle „${ist.tabelle}“ statt „${t.titel}“`;
+    const spalten = t.spalten.map((s) => `${s.key}:${soll.lage.gestrichen.includes(s.key) ? "0:0" : "1:1"}`);
+    if (JSON.stringify(ist.spalten) !== JSON.stringify(spalten)) return `Spalten ${JSON.stringify(ist.spalten)} statt ${JSON.stringify(spalten)}`;
+    const fragen = t.auswertungen.map((a) => `${a.id}:${soll.lage.gefragt.includes(a.id) ? "1:1" : "0:0"}`);
+    if (JSON.stringify(ist.fragen) !== JSON.stringify(fragen)) return `Fragen ${JSON.stringify(ist.fragen)} statt ${JSON.stringify(fragen)}`;
+    if (JSON.stringify(ist.kopf) !== JSON.stringify(soll.ausgang.spalten.map((s) => s.label))) return `die Tabelle zeigt die Spalten ${JSON.stringify(ist.kopf)}`;
+    const zeilen = soll.ausgang.zeilen.map((z) => z.map((x, i) => flach(alsLaborzelle(x, soll.ausgang.spalten[i]))));
+    if (JSON.stringify(ist.zeilen) !== JSON.stringify(zeilen)) return `die Tabelle zeigt andere Zeilen: ${kurz(JSON.stringify(ist.zeilen), 120)}`;
+    if (soll.bleibt.length === 0 && !ist.hinaus.includes("Es geht nichts hinaus")) return "ohne Spalten steht nicht da, dass nichts hinausgeht";
+    if (ist.bleiben !== soll.zahlen.bleiben || ist.heikel !== soll.zahlen.heikelBleibt) return `${ist.bleiben} Spalten, ${ist.heikel} heikle statt ${soll.zahlen.bleiben} und ${soll.zahlen.heikelBleibt}`;
+    if (ist.gestrichen !== soll.gestrichen.map((s) => s.key).join(",")) return `gestrichen: ${ist.gestrichen}`;
+    const gestellt = soll.antworten.filter((x) => x.gefragt);
+    if (ist.antworten.length !== gestellt.length) return `${ist.antworten.length} Auswertungen statt ${gestellt.length}`;
+    for (const [i, x] of gestellt.entries()) {
+      const a = ist.antworten[i];
+      const name = x.auswertung.kurz;
+      if (a.id !== x.auswertung.id || a.moeglich !== (x.moeglich ? "1" : "0") || a.stimmt !== (x.stimmt ? "1" : "0")) return `„${name}“: möglich ${a.moeglich}, stimmt ${a.stimmt}`;
+      if (!x.rechnung) {
+        if (!a.text.includes(`Nicht zu beantworten: Es ${x.fehlt.length === 1 ? "fehlt" : "fehlen"} ${reiheLabor(x.fehlt.map((s) => s.label))}.`)) return `„${name}“ nennt nicht, was fehlt`;
+        continue;
+      }
+      if (Number(a.gesamt) !== x.rechnung.gesamt) return `„${name}“: zusammen ${a.gesamt} statt ${x.rechnung.gesamt}`;
+      if (x.auswertung.gruppe.length > 0) {
+        const gruppen = x.rechnung.zeilen.map((z) => `${z.gruppe.join(" · ")}=${z.wert}`);
+        if (JSON.stringify(a.gruppen) !== JSON.stringify(gruppen)) return `„${name}“: ${JSON.stringify(a.gruppen)} statt ${JSON.stringify(gruppen)}`;
+      }
+      for (const zeile of alsLaborergebnis(x.rechnung, x.auswertung)) if (!a.text.includes(flach(zeile.replace(": ", " ")))) return `„${name}“ zeigt nicht: ${zeile}`;
+      if (!x.stimmt && !(a.text.includes("Das stimmt so nicht.") && a.text.includes(alsLaborzahl(x.richtig.gesamt, x.auswertung.einheit)))) return `„${name}“ nennt das richtige Ergebnis nicht`;
+      if (x.auswertung.hinweis && !a.text.includes(flach(x.auswertung.hinweis))) return `„${name}“ zeigt seinen Hinweis nicht`;
+    }
+    if (ist.stand !== soll.stand || !ist.standtext.includes(LABORSTAND[soll.stand].titel)) return `Stand „${ist.stand}“ statt „${soll.stand}“`;
+    const befunde = [...soll.befunde.filter((b) => b.stufe === "fehler"), ...soll.befunde.filter((b) => b.stufe === "hinweis")].map((b) => `${b.stufe}|${flach(b.text)}`);
+    if (JSON.stringify(ist.befunde) !== JSON.stringify(befunde)) return `Befunde ${kurz(JSON.stringify(ist.befunde), 160)} statt ${kurz(JSON.stringify(befunde), 160)}`;
+    return null;
+  };
+  const lade = (titel: string) => klicke(seite, new RegExp(`^${escapeRegex(titel)}$`), '[role="group"][aria-label="Szenario laden"]');
+  /** Setzt einen Haken um — mit einem echten Klick auf das Kästchen. */
+  const schalte = async (bereich: "Spalten" | "Fragen", attribut: "data-spalte" | "data-frage", key: string) => {
+    await seite.evaluate((b, a, k) => (document.querySelector(`section[aria-label="${b}"] [${a}="${k}"] input`) as HTMLElement | null)?.click(), bereich, attribut, key);
+    await warte(120);
+  };
+
+  pruefe("der Hinweis der Lektion steht über dem Labor", (await text(seite, "main")).includes(flach(c.hinweis)));
+  if (c.schritte.length > 1) pruefe(`${c.schritte.length} Schritte`, (await anzahl(seite, `${band} [role="tab"]`)) === c.schritte.length);
+  const anfang = lageVonLabor(labor, labor.szenarien[0]);
+  let befund = await zeigt(anfang);
+  pruefe("am Anfang steht der erste vorbereitete Stand — und er ist als geladen erkannt", befund === null && (await geladen()) === labor.szenarien[0].id, befund ?? `geladen: ${await geladen()}`);
+
+  // Jeden vorbereiteten Stand laden: Tabelle, Auswertung und Prüfung wie berechnet.
+  for (const v of labor.szenarien) {
+    await lade(v.titel);
+    befund = await zeigt(lageVonLabor(labor, v));
+    const e = rechneLabor(labor, lageVonLabor(labor, v));
+    pruefe(`Stand „${v.titel}“ (${e.tabelle.titel}): ${e.zahlen.bleiben} von ${e.zahlen.spalten} Spalten, Auswertung und Prüfung „${LABORSTAND[e.stand].titel}“ wie berechnet`, befund === null && (await geladen()) === v.id, befund ?? `geladen: ${await geladen()}`);
+  }
+
+  // Von Hand: vom ersten Stand aus Haken für Haken zu einem sparsamen derselben Tabelle — das Labor erkennt ihn an seiner Lage.
+  const ziel = labor.szenarien.find((v) => v.tabelle === labor.szenarien[0].tabelle && rechneLabor(labor, lageVonLabor(labor, v)).stand === "sparsam");
+  if (ziel) {
+    await lade(labor.szenarien[0].titel);
+    const von = anfang;
+    const nach = lageVonLabor(labor, ziel);
+    for (const k of [...nach.gestrichen.filter((x) => !von.gestrichen.includes(x)), ...von.gestrichen.filter((x) => !nach.gestrichen.includes(x))]) await schalte("Spalten", "data-spalte", k);
+    for (const k of [...nach.gefragt.filter((x) => !von.gefragt.includes(x)), ...von.gefragt.filter((x) => !nach.gefragt.includes(x))]) await schalte("Fragen", "data-frage", k);
+    befund = await zeigt(nach);
+    pruefe(`von Hand gestrichen ergibt dasselbe wie der geladene Stand „${ziel.titel}“ — und wird als dieser erkannt`, befund === null && (await geladen()) === ziel.id, befund ?? `geladen: ${await geladen()}`);
+    // Eine Spalte zu viel: die erste, die eine gestellte Frage braucht. Die Prüfung sagt es, und kein vorbereiteter Stand ist mehr geladen — außer, es gibt genau diesen.
+    const e = rechneLabor(labor, nach);
+    const noetig = e.bleibt.find((s) => e.gebraucht[s.key].length > 0);
+    if (noetig) {
+      await schalte("Spalten", "data-spalte", noetig.key);
+      const zuviel: Lage = { ...nach, gestrichen: [...nach.gestrichen, noetig.key] };
+      befund = await zeigt(zuviel);
+      pruefe(`„${noetig.label}“ auch gestrichen: Die Prüfung meldet „${LABORSTAND[rechneLabor(labor, zuviel).stand].titel}“`, befund === null && rechneLabor(labor, zuviel).stand === "unbeantwortet" && (await geladen()) === (erkenneLabor(labor, zuviel)?.id ?? ""), befund ?? "");
+    }
+    await klicke(seite, /^Zurücksetzen$/, 'section[aria-label="Ausgangslage"]');
+    befund = await zeigt(anfang);
+    pruefe("„Zurücksetzen“ stellt den ersten Stand wieder her", befund === null, befund ?? "");
+  }
+
+  // Eine weitere Frage stellen: Jetzt braucht sie Spalten — die Prüfung rechnet neu.
+  const t0 = labor.tabellen.find((t) => t.id === anfang.tabelle)!;
+  const weitere = t0.auswertungen.find((a) => !anfang.gefragt.includes(a.id));
+  if (weitere) {
+    await schalte("Fragen", "data-frage", weitere.id);
+    const mit: Lage = { ...anfang, gefragt: [...anfang.gefragt, weitere.id] };
+    befund = await zeigt(mit);
+    pruefe(`die Frage „${weitere.kurz}“ dazu: Auswertung und Prüfung wie berechnet`, befund === null, befund ?? "");
+    await schalte("Fragen", "data-frage", weitere.id);
+  }
+
+  // Die Lage jeder Tabelle bleibt beim Wechsel stehen.
+  if (labor.tabellen.length > 1) {
+    const erste = labor.tabellen[0];
+    const zweite = labor.tabellen[1];
+    await klicke(seite, new RegExp(`^${escapeRegex(erste.titel)}$`), '[aria-label="Tabelle wählen"]');
+    await schalte("Spalten", "data-spalte", erste.spalten[0].key);
+    const vorher = await seite.evaluate(() => [...document.querySelectorAll('section[aria-label="Spalten"] [data-spalte]')].map((x) => x.getAttribute("data-bleibt")).join(""));
+    await klicke(seite, new RegExp(`^${escapeRegex(zweite.titel)}$`), '[aria-label="Tabelle wählen"]');
+    const drueben = await anzahl(seite, 'section[aria-label="Spalten"] [data-spalte]');
+    await klicke(seite, new RegExp(`^${escapeRegex(erste.titel)}$`), '[aria-label="Tabelle wählen"]');
+    const nachher = await seite.evaluate(() => [...document.querySelectorAll('section[aria-label="Spalten"] [data-spalte]')].map((x) => x.getAttribute("data-bleibt")).join(""));
+    pruefe("beim Wechsel der Tabelle bleibt die Lage jeder Tabelle stehen", vorher === nachher && drueben === zweite.spalten.length, `${vorher} → ${nachher}`);
+    await schalte("Spalten", "data-spalte", erste.spalten[0].key);
+  }
+
+  const grenzen = await text(seite, 'section[aria-label="Grenzen"]');
+  pruefe("die Grenzen des Labors stehen daneben", c.grenzen.every((g) => grenzen.includes(flach(g))));
+
+  // Der Bericht zum Mitnehmen: die Datei, die die Engine für diese Lage schreibt — hier für einen Stand, der nicht aufgeht.
+  const schief = labor.szenarien.find((v) => rechneLabor(labor, lageVonLabor(labor, v)).stand === "unbeantwortet") ?? labor.szenarien[labor.szenarien.length - 1];
+  await lade(schief.titel);
+  await seite.evaluate(() => {
+    const w = window as unknown as { __dokument?: Blob };
+    const echt = URL.createObjectURL.bind(URL);
+    URL.createObjectURL = (b: Blob | MediaSource) => {
+      if (b instanceof Blob) w.__dokument = b;
+      return echt(b);
+    };
+  });
+  await klicke(seite, new RegExp(`^${escapeRegex(c.export.knopf)}$`), 'section[aria-label="Prüfung"]');
+  const datei = await seite.evaluate(async () => (await (window as unknown as { __dokument?: Blob }).__dokument?.text()) ?? "");
+  const tag = /Stand vom (\d{4}-\d{2}-\d{2})/.exec(datei)?.[1] ?? "";
+  const erwartet = alsLaborbericht({ titel: l.title, ergebnis: rechneLabor(labor, lageVonLabor(labor, schief)), hinweise: c.grenzen, datum: tag });
+  pruefe(`der heruntergeladene Bericht (${c.export.datei}) ist der, den die Engine für diese Lage schreibt`, tag !== "" && datei === erwartet, datei === "" ? "keine Datei" : `${datei.length} Zeichen statt ${erwartet.length}`);
+
+  // Letzter Schritt, ein Stand, der nicht aufgeht, Auflösung offen — das ist der Stand, der wiederkommen muss.
+  const schluss = c.schritte[c.schritte.length - 1];
+  if (c.schritte.length > 1) await klicke(seite, enthaelt(schluss.titel), band);
+  if (schluss.tabelle) pruefe("der Schritt wechselt zu seiner Tabelle", (await seite.evaluate(() => document.querySelector('[aria-label="Tabelle wählen"] [aria-pressed="true"]')?.textContent?.trim() ?? "")) === labor.tabellen.find((t) => t.id === schluss.tabelle)!.titel);
+  await lade(schief.titel);
+  await klicke(seite, /^Mit der Auflösung vergleichen$/);
+  pruefe("die Auflösung des letzten Schritts lässt sich öffnen", (await text(seite, "main")).includes(flach(schluss.aufloesung).slice(0, 60)));
+  return async () => {
+    const gewaehlt = await seite.evaluate((b) => document.querySelector(`${b} [aria-selected="true"]`)?.textContent ?? "", band);
+    if (c.schritte.length > 1 && !gewaehlt.includes(schluss.titel)) return `der Schritt „${schluss.titel}“ ist nicht mehr gewählt, sondern „${gewaehlt}“`;
+    const nachher = await zeigt(lageVonLabor(labor, schief));
+    if (nachher !== null) return `der Stand „${schief.titel}“ steht nicht mehr da: ${nachher}`;
+    return (await geladen()) === schief.id ? null : `der Stand „${schief.titel}“ wird nicht mehr als geladen erkannt`;
+  };
+}
+
 async function pruefeMappenlektion(seite: Page, l: Extract<Lektionsinhalt, { template: "workspace" }>) {
   const c = l.content;
   const bereiche = c.bereiche as Mappenbereich[];
@@ -920,6 +1103,7 @@ async function haupt(email: string, passwort: string): Promise<number> {
       else if (l.template === "matrix") nachNeuladen = await pruefeMatrixlektion(seite, l);
       else if (l.template === "workspace") nachNeuladen = await pruefeMappenlektion(seite, l);
       else if (l.template === "szenario") nachNeuladen = await pruefeSzenariolektion(seite, l);
+      else if (l.template === "datenlabor") nachNeuladen = await pruefeDatenlaborlektion(seite, l);
 
       // ——— Telefonbreite ———
       await seite.setViewport({ width: 390, height: 844 });

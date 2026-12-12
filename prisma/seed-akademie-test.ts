@@ -89,6 +89,7 @@ const KAPITEL = [
       { id: "test-ak-lek-r-1303", titel: "[TEST] 13.03 · Urheberrecht und KI-generierte Inhalte", art: "text", minuten: 10 },
       { id: "test-ak-lek-r-1503", titel: "[TEST] 15.03 · Vorbereitung auf den finalen Wissenstest", art: "text", minuten: 8 },
       { id: "test-ak-lek-r-1305", titel: "[TEST] 13.05 · Prompt Injection und KI-Sicherheitsrisiken", art: "text", minuten: 12 },
+      { id: "test-ak-lek-r-1301", titel: "[TEST] 13.01 · Datenschutz beim Einsatz künstlicher Intelligenz", art: "text", minuten: 10 },
       { id: "test-ak-lek-r-1002", titel: "[TEST] 10.02 · Geschäftsprozesse erkennen und analysieren", art: "text", minuten: 10 },
       { id: "test-ak-lek-r-1010", titel: "[TEST] 10.10 · Fehlerbehandlung, Sicherheit und Monitoring", art: "text", minuten: 12 },
     ],
@@ -140,6 +141,7 @@ const REFERENZEN: Record<string, string> = {
   "test-ak-lek-r-1303": "13.03",
   "test-ak-lek-r-1503": "15.03",
   "test-ak-lek-r-1305": "13.05",
+  "test-ak-lek-r-1301": "13.01",
   "test-ak-lek-r-1002": "10.02",
   "test-ak-lek-r-1010": "10.10",
 };

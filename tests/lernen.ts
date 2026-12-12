@@ -92,6 +92,7 @@ import {
 } from "../src/lib/akademie/lernen/vorlagenwerk";
 import { alsBericht, alsZahl, begrenze, berechne, leseFormel, leseWerte, leseZahl, pruefeRechner, rechenweg, startwerte, stufeVon, werteAus } from "../src/lib/akademie/lernen/rechner";
 import { SCHRIFTEN, alsDauer as mappenDauer, alsDokument, alsDruckseite, alsKontrast, alsText, alsUhrzeit, alsWert, bloecke, fundstellen, gefuellt, groessen, helligkeit, kennzahlenVon, kontrast, leereZeile, leseZustand, minuten, obergrenze, pruefe as pruefeStand, pruefeMappe, spannen, stelle, trifft, wortliste, type Bereich as Mappenbereich, type Groesse, type Regel as Mappenregel, type Zustand } from "../src/lib/akademie/lernen/mappe";
+import { alsBericht as alsLaborbericht, alsZahl as alsLaborzahl, erkenne, lageVon, leseLage, pruefeLabor, rechne as rechneLabor, reihe, type Labor } from "../src/lib/akademie/lernen/datenlabor";
 import { WEG_MAX, alleWege, alsProtokoll, leseWahlen, pruefeSzenario, spiele, type Fall } from "../src/lib/akademie/lernen/szenario";
 import { alsGewicht, alsListe, alsNote, anteile, begruendung as matrixBegruendung, beitraege, erfuellung, leseGewichte, notenVon, pruefeMatrix, punkte, rangfolge, satz, sensitivitaet, sichtbar, spitze, startgewichte, type Kandidat, type Kriterium } from "../src/lib/akademie/lernen/matrix";
 
@@ -3431,6 +3432,227 @@ test("Jede Szenario-Lektion: Jeder Ausgang ist erreichbar, jede Zugart kommt vor
     }
     assert.match(m.hinweis, /kein|nicht|niemand/i);
     for (const g of m.grenzen) assert.ok(l.alternative.includes(g), `${k}: Die Textfassung nennt die Grenze nicht: ${g}`);
+    assert.match(m.export.datei, /\.md$/);
+  }
+});
+
+// ——— Datenlabor ———
+
+const PROBELABOR: Labor = {
+  tabellen: [
+    {
+      id: "t",
+      titel: "Probe",
+      beschreibung: "Vier Zeilen, eine doppelt.",
+      ziel: "nirgendwohin",
+      zeile: { eins: "Zeile", viele: "Zeilen" },
+      spalten: [
+        { key: "wer", label: "Wer", art: "text", merkmal: "person" },
+        { key: "nr", label: "Nummer", art: "text" },
+        { key: "art", label: "Art", art: "text" },
+        { key: "gruppe", label: "Gruppe", art: "text" },
+        { key: "betrag", label: "Betrag", art: "zahl", einheit: "€" },
+        { key: "konto", label: "Konto", art: "text", merkmal: "vertraulich" },
+      ],
+      zeilen: [
+        ["Ada", "1", "plus", "A", 10, "K1"],
+        ["Ada", "2", "plus", "B", 5.5, "K1"],
+        ["Ada", "1", "plus", "A", 10, "K1"],
+        ["Bo", "3", "minus", "B", 2, "K2"],
+      ],
+      auswertungen: [
+        { id: "summe", kurz: "Summe je Gruppe", frage: "Wie viel je Gruppe?", gruppe: ["gruppe"], mass: "summe", feld: "betrag", einheit: "€", eindeutig: ["nr"], vorzeichen: { spalte: "art", negativ: ["minus"] } },
+        { id: "zahl", kurz: "Anzahl", frage: "Wie viele Zeilen?", gruppe: [], mass: "anzahl", eindeutig: ["nr"] },
+        { id: "wer", kurz: "Je Person", frage: "Wie viele je Person?", gruppe: ["wer"], mass: "anzahl" },
+      ],
+    },
+  ],
+  szenarien: [
+    { id: "alles", titel: "Alles", beschreibung: "Nichts gestrichen.", tabelle: "t", gestrichen: [], gefragt: ["summe"] },
+    { id: "knapp", titel: "Knapp", beschreibung: "Nur das Nötige.", tabelle: "t", gestrichen: ["wer", "konto"], gefragt: ["summe"] },
+  ],
+};
+
+test("Datenlabor: Gerechnet wird mit den Spalten, die da sind — ohne Schlüssel zählt die doppelte Zeile mit, ohne Vorzeichen wird addiert, ohne Gruppe geht die Frage nicht", () => {
+  const lage = (gestrichen: string[], gefragt = ["summe"]) => rechneLabor(PROBELABOR, { tabelle: "t", gestrichen, gefragt });
+  const summe = (e: ReturnType<typeof rechneLabor>) => e.antworten.find((x) => x.auswertung.id === "summe")!;
+  // Mit allem: die doppelte Zeile einmal, „minus“ abgezogen. A: 10; B: 5,5 − 2 = 3,5.
+  const voll = lage([]);
+  assert.deepEqual(summe(voll).rechnung, { zeilen: [{ gruppe: ["A"], wert: 10 }, { gruppe: ["B"], wert: 3.5 }], gesamt: 13.5, doppelt: 1 });
+  assert.ok(summe(voll).stimmt);
+  // Zwei Spalten braucht keine gestellte Frage: die Person und das Konto. Beide sind Befunde; der Stand ist „zuviel“.
+  assert.equal(voll.stand, "zuviel");
+  assert.deepEqual(voll.befunde.map((b) => [b.art, b.stufe, b.spalten[0]]), [["unnoetig", "fehler", "wer"], ["unnoetig", "fehler", "konto"]]);
+  assert.match(voll.befunde[0].text, /^Wer geht hinaus, wird aber für keine gestellte Frage gebraucht — und gehört zu einer Person\.$/);
+  assert.match(voll.befunde[1].text, /und ist vertraulich\.$/);
+  assert.deepEqual(voll.zahlen, { zeilen: 4, spalten: 6, bleiben: 6, heikel: 2, heikelBleibt: 2, unnoetig: 2 });
+  // Sparsam: genau die vier Spalten, die die Frage braucht.
+  const knapp = lage(["wer", "konto"]);
+  assert.deepEqual([knapp.stand, knapp.befunde.length, knapp.ausgang.spalten.map((s) => s.key)], ["sparsam", 0, ["nr", "art", "gruppe", "betrag"]]);
+  assert.deepEqual(knapp.ausgang.zeilen[1], ["2", "plus", "B", 5.5]);
+  assert.deepEqual(knapp.gebraucht, { wer: [], nr: ["summe"], art: ["summe"], gruppe: ["summe"], betrag: ["summe"], konto: [] });
+  // Ohne Schlüssel: A doppelt. Ohne Vorzeichen: B addiert. Beides ist beantwortbar, aber falsch — und das Richtige steht daneben.
+  const ohneNr = lage(["wer", "konto", "nr"]);
+  assert.deepEqual([summe(ohneNr).rechnung?.gesamt, summe(ohneNr).stimmt, summe(ohneNr).richtig.gesamt, ohneNr.stand], [23.5, false, 13.5, "unbeantwortet"]);
+  assert.deepEqual(ohneNr.befunde.map((b) => b.art), ["schluessel"]);
+  assert.match(ohneNr.befunde[0].text, /Ohne Nummer lassen sich doppelte Zeilen nicht erkennen/);
+  const ohneArt = lage(["wer", "konto", "art"]);
+  assert.deepEqual([summe(ohneArt).rechnung?.zeilen[1].wert, summe(ohneArt).rechnung?.gesamt, ohneArt.befunde.map((b) => b.art)], [7.5, 17.5, ["vorzeichen"]]);
+  // Ohne die Gruppe oder den Betrag gibt es keine Rechnung: Die Frage geht nicht, und der Befund nennt, was fehlt.
+  const ohneGruppe = lage(["wer", "konto", "gruppe", "betrag"]);
+  assert.deepEqual([summe(ohneGruppe).moeglich, summe(ohneGruppe).rechnung, summe(ohneGruppe).fehlt.map((s) => s.key)], [false, null, ["gruppe", "betrag"]]);
+  assert.match(ohneGruppe.befunde[0].text, /^„Summe je Gruppe“ lässt sich so nicht beantworten: Es fehlen Gruppe und Betrag\.$/);
+  // Nichts gestrichen wäre nichts verloren — aber alles gestrichen heißt: Es geht nichts hinaus, und die Frage bleibt offen.
+  const leer = lage(["wer", "nr", "art", "gruppe", "betrag", "konto"]);
+  assert.deepEqual([leer.ausgang.zeilen.length, leer.stand, leer.zahlen.bleiben], [0, "unbeantwortet", 0]);
+});
+
+test("Datenlabor: Die Frage bestimmt, was gebraucht wird — eine Angabe zu einer Person, die eine Frage braucht, ist ein Hinweis, kein Fehler; ohne Frage wird nichts gebraucht", () => {
+  // Wird nach Personen gefragt, braucht die Frage die Spalte: Das Labor beanstandet sie nicht, sagt aber, was es nicht entscheidet.
+  const wer = rechneLabor(PROBELABOR, { tabelle: "t", gestrichen: ["nr", "art", "gruppe", "betrag", "konto"], gefragt: ["wer"] });
+  assert.deepEqual([wer.stand, wer.befunde.map((b) => [b.art, b.stufe])], ["sparsam", [["person-gebraucht", "hinweis"]]]);
+  assert.match(wer.befunde[0].text, /^Wer gehört zu einer Person und geht hinaus, weil „Je Person“ danach fragt\. Ob diese Frage gestellt werden darf, entscheidet das Labor nicht\.$/);
+  assert.deepEqual(wer.antworten.find((x) => x.auswertung.id === "wer")!.rechnung?.zeilen, [{ gruppe: ["Ada"], wert: 3 }, { gruppe: ["Bo"], wert: 1 }]);
+  // Eine Zahl ohne Gruppe: drei verschiedene Nummern. Ohne Schlüssel wären es vier.
+  const zahl = rechneLabor(PROBELABOR, { tabelle: "t", gestrichen: ["wer", "art", "gruppe", "betrag", "konto"], gefragt: ["zahl"] });
+  assert.deepEqual([zahl.antworten[1].rechnung?.gesamt, zahl.stand], [3, "sparsam"]);
+  assert.equal(rechneLabor(PROBELABOR, { tabelle: "t", gestrichen: ["nr"], gefragt: ["zahl"] }).antworten[1].rechnung?.gesamt, 4);
+  // Ohne Frage: ein eigener Befund, und jede Spalte, die noch hinausgeht, ist unnötig.
+  const ohne = rechneLabor(PROBELABOR, { tabelle: "t", gestrichen: ["wer", "konto"], gefragt: [] });
+  assert.deepEqual([ohne.stand, ohne.befunde[0].art, ohne.zahlen.unnoetig], ["unbeantwortet", "nichts-gefragt", 4]);
+  // Eine harmlose Spalte, die niemand braucht, ist ein Hinweis — der Stand ist trotzdem nicht sparsam.
+  const harmlos = rechneLabor(PROBELABOR, { tabelle: "t", gestrichen: ["wer", "konto", "nr", "art", "betrag"], gefragt: ["wer"] });
+  assert.deepEqual(harmlos.befunde.map((b) => [b.art, b.stufe, b.spalten[0]]), [["fehlt", "fehler", "wer"], ["unnoetig", "hinweis", "gruppe"]]);
+});
+
+test("Datenlabor: Eine Lage wird nachsichtig gelesen und als vorbereiteter Stand erkannt; der Bericht nennt Fragen, Tabelle, Auswertung, Prüfung und Grenzen", () => {
+  // Unbekanntes fällt weg, die Reihenfolge ist die der Tabelle; eine unbekannte Tabelle führt zum ersten vorbereiteten Stand.
+  assert.deepEqual(leseLage(PROBELABOR, { tabelle: "t", gestrichen: ["konto", "gibtsnicht", "wer", 7], gefragt: ["zahl", "x", "summe"] }), { tabelle: "t", gestrichen: ["wer", "konto"], gefragt: ["summe", "zahl"] });
+  assert.deepEqual(leseLage(PROBELABOR, { tabelle: "weg" }), { tabelle: "t", gestrichen: [], gefragt: ["summe"] });
+  assert.deepEqual(leseLage(PROBELABOR, null), { tabelle: "t", gestrichen: [], gefragt: ["summe"] });
+  // Erkannt wird am Inhalt, nicht an der Reihenfolge.
+  assert.equal(erkenne(PROBELABOR, { tabelle: "t", gestrichen: ["konto", "wer"], gefragt: ["summe"] })?.id, "knapp");
+  assert.equal(erkenne(PROBELABOR, lageVon(PROBELABOR, PROBELABOR.szenarien[0]))?.id, "alles");
+  assert.equal(erkenne(PROBELABOR, { tabelle: "t", gestrichen: ["wer"], gefragt: ["summe"] }), null);
+  // Zahlen stehen deutsch da, mit echtem Minus.
+  assert.deepEqual([alsLaborzahl(3.5, "€"), alsLaborzahl(-20, "€"), alsLaborzahl(1234.567), reihe(["A"]), reihe(["A", "B"]), reihe(["A", "B", "C"])], ["3,5 €", "−20 €", "1.234,57", "A", "A und B", "A, B und C"]);
+  const bericht = alsLaborbericht({ titel: "Probe", ergebnis: rechneLabor(PROBELABOR, { tabelle: "t", gestrichen: ["wer", "konto", "nr"], gefragt: ["summe", "zahl"] }), hinweise: ["Grenze eins."], datum: "2026-12-12" });
+  for (const s of ["# Probe", "## Gestellte Fragen", "- Wie viel je Gruppe?", "4 Zeilen, 3 von 6 Spalten.", "| Art | Gruppe | Betrag |", "| plus | B | 5,5 € |", "Gestrichen: Wer, Nummer und Konto.", "### Summe je Gruppe", "- A: 20 €", "- Zusammen: 23,5 €", "Das stimmt so nicht. Mit allen nötigen Spalten: A: 10 €; B: 3,5 €; zusammen 13,5 €.", "### Anzahl", "Mit allen nötigen Spalten: 3.", "**Die Frage geht so nicht auf.**", "- Befund: „Summe je Gruppe“: Ohne Nummer", "- Grenze eins.", "es rechnet kein KI-Modell"]) assert.ok(bericht.includes(s), `Im Bericht fehlt: ${s}`);
+});
+
+test("Datenlabor: Ein Labor mit unbekannter Spalte, schiefer Zeile, Summe ohne Zahl, doppeltem Stand oder einer Tabelle ohne Stand wird abgelehnt", () => {
+  assert.deepEqual(pruefeLabor(PROBELABOR), []);
+  const t = PROBELABOR.tabellen[0];
+  const mit = (tabelle: Partial<typeof t>, szenarien = PROBELABOR.szenarien): Labor => ({ tabellen: [{ ...t, ...tabelle }], szenarien });
+  assert.match(pruefeLabor(mit({ zeilen: [...t.zeilen, ["Cy", "4", "plus", "A", 1]] })).join(" "), /Zeile 5 hat 5 Werte, die Tabelle hat 6 Spalten/);
+  assert.match(pruefeLabor(mit({ zeilen: [["Cy", "4", "plus", "A", "viel", "K"], t.zeilen[0]] })).join(" "), /„Betrag“ ist keine Zahl/);
+  assert.match(pruefeLabor(mit({ auswertungen: [{ ...t.auswertungen[0], gruppe: ["ort"] }] })).join(" "), /Die Gruppe nennt die Spalte „ort“, die es nicht gibt/);
+  assert.match(pruefeLabor(mit({ auswertungen: [{ ...t.auswertungen[0], feld: "gruppe" }] })).join(" "), /„gruppe“ ist keine Zahlenspalte/);
+  assert.match(pruefeLabor(mit({ auswertungen: [{ ...t.auswertungen[1], feld: "betrag" }] })).join(" "), /Eine Anzahl hat weder Zahlenspalte noch Vorzeichen/);
+  assert.match(pruefeLabor(mit({}, [PROBELABOR.szenarien[0], { ...PROBELABOR.szenarien[1], gestrichen: ["ort"] }])).join(" "), /streicht die Spalte „ort“, die es nicht gibt/);
+  assert.match(pruefeLabor(mit({}, [PROBELABOR.szenarien[0], { ...PROBELABOR.szenarien[0], id: "nochmal", titel: "Nochmal" }])).join(" "), /gleicht einem anderen/);
+  assert.match(pruefeLabor({ tabellen: [t, { ...t, id: "u", titel: "Zweite" }], szenarien: PROBELABOR.szenarien }).join(" "), /Für die Tabelle „Zweite“ gibt es keinen vorbereiteten Stand/);
+  // Das Schema lehnt dieselben Fehler ab — hier an der Lektion 13.01 mit einer Frage nach einer Spalte, die es nicht gibt.
+  const roh = datei("13.01") as { content: { tabellen: { auswertungen: { gruppe: string[] }[] }[] } };
+  roh.content.tabellen[0].auswertungen[0].gruppe = ["jahr"];
+  const p = leseLektion(roh);
+  assert.ok(!p.ok && p.fehler.some((f) => /„jahr“, die es nicht gibt/.test(f.text)));
+});
+
+test("Lektion 13.01: Für die Anzahl reicht der Monat, für den Vergleich kommt die Gruppe dazu — und ohne Belegnummer oder Typ stimmt die Summe nicht mehr", () => {
+  const l = lektion("13.01", "datenlabor");
+  const m = l.content;
+  const labor = m as Labor;
+  const stand = (id: string) => rechneLabor(labor, lageVon(labor, labor.szenarien.find((v) => v.id === id)!));
+  const antwort = (e: ReturnType<typeof rechneLabor>, id: string) => e.antworten.find((x) => x.auswertung.id === id)!;
+  // Die Fallkarte: Name, Telefon, Adresse, Produktgruppe und Monat — in dieser Reihenfolge; drei davon gehören zu einer Person.
+  const b = m.tabellen.find((t) => t.id === "bestellungen")!;
+  assert.deepEqual(b.spalten.map((s) => [s.label, s.merkmal ?? null]), [["Name", "person"], ["Telefon", "person"], ["Adresse", "person"], ["Produktgruppe", null], ["Monat", null]]);
+  const einstieg = l.sections.find((s) => s.type === "intro");
+  assert.ok(einstieg && "problem" in einstieg && einstieg.problem === "Eine Beispielbestellung enthält Name, Telefon, Adresse, Produktgruppe und Monat. Gesucht sind Verkäufe je Monat.");
+  // Der Anfang: alles geht hinaus — drei Befunde zu Personen, ein Hinweis zur Produktgruppe; die Antwort steht trotzdem schon da.
+  const alles = stand("alles");
+  assert.deepEqual([alles.stand, alles.befunde.map((x) => x.stufe), alles.zahlen.heikelBleibt], ["zuviel", ["fehler", "fehler", "fehler", "hinweis"], 3]);
+  // Die Musterlösung: eine Zeile je Verkauf mit Monat. Monatswerte 3, 2, 1 — dieselben wie mit allen Spalten.
+  const monat = stand("monat");
+  assert.deepEqual([monat.stand, monat.ausgang.spalten.map((s) => s.label), monat.ausgang.zeilen.map((z) => z[0])], ["sparsam", ["Monat"], ["März", "März", "März", "April", "April", "Mai"]]);
+  assert.deepEqual(antwort(monat, "monat").rechnung?.zeilen, [{ gruppe: ["März"], wert: 3 }, { gruppe: ["April"], wert: 2 }, { gruppe: ["Mai"], wert: 1 }]);
+  assert.deepEqual(antwort(alles, "monat").rechnung, antwort(monat, "monat").rechnung);
+  // Gegenprobe: ohne Monat keine Monatswerte.
+  const ohne = stand("ohne-monat");
+  assert.deepEqual([ohne.stand, antwort(ohne, "monat").moeglich, ohne.befunde[0].text], ["unbeantwortet", false, "„Verkäufe je Monat“ lässt sich so nicht beantworten: Es fehlt Monat."]);
+  // Für den Vergleich nach Produkt kommt die Gruppe dazu — die Kontaktdaten weiterhin nicht.
+  const produkt = stand("produkt");
+  assert.deepEqual([produkt.stand, produkt.ausgang.spalten.map((s) => s.label)], ["sparsam", ["Produktgruppe", "Monat"]]);
+  assert.deepEqual(antwort(produkt, "produkt").rechnung?.zeilen.map((z) => `${z.gruppe.join(" ")} ${z.wert}`), ["März Vorlagen 2", "März Kurse 1", "April Kurse 1", "April Vorlagen 1", "Mai Kurse 1"]);
+  // Die dritte Frage braucht den Namen: kein Fehler mehr, aber ein Hinweis — und die Frage trägt ihren eigenen.
+  const wer = rechneLabor(labor, { tabelle: "bestellungen", gestrichen: ["telefon", "adresse", "produktgruppe", "monat"], gefragt: ["mehrfach"] });
+  assert.deepEqual([wer.stand, wer.befunde.map((x) => x.art)], ["sparsam", ["person-gebraucht"]]);
+  assert.equal(antwort(wer, "mehrfach").rechnung?.zeilen[0].wert, 2);
+  assert.match(antwort(wer, "mehrfach").auswertung.hinweis ?? "", /nicht mehr „wie viele“, sondern „wer“/);
+  // Der Praxisfall R08: R11, R12, die zweite Kopie von R11, die Gutschrift R13 — ein Lieferant.
+  const belege = m.tabellen.find((t) => t.id === "belege")!;
+  assert.deepEqual(belege.zeilen.map((z) => `${z[1]} ${z[2]} ${z[3]} ${z[4]}`), ["R11 Rechnung Büro 120", "R12 Rechnung Software 80", "R11 Rechnung Büro 120", "R13 Gutschrift Software 20"]);
+  assert.equal(new Set(belege.zeilen.map((z) => z[0])).size, 1);
+  // Name, Anschrift und Bankverbindung entfernt: Büro 120 €, Software 60 €, zusammen 180 € — R11 zählt einmal.
+  const sparsam = stand("belege-sparsam");
+  assert.deepEqual([sparsam.stand, sparsam.gestrichen.map((s) => s.label)], ["sparsam", ["Name", "Anschrift", "Bankverbindung"]]);
+  assert.deepEqual(antwort(sparsam, "kosten").rechnung, { zeilen: [{ gruppe: ["Büro"], wert: 120 }, { gruppe: ["Software"], wert: 60 }], gesamt: 180, doppelt: 1 });
+  assert.deepEqual(stand("belege").befunde.map((x) => [x.spalten[0], x.stufe]), [["name", "fehler"], ["anschrift", "hinweis"], ["bank", "fehler"]]);
+  // Zu sparsam: ohne Belegnummer 240 + 60 = 300; ohne Typ 120 + 100 = 220. Beide Male nennt das Labor das Richtige.
+  const ohneNummer = stand("belege-ohne-nummer");
+  assert.deepEqual([antwort(ohneNummer, "kosten").rechnung?.zeilen.map((z) => z.wert), antwort(ohneNummer, "kosten").rechnung?.gesamt, antwort(ohneNummer, "kosten").richtig.gesamt, ohneNummer.stand], [[240, 60], 300, 180, "unbeantwortet"]);
+  const ohneTyp = rechneLabor(labor, { tabelle: "belege", gestrichen: ["typ", "name", "anschrift", "bank"], gefragt: ["kosten"] });
+  assert.deepEqual([antwort(ohneTyp, "kosten").rechnung?.zeilen.map((z) => z.wert), antwort(ohneTyp, "kosten").rechnung?.gesamt, ohneTyp.befunde.map((x) => x.art)], [[120, 100], 220, ["vorzeichen"]]);
+  assert.equal(antwort(rechneLabor(labor, { tabelle: "belege", gestrichen: ["name", "anschrift", "bank"], gefragt: ["anzahl"] }), "anzahl").rechnung?.gesamt, 3);
+  // Erfundene Daten: keine gültige Postleitzahl, keine wählbare Vorwahl, eine Bankverbindung aus Nullen.
+  const zellen = m.tabellen.flatMap((t) => t.zeilen.flat()).filter((z): z is string => typeof z === "string");
+  assert.ok(zellen.filter((z) => /\d{5}/.test(z)).every((z) => /\b0000\d\b/.test(z)));
+  assert.ok(zellen.filter((z) => /^0\d/.test(z)).every((z) => z.startsWith("0000 ")));
+  assert.ok(zellen.some((z) => z === "DE00 0000 0000 0000 0000 00"));
+  // Keine Rechtsberatung — und die Quelle der Mappe steht da, mit dem Vermerk, dass sie nicht abgerufen wurde.
+  assert.match(m.hinweis, /keine Rechtsberatung/);
+  assert.match(m.grenzen.join(" "), /sparsamer, nicht anonym[\s\S]*Keine Rechtsberatung/);
+  const quelle = l.sources.find((q) => q.url?.includes("eur-lex.europa.eu/eli/reg/2016/679"));
+  assert.ok(quelle && /nicht abgerufen/.test(quelle.note ?? "") && /Vor Veröffentlichung/.test(quelle.note ?? ""));
+  assert.deepEqual(l.review, { editorial: false, technical: false, legal: false });
+  // Die Auflösungen tragen die Sätze der Mappen und die gerechneten Zahlen.
+  const alle = m.schritte.map((s) => s.aufloesung).join(" ");
+  for (const s of ["Für die reine Anzahl reicht eine Zeile je Verkauf mit Monat.", "Für einen Vergleich nach Produkt kommt die Gruppe dazu.", "Die Kontaktdaten erfüllen diesen Zweck nicht.", "Nach Sichtprüfung zählt R11 einmal. Büro 120 €, Software 60 €, zusammen 180 €.", "Monatswerte 3, 2 und 1", "Büro steht mit 240 € da, zusammen 300 € statt 180 €", "Software 100 € statt 60 €, zusammen 220 €"]) assert.ok(alle.includes(s), `Die Auflösungen nennen „${s}“ nicht`);
+  const auftraege = m.schritte.map((s) => s.auftrag).join(" ");
+  assert.ok(auftraege.includes("Streiche vor der Auswertung alle nicht benötigten Spalten und bilde Monatswerte."));
+  assert.ok(auftraege.includes("Zeige am Musterbeleg, welche Angaben für die Auswertung gebraucht werden. Entferne Name, Anschrift und Bankdaten, bevor die Kopie in den Chat gelangt."));
+  // Die Schritte arbeiten erst an der Bestellliste, dann an den Belegen.
+  assert.deepEqual(m.schritte.map((s) => s.tabelle), ["bestellungen", "bestellungen", "belege", "belege"]);
+});
+
+test("Jede Datenlabor-Lektion: Der Anfang ist nicht sparsam, mindestens ein Stand ist es, jede Frage wird irgendwo gestellt, die Textfassung nennt die Grenzen", () => {
+  const dateien = readdirSync(path.join(ORDNER, "lektionen")).filter((f) => f.endsWith(".json")).map((f) => f.replace(/\.json$/, ""));
+  const labore = dateien.filter((k) => (datei(k) as { template?: string }).template === "datenlabor");
+  assert.ok(labore.length >= 1);
+  for (const k of labore) {
+    const l = lektion(k, "datenlabor");
+    const m = l.content;
+    const labor = m as Labor;
+    assert.deepEqual(pruefeLabor(labor), [], k);
+    const ergebnisse = labor.szenarien.map((v) => rechneLabor(labor, lageVon(labor, v)));
+    // Die Lektion beginnt mit etwas, das zu tun ist — und zeigt, wie es aussieht, wenn es getan ist und wenn es zu weit ging.
+    assert.notEqual(ergebnisse[0].stand, "sparsam", `${k}: Der Anfang ist schon sparsam`);
+    for (const s of ["sparsam", "zuviel", "unbeantwortet"] as const) assert.ok(ergebnisse.some((e) => e.stand === s), `${k}: Kein vorbereiteter Stand ist „${s}“`);
+    for (const t of labor.tabellen) {
+      const hier = ergebnisse.filter((e) => e.tabelle.id === t.id);
+      assert.ok(hier.some((e) => e.stand === "sparsam"), `${k}/${t.id}: Kein sparsamer Stand für diese Tabelle`);
+      // Jede Spalte mit Merkmal lässt sich streichen, ohne dass eine am Anfang gestellte Frage leidet — sonst wäre der Auftrag nicht lösbar.
+      assert.ok(t.spalten.some((s) => s.merkmal), `${k}/${t.id}: Keine Spalte mit Merkmal`);
+      // Jede Zeile ist erfunden und als Beispiel sichtbar: Die erste Zeile füllt jede Spalte.
+      assert.ok(t.zeilen[0].every((z) => z !== ""), `${k}/${t.id}`);
+    }
+    // Ein sparsamer Stand beantwortet jede gestellte Frage richtig.
+    for (const e of ergebnisse.filter((x) => x.stand === "sparsam")) assert.ok(e.antworten.filter((x) => x.gefragt).every((x) => x.stimmt), `${k}: Ein sparsamer Stand rechnet falsch`);
+    assert.match(m.hinweis, /kein|nicht/i);
+    for (const g of m.grenzen) assert.ok(l.alternative.includes(g), `${k}: Die Textfassung nennt die Grenze nicht: ${g}`);
+    const karte = l.sections.find((s) => s.type === "intro");
+    assert.ok(karte && "problem" in karte && l.alternative.includes(karte.problem), `${k}: Fallkarte in der Fassung ohne Interaktion`);
     assert.match(m.export.datei, /\.md$/);
   }
 });

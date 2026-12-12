@@ -155,8 +155,8 @@ nicht gelesen.
 | 0 | Befund, Referenzdesign | dieses Dokument |
 | 1 | Lektionsrahmen, Inhaltsschema, Verwaltung, Bühne, drei Referenzlektionen | gebaut und technisch geprüft; redaktionelle und rechtliche Abnahme offen — siehe [Abnahmebericht](abnahme-referenzlektionen.md) |
 | 2 | LLM Explorer (01.05), Prompt-Prüfstand (03.08), Vorlagenbibliothek (03.10); weitere Lektionen auf der Werkbank (03.06, 10.02, 10.10); Ton für Animationen | gebaut und technisch geprüft, alle sechs als Entwurf; redaktionelle und rechtliche Abnahme offen — siehe Abnahmebericht, Abschnitt 9 |
-| 3 | Weitere Animationen aus den Szenenvorlagen | alle 20 Animationen liegen vor: die Referenz 01.04 und 19 Entwürfe mit Arbeitsstimme. Dafür sind zwei Szenenarten dazugekommen (Matrix, Zeitachsen). Offen: redaktionelle und rechtliche Abnahme, Anhören der Stimme, Rendern der Videos |
-| 4 | Weitere Vorlagen: Rechner (14.01, 14.03, 07.08, 02.08 als Entwurf), Bewertungsmatrix (14.02 als Entwurf), Arbeitsmappe (alle acht Kennungen als Entwurf: 04.02, 04.07, 05.06, 06.06, 09.04, 12.05, 15.02, 15.04), Szenario (08.04, 13.03, 13.05, 15.03 als Entwurf), danach Vergleich, Datenlabor, Agent, Datenbank, Software, Sicherheit | vier von zehn Vorlagen gebaut; 10 Kennungen auf sechs Vorlagen offen |
+| 3 | Weitere Animationen aus den Szenenvorlagen | alle 20 Animationen liegen vor: die Referenz 01.04 und 19 Entwürfe mit Arbeitsstimme. Dafür sind zwei Szenenarten dazugekommen (Matrix, Zeitachsen). Alle 20 sind als Video gerendert und übergeben (nicht im Repository). Offen: redaktionelle und rechtliche Abnahme, Anhören der Stimme |
+| 4 | Weitere Vorlagen: Rechner (14.01, 14.03, 07.08, 02.08 als Entwurf), Bewertungsmatrix (14.02 als Entwurf), Arbeitsmappe (alle acht Kennungen als Entwurf: 04.02, 04.07, 05.06, 06.06, 09.04, 12.05, 15.02, 15.04), Szenario (08.04, 13.03, 13.05, 15.03 als Entwurf), Datenlabor (13.01 als Entwurf), danach Vergleich, Agent, Datenbank, Software | fünf weitere Vorlagen gebaut; 9 Kennungen offen: 07.03, 08.07, 09.06 (Datenlabor steht, Lektionsdatei fehlt), 11.05, 11.08, 11.09, 12.07, 12.11, 02.09 |
 | 5 | Barrierefreiheit im Ganzen, rechtliche Freigabe, Import in den Kurs | danach |
 
 Der Umfang je Welle wird erst nach der Abnahme der Referenzen verbindlich.
@@ -228,14 +228,14 @@ Verwaltung unter „Lektionsinhalte“.
 | 05.06 | Wissensmanagement und interne Dokumentation | I | workspace | **Entwurf** (Arbeitsmappe mit Gültigkeitsbild) |
 | 06.06 | Markenidentität und konsistente Inhalte | I | workspace | **Entwurf** (Arbeitsmappe mit Markenkarte, Kontrast, Wortliste und Druckfassung) |
 | 07.02 | Markt- und Wettbewerbsanalysen | A | motion | **Entwurf** (mit Arbeitsstimme; neue Szene „Matrix“) |
-| 07.03 | Zielgruppen und Kundenpsychologie | I | datenlabor | offen |
+| 07.03 | Zielgruppen und Kundenpsychologie | I | datenlabor | Vorlage steht, Lektionsdatei offen |
 | 07.08 | Marketingdaten analysieren und optimieren | I | rechner | **Entwurf** |
 | 08.01 | KI entlang der Customer Journey | A | motion | **Entwurf** (mit Arbeitsstimme) |
 | 08.04 | Verkaufsgespräche und Einwandbehandlung | I | szenario | **Entwurf** (Szenario mit drei Verläufen: Budget, Nutzen, Vertrauen) |
-| 08.07 | Ein intelligentes Vertriebssystem aufbauen | I | datenlabor | offen |
+| 08.07 | Ein intelligentes Vertriebssystem aufbauen | I | datenlabor | Vorlage steht, Lektionsdatei offen |
 | 09.03 | Bewerbungsprozesse und Interviewvorbereitung | A | motion | **Entwurf** (mit Arbeitsstimme); Fachprüfung nötig |
 | 09.04 | Onboarding und Mitarbeiterentwicklung | I | workspace | **Entwurf** (Arbeitsmappe mit Zeitplan und Zeitfenstern); Fachprüfung nötig |
-| 09.06 | Grenzen, Fairness und Risiken im KI-Recruiting | I | datenlabor | offen |
+| 09.06 | Grenzen, Fairness und Risiken im KI-Recruiting | I | datenlabor | Vorlage steht, Lektionsdatei offen |
 | 10.01 | Was Automatisierung wirklich bedeutet | A | motion | **Entwurf** (mit Arbeitsstimme) |
 | 10.02 | Geschäftsprozesse erkennen und analysieren | I | workflow-lab | **Entwurf** |
 | 10.03 | APIs, Webhooks und Schnittstellen verstehen | A | motion | **Entwurf** (mit Arbeitsstimme; neue Szene „Zeitachsen“) |
@@ -254,7 +254,7 @@ Verwaltung unter „Lektionsinhalte“.
 | 12.07 | Datenbanken, Backend und Schnittstellen | I | datenbank | offen |
 | 12.08 | Benutzerkonten, Authentifizierung und Sicherheit | A | motion | **Entwurf** (mit Arbeitsstimme) |
 | 12.11 | Testing, Debugging und Qualitätskontrolle | I | software | offen |
-| 13.01 | Datenschutz beim Einsatz künstlicher Intelligenz | I | sicherheit | offen |
+| 13.01 | Datenschutz beim Einsatz künstlicher Intelligenz | I | datenlabor | **Entwurf** (Datenlabor mit zwei Tabellen: Bestellliste, Musterbelege; im Katalog zuvor „sicherheit“); Rechtsprüfung nötig, keine Rechtsberatung |
 | 13.02 | DSGVO und der europäische AI Act | A | motion | **Entwurf** (mit Arbeitsstimme); Rechtsprüfung nötig — Rechtsstand nur aus Sekundärquellen belegt |
 | 13.03 | Urheberrecht und KI-generierte Inhalte | I | szenario | **Entwurf** (Szenario mit zwei Verläufen: Foto, Vertragsauszug); Rechtsprüfung nötig, keine Rechtsberatung |
 | 13.04 | Deepfakes, Manipulation und Desinformation | A | motion | **Entwurf** (mit Arbeitsstimme); Fachprüfung nötig |

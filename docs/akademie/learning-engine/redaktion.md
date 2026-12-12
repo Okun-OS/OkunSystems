@@ -3,7 +3,8 @@
 Wie eine programmierte Lektion entsteht, geprüft, veröffentlicht und wieder
 zurückgenommen wird. Nichts davon braucht eine Änderung am Code — solange
 die Lektion eine der vorhandenen Vorlagen nutzt (`motion`, `prompt-studio`,
-`workflow-lab`, `prompt-test`, `llm-explorer`, `vorlagen`, `rechner`).
+`workflow-lab`, `prompt-test`, `llm-explorer`, `vorlagen`, `rechner`,
+`matrix`, `workspace`, `szenario`, `datenlabor`).
 
 ## Der Weg in fünf Schritten
 
@@ -223,9 +224,10 @@ Aufrufs.
 
 ## Was Code braucht
 
-- eine neue Vorlage (zum Beispiel Datenlabor, Agent, Vergleich) — es
-  gibt zehn: Animation, Prompt Studio, Werkbank, Prüfstand, LLM Explorer,
+- eine neue Vorlage (zum Beispiel Agent, Vergleich, Datenbank) — es
+  gibt elf: Animation, Prompt Studio, Werkbank, Prüfstand, LLM Explorer,
   Vorlagenbibliothek, Rechner, Bewertungsmatrix, Arbeitsmappe, Szenario,
+  Datenlabor,
 - eine neue Szenenart in Animationen,
 - eine neue Schrittart oder Regelart.
 
