@@ -154,7 +154,7 @@ der Lektionen darf nur laden, was auf einer Liste steht (Test „Null KI im
 Betrieb“); und der Testserver lief ohne `ANTHROPIC_API_KEY` — die einzige
 Variable, aus der die Anwendung einen KI-Schlüssel liest.
 
-Das Protokoll des jüngsten Laufs — inzwischen über alle 52 Lektionen, ohne
+Das Protokoll des jüngsten Laufs — inzwischen über alle 53 Lektionen, ohne
 Verstoß: [laufzeitkosten-2026-12-12.md](laufzeitkosten-2026-12-12.md). Die
 Tabelle oben zeigt den Lauf der ersten Lieferung.
 
@@ -278,12 +278,13 @@ gemessen.
 | `workspace` | 04.02, 04.07, 05.06, 06.06, 07.03, 09.04, 11.05, 12.05, 15.02, 15.04 | nur eine Lektionsdatei |
 | `szenario` | 08.04, 11.09, 13.03, 13.05, 15.03 | nur eine Lektionsdatei |
 | `datenlabor` | 09.06, 13.01 | nur eine Lektionsdatei |
-| weitere Vorlagen | — | je Vorlage Engine, Oberfläche, Schema: Vergleich (02.09), Datenbank (12.07), Software (12.11) — zusammen 3 Kennungen |
+| `testlabor` | 12.11 | nur eine Lektionsdatei; eine neue Operation des Prüflings braucht Code |
+| weitere Vorlagen | — | je Vorlage Engine, Oberfläche, Schema: Vergleich (02.09), Datenbank (12.07) — zusammen 2 Kennungen |
 
 Die Zuordnung je Kennung und der Stand stehen im Katalog
 (`content/akademie/katalog.json`) und in der Verwaltung. Von 55 Kennungen
-liegen 52 als Datei vor — alle 20 Animationen und 32 der 35 interaktiven
-Lektionen. Für die übrigen 3 fehlt die Vorlage. 08.07 (im Katalog
+liegen 53 als Datei vor — alle 20 Animationen und 33 der 35 interaktiven
+Lektionen. Für die übrigen 2 fehlt die Vorlage. 08.07 (im Katalog
 „Datenlabor“) und 11.08 (im Katalog „Agent“) sind auf der Werkbank gebaut:
 Beide handeln von Abläufen — Ereignisse und ihr Schlüssel, Rollen und ihre
 Übergabe —, und die Werkbank konnte beides schon. 11.09 (im Katalog
@@ -1141,6 +1142,62 @@ Summe ihre Grenze, steht der Satz dazu an jedem Eintrag, der mitzählt — im
 Stand „Alles merken“ also an allen sieben. Das ist das Verhalten der Regel
 `summe` seit der ersten Mappe.
 
+### Das Testlabor und die Lektion 12.11
+
+Die zwölfte Vorlage (`testlabor`) ist für 12.11 gebaut — im Katalog stand
+dort „Software“ („Software Testing Lab“: isolierte Beispielanwendung mit
+reproduzierbaren Fehlern und vorbereiteten Korrekturen; Testfälle
+ausführen). Links eine Beispielanwendung mit einem einzigen Feld und die
+Prüfung dahinter als Code, in vorbereiteten Fassungen; darunter die Spur
+der Eingabe, Zeile für Zeile. Rechts die Testfälle, ihre Läufe nebeneinander
+(„vorher und nachher“) und eine Prüfung der Fälle in ganzen Sätzen.
+
+**Der Code ist echt, aber nicht frei.** Jede Fassung ist eine Folge von
+drei festen Bausteinen — bereinigen, einen Sonderfall abfangen, die Länge
+prüfen. Die Zeilen auf der Seite werden aus den Bausteinen erzeugt; es
+läuft, was dasteht. Dass beides übereinstimmt, prüft ein Test im
+Repository, der den erzeugten Code ausführt und mit der Engine vergleicht.
+In der Anwendung wird kein Text als Code ausgeführt, und Lernende können
+keinen eigenen Code schreiben. Das ist eine Einschränkung gegenüber einer
+echten Entwicklungsumgebung und steht so in den Grenzen der Lektion.
+
+**Bewertet werden die Testfälle.** Das Labor lässt die Fälle an jeder
+vorbereiteten Fassung laufen und sagt, welche sie von der richtigen
+unterscheiden. Das ist eine Rechnung mit festen Regeln, keine Note: Es gibt
+keinen Punktestand, nichts wird gespeichert außer dem Stand, und der
+Vermerk der Mappe „Bewertungsfunktionen nur nach Freigabe“ ist nicht
+berührt — eine Bewertung der Lernenden gibt es nicht.
+
+| Lektion | Praxisfall | Was die Schritte zeigen |
+|---|---|---|
+| **12.11** Testing, Debugging und Qualitätskontrolle | „Warum Leerzeichen den Test bestehen“ | Anfrage A17, im Ortsfeld drei Leerzeichen, Status „prüfbereit“ — und der einzige Test (Bonn) ist grün. *Reproduzieren:* Die Spur zeigt „Länge 3 > 0? Ja“; der Fall „drei Leerzeichen, erwartet: Ort fehlt“ schlägt an der Ausgangsfassung fehl. *Korrigieren:* Dieselben drei Fälle (leere Zeichenfolge, drei Leerzeichen, Bonn) an „Schnelle Korrektur“ und an „Erst bereinigen“ — nur die zweite besteht alle. Die schnelle fängt genau ein Leerzeichen ab; mit einem einzelnen Leerzeichen getestet, wäre sie grün. *Gegenprobe:* „Überkorrigiert“ verlangt fünf Zeichen; zwei Fälle zum Leerraum sind grün, und Bonn wird abgelehnt — erst der Fall Bonn bringt es an den Tag. *Absichern:* Mit den drei Fällen der Mappe fällt jede der drei falschen Fassungen auf. |
+
+**Was die Lektion hinzufügt, das die Mappe nicht vorgibt:** die Funktion
+`istPruefbereit`, die beiden danebengehenden Korrekturen („Schnelle
+Korrektur“, „Überkorrigiert“), den Fall mit einem einzelnen Leerzeichen,
+den vierten Fall „Bonn mit Leerzeichen am Rand“ und den Maßstab „welche
+falschen Fassungen unterscheiden die Fälle“. Die Mappe gibt den Satz der
+Fallkarte, den Auftrag und die vier Sätze der Lösung; sie stehen wörtlich
+in den Auflösungen, der Auftrag beginnt den ersten Schritt. Aus der
+Praxisergänzung stammen die Anfrage A17 mit zwölf Gästen (R05) und die
+Übertragungsaufgabe mit dem Divisionsfehler (R11). Die Teamprüfung und das
+Speichern aus R05 kommen nicht vor; das sagt die Lektion.
+
+**Quellen.** Die von der Mappe genannte Seite (MDN, Learn web development)
+ist als Vertiefung geführt. Was `trim` tut, ist an der Referenz von MDN
+nachgelesen, abgerufen am 12. Dezember 2026: Die Methode entfernt Leerraum
+an beiden Enden und gibt eine neue Zeichenfolge zurück; als Leerraum gelten
+Leerraumzeichen und Zeilenenden. Die Engine ruft für `trim` genau diese
+Methode auf.
+
+**Beim Prüfen gefunden und behoben:** Bei Telefonbreite rollt die Tabelle
+„Vorher und nachher“ seitlich; ihr Rahmen war mit der Tastatur nicht
+erreichbar (Befund der automatischen Prüfung). Er ist jetzt ein benannter,
+fokussierbarer Bereich wie die Tabellen im Datenlabor. In der Spur wurden
+zunächst alle Leerzeichen einer Codezeile als ␣ gezeigt, auch die zwischen
+den Wörtern des Codes; jetzt steht der Code, wie er ist, und der sichtbare
+Leerraum nur im Satz daneben.
+
 ### Nichts geht beim Verlassen verloren
 
 Beim Bau des Browser-Tests fiel auf: Wer innerhalb von gut einer Sekunde
@@ -1176,10 +1233,10 @@ da) und ein Testkonto.
 
 | Prüfung | Ergebnis |
 |---|---|
-| `npm run test:lernen` | 159 von 159 — neu: Ton und Assets; unbestätigte Ausführung und Dublette; Zeiten und Prozesskarte; KI-Schritt und Abhängigkeiten; Prüfstand; Sprachmodell; Vorlagenkarte; Formelleser und Rechner; Bewertungsmatrix (Punkte, Rangfolge, Probe, Begründung, Export); Arbeitsmappe (Feldarten, Regeln, Zeitplan, Zeitfenster und Frist, Gültigkeit am Stichwert, Farben und Kontrast, Wortsuche, Druckfassung, Belege aus einem anderen Bereich nach Einträgen und Quellen, Größen und Kennzahlen, Dokument, Ablehnen fehlerhafter Vorlagen); Szenario (Weg nachspielen, Ausgänge, Protokoll, Ablehnen fehlerhafter Fälle; für jede Szenario-Lektion: jeder Ausgang erreichbar, jede Zugart und jedes Vermerkfeld kommt vor); Datenlabor (rechnen mit den Spalten, die da sind; Schlüssel und Vorzeichen; was eine Frage braucht; Lage lesen und erkennen; Bericht; Ablehnen fehlerhafter Labore; für jede Labor-Lektion: Anfang nicht sparsam, alle drei Stände vertreten, sparsame Stände rechnen richtig; Vorauswahl: Bedingungen, Quote je Gruppe, zu Unrecht drin und draußen, die vier Stände, Bericht, Ablehnen fehlerhafter Vorauswahlen); für jede Werkbank-Lektion: Start ungelöst, Auflösung trifft; für 01.05, 03.08, 03.10, 02.08, 07.08, 14.01, 14.02 und 14.03: Die Datei trägt, was ihre Auflösungstexte behaupten; für jede Animation: Zeitplan, Lesetempo, Denkpause, Textfassung, Musterlösung wörtlich gesprochen, Aufnahme passt Zeile für Zeile zum Sprechertext; eigene Tests für die Matrix in 07.02, die Zeitachsen in 10.03 und Rechtsstand und Quellen in 13.02; für jede der acht Mappen-Lektionen: Die Szenarien ergeben, was die Auflösungstexte behaupten; für jede Mappen-Lektion: Anfang ist ein Szenario, eines geht auf, eines nicht |
+| `npm run test:lernen` | 164 von 164 — neu: Ton und Assets; unbestätigte Ausführung und Dublette; Zeiten und Prozesskarte; KI-Schritt und Abhängigkeiten; Prüfstand; Sprachmodell; Vorlagenkarte; Formelleser und Rechner; Bewertungsmatrix (Punkte, Rangfolge, Probe, Begründung, Export); Arbeitsmappe (Feldarten, Regeln, Zeitplan, Zeitfenster und Frist, Gültigkeit am Stichwert, Farben und Kontrast, Wortsuche, Druckfassung, Belege aus einem anderen Bereich nach Einträgen und Quellen, Größen und Kennzahlen, Dokument, Ablehnen fehlerhafter Vorlagen); Szenario (Weg nachspielen, Ausgänge, Protokoll, Ablehnen fehlerhafter Fälle; für jede Szenario-Lektion: jeder Ausgang erreichbar, jede Zugart und jedes Vermerkfeld kommt vor); Datenlabor (rechnen mit den Spalten, die da sind; Schlüssel und Vorzeichen; was eine Frage braucht; Lage lesen und erkennen; Bericht; Ablehnen fehlerhafter Labore; für jede Labor-Lektion: Anfang nicht sparsam, alle drei Stände vertreten, sparsame Stände rechnen richtig; Vorauswahl: Bedingungen, Quote je Gruppe, zu Unrecht drin und draußen, die vier Stände, Bericht, Ablehnen fehlerhafter Vorauswahlen); für jede Werkbank-Lektion: Start ungelöst, Auflösung trifft; für 01.05, 03.08, 03.10, 02.08, 07.08, 14.01, 14.02 und 14.03: Die Datei trägt, was ihre Auflösungstexte behaupten; für jede Animation: Zeitplan, Lesetempo, Denkpause, Textfassung, Musterlösung wörtlich gesprochen, Aufnahme passt Zeile für Zeile zum Sprechertext; eigene Tests für die Matrix in 07.02, die Zeitachsen in 10.03 und Rechtsstand und Quellen in 13.02; für jede der acht Mappen-Lektionen: Die Szenarien ergeben, was die Auflösungstexte behaupten; für jede Mappen-Lektion: Anfang ist ein Szenario, eines geht auf, eines nicht |
 | `npm run test:unit` | 279 von 279 |
 | Typprüfung, Lint der geänderten Dateien, `next build` | ohne Befund |
-| `npm run test:lernen-browser` über alle 52 Lektionen | 771 von 771 |
+| `npm run test:lernen-browser` über alle 53 Lektionen | 797 von 797 |
 | Browser, 03.06 · 10.02 · 10.10 (Desktop, Selbstkontrolle an, Telefonbreite) | 50 von 50 (Stand vor dem Rechner) |
 | Browser, 01.05 · 03.08 · 03.10 (Desktop, Selbstkontrolle an, Telefonbreite) | 41 von 41 (Stand vor dem Rechner) |
 | Browser, die drei Referenzlektionen | 66 von 66 (Stand vor dem Rechner) |
@@ -1196,10 +1253,11 @@ da) und ein Testkonto.
 | Barrierefreiheit (axe) und Telefonbreite der Werkbank-Lektionen 08.07 und 11.08, jede Stufe nach dem Lauf der Testfälle und die Listenansicht | ohne Befund; Bildschirmfotos von 08.07 (Stufe drei) und 11.08 (Stufe zwei) angesehen |
 | Barrierefreiheit (axe), Tastatur samt Fokus nach jeder Entscheidung und Telefonbreite der Szenario-Lektion 11.09, acht Zustände | ohne Befund; Bildschirmfoto des ersten Verlaufs am Ende angesehen |
 | Barrierefreiheit (axe), Tastatur und Telefonbreite der Mappe 11.05 mit Tafel, neun Zustände | ohne Befund; Bildschirmfotos der Stände „Aufgeräumt“ und „Alles merken“ angesehen |
+| Barrierefreiheit (axe), Tastatur samt Fokus nach Anlegen und Entfernen eines Falls und Telefonbreite des Testlabors 12.11, 13 Zustände | ohne Befund (nach der Korrektur der Ergebnistabelle); Bildschirmfotos des Stands „Vorher und nachher“ und der Telefonbreite angesehen |
 | Die 20 gerenderten Videos: schwarze Schlüsselbilder, Tonspur und Pegel, Untertitel, Vorschaubild | ohne Befund; Einzelbilder aus 03.03 und 13.02 angesehen |
 | Druckfassung von 06.06 im Browser geöffnet und als PDF gedruckt | lädt nichts nach (eine Anfrage: die Datei selbst), drei Seiten A4, in den Farben und Schriften der Marke |
 | Bilder aller 20 Animationen, je Szene eines: Text im Bild, nichts breiter als sein Kasten, kein Kasten am Untertitel, keine Kästen ineinander | ohne Befund bis auf eine gewollte Stelle (01.04: die Jahreszahlen 2017 und 2018 stehen versetzt übereinander); die Bögen der zwölf neuen Animationen sind angesehen |
-| Laufzeitkosten über alle 52 Lektionen | kein Verstoß: kein fremder Host, kein KI-Dienst, kein Schlüssel, alle Bühnen ohne Netz bedienbar |
+| Laufzeitkosten über alle 53 Lektionen | kein Verstoß: kein fremder Host, kein KI-Dienst, kein Schlüssel, alle Bühnen ohne Netz bedienbar |
 
 Zwei Adressen sind dazugekommen, beide auf dem eigenen Server: die
 Auslieferung der Sprecheraufnahme (`/api/akademie/lektionsasset`) und das
@@ -1209,7 +1267,7 @@ Die Zeilen eins bis vier und die letzten drei stammen aus dem Durchlauf
 auf dem Stand, der übergeben wird (12. Dezember 2026). Die Zeilen mit dem
 Vermerk „Stand vor dem Rechner“ liefen zuletzt vor dem Einbau der
 Rechner-Vorlage und sind seither nicht wiederholt; was sie prüfen, deckt
-der Test im Repository (Zeile vier) für alle 52 Lektionen großenteils ab.
+der Test im Repository (Zeile vier) für alle 53 Lektionen großenteils ab.
 Die Prüfung der vier Rechner-Lektionen stammt vom Stand vor der Matrix.
 Alle Abnahmen außer Zeile eins bis vier und dem Laufzeitkosten-Test liefen
 mit dem Testwerkzeug der Entwicklungsumgebung und liegen nicht im

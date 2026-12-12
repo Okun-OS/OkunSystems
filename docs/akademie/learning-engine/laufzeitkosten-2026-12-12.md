@@ -1,6 +1,6 @@
 # Laufzeitkosten-Test
 
-Stand: 2026-12-12T09:06:20.320Z · Server: http://localhost:3123 · 52 Lektion(en) · 29 gesperrte KI-Dienste
+Stand: 2026-12-12T09:35:15.243Z · Server: http://localhost:3123 · 53 Lektion(en) · 29 gesperrte KI-Dienste
 
 **Ergebnis: kein Verstoß.** Kein Aufruf eines KI-Dienstes, kein Schlüssel im Browser, die Bühnen laufen ohne Netz.
 
@@ -41,11 +41,12 @@ Stand: 2026-12-12T09:06:20.320Z · Server: http://localhost:3123 · 52 Lektion(e
 | [TEST] 11.05 · Memory und Kontextmanagement | 70 | keine | 7 | 7 | keine |
 | [TEST] 11.06 · MCP und die Vernetzung von KI-Systemen | 72 | keine | 3 | 3 | keine |
 | [TEST] 11.08 · Digitale Mitarbeiter und Multi-Agenten-Systeme | 72 | keine | 7 | 7 | keine |
-| [TEST] 11.09 · Kontrolle, Sicherheit und menschliche Freigaben | 68 | keine | 4 | 4 | keine |
+| [TEST] 11.09 · Kontrolle, Sicherheit und menschliche Freigaben | 70 | keine | 4 | 4 | keine |
 | [TEST] 12.02 · Die Grundlagen moderner Softwarearchitektur | 72 | keine | 3 | 3 | keine |
 | [TEST] 12.03 · No-Code, Low-Code und AI Coding | 72 | keine | 3 | 3 | keine |
 | [TEST] 12.05 · Von der Idee zum professionellen Softwarekonzept | 70 | keine | 7 | 7 | keine |
 | [TEST] 12.08 · Benutzerkonten, Authentifizierung und Sicherheit | 72 | keine | 3 | 3 | keine |
+| [TEST] 12.11 · Testing, Debugging und Qualitätskontrolle | 68 | keine | 8 | 7 | keine |
 | [TEST] 13.01 · Datenschutz beim Einsatz künstlicher Intelligenz | 70 | keine | 8 | 8 | keine |
 | [TEST] 13.02 · DSGVO und der europäische AI Act | 61 | keine | 3 | 3 | keine |
 | [TEST] 13.03 · Urheberrecht und KI-generierte Inhalte | 59 | keine | 4 | 4 | keine |
@@ -423,7 +424,7 @@ Ohne Netz versucht (und gescheitert, ohne die Bühne zu stören):
 
 ### [TEST] 11.09 · Kontrolle, Sicherheit und menschliche Freigaben
 
-- 44 × Seitenwechsel (Vorabladen)
+- 46 × Seitenwechsel (Vorabladen)
 - 19 × ausgelieferter Code und Schrift
 - 2 × Anmeldung
 - 1 × Seite oder Datei
@@ -468,6 +469,17 @@ Ohne Netz versucht (und gescheitert, ohne die Bühne zu stören):
 - 2 × Seite oder Datei
 - 2 × Anmeldung
 - 1 × Academy-Schnittstelle /api/akademie/lektionsasset
+- 1 × Serveraktion (Speichern, Fortschritt)
+
+### [TEST] 12.11 · Testing, Debugging und Qualitätskontrolle
+
+- 44 × Seitenwechsel (Vorabladen)
+- 19 × ausgelieferter Code und Schrift
+- 2 × Anmeldung
+- 1 × Seite oder Datei
+- 1 × Serveraktion (Speichern, Fortschritt)
+
+Ohne Netz versucht (und gescheitert, ohne die Bühne zu stören):
 - 1 × Serveraktion (Speichern, Fortschritt)
 
 ### [TEST] 13.01 · Datenschutz beim Einsatz künstlicher Intelligenz

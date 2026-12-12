@@ -92,6 +92,7 @@ import {
 } from "../src/lib/akademie/lernen/vorlagenwerk";
 import { alsBericht, alsZahl, begrenze, berechne, leseFormel, leseWerte, leseZahl, pruefeRechner, rechenweg, startwerte, stufeVon, werteAus } from "../src/lib/akademie/lernen/rechner";
 import { SCHRIFTEN, alsDauer as mappenDauer, alsDokument, alsDruckseite, alsKontrast, alsText, alsUhrzeit, alsWert, belegbild, belegeFuer, bloecke, fundstellen, gefuellt, groessen, helligkeit, kennzahlenVon, kontrast, leereZeile, leseZustand, minuten, obergrenze, pruefe as pruefeStand, pruefeMappe, pruefeTafel, spannen, stelle, tafelbild, trifft, wortliste, type Bereich as Mappenbereich, type Groesse, type Regel as Mappenregel, type Tafelbild, type Zustand } from "../src/lib/akademie/lernen/mappe";
+import { EINGABE_MAX, alsCode, alsEingabe, alsProtokoll as alsLaborprotokoll, bewerte as bewerteFaelle, erkenne as erkenneTeststand, fuehreAus as fuehreTestsAus, lageVon as testlageVon, laufe, leseLage as leseTestlage, matrix as testmatrix, nenne, pruefeTestlabor, sichtbar as sichtbarerLeerraum, sollfassung, type Fall as Laborfall, type Fassung as Testfassung, type Labor as Testlaborbeschreibung } from "../src/lib/akademie/lernen/testlabor";
 import { alsAuswahlbericht, alsBericht as alsLaborbericht, alsZahl as alsLaborzahl, erkenne, lageVon, leseLage, pruefeLabor, rechne as rechneLabor, reihe, trifft as trifftLabor, waehle, type Labor } from "../src/lib/akademie/lernen/datenlabor";
 import { WEG_MAX, alleWege, alsProtokoll, leseWahlen, pruefeSzenario, spiele, type Fall } from "../src/lib/akademie/lernen/szenario";
 import { alsGewicht, alsListe, alsNote, anteile, begruendung as matrixBegruendung, beitraege, erfuellung, leseGewichte, notenVon, pruefeMatrix, punkte, rangfolge, satz, sensitivitaet, sichtbar, spitze, startgewichte, type Kandidat, type Kriterium } from "../src/lib/akademie/lernen/matrix";
@@ -4231,6 +4232,225 @@ test("Jede Datenlabor-Lektion: Der Anfang ist etwas, das zu tun ist; unter den S
     for (const g of m.grenzen) assert.ok(l.alternative.includes(g), `${k}: Die Textfassung nennt die Grenze nicht: ${g}`);
     const karte = l.sections.find((s) => s.type === "intro");
     assert.ok(karte && "problem" in karte && l.alternative.includes(karte.problem), `${k}: Fallkarte in der Fassung ohne Interaktion`);
+    assert.match(m.export.datei, /\.md$/);
+  }
+});
+
+// ════════════════════════════════════════════════════════════════════
+console.log("\nTestlabor");
+
+/** Ein kleines Labor für die Tests der Engine: der Fehler, eine halbe Korrektur, die richtige und eine zu strenge. */
+const PROBETESTLABOR: Testlaborbeschreibung = {
+  pruefling: { funktion: "hatWert", parameter: "text", ja: "angegeben", nein: "fehlt", anforderung: "Angegeben ist, was nach dem Entfernen von Leerraum am Rand mindestens ein Zeichen hat." },
+  fassungen: [
+    { id: "roh", titel: "Roh", beschreibung: "Prüft nur die Länge.", rolle: "fehler", schritte: [{ op: "laenge", vergleich: "groesser", wert: 0 }], luecke: "Es fehlt ein Fall aus Leerzeichen." },
+    { id: "halb", titel: "Halb", beschreibung: "Fängt ein Leerzeichen ab.", rolle: "falsch", schritte: [{ op: "ungleich", wert: " " }, { op: "laenge", vergleich: "groesser", wert: 0 }], luecke: "Es fehlt ein Fall mit mehreren Leerzeichen." },
+    { id: "gut", titel: "Gut", beschreibung: "Bereinigt und prüft.", rolle: "soll", schritte: [{ op: "trim" }, { op: "laenge", vergleich: "groesser", wert: 0 }] },
+    { id: "hart", titel: "Hart", beschreibung: "Bereinigt und verlangt drei Zeichen.", rolle: "falsch", schritte: [{ op: "trim" }, { op: "laenge", vergleich: "mindestens", wert: 3 }], luecke: "Es fehlt ein kurzer, gültiger Wert." },
+  ],
+  szenarien: [
+    { id: "a", titel: "A", beschreibung: "Ein Fall.", fassung: "roh", eingabe: "  ", faelle: [{ eingabe: "ab", erwartet: true }], gelaufen: ["roh"] },
+    { id: "b", titel: "B", beschreibung: "Drei Fälle.", fassung: "gut", eingabe: "", faelle: [{ eingabe: "", erwartet: false }, { eingabe: "  ", erwartet: false }, { eingabe: "ab", erwartet: true }], gelaufen: ["roh", "gut"] },
+  ],
+  faelleMax: 4,
+};
+
+test("Testlabor: Der Code wird aus den Operationen erzeugt — und was dasteht, läuft genau so wie die Engine", () => {
+  const p = PROBETESTLABOR.pruefling;
+  const [roh, halb, gut, hart] = PROBETESTLABOR.fassungen;
+  assert.deepEqual(pruefeTestlabor(PROBETESTLABOR), []);
+  assert.deepEqual(alsCode(p, roh), ["function hatWert(text) {", "  return text.length > 0;", "}"]);
+  assert.deepEqual(alsCode(p, halb), ["function hatWert(text) {", '  if (text === " ") return false;', "  return text.length > 0;", "}"]);
+  assert.deepEqual(alsCode(p, gut), ["function hatWert(text) {", "  const bereinigt = text.trim();", "  return bereinigt.length > 0;", "}"]);
+  assert.deepEqual(alsCode(p, hart), ["function hatWert(text) {", "  const bereinigt = text.trim();", "  return bereinigt.length >= 3;", "}"]);
+  // Nur hier im Test wird der erzeugte Code wirklich ausgeführt: Für jede Fassung und viele Eingaben kommt dasselbe heraus wie in der Engine.
+  const eingaben = ["", " ", "  ", "   ", "\t", "\n", " \t ", "a", "ab", "abc", " a", "a ", "  ab  ", "a b", "Bonn", "  Bonn  ", "ä", "    ", "x".repeat(EINGABE_MAX)];
+  for (const f of PROBETESTLABOR.fassungen) {
+    const echt = new Function(`${alsCode(p, f).join("\n")}\nreturn ${p.funktion};`)() as (text: string) => boolean;
+    for (const e of eingaben) assert.equal(laufe(p, f, e).ergebnis, echt(e), `${f.id}: ${JSON.stringify(e)}`);
+  }
+  // Sichtbarer Leerraum, Länge und Namen für Eingaben.
+  assert.deepEqual([sichtbarerLeerraum("   "), sichtbarerLeerraum(" a\tb\n"), sichtbarerLeerraum("")], ["␣␣␣", "␣a⇥b↵", ""]);
+  assert.deepEqual([alsEingabe("   "), alsEingabe(""), alsEingabe("a")], ["„␣␣␣“ (3 Zeichen)", "„“ (0 Zeichen)", "„a“ (1 Zeichen)"]);
+  assert.deepEqual([nenne(""), nenne(" "), nenne("   "), nenne("Bonn"), nenne(" a ")], ["leere Zeichenfolge", "ein Leerzeichen", "drei Leerzeichen", "„Bonn“", "„␣a␣“"]);
+  // Die Spur: drei Leerzeichen sind drei Zeichen; nach trim bleibt nichts.
+  assert.deepEqual(laufe(p, roh, "   ").spur.map((z) => z.text), ["Eingabe „␣␣␣“ (3 Zeichen).", "Länge 3 > 0? Ja: Ergebnis „angegeben“."]);
+  assert.deepEqual(laufe(p, gut, "   ").spur.map((z) => z.text), ["Eingabe „␣␣␣“ (3 Zeichen).", "Leerraum am Rand entfernt: aus 3 Zeichen wird nichts — „“ (0 Zeichen).", "Länge 0 > 0? Nein: Ergebnis „fehlt“."]);
+  assert.deepEqual(laufe(p, gut, " ab ").spur.map((z) => z.text)[1], "Leerraum am Rand entfernt: aus 4 Zeichen werden 2 — „ab“ (2 Zeichen).");
+  assert.deepEqual(laufe(p, gut, "ab").spur.map((z) => z.text)[1], "Kein Leerraum am Rand: es bleibt „ab“ (2 Zeichen).");
+  // Der Sonderfall greift genau bei einem Leerzeichen — und beendet den Lauf dort.
+  assert.deepEqual(laufe(p, halb, " "), { ergebnis: false, spur: [{ code: 'hatWert(" ")', text: "Eingabe „␣“ (1 Zeichen)." }, { code: 'if (text === " ") return false;', text: "Der Wert ist genau „␣“ (1 Zeichen): Ergebnis „fehlt“." }] });
+  assert.equal(laufe(p, halb, "  ").spur[1].text, "Der Wert ist nicht genau „␣“ (1 Zeichen) — weiter.");
+  assert.equal(laufe(p, halb, "  ").ergebnis, true);
+  // Jede Spurzeile nach der ersten ist eine Zeile des Codes.
+  for (const f of PROBETESTLABOR.fassungen) for (const z of laufe(p, f, " ab ").spur.slice(1)) assert.ok(alsCode(p, f).some((c) => c.trim() === z.code), `${f.id}: ${z.code}`);
+});
+
+test("Testlabor: Läufe nebeneinander, und die Bewertung der Fälle — reproduziert, Lücke, Widerspruch, abgesichert", () => {
+  const p = PROBETESTLABOR.pruefling;
+  const [roh, , gut] = PROBETESTLABOR.fassungen;
+  assert.equal(sollfassung(PROBETESTLABOR).id, "gut");
+  const drei = PROBETESTLABOR.szenarien[1].faelle;
+  // Vorher und nachher: An der rohen Fassung schlägt der Fall aus Leerzeichen fehl, an der guten besteht alles.
+  assert.deepEqual(fuehreTestsAus(p, roh, drei).map((e) => [e.ist, e.bestanden]), [[false, true], [true, false], [true, true]]);
+  assert.deepEqual(fuehreTestsAus(p, gut, drei).map((e) => e.bestanden), [true, true, true]);
+  assert.deepEqual(testmatrix(PROBETESTLABOR, PROBETESTLABOR.szenarien[1]).map((l) => [l.fassung.id, l.bestanden, l.offen]), [["roh", 2, 0], ["gut", 3, 0]]);
+  // Ein Fall ohne Erwartung besteht nicht und scheitert nicht.
+  assert.deepEqual(fuehreTestsAus(p, roh, [{ eingabe: "x", erwartet: null }]), [{ fall: 0, ist: true, bestanden: null }]);
+  // Nur der Normalfall: Der Fehler und die halbe Korrektur bleiben unentdeckt; die zu strenge Fassung fällt auf.
+  const einer = bewerteFaelle(PROBETESTLABOR, PROBETESTLABOR.szenarien[0].faelle);
+  assert.deepEqual([einer.stand, einer.fang.map((x) => [x.fassung.id, x.faengt])], ["luecke", [["roh", false], ["halb", false], ["hart", true]]]);
+  assert.deepEqual(einer.befunde.map((b) => [b.id, b.stufe]), [["fang:roh", "fehler"], ["fang:halb", "fehler"], ["fang:hart", "gut"]]);
+  assert.equal(einer.befunde[0].text, "Alle Fälle bestehen an „Roh“ — also auch mit dem Fehler. Sie finden ihn nicht. Es fehlt ein Fall aus Leerzeichen.");
+  assert.equal(einer.befunde[1].text, "Alle Fälle bestehen auch an „Halb“. Sie unterscheiden diese Fassung nicht von der richtigen. Es fehlt ein Fall mit mehreren Leerzeichen.");
+  assert.equal(einer.befunde[2].text, "„Hart“ fällt auf: Der Fall „ab“ schlägt dort fehl.");
+  // Drei Fälle: jede falsche Fassung fällt auf.
+  const alle = bewerteFaelle(PROBETESTLABOR, drei);
+  assert.deepEqual([alle.stand, alle.fang.map((x) => x.faelle), alle.befunde.every((b) => b.stufe === "gut")], ["abgesichert", [[1], [1], [2]], true]);
+  assert.equal(alle.befunde[0].text, "Der Fehler ist reproduziert: An „Roh“ schlägt der Fall zwei Leerzeichen fehl.");
+  // Ein einzelnes Leerzeichen reproduziert den Fehler — unterscheidet aber die halbe Korrektur nicht.
+  const eins = bewerteFaelle(PROBETESTLABOR, [{ eingabe: " ", erwartet: false }, { eingabe: "ab", erwartet: true }]);
+  assert.deepEqual([eins.stand, eins.fang.map((x) => x.faengt)], ["luecke", [true, false, true]]);
+  // Eine Erwartung gegen die Anforderung: Der Fall zählt nicht — und wird als Widerspruch gemeldet.
+  const falsch = bewerteFaelle(PROBETESTLABOR, [{ eingabe: "  ", erwartet: true }, { eingabe: "ab", erwartet: true }]);
+  assert.deepEqual([falsch.stand, falsch.widerspruch, falsch.fang.map((x) => x.faengt)], ["widerspruch", [0], [false, false, true]]);
+  assert.equal(falsch.befunde[0].text, "Fall 1 (zwei Leerzeichen): Du erwartest „angegeben“ — nach der Anforderung ist es „fehlt“. Ein Test mit falscher Erwartung schlägt an der richtigen Fassung fehl.");
+  // Ohne Erwartung und doppelt: Hinweise. Ganz ohne gültigen Fall ist der Stand „leer“ — und nichts wird als Lücke gemeldet.
+  const offen = bewerteFaelle(PROBETESTLABOR, [{ eingabe: "ab", erwartet: null }, { eingabe: "ab", erwartet: null }]);
+  assert.deepEqual([offen.stand, offen.offen, offen.doppelt, offen.befunde.map((b) => b.id)], ["leer", [0, 1], [1], ["offen", "doppelt:1"]]);
+  assert.deepEqual([bewerteFaelle(PROBETESTLABOR, []).stand, bewerteFaelle(PROBETESTLABOR, []).befunde], ["leer", []]);
+  // Die Lage: Ein gespeicherter Stand wird gelesen; Unsinn fällt auf den ersten vorbereiteten Stand zurück.
+  assert.deepEqual(leseTestlage(PROBETESTLABOR, null), testlageVon(PROBETESTLABOR.szenarien[0]));
+  assert.deepEqual(leseTestlage(PROBETESTLABOR, { fassung: "gibtsnicht", faelle: [] }), testlageVon(PROBETESTLABOR.szenarien[0]));
+  const gelesen = leseTestlage(PROBETESTLABOR, { fassung: "gut", eingabe: "x".repeat(99), faelle: [{ eingabe: "a", erwartet: "ja" }, { eingabe: 7, erwartet: false }, "quatsch", { eingabe: "b", erwartet: true }, { eingabe: "c", erwartet: true }, { eingabe: "d", erwartet: true }], gelaufen: ["gut", "weg", "gut", "roh"] });
+  assert.deepEqual(gelesen, { fassung: "gut", eingabe: "x".repeat(EINGABE_MAX), faelle: [{ eingabe: "a", erwartet: null }, { eingabe: "", erwartet: false }, { eingabe: "b", erwartet: true }, { eingabe: "c", erwartet: true }], gelaufen: ["gut", "roh"] });
+  // Ohne Fälle kann nichts gelaufen sein.
+  assert.deepEqual(leseTestlage(PROBETESTLABOR, { fassung: "gut", faelle: [], gelaufen: ["gut"] }).gelaufen, []);
+  assert.equal(erkenneTeststand(PROBETESTLABOR, testlageVon(PROBETESTLABOR.szenarien[1]))?.id, "b");
+  assert.equal(erkenneTeststand(PROBETESTLABOR, { ...testlageVon(PROBETESTLABOR.szenarien[1]), eingabe: "x" }), null);
+  // Das Protokoll: Anforderung, Fälle mit sichtbarem Leerraum, beide Läufe, Bewertung und der Code der gewählten Fassung.
+  const protokoll = alsLaborprotokoll({ titel: "Probe", labor: PROBETESTLABOR, lage: PROBETESTLABOR.szenarien[1], hinweise: ["Nur eine Übung."], datum: "2026-12-12" });
+  assert.match(protokoll, /^# Probe\n\nStand vom 2026-12-12\n\n## Anforderung\n\nAngegeben ist/);
+  assert.match(protokoll, /\| Nr\. \| Eingabe \| Länge \| Erwartet \| Roh \| Gut \|\n\| --- \| --- \| ---: \| --- \| --- \| --- \|\n\| 1 \| „“ \| 0 \| fehlt \| bestanden \| bestanden \|\n\| 2 \| „␣␣“ \| 2 \| fehlt \| fehlgeschlagen: angegeben \| bestanden \|\n\| 3 \| „ab“ \| 2 \| angegeben \| bestanden \| bestanden \|/);
+  assert.match(protokoll, /- Roh: 2 von 3 bestanden\.\n- Gut: 3 von 3 bestanden\.\n\n## Was die Fälle leisten\n\nDie Fälle sichern die Korrektur ab\./);
+  assert.match(protokoll, /## Gewählte Fassung: Gut\n\nBereinigt und prüft\.\n\n```js\nfunction hatWert\(text\) \{\n  const bereinigt = text\.trim\(\);\n  return bereinigt\.length > 0;\n\}\n```\n\n## Hinweise\n\n- Nur eine Übung\.\n$/);
+  assert.match(alsLaborprotokoll({ titel: "Probe", labor: PROBETESTLABOR, lage: { ...PROBETESTLABOR.szenarien[1], gelaufen: [] }, hinweise: [], datum: "2026-12-12" }), /Die Fälle sind in diesem Stand an keiner Fassung gelaufen\./);
+});
+
+test("Testlabor: Abgelehnt wird, was kein Labor ist — keine oder zwei richtige Fassungen, eine Fassung ohne Prüfung, eine „falsche“, die sich richtig verhält", () => {
+  const mit = (aendere: (f: Testfassung[]) => Testfassung[], rest: Partial<Testlaborbeschreibung> = {}): string => pruefeTestlabor({ ...PROBETESTLABOR, fassungen: aendere(PROBETESTLABOR.fassungen), ...rest }).join(" ");
+  assert.match(mit((f) => f.filter((x) => x.rolle !== "soll")), /Genau eine Fassung entspricht der Anforderung/);
+  assert.match(mit((f) => f.map((x) => (x.id === "hart" ? { ...x, rolle: "soll" as const } : x))), /Genau eine Fassung entspricht der Anforderung/);
+  assert.match(mit((f) => f.filter((x) => x.rolle !== "fehler")), /Es fehlt die Fassung mit dem Fehler/);
+  assert.match(mit((f) => [...f, { ...f[0], id: "roh" }]), /Die Fassung „roh“ gibt es zweimal/);
+  assert.match(mit((f) => f.map((x) => (x.id === "gut" ? { ...x, schritte: [{ op: "trim" as const }] } : x))), /„Gut“: Die letzte Operation ist die Längenprüfung/);
+  assert.match(mit((f) => f.map((x) => (x.id === "roh" ? { ...x, schritte: [x.schritte[0], { op: "trim" as const }, x.schritte[0]] } : x))), /„Roh“: Nach der Längenprüfung läuft nichts mehr/);
+  assert.match(mit((f) => f.map((x) => (x.id === "gut" ? { ...x, schritte: [{ op: "trim" as const }, { op: "trim" as const }, x.schritte[1]] } : x))), /„Gut“: trim steht höchstens einmal da/);
+  // Eine „falsche“ Fassung, die dasselbe tut wie die richtige, ist keine.
+  assert.match(mit((f) => f.map((x) => (x.id === "hart" ? { ...x, schritte: [{ op: "trim" as const }, { op: "laenge" as const, vergleich: "mindestens" as const, wert: 1 }] } : x))), /„Hart“ verhält sich wie die richtige Fassung/);
+  assert.match(pruefeTestlabor({ ...PROBETESTLABOR, pruefling: { ...PROBETESTLABOR.pruefling, parameter: "bereinigt" } }).join(" "), /darf nicht „bereinigt“ heißen/);
+  assert.match(pruefeTestlabor({ ...PROBETESTLABOR, pruefling: { ...PROBETESTLABOR.pruefling, funktion: "hat wert" } }).join(" "), /Namen, wie sie im Code stehen können/);
+  // Vorbereitete Stände: unbekannte Fassung, Lauf ohne Fälle, zu viele Fälle, derselbe Stand zweimal.
+  const stand = PROBETESTLABOR.szenarien[1];
+  const staende = (s: Testlaborbeschreibung["szenarien"]) => pruefeTestlabor({ ...PROBETESTLABOR, szenarien: s }).join(" ");
+  assert.match(staende([{ ...stand, fassung: "weg" }]), /Stand „B“: Die Fassung „weg“ gibt es nicht/);
+  assert.match(staende([{ ...stand, gelaufen: ["roh", "weg"] }]), /Gelaufen an „weg“ — diese Fassung gibt es nicht/);
+  assert.match(staende([{ ...stand, gelaufen: ["roh", "roh"] }]), /steht zweimal unter „gelaufen“/);
+  assert.match(staende([{ ...stand, faelle: [], gelaufen: ["roh"] }]), /Ohne Fälle kann nichts gelaufen sein/);
+  const fuenf: Laborfall[] = ["a", "b", "c", "d", "e"].map((e) => ({ eingabe: e, erwartet: true }));
+  assert.match(staende([{ ...stand, faelle: fuenf }]), /mehr Fälle, als das Labor fasst/);
+  assert.match(staende([stand, { ...stand, id: "c", titel: "C" }]), /Die Stände „B“ und „C“ sind derselbe/);
+});
+
+test("Lektion 12.11: Drei Leerzeichen sind drei Zeichen — die Fälle der Mappe reproduzieren den Fehler, bestehen nach trim und halten Bonn fest", () => {
+  const l = lektion("12.11", "testlabor");
+  const m = l.content;
+  const labor = m as Testlaborbeschreibung;
+  const p = labor.pruefling;
+  const f = (id: string) => labor.fassungen.find((x) => x.id === id)!;
+  const stand = (id: string) => labor.szenarien.find((x) => x.id === id)!;
+  // Die Fallkarte der Mappe steht im Einstieg; der Anfang zeigt genau sie: drei Leerzeichen im Feld, Status „prüfbereit“, ein grüner Test.
+  const einstieg = l.sections.find((s) => s.type === "intro");
+  assert.ok(einstieg && "problem" in einstieg && einstieg.problem === "„Das Ortsfeld enthält drei Leerzeichen. Die Oberfläche zeigt trotzdem prüfbereit.“");
+  const anfang = labor.szenarien[0];
+  assert.deepEqual([anfang.id, anfang.fassung, anfang.eingabe, anfang.faelle, anfang.gelaufen], ["gruen", "ausgang", "   ", [{ eingabe: "Bonn", erwartet: true }], ["ausgang"]]);
+  assert.equal(laufe(p, f("ausgang"), anfang.eingabe).ergebnis, true);
+  assert.deepEqual(testmatrix(labor, anfang).map((x) => [x.fassung.id, x.bestanden]), [["ausgang", 1]]);
+  assert.equal(bewerteFaelle(labor, anfang.faelle).stand, "luecke");
+  // Die Musterlösung, Satz für Satz: Die Länge vor der Bereinigung beträgt drei. Nach trim bleibt nichts übrig.
+  assert.deepEqual(laufe(p, f("ausgang"), "   ").spur.map((z) => z.text), ["Eingabe „␣␣␣“ (3 Zeichen).", "Länge 3 > 0? Ja: Ergebnis „prüfbereit“."]);
+  assert.deepEqual(laufe(p, f("trim"), "   ").spur.map((z) => z.text).slice(1), ["Leerraum am Rand entfernt: aus 3 Zeichen wird nichts — „“ (0 Zeichen).", "Länge 0 > 0? Nein: Ergebnis „Ort fehlt“."]);
+  // Erst die bereinigte Eingabe prüfen: In der richtigen Fassung steht trim vor der Prüfung. Bonn muss weiterhin akzeptiert werden.
+  assert.deepEqual(alsCode(p, f("trim")), ["function istPruefbereit(ort) {", "  const bereinigt = ort.trim();", "  return bereinigt.length > 0;", "}"]);
+  assert.equal(sollfassung(labor).id, "trim");
+  assert.deepEqual(labor.fassungen.map((x) => [x.id, x.rolle, laufe(p, x, "Bonn").ergebnis]), [["ausgang", "fehler", true], ["sonderfall", "falsch", true], ["trim", "soll", true], ["streng", "falsch", false]]);
+  // Die drei Fälle der Mappe — leere Zeichenfolge, drei Leerzeichen, Bonn — vor und nach der Korrektur.
+  const drei = stand("abgesichert").faelle;
+  assert.deepEqual(drei, [{ eingabe: "", erwartet: false }, { eingabe: "   ", erwartet: false }, { eingabe: "Bonn", erwartet: true }]);
+  assert.deepEqual(testmatrix(labor, stand("abgesichert")).map((x) => [x.fassung.id, x.ergebnisse.map((e) => e.bestanden)]), [["ausgang", [true, false, true]], ["trim", [true, true, true]]]);
+  const bewertung = bewerteFaelle(labor, drei);
+  assert.deepEqual([bewertung.stand, bewertung.fang.map((x) => [x.fassung.id, x.faelle])], ["abgesichert", [["ausgang", [1]], ["sonderfall", [1]], ["streng", [2]]]]);
+  // Die Tabelle der Textfassung ist die, die die Engine rechnet.
+  for (const fall of drei) {
+    const zeile = `| ${nenne(fall.eingabe).replace(/[„“]/g, "")} | ${fall.erwartet ? p.ja : p.nein} | ${labor.fassungen.map((x) => (laufe(p, x, fall.eingabe).ergebnis === fall.erwartet ? "bestanden" : "fehlgeschlagen")).join(" | ")} |`;
+    assert.ok(l.alternative.includes(zeile), zeile);
+  }
+  assert.ok(l.alternative.includes(`| Eingabe | Erwartet | ${labor.fassungen.map((x) => x.titel).join(" | ")} |`));
+  // Die schnelle Korrektur: mit einem einzelnen Leerzeichen getestet, ist alles grün — die drei aus der Fallkarte gehen weiter durch.
+  const schnell = stand("schnell");
+  assert.deepEqual(testmatrix(labor, schnell).map((x) => [x.fassung.id, x.bestanden]), [["ausgang", 2], ["sonderfall", 3]]);
+  assert.deepEqual([schnell.eingabe, laufe(p, f("sonderfall"), schnell.eingabe).ergebnis, laufe(p, f("sonderfall"), " ").ergebnis], ["   ", true, false]);
+  const lueckeSchnell = bewerteFaelle(labor, schnell.faelle);
+  assert.deepEqual([lueckeSchnell.stand, lueckeSchnell.fang.map((x) => x.faengt)], ["luecke", [true, false, true]]);
+  assert.match(lueckeSchnell.befunde.find((b) => b.id === "fang:sonderfall")!.text, /in der Fallkarte stehen drei/);
+  // Überkorrigiert: zwei grüne Tests, und im Feld steht Bonn — abgelehnt. Erst der Fall Bonn bringt es an den Tag.
+  const ueber = stand("ueber");
+  assert.deepEqual(testmatrix(labor, ueber).map((x) => [x.fassung.id, x.bestanden, ueber.faelle.length]), [["ausgang", 1, 2], ["streng", 2, 2]]);
+  assert.deepEqual([ueber.eingabe, laufe(p, f("streng"), ueber.eingabe).ergebnis], ["Bonn", false]);
+  assert.deepEqual(bewerteFaelle(labor, ueber.faelle).fang.map((x) => x.faengt), [true, true, false]);
+  assert.deepEqual(fuehreTestsAus(p, f("streng"), [...ueber.faelle, { eingabe: "Bonn", erwartet: true }]).map((e) => e.bestanden), [true, true, false]);
+  assert.equal(bewerteFaelle(labor, [...ueber.faelle, { eingabe: "Bonn", erwartet: true }]).stand, "abgesichert");
+  // Der vierte Fall aus der Auflösung: Bonn mit Leerzeichen am Rand besteht an der richtigen Fassung und unterscheidet keine weitere.
+  assert.deepEqual(labor.fassungen.map((x) => laufe(p, x, "  Bonn  ").ergebnis), [true, true, true, false]);
+  // Jede vorbereitete Lage ist gültig, jede Erwartung passt zur Anforderung, und „Fehler reproduziert“ unterscheidet sich von „Vorher und nachher“ nur durch die Korrektur.
+  for (const v of labor.szenarien) assert.deepEqual(bewerteFaelle(labor, v.faelle).widerspruch, [], v.id);
+  assert.deepEqual([stand("reproduziert").faelle, stand("reproduziert").gelaufen, stand("reproduziert").fassung], [drei, ["ausgang"], "ausgang"]);
+  // Die Sätze der Mappe stehen in den Auflösungen; ihr Auftrag beginnt den ersten Schritt.
+  const alle = m.schritte.map((s) => s.aufloesung).join(" ");
+  for (const s of ["Die Länge vor der Bereinigung beträgt drei.", "Nach trim bleibt nichts übrig.", "Erst die bereinigte Eingabe prüfen.", "Bonn muss weiterhin akzeptiert werden."]) assert.ok(alle.includes(s), s);
+  assert.ok(m.schritte[0].auftrag.startsWith("Reproduziere den Fehler und prüfe leere Zeichenfolge, drei Leerzeichen und Bonn vor und nach der Korrektur."));
+  // Was das Labor nicht ist: kein echtes Projekt, kein eigener Code, vier vorbereitete Fassungen, kein Modell.
+  assert.match(m.hinweis, /kein echtes Projekt[\s\S]*keine Auswertung durch ein KI-Modell/);
+  assert.match(m.grenzen.join(" "), /eigenen Code kannst du hier nicht schreiben[\s\S]*Teamprüfung[\s\S]*Stichproben[\s\S]*erfunden/);
+});
+
+test("Jede Testlabor-Lektion: Der Anfang hat eine Lücke; unter den Ständen ist der abgesicherte; jede falsche Fassung bleibt in einem Stand unentdeckt; die Textfassung nennt Fallkarte und Grenzen", () => {
+  const dateien = readdirSync(path.join(ORDNER, "lektionen")).filter((f) => f.endsWith(".json")).map((f) => f.replace(/\.json$/, ""));
+  const labore = dateien.filter((k) => (datei(k) as { template?: string }).template === "testlabor");
+  assert.ok(labore.length >= 1);
+  for (const k of labore) {
+    const l = lektion(k, "testlabor");
+    const m = l.content;
+    const labor = m as Testlaborbeschreibung;
+    assert.deepEqual(pruefeTestlabor(labor), [], k);
+    const bewertungen = labor.szenarien.map((v) => bewerteFaelle(labor, v.faelle));
+    // Die Lektion beginnt mit etwas, das zu tun ist — und es gibt den Stand, an dem es getan ist.
+    assert.notEqual(bewertungen[0].stand, "abgesichert", `${k}: Der Anfang ist schon abgesichert`);
+    assert.ok(bewertungen.some((b) => b.stand === "abgesichert"), `${k}: Kein vorbereiteter Stand ist abgesichert`);
+    // Jede Fassung, die nicht der Anforderung entspricht, bleibt in mindestens einem Stand unentdeckt und fällt in einem auf — sonst lehrte sie nichts.
+    for (const f of labor.fassungen.filter((x) => x.rolle !== "soll")) {
+      assert.ok(bewertungen.some((b) => b.fang.find((x) => x.fassung.id === f.id)!.faengt), `${k}: „${f.titel}“ fällt in keinem Stand auf`);
+      assert.ok(bewertungen.some((b) => !b.fang.find((x) => x.fassung.id === f.id)!.faengt), `${k}: „${f.titel}“ bleibt in keinem Stand unentdeckt`);
+      assert.ok(f.luecke, `${k}: „${f.titel}“ ohne den Satz zur Lücke`);
+    }
+    // Jede Fassung ist in einem vorbereiteten Stand gewählt oder gelaufen; kein Stand führt eine Erwartung gegen die Anforderung.
+    for (const f of labor.fassungen) assert.ok(labor.szenarien.some((v) => v.fassung === f.id || v.gelaufen.includes(f.id)), `${k}: „${f.titel}“ kommt in keinem Stand vor`);
+    for (const [i, b] of bewertungen.entries()) assert.deepEqual(b.widerspruch, [], `${k}/${labor.szenarien[i].id}`);
+    assert.match(m.hinweis, /kein|nicht/i);
+    for (const g of m.grenzen) assert.ok(l.alternative.includes(g), `${k}: Die Textfassung nennt die Grenze nicht: ${g}`);
+    const karte = l.sections.find((s) => s.type === "intro");
+    assert.ok(karte && "problem" in karte && l.alternative.includes(karte.problem), `${k}: Fallkarte in der Fassung ohne Interaktion`);
+    assert.ok(l.alternative.includes(labor.pruefling.anforderung), `${k}: Die Textfassung nennt die Anforderung nicht`);
     assert.match(m.export.datei, /\.md$/);
   }
 });

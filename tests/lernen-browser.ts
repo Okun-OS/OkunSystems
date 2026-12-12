@@ -30,6 +30,7 @@ import { bilanz, redaktionsurteile, regressionen } from "../src/lib/akademie/ler
 import { alsDokument, alsDruckseite, alsKontrast, belegbild, bloecke, fundstellen, kennzahlenVon, kontrast, leseZustand, pruefe as pruefeStand, spannen, stelle, tafelbild, wortliste, type Bereich as Mappenbereich, type Groesse, type Regel as Mappenregel, type Wert as Mappenwert, type Zustand as Mappenzustand } from "../src/lib/akademie/lernen/mappe";
 import { AUSWAHLSTAND as LABORWAHLSTAND, STANDTEXT as LABORSTAND, alsAuswahlbericht as alsLaborwahlbericht, waehle as waehleLabor, alsBericht as alsLaborbericht, alsErgebnis as alsLaborergebnis, alsZahl as alsLaborzahl, alsZelle as alsLaborzelle, erkenne as erkenneLabor, lageVon as lageVonLabor, rechne as rechneLabor, reihe as reiheLabor, type Labor, type Lage } from "../src/lib/akademie/lernen/datenlabor";
 import { alleWege, alsProtokoll, spiele, type Fall } from "../src/lib/akademie/lernen/szenario";
+import { STANDTEXT as TESTSTAND, alsCode as alsTestcode, alsEingabe as alsTesteingabe, alsErgebnis as alsTestergebnis, alsProtokoll as alsTestprotokoll, bewerte as bewerteTestfaelle, lageVon as lageVonTest, laufe as laufeTest, matrix as testmatrix, type Labor as Testlaborbeschreibung, type Lage as Testlage } from "../src/lib/akademie/lernen/testlabor";
 import { alsListe, leseGewichte, notenVon, rangfolge, satz, sensitivitaet, sichtbar, startgewichte, type Gewichte, type Kandidat, type Noten } from "../src/lib/akademie/lernen/matrix";
 import { alsZahl, berechne, leseWerte, rechenweg, startwerte, stufeVon } from "../src/lib/akademie/lernen/rechner";
 import { leseLektion, type Lektionsinhalt } from "../src/lib/akademie/lernen/schema";
@@ -852,6 +853,203 @@ async function pruefeDatenlaborlektion(seite: Page, l: Extract<Lektionsinhalt, {
 }
 
 /**
+ * Testlabor: Jeder vorbereitete Stand zeigt die Anwendung, den Code der gewählten
+ * Fassung, die Spur der Eingabe, die Fälle, ihre Läufe und die Bewertung so, wie
+ * die Engine sie berechnet. Von Hand gebaut ergibt sich dasselbe; eine Änderung an
+ * einem Fall verwirft die Läufe; das Protokoll ist das der Engine, und nach dem
+ * Neuladen steht alles wieder da.
+ */
+async function pruefeTestlaborlektion(seite: Page, l: Extract<Lektionsinhalt, { template: "testlabor" }>) {
+  const c = l.content;
+  const labor = c as Testlaborbeschreibung;
+  const p = labor.pruefling;
+  const band = '[role="tablist"][aria-label="Schritte im Testlabor"]';
+  const geladen = () => seite.evaluate(() => document.querySelector("[data-geladen]")?.getAttribute("data-geladen") ?? "");
+  /** Steht auf der Seite, was die Engine für diese Lage berechnet? */
+  const zeigt = async (lage: Testlage): Promise<string | null> => {
+    const fassung = labor.fassungen.find((f) => f.id === lage.fassung)!;
+    const live = laufeTest(p, fassung, lage.eingabe);
+    const laeufe = testmatrix(labor, lage);
+    const b = bewerteTestfaelle(labor, lage.faelle);
+    const ist = await seite.evaluate(() => {
+      return {
+        eingabe: (document.getElementById("tl-eingabe") as HTMLInputElement | null)?.value ?? null,
+        status: document.querySelector("[data-status]")?.getAttribute("data-status") ?? "",
+        statustext: (document.querySelector("[data-status]") as HTMLElement | null)?.innerText.replace(/\s+/g, " ").trim() ?? "",
+        ankommt: (document.querySelector("[data-ankommt]") as HTMLElement | null)?.innerText.replace(/\s+/g, " ").trim() ?? "",
+        fassungen: [...document.querySelectorAll('section[aria-label="Fassung"] [data-fassung]')].map((x) => `${x.getAttribute("data-fassung")}:${x.getAttribute("data-gewaehlt")}:${(x.querySelector("input") as HTMLInputElement).checked ? 1 : 0}`),
+        code: document.querySelector("pre[data-code]")?.textContent ?? "",
+        codeVon: document.querySelector("pre[data-code]")?.getAttribute("data-code") ?? "",
+        spur: [...document.querySelectorAll("ol[data-spur] > li")].map((x) => [...x.children].map((k) => k.textContent ?? "").join(" · ")),
+        faelle: [...document.querySelectorAll('section[aria-label="Testfälle"] [data-fall]')].map((x) => `${(x.querySelector("input") as HTMLInputElement).value}|${(x.querySelector("select") as HTMLSelectElement).value}`),
+        laeufe: [...document.querySelectorAll("table[data-matrix] thead th[data-lauf]")].map((x) => x.getAttribute("data-lauf")),
+        zellen: [...document.querySelectorAll("table[data-matrix] td[data-zelle]")].map((x) => `${x.getAttribute("data-zelle")}=${x.getAttribute("data-bestanden")}`),
+        summen: [...document.querySelectorAll("table[data-matrix] td[data-summe]")].map((x) => x.getAttribute("data-summe")),
+        ohneLauf: document.querySelector('section[aria-label="Ergebnisse"] [data-laeufe="0"]') !== null,
+        stand: document.querySelector("[data-stand]")?.getAttribute("data-stand") ?? "",
+        standtext: (document.querySelector("[data-stand]") as HTMLElement | null)?.innerText.replace(/\s+/g, " ").trim() ?? "",
+        befunde: [...document.querySelectorAll('section[aria-label="Prüfung"] [data-befund]')].map((x) => `${x.getAttribute("data-stufe")}|${(x as HTMLElement).innerText.replace(/\s+/g, " ").trim()}`),
+      };
+    });
+    // Die Anwendung: das Feld, der Status nach der gewählten Fassung und was im Feld ankommt — mit sichtbarem Leerraum.
+    if (ist.eingabe !== lage.eingabe) return `im Feld steht ${JSON.stringify(ist.eingabe)} statt ${JSON.stringify(lage.eingabe)}`;
+    if (ist.status !== (live.ergebnis ? "ja" : "nein") || !ist.statustext.includes(alsTestergebnis(p, live.ergebnis))) return `Status „${ist.statustext}“ statt „${alsTestergebnis(p, live.ergebnis)}“`;
+    if (!ist.ankommt.includes(flach(alsTesteingabe(lage.eingabe)))) return `unter dem Feld steht nicht ${alsTesteingabe(lage.eingabe)}: ${ist.ankommt}`;
+    // Die Fassung: gewählt, und ihr Code ist der, den die Engine aus den Operationen erzeugt.
+    const fassungen = labor.fassungen.map((f) => `${f.id}:${f.id === fassung.id ? "1:1" : "0:0"}`);
+    if (JSON.stringify(ist.fassungen) !== JSON.stringify(fassungen)) return `Fassungen ${JSON.stringify(ist.fassungen)}`;
+    if (ist.codeVon !== fassung.id || ist.code !== alsTestcode(p, fassung).join("\n")) return `der Code ist nicht der der Fassung „${fassung.titel}“: ${kurz(ist.code, 100)}`;
+    const spur = live.spur.map((z) => `${z.code} · ${z.text}`);
+    if (JSON.stringify(ist.spur) !== JSON.stringify(spur)) return `Spur ${kurz(JSON.stringify(ist.spur), 160)} statt ${kurz(JSON.stringify(spur), 160)}`;
+    // Die Fälle und ihre Läufe nebeneinander.
+    const faelle = lage.faelle.map((f) => `${f.eingabe}|${f.erwartet === null ? "" : f.erwartet ? "ja" : "nein"}`);
+    if (JSON.stringify(ist.faelle) !== JSON.stringify(faelle)) return `Fälle ${JSON.stringify(ist.faelle)} statt ${JSON.stringify(faelle)}`;
+    if (JSON.stringify(ist.laeufe) !== JSON.stringify(laeufe.map((x) => x.fassung.id))) return `Läufe ${JSON.stringify(ist.laeufe)} statt ${JSON.stringify(lage.gelaufen)}`;
+    if (laeufe.length === 0 && !ist.ohneLauf) return "ohne Lauf steht nicht da, dass nichts gelaufen ist";
+    const zellen = lage.faelle.flatMap((_, i) => laeufe.map((x) => `${i}:${x.fassung.id}=${x.ergebnisse[i].bestanden === null ? "" : x.ergebnisse[i].bestanden ? 1 : 0}`));
+    if (JSON.stringify(ist.zellen) !== JSON.stringify(zellen)) return `Ergebnisse ${JSON.stringify(ist.zellen)} statt ${JSON.stringify(zellen)}`;
+    if (JSON.stringify(ist.summen) !== JSON.stringify(laeufe.map((x) => `${x.fassung.id}:${x.bestanden}`))) return `Summen ${JSON.stringify(ist.summen)}`;
+    // Die Bewertung der Fälle.
+    if (ist.stand !== b.stand || !ist.standtext.includes(TESTSTAND[b.stand])) return `Stand „${ist.stand}“ statt „${b.stand}“`;
+    const befunde = [...b.befunde.filter((x) => x.stufe === "fehler"), ...b.befunde.filter((x) => x.stufe === "hinweis"), ...b.befunde.filter((x) => x.stufe === "gut")].map((x) => `${x.stufe}|${flach(x.text)}`);
+    if (JSON.stringify(ist.befunde) !== JSON.stringify(befunde)) return `Befunde ${kurz(JSON.stringify(ist.befunde), 160)} statt ${kurz(JSON.stringify(befunde), 160)}`;
+    return null;
+  };
+  const lade = (titel: string) => klicke(seite, new RegExp(`^${escapeRegex(titel)}$`), '[role="group"][aria-label="Szenario laden"]');
+  /** Schreibt in ein Feld oder wählt in einer Auswahl — so, wie es eine Eingabe von Hand auslöst. */
+  const setze = async (id: string, wert: string) => {
+    await seite.evaluate(
+      (wo, v) => {
+        const el = document.getElementById(wo) as HTMLInputElement | HTMLSelectElement | null;
+        if (!el) return;
+        const klasse = el instanceof HTMLSelectElement ? HTMLSelectElement : HTMLInputElement;
+        Object.getOwnPropertyDescriptor(klasse.prototype, "value")?.set?.call(el, v);
+        el.dispatchEvent(new Event("input", { bubbles: true }));
+        el.dispatchEvent(new Event("change", { bubbles: true }));
+      },
+      id,
+      wert
+    );
+    await warte(100);
+  };
+  const waehle = async (fassung: string) => {
+    await seite.evaluate((f) => (document.querySelector(`section[aria-label="Fassung"] [data-fassung="${f}"] input`) as HTMLElement | null)?.click(), fassung);
+    await warte(100);
+  };
+  const fuehreAus = async () => {
+    await seite.evaluate(() => (document.querySelector("button[data-ausfuehren]") as HTMLElement | null)?.click());
+    await warte(150);
+  };
+
+  pruefe("der Hinweis der Lektion steht über dem Labor", (await text(seite, "main")).includes(flach(c.hinweis)));
+  if (c.schritte.length > 1) pruefe(`${c.schritte.length} Schritte`, (await anzahl(seite, `${band} [role="tab"]`)) === c.schritte.length);
+  pruefe("die Anforderung steht bei den Testfällen", (await text(seite, 'section[aria-label="Testfälle"]')).includes(flach(p.anforderung)));
+  const anfang = lageVonTest(labor.szenarien[0]);
+  let befund = await zeigt(anfang);
+  pruefe("am Anfang steht der erste vorbereitete Stand — und er ist als geladen erkannt", befund === null && (await geladen()) === labor.szenarien[0].id, befund ?? `geladen: ${await geladen()}`);
+
+  // Jeden vorbereiteten Stand laden: Anwendung, Code, Spur, Läufe und Bewertung wie berechnet.
+  for (const v of labor.szenarien) {
+    await lade(v.titel);
+    befund = await zeigt(lageVonTest(v));
+    const laeufe = testmatrix(labor, v);
+    pruefe(`Stand „${v.titel}“: ${v.faelle.length} ${v.faelle.length === 1 ? "Fall" : "Fälle"}, ${laeufe.map((x) => `${x.fassung.titel} ${x.bestanden}/${v.faelle.length}`).join(", ") || "kein Lauf"} — „${TESTSTAND[bewerteTestfaelle(labor, v.faelle).stand]}“ wie berechnet`, befund === null && (await geladen()) === v.id, befund ?? `geladen: ${await geladen()}`);
+  }
+
+  // Von Hand: vom ersten Stand aus alle Fälle entfernen, die des abgesicherten Stands anlegen, an seinen Fassungen laufen lassen — das Labor erkennt ihn an seiner Lage.
+  const ziel = labor.szenarien.find((v) => v.gelaufen.length > 0 && bewerteTestfaelle(labor, v.faelle).stand === "abgesichert" && v.gelaufen[v.gelaufen.length - 1] === v.fassung);
+  if (ziel) {
+    await lade(labor.szenarien[0].titel);
+    for (let i = anfang.faelle.length; i > 0; i--) await klicke(seite, new RegExp(`^Fall ${i} entfernen$`), 'section[aria-label="Testfälle"]', 120);
+    pruefe("alle Fälle entfernt: Es steht da, dass es nichts auszuführen gibt — und der Knopf ist gesperrt", (await anzahl(seite, 'section[aria-label="Testfälle"] [data-fall]')) === 0 && (await seite.evaluate(() => (document.querySelector("button[data-ausfuehren]") as HTMLButtonElement | null)?.disabled === true)) && (await text(seite, 'section[aria-label="Ergebnisse"]')).includes("Ohne Fälle gibt es nichts auszuführen"));
+    for (const [i, f] of ziel.faelle.entries()) {
+      await klicke(seite, /^Testfall hinzufügen$/, 'section[aria-label="Testfälle"]', 150);
+      await setze(`tl-fall-${i}-eingabe`, f.eingabe);
+      await setze(`tl-fall-${i}-erwartet`, f.erwartet === null ? "" : f.erwartet ? "ja" : "nein");
+    }
+    await setze("tl-eingabe", ziel.eingabe);
+    const ohneLauf: Testlage = { ...lageVonTest(ziel), fassung: anfang.fassung, gelaufen: [] };
+    befund = await zeigt(ohneLauf);
+    pruefe("neu angelegte Fälle sind noch nirgends gelaufen — die Bewertung der Fälle steht trotzdem schon da", befund === null, befund ?? "");
+    for (const g of ziel.gelaufen) {
+      await waehle(g);
+      await fuehreAus();
+    }
+    befund = await zeigt(lageVonTest(ziel));
+    pruefe(`von Hand angelegt und ausgeführt ergibt dasselbe wie der geladene Stand „${ziel.titel}“ — und wird als dieser erkannt`, befund === null && (await geladen()) === ziel.id, befund ?? `geladen: ${await geladen()}`);
+
+    // Eine Erwartung umdrehen: Die Läufe sind verworfen, und die Prüfung nennt den Widerspruch zur Anforderung.
+    const i0 = ziel.faelle.findIndex((f) => f.erwartet !== null);
+    const gedreht: Testlage = { ...lageVonTest(ziel), faelle: ziel.faelle.map((f, i) => (i === i0 ? { ...f, erwartet: !f.erwartet } : f)), gelaufen: [] };
+    await setze(`tl-fall-${i0}-erwartet`, gedreht.faelle[i0].erwartet ? "ja" : "nein");
+    befund = await zeigt(gedreht);
+    pruefe("eine Erwartung gegen die Anforderung: Die Läufe sind verworfen, die Prüfung meldet den Widerspruch", befund === null && bewerteTestfaelle(labor, gedreht.faelle).stand === "widerspruch", befund ?? "");
+    await fuehreAus();
+    const gelaufen: Testlage = { ...gedreht, gelaufen: [gedreht.fassung] };
+    befund = await zeigt(gelaufen);
+    pruefe("neu ausgeführt: Der Fall mit der falschen Erwartung schlägt an der richtigen Fassung fehl", befund === null && testmatrix(labor, gelaufen)[0].ergebnisse[i0].bestanden === false, befund ?? "");
+    await setze(`tl-fall-${i0}-erwartet`, ziel.faelle[i0].erwartet ? "ja" : "nein");
+
+    // Die Eingabe aus dem Feld als Fall übernehmen: ein Fall ohne Erwartung — ein Hinweis, kein Fehler.
+    if (ziel.faelle.length < (labor.faelleMax ?? 8)) {
+      await setze("tl-eingabe", "  x  ");
+      await klicke(seite, /^Als Testfall übernehmen$/, 'section[aria-label="Beispielanwendung"]', 150);
+      const mehr: Testlage = { ...lageVonTest(ziel), eingabe: "  x  ", faelle: [...ziel.faelle, { eingabe: "  x  ", erwartet: null }], gelaufen: [] };
+      befund = await zeigt(mehr);
+      const fokus = await seite.evaluate(() => document.activeElement?.id ?? "");
+      pruefe("„Als Testfall übernehmen“ legt die Eingabe aus dem Feld als Fall ohne Erwartung an — der Fokus steht in seinem Eingabefeld", befund === null && fokus === `tl-fall-${ziel.faelle.length}-eingabe`, befund ?? `Fokus: ${fokus}`);
+    }
+    await klicke(seite, /^Zurücksetzen$/, 'section[aria-label="Ausgangslage"]');
+    befund = await zeigt(anfang);
+    pruefe("„Zurücksetzen“ stellt den ersten Stand wieder her", befund === null && (await geladen()) === labor.szenarien[0].id, befund ?? "");
+  }
+
+  // Eine andere Fassung wählen: Anwendung, Code und Spur folgen sofort — die Läufe bleiben, bis neu ausgeführt wird.
+  const andere = labor.fassungen.find((f) => f.id !== anfang.fassung && laufeTest(p, f, anfang.eingabe).ergebnis !== laufeTest(p, labor.fassungen.find((x) => x.id === anfang.fassung)!, anfang.eingabe).ergebnis);
+  if (andere) {
+    await waehle(andere.id);
+    const gewechselt: Testlage = { ...anfang, fassung: andere.id };
+    befund = await zeigt(gewechselt);
+    pruefe(`Fassung „${andere.titel}“ gewählt: Der Status der Anwendung wechselt, Code und Spur sind die der Fassung`, befund === null, befund ?? "");
+    await klicke(seite, /^Zurücksetzen$/, 'section[aria-label="Ausgangslage"]');
+  }
+
+  const grenzen = await text(seite, 'section[aria-label="Grenzen"]');
+  pruefe("die Grenzen des Labors stehen daneben", c.grenzen.every((g) => grenzen.includes(flach(g))));
+
+  // Das Protokoll zum Mitnehmen: die Datei, die die Engine für diese Lage schreibt — hier für einen Stand mit Lücke und zwei Läufen.
+  const schief = labor.szenarien.find((v) => v.gelaufen.length > 1 && bewerteTestfaelle(labor, v.faelle).stand === "luecke") ?? labor.szenarien[labor.szenarien.length - 1];
+  await lade(schief.titel);
+  await seite.evaluate(() => {
+    const w = window as unknown as { __dokument?: Blob };
+    const echt = URL.createObjectURL.bind(URL);
+    URL.createObjectURL = (b: Blob | MediaSource) => {
+      if (b instanceof Blob) w.__dokument = b;
+      return echt(b);
+    };
+  });
+  await klicke(seite, new RegExp(`^${escapeRegex(c.export.knopf)}$`), 'section[aria-label="Prüfung"]');
+  const datei = await seite.evaluate(async () => (await (window as unknown as { __dokument?: Blob }).__dokument?.text()) ?? "");
+  const tag = /Stand vom (\d{4}-\d{2}-\d{2})/.exec(datei)?.[1] ?? "";
+  const erwartet = alsTestprotokoll({ titel: l.title, labor, lage: lageVonTest(schief), hinweise: c.grenzen, datum: tag });
+  pruefe(`das heruntergeladene Protokoll (${c.export.datei}) ist das, das die Engine für diese Lage schreibt`, tag !== "" && datei === erwartet, datei === "" ? "keine Datei" : `${datei.length} Zeichen statt ${erwartet.length}`);
+
+  // Letzter Schritt, ein Stand mit Lücke, Auflösung offen — das ist der Stand, der wiederkommen muss.
+  const schluss = c.schritte[c.schritte.length - 1];
+  if (c.schritte.length > 1) await klicke(seite, enthaelt(schluss.titel), band);
+  await lade(schief.titel);
+  await klicke(seite, /^Mit der Auflösung vergleichen$/);
+  pruefe("die Auflösung des letzten Schritts lässt sich öffnen", (await text(seite, "main")).includes(flach(schluss.aufloesung).slice(0, 60)));
+  return async () => {
+    const gewaehlt = await seite.evaluate((b) => document.querySelector(`${b} [aria-selected="true"]`)?.textContent ?? "", band);
+    if (c.schritte.length > 1 && !gewaehlt.includes(schluss.titel)) return `der Schritt „${schluss.titel}“ ist nicht mehr gewählt, sondern „${gewaehlt}“`;
+    const nachher = await zeigt(lageVonTest(schief));
+    if (nachher !== null) return `der Stand „${schief.titel}“ steht nicht mehr da: ${nachher}`;
+    return (await geladen()) === schief.id ? null : `der Stand „${schief.titel}“ wird nicht mehr als geladen erkannt`;
+  };
+}
+
+/**
  * Datenlabor, Vorauswahl: Jeder vorbereitete Stand zeigt, wer weiterkommt, die
  * Quote je Gruppe und die Prüfung so, wie die Engine sie berechnet. Von Hand
  * geschaltet ergibt sich dasselbe; der Bericht ist der der Engine, und nach dem
@@ -1257,6 +1455,7 @@ async function haupt(email: string, passwort: string): Promise<number> {
       else if (l.template === "workspace") nachNeuladen = await pruefeMappenlektion(seite, l);
       else if (l.template === "szenario") nachNeuladen = await pruefeSzenariolektion(seite, l);
       else if (l.template === "datenlabor") nachNeuladen = l.content.tabellen.every((x) => x.auswahl) ? await pruefeVorauswahllektion(seite, l) : await pruefeDatenlaborlektion(seite, l);
+      else if (l.template === "testlabor") nachNeuladen = await pruefeTestlaborlektion(seite, l);
 
       // ——— Telefonbreite ———
       await seite.setViewport({ width: 390, height: 844 });

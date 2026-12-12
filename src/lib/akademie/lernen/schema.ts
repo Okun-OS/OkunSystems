@@ -14,6 +14,7 @@ import { de } from "zod/locales";
 
 import { SCHRIFTEN, pruefeMappe, pruefeTafel, type Bereich as Mappenbereich, type Groesse, type Regel as Mappenregel, type Tafelbild } from "./mappe";
 import { pruefeLabor, type Labor } from "./datenlabor";
+import { EINGABE_MAX, FAELLE_MAX, pruefeTestlabor, type Labor as Testlaborbeschreibung } from "./testlabor";
 import { pruefeSzenario, type Fall } from "./szenario";
 import { pruefeMatrix } from "./matrix";
 import { pruefeRechner } from "./rechner";
@@ -1185,6 +1186,71 @@ const datenlabor = z
     });
   });
 
+// ——— Testlabor ———
+
+const codename = z.string().regex(/^[a-z][A-Za-z0-9]{1,29}$/, "ein Name, wie er im Code stehen kann");
+const testeingabe = z.string().max(EINGABE_MAX);
+const testfall = z.object({ eingabe: testeingabe, erwartet: z.boolean().nullable() });
+
+const testlabor = z
+  .object({
+    /** Was dieses Labor nicht ist — steht dauerhaft über der Bühne. */
+    hinweis: text(20, 400),
+    /** Der Prüfling: Name der Funktion und ihres Parameters, die beiden Ergebnisse in Worten und die Anforderung in einem Satz. */
+    pruefling: z.object({ funktion: codename, parameter: codename, ja: text(2, 30), nein: text(2, 30), anforderung: text(20, 300) }),
+    /** Die Beispielanwendung um das eine Feld herum: Titel, feste Zeilen, die Beschriftung des Felds. */
+    anwendung: z.object({ titel: text(2, 60), beschreibung: text(10, 300), zeilen: z.array(z.object({ label: text(1, 30), wert: text(1, 60) })).max(4).default([]), feld: text(1, 30), platzhalter: text(1, 40).optional() }),
+    /**
+     * Die Fassungen des Prüflings. Jede ist eine Folge fester Operationen — bereinigen, einen
+     * Sonderfall abfangen, die Länge prüfen —, aus der die Codezeilen erzeugt werden. Genau eine
+     * entspricht der Anforderung (`soll`), mindestens eine ist der Fehler der Fallkarte (`fehler`);
+     * `falsch` sind Korrekturen, die danebengehen. `luecke` sagt, was Testfällen fehlt, die eine
+     * Fassung nicht von der richtigen unterscheiden.
+     */
+    fassungen: z
+      .array(
+        z.object({
+          id: kennung,
+          titel: text(2, 40),
+          beschreibung: text(10, 240),
+          rolle: z.enum(["fehler", "soll", "falsch"]),
+          schritte: z
+            .array(
+              z.discriminatedUnion("op", [
+                z.object({ op: z.literal("trim") }),
+                z.object({ op: z.literal("ungleich"), wert: z.string().max(20) }),
+                z.object({ op: z.literal("laenge"), vergleich: z.enum(["groesser", "mindestens"]), wert: z.number().int().min(0).max(EINGABE_MAX) }),
+              ])
+            )
+            .min(1)
+            .max(4),
+          luecke: text(10, 300).optional(),
+        })
+      )
+      .min(2)
+      .max(5),
+    /** Wie viele Testfälle das Labor höchstens fasst. */
+    faelleMax: z.number().int().min(2).max(FAELLE_MAX).default(FAELLE_MAX),
+    /** Vorbereitete Stände: die gewählte Fassung, was im Feld der Anwendung steht, die Fälle und an welchen Fassungen sie gelaufen sind. Der erste ist der Anfang. */
+    szenarien: z
+      .array(z.object({ id: kennung, titel: text(2, 40), beschreibung: text(5, 300), fassung: kennung, eingabe: testeingabe, faelle: z.array(testfall).max(FAELLE_MAX), gelaufen: z.array(kennung).max(5).default([]) }))
+      .min(2)
+      .max(6),
+    /** Was ein solches Labor nicht leisten kann — steht unter der Bühne und im Protokoll. */
+    grenzen: z.array(text(5, 300)).min(1).max(8),
+    export: z.object({ datei: z.string().regex(/^[a-z0-9][a-z0-9-]{1,40}\.md$/), knopf: text(2, 30) }),
+    schritte: z
+      .array(z.object({ id: kennung, titel: text(2, 60), kurz: text(2, 60), ...schritttexte }))
+      .min(1)
+      .max(4),
+  })
+  .superRefine((m, ctx) => {
+    for (const f of pruefeTestlabor(m as Testlaborbeschreibung)) ctx.addIssue({ code: "custom", path: ["fassungen"], message: f });
+    m.fassungen.forEach((f, i) => {
+      if (f.rolle !== "soll" && !f.luecke) ctx.addIssue({ code: "custom", path: ["fassungen", i, "luecke"], message: "Eine Fassung, die nicht der Anforderung entspricht, braucht den Satz, was Testfällen fehlt, die sie nicht finden." });
+    });
+  });
+
 // ——— Die Lektion ———
 
 const lektionRoh = z.discriminatedUnion("template", [
@@ -1199,6 +1265,7 @@ const lektionRoh = z.discriminatedUnion("template", [
   z.object({ ...kopf, type: z.literal("interactive"), template: z.literal("workspace"), content: arbeitsmappe }),
   z.object({ ...kopf, type: z.literal("interactive"), template: z.literal("szenario"), content: szenario }),
   z.object({ ...kopf, type: z.literal("interactive"), template: z.literal("datenlabor"), content: datenlabor }),
+  z.object({ ...kopf, type: z.literal("interactive"), template: z.literal("testlabor"), content: testlabor }),
 ]);
 
 export const lektionsinhalt = lektionRoh.superRefine((l, ctx) => {
@@ -1227,10 +1294,11 @@ export type MatrixInhalt = z.infer<typeof bewertungsmatrix>;
 export type MappeInhalt = z.infer<typeof arbeitsmappe>;
 export type SzenarioInhalt = z.infer<typeof szenario>;
 export type DatenlaborInhalt = z.infer<typeof datenlabor>;
+export type TestlaborInhalt = z.infer<typeof testlabor>;
 export type Vorlagenkarte = z.infer<typeof vorlagenkarte>;
 export type Herkunft = z.infer<typeof herkunft>;
 
-export const VORLAGEN = ["motion", "prompt-studio", "workflow-lab", "prompt-test", "llm-explorer", "vorlagen", "rechner", "matrix", "workspace", "szenario", "datenlabor"] as const;
+export const VORLAGEN = ["motion", "prompt-studio", "workflow-lab", "prompt-test", "llm-explorer", "vorlagen", "rechner", "matrix", "workspace", "szenario", "datenlabor", "testlabor"] as const;
 export type Vorlage = (typeof VORLAGEN)[number];
 
 export const VORLAGENNAME: Record<Vorlage, string> = {
@@ -1245,6 +1313,7 @@ export const VORLAGENNAME: Record<Vorlage, string> = {
   workspace: "Interaktive Lernumgebung · Arbeitsmappe",
   szenario: "Interaktive Lernumgebung · Szenario",
   datenlabor: "Interaktive Lernumgebung · Datenlabor",
+  testlabor: "Interaktive Lernumgebung · Testlabor",
 };
 
 export type Schemafehler = { pfad: string; text: string };

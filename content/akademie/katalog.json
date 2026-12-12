@@ -473,8 +473,8 @@
       "arbeitstitel": "Software Testing Lab",
       "kernkonzept": "Isolierte Beispielanwendung mit reproduzierbaren Fehlern und vorbereiteten Korrekturen; Testfälle ausführen.",
       "abnahme": "Fehler reproduzieren und Regressionstest durchführen.",
-      "vorlage": "software",
-      "vorlageGebaut": false
+      "vorlage": "testlabor",
+      "vorlageGebaut": true
     },
     {
       "id": "13.01",

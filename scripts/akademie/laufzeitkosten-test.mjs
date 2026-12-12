@@ -356,6 +356,32 @@ async function bediene(seite) {
     await warte(300);
     await klicke("Bericht erzeugen", /\S/, 300, '[aria-label^="Datenlabor"] section[aria-label="Prüfung"]');
   }
+  // Testlabor: ins Feld der Beispielanwendung schreiben, eine andere Fassung wählen, die Tests ausführen, das Protokoll erzeugen.
+  const imTestlabor = await seite
+    .evaluate(() => {
+      const feld = document.querySelector('[aria-label^="Testlabor"] #tl-eingabe');
+      if (!feld) return false;
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set?.call(feld, "  Bonn  ");
+      feld.dispatchEvent(new Event("input", { bubbles: true }));
+      return true;
+    })
+    .catch(() => false);
+  if (imTestlabor) {
+    getan.push("Im Testlabor in das Feld der Anwendung schreiben");
+    await warte(300);
+    const gewaehlt = await seite
+      .evaluate(() => {
+        const wahl = document.querySelector('[aria-label^="Testlabor"] section[aria-label="Fassung"] input[type="radio"]:not(:checked)');
+        if (!wahl) return false;
+        wahl.click();
+        return true;
+      })
+      .catch(() => false);
+    if (gewaehlt) getan.push("Im Testlabor eine andere Fassung wählen");
+    await warte(300);
+    await klicke("Tests ausführen", /^Tests ausführen/, 300, '[aria-label^="Testlabor"] section[aria-label="Testfälle"]');
+    await klicke("Protokoll erzeugen", /\S/, 300, '[aria-label^="Testlabor"] section[aria-label="Prüfung"]');
+  }
   // Bühne
   if (await klicke("Animation abspielen", /^(Animation abspielen|Abspielen|Von vorn)$/, 2500)) {
     await klicke("Anhalten", /^Anhalten$/, 200);

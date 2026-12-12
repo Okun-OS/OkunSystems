@@ -735,6 +735,72 @@ niemanden aus, reiht niemanden und sagt nicht, ob ungleiche Quoten eine
 Benachteiligung sind. Das gehört in `hinweis` und `grenzen` — der Test verlangt, dass
 der Hinweis sagt, was das Labor *nicht* ist.
 
+### 3.12 `testlabor` — der Prüfling und seine Testfälle
+
+Für Lektionen, in denen ein Fehler als Testfall festgehalten, eine Korrektur
+vorher und nachher geprüft und mit einem Regressionstest abgesichert wird.
+Für 12.11.
+
+| Feld | Inhalt |
+|---|---|
+| `hinweis` | was das Labor nicht ist — steht dauerhaft über der Bühne |
+| `pruefling` | `funktion` und `parameter` (Namen, wie sie im Code stehen), `ja` und `nein` (die beiden Ergebnisse in Worten), `anforderung` (ein Satz) |
+| `anwendung` | die Beispielanwendung um das eine Feld: `titel`, `beschreibung`, bis zu vier `zeilen` (`label`, `wert`), `feld` (Beschriftung), wahlweise `platzhalter` |
+| `fassungen` | 2–5 Fassungen des Prüflings: `id`, `titel`, `beschreibung`, `rolle` (`fehler`, `soll` oder `falsch`), `schritte` (1–4 Operationen) und — außer bei `soll` — `luecke`: der Satz, was Testfällen fehlt, die diese Fassung nicht finden |
+| `faelleMax` | wie viele Testfälle das Labor fasst (2–8) |
+| `szenarien` | 2–6 vorbereitete Stände: `fassung` (die gewählte), `eingabe` (was im Feld der Anwendung steht), `faelle` (`eingabe`, `erwartet`: wahr, falsch oder offen) und `gelaufen` (an welchen Fassungen die Fälle gelaufen sind, in der Reihenfolge der Läufe). Der erste ist der Anfang |
+| `grenzen` | 1–8 Sätze: was ein solches Labor nicht leisten kann |
+| `export` | `datei` und `knopf` für das Testprotokoll |
+| `schritte` | 1–4 Schritte mit Einführung, Auftrag, Auflösung |
+
+**Der Prüfling ist kein freier Code.** Eine Fassung ist eine Folge fester
+Operationen auf einer Zeichenfolge:
+
+| Operation | Was sie tut | Als Code |
+|---|---|---|
+| `trim` | entfernt Leerraum an Anfang und Ende; danach wird mit dem bereinigten Wert weitergearbeitet (höchstens einmal) | `const bereinigt = ort.trim();` |
+| `ungleich` mit `wert` | ein Sonderfall: Ist der Wert genau dieser Text, lautet das Ergebnis sofort „nein“ | `if (ort === " ") return false;` |
+| `laenge` mit `vergleich` (`groesser`, `mindestens`) und `wert` | die Prüfung; sie steht am Ende jeder Fassung und gibt das Ergebnis zurück | `return ort.length > 0;` |
+
+Die Codezeilen auf der Seite werden aus diesen Operationen erzeugt
+(`alsCode`), und dieselben Operationen laufen (`laufe`). Ein Test im
+Repository führt den erzeugten Code tatsächlich aus und vergleicht ihn für
+jede Fassung an 19 Eingaben mit der Engine; in der Anwendung selbst wird
+kein Text als Code ausgeführt. Eine neue Operation braucht Code.
+
+**Rollen.** Genau eine Fassung ist `soll` — sie setzt die Anforderung um,
+und an ihr werden Erwartungen gemessen. Mindestens eine ist `fehler` (der
+Fehler der Fallkarte); `falsch` sind Korrekturen, die danebengehen. Eine
+Fassung, die sich an keiner Probeeingabe anders verhält als die richtige,
+wird abgelehnt: Sie wäre kein Fehler.
+
+**Was das Labor bewertet.** Nicht den Code und nicht die Lernenden, sondern
+die Testfälle — an allen vorbereiteten Fassungen, auch an denen, die nie
+gewählt wurden:
+
+- *Widerspruch:* Eine Erwartung, die der `soll`-Fassung widerspricht, ist
+  ein Fehler; der Fall zählt für alles Weitere nicht.
+- *Reproduziert:* An der Fassung `fehler` schlägt mindestens ein Fall fehl.
+- *Abgesichert:* An jeder Fassung `falsch` schlägt mindestens einer fehl.
+  Besteht eine falsche Fassung alle Fälle, steht ihr Satz `luecke` da.
+
+Daraus der Stand: „noch kein Testfall mit Erwartung“, „eine Erwartung
+widerspricht der Anforderung“, „die Fälle haben eine Lücke“ oder „die Fälle
+sichern die Korrektur ab“. Fälle ohne Erwartung und doppelte Eingaben sind
+Hinweise.
+
+**Läufe.** Ergebnisse stehen erst da, wenn die Fälle an einer Fassung
+ausgeführt wurden; jede Fassung, an der sie gelaufen sind, bekommt eine
+Spalte — so stehen vorher und nachher nebeneinander. Jede Änderung an einem
+Fall verwirft die Läufe. Die Bewertung der Fälle ist davon unabhängig und
+steht immer da.
+
+**Freie Eingaben.** Lernende tippen in das Feld der Anwendung und in die
+Eingaben der Fälle (höchstens 40 Zeichen). Ausgewertet wird nur mit den
+Operationen oben; Leerzeichen werden als ␣ sichtbar gemacht, damit man
+sieht, was ankommt. Das gehört in die `grenzen`: kein eigener Code, vier
+vorbereitete Fassungen, Testfälle bleiben Stichproben.
+
 ## 4. Was eine Lektionsdatei nicht kann
 
 - Kein Code, kein HTML, keine Skripte. Texte werden als Text gezeigt.

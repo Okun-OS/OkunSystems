@@ -26,6 +26,7 @@ const Bewertungsmatrix = dynamic(() => import("./matrix/Bewertungsmatrix").then(
 const Arbeitsmappe = dynamic(() => import("./mappe/Arbeitsmappe").then((m) => m.Arbeitsmappe), { loading: laedt });
 const Szenario = dynamic(() => import("./szenario/Szenario").then((m) => m.Szenario), { loading: laedt });
 const Datenlabor = dynamic(() => import("./datenlabor/Datenlabor").then((m) => m.Datenlabor), { loading: laedt });
+const Testlabor = dynamic(() => import("./testlabor/Testlabor").then((m) => m.Testlabor), { loading: laedt });
 
 const FORMAT: Record<Lektionsinhalt["template"], string> = {
   motion: "Animiertes Erklärvideo",
@@ -39,6 +40,7 @@ const FORMAT: Record<Lektionsinhalt["template"], string> = {
   workspace: "Interaktive Lernumgebung",
   szenario: "Interaktive Lernumgebung",
   datenlabor: "Interaktive Lernumgebung",
+  testlabor: "Interaktive Lernumgebung",
 };
 
 type Gespeichert = { buehne?: unknown; transfer?: string; abschnitt?: number };
@@ -391,6 +393,7 @@ function Rahmen({
             {lektion.template === "workspace" && <Arbeitsmappe key={runde} inhalt={lektion.content} gespeichert={buehnenanfang} onStand={aufBuehnenstand} titel={lektion.title} />}
             {lektion.template === "szenario" && <Szenario key={runde} inhalt={lektion.content} gespeichert={buehnenanfang} onStand={aufBuehnenstand} titel={lektion.title} />}
             {lektion.template === "datenlabor" && <Datenlabor key={runde} inhalt={lektion.content} gespeichert={buehnenanfang} onStand={aufBuehnenstand} titel={lektion.title} />}
+            {lektion.template === "testlabor" && <Testlabor key={runde} inhalt={lektion.content} gespeichert={buehnenanfang} onStand={aufBuehnenstand} titel={lektion.title} />}
             {lektion.template === "motion" && (
               <Buehne
                 key={runde}
