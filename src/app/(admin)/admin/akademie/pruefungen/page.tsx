@@ -37,6 +37,7 @@ export default async function PruefungenVerwaltung() {
       },
     }),
     db.akademieProdukt.findMany({
+      where: { art: "kurs" },
       orderBy: { name: "asc" },
       select: { id: true, name: true, kategorieId: true },
     }),

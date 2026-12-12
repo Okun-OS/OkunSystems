@@ -7,7 +7,7 @@ import { istFreigegeben } from "@/lib/akademie/zugriff";
 export const dynamic = "force-dynamic";
 
 /**
- * Kasse für ein Academy-Produkt.
+ * Kasse für ein Produkt aus der Verwaltung — einen Kurs oder das Radar.
  *
  * Der Preis kommt ausschließlich aus der Datenbank. Käme er aus dem Browser,
  * wäre er verhandelbar.
@@ -43,7 +43,9 @@ export async function POST(req: NextRequest) {
   // Zusätzliche Sitze nur, wenn ein Preis dafür steht und die Freigabe läuft.
   const sitzeGewuenscht = Math.max(1, Math.min(25, Math.trunc(körper.sitze ?? 1)));
   const sitzePreis = produkt.zusatzSitzCents ?? 0;
-  const sitzeErlaubt = sitzePreis > 0 && (await istFreigegeben("team_sitze"));
+  // Das Radar ist ein Zugang für einen Betrieb — Sitze gibt es dort nicht.
+  const istRadar = produkt.art === "radar";
+  const sitzeErlaubt = !istRadar && sitzePreis > 0 && (await istFreigegeben("team_sitze"));
   const sitze = sitzeErlaubt ? sitzeGewuenscht : 1;
 
   const stripe = new Stripe(secretKey, { apiVersion: "2026-07-29.dahlia" });
@@ -58,7 +60,7 @@ export async function POST(req: NextRequest) {
         unit_amount: produkt.preisCents,
         product_data: {
           name: produkt.name,
-          description: produkt.untertitel ?? "OKUN Academy — Einmalzahlung inkl. 19 % MwSt.",
+          description: produkt.untertitel ?? `${istRadar ? "OKUN Radar" : "OKUN Academy"} — Einmalzahlung inkl. 19 % MwSt.`,
         },
       },
     },
@@ -101,8 +103,14 @@ export async function POST(req: NextRequest) {
         sitze: String(sitze),
         name: körper.name?.trim()?.slice(0, 120) ?? "",
       },
-      success_url: `${origin}/akademie/willkommen?sitzung={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${origin}/akademie/kaufen/${produkt.schluessel}?abgebrochen=1`,
+      // Wer das Radar kauft, kommt auf die Seiten des Radar zurück — nicht in
+      // eine Academy, die er nicht gekauft hat.
+      success_url: istRadar
+        ? `${origin}/radar/willkommen?sitzung={CHECKOUT_SESSION_ID}`
+        : `${origin}/akademie/willkommen?sitzung={CHECKOUT_SESSION_ID}`,
+      cancel_url: istRadar
+        ? `${origin}/radar?abgebrochen=1#kaufen`
+        : `${origin}/akademie/kaufen/${produkt.schluessel}?abgebrochen=1`,
     });
     return NextResponse.json({ url: sitzung.url });
   } catch (fehler) {

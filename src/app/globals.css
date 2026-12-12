@@ -507,3 +507,24 @@ video::cue {
     transform: scaleX(0);
   }
 }
+
+/*
+  Selbstanalyse: Nebentexte der gemeinsamen Radar-Bausteine lesbar machen.
+
+  Fragekarte und Live-Diagramm setzen ihre Nebentexte bewusst leise — im
+  Gespräch liest sie der Berater vor. Wer allein davor sitzt, muss sie lesen
+  können. Hier werden genau diese Töne angehoben, nur im Bereich der
+  Selbstanalyse; die Bausteine selbst und das Radar im Gespräch bleiben, wie
+  sie sind.
+*/
+[data-selbstanalyse] :is(
+    .text-\[\#2d4360\],
+    .text-\[\#33495f\],
+    .text-\[\#3d5c7e\],
+    .text-\[\#3f5572\],
+    .text-\[\#44546b\],
+    .text-\[\#4a6383\],
+    .text-\[\#5b6b7f\]
+  ) {
+  color: #8b9bb0;
+}

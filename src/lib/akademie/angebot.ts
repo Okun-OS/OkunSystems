@@ -25,7 +25,9 @@ export type Angebot = {
 export async function sichtbareProdukte(): Promise<Angebot[]> {
   const [produkte, verkaufOffen] = await Promise.all([
     db.akademieProdukt.findMany({
-      where: { sichtbar: true, istTest: false },
+      // Nur Kurse. Das Radar wird über dieselbe Kasse verkauft, hat aber seine
+      // eigene Seite auf der Website.
+      where: { sichtbar: true, istTest: false, art: "kurs" },
       orderBy: { createdAt: "asc" },
       include: { kategorie: { select: { chapters: { where: { isActive: true }, select: { _count: { select: { lessons: true } } } } } } },
     }),

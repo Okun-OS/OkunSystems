@@ -6,6 +6,7 @@ import { encode } from "@auth/core/jwt";
 import { Resend } from "resend";
 import { homeFor } from "@/lib/closing/role-access";
 import { hatAkademie } from "@/lib/akademie/zugriff";
+import { hatRadar } from "@/lib/radar/selbst-dienst";
 import { kontoSchluessel, netzSchluessel, wartezeit } from "@/lib/anmeldung";
 import { anmeldesperre, findeKonto, vergissFehlversuche, vermerkeFehlversuch } from "@/lib/anmeldung-dienst";
 
@@ -205,8 +206,10 @@ export async function POST(req: Request) {
     // zu sehen. Die Berechtigung entscheidet, wohin es geht — nicht die
     // Rolle, die für beide dieselbe ist.
     let redirectTo = homeFor(user.role);
-    if (user.role === "CLIENT" && !user.companyId && (await hatAkademie(user.id))) {
-      redirectTo = "/akademie";
+    if (user.role === "CLIENT" && !user.companyId) {
+      if (await hatAkademie(user.id)) redirectTo = "/akademie";
+      // Wer nur das Radar gekauft hat, landet dort — nicht in einem leeren Portal.
+      else if (await hatRadar(user.id)) redirectTo = "/radar/analysen";
     }
 
     const response = Response.json({ ok: true, redirectTo });

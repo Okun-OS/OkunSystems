@@ -47,6 +47,7 @@ model User {
   lessonProgress        LessonProgress[]
   activityLogs          ActivityLog[]
   akademieKaeufe        AkademieKauf[]
+  radarSelbstanalysen   RadarSelbstanalyse[]
   akademieBerechtigungen AkademieBerechtigung[]
   akademieVergebeneSitze AkademieBerechtigung[] @relation("AkademieSitzVergeber")
   akademieFreigaben     AkademieFreigabe[]
@@ -2192,6 +2193,56 @@ model RadarSession {
   @@index([status])
 }
 
+/// Eine Selbstanalyse mit dem OKUN Radar — ohne Gespraech, vom Betrieb allein
+/// ausgefuellt.
+///
+/// Eine eigene Tabelle und keine Zeile in `RadarSession`: Die gehoert zu einem
+/// Closing-Gespraech, einem Berater und einer Firma im CRM. Ein Kaeufer von der
+/// Website hat nichts davon. Gemeinsam ist beiden der Fragenkatalog und die
+/// Bewertung in `src/lib/radar` — dieselben Fragen, dieselbe Rechnung.
+///
+/// Antworten liegen als JSON am Datensatz. Sie werden nie einzeln ausgewertet,
+/// immer als Ganzes, und der Katalog entscheidet, welche Schluessel gelten.
+model RadarSelbstanalyse {
+  id     String @id @default(cuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  /// laeuft | abgeschlossen
+  status String @default("laeuft")
+
+  /// Fingerabdruck des Fragenkatalogs. Zwei Analysen werden nur verglichen,
+  /// wenn sie mit denselben Fragen entstanden sind.
+  katalogVersion String
+
+  /// Eckdaten des Betriebs: { firma, branche, groesse, modell, bereiche, ... }
+  profil    Json @default("{}")
+  /// Antworten des Potenzialchecks: { "P1": ["P1-B"], ... }
+  antworten Json @default("{}")
+  /// Die im Detail betrachteten Ablaeufe, der erste ist der Hauptablauf:
+  /// [{ "key": "sp_angebot", "antworten": { "S1": ["S1-B"] } }]
+  ablaeufe  Json @default("[]")
+
+  /// Der Bericht, eingefroren beim Abschluss. Was der Betrieb gelesen und
+  /// ausgedruckt hat, muss spaeter noch dasselbe sein.
+  bericht Json?
+
+  /// Abgehakte Schritte aus den Empfehlungen: ["prozessautomatisierung:0", ...]
+  erledigt Json @default("[]")
+
+  /// Der Betrieb hat ausdruecklich erlaubt, zu diesem Ergebnis angesprochen zu
+  /// werden. Ohne diese Erlaubnis ist der Bericht kein Vertriebskontakt.
+  kontaktErlaubt   Boolean   @default(false)
+  kontaktErlaubtAm DateTime?
+
+  abgeschlossenAm DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@index([userId, status])
+  @@index([status, abgeschlossenAm])
+}
+
 /// Eine Antwort im Radar. `quelle` hält fest, wer sie gesetzt hat — der
 /// Interessent selbst oder der Closer für ihn. Das ist kein Beiwerk: Eine vom
 /// Closer eingetragene Antwort ist eine Fremdaussage und im Protokoll als
@@ -2467,6 +2518,14 @@ model AkademieProdukt {
   /// ohne dass man es kaufen kann (ausverkauft, noch nicht freigegeben).
   sichtbar    Boolean @default(false)
   kaufbar     Boolean @default(false)
+
+  /// Was der Kauf freischaltet: "kurs" (ein Lernbereich der Academy) oder
+  /// "radar" (das OKUN Radar zur Selbstanalyse).
+  ///
+  /// Beides laeuft ueber dieselbe Kasse, dasselbe Konto und dieselbe
+  /// Verwaltung. Getrennt wird erst beim Zugang: Ein Radar-Kauf oeffnet nicht
+  /// die Academy und umgekehrt.
+  art String @default("kurs")
 
   /// Welcher Lernbereich damit freigeschaltet wird.
   kategorieId String?

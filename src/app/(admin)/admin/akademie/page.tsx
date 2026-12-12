@@ -141,7 +141,14 @@ export default async function AkademieVerwaltung() {
             <form key={p.id} action={speichereProdukt} className="border border-[#12203a] rounded-lg p-4">
               <input type="hidden" name="id" value={p.id} />
               <div className="flex items-center justify-between gap-3 mb-3">
-                <code className="text-[11px] text-[#5b6b7f]">/akademie/kaufen/{p.schluessel}</code>
+                <span className="flex items-center gap-2.5">
+                  {p.art === "radar" && (
+                    <span className="rounded-full border border-[#00b8ff]/40 px-2 py-0.5 text-[10.5px] font-medium text-[#7cd4ff]" data-art="radar">
+                      Radar
+                    </span>
+                  )}
+                  <code className="text-[11px] text-[#5b6b7f]">{p.art === "radar" ? "/radar" : `/akademie/kaufen/${p.schluessel}`}</code>
+                </span>
                 <span className="text-[11px] text-[#5b6b7f]">
                   {p._count.kaeufe} Käufe · {p._count.berechtigungen} Zugänge
                 </span>
@@ -159,30 +166,45 @@ export default async function AkademieVerwaltung() {
                   <span className="text-[11px] text-[#888] block mb-1">Preis (€, inkl. MwSt.)</span>
                   <input name="preis" defaultValue={euro(p.preisCents)} className={feld} />
                 </label>
-                <label className="block">
-                  <span className="text-[11px] text-[#888] block mb-1">
-                    Zusätzlicher Sitz (€) — leer = keine Team-Sitze
-                  </span>
-                  <input name="sitzPreis" defaultValue={euro(p.zusatzSitzCents)} className={feld} />
-                </label>
-                <label className="block">
-                  <span className="text-[11px] text-[#888] block mb-1">Lernbereich</span>
-                  <select name="kategorieId" defaultValue={p.kategorieId ?? ""} className={feld}>
-                    <option value="">— keiner —</option>
-                    {kategorien.map((k) => (
-                      <option key={k.id} value={k.id}>
-                        {k.title}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <label className="block">
-                  <span className="text-[11px] text-[#888] block mb-1">
-                    Updates (Monate) — leer = unbegrenzt
-                  </span>
-                  <input name="updatesMonate" defaultValue={p.updatesMonate ?? ""} className={feld} />
-                </label>
+                {/* Sitze, Lernbereich und Updates gibt es nur bei Kursen. */}
+                {p.art !== "radar" && (
+                  <>
+                    <label className="block">
+                      <span className="text-[11px] text-[#888] block mb-1">
+                        Zusätzlicher Sitz (€) — leer = keine Team-Sitze
+                      </span>
+                      <input name="sitzPreis" defaultValue={euro(p.zusatzSitzCents)} className={feld} />
+                    </label>
+                    <label className="block">
+                      <span className="text-[11px] text-[#888] block mb-1">Lernbereich</span>
+                      <select name="kategorieId" defaultValue={p.kategorieId ?? ""} className={feld}>
+                        <option value="">— keiner —</option>
+                        {kategorien.map((k) => (
+                          <option key={k.id} value={k.id}>
+                            {k.title}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                    <label className="block">
+                      <span className="text-[11px] text-[#888] block mb-1">
+                        Updates (Monate) — leer = unbegrenzt
+                      </span>
+                      <input name="updatesMonate" defaultValue={p.updatesMonate ?? ""} className={feld} />
+                    </label>
+                  </>
+                )}
               </div>
+              {p.art === "radar" && (
+                <p className="text-[11px] text-[#8b9bb0] mb-3 leading-relaxed">
+                  Schaltet das Radar zur Selbstanalyse frei. Name, Untertitel, Beschreibung und Preis stehen so auf der
+                  Seite <code>/radar</code>. Analysen und Zugänge:{" "}
+                  <Link href="/admin/akademie/radar" className="text-[#00b8ff] hover:underline">
+                    Reiter „Radar“
+                  </Link>
+                  .
+                </p>
+              )}
               <label className="block mb-3">
                 <span className="text-[11px] text-[#888] block mb-1">Beschreibung</span>
                 <textarea name="beschreibung" defaultValue={p.beschreibung ?? ""} rows={2} className={feld} />
@@ -218,20 +240,27 @@ export default async function AkademieVerwaltung() {
             <input name="preis" placeholder="Preis €" className={feld} />
           </div>
           <div className="flex items-center justify-between gap-3">
-            <select name="kategorieId" className={`${feld} max-w-[260px]`} defaultValue="">
-              <option value="">Lernbereich später</option>
-              {kategorien.map((k) => (
-                <option key={k.id} value={k.id}>
-                  {k.title}
-                </option>
-              ))}
-            </select>
+            <div className="flex flex-1 items-center gap-3">
+              <select name="art" className={`${feld} max-w-[150px]`} defaultValue="kurs" aria-label="Art des Produkts">
+                <option value="kurs">Kurs</option>
+                <option value="radar">Radar</option>
+              </select>
+              <select name="kategorieId" className={`${feld} max-w-[260px]`} defaultValue="" aria-label="Lernbereich">
+                <option value="">Lernbereich später</option>
+                {kategorien.map((k) => (
+                  <option key={k.id} value={k.id}>
+                    {k.title}
+                  </option>
+                ))}
+              </select>
+            </div>
             <button type="submit" className={knopf}>
               Anlegen
             </button>
           </div>
           <p className="text-[11px] text-[#5b6b7f] mt-3">
-            Neue Produkte sind zunächst unsichtbar und nicht kaufbar.
+            Neue Produkte sind zunächst unsichtbar und nicht kaufbar. Die Art (Kurs oder Radar) steht ab dem Anlegen
+            fest.
           </p>
         </form>
       </div>

@@ -25,6 +25,7 @@ import {
   Newspaper,
   NotebookPen,
   NotebookText,
+  Radar,
   Repeat,
   Route,
   Search,
@@ -65,6 +66,7 @@ const SYMBOLE: Record<string, LucideIcon> = {
   geraet: Monitor,
   sitze: Users,
   einstellungen: Settings,
+  radar: Radar,
 };
 
 /**

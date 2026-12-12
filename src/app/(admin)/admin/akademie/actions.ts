@@ -38,16 +38,58 @@ export async function legeProduktAn(formData: FormData) {
   if (await db.akademieProdukt.findUnique({ where: { schluessel } })) {
     schluessel = `${schluessel}-${Date.now().toString(36).slice(-4)}`;
   }
+  // Die Art steht ab dem Anlegen fest. Sie nachträglich zu ändern hieße, dass
+  // Käufer eines Kurses plötzlich das Radar hätten oder umgekehrt.
+  const art = formData.get("art") === "radar" ? "radar" : "kurs";
   await db.akademieProdukt.create({
     data: {
       schluessel,
       name,
+      art,
       untertitel: String(formData.get("untertitel") ?? "").trim() || null,
-      preisCents: preis && preis > 0 ? preis : 9900,
-      kategorieId: String(formData.get("kategorieId") ?? "") || null,
+      preisCents: preis && preis > 0 ? preis : art === "radar" ? RADAR_PREIS_CENTS : 9900,
+      kategorieId: art === "radar" ? null : String(formData.get("kategorieId") ?? "") || null,
+      ...(art === "radar" ? { updatesMonate: null } : {}),
     },
   });
   revalidatePath("/admin/akademie");
+  revalidatePath("/admin/akademie/radar");
+}
+
+/** Der Preis, mit dem ein neues Radar-Produkt vorbelegt wird. Änderbar wie jeder Preis. */
+const RADAR_PREIS_CENTS = 4900;
+
+/**
+ * Das Radar-Produkt mit einem Klick anlegen.
+ *
+ * Unsichtbar und nicht kaufbar, wie jedes neue Produkt: Auf die Website und
+ * in den Verkauf kommt es erst, wenn jemand beide Haken setzt. Name, Texte
+ * und Preis lassen sich danach in der Übersicht ändern.
+ */
+export async function legeRadarProduktAn() {
+  await nurAdmin();
+  if (await db.akademieProdukt.findFirst({ where: { art: "radar" }, select: { id: true } })) {
+    revalidatePath("/admin/akademie/radar");
+    return;
+  }
+  let schluessel = "okun-radar";
+  if (await db.akademieProdukt.findUnique({ where: { schluessel } })) {
+    schluessel = `okun-radar-${Date.now().toString(36).slice(-4)}`;
+  }
+  await db.akademieProdukt.create({
+    data: {
+      schluessel,
+      art: "radar",
+      name: "OKUN Radar — Selbstanalyse",
+      untertitel: "Standortbestimmung für Ihren Betrieb — mit Bericht und ersten Schritten",
+      beschreibung:
+        "Sie beantworten Fragen zu Abläufen, Programmen und Daten in Ihrem Betrieb und erhalten einen Bericht mit Ihrem Stand in fünf Bereichen, Ihren wichtigsten Handlungsfeldern und ersten Schritten, die Sie selbst gehen können.",
+      preisCents: RADAR_PREIS_CENTS,
+      updatesMonate: null,
+    },
+  });
+  revalidatePath("/admin/akademie");
+  revalidatePath("/admin/akademie/radar");
 }
 
 export async function speichereProdukt(formData: FormData) {
@@ -76,6 +118,7 @@ export async function speichereProdukt(formData: FormData) {
     },
   });
   revalidatePath("/admin/akademie");
+  revalidatePath("/admin/akademie/radar");
 }
 
 export async function schalteFreigabe(formData: FormData) {

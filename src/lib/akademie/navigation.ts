@@ -1,5 +1,7 @@
 import { db } from "@/lib/db";
 
+import { hatRadar } from "@/lib/radar/selbst-dienst";
+
 import { anzahlJeArt, sichtkreis } from "./bibliothek-dienst";
 import { abgeschaltete } from "./zugriff";
 import { istAktiv } from "./freigaben";
@@ -106,6 +108,10 @@ export async function navigationFuer(userId: string): Promise<Navgruppe[]> {
   );
   if (sitze > 0 && an("team_sitze")) {
     persoenlich.push({ href: "/akademie/sitze", label: "Sitze", symbol: "sitze" });
+  }
+  // Wer neben dem Kurs auch das Radar hat, findet es von hier aus.
+  if (await hatRadar(userId)) {
+    persoenlich.push({ href: "/radar/analysen", label: "OKUN Radar", symbol: "radar" });
   }
   persoenlich.push({ href: "/akademie/einstellungen", label: "Einstellungen", symbol: "einstellungen" });
 

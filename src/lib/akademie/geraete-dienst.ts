@@ -361,7 +361,8 @@ export async function beendeWiedergabe(userId: string, wiedergabeId: string): Pr
 export async function verdachtsliste(tage = 14) {
   const seit = new Date(Date.now() - tage * 86_400_000);
   const berechtigte = await db.akademieBerechtigung.findMany({
-    where: { widerrufenAm: null },
+    // Geräte und Wiedergaben gibt es nur bei Kursen.
+    where: { widerrufenAm: null, produkt: { art: "kurs" } },
     select: { userId: true, user: { select: { email: true, name: true } } },
     distinct: ["userId"],
   });

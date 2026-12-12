@@ -7,7 +7,7 @@ import { sitzgeber } from "@/lib/akademie/sitze";
 import { istFreigegeben } from "@/lib/akademie/zugriff";
 
 import { speichere } from "./aktionen";
-import { Passwort } from "./Passwort";
+import { Passwort } from "@/components/akademie/Passwort";
 
 export const dynamic = "force-dynamic";
 

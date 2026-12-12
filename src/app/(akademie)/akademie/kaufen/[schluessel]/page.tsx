@@ -1,4 +1,4 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { Check, Clock, Monitor, ShieldCheck } from "lucide-react";
 
 import { db } from "@/lib/db";
@@ -6,7 +6,7 @@ import { formatCents } from "@/lib/money";
 import { SLOTS } from "@/lib/akademie/zugang";
 import { istFreigegeben } from "@/lib/akademie/zugriff";
 
-import { Kaufknopf } from "./Kaufknopf";
+import { Kaufknopf } from "@/components/akademie/Kaufknopf";
 
 export const dynamic = "force-dynamic";
 
@@ -40,6 +40,9 @@ export default async function KaufSeite({
   });
 
   if (!produkt || !produkt.sichtbar) notFound();
+  // Das Radar hat seine eigene Seite auf der Website; hier stünde es unter
+  // der Überschrift „Academy“ und mit Angaben, die nur für Kurse gelten.
+  if (produkt.art === "radar") redirect("/radar");
 
   const [verkaufOffen, sitzeOffen] = await Promise.all([
     istFreigegeben("oeffentlicher_verkauf"),

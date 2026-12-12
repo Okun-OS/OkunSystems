@@ -16,6 +16,8 @@ const NAV = [
 ];
 /** Steht nur da, wenn in der Verwaltung ein Academy-Produkt auf „sichtbar“ steht. */
 const ACADEMY = { href: "/academy", label: "Academy" };
+/** Ebenso das Radar zur Selbstanalyse: nur mit sichtbarem Produkt. */
+const RADAR = { href: "/radar", label: "Radar" };
 
 /**
  * Die Kopfzeile der Website.
@@ -25,21 +27,24 @@ const ACADEMY = { href: "/academy", label: "Academy" };
  * seinem Bereich — Kunde im Portal, Berater im Adminbereich, Academy-Käufer
  * in der Academy.
  *
- * Der Punkt „Academy“ hängt an der Verwaltung: Er erscheint, sobald dort ein
- * Produkt sichtbar geschaltet ist, und verschwindet mit ihm. Gefragt wird
+ * Die Punkte „Academy“ und „Radar“ hängen an der Verwaltung: Sie erscheinen,
+ * sobald dort ein passendes Produkt sichtbar geschaltet ist, und verschwinden mit ihm. Gefragt wird
  * einmal beim Laden — die Seiten der Website selbst bleiben, was sie sind.
  */
 export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [academy, setAcademy] = useState(false);
+  const [radar, setRadar] = useState(false);
 
   useEffect(() => {
     let da = true;
     fetch("/api/akademie/angebot")
       .then((antwort) => (antwort.ok ? antwort.json() : null))
-      .then((daten: { produkte?: number } | null) => {
-        if (da && daten && typeof daten.produkte === "number") setAcademy(daten.produkte > 0);
+      .then((daten: { produkte?: number; radar?: boolean } | null) => {
+        if (!da || !daten) return;
+        if (typeof daten.produkte === "number") setAcademy(daten.produkte > 0);
+        setRadar(daten.radar === true);
       })
       .catch(() => undefined);
     return () => {
@@ -47,7 +52,7 @@ export function SiteHeader() {
     };
   }, []);
 
-  const nav = academy ? [...NAV.slice(0, 2), ACADEMY, ...NAV.slice(2)] : NAV;
+  const nav = [...NAV.slice(0, 2), ...(radar ? [RADAR] : []), ...(academy ? [ACADEMY] : []), ...NAV.slice(2)];
 
   return (
     <header className="sticky top-0 z-40 border-b border-[#102138] bg-[#070c15]/92 backdrop-blur">

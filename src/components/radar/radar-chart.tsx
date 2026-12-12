@@ -4,7 +4,8 @@ import { useId } from "react";
 
 import { useEinschlag, useZaehler } from "./einschlag";
 
-import { DIMENSION_MAX } from "@/lib/radar/catalog";
+// Nicht aus dem Katalog: Der käme sonst mitsamt Gewichten in den Browser.
+import { DIMENSION_MAX } from "@/lib/radar/skala";
 import type { DimensionWert } from "@/lib/radar/live";
 
 /**

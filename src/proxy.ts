@@ -20,6 +20,8 @@ const PUBLIC_PAGES = new Set([
   "/ueber-uns",
   "/kontakt",
   "/academy",
+  "/radar",
+  "/radar/willkommen",
   "/impressum",
   "/datenschutz",
 ]);
@@ -105,7 +107,11 @@ export async function proxy(req: NextRequest) {
   const canStrategy = token?.canStrategy === true;
 
   if (!isLoggedIn && !isAuthPage) {
-    return NextResponse.redirect(new URL("/login", nextUrl));
+    const anmeldung = new URL("/login", nextUrl);
+    // Wer aus der Zugangs-Mail auf seine Radar-Analyse will, soll nach der
+    // Anmeldung dort ankommen und nicht auf einer Startseite, die er nicht kennt.
+    if (nextUrl.pathname.startsWith("/radar/")) anmeldung.searchParams.set("ziel", nextUrl.pathname);
+    return NextResponse.redirect(anmeldung);
   }
 
   const isStaff = role === "ADMIN" || role === "CLOSER" || role === "STRATEGIST";

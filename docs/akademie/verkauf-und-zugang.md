@@ -35,6 +35,15 @@ Tage später. Der Zugang entsteht beim Abschluss. Gibt die Bank die
 Lastschrift zurück (`checkout.session.async_payment_failed`), wird der Kauf
 als storniert geführt und die Berechtigung widerrufen; das Konto bleibt.
 
+## Zwei Arten von Produkten
+
+Ein Produkt ist ein **Kurs** oder das **Radar** zur Selbstanalyse. Beide
+laufen über dieselbe Kasse, dasselbe Konto und dieselbe Verwaltung; getrennt
+wird beim Zugang: Ein Kurs öffnet die Academy, das Radar den Bereich
+`/radar`. Das Radar hat seine eigene Seite auf der Website (`/radar`) und
+seinen eigenen Punkt in der Kopfzeile. Einzelheiten:
+`docs/okun-radar-selbstanalyse.md`.
+
 ## Verwalten
 
 Alles unter Verwaltung → OKUN Academy: Produkte mit Preis, „sichtbar“ und
