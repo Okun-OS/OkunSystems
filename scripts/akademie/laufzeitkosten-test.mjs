@@ -350,6 +350,11 @@ async function bediene(seite) {
     if (await hake("Fragen")) getan.push("Im Datenlabor eine Frage umstellen");
     await warte(300);
     await klicke("Bericht erzeugen", /\S/, 300, '[aria-label^="Datenlabor"] section[aria-label="Prüfung"]');
+  } else if (await hake("Kriterien")) {
+    // Vorauswahl: ein Kriterium umschalten, den Bericht erzeugen.
+    getan.push("Im Datenlabor ein Kriterium umschalten");
+    await warte(300);
+    await klicke("Bericht erzeugen", /\S/, 300, '[aria-label^="Datenlabor"] section[aria-label="Prüfung"]');
   }
   // Bühne
   if (await klicke("Animation abspielen", /^(Animation abspielen|Abspielen|Von vorn)$/, 2500)) {

@@ -50,6 +50,38 @@ export interface Auswertung {
   ohneVorzeichen?: string;
 }
 
+/** Woran ein Kriterium eine Zeile misst: ein Wert, eine Obergrenze, eine Untergrenze. */
+export interface Bedingung {
+  ist?: string;
+  hoechstens?: number;
+  mindestens?: number;
+}
+
+/**
+ * Ein Kriterium einer Vorauswahl: eine Spalte und eine Bedingung. `anforderung`
+ * heißt: Das ist, was die Aufgabe wirklich verlangt. `stellvertreter` heißt: Es
+ * soll etwas anderes anzeigen, als es misst.
+ */
+export interface Kriterium {
+  spalte: string;
+  text: string;
+  bedingung: Bedingung;
+  art: "anforderung" | "stellvertreter";
+  /** Warum es trägt — oder warum nicht. Steht in der Prüfung, sobald das Kriterium an ist. */
+  begruendung: string;
+}
+
+/** Eine Vorauswahl über die Zeilen einer Tabelle — und die Spalte, an der ihr Ergebnis geprüft wird. */
+export interface Auswahl {
+  /** Wofür ausgewählt wird. */
+  wofuer: string;
+  /** Die Spalte, nach der die Quoten verglichen werden. Sie ist nie ein Kriterium. */
+  gruppe: string;
+  /** Die Spalte, die eine Zeile benennt — etwa die Nummer der Bewerbung. */
+  name: string;
+  kriterien: Kriterium[];
+}
+
 export interface Tabelle {
   id: string;
   titel: string;
@@ -61,6 +93,8 @@ export interface Tabelle {
   spalten: Spalte[];
   zeilen: Zelle[][];
   auswertungen: Auswertung[];
+  /** Mit Vorauswahl ist die Tabelle keine Weitergabe, sondern eine Auswahl: Kriterien an und aus, Quoten je Gruppe. */
+  auswahl?: Auswahl;
 }
 
 /** Ein vorbereiteter Stand: eine Tabelle, die gestrichenen Spalten, die gestellten Fragen. */
@@ -71,6 +105,8 @@ export interface Vorgabe {
   tabelle: string;
   gestrichen: string[];
   gefragt: string[];
+  /** Bei einer Vorauswahl: die Spalten der eingeschalteten Kriterien. */
+  aktiv?: string[];
 }
 
 export interface Labor {
@@ -83,7 +119,12 @@ export interface Lage {
   tabelle: string;
   gestrichen: string[];
   gefragt: string[];
+  /** Bei einer Vorauswahl: die Spalten der eingeschalteten Kriterien — sonst leer. */
+  aktiv: string[];
 }
+
+/** Eine Lage, wie sie hereinkommt: Bei einer Weitergabe darf `aktiv` fehlen. */
+export type Lageeingabe = Omit<Lage, "aktiv"> & { aktiv?: string[] };
 
 export interface Ergebniszeile {
   gruppe: string[];
@@ -174,22 +215,25 @@ export function leseLage(labor: Labor, roh: unknown): Lage {
   const t = labor.tabellen.find((x) => x.id === o.tabelle);
   if (!t) {
     const erste = labor.szenarien[0];
-    return erste ? leseLage(labor, { tabelle: erste.tabelle, gestrichen: erste.gestrichen, gefragt: erste.gefragt }) : { tabelle: labor.tabellen[0].id, gestrichen: [], gefragt: [] };
+    return erste ? leseLage(labor, { tabelle: erste.tabelle, gestrichen: erste.gestrichen, gefragt: erste.gefragt, aktiv: erste.aktiv }) : { tabelle: labor.tabellen[0].id, gestrichen: [], gefragt: [], aktiv: [] };
   }
   const liste = (x: unknown) => new Set(Array.isArray(x) ? x.filter((y): y is string => typeof y === "string") : []);
   const gestrichen = liste(o.gestrichen);
   const gefragt = liste(o.gefragt);
+  const aktiv = liste(o.aktiv);
   return {
     tabelle: t.id,
     gestrichen: t.spalten.filter((s) => gestrichen.has(s.key)).map((s) => s.key),
     gefragt: t.auswertungen.filter((a) => gefragt.has(a.id)).map((a) => a.id),
+    aktiv: (t.auswahl?.kriterien ?? []).filter((k) => aktiv.has(k.spalte)).map((k) => k.spalte),
   };
 }
 
-export const gleicheLage = (a: Lage, b: Lage): boolean => a.tabelle === b.tabelle && a.gestrichen.join("|") === b.gestrichen.join("|") && a.gefragt.join("|") === b.gefragt.join("|");
+export const gleicheLage = (a: Lage, b: Lage): boolean =>
+  a.tabelle === b.tabelle && a.gestrichen.join("|") === b.gestrichen.join("|") && a.gefragt.join("|") === b.gefragt.join("|") && a.aktiv.join("|") === b.aktiv.join("|");
 
 /** Der vorbereitete Stand, der genau dieser Lage entspricht — oder keiner. */
-export function erkenne(labor: Labor, lage: Lage): Vorgabe | null {
+export function erkenne(labor: Labor, lage: Lageeingabe): Vorgabe | null {
   const l = leseLage(labor, lage);
   return labor.szenarien.find((v) => gleicheLage(lageVon(labor, v), l)) ?? null;
 }
@@ -242,7 +286,7 @@ export function werte(t: Tabelle, a: Auswertung, da: ReadonlySet<string>): Rechn
 const gleicheRechnung = (a: Rechnung, b: Rechnung) => JSON.stringify(a.zeilen) === JSON.stringify(b.zeilen) && a.gesamt === b.gesamt;
 
 /** Das Ergebnis einer Lage: was hinausgeht, was sich beantworten lässt, was dabei auffällt. */
-export function rechne(labor: Labor, roh: Lage): Ergebnis {
+export function rechne(labor: Labor, roh: Lageeingabe): Ergebnis {
   const lage = leseLage(labor, roh);
   const t = tabelleVon(labor, lage.tabelle);
   const weg = new Set(lage.gestrichen);
@@ -319,6 +363,139 @@ export function rechne(labor: Labor, roh: Lage): Ergebnis {
       unnoetig: unnoetig.length,
     },
   };
+}
+
+// ——— Vorauswahl ———
+
+/** Trifft die Bedingung auf diesen Wert zu? Ein Text wird als Text verglichen, eine Grenze nur mit einer Zahl. */
+export function trifft(b: Bedingung, z: Zelle): boolean {
+  if (b.ist !== undefined && String(z) !== b.ist) return false;
+  if (b.hoechstens !== undefined && !(typeof z === "number" && z <= b.hoechstens)) return false;
+  if (b.mindestens !== undefined && !(typeof z === "number" && z >= b.mindestens)) return false;
+  return true;
+}
+
+export interface Auswahlzeile {
+  name: string;
+  zellen: Zelle[];
+  gruppe: string;
+  /** Kommt mit den eingeschalteten Kriterien weiter. */
+  weiter: boolean;
+  /** Die eingeschalteten Kriterien, an denen die Zeile scheitert. */
+  scheitert: Kriterium[];
+  /** Erfüllt, was die Aufgabe wirklich verlangt — gleich, was eingeschaltet ist. */
+  erfuellt: boolean;
+}
+
+export interface Quote {
+  gruppe: string;
+  alle: number;
+  weiter: number;
+  /** In ganzen Prozent. */
+  prozent: number;
+}
+
+/** `leer`: kein Kriterium ist an. `stellvertreter`: mindestens eines misst etwas anderes, als es anzeigen soll. `luecke`: nur Anforderungen, aber nicht alle. `sachlich`: genau die Anforderungen. */
+export type Auswahlstand = "leer" | "stellvertreter" | "luecke" | "sachlich";
+
+export interface Auswahlbefund {
+  art: "leer" | "stellvertreter" | "anforderung-fehlt" | "folge" | "abstand" | "rangliste";
+  stufe: "fehler" | "hinweis";
+  text: string;
+}
+
+export interface Auswahlergebnis {
+  tabelle: Tabelle;
+  auswahl: Auswahl;
+  lage: Lage;
+  aktiv: Kriterium[];
+  zeilen: Auswahlzeile[];
+  weiter: number;
+  quoten: Quote[];
+  /** Der größte Unterschied zwischen zwei Gruppen, in Prozentpunkten. */
+  abstand: number;
+  /** Erfüllen die Anforderung, kommen aber nicht weiter. */
+  erfuelltAberRaus: Auswahlzeile[];
+  /** Kommen weiter, erfüllen die Anforderung aber nicht. */
+  weiterOhneErfuellt: Auswahlzeile[];
+  befunde: Auswahlbefund[];
+  stand: Auswahlstand;
+}
+
+const mal = (n: number, eins: string, viele: string) => (n === 1 ? `eine ${eins}` : `${n} ${viele}`);
+
+/** Das Ergebnis einer Vorauswahl: wer weiterkommt, die Quote je Gruppe, und was dabei auffällt. */
+export function waehle(labor: Labor, roh: Lageeingabe): Auswahlergebnis | null {
+  const lage = leseLage(labor, roh);
+  const t = tabelleVon(labor, lage.tabelle);
+  const a = t.auswahl;
+  if (!a) return null;
+  const ort = new Map(t.spalten.map((s, i) => [s.key, i]));
+  const wert = (z: Zelle[], key: string) => z[ort.get(key) as number];
+  const aktiv = a.kriterien.filter((k) => lage.aktiv.includes(k.spalte));
+  const noetig = a.kriterien.filter((k) => k.art === "anforderung");
+  const zeilen: Auswahlzeile[] = t.zeilen.map((z) => {
+    const scheitert = aktiv.filter((k) => !trifft(k.bedingung, wert(z, k.spalte)));
+    return { name: String(wert(z, a.name)), zellen: z, gruppe: String(wert(z, a.gruppe)), weiter: scheitert.length === 0, scheitert, erfuellt: noetig.every((k) => trifft(k.bedingung, wert(z, k.spalte))) };
+  });
+  const gruppen = [...new Set(zeilen.map((z) => z.gruppe))];
+  const quoten: Quote[] = gruppen.map((g) => {
+    const alle = zeilen.filter((z) => z.gruppe === g);
+    const weiter = alle.filter((z) => z.weiter).length;
+    return { gruppe: g, alle: alle.length, weiter, prozent: Math.round((weiter / alle.length) * 100) };
+  });
+  const abstand = quoten.length ? Math.max(...quoten.map((q) => q.prozent)) - Math.min(...quoten.map((q) => q.prozent)) : 0;
+  const erfuelltAberRaus = zeilen.filter((z) => z.erfuellt && !z.weiter);
+  const weiterOhneErfuellt = zeilen.filter((z) => !z.erfuellt && z.weiter);
+  const stellvertreter = aktiv.filter((k) => k.art === "stellvertreter");
+  const fehlend = noetig.filter((k) => !aktiv.includes(k));
+  const stand: Auswahlstand = aktiv.length === 0 ? "leer" : stellvertreter.length > 0 ? "stellvertreter" : fehlend.length > 0 ? "luecke" : "sachlich";
+
+  const befunde: Auswahlbefund[] = [];
+  const eins = t.zeile.eins;
+  const viele = t.zeile.viele;
+  if (aktiv.length === 0) befunde.push({ art: "leer", stufe: "hinweis", text: `Kein Kriterium ist eingeschaltet: Jede ${eins} kommt weiter. Eine Vorauswahl findet nicht statt.` });
+  for (const k of stellvertreter) befunde.push({ art: "stellvertreter", stufe: "fehler", text: `„${k.text}“: ${k.begruendung}` });
+  if (aktiv.length > 0) for (const k of fehlend) befunde.push({ art: "anforderung-fehlt", stufe: "fehler", text: `„${k.text}“ ist nicht eingeschaltet. ${k.begruendung}` });
+  if (aktiv.length > 0 && (erfuelltAberRaus.length > 0 || weiterOhneErfuellt.length > 0)) {
+    const teile: string[] = [];
+    if (erfuelltAberRaus.length > 0) teile.push(`${mal(erfuelltAberRaus.length, eins, viele)} ${erfuelltAberRaus.length === 1 ? "erfüllt" : "erfüllen"} die Anforderung und ${erfuelltAberRaus.length === 1 ? "kommt" : "kommen"} trotzdem nicht weiter (${reihe(erfuelltAberRaus.map((z) => z.name))})`);
+    if (weiterOhneErfuellt.length > 0) teile.push(`${mal(weiterOhneErfuellt.length, eins, viele)} ${weiterOhneErfuellt.length === 1 ? "kommt" : "kommen"} weiter, ohne sie zu erfüllen (${reihe(weiterOhneErfuellt.map((z) => z.name))})`);
+    befunde.push({ art: "folge", stufe: "fehler", text: `${teile.join("; ").replace(/^e/, "E")}.` });
+  }
+  if (aktiv.length > 0 && abstand > 0) {
+    befunde.push({ art: "abstand", stufe: "hinweis", text: `Die Quoten liegen ${abstand} Prozentpunkte auseinander (${quoten.map((q) => `${q.gruppe}: ${q.prozent} %`).join(", ")}). Das ist ein Anlass zu prüfen, woran es liegt — kein Urteil.` });
+  }
+  if (stand === "sachlich") befunde.push({ art: "rangliste", stufe: "hinweis", text: `Die Vorauswahl sagt, wer die Anforderung erfüllt — nicht, wer besser ist. Sie bildet keine Rangliste; die Entscheidung trifft ein Mensch.` });
+  return { tabelle: t, auswahl: a, lage, aktiv, zeilen, weiter: zeilen.filter((z) => z.weiter).length, quoten, abstand, erfuelltAberRaus, weiterOhneErfuellt, befunde, stand };
+}
+
+export const AUSWAHLSTAND: Record<Auswahlstand, { titel: string; text: string }> = {
+  leer: { titel: "Es findet keine Vorauswahl statt", text: "Kein Kriterium ist eingeschaltet." },
+  stellvertreter: { titel: "Ein Stellvertreter entscheidet mit", text: "Mindestens ein eingeschaltetes Kriterium misst etwas anderes, als es anzeigen soll." },
+  luecke: { titel: "Die Anforderung wird nicht ganz geprüft", text: "Kein Stellvertreter ist eingeschaltet — aber auch nicht alles, was die Aufgabe verlangt." },
+  sachlich: { titel: "Nur die Anforderung entscheidet", text: "Eingeschaltet ist genau das, was die Aufgabe verlangt — für alle gleich." },
+};
+
+/** Die Vorauswahl als Textdatei: die Kriterien, wer weiterkommt, die Quoten, die Prüfung, die Grenzen. */
+export function alsAuswahlbericht(p: { titel: string; ergebnis: Auswahlergebnis; hinweise: string[]; datum: string }): string {
+  const e = p.ergebnis;
+  const t = e.tabelle;
+  const z: string[] = [`# ${p.titel}`, "", `Stand vom ${p.datum} · ${t.titel} · Vorauswahl für: ${e.auswahl.wofuer}`, "", "## Eingeschaltete Kriterien", ""];
+  if (e.aktiv.length === 0) z.push("Keine.");
+  for (const k of e.aktiv) z.push(`- ${k.text}`);
+  z.push("", "## Wer weiterkommt", "", `${e.weiter} von ${e.zeilen.length} ${t.zeile.viele}.`, "");
+  z.push(`| ${t.spalten.map((s) => zelleMd(s.label)).join(" | ")} | Ergebnis |`, `| ${t.spalten.map((s) => (s.art === "zahl" ? "---:" : "---")).join(" | ")} | --- |`);
+  for (const zeile of e.zeilen) z.push(`| ${zeile.zellen.map((c, i) => zelleMd(alsZelle(c, t.spalten[i]))).join(" | ")} | ${zeile.weiter ? "weiter" : `nicht weiter: ${zeile.scheitert.map((k) => k.text).join("; ")}`} |`);
+  z.push("", "## Quote je Gruppe", "");
+  for (const q of e.quoten) z.push(`- ${q.gruppe}: ${q.weiter} von ${q.alle} (${q.prozent} %)`);
+  z.push("", "## Prüfung", "", `**${AUSWAHLSTAND[e.stand].titel}.** ${AUSWAHLSTAND[e.stand].text}`, "");
+  for (const b of e.befunde) z.push(`- ${b.stufe === "fehler" ? "Befund" : "Hinweis"}: ${b.text}`);
+  if (e.befunde.length > 0) z.push("");
+  z.push("## Grenzen", "");
+  for (const h of p.hinweise) z.push(`- ${h}`);
+  z.push("", "Die Daten sind erfunden. Gerechnet wird mit festen Regeln; es rechnet kein KI-Modell, und niemand wird bewertet.", "");
+  return z.join("\n");
 }
 
 export const STANDTEXT: Record<Stand, { titel: string; text: string }> = {
@@ -405,7 +582,26 @@ export function pruefeLabor(labor: Labor): string[] {
       if (a.eindeutig && a.eindeutig.length === 0) f.push(`${t.titel}, „${a.kurz}“: Der Schlüssel ist leer.`);
       if (new Set(a.gruppe).size !== a.gruppe.length) f.push(`${t.titel}, „${a.kurz}“: Die Gruppe nennt eine Spalte zweimal.`);
     }
-    // Jede Spalte mit besonderem Schutz ohne Verwendung ist gewollt; eine Spalte, die niemand je braucht und die kein Merkmal trägt, auch.
+    if (t.auswahl) {
+      const a = t.auswahl;
+      if (!spalten.has(a.gruppe)) f.push(`${t.titel}: Die Vorauswahl vergleicht nach der Spalte „${a.gruppe}“, die es nicht gibt.`);
+      if (!spalten.has(a.name)) f.push(`${t.titel}: Die Vorauswahl benennt Zeilen nach der Spalte „${a.name}“, die es nicht gibt.`);
+      for (const d of doppelte(a.kriterien.map((k) => k.spalte))) f.push(`${t.titel}: Für die Spalte „${d}“ gibt es zwei Kriterien.`);
+      for (const k of a.kriterien) {
+        const s = spalten.get(k.spalte);
+        if (!s) {
+          f.push(`${t.titel}: Das Kriterium „${k.text}“ nennt die Spalte „${k.spalte}“, die es nicht gibt.`);
+          continue;
+        }
+        if (k.spalte === a.gruppe) f.push(`${t.titel}: „${s.label}“ ist die Spalte, an der das Ergebnis geprüft wird — sie kann kein Kriterium sein.`);
+        const b = k.bedingung;
+        if (b.ist === undefined && b.hoechstens === undefined && b.mindestens === undefined) f.push(`${t.titel}: Das Kriterium „${k.text}“ hat keine Bedingung.`);
+        if ((b.hoechstens !== undefined || b.mindestens !== undefined) && s.art !== "zahl") f.push(`${t.titel}: Das Kriterium „${k.text}“ setzt eine Grenze an „${s.label}“ — das ist keine Zahlenspalte.`);
+        if (b.ist !== undefined && s.art !== "text") f.push(`${t.titel}: Das Kriterium „${k.text}“ vergleicht „${s.label}“ mit einem Text — das ist eine Zahlenspalte.`);
+      }
+      if (!a.kriterien.some((k) => k.art === "anforderung")) f.push(`${t.titel}: Die Vorauswahl nennt keine Anforderung — es fehlt, woran ein Stellvertreter gemessen wird.`);
+      if (new Set(t.zeilen.map((z) => String(z[t.spalten.findIndex((s) => s.key === a.gruppe)]))).size < 2 && spalten.has(a.gruppe)) f.push(`${t.titel}: Die Vorauswahl braucht mindestens zwei Gruppen zum Vergleichen.`);
+    }
   }
   for (const v of labor.szenarien) {
     const t = labor.tabellen.find((x) => x.id === v.tabelle);
@@ -415,6 +611,8 @@ export function pruefeLabor(labor: Labor): string[] {
     }
     for (const k of v.gestrichen) if (!t.spalten.some((s) => s.key === k)) f.push(`Der vorbereitete Stand „${v.titel}“ streicht die Spalte „${k}“, die es nicht gibt.`);
     for (const k of v.gefragt) if (!t.auswertungen.some((a) => a.id === k)) f.push(`Der vorbereitete Stand „${v.titel}“ stellt die Frage „${k}“, die es nicht gibt.`);
+    for (const k of v.aktiv ?? []) if (!t.auswahl?.kriterien.some((x) => x.spalte === k)) f.push(`Der vorbereitete Stand „${v.titel}“ schaltet das Kriterium „${k}“ ein, das es nicht gibt.`);
+    if (t.auswahl && (v.gestrichen.length > 0 || v.gefragt.length > 0)) f.push(`Der vorbereitete Stand „${v.titel}“ streicht Spalten oder stellt Fragen — „${t.titel}“ ist eine Vorauswahl.`);
     if (new Set(v.gestrichen).size !== v.gestrichen.length || new Set(v.gefragt).size !== v.gefragt.length) f.push(`Der vorbereitete Stand „${v.titel}“ nennt etwas zweimal.`);
   }
   if (f.length === 0) {

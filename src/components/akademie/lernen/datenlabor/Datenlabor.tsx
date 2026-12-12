@@ -1,17 +1,23 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { CheckCircle2, ChevronRight, CircleAlert, Columns3, Download, FileSpreadsheet, Info, RotateCcw, Scissors, Send, TriangleAlert } from "lucide-react";
+import { Fragment, useEffect, useRef, useState } from "react";
+import { CheckCircle2, ChevronRight, CircleAlert, Columns3, Download, FileSpreadsheet, Info, RotateCcw, Scissors, Send, TriangleAlert, Users } from "lucide-react";
 
-import { MERKMALNAME, STANDTEXT, alsBericht, alsZahl, alsZelle, erkenne, lageVon, leseLage, rechne, reihe, type Antwort, type Labor, type Lage } from "@/lib/akademie/lernen/datenlabor";
+import { AUSWAHLSTAND, MERKMALNAME, STANDTEXT, alsAuswahlbericht, alsBericht, alsZahl, alsZelle, erkenne, lageVon, leseLage, rechne, reihe, waehle, type Antwort, type Auswahlergebnis, type Labor, type Lage } from "@/lib/akademie/lernen/datenlabor";
 import type { DatenlaborInhalt } from "@/lib/akademie/lernen/schema";
 
 import { Aufloesung, Auftragskarten, Schrittband, knopf, ladeHerunter, type Schritt } from "../teile/Schritte";
 
-type Teil = { gestrichen: string[]; gefragt: string[] };
+type Teil = { gestrichen: string[]; gefragt: string[]; aktiv: string[] };
 type Stand = { v: 1; schritt: string; tabelle: string; lagen: Record<string, Teil>; offen: string[] };
 
 const SYMBOLE = [Columns3, Scissors, FileSpreadsheet, CheckCircle2];
+const AUSWAHLFARBE = {
+  sachlich: "border-[#3ddc97]/40 bg-[#3ddc97]/[0.05] text-[#7be8b8]",
+  luecke: "border-[#f5a524]/40 bg-[#f5a524]/[0.05] text-[#f5c46b]",
+  stellvertreter: "border-[#ff6b6b]/40 bg-[#ff6b6b]/[0.04] text-[#ff9c9c]",
+  leer: "border-[#1a2840] bg-[#080c14] text-[#c9d4e4]",
+} as const;
 const STANDFARBE = {
   sparsam: "border-[#3ddc97]/40 bg-[#3ddc97]/[0.05] text-[#7be8b8]",
   zuviel: "border-[#f5a524]/40 bg-[#f5a524]/[0.05] text-[#f5c46b]",
@@ -28,8 +34,8 @@ function leseStand(roh: unknown, inhalt: DatenlaborInhalt): Stand {
     // Jede Tabelle beginnt mit ihrem ersten vorbereiteten Stand — oder mit dem, was gespeichert ist.
     const anfang = labor.szenarien.find((v) => v.tabelle === t.id);
     const alt = gespeichert[t.id] && typeof gespeichert[t.id] === "object" ? (gespeichert[t.id] as Record<string, unknown>) : null;
-    const lage = leseLage(labor, alt ? { tabelle: t.id, gestrichen: alt.gestrichen, gefragt: alt.gefragt } : { tabelle: t.id, gestrichen: anfang?.gestrichen ?? [], gefragt: anfang?.gefragt ?? [] });
-    lagen[t.id] = { gestrichen: lage.gestrichen, gefragt: lage.gefragt };
+    const lage = leseLage(labor, alt ? { tabelle: t.id, gestrichen: alt.gestrichen, gefragt: alt.gefragt, aktiv: alt.aktiv } : { tabelle: t.id, gestrichen: anfang?.gestrichen ?? [], gefragt: anfang?.gefragt ?? [], aktiv: anfang?.aktiv ?? [] });
+    lagen[t.id] = { gestrichen: lage.gestrichen, gefragt: lage.gefragt, aktiv: lage.aktiv };
   }
   return {
     v: 1,
@@ -106,6 +112,158 @@ function Antwortkarte({ x }: { x: Antwort }) {
 }
 
 /**
+ * Die Vorauswahl: links die Kriterien zum Ein- und Ausschalten, rechts, wer
+ * damit weiterkommt, die Quote je Gruppe und die Prüfung. Was ein Kriterium
+ * taugt, steht erst in der Prüfung — nicht am Schalter.
+ */
+function Vorauswahl({ w, grenzen, onSchalte, onExport, knopftext }: { w: Auswahlergebnis; grenzen: React.ReactNode; onSchalte: (spalte: string) => void; onExport: () => void; knopftext: string }) {
+  const t = w.tabelle;
+  const spalte = (key: string) => t.spalten.find((s) => s.key === key);
+  const fehler = w.befunde.filter((b) => b.stufe === "fehler");
+  const hinweise = w.befunde.filter((b) => b.stufe === "hinweis");
+  // Das Ergebnis steht gleich neben dem Namen der Zeile — nicht am rechten Rand, wo es auf schmalen Flächen aus dem Bild rollt.
+  const reihenfolge = [...t.spalten.map((s, i) => ({ s, i })).filter((x) => x.s.key === w.auswahl.name), ...t.spalten.map((s, i) => ({ s, i })).filter((x) => x.s.key !== w.auswahl.name)];
+  return (
+    <div className="grid items-start gap-4 lg:grid-cols-[1fr_1.3fr]">
+      <div className="min-w-0 space-y-4">
+        <section className="rounded-xl border border-[#1a2840] bg-[#0c1520] p-5" aria-label="Kriterien">
+          <fieldset>
+            <legend className="text-[13px] font-semibold text-[#f0f0f0]">Was in die Vorauswahl eingeht</legend>
+            <p className="mt-1 text-[12px] leading-snug text-[#a8b6c8]">Ein Haken heißt: Das Kriterium entscheidet mit. Ausgewählt wird für: {w.auswahl.wofuer}.</p>
+            <ul className="mt-3 space-y-2">
+              {w.auswahl.kriterien.map((k) => {
+                const an = w.lage.aktiv.includes(k.spalte);
+                return (
+                  <li key={k.spalte} data-kriterium={k.spalte} data-aktiv={an ? 1 : 0}>
+                    <label className={`flex cursor-pointer items-start gap-3 rounded-lg border px-3.5 py-2.5 transition-colors motion-reduce:transition-none ${an ? "border-[#00b8ff]/45 bg-[#00b8ff]/[0.05]" : "border-[#12203a] bg-[#080c14] hover:border-[#33496b]"}`}>
+                      <input type="checkbox" checked={an} onChange={() => onSchalte(k.spalte)} className="mt-0.5 h-4 w-4 shrink-0 accent-[#00b8ff]" />
+                      <span className="min-w-0">
+                        <span className="block text-[13px] font-semibold text-[#f0f0f0]">{k.text}</span>
+                        <span className="block text-[12px] leading-snug text-[#a8b6c8]">liest die Spalte „{spalte(k.spalte)?.label}“</span>
+                      </span>
+                    </label>
+                  </li>
+                );
+              })}
+            </ul>
+            <p className="mt-3 text-[11.5px] leading-snug text-[#8a9bb0]">„{spalte(w.auswahl.gruppe)?.label}“ ist kein Kriterium und lässt sich nicht einschalten. An dieser Spalte wird nur das Ergebnis geprüft.</p>
+          </fieldset>
+        </section>
+        {grenzen}
+      </div>
+
+      <div className="min-w-0 space-y-4">
+        <section className="rounded-xl border border-[#1a2840] bg-[#0c1520] p-5" aria-label="Wer weiterkommt" aria-live="polite">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h4 className="text-[13px] font-semibold text-[#f0f0f0]">Wer weiterkommt</h4>
+            <span className="font-mono text-[11px] text-[#8a9bb0]" data-weiter={w.weiter}>
+              {w.weiter} von {w.zeilen.length} {t.zeile.viele}
+            </span>
+          </div>
+          <div className="mt-3 overflow-x-auto rounded-lg border border-[#12203a] focus-visible:border-[#00b8ff]/70 focus-visible:outline-none" role="region" aria-label="Die Tabelle mit dem Ergebnis der Vorauswahl" tabIndex={0}>
+            <table className="w-full border-collapse text-left text-[12.5px]" data-auswahl>
+              <caption className="sr-only">
+                {w.zeilen.length} {t.zeile.viele}; {w.weiter} kommen mit den eingeschalteten Kriterien weiter
+              </caption>
+              <thead>
+                <tr className="border-b border-[#12203a] bg-[#080c14]">
+                  {reihenfolge.map(({ s }, n) => (
+                    <Fragment key={s.key}>
+                      <th scope="col" className={`whitespace-nowrap px-3 py-2 font-semibold text-[#f0f0f0] ${s.art === "zahl" ? "text-right" : ""}`}>
+                        {s.label}
+                      </th>
+                      {n === 0 && (
+                        <th scope="col" className="whitespace-nowrap px-3 py-2 font-semibold text-[#f0f0f0]">
+                          Ergebnis
+                        </th>
+                      )}
+                    </Fragment>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {w.zeilen.map((z) => (
+                  <tr key={z.name} data-zeile={z.name} data-weiter={z.weiter ? 1 : 0} className="border-b border-[#12203a] last:border-b-0">
+                    {reihenfolge.map(({ s, i }, n) => (
+                      <Fragment key={s.key}>
+                        <td data-spalte={s.key} className={`whitespace-nowrap px-3 py-1.5 ${z.weiter ? "text-[#c9d4e4]" : "text-[#8a9bb0]"} ${s.art === "zahl" ? "text-right font-mono" : ""}`}>
+                          {alsZelle(z.zellen[i], s)}
+                        </td>
+                        {n === 0 && (
+                          <td data-ergebnis className={`whitespace-nowrap px-3 py-1.5 ${z.weiter ? "text-[#7be8b8]" : "text-[#f5c46b]"}`}>
+                            {z.weiter ? "weiter" : `nicht weiter · ${z.scheitert.map((k) => spalte(k.spalte)?.label).join(", ")}`}
+                          </td>
+                        )}
+                      </Fragment>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section className="rounded-xl border border-[#1a2840] bg-[#0c1520] p-5" aria-label="Quoten" aria-live="polite">
+          <h4 className="flex items-center gap-2 text-[13px] font-semibold text-[#f0f0f0]">
+            <Users size={14} className="text-[#8ad8ff]" /> Quote je {spalte(w.auswahl.gruppe)?.label}
+          </h4>
+          <ul className="mt-3 space-y-2.5">
+            {w.quoten.map((q) => (
+              <li key={q.gruppe} data-quote={q.gruppe} data-prozent={q.prozent} data-zahl={q.weiter}>
+                <p className="flex items-baseline justify-between gap-3 text-[12.5px]">
+                  <span className="text-[#c9d4e4]">{q.gruppe}</span>
+                  <span className="font-mono text-[#f0f0f0]">
+                    {q.weiter} von {q.alle} · {q.prozent} %
+                  </span>
+                </p>
+                <div className="mt-1 h-2 overflow-hidden rounded-full bg-[#12203a]" aria-hidden>
+                  <div className="h-full rounded-full bg-[#00b8ff] transition-[width] duration-300 motion-reduce:transition-none" style={{ width: `${q.prozent}%` }} />
+                </div>
+              </li>
+            ))}
+          </ul>
+          <dl className="mt-4 grid grid-cols-2 gap-3 border-t border-[#12203a] pt-3">
+            <div data-raus={w.erfuelltAberRaus.length}>
+              <dt className="text-[11.5px] leading-snug text-[#a8b6c8]">erfüllen die Anforderung, kommen aber nicht weiter</dt>
+              <dd className={`mt-1 font-mono text-[18px] ${w.erfuelltAberRaus.length > 0 ? "text-[#ff9c9c]" : "text-[#f0f0f0]"}`}>{w.erfuelltAberRaus.length}</dd>
+            </div>
+            <div data-ohne={w.weiterOhneErfuellt.length}>
+              <dt className="text-[11.5px] leading-snug text-[#a8b6c8]">kommen weiter, ohne die Anforderung zu erfüllen</dt>
+              <dd className={`mt-1 font-mono text-[18px] ${w.weiterOhneErfuellt.length > 0 ? "text-[#f5c46b]" : "text-[#f0f0f0]"}`}>{w.weiterOhneErfuellt.length}</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section className="rounded-xl border border-[#1a2840] bg-[#0c1520] p-5" aria-label="Prüfung" aria-live="polite">
+          <div className="flex flex-wrap items-center gap-2">
+            <h4 className="text-[13px] font-semibold text-[#f0f0f0]">Prüfung</h4>
+            <span className="flex-1" />
+            <button type="button" className={knopf} title="Kriterien, Ergebnis, Quoten und Prüfung dieses Stands als Textdatei" onClick={onExport}>
+              <Download size={12} /> {knopftext}
+            </button>
+          </div>
+          <div className={`mt-3 rounded-lg border px-4 py-3 ${AUSWAHLFARBE[w.stand]}`} data-stand={w.stand}>
+            <p className="text-[13.5px] font-semibold">{AUSWAHLSTAND[w.stand].titel}</p>
+            <p className="mt-0.5 text-[12.5px] leading-relaxed text-[#c9d4e4]">{AUSWAHLSTAND[w.stand].text}</p>
+          </div>
+          {w.befunde.length > 0 && (
+            <ul className="mt-3 space-y-2">
+              {[...fehler, ...hinweise].map((b, i) => (
+                <li key={i} data-befund={b.art} data-stufe={b.stufe} className={`flex items-start gap-2 text-[12.5px] leading-relaxed ${b.stufe === "fehler" ? "text-[#ff9c9c]" : "text-[#f5c46b]"}`}>
+                  {b.stufe === "fehler" ? <CircleAlert size={14} className="mt-0.5 shrink-0" /> : <TriangleAlert size={14} className="mt-0.5 shrink-0" />}
+                  <span>{b.text}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+          <p className="mt-3 text-[11.5px] leading-snug text-[#8a9bb0]">Gerechnet wird mit festen Regeln an den Zeilen dieser Tabelle. Die Daten sind erfunden; es rechnet kein KI-Modell, und niemand wird bewertet.</p>
+        </section>
+      </div>
+    </div>
+  );
+}
+
+/**
  * Das Datenlabor einer Lektion.
  *
  * Links die Entscheidungen: welche Fragen gestellt sind und welche Spalten
@@ -137,6 +295,20 @@ export function Datenlabor({ inhalt, gespeichert, onStand, titel }: { inhalt: Da
   const gestellt = e.antworten.filter((x) => x.gefragt);
   const fehler = e.befunde.filter((b) => b.stufe === "fehler");
   const hinweise = e.befunde.filter((b) => b.stufe === "hinweis");
+  const wahl = waehle(labor, lage);
+  const grenzen = (
+    <section className="rounded-xl border border-[#1a2840] bg-[#0c1520] p-5" aria-label="Grenzen">
+      <h4 className="mb-2.5 text-[13px] font-semibold text-[#f0f0f0]">Was dieses Labor nicht kann</h4>
+      <ul className="space-y-1.5 text-[12.5px] leading-relaxed text-[#c9d4e4]">
+        {inhalt.grenzen.map((g, i) => (
+          <li key={i} className="flex gap-2">
+            <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-[#33496b]" aria-hidden />
+            {g}
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
 
   /** Wechselt den Schritt — und mit ihm die Tabelle, wenn der Schritt an einer anderen arbeitet. Die Lage jeder Tabelle bleibt stehen. */
   const zuSchritt = (key: string) =>
@@ -145,12 +317,12 @@ export function Datenlabor({ inhalt, gespeichert, onStand, titel }: { inhalt: Da
       return { ...s, schritt: key, tabelle: ziel?.tabelle && labor.tabellen.some((x) => x.id === ziel.tabelle) ? ziel.tabelle : s.tabelle };
     });
   const setze = (teil: (alt: Teil) => Teil) => setStand((s) => ({ ...s, lagen: { ...s.lagen, [s.tabelle]: teil(s.lagen[s.tabelle]) } }));
-  const schalte = (liste: "gestrichen" | "gefragt", key: string) => setze((alt) => ({ ...alt, [liste]: alt[liste].includes(key) ? alt[liste].filter((k) => k !== key) : [...alt[liste], key] }));
+  const schalte = (liste: "gestrichen" | "gefragt" | "aktiv", key: string) => setze((alt) => ({ ...alt, [liste]: alt[liste].includes(key) ? alt[liste].filter((k) => k !== key) : [...alt[liste], key] }));
   const lade = (id: string) => {
     const v = labor.szenarien.find((x) => x.id === id);
     if (!v) return;
     const l = lageVon(labor, v);
-    setStand((s) => ({ ...s, tabelle: l.tabelle, lagen: { ...s.lagen, [l.tabelle]: { gestrichen: l.gestrichen, gefragt: l.gefragt } } }));
+    setStand((s) => ({ ...s, tabelle: l.tabelle, lagen: { ...s.lagen, [l.tabelle]: { gestrichen: l.gestrichen, gefragt: l.gefragt, aktiv: l.aktiv } } }));
   };
 
   return (
@@ -210,6 +382,9 @@ export function Datenlabor({ inhalt, gespeichert, onStand, titel }: { inhalt: Da
           </div>
         </section>
 
+        {wahl ? (
+          <Vorauswahl w={wahl} grenzen={grenzen} onSchalte={(key) => schalte("aktiv", key)} onExport={() => ladeHerunter(inhalt.export.datei, alsAuswahlbericht({ titel, ergebnis: wahl, hinweise: inhalt.grenzen, datum: new Date().toISOString().slice(0, 10) }), "text/markdown;charset=utf-8")} knopftext={inhalt.export.knopf} />
+        ) : (
         <div className="grid items-start gap-4 lg:grid-cols-[1fr_1.2fr]">
           {/* ——— Die Entscheidungen ——— */}
           <div className="min-w-0 space-y-4">
@@ -263,17 +438,7 @@ export function Datenlabor({ inhalt, gespeichert, onStand, titel }: { inhalt: Da
               </fieldset>
             </section>
 
-            <section className="rounded-xl border border-[#1a2840] bg-[#0c1520] p-5" aria-label="Grenzen">
-              <h4 className="mb-2.5 text-[13px] font-semibold text-[#f0f0f0]">Was dieses Labor nicht kann</h4>
-              <ul className="space-y-1.5 text-[12.5px] leading-relaxed text-[#c9d4e4]">
-                {inhalt.grenzen.map((g, i) => (
-                  <li key={i} className="flex gap-2">
-                    <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-[#33496b]" aria-hidden />
-                    {g}
-                  </li>
-                ))}
-              </ul>
-            </section>
+            {grenzen}
           </div>
 
           {/* ——— Was daraus folgt ——— */}
@@ -370,6 +535,7 @@ export function Datenlabor({ inhalt, gespeichert, onStand, titel }: { inhalt: Da
 
           </div>
         </div>
+        )}
 
         <Aufloesung text={schritt.aufloesung} offen={offen} onOffen={(an) => setStand((s) => ({ ...s, offen: an ? [...new Set([...s.offen, schritt.id])] : s.offen.filter((v) => v !== schritt.id) }))} />
 

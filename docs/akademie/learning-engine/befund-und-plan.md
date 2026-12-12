@@ -156,7 +156,7 @@ nicht gelesen.
 | 1 | Lektionsrahmen, Inhaltsschema, Verwaltung, Bühne, drei Referenzlektionen | gebaut und technisch geprüft; redaktionelle und rechtliche Abnahme offen — siehe [Abnahmebericht](abnahme-referenzlektionen.md) |
 | 2 | LLM Explorer (01.05), Prompt-Prüfstand (03.08), Vorlagenbibliothek (03.10); weitere Lektionen auf der Werkbank (03.06, 10.02, 10.10); Ton für Animationen | gebaut und technisch geprüft, alle sechs als Entwurf; redaktionelle und rechtliche Abnahme offen — siehe Abnahmebericht, Abschnitt 9 |
 | 3 | Weitere Animationen aus den Szenenvorlagen | alle 20 Animationen liegen vor: die Referenz 01.04 und 19 Entwürfe mit Arbeitsstimme. Dafür sind zwei Szenenarten dazugekommen (Matrix, Zeitachsen). Alle 20 sind als Video gerendert und übergeben (nicht im Repository). Offen: redaktionelle und rechtliche Abnahme, Anhören der Stimme |
-| 4 | Weitere Vorlagen: Rechner (14.01, 14.03, 07.08, 02.08 als Entwurf), Bewertungsmatrix (14.02 als Entwurf), Arbeitsmappe (alle acht Kennungen als Entwurf: 04.02, 04.07, 05.06, 06.06, 09.04, 12.05, 15.02, 15.04), Szenario (08.04, 13.03, 13.05, 15.03 als Entwurf), Datenlabor (13.01 als Entwurf), danach Vergleich, Agent, Datenbank, Software | fünf weitere Vorlagen gebaut; 9 Kennungen offen: 07.03, 08.07, 09.06 (Datenlabor steht, Lektionsdatei fehlt), 11.05, 11.08, 11.09, 12.07, 12.11, 02.09 |
+| 4 | Weitere Vorlagen: Rechner (14.01, 14.03, 07.08, 02.08 als Entwurf), Bewertungsmatrix (14.02 als Entwurf), Arbeitsmappe (alle acht Kennungen als Entwurf: 04.02, 04.07, 05.06, 06.06, 09.04, 12.05, 15.02, 15.04), Szenario (08.04, 13.03, 13.05, 15.03 als Entwurf), Datenlabor (09.06, 13.01 als Entwurf), danach Vergleich, Agent, Datenbank, Software | fünf weitere Vorlagen gebaut; 8 Kennungen offen: 07.03, 08.07 (Datenlabor steht, Lektionsdatei fehlt), 11.05, 11.08, 11.09, 12.07, 12.11, 02.09 |
 | 5 | Barrierefreiheit im Ganzen, rechtliche Freigabe, Import in den Kurs | danach |
 
 Der Umfang je Welle wird erst nach der Abnahme der Referenzen verbindlich.
@@ -235,7 +235,7 @@ Verwaltung unter „Lektionsinhalte“.
 | 08.07 | Ein intelligentes Vertriebssystem aufbauen | I | datenlabor | Vorlage steht, Lektionsdatei offen |
 | 09.03 | Bewerbungsprozesse und Interviewvorbereitung | A | motion | **Entwurf** (mit Arbeitsstimme); Fachprüfung nötig |
 | 09.04 | Onboarding und Mitarbeiterentwicklung | I | workspace | **Entwurf** (Arbeitsmappe mit Zeitplan und Zeitfenstern); Fachprüfung nötig |
-| 09.06 | Grenzen, Fairness und Risiken im KI-Recruiting | I | datenlabor | Vorlage steht, Lektionsdatei offen |
+| 09.06 | Grenzen, Fairness und Risiken im KI-Recruiting | I | datenlabor | **Entwurf** (Datenlabor als Vorauswahl: Kriterien, Quote je Gruppe); Rechtsprüfung nötig, keine Rechtsberatung |
 | 10.01 | Was Automatisierung wirklich bedeutet | A | motion | **Entwurf** (mit Arbeitsstimme) |
 | 10.02 | Geschäftsprozesse erkennen und analysieren | I | workflow-lab | **Entwurf** |
 | 10.03 | APIs, Webhooks und Schnittstellen verstehen | A | motion | **Entwurf** (mit Arbeitsstimme; neue Szene „Zeitachsen“) |

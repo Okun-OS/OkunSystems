@@ -28,7 +28,7 @@ import puppeteer, { type Page } from "puppeteer";
 import { kapitelliste, untertitel } from "../src/lib/akademie/lernen/motion";
 import { bilanz, redaktionsurteile, regressionen } from "../src/lib/akademie/lernen/prompttest";
 import { alsDokument, alsDruckseite, alsKontrast, bloecke, fundstellen, kennzahlenVon, kontrast, leseZustand, pruefe as pruefeStand, spannen, stelle, wortliste, type Bereich as Mappenbereich, type Groesse, type Regel as Mappenregel, type Wert as Mappenwert, type Zustand as Mappenzustand } from "../src/lib/akademie/lernen/mappe";
-import { STANDTEXT as LABORSTAND, alsBericht as alsLaborbericht, alsErgebnis as alsLaborergebnis, alsZahl as alsLaborzahl, alsZelle as alsLaborzelle, erkenne as erkenneLabor, lageVon as lageVonLabor, rechne as rechneLabor, reihe as reiheLabor, type Labor, type Lage } from "../src/lib/akademie/lernen/datenlabor";
+import { AUSWAHLSTAND as LABORWAHLSTAND, STANDTEXT as LABORSTAND, alsAuswahlbericht as alsLaborwahlbericht, waehle as waehleLabor, alsBericht as alsLaborbericht, alsErgebnis as alsLaborergebnis, alsZahl as alsLaborzahl, alsZelle as alsLaborzelle, erkenne as erkenneLabor, lageVon as lageVonLabor, rechne as rechneLabor, reihe as reiheLabor, type Labor, type Lage } from "../src/lib/akademie/lernen/datenlabor";
 import { alleWege, alsProtokoll, spiele, type Fall } from "../src/lib/akademie/lernen/szenario";
 import { alsListe, leseGewichte, notenVon, rangfolge, satz, sensitivitaet, sichtbar, startgewichte, type Gewichte, type Kandidat, type Noten } from "../src/lib/akademie/lernen/matrix";
 import { alsZahl, berechne, leseWerte, rechenweg, startwerte, stufeVon } from "../src/lib/akademie/lernen/rechner";
@@ -851,6 +851,133 @@ async function pruefeDatenlaborlektion(seite: Page, l: Extract<Lektionsinhalt, {
   };
 }
 
+/**
+ * Datenlabor, Vorauswahl: Jeder vorbereitete Stand zeigt, wer weiterkommt, die
+ * Quote je Gruppe und die Prüfung so, wie die Engine sie berechnet. Von Hand
+ * geschaltet ergibt sich dasselbe; der Bericht ist der der Engine, und nach dem
+ * Neuladen stehen die Kriterien wieder so da.
+ */
+async function pruefeVorauswahllektion(seite: Page, l: Extract<Lektionsinhalt, { template: "datenlabor" }>) {
+  const c = l.content;
+  const labor = c as Labor;
+  const band = '[role="tablist"][aria-label="Schritte im Datenlabor"]';
+  const geladen = () => seite.evaluate(() => document.querySelector("[data-geladen]")?.getAttribute("data-geladen") ?? "");
+  const zeigt = async (lage: Lage): Promise<string | null> => {
+    const soll = waehleLabor(labor, lage);
+    if (!soll) return "die Tabelle ist keine Vorauswahl";
+    const ist = await seite.evaluate(() => {
+      return {
+        kriterien: [...document.querySelectorAll('section[aria-label="Kriterien"] [data-kriterium]')].map((x) => `${x.getAttribute("data-kriterium")}:${x.getAttribute("data-aktiv")}:${(x.querySelector("input") as HTMLInputElement).checked ? 1 : 0}`),
+        weiter: Number(document.querySelector('section[aria-label="Wer weiterkommt"] span[data-weiter]')?.getAttribute("data-weiter")),
+        zeilen: [...document.querySelectorAll("table[data-auswahl] tbody tr")].map((r) => `${r.getAttribute("data-zeile")}:${r.getAttribute("data-weiter")}:${(r.querySelector("td[data-ergebnis]") as HTMLElement).innerText.replace(/\s+/g, " ").trim()}`),
+        erste: Object.fromEntries([...(document.querySelector("table[data-auswahl] tbody tr")?.querySelectorAll("td[data-spalte]") ?? [])].map((x) => [x.getAttribute("data-spalte") ?? "", (x as HTMLElement).innerText.replace(/\s+/g, " ").trim()])),
+        kopf: [...document.querySelectorAll("table[data-auswahl] thead th")].map((x) => (x as HTMLElement).innerText.trim()),
+        quoten: [...document.querySelectorAll('section[aria-label="Quoten"] [data-quote]')].map((x) => `${x.getAttribute("data-quote")}:${x.getAttribute("data-zahl")}:${x.getAttribute("data-prozent")}:${(x as HTMLElement).innerText.replace(/\s+/g, " ").trim()}`),
+        raus: Number(document.querySelector("[data-raus]")?.getAttribute("data-raus")),
+        ohne: Number(document.querySelector("[data-ohne]")?.getAttribute("data-ohne")),
+        stand: document.querySelector("[data-stand]")?.getAttribute("data-stand") ?? "",
+        standtext: (document.querySelector("[data-stand]") as HTMLElement | null)?.innerText.replace(/\s+/g, " ") ?? "",
+        befunde: [...document.querySelectorAll("[data-befund]")].map((x) => `${x.getAttribute("data-stufe")}|${(x as HTMLElement).innerText.replace(/\s+/g, " ").trim()}`),
+      };
+    });
+    const t = soll.tabelle;
+    const label = (key: string) => t.spalten.find((s) => s.key === key)!.label;
+    const kriterien = soll.auswahl.kriterien.map((k) => `${k.spalte}:${soll.lage.aktiv.includes(k.spalte) ? "1:1" : "0:0"}`);
+    if (JSON.stringify(ist.kriterien) !== JSON.stringify(kriterien)) return `Kriterien ${JSON.stringify(ist.kriterien)} statt ${JSON.stringify(kriterien)}`;
+    if (ist.weiter !== soll.weiter) return `${ist.weiter} kommen weiter statt ${soll.weiter}`;
+    const zeilen = soll.zeilen.map((z) => `${z.name}:${z.weiter ? 1 : 0}:${z.weiter ? "weiter" : `nicht weiter · ${z.scheitert.map((k) => label(k.spalte)).join(", ")}`}`);
+    if (JSON.stringify(ist.zeilen) !== JSON.stringify(zeilen)) return `Zeilen ${kurz(JSON.stringify(ist.zeilen), 140)} statt ${kurz(JSON.stringify(zeilen), 140)}`;
+    for (const [i, s] of t.spalten.entries()) if (ist.erste[s.key] !== flach(alsLaborzelle(soll.zeilen[0].zellen[i], s))) return `die erste Zeile zeigt unter „${s.label}“: ${ist.erste[s.key]}`;
+    // Das Ergebnis steht gleich neben dem Namen der Zeile — nicht am Rand, wo es aus dem Bild rollt.
+    if (ist.kopf[0] !== label(soll.auswahl.name) || ist.kopf[1] !== "Ergebnis" || ist.kopf.length !== t.spalten.length + 1) return `Spaltenköpfe ${JSON.stringify(ist.kopf)}`;
+    const quoten = soll.quoten.map((q) => `${q.gruppe}:${q.weiter}:${q.prozent}:${q.gruppe} ${q.weiter} von ${q.alle} · ${q.prozent} %`);
+    if (JSON.stringify(ist.quoten) !== JSON.stringify(quoten)) return `Quoten ${JSON.stringify(ist.quoten)} statt ${JSON.stringify(quoten)}`;
+    if (ist.raus !== soll.erfuelltAberRaus.length || ist.ohne !== soll.weiterOhneErfuellt.length) return `zu Unrecht draußen ${ist.raus}, zu Unrecht drin ${ist.ohne} statt ${soll.erfuelltAberRaus.length} und ${soll.weiterOhneErfuellt.length}`;
+    if (ist.stand !== soll.stand || !ist.standtext.includes(LABORWAHLSTAND[soll.stand].titel)) return `Stand „${ist.stand}“ statt „${soll.stand}“`;
+    const befunde = [...soll.befunde.filter((b) => b.stufe === "fehler"), ...soll.befunde.filter((b) => b.stufe === "hinweis")].map((b) => `${b.stufe}|${flach(b.text)}`);
+    if (JSON.stringify(ist.befunde) !== JSON.stringify(befunde)) return `Befunde ${kurz(JSON.stringify(ist.befunde), 160)} statt ${kurz(JSON.stringify(befunde), 160)}`;
+    return null;
+  };
+  const lade = (titel: string) => klicke(seite, new RegExp(`^${escapeRegex(titel)}$`), '[role="group"][aria-label="Szenario laden"]');
+  const schalte = async (key: string) => {
+    await seite.evaluate((k) => (document.querySelector(`section[aria-label="Kriterien"] [data-kriterium="${k}"] input`) as HTMLElement | null)?.click(), key);
+    await warte(120);
+  };
+
+  pruefe("der Hinweis der Lektion steht über dem Labor", (await text(seite, "main")).includes(flach(c.hinweis)));
+  if (c.schritte.length > 1) pruefe(`${c.schritte.length} Schritte`, (await anzahl(seite, `${band} [role="tab"]`)) === c.schritte.length);
+  const anfang = lageVonLabor(labor, labor.szenarien[0]);
+  let befund = await zeigt(anfang);
+  pruefe("am Anfang steht der erste vorbereitete Stand — und er ist als geladen erkannt", befund === null && (await geladen()) === labor.szenarien[0].id, befund ?? `geladen: ${await geladen()}`);
+  // Am Schalter steht nicht, was ein Kriterium taugt — das sagt erst die Prüfung.
+  const schalter = await text(seite, 'section[aria-label="Kriterien"]');
+  pruefe("am Schalter verrät kein Kriterium, ob es Anforderung oder Stellvertreter ist", !/Stellvertreter|Anforderung/.test(schalter), kurz(schalter, 120));
+
+  for (const v of labor.szenarien) {
+    await lade(v.titel);
+    const lage = lageVonLabor(labor, v);
+    befund = await zeigt(lage);
+    const e = waehleLabor(labor, lage)!;
+    pruefe(`Stand „${v.titel}“: ${e.weiter} von ${e.zeilen.length} weiter, Quoten ${e.quoten.map((q) => `${q.gruppe} ${q.prozent} %`).join(" und ")}, Prüfung „${LABORWAHLSTAND[e.stand].titel}“ wie berechnet`, befund === null && (await geladen()) === v.id, befund ?? `geladen: ${await geladen()}`);
+  }
+
+  // Von Hand: vom ersten Stand aus Haken für Haken zum sachlichen — das Labor erkennt ihn an seinen Kriterien.
+  const ziel = labor.szenarien.find((v) => waehleLabor(labor, lageVonLabor(labor, v))?.stand === "sachlich");
+  if (ziel) {
+    await lade(labor.szenarien[0].titel);
+    const nach = lageVonLabor(labor, ziel);
+    for (const k of [...nach.aktiv.filter((x) => !anfang.aktiv.includes(x)), ...anfang.aktiv.filter((x) => !nach.aktiv.includes(x))]) await schalte(k);
+    befund = await zeigt(nach);
+    pruefe(`von Hand geschaltet ergibt dasselbe wie der geladene Stand „${ziel.titel}“ — und wird als dieser erkannt`, befund === null && (await geladen()) === ziel.id, befund ?? `geladen: ${await geladen()}`);
+    // Einen Stellvertreter dazu: Die Prüfung kippt, und der Befund nennt seine Begründung.
+    const t = labor.tabellen.find((x) => x.id === nach.tabelle)!;
+    const dazu = t.auswahl!.kriterien.find((k) => k.art === "stellvertreter" && !nach.aktiv.includes(k.spalte));
+    if (dazu) {
+      await schalte(dazu.spalte);
+      const mit: Lage = { ...nach, aktiv: [...nach.aktiv, dazu.spalte] };
+      befund = await zeigt(mit);
+      pruefe(`„${dazu.text}“ dazugeschaltet: Die Prüfung meldet „${LABORWAHLSTAND.stellvertreter.titel}“ und nennt die Begründung`, befund === null && waehleLabor(labor, mit)!.stand === "stellvertreter" && (await text(seite, 'section[aria-label="Prüfung"]')).includes(flach(dazu.begruendung)), befund ?? "");
+    }
+    await klicke(seite, /^Zurücksetzen$/, 'section[aria-label="Ausgangslage"]');
+    befund = await zeigt(anfang);
+    pruefe("„Zurücksetzen“ stellt den ersten Stand wieder her", befund === null, befund ?? "");
+  }
+
+  const grenzen = await text(seite, 'section[aria-label="Grenzen"]');
+  pruefe("die Grenzen des Labors stehen daneben", c.grenzen.every((g) => grenzen.includes(flach(g))));
+
+  // Der Bericht zum Mitnehmen: die Datei, die die Engine für diese Kriterien schreibt.
+  const schief = labor.szenarien.find((v, i) => i > 0 && waehleLabor(labor, lageVonLabor(labor, v))?.stand === "stellvertreter") ?? labor.szenarien[labor.szenarien.length - 1];
+  await lade(schief.titel);
+  await seite.evaluate(() => {
+    const w = window as unknown as { __dokument?: Blob };
+    const echt = URL.createObjectURL.bind(URL);
+    URL.createObjectURL = (b: Blob | MediaSource) => {
+      if (b instanceof Blob) w.__dokument = b;
+      return echt(b);
+    };
+  });
+  await klicke(seite, new RegExp(`^${escapeRegex(c.export.knopf)}$`), 'section[aria-label="Prüfung"]');
+  const datei = await seite.evaluate(async () => (await (window as unknown as { __dokument?: Blob }).__dokument?.text()) ?? "");
+  const tag = /Stand vom (\d{4}-\d{2}-\d{2})/.exec(datei)?.[1] ?? "";
+  const erwartet = alsLaborwahlbericht({ titel: l.title, ergebnis: waehleLabor(labor, lageVonLabor(labor, schief))!, hinweise: c.grenzen, datum: tag });
+  pruefe(`der heruntergeladene Bericht (${c.export.datei}) ist der, den die Engine für diese Kriterien schreibt`, tag !== "" && datei === erwartet, datei === "" ? "keine Datei" : `${datei.length} Zeichen statt ${erwartet.length}`);
+
+  // Letzter Schritt, ein Stand mit Stellvertreter, Auflösung offen — das ist der Stand, der wiederkommen muss.
+  const schluss = c.schritte[c.schritte.length - 1];
+  if (c.schritte.length > 1) await klicke(seite, enthaelt(schluss.titel), band);
+  await lade(schief.titel);
+  await klicke(seite, /^Mit der Auflösung vergleichen$/);
+  pruefe("die Auflösung des letzten Schritts lässt sich öffnen", (await text(seite, "main")).includes(flach(schluss.aufloesung).slice(0, 60)));
+  return async () => {
+    const gewaehlt = await seite.evaluate((b) => document.querySelector(`${b} [aria-selected="true"]`)?.textContent ?? "", band);
+    if (c.schritte.length > 1 && !gewaehlt.includes(schluss.titel)) return `der Schritt „${schluss.titel}“ ist nicht mehr gewählt, sondern „${gewaehlt}“`;
+    const nachher = await zeigt(lageVonLabor(labor, schief));
+    if (nachher !== null) return `der Stand „${schief.titel}“ steht nicht mehr da: ${nachher}`;
+    return (await geladen()) === schief.id ? null : `der Stand „${schief.titel}“ wird nicht mehr als geladen erkannt`;
+  };
+}
+
 async function pruefeMappenlektion(seite: Page, l: Extract<Lektionsinhalt, { template: "workspace" }>) {
   const c = l.content;
   const bereiche = c.bereiche as Mappenbereich[];
@@ -1103,7 +1230,7 @@ async function haupt(email: string, passwort: string): Promise<number> {
       else if (l.template === "matrix") nachNeuladen = await pruefeMatrixlektion(seite, l);
       else if (l.template === "workspace") nachNeuladen = await pruefeMappenlektion(seite, l);
       else if (l.template === "szenario") nachNeuladen = await pruefeSzenariolektion(seite, l);
-      else if (l.template === "datenlabor") nachNeuladen = await pruefeDatenlaborlektion(seite, l);
+      else if (l.template === "datenlabor") nachNeuladen = l.content.tabellen.every((x) => x.auswahl) ? await pruefeVorauswahllektion(seite, l) : await pruefeDatenlaborlektion(seite, l);
 
       // ——— Telefonbreite ———
       await seite.setViewport({ width: 390, height: 844 });

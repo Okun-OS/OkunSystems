@@ -597,16 +597,20 @@ Eine kleine, erfundene Tabelle — und die Frage, was davon hinausgehen muss.
 Lernende entscheiden je Spalte, ob sie mitgeht, und je Frage, ob sie
 gestellt ist. Das Labor rechnet daraus, was hinausgeht, was sich damit
 beantworten lässt und was unnötig mitgeht. Für Lektionen, in denen Daten vor
-einer Weitergabe auf das Nötige gebracht werden (13.01).
+einer Weitergabe auf das Nötige gebracht werden (13.01). In einer zweiten
+Form ist die Tabelle eine **Vorauswahl**: Kriterien lassen sich ein- und
+ausschalten, und das Labor zählt, wer weiterkommt und wie die Quote je
+Gruppe ausfällt (09.06) — siehe unten.
 
 | Feld | Inhalt |
 |---|---|
 | `hinweis` | was dieses Labor nicht ist — steht dauerhaft über der Bühne |
-| `tabellen` | 1–3 Tabellen: `id`, `titel`, `beschreibung`, `ziel` (wohin die Daten gehen sollen), `zeile` (wie eine Zeile heißt, Einzahl und Mehrzahl), 2–8 `spalten`, 2–12 `zeilen`, 1–4 `auswertungen` |
+| `tabellen` | 1–3 Tabellen: `id`, `titel`, `beschreibung`, `ziel` (wohin die Daten gehen sollen), `zeile` (wie eine Zeile heißt, Einzahl und Mehrzahl), 2–8 `spalten`, 2–12 `zeilen`, dazu entweder 1–4 `auswertungen` oder eine `auswahl` |
 | `spalten` | je Spalte `key`, `label`, `art` (`text` oder `zahl`), wahlweise `merkmal` (`person`: eine Angabe zu einer Person; `vertraulich`), `einheit`, `erklaerung` |
 | `zeilen` | je Zeile ein Wert je Spalte, in der Reihenfolge der Spalten — Zahlen als Zahl, alles andere als Text |
 | `auswertungen` | die Fragen, die sich an die Tabelle stellen lassen: `id`, `kurz`, `frage`, `gruppe` (0–2 Spalten; keine heißt: eine einzige Zahl), `mass` (`anzahl` oder `summe`), bei Summen `feld`; wahlweise `eindeutig`, `vorzeichen`, `braucht`, `einheit`, `hinweis`, `ohneSchluessel`, `ohneVorzeichen` |
-| `szenarien` | 2–8 vorbereitete Stände: `id`, `titel`, `beschreibung`, `tabelle`, `gestrichen` (Spalten), `gefragt` (Auswertungen). Der erste ist der Anfang |
+| `auswahl` | macht die Tabelle zur Vorauswahl: `wofuer` (wofür ausgewählt wird), `gruppe` (die Spalte, nach der die Quoten verglichen werden), `name` (die Spalte, die eine Zeile benennt) und 2–5 `kriterien` |
+| `szenarien` | 2–8 vorbereitete Stände: `id`, `titel`, `beschreibung`, `tabelle`, dazu `gestrichen` (Spalten) und `gefragt` (Auswertungen) — oder bei einer Vorauswahl `aktiv` (die Spalten der eingeschalteten Kriterien). Der erste ist der Anfang |
 | `grenzen` | 1–8 Sätze: was ein solches Labor nicht leisten kann |
 | `export` | `datei` (Name der Markdown-Datei) und `knopf` |
 | `schritte` | 1–4 Schritte mit `einfuehrung`, `auftrag`, `aufloesung`, wahlweise `tipp`; `tabelle` nennt die Tabelle, an der ein Schritt arbeitet — beim Wechsel des Schritts wechselt die Bühne mit |
@@ -657,9 +661,46 @@ sparsam; unter den Ständen ist jeder der drei Stände der Prüfung vertreten;
 jede Tabelle hat einen sparsamen Stand, und der rechnet richtig; die
 Textfassung nennt die Fallkarte und jede Grenze.
 
+**Die Vorauswahl.** Ein Kriterium nennt eine `spalte`, einen `text` („Arbeitsweg
+höchstens 15 km“), eine `bedingung` (`ist`: ein Text; `hoechstens` oder
+`mindestens`: eine Zahl), seine `art` und eine `begruendung`. Die Art ist
+entweder `anforderung` — das, was die Aufgabe wirklich verlangt — oder
+`stellvertreter`: ein Merkmal, das etwas anderes misst, als es anzeigen
+soll. Am Schalter steht die Art nicht; sie steht mit der Begründung in der
+Prüfung, sobald das Kriterium eingeschaltet ist. Die Spalte der Gruppen ist
+nie ein Kriterium und lässt sich nicht einschalten.
+
+Eine Zeile kommt weiter, wenn sie jedes eingeschaltete Kriterium erfüllt.
+Das Labor zählt je Gruppe, wie viele weiterkommen (in ganzen Prozent), und
+vergleicht das Ergebnis mit den Anforderungen selbst: wie viele Zeilen die
+Anforderung erfüllen und trotzdem nicht weiterkommen, und wie viele
+weiterkommen, ohne sie zu erfüllen — gleich, was eingeschaltet ist. Vier
+Stände: *Es findet keine Vorauswahl statt* (nichts eingeschaltet), *ein
+Stellvertreter entscheidet mit*, *die Anforderung wird nicht ganz geprüft*
+(kein Stellvertreter, aber auch nicht jede Anforderung) und *nur die
+Anforderung entscheidet*. Ein Unterschied in den Quoten ist immer nur ein
+Hinweis — „ein Anlass zu prüfen, kein Urteil“. Im letzten Stand sagt die
+Prüfung dazu, dass die Vorauswahl keine Rangliste bildet. In der Tabelle
+steht das Ergebnis jeder Zeile gleich neben ihrem Namen, mit dem Kriterium,
+an dem sie scheitert. Der Export nennt Kriterien, jede Zeile mit Ergebnis,
+die Quoten, die Prüfung und die Grenzen.
+
+Beim Einlesen wird für eine Vorauswahl zusätzlich geprüft: Die Spalten für
+Gruppe, Name und Kriterien gibt es; je Spalte höchstens ein Kriterium; die
+Gruppe ist kein Kriterium; eine Grenze steht an einer Zahlenspalte, ein
+Textvergleich an einer Textspalte; mindestens ein Kriterium ist eine
+Anforderung; es gibt mindestens zwei Gruppen; ein Stand streicht keine
+Spalten und stellt keine Fragen. Der Test verlangt für jede Vorauswahl: Der
+Anfang ist nicht schon sachlich; unter den Ständen sind einer mit
+Stellvertreter und ein sachlicher, und der sachliche lässt niemanden zu
+Unrecht drin oder draußen; jedes Kriterium ist in einem Stand eingeschaltet;
+keine Spalte nennt eine Person.
+
 **Was das Labor nicht tut.** Es beurteilt keine Rechtsgrundlage und keinen
 Zweck; es anonymisiert nicht; welche Spalte zu einer Person gehört, gibt die
-Lektion vor. Das gehört in `hinweis` und `grenzen` — der Test verlangt, dass
+Lektion vor — ebenso, welches Kriterium eine Anforderung ist. Es wählt
+niemanden aus, reiht niemanden und sagt nicht, ob ungleiche Quoten eine
+Benachteiligung sind. Das gehört in `hinweis` und `grenzen` — der Test verlangt, dass
 der Hinweis sagt, was das Labor *nicht* ist.
 
 ## 4. Was eine Lektionsdatei nicht kann

@@ -92,7 +92,7 @@ import {
 } from "../src/lib/akademie/lernen/vorlagenwerk";
 import { alsBericht, alsZahl, begrenze, berechne, leseFormel, leseWerte, leseZahl, pruefeRechner, rechenweg, startwerte, stufeVon, werteAus } from "../src/lib/akademie/lernen/rechner";
 import { SCHRIFTEN, alsDauer as mappenDauer, alsDokument, alsDruckseite, alsKontrast, alsText, alsUhrzeit, alsWert, bloecke, fundstellen, gefuellt, groessen, helligkeit, kennzahlenVon, kontrast, leereZeile, leseZustand, minuten, obergrenze, pruefe as pruefeStand, pruefeMappe, spannen, stelle, trifft, wortliste, type Bereich as Mappenbereich, type Groesse, type Regel as Mappenregel, type Zustand } from "../src/lib/akademie/lernen/mappe";
-import { alsBericht as alsLaborbericht, alsZahl as alsLaborzahl, erkenne, lageVon, leseLage, pruefeLabor, rechne as rechneLabor, reihe, type Labor } from "../src/lib/akademie/lernen/datenlabor";
+import { alsAuswahlbericht, alsBericht as alsLaborbericht, alsZahl as alsLaborzahl, erkenne, lageVon, leseLage, pruefeLabor, rechne as rechneLabor, reihe, trifft as trifftLabor, waehle, type Labor } from "../src/lib/akademie/lernen/datenlabor";
 import { WEG_MAX, alleWege, alsProtokoll, leseWahlen, pruefeSzenario, spiele, type Fall } from "../src/lib/akademie/lernen/szenario";
 import { alsGewicht, alsListe, alsNote, anteile, begruendung as matrixBegruendung, beitraege, erfuellung, leseGewichte, notenVon, pruefeMatrix, punkte, rangfolge, satz, sensitivitaet, sichtbar, spitze, startgewichte, type Kandidat, type Kriterium } from "../src/lib/akademie/lernen/matrix";
 
@@ -3527,9 +3527,9 @@ test("Datenlabor: Die Frage bestimmt, was gebraucht wird — eine Angabe zu eine
 
 test("Datenlabor: Eine Lage wird nachsichtig gelesen und als vorbereiteter Stand erkannt; der Bericht nennt Fragen, Tabelle, Auswertung, Prüfung und Grenzen", () => {
   // Unbekanntes fällt weg, die Reihenfolge ist die der Tabelle; eine unbekannte Tabelle führt zum ersten vorbereiteten Stand.
-  assert.deepEqual(leseLage(PROBELABOR, { tabelle: "t", gestrichen: ["konto", "gibtsnicht", "wer", 7], gefragt: ["zahl", "x", "summe"] }), { tabelle: "t", gestrichen: ["wer", "konto"], gefragt: ["summe", "zahl"] });
-  assert.deepEqual(leseLage(PROBELABOR, { tabelle: "weg" }), { tabelle: "t", gestrichen: [], gefragt: ["summe"] });
-  assert.deepEqual(leseLage(PROBELABOR, null), { tabelle: "t", gestrichen: [], gefragt: ["summe"] });
+  assert.deepEqual(leseLage(PROBELABOR, { tabelle: "t", gestrichen: ["konto", "gibtsnicht", "wer", 7], gefragt: ["zahl", "x", "summe"] }), { tabelle: "t", gestrichen: ["wer", "konto"], gefragt: ["summe", "zahl"], aktiv: [] });
+  assert.deepEqual(leseLage(PROBELABOR, { tabelle: "weg" }), { tabelle: "t", gestrichen: [], gefragt: ["summe"], aktiv: [] });
+  assert.deepEqual(leseLage(PROBELABOR, null), { tabelle: "t", gestrichen: [], gefragt: ["summe"], aktiv: [] });
   // Erkannt wird am Inhalt, nicht an der Reihenfolge.
   assert.equal(erkenne(PROBELABOR, { tabelle: "t", gestrichen: ["konto", "wer"], gefragt: ["summe"] })?.id, "knapp");
   assert.equal(erkenne(PROBELABOR, lageVon(PROBELABOR, PROBELABOR.szenarien[0]))?.id, "alles");
@@ -3626,29 +3626,194 @@ test("Lektion 13.01: Für die Anzahl reicht der Monat, für den Vergleich kommt 
   assert.deepEqual(m.schritte.map((s) => s.tabelle), ["bestellungen", "bestellungen", "belege", "belege"]);
 });
 
-test("Jede Datenlabor-Lektion: Der Anfang ist nicht sparsam, mindestens ein Stand ist es, jede Frage wird irgendwo gestellt, die Textfassung nennt die Grenzen", () => {
+const PROBEWAHL: Labor = {
+  tabellen: [
+    {
+      id: "w",
+      titel: "Auswahl",
+      beschreibung: "Sechs Zeilen, zwei Gruppen.",
+      ziel: "nirgendwohin",
+      zeile: { eins: "Zeile", viele: "Zeilen" },
+      spalten: [
+        { key: "nr", label: "Nummer", art: "text" },
+        { key: "weg", label: "Weg", art: "zahl", einheit: "km" },
+        { key: "kann", label: "Kann es", art: "text" },
+        { key: "gruppe", label: "Gruppe", art: "text" },
+      ],
+      zeilen: [
+        ["1", 5, "ja", "X"],
+        ["2", 8, "nein", "X"],
+        ["3", 30, "ja", "X"],
+        ["4", 25, "ja", "Y"],
+        ["5", 40, "ja", "Y"],
+        ["6", 9, "nein", "Y"],
+      ],
+      auswertungen: [],
+      auswahl: {
+        wofuer: "die Probe",
+        gruppe: "gruppe",
+        name: "nr",
+        kriterien: [
+          { spalte: "weg", text: "Weg höchstens 10 km", bedingung: { hoechstens: 10 }, art: "stellvertreter", begruendung: "Der Weg misst nicht, ob jemand es kann." },
+          { spalte: "kann", text: "Kann es", bedingung: { ist: "ja" }, art: "anforderung", begruendung: "Das ist, was verlangt ist." },
+        ],
+      },
+    },
+  ],
+  szenarien: [
+    { id: "weg", titel: "Weg", beschreibung: "Nur der Weg.", tabelle: "w", gestrichen: [], gefragt: [], aktiv: ["weg"] },
+    { id: "kann", titel: "Kann", beschreibung: "Nur die Anforderung.", tabelle: "w", gestrichen: [], gefragt: [], aktiv: ["kann"] },
+  ],
+};
+
+test("Datenlabor, Vorauswahl: Eingeschaltete Kriterien lassen Zeilen durch oder nicht — die Quote je Gruppe, wer trotz Anforderung draußen bleibt und wer ohne sie weiterkommt, sind gezählt", () => {
+  const wahl = (aktiv: string[]) => waehle(PROBEWAHL, { tabelle: "w", gestrichen: [], gefragt: [], aktiv })!;
+  // Eine Bedingung: ein Text gleich, eine Zahl höchstens oder mindestens; eine Grenze trifft keinen Text.
+  assert.deepEqual([trifftLabor({ ist: "ja" }, "ja"), trifftLabor({ ist: "ja" }, "nein"), trifftLabor({ hoechstens: 10 }, 10), trifftLabor({ hoechstens: 10 }, 10.5), trifftLabor({ mindestens: 3 }, 3), trifftLabor({ hoechstens: 10 }, "9")], [true, false, true, false, true, false]);
+  // Nur der Stellvertreter: 1, 2 und 6 kommen weiter. X: 2 von 3 (67 %), Y: 1 von 3 (33 %).
+  const weg = wahl(["weg"]);
+  assert.deepEqual([weg.stand, weg.weiter, weg.zeilen.filter((z) => z.weiter).map((z) => z.name)], ["stellvertreter", 3, ["1", "2", "6"]]);
+  assert.deepEqual(weg.quoten, [{ gruppe: "X", alle: 3, weiter: 2, prozent: 67 }, { gruppe: "Y", alle: 3, weiter: 1, prozent: 33 }]);
+  assert.equal(weg.abstand, 34);
+  // 3, 4 und 5 können es und bleiben draußen; 2 und 6 können es nicht und kommen weiter.
+  assert.deepEqual([weg.erfuelltAberRaus.map((z) => z.name), weg.weiterOhneErfuellt.map((z) => z.name)], [["3", "4", "5"], ["2", "6"]]);
+  assert.deepEqual(weg.zeilen[2].scheitert.map((k) => k.spalte), ["weg"]);
+  assert.deepEqual(weg.befunde.map((b) => [b.art, b.stufe]), [["stellvertreter", "fehler"], ["anforderung-fehlt", "fehler"], ["folge", "fehler"], ["abstand", "hinweis"]]);
+  assert.equal(weg.befunde[0].text, "„Weg höchstens 10 km“: Der Weg misst nicht, ob jemand es kann.");
+  assert.equal(weg.befunde[1].text, "„Kann es“ ist nicht eingeschaltet. Das ist, was verlangt ist.");
+  assert.equal(weg.befunde[2].text, "3 Zeilen erfüllen die Anforderung und kommen trotzdem nicht weiter (3, 4 und 5); 2 Zeilen kommen weiter, ohne sie zu erfüllen (2 und 6).");
+  assert.match(weg.befunde[3].text, /^Die Quoten liegen 34 Prozentpunkte auseinander \(X: 67 %, Y: 33 %\)\. Das ist ein Anlass zu prüfen, woran es liegt — kein Urteil\.$/);
+  // Nur die Anforderung: genau die vier, die es können — niemand bleibt zu Unrecht draußen, niemand kommt zu Unrecht weiter.
+  const kann = wahl(["kann"]);
+  assert.deepEqual([kann.stand, kann.weiter, kann.erfuelltAberRaus.length, kann.weiterOhneErfuellt.length, kann.abstand], ["sachlich", 4, 0, 0, 0]);
+  assert.deepEqual(kann.befunde.map((b) => b.art), ["rangliste"]);
+  assert.match(kann.befunde[0].text, /Sie bildet keine Rangliste; die Entscheidung trifft ein Mensch\.$/);
+  // Beides: Der Stellvertreter entscheidet weiter mit. Eine Zeile bleibt — und der Satz steht in der Einzahl.
+  const beides = wahl(["kann", "weg"]);
+  assert.deepEqual([beides.stand, beides.zeilen.filter((z) => z.weiter).map((z) => z.name), beides.lage.aktiv], ["stellvertreter", ["1"], ["weg", "kann"]]);
+  assert.match(beides.befunde.find((b) => b.art === "folge")!.text, /^3 Zeilen erfüllen die Anforderung und kommen trotzdem nicht weiter \(3, 4 und 5\)\.$/);
+  // Nichts eingeschaltet: Alle kommen weiter, und das Labor sagt, dass keine Vorauswahl stattfindet.
+  const leer = wahl([]);
+  assert.deepEqual([leer.stand, leer.weiter, leer.befunde.map((b) => b.art)], ["leer", 6, ["leer"]]);
+  // Die Gruppe ist nie ein Kriterium: Als „aktiv“ genannt, fällt sie weg — wie alles Unbekannte.
+  assert.deepEqual(wahl(["gruppe", "gibtsnicht", "kann"]).lage.aktiv, ["kann"]);
+  // Eine Tabelle ohne Vorauswahl hat kein solches Ergebnis; erkannt wird ein Stand an seinen Kriterien.
+  assert.equal(waehle(PROBELABOR, { tabelle: "t", gestrichen: [], gefragt: [] }), null);
+  assert.deepEqual([erkenne(PROBEWAHL, { tabelle: "w", gestrichen: [], gefragt: [], aktiv: ["kann"] })?.id, erkenne(PROBEWAHL, { tabelle: "w", gestrichen: [], gefragt: [], aktiv: ["kann", "weg"] })], ["kann", null]);
+  const bericht = alsAuswahlbericht({ titel: "Probe", ergebnis: weg, hinweise: ["Grenze eins."], datum: "2026-12-12" });
+  for (const s of ["# Probe", "Vorauswahl für: die Probe", "- Weg höchstens 10 km", "3 von 6 Zeilen.", "| Nummer | Weg | Kann es | Gruppe | Ergebnis |", "| 1 | 5 km | ja | X | weiter |", "| 3 | 30 km | ja | X | nicht weiter: Weg höchstens 10 km |", "- X: 2 von 3 (67 %)", "**Ein Stellvertreter entscheidet mit.**", "- Befund: „Weg höchstens 10 km“:", "- Hinweis: Die Quoten liegen 34 Prozentpunkte auseinander", "- Grenze eins.", "niemand wird bewertet"]) assert.ok(bericht.includes(s), `Im Bericht fehlt: ${s}`);
+});
+
+test("Datenlabor, Vorauswahl: Abgelehnt wird die Gruppe als Kriterium, eine Grenze an einem Text, eine Auswahl ohne Anforderung oder mit nur einer Gruppe, ein Stand mit unbekanntem Kriterium", () => {
+  assert.deepEqual(pruefeLabor(PROBEWAHL), []);
+  const t = PROBEWAHL.tabellen[0];
+  const a = t.auswahl!;
+  const mit = (auswahl: Partial<typeof a>, tabelle: Partial<typeof t> = {}, szenarien = PROBEWAHL.szenarien): Labor => ({ tabellen: [{ ...t, ...tabelle, auswahl: { ...a, ...auswahl } }], szenarien });
+  assert.match(pruefeLabor(mit({ kriterien: [a.kriterien[1], { ...a.kriterien[0], spalte: "gruppe", bedingung: { ist: "X" } }] })).join(" "), /„Gruppe“ ist die Spalte, an der das Ergebnis geprüft wird — sie kann kein Kriterium sein/);
+  assert.match(pruefeLabor(mit({ kriterien: [a.kriterien[0], { ...a.kriterien[1], bedingung: { hoechstens: 3 } }] })).join(" "), /setzt eine Grenze an „Kann es“ — das ist keine Zahlenspalte/);
+  assert.match(pruefeLabor(mit({ kriterien: [{ ...a.kriterien[0], bedingung: { ist: "5" } }, a.kriterien[1]] })).join(" "), /vergleicht „Weg“ mit einem Text — das ist eine Zahlenspalte/);
+  assert.match(pruefeLabor(mit({ kriterien: [{ ...a.kriterien[0], bedingung: {} }, a.kriterien[1]] })).join(" "), /hat keine Bedingung/);
+  assert.match(pruefeLabor(mit({ kriterien: [a.kriterien[0]] })).join(" "), /nennt keine Anforderung/);
+  assert.match(pruefeLabor(mit({ gruppe: "ort" })).join(" "), /vergleicht nach der Spalte „ort“, die es nicht gibt/);
+  assert.match(pruefeLabor(mit({}, { zeilen: t.zeilen.map((z) => [z[0], z[1], z[2], "X"]) })).join(" "), /braucht mindestens zwei Gruppen/);
+  assert.match(pruefeLabor(mit({}, {}, [PROBEWAHL.szenarien[0], { ...PROBEWAHL.szenarien[1], aktiv: ["alter"] }])).join(" "), /schaltet das Kriterium „alter“ ein, das es nicht gibt/);
+  assert.match(pruefeLabor(mit({}, {}, [PROBEWAHL.szenarien[0], { ...PROBEWAHL.szenarien[1], gestrichen: ["weg"] }])).join(" "), /ist eine Vorauswahl/);
+  // Das Schema verlangt eines von beiden: Auswertungen oder eine Vorauswahl — nicht beides, nicht keines.
+  const roh = datei("09.06") as { content: { tabellen: { auswahl?: unknown; auswertungen: unknown[] }[] } };
+  delete roh.content.tabellen[0].auswahl;
+  const ohne = leseLektion(roh);
+  assert.ok(!ohne.ok && ohne.fehler.some((f) => /mindestens eine Auswertung — oder eine Vorauswahl/.test(f.text)));
+});
+
+test("Lektion 09.06: Kilometer belegen keine Zuverlässigkeit — die Regel lässt drei ohne Zusage durch und fünf mit Zusage draußen; die Frage nach der Schicht trifft beide Gruppen gleich", () => {
+  const l = lektion("09.06", "datenlabor");
+  const m = l.content;
+  const labor = m as Labor;
+  const stand = (id: string) => waehle(labor, lageVon(labor, labor.szenarien.find((v) => v.id === id)!))!;
+  const namen = (zeilen: { name: string }[]) => zeilen.map((z) => z.name);
+  // Die Fallkarte der Mappe.
+  const einstieg = l.sections.find((s) => s.type === "intro");
+  assert.ok(einstieg && "problem" in einstieg && einstieg.problem === "Ein Vorschlag nutzt die Länge des Arbeitswegs als Maß für Zuverlässigkeit.");
+  // Zwölf Bewerbungen ohne Namen, sechs je Gruppe; in jeder Gruppe haben vier die Frühschicht zugesagt.
+  const t = m.tabellen[0];
+  assert.deepEqual([t.zeilen.length, t.spalten.map((s) => s.key), t.spalten.some((s) => s.merkmal)], [12, ["nummer", "arbeitsweg", "fruehschicht", "luecke", "gruppe"], false]);
+  assert.ok(t.zeilen.every((z) => /^B\d\d$/.test(String(z[0]))));
+  for (const g of ["A", "B"]) assert.deepEqual([t.zeilen.filter((z) => z[4] === g).length, t.zeilen.filter((z) => z[4] === g && z[2] === "ja").length], [6, 4], g);
+  // Der Vorschlag: Arbeitsweg höchstens 15 km. Sechs kommen weiter — fünf von sechs in A, eine von sechs in B.
+  const vorschlag = stand("vorschlag");
+  assert.deepEqual([vorschlag.stand, vorschlag.weiter, vorschlag.quoten.map((q) => `${q.gruppe} ${q.weiter}/${q.alle} ${q.prozent}`)], ["stellvertreter", 6, ["A 5/6 83", "B 1/6 17"]]);
+  // Die fehlende Verbindung, gezählt: drei ohne Zusage kommen weiter, fünf mit Zusage nicht.
+  assert.deepEqual([namen(vorschlag.weiterOhneErfuellt), namen(vorschlag.erfuelltAberRaus)], [["B03", "B06", "B10"], ["B05", "B07", "B08", "B09", "B11"]]);
+  assert.match(vorschlag.befunde[0].text, /^„Arbeitsweg höchstens 15 km“: Kilometer belegen keine Zuverlässigkeit\./);
+  assert.equal(labor.szenarien[0].id, "vorschlag");
+  // Die Alternative: die tatsächlichen Einsatzzeiten, einheitlich geklärt. Acht kommen weiter, vier je Gruppe; niemand zu Unrecht drin oder draußen.
+  const schicht = stand("schicht");
+  assert.deepEqual([schicht.stand, schicht.weiter, schicht.quoten.map((q) => q.weiter), schicht.abstand, schicht.erfuelltAberRaus.length, schicht.weiterOhneErfuellt.length], ["sachlich", 8, [4, 4], 0, 0, 0]);
+  assert.match(t.auswahl!.kriterien.find((k) => k.art === "anforderung")!.begruendung, /die tatsächlichen Einsatzzeiten, für alle mit derselben Frage geklärt/);
+  // Keine automatisierte Rangliste: Das sagt die Prüfung im sachlichen Stand, und die Grenzen sagen es auch.
+  assert.deepEqual(schicht.befunde.map((b) => b.art), ["rangliste"]);
+  assert.match(m.grenzen.join(" "), /bildet keine Rangliste/);
+  // Der Kompromiss heilt den Stellvertreter nicht: Drei bleiben, alle aus A; aus B niemand, obwohl dort vier zugesagt haben.
+  const beides = stand("beides");
+  assert.deepEqual([beides.stand, namen(beides.zeilen.filter((z) => z.weiter)), beides.quoten.map((q) => q.weiter), namen(beides.erfuelltAberRaus).filter((n) => ["B07", "B08", "B09", "B11"].includes(n)).length], ["stellvertreter", ["B01", "B02", "B04"], [3, 0], 4]);
+  // Der zweite Stellvertreter: Mit Schicht und „keine Lücke“ kommen fünf weiter; drei mit Zusage bleiben draußen.
+  const luecke = stand("luecke");
+  assert.deepEqual([luecke.stand, luecke.weiter, namen(luecke.erfuelltAberRaus), luecke.quoten.map((q) => q.weiter)], ["stellvertreter", 5, ["B04", "B09", "B11"], [3, 2]]);
+  assert.equal(stand("ohne").stand, "leer");
+  // Welches Kriterium was ist, steht nicht am Schalter — sonst wäre die Antwort verraten. Die Texte der Kriterien nennen es nicht.
+  for (const k of t.auswahl!.kriterien) assert.doesNotMatch(k.text, /Stellvertreter|Anforderung/);
+  // Keine Rechtsberatung, niemand wird bewertet; die Gruppen sind erfunden und stehen für ein Merkmal, das keine Rolle spielen darf.
+  assert.match(m.hinweis, /kein Auswahlverfahren und keine Rechtsberatung[\s\S]*Niemand wird bewertet/);
+  assert.match(m.grenzen.join(" "), /erfunden[\s\S]*kein Urteil[\s\S]*Keine Rechtsberatung\. Bewerte mit einem KI-Werkzeug keine echten Bewerbungen/);
+  // Die Quelle der Mappe steht da — mit dem Vermerk, dass sie nicht abrufbar war.
+  const quelle = l.sources.find((q) => q.url?.includes("gesetze-im-internet.de/agg/__1"));
+  assert.ok(quelle && /nicht abrufbar/.test(quelle.note ?? "") && /Vor Veröffentlichung/.test(quelle.note ?? ""));
+  assert.deepEqual(l.review, { editorial: false, technical: false, legal: false });
+  // Die Auflösungen tragen die Sätze der Mappe und die gezählten Zahlen.
+  const alle = m.schritte.map((s) => s.aufloesung).join(" ");
+  for (const s of ["Kilometer belegen keine Zuverlässigkeit.", "Wenn eine Schicht erforderlich ist, beschreibe die tatsächlichen Einsatzzeiten und kläre deren Abdeckung einheitlich.", "Keine automatisierte Rangliste.", "drei davon haben die Frühschicht gar nicht zugesagt (B03, B06, B10)", "kommen nicht weiter (B05, B07, B08, B09, B11)", "In Gruppe A kommen fünf von sechs weiter, in Gruppe B eine von sechs", "acht Bewerbungen weiter", "vier in jeder Gruppe", "bleiben drei Bewerbungen, alle aus Gruppe A", "kommen fünf weiter, und drei, die die Schicht zugesagt haben, bleiben draußen (B04, B09, B11)"]) assert.ok(alle.includes(s), `Die Auflösungen nennen „${s}“ nicht`);
+  assert.ok(m.schritte[0].auftrag.startsWith("Erkläre die fehlende Verbindung und entwirf eine sachliche Alternative."));
+  // Die Tabelle der Textfassung nennt dieselben Zahlen.
+  for (const s of ["| Arbeitsweg höchstens 15 km | 6 von 12 | 5 von 6 | 1 von 6 | 5 | 3 |", "| Arbeitsweg und Frühschicht | 3 von 12 | 3 von 6 | 0 von 6 | 5 | 0 |", "| Nur Frühschicht zugesagt | 8 von 12 | 4 von 6 | 4 von 6 | 0 | 0 |", "| Frühschicht und keine Lücke | 5 von 12 | 3 von 6 | 2 von 6 | 3 | 0 |"]) assert.ok(l.alternative.includes(s), s);
+});
+
+test("Jede Datenlabor-Lektion: Der Anfang ist etwas, das zu tun ist; unter den Ständen ist der gelungene und der misslungene; die Textfassung nennt Fallkarte und Grenzen", () => {
   const dateien = readdirSync(path.join(ORDNER, "lektionen")).filter((f) => f.endsWith(".json")).map((f) => f.replace(/\.json$/, ""));
   const labore = dateien.filter((k) => (datei(k) as { template?: string }).template === "datenlabor");
-  assert.ok(labore.length >= 1);
+  assert.ok(labore.length >= 2);
   for (const k of labore) {
     const l = lektion(k, "datenlabor");
     const m = l.content;
     const labor = m as Labor;
     assert.deepEqual(pruefeLabor(labor), [], k);
-    const ergebnisse = labor.szenarien.map((v) => rechneLabor(labor, lageVon(labor, v)));
-    // Die Lektion beginnt mit etwas, das zu tun ist — und zeigt, wie es aussieht, wenn es getan ist und wenn es zu weit ging.
-    assert.notEqual(ergebnisse[0].stand, "sparsam", `${k}: Der Anfang ist schon sparsam`);
-    for (const s of ["sparsam", "zuviel", "unbeantwortet"] as const) assert.ok(ergebnisse.some((e) => e.stand === s), `${k}: Kein vorbereiteter Stand ist „${s}“`);
     for (const t of labor.tabellen) {
-      const hier = ergebnisse.filter((e) => e.tabelle.id === t.id);
-      assert.ok(hier.some((e) => e.stand === "sparsam"), `${k}/${t.id}: Kein sparsamer Stand für diese Tabelle`);
-      // Jede Spalte mit Merkmal lässt sich streichen, ohne dass eine am Anfang gestellte Frage leidet — sonst wäre der Auftrag nicht lösbar.
-      assert.ok(t.spalten.some((s) => s.merkmal), `${k}/${t.id}: Keine Spalte mit Merkmal`);
-      // Jede Zeile ist erfunden und als Beispiel sichtbar: Die erste Zeile füllt jede Spalte.
+      const hier = labor.szenarien.filter((v) => v.tabelle === t.id);
+      // Jede Zeile ist als Beispiel sichtbar: Die erste füllt jede Spalte.
       assert.ok(t.zeilen[0].every((z) => z !== ""), `${k}/${t.id}`);
+      if (t.auswahl) {
+        // Vorauswahl: Der Anfang ist nicht schon sachlich; es gibt einen Stand mit Stellvertreter und einen sachlichen — und der lässt niemanden zu Unrecht drin oder draußen.
+        const ergebnisse = hier.map((v) => waehle(labor, lageVon(labor, v))!);
+        assert.notEqual(ergebnisse[0].stand, "sachlich", `${k}/${t.id}: Der Anfang ist schon sachlich`);
+        for (const s of ["stellvertreter", "sachlich"] as const) assert.ok(ergebnisse.some((e) => e.stand === s), `${k}/${t.id}: Kein vorbereiteter Stand ist „${s}“`);
+        for (const e of ergebnisse.filter((x) => x.stand === "sachlich")) assert.deepEqual([e.erfuelltAberRaus.length, e.weiterOhneErfuellt.length], [0, 0], `${k}/${t.id}`);
+        // Jedes Kriterium ist in einem vorbereiteten Stand eingeschaltet; mindestens ein Stellvertreter lässt jemanden zu Unrecht draußen.
+        for (const kr of t.auswahl.kriterien) assert.ok(ergebnisse.some((e) => e.aktiv.includes(kr)), `${k}/${t.id}: „${kr.text}“ ist in keinem Stand eingeschaltet`);
+        assert.ok(ergebnisse.some((e) => e.stand === "stellvertreter" && e.erfuelltAberRaus.length > 0), `${k}/${t.id}`);
+        // Die Spalte der Gruppen trägt kein Kriterium, und keine Spalte nennt eine Person.
+        assert.ok(!t.auswahl.kriterien.some((kr) => kr.spalte === t.auswahl!.gruppe) && !t.spalten.some((s) => s.merkmal === "person"), `${k}/${t.id}`);
+      } else {
+        // Weitergabe: Der Anfang ist nicht schon sparsam; jeder der drei Stände ist vertreten; ein sparsamer Stand rechnet richtig.
+        const ergebnisse = hier.map((v) => rechneLabor(labor, lageVon(labor, v)));
+        for (const e of ergebnisse.filter((x) => x.stand === "sparsam")) assert.ok(e.antworten.filter((x) => x.gefragt).every((x) => x.stimmt), `${k}/${t.id}: Ein sparsamer Stand rechnet falsch`);
+        assert.ok(ergebnisse.some((e) => e.stand === "sparsam"), `${k}/${t.id}: Kein sparsamer Stand für diese Tabelle`);
+        assert.ok(t.spalten.some((s) => s.merkmal), `${k}/${t.id}: Keine Spalte mit Merkmal`);
+      }
     }
-    // Ein sparsamer Stand beantwortet jede gestellte Frage richtig.
-    for (const e of ergebnisse.filter((x) => x.stand === "sparsam")) assert.ok(e.antworten.filter((x) => x.gefragt).every((x) => x.stimmt), `${k}: Ein sparsamer Stand rechnet falsch`);
+    const weitergaben = labor.szenarien.filter((v) => !labor.tabellen.find((t) => t.id === v.tabelle)!.auswahl).map((v) => rechneLabor(labor, lageVon(labor, v)));
+    if (weitergaben.length > 0) for (const s of ["sparsam", "zuviel", "unbeantwortet"] as const) assert.ok(weitergaben.some((e) => e.stand === s), `${k}: Kein vorbereiteter Stand ist „${s}“`);
+    // Die Lektion beginnt mit etwas, das zu tun ist.
+    const erster = labor.szenarien[0];
+    if (!labor.tabellen.find((t) => t.id === erster.tabelle)!.auswahl) assert.notEqual(rechneLabor(labor, lageVon(labor, erster)).stand, "sparsam", `${k}: Der Anfang ist schon sparsam`);
     assert.match(m.hinweis, /kein|nicht/i);
     for (const g of m.grenzen) assert.ok(l.alternative.includes(g), `${k}: Die Textfassung nennt die Grenze nicht: ${g}`);
     const karte = l.sections.find((s) => s.type === "intro");

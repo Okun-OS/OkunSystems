@@ -1081,14 +1081,37 @@ const datenlabor = z
                 ohneVorzeichen: text(10, 300).optional(),
               })
             )
-            .min(1)
-            .max(4),
+            .max(4)
+            .default([]),
+          /** Macht aus der Tabelle eine Vorauswahl: Kriterien an und aus, Quote je Gruppe. Dann gibt es keine Auswertungen. */
+          auswahl: z
+            .object({
+              wofuer: text(3, 120),
+              gruppe: spaltenname,
+              name: spaltenname,
+              kriterien: z
+                .array(
+                  z.object({
+                    spalte: spaltenname,
+                    text: text(3, 60),
+                    bedingung: z.object({ ist: text(1, 40).optional(), hoechstens: z.number().finite().optional(), mindestens: z.number().finite().optional() }),
+                    art: z.enum(["anforderung", "stellvertreter"]),
+                    begruendung: text(10, 400),
+                  })
+                )
+                .min(2)
+                .max(5),
+            })
+            .optional(),
         })
       )
       .min(1)
       .max(3),
-    /** Vorbereitete Stände: eine Tabelle, die gestrichenen Spalten, die gestellten Fragen. Der erste ist der Anfang. */
-    szenarien: z.array(z.object({ id: kennung, titel: text(2, 40), beschreibung: text(5, 300), tabelle: kennung, gestrichen: z.array(spaltenname).max(8), gefragt: z.array(kennung).max(4) })).min(2).max(8),
+    /** Vorbereitete Stände: eine Tabelle und ihre Lage — gestrichene Spalten und gestellte Fragen, oder bei einer Vorauswahl die eingeschalteten Kriterien. Der erste ist der Anfang. */
+    szenarien: z
+      .array(z.object({ id: kennung, titel: text(2, 40), beschreibung: text(5, 300), tabelle: kennung, gestrichen: z.array(spaltenname).max(8).default([]), gefragt: z.array(kennung).max(4).default([]), aktiv: z.array(spaltenname).max(5).optional() }))
+      .min(2)
+      .max(8),
     /** Was ein solches Labor nicht leisten kann — steht unter der Bühne und im Export. */
     grenzen: z.array(text(5, 300)).min(1).max(8),
     export: z.object({ datei: z.string().regex(/^[a-z0-9][a-z0-9-]{1,40}\.md$/), knopf: text(2, 30) }),
@@ -1100,6 +1123,10 @@ const datenlabor = z
   })
   .superRefine((m, ctx) => {
     for (const f of pruefeLabor(m as Labor)) ctx.addIssue({ code: "custom", path: ["tabellen"], message: f });
+    m.tabellen.forEach((t, i) => {
+      if (!t.auswahl && t.auswertungen.length === 0) ctx.addIssue({ code: "custom", path: ["tabellen", i, "auswertungen"], message: "Eine Tabelle braucht mindestens eine Auswertung — oder eine Vorauswahl." });
+      if (t.auswahl && t.auswertungen.length > 0) ctx.addIssue({ code: "custom", path: ["tabellen", i, "auswahl"], message: "Eine Tabelle ist entweder eine Weitergabe mit Auswertungen oder eine Vorauswahl — nicht beides." });
+    });
     m.schritte.forEach((s, i) => {
       if (s.tabelle && !m.tabellen.some((t) => t.id === s.tabelle)) ctx.addIssue({ code: "custom", path: ["schritte", i, "tabelle"], message: `Die Tabelle „${s.tabelle}“ gibt es nicht.` });
     });
