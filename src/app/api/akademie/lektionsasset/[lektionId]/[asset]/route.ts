@@ -5,7 +5,7 @@ import { NextRequest, NextResponse } from "next/server";
 
 import { auth } from "@/auth";
 import { aktiverInhalt, assetDatei, inhaltDerFassung } from "@/lib/akademie/lernen/dienst";
-import { aufnahmeDerLektion, eingeschalteteAufnahme, type Tonquelle } from "@/lib/akademie/lernen/sprecherdienst";
+import { eingeschalteteAufnahme } from "@/lib/akademie/lernen/sprecherdienst";
 import { bytebereich } from "@/lib/akademie/medien";
 import { getObjectRange } from "@/lib/storage";
 import { darfLektion, istFreigegeben } from "@/lib/akademie/zugriff";
@@ -24,8 +24,7 @@ export const dynamic = "force-dynamic";
  * Zur Tonspur einer Animation kann es eine eigene Aufnahme geben. Ist sie
  * eingeschaltet und passt sie zum Sprechertext, wird sie ausgeliefert; sonst
  * die Datei aus dem Repository. Verwaltende können mit `?stimme=datei` die
- * Datei und mit `?aufnahme=` eine bestimmte Aufnahme abrufen (mit
- * `&art=arbeitskopie` deren verlustfreie Fassung).
+ * Datei verlangen.
  */
 export async function GET(req: NextRequest, { params }: { params: Promise<{ lektionId: string; asset: string }> }) {
   const session = await auth();
@@ -55,14 +54,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ lekt
   };
 
   // Eine eigene Aufnahme geht vor — außer die Verwaltung will ausdrücklich die Datei hören.
-  const bestimmte = verwaltet ? frage.get("aufnahme") : null;
-  let eigene: Tonquelle | null = null;
-  if (bestimmte) {
-    eigene = await aufnahmeDerLektion(lektionId, bestimmte, frage.get("art") === "arbeitskopie" ? "arbeitskopie" : "ton");
-    if (!eigene) return NextResponse.json({ error: "Nicht gefunden" }, { status: 404 });
-  } else if (!(verwaltet && frage.get("stimme") === "datei")) {
-    eigene = await eingeschalteteAufnahme(lektionId, inhalt.lektion, asset);
-  }
+  const eigene = verwaltet && frage.get("stimme") === "datei" ? null : await eingeschalteteAufnahme(inhalt.lektion, asset);
   if (eigene) {
     try {
       const stueck = await getObjectRange(eigene.schluessel, wunsch);
@@ -71,16 +63,12 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ lekt
         const kopfEigene: Record<string, string> = { ...fest, "Content-Type": eigene.typ, "X-Okun-Tonquelle": "aufnahme" };
         if (stueck.contentLength !== null) kopfEigene["Content-Length"] = String(stueck.contentLength);
         if (stueck.contentRange) kopfEigene["Content-Range"] = stueck.contentRange;
-        // Eine bestimmte Aufnahme wird nicht zwischengespeichert: Die Verwaltung hört, was jetzt gespeichert ist.
-        if (bestimmte) kopfEigene["Cache-Control"] = "private, no-store";
         return new NextResponse(stueck.body, { status: stueck.contentRange ? 206 : 200, headers: kopfEigene });
       }
     } catch (fehler) {
       console.warn(`[akademie] Aufnahme ${eigene.id} ließ sich nicht aus dem Speicher lesen:`, fehler);
     }
-    // Eine ausdrücklich verlangte Aufnahme wird nicht stillschweigend ersetzt.
-    if (bestimmte) return NextResponse.json({ error: "Die Aufnahme ist im Speicher nicht zu finden" }, { status: 502 });
-    // Sonst gilt: Die Lektion wird nicht stumm, weil der Speicher gerade nicht antwortet.
+    // Die Lektion wird nicht stumm, weil der Speicher gerade nicht antwortet.
   }
 
   const kopf: Record<string, string> = { ...fest, "Content-Type": datei.typ, "X-Okun-Tonquelle": "datei" };

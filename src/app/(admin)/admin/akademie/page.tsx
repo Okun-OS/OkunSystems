@@ -11,6 +11,7 @@ import { emailMoeglich } from "@/lib/email";
 import { verdachtsliste } from "@/lib/akademie/geraete-dienst";
 import { SLOTS, WECHSEL_SPERRE_TAGE } from "@/lib/akademie/zugang";
 import { TAGESGRENZE, kiKosten } from "@/lib/akademie/ki-budget";
+import { offeneVertonungen } from "@/lib/akademie/lernen/sprecherdienst";
 
 import {
   erstatteKauf,
@@ -20,6 +21,8 @@ import {
   schenkeZugang,
   speichereProdukt,
 } from "./actions";
+
+import { Reiter } from "./Reiter";
 
 export const dynamic = "force-dynamic";
 
@@ -38,7 +41,7 @@ export default async function AkademieVerwaltung() {
   const user = session?.user as { id?: string; role?: string } | undefined;
   if (!user?.id || user.role !== "ADMIN") redirect("/login");
 
-  const [produkte, kategorien, freigaben, kaeufe, verdacht, kosten, wartend] = await Promise.all([
+  const [produkte, kategorien, freigaben, kaeufe, verdacht, kosten, wartend, offeneAufgaben] = await Promise.all([
     db.akademieProdukt.findMany({
       orderBy: { createdAt: "asc" },
       include: { _count: { select: { kaeufe: true, berechtigungen: true } } },
@@ -53,6 +56,8 @@ export default async function AkademieVerwaltung() {
     verdachtsliste(),
     kiKosten(30),
     wartendeProjekte(),
+    // Die Zahl am Reiter „Offene Aufgaben“. Scheitert das Lesen, steht dort null — die Übersicht bleibt bedienbar.
+    offeneVertonungen().catch(() => 0),
   ]);
 
   const gruppen = [...new Set(freigaben.map((f) => f.gruppe))];
@@ -60,7 +65,7 @@ export default async function AkademieVerwaltung() {
 
   return (
     <div className="max-w-[900px] mx-auto">
-      <div className="mb-8 flex items-start justify-between gap-4">
+      <div className="mb-6 flex items-start justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-[#f0f0f0]">OKUN Academy</h1>
           <p className="text-[#888] text-sm mt-1">
@@ -105,6 +110,8 @@ export default async function AkademieVerwaltung() {
         </div>
         <GraduationCap size={22} className="text-[#00b8ff] shrink-0 mt-1" />
       </div>
+
+      <Reiter aktiv="uebersicht" offen={offeneAufgaben} />
 
       {!postGeht && (
         <div className="bg-[#1f0e0e] border border-[#4a1a1a] rounded-xl p-5 mb-6">

@@ -120,6 +120,65 @@ export function zeilenbilanz(angaben: Aufnahmeangaben | null, zeilen: number): {
   return { gesprochen, fehlen: Math.max(0, zeilen - gesprochen), ueberlauf: z.filter((x) => x.ueberlauf).length };
 }
 
+// ——— Offene Aufgaben: Was noch vertont werden muss ———
+
+/**
+ * Wie weit die Vertonung einer Animation ist.
+ *
+ * `offen` — nichts aufgenommen. `angefangen` — eine Aufnahme liegt vor, aber
+ * es fehlen Zeilen. `aufgenommen` — alle Zeilen gesprochen, aber noch nicht
+ * eingeschaltet. `erledigt` — eine vollständige Aufnahme ist eingeschaltet:
+ * Lernende hören sie. `veraltet` — es gibt Aufnahmen, aber keine passt mehr
+ * zum Sprechertext.
+ */
+export const VERTONUNGSSTAENDE = ["offen", "angefangen", "aufgenommen", "erledigt", "veraltet"] as const;
+export type Vertonungsstand = (typeof VERTONUNGSSTAENDE)[number];
+export const VERTONUNGSNAME: Record<Vertonungsstand, string> = { offen: "offen", angefangen: "angefangen", aufgenommen: "aufgenommen, noch nicht eingeschaltet", erledigt: "erledigt", veraltet: "Sprechertext geändert" };
+
+export type Aufnahmestand = { aktiv: boolean; passt: boolean; gesprochen: number; ueberlauf: number };
+
+export type Vertonung = {
+  stand: Vertonungsstand;
+  /** Die meisten gesprochenen Zeilen unter den Aufnahmen, die zum Text passen — bei einer eingeschalteten: ihre. */
+  gesprochen: number;
+  fehlen: number;
+  /** Angeschnittene Zeilen in derselben Aufnahme. */
+  ueberlauf: number;
+  /** Ist eine passende Aufnahme eingeschaltet — auch wenn ihr Zeilen fehlen? */
+  eingeschaltet: boolean;
+};
+
+export function vertonung(zeilen: number, aufnahmen: readonly Aufnahmestand[]): Vertonung {
+  const passend = aufnahmen.filter((a) => a.passt);
+  const laeuft = passend.find((a) => a.aktiv) ?? null;
+  // Maßgeblich ist die eingeschaltete Aufnahme; sonst die mit den meisten gesprochenen Zeilen.
+  const beste = laeuft ?? [...passend].sort((a, b) => b.gesprochen - a.gesprochen)[0] ?? null;
+  const gesprochen = Math.min(zeilen, beste?.gesprochen ?? 0);
+  const voll = zeilen > 0 && gesprochen >= zeilen;
+  const stand: Vertonungsstand = !beste ? (aufnahmen.length > 0 ? "veraltet" : "offen") : laeuft && voll ? "erledigt" : voll ? "aufgenommen" : gesprochen > 0 || laeuft ? "angefangen" : "offen";
+  return { stand, gesprochen, fehlen: Math.max(0, zeilen - gesprochen), ueberlauf: beste?.ueberlauf ?? 0, eingeschaltet: Boolean(laeuft) };
+}
+
+/**
+ * Der Sprechertext als Textdatei zum Üben: Zeile für Zeile mit ihrer Nummer
+ * aus dem Studio und ihrem Beginn, nach Kapiteln gegliedert.
+ */
+export function alsSprechskript(kopf: { kennung: string; titel: string }, szenen: readonly Szenenkopf[]): string {
+  const { zeilen, gesamt } = sprechzeilen(szenen);
+  const minuten = `${Math.floor(gesamt / 60)}:${String(Math.floor(gesamt % 60)).padStart(2, "0")}`;
+  const aus: string[] = [`${kopf.kennung} · ${kopf.titel}`, `${zeilen.length} Zeilen · ${zeilen.reduce((n, z) => n + z.woerter, 0)} Wörter · ${minuten} Minuten`];
+  let kapitel: string | null = null;
+  for (const z of zeilen) {
+    if (z.kapitel !== kapitel) {
+      kapitel = z.kapitel;
+      aus.push("", `— ${kapitel ?? "Ohne Kapitel"} —`);
+    }
+    const t = Math.floor(z.von);
+    aus.push(`${String(z.nr).padStart(3, " ")}  [${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}]  ${z.text}`);
+  }
+  return `${aus.join("\n")}\n`;
+}
+
 // ——— Dateien erkennen ———
 
 /** Beginnt so eine MP3-Datei? (Kennsatz „ID3“ oder der Anfang eines Tonrahmens.) */

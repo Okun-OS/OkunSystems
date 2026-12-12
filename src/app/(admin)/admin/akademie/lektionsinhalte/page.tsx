@@ -5,7 +5,7 @@ import { ArrowLeft, Check, Mic, Scale } from "lucide-react";
 import { auth } from "@/auth";
 import { istAktiv } from "@/lib/akademie/freigaben";
 import { KATALOGSTAND, KATALOGSTANDNAME, PRUEFUNGEN, PRUEFUNGSNAME, katalogstand, type Katalogstand } from "@/lib/akademie/lernen/dienst";
-import { eingeschalteteJeLektion } from "@/lib/akademie/lernen/sprecherdienst";
+import { eingeschalteteKennungen } from "@/lib/akademie/lernen/sprecherdienst";
 import { abgeschaltete } from "@/lib/akademie/zugriff";
 
 export const dynamic = "force-dynamic";
@@ -38,7 +38,7 @@ export default async function Katalogseite() {
   const modulnummern = [...new Set(zeilen.map((z) => z.moduleId))];
   const schalterAn = istAktiv("interaktive_lektionen", aus);
   // Zu welchen Animationen eine eigene Sprecheraufnahme eingeschaltet ist — sonst läuft die Tondatei der Lektion.
-  const eigeneStimme = await eingeschalteteJeLektion(zeilen.flatMap((z) => (z.format === "A" && z.lektionId ? [z.lektionId] : [])));
+  const eigeneStimme = await eingeschalteteKennungen();
 
   return (
     <div className="max-w-[980px] mx-auto">
@@ -127,8 +127,8 @@ export default async function Katalogseite() {
                           {z.veroeffentlicht != null ? `Fassung ${z.veroeffentlicht} veröffentlicht` : `Fassung ${z.neuesteFassung} im Entwurf`}
                         </span>
                         {z.format === "A" && (
-                          <Link href={`/admin/akademie/lektion/${z.lektionId}/programm/vertonen`} className="inline-flex items-center gap-1 text-[#00b8ff] hover:underline" data-stimme={eigeneStimme.has(z.lektionId) ? "aufnahme" : "datei"}>
-                            <Mic size={11} /> {eigeneStimme.has(z.lektionId) ? "eigene Aufnahme eingeschaltet — Studio öffnen" : "Arbeitsstimme — selbst vertonen"}
+                          <Link href={`/admin/akademie/vertonen/${encodeURIComponent(z.id)}`} className="inline-flex items-center gap-1 text-[#00b8ff] hover:underline" data-stimme={eigeneStimme.has(z.id) ? "aufnahme" : "datei"}>
+                            <Mic size={11} /> {eigeneStimme.has(z.id) ? "eigene Aufnahme eingeschaltet — Studio öffnen" : "Arbeitsstimme — selbst vertonen"}
                           </Link>
                         )}
                         <span className="flex items-center gap-2">

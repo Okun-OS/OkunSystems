@@ -201,24 +201,18 @@ const Skript = memo(function Skript({ zeilen, bild, gewaehlt, gesperrt, onWahl, 
 // ——— Das Studio ———
 
 export function Sprecherstudio({
-  lektionId,
-  fassung,
   titel,
   kennung,
   inhalt,
   stand,
-  tonAdresse,
   gespeicherte,
 }: {
-  lektionId: string;
-  fassung: number;
   titel: string;
+  /** Die Kennung der Animation, etwa „03.03“ — zu ihr gehört die Aufnahme. */
   kennung: string;
   inhalt: MotionInhalt;
-  /** Kennung des Sprechertexts dieser Fassung. */
+  /** Kennung des Sprechertexts der Lektionsdatei. */
   stand: string;
-  /** Adresse der Tonspur dieser Fassung, ohne Anhang. */
-  tonAdresse: string;
   gespeicherte: GespeicherteAufnahme[];
 }) {
   const router = useRouter();
@@ -616,8 +610,7 @@ export function Sprecherstudio({
       zeilen: zeilen.map((z, i) => ({ nr: z.nr, gesprochen: bild.befunde[i].gesprochen, ueberlauf: bild.befunde[i].ueberlauf, reserve: bild.befunde[i].reserve })),
     };
     const formular = new FormData();
-    formular.set("lektionId", lektionId);
-    formular.set("fassung", String(fassung));
+    formular.set("kennung", kennung);
     formular.set("textstand", stand);
     formular.set("angaben", JSON.stringify(angaben));
     formular.set("ton", new Blob([mp3 as Uint8Array<ArrayBuffer>], { type: "audio/mpeg" }), "sprecher.mp3");
@@ -636,7 +629,7 @@ export function Sprecherstudio({
     } finally {
       setArbeit(null);
     }
-  }, [alsDatei, bild, fassung, halteAn, klarerTon, lektionId, router, stand, stufe, zeilen]);
+  }, [alsDatei, bild, halteAn, kennung, klarerTon, router, stand, stufe, zeilen]);
 
   const ladeArbeitskopie = useCallback(
     async (id: string) => {
@@ -644,7 +637,7 @@ export function Sprecherstudio({
       setFehler(null);
       setArbeit({ was: "Die Arbeitskopie wird geladen", anteil: 0 });
       try {
-        const antwort = await fetch(`${tonAdresse}?fassung=${fassung}&aufnahme=${encodeURIComponent(id)}&art=arbeitskopie`);
+        const antwort = await fetch(`/api/akademie/admin/sprecher?aufnahme=${encodeURIComponent(id)}&art=arbeitskopie`);
         if (!antwort.ok) throw new Error(`Der Server hat mit ${antwort.status} geantwortet.`);
         const gelesen = ausWav(new Uint8Array(await antwort.arrayBuffer()));
         if (!gelesen || gelesen.rate !== RATE) throw new Error("Die Datei ist keine Arbeitskopie dieses Studios.");
@@ -663,7 +656,7 @@ export function Sprecherstudio({
         setArbeit(null);
       }
     },
-    [fassung, halteAn, laenge, spurGeaendert, tonAdresse]
+    [halteAn, laenge, spurGeaendert]
   );
 
   // ——— Rahmen ———

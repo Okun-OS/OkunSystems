@@ -97,7 +97,7 @@ export default async function LektionSeite({
   const gespeichert = programm ? await meinLektionsstand(stand.userId, id, programm.lektion.template) : null;
   // Läuft zur Animation eine eigene Sprecheraufnahme, trägt die Adresse des Tons ihre Kennung:
   // Wer die Lektion nach einem Wechsel öffnet, bekommt nicht den Ton von vorher aus dem Zwischenspeicher.
-  const eigenerTon = programm?.lektion.template === "motion" && programm.lektion.content.ton ? await eingeschalteteAufnahme(id, programm.lektion, programm.lektion.content.ton) : null;
+  const eigenerTon = programm?.lektion.template === "motion" && programm.lektion.content.ton ? await eingeschalteteAufnahme(programm.lektion, programm.lektion.content.ton) : null;
   const ersatztext = !programm && inhalt && art === "text" && !umgebung.text ? inhalt.lektion.alternative : null;
 
   // Die Seite kennt nur die eigene Adresse des Videos. Was dahinter liegt,

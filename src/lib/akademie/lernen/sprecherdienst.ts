@@ -1,28 +1,33 @@
 import { db } from "@/lib/db";
 import { deleteFromR2, uploadToR2 } from "@/lib/storage";
 
-import type { Lektionsinhalt } from "./schema";
-import { leseAngaben, textstand, type Aufnahmeangaben } from "./sprecher";
+import { dateienImRepository, leseDatei } from "./dienst";
+import { leseLektion, type Lektionsinhalt } from "./schema";
+import { leseAngaben, sprechzeilen, textstand, vertonung, zeilenbilanz, type Aufnahmeangaben, type Sprechzeile, type Vertonung } from "./sprecher";
 
 /**
- * Eigene Sprecheraufnahmen: speichern, einschalten, ausliefern.
+ * Eigene Sprecheraufnahmen: speichern, einschalten, ausliefern — und die
+ * Liste dessen, was noch vertont werden muss.
  *
- * Eine Aufnahme ersetzt die Tondatei der Lektionsdatei nur, solange sie
+ * Eine Aufnahme gehört zur Animation (ihrer Kennung), nicht zu einem Platz im
+ * Kurs. Sie ersetzt die Tondatei der Lektionsdatei nur, solange sie
  * eingeschaltet ist und zum Sprechertext passt. In jedem anderen Fall läuft
  * die Datei aus dem Repository — die Lektion wird nie stumm, weil eine
  * Aufnahme fehlt oder veraltet ist.
  */
 
+export type Animation = Extract<Lektionsinhalt, { template: "motion" }>;
+
 export type Aufnahme = {
   id: string;
   kennung: string;
   asset: string;
-  fassung: number;
+  dateiversion: number;
   sekunden: number;
   groesse: number;
   hatArbeitskopie: boolean;
   aktiv: boolean;
-  /** Passt sie zum Sprechertext der Fassung, mit der verglichen wurde? */
+  /** Passt sie zum Sprechertext, mit dem verglichen wurde? */
   passt: boolean;
   angaben: Aufnahmeangaben | null;
   von: string | null;
@@ -35,20 +40,36 @@ export function textstandVon(lektion: Lektionsinhalt): string | null {
   return lektion.template === "motion" ? textstand(lektion.content.szenen) : null;
 }
 
-/** Alle Aufnahmen einer Lektion, die jüngste zuerst; `passt` bezieht sich auf die genannte Fassung. */
-export async function aufnahmenVon(lektionId: string, lektion: Lektionsinhalt): Promise<Aufnahme[]> {
-  const stand = textstandVon(lektion);
-  const zeilen = await db.akademieSprecheraufnahme.findMany({ where: { lektionId }, orderBy: { createdAt: "desc" } });
+/** Die Animation mit dieser Kennung, wie sie als Datei im Repository liegt — mit Tonspur, sonst nichts. */
+export async function animationAusDatei(kennung: string): Promise<Animation | null> {
+  const text = await leseDatei(kennung);
+  if (!text) return null;
+  let roh: unknown;
+  try {
+    roh = JSON.parse(text);
+  } catch {
+    return null;
+  }
+  const gelesen = leseLektion(roh);
+  if (!gelesen.ok || gelesen.lektion.template !== "motion") return null;
+  const animation = gelesen.lektion;
+  const ton = animation.content.ton;
+  return ton && animation.assets.some((a) => a.id === ton) ? animation : null;
+}
+
+/** Alle Aufnahmen einer Animation, die jüngste zuerst; `passt` bezieht sich auf den genannten Sprechertext. */
+export async function aufnahmenVon(kennung: string, stand: string): Promise<Aufnahme[]> {
+  const zeilen = await db.akademieSprecheraufnahme.findMany({ where: { kennung }, orderBy: { createdAt: "desc" } });
   return zeilen.map((z) => ({
     id: z.id,
     kennung: z.kennung,
     asset: z.asset,
-    fassung: z.fassung,
+    dateiversion: z.dateiversion,
     sekunden: z.sekunden,
     groesse: z.groesse,
     hatArbeitskopie: Boolean(z.rohKey),
     aktiv: z.aktiv,
-    passt: stand !== null && z.textstand === stand,
+    passt: z.textstand === stand,
     angaben: leseAngaben(z.angaben),
     von: z.erstelltVon,
     createdAt: z.createdAt,
@@ -62,26 +83,25 @@ export type Tonquelle = { id: string; schluessel: string; typ: string };
  * Die eingeschaltete Aufnahme zu einem Asset — nur, wenn sie zum Sprechertext
  * dieser Fassung passt.
  */
-export async function eingeschalteteAufnahme(lektionId: string, lektion: Lektionsinhalt, asset: string): Promise<Tonquelle | null> {
+export async function eingeschalteteAufnahme(lektion: Lektionsinhalt, asset: string): Promise<Tonquelle | null> {
   const stand = textstandVon(lektion);
   if (!stand || lektion.template !== "motion" || lektion.content.ton !== asset) return null;
-  const z = await db.akademieSprecheraufnahme.findFirst({ where: { lektionId, asset, aktiv: true, textstand: stand }, orderBy: { aktiviertAm: "desc" }, select: { id: true, r2Key: true } });
+  const z = await db.akademieSprecheraufnahme.findFirst({ where: { kennung: lektion.id, asset, aktiv: true, textstand: stand }, orderBy: { aktiviertAm: "desc" }, select: { id: true, r2Key: true } });
   return z ? { id: z.id, schluessel: z.r2Key, typ: "audio/mpeg" } : null;
 }
 
-/** Eine bestimmte Aufnahme der Lektion — für die Verwaltung, auch wenn sie nicht eingeschaltet ist. */
-export async function aufnahmeDerLektion(lektionId: string, id: string, art: "ton" | "arbeitskopie"): Promise<Tonquelle | null> {
-  const z = await db.akademieSprecheraufnahme.findFirst({ where: { id, lektionId }, select: { id: true, r2Key: true, rohKey: true } });
+/** Eine bestimmte Aufnahme — für die Verwaltung, auch wenn sie nicht eingeschaltet ist. */
+export async function aufnahmeMitId(id: string, art: "ton" | "arbeitskopie"): Promise<Tonquelle | null> {
+  const z = await db.akademieSprecheraufnahme.findUnique({ where: { id }, select: { id: true, r2Key: true, rohKey: true } });
   if (!z) return null;
   if (art === "arbeitskopie") return z.rohKey ? { id: z.id, schluessel: z.rohKey, typ: "audio/wav" } : null;
   return { id: z.id, schluessel: z.r2Key, typ: "audio/mpeg" };
 }
 
 export async function speichereAufnahme(a: {
-  lektionId: string;
   kennung: string;
   asset: string;
-  fassung: number;
+  dateiversion: number;
   textstand: string;
   sekunden: number;
   angaben: Aufnahmeangaben;
@@ -90,18 +110,17 @@ export async function speichereAufnahme(a: {
   wer: { id: string; name: string | null };
 }): Promise<string> {
   const marke = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
-  const r2Key = `akademie/sprecher/${a.lektionId}/${marke}.mp3`;
-  const rohKey = a.arbeitskopie ? `akademie/sprecher/${a.lektionId}/${marke}.wav` : null;
+  const r2Key = `akademie/sprecher/${a.kennung}/${marke}.mp3`;
+  const rohKey = a.arbeitskopie ? `akademie/sprecher/${a.kennung}/${marke}.wav` : null;
   await uploadToR2(a.ton, r2Key, "audio/mpeg");
   try {
     if (a.arbeitskopie && rohKey) await uploadToR2(a.arbeitskopie, rohKey, "audio/wav");
     const zeile = await db.akademieSprecheraufnahme.create({
       data: {
-        lektionId: a.lektionId,
         kennung: a.kennung,
         asset: a.asset,
         textstand: a.textstand,
-        fassung: a.fassung,
+        dateiversion: a.dateiversion,
         r2Key,
         groesse: a.ton.length,
         sekunden: a.sekunden,
@@ -123,22 +142,22 @@ export async function speichereAufnahme(a: {
 }
 
 /**
- * Schaltet eine Aufnahme ein oder aus. Eingeschaltet ist je Lektion und Asset
- * höchstens eine; die anderen gehen dabei aus.
+ * Schaltet eine Aufnahme ein oder aus. Eingeschaltet ist je Animation und
+ * Asset höchstens eine; die anderen gehen dabei aus.
  */
-export async function schalteAufnahme(lektionId: string, id: string, an: boolean): Promise<boolean> {
-  const z = await db.akademieSprecheraufnahme.findFirst({ where: { id, lektionId }, select: { id: true, asset: true } });
+export async function schalteAufnahme(kennung: string, id: string, an: boolean): Promise<boolean> {
+  const z = await db.akademieSprecheraufnahme.findFirst({ where: { id, kennung }, select: { id: true, asset: true } });
   if (!z) return false;
   await db.$transaction([
-    db.akademieSprecheraufnahme.updateMany({ where: { lektionId, asset: z.asset, aktiv: true, NOT: { id } }, data: { aktiv: false } }),
+    db.akademieSprecheraufnahme.updateMany({ where: { kennung, asset: z.asset, aktiv: true, NOT: { id } }, data: { aktiv: false } }),
     db.akademieSprecheraufnahme.update({ where: { id }, data: an ? { aktiv: true, aktiviertAm: new Date() } : { aktiv: false } }),
   ]);
   return true;
 }
 
 /** Löscht eine Aufnahme samt ihrer Dateien. Eine eingeschaltete wird nicht gelöscht — erst ausschalten. */
-export async function loescheAufnahme(lektionId: string, id: string): Promise<"ok" | "aktiv" | "fehlt"> {
-  const z = await db.akademieSprecheraufnahme.findFirst({ where: { id, lektionId }, select: { id: true, aktiv: true, r2Key: true, rohKey: true } });
+export async function loescheAufnahme(kennung: string, id: string): Promise<"ok" | "aktiv" | "fehlt"> {
+  const z = await db.akademieSprecheraufnahme.findFirst({ where: { id, kennung }, select: { id: true, aktiv: true, r2Key: true, rohKey: true } });
   if (!z) return "fehlt";
   if (z.aktiv) return "aktiv";
   await db.akademieSprecheraufnahme.delete({ where: { id } });
@@ -147,9 +166,79 @@ export async function loescheAufnahme(lektionId: string, id: string): Promise<"o
   return "ok";
 }
 
-/** Je Lektion: Gibt es eine eingeschaltete Aufnahme? Für die Übersicht der Verwaltung. */
-export async function eingeschalteteJeLektion(lektionIds: string[]): Promise<Map<string, { id: string; textstand: string }>> {
-  if (lektionIds.length === 0) return new Map();
-  const zeilen = await db.akademieSprecheraufnahme.findMany({ where: { lektionId: { in: lektionIds }, aktiv: true }, select: { id: true, lektionId: true, textstand: true } });
-  return new Map(zeilen.map((z) => [z.lektionId, { id: z.id, textstand: z.textstand }]));
+// ——— Offene Aufgaben ———
+
+export type Vertonungsaufgabe = Vertonung & {
+  kennung: string;
+  titel: string;
+  dateiversion: number;
+  zeilen: Sprechzeile[];
+  sekunden: number;
+  woerter: number;
+  /** Wie viele Aufnahmen gespeichert sind — auch solche, die nicht mehr passen. */
+  aufnahmen: number;
+  /** Wann zuletzt gespeichert wurde. */
+  zuletzt: Date | null;
+};
+
+/**
+ * Alles, was vertont werden muss: jede Animation aus dem Repository mit ihrem
+ * Sprechertext und dem Stand ihrer Aufnahmen.
+ *
+ * Gelesen werden die Lektionsdateien, nicht der Kurs — die Liste steht also
+ * auch, bevor eine Animation an einer Lektion aufgenommen ist.
+ */
+export async function vertonungsaufgaben(): Promise<Vertonungsaufgabe[]> {
+  const dateien = await dateienImRepository();
+  const animationen = (await Promise.all(dateien.map((d) => animationAusDatei(d.kennung)))).filter((a): a is Animation => a !== null);
+  const gespeichert = await db.akademieSprecheraufnahme.findMany({ where: { kennung: { in: animationen.map((a) => a.id) } }, select: { kennung: true, textstand: true, aktiv: true, angaben: true, createdAt: true } });
+  return animationen
+    .map((a) => {
+      const { zeilen, gesamt } = sprechzeilen(a.content.szenen);
+      const stand = textstand(a.content.szenen);
+      const eigene = gespeichert.filter((g) => g.kennung === a.id);
+      const v = vertonung(
+        zeilen.length,
+        eigene.map((g) => {
+          const b = zeilenbilanz(leseAngaben(g.angaben), zeilen.length);
+          return { aktiv: g.aktiv, passt: g.textstand === stand, gesprochen: b.gesprochen, ueberlauf: b.ueberlauf };
+        })
+      );
+      return {
+        ...v,
+        kennung: a.id,
+        titel: a.title,
+        dateiversion: a.version,
+        zeilen,
+        sekunden: gesamt,
+        woerter: zeilen.reduce((n, z) => n + z.woerter, 0),
+        aufnahmen: eigene.length,
+        zuletzt: eigene.reduce<Date | null>((d, g) => (!d || g.createdAt > d ? g.createdAt : d), null),
+      };
+    })
+    .sort((x, y) => x.kennung.localeCompare(y.kennung));
+}
+
+/** Wie viele Vertonungen noch nicht erledigt sind — für die Zahl am Reiter. */
+export async function offeneVertonungen(): Promise<number> {
+  return (await vertonungsaufgaben()).filter((a) => a.stand !== "erledigt").length;
+}
+
+/** Zu welchen Animationen eine eigene Aufnahme eingeschaltet ist — für den Katalog der Verwaltung. */
+export async function eingeschalteteKennungen(): Promise<Set<string>> {
+  const zeilen = await db.akademieSprecheraufnahme.findMany({ where: { aktiv: true }, select: { kennung: true } });
+  return new Set(zeilen.map((z) => z.kennung));
+}
+
+/**
+ * Wo eine Animation im Kurs hängt — und ob dort der Sprechertext gilt, zu dem
+ * gerade aufgenommen wird. Eine Lektion mit älterem Text spielt die Tondatei,
+ * bis ihre Fassung neu aufgenommen ist.
+ */
+export async function kursplaetze(kennung: string, stand: string): Promise<{ lektionId: string; titel: string; fassung: number; passt: boolean }[]> {
+  const zeilen = await db.akademieLektionsinhalt.findMany({ where: { kennung, zustand: "veroeffentlicht" }, select: { lektionId: true, fassung: true, daten: true, lektion: { select: { title: true } } }, orderBy: { veroeffentlichtAm: "desc" } });
+  return zeilen.map((z) => {
+    const gelesen = leseLektion(z.daten);
+    return { lektionId: z.lektionId, titel: z.lektion.title, fassung: z.fassung, passt: gelesen.ok && textstandVon(gelesen.lektion) === stand };
+  });
 }

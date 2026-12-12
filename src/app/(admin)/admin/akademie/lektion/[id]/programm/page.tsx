@@ -238,7 +238,7 @@ export default async function ProgrammSeite({
                   )}
                   {f.lesbar && f.vorlage === "motion" && (
                     <>
-                      <Link href={`/admin/akademie/lektion/${id}/programm/vertonen?fassung=${f.fassung}`} className={knopf} title="Den Sprechertext selbst einsprechen — am Teleprompter, im Takt der Animation.">
+                      <Link href={`/admin/akademie/vertonen/${encodeURIComponent(f.kennung)}`} className={knopf} title="Den Sprechertext selbst einsprechen — am Teleprompter, im Takt der Animation.">
                         <Mic size={12} /> Vertonen
                       </Link>
                       <Link href={`/admin/akademie/lektion/${id}/programm/bild/${f.fassung}`} className={knopf} title="Das reine Bild in 1920 × 1080 — daraus rendert das Skript das Video.">

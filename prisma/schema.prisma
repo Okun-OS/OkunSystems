@@ -889,7 +889,6 @@ model LearningLesson {
   akademieEintraege   AkademieEintrag[]
   akademieInhalte     AkademieLektionsinhalt[]
   akademieStaende     AkademieLektionsstand[]
-  akademieAufnahmen   AkademieSprecheraufnahme[]
 }
 
 model LearningTag {
@@ -3332,21 +3331,22 @@ model AkademieLektionsstand {
 /// Eine eigene Sprecheraufnahme zu einer animierten Lektion — im Studio der
 /// Verwaltung eingesprochen.
 ///
-/// Sie ersetzt die Tondatei der Lektionsdatei, solange sie aktiv ist und zum
-/// Sprechertext passt (`textstand`). Sonst läuft die Datei aus dem Repository.
-/// Die Tonspur (MP3) und die verlustfreie Arbeitskopie (WAV) liegen im Speicher.
+/// Sie gehoert zum Inhalt (der Kennung), nicht zu einem Platz im Kurs: Jede
+/// Lektion, die diese Animation zeigt, spielt sie — solange sie eingeschaltet
+/// ist und zum Sprechertext passt (`textstand`). Sonst laeuft die Tondatei der
+/// Lektion. Die Tonspur (MP3) und die verlustfreie Arbeitskopie (WAV) liegen
+/// im Speicher.
 model AkademieSprecheraufnahme {
-  id        String         @id @default(cuid())
-  lektionId String
-  lektion   LearningLesson @relation(fields: [lektionId], references: [id], onDelete: Cascade)
+  id String @id @default(cuid())
 
+  /// Die redaktionelle Kennung der Animation, etwa "03.03".
   kennung String
   /// Welche Datei der Lektion sie ersetzt — die Kennung aus `assets`, etwa "sprecher".
   asset   String
   /// Kennung des Sprechertexts (Zeilen und Zeiten), zu dem gesprochen wurde.
   textstand String
-  /// Die Fassung, an der aufgenommen wurde — zur Orientierung.
-  fassung Int
+  /// Die Version der Lektionsdatei, an der aufgenommen wurde — zur Orientierung.
+  dateiversion Int
 
   r2Key    String
   groesse  Int
@@ -3357,7 +3357,7 @@ model AkademieSprecheraufnahme {
   /// Klangstufe, Lautheit, Rauschen, Befund je Zeile.
   angaben Json
 
-  /// Hoeren Lernende diese Aufnahme? Je Lektion und Asset hoechstens eine.
+  /// Hoeren Lernende diese Aufnahme? Je Kennung und Asset hoechstens eine.
   aktiv Boolean @default(false)
 
   erstelltVonId String?
@@ -3365,5 +3365,5 @@ model AkademieSprecheraufnahme {
   createdAt     DateTime  @default(now())
   aktiviertAm   DateTime?
 
-  @@index([lektionId, asset, aktiv])
+  @@index([kennung, asset, aktiv])
 }

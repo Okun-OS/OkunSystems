@@ -42,7 +42,7 @@ import {
 } from "../src/lib/akademie/lernen/klang";
 import { untertitel } from "../src/lib/akademie/lernen/motion";
 import { leseLektion, type Lektionsinhalt } from "../src/lib/akademie/lernen/schema";
-import { ENG_AB, LAENGE_TOLERANZ, MP3_KBIT, istMp3, istWav, leseAngaben, sprechtempo, sprechzeilen, textstand, zeilenbilanz } from "../src/lib/akademie/lernen/sprecher";
+import { ENG_AB, LAENGE_TOLERANZ, MP3_KBIT, VERTONUNGSNAME, VERTONUNGSSTAENDE, alsSprechskript, istMp3, istWav, leseAngaben, sprechtempo, sprechzeilen, textstand, vertonung, zeilenbilanz } from "../src/lib/akademie/lernen/sprecher";
 
 let passed = 0;
 function test(name: string, fn: () => void) {
@@ -388,6 +388,51 @@ void (async () => {
     assert.ok(readFileSync(path.join(WURZEL, "public", "akademie", "klang", "aufnahme.js"), "utf8").includes('registerProcessor("okun-aufnahme"'));
   });
 
+  test("Offene Aufgaben: Erledigt ist eine Vertonung erst, wenn alle Zeilen gesprochen sind und die Aufnahme eingeschaltet ist", () => {
+    const a = (aktiv: boolean, passt: boolean, gesprochen: number, ueberlauf = 0) => ({ aktiv, passt, gesprochen, ueberlauf });
+    assert.deepEqual(vertonung(34, []), { stand: "offen", gesprochen: 0, fehlen: 34, ueberlauf: 0, eingeschaltet: false });
+    assert.deepEqual(vertonung(34, [a(false, true, 2)]), { stand: "angefangen", gesprochen: 2, fehlen: 32, ueberlauf: 0, eingeschaltet: false });
+    assert.deepEqual(vertonung(34, [a(false, true, 34, 1)]), { stand: "aufgenommen", gesprochen: 34, fehlen: 0, ueberlauf: 1, eingeschaltet: false });
+    assert.deepEqual(vertonung(34, [a(true, true, 34)]), { stand: "erledigt", gesprochen: 34, fehlen: 0, ueberlauf: 0, eingeschaltet: true });
+    // Eingeschaltet, aber unvollständig: nicht erledigt — und maßgeblich ist die eingeschaltete, nicht die vollständigere daneben.
+    assert.deepEqual(vertonung(34, [a(true, true, 30), a(false, true, 34)]), { stand: "angefangen", gesprochen: 30, fehlen: 4, ueberlauf: 0, eingeschaltet: true });
+    // Ohne eingeschaltete zählt die mit den meisten Zeilen.
+    assert.equal(vertonung(34, [a(false, true, 5), a(false, true, 20)]).gesprochen, 20);
+    // Eine Aufnahme, die nicht mehr zum Text passt, zählt nicht — auch nicht, wenn sie eingeschaltet ist.
+    assert.deepEqual(vertonung(34, [a(true, false, 34)]), { stand: "veraltet", gesprochen: 0, fehlen: 34, ueberlauf: 0, eingeschaltet: false });
+    assert.equal(vertonung(34, [a(true, false, 34), a(false, true, 34)]).stand, "aufgenommen");
+    // Eine gespeicherte Aufnahme ohne eine gesprochene Zeile ist kein Anfang; eingeschaltet wäre sie einer, der auffallen muss.
+    assert.equal(vertonung(34, [a(false, true, 0)]).stand, "offen");
+    assert.equal(vertonung(34, [a(true, true, 0)]).stand, "angefangen");
+    // Mehr gemeldete Zeilen als vorhanden ändern nichts an der Zählung.
+    assert.deepEqual(vertonung(10, [a(true, true, 99)]), { stand: "erledigt", gesprochen: 10, fehlen: 0, ueberlauf: 0, eingeschaltet: true });
+    assert.equal(vertonung(0, [a(true, true, 0)]).stand, "angefangen", "ohne Zeilen ist nichts erledigt");
+    for (const s of VERTONUNGSSTAENDE) assert.ok(VERTONUNGSNAME[s].length > 3);
+  });
+
+  test("Sprechskript: jede Zeile mit ihrer Nummer aus dem Studio und ihrem Beginn, nach Kapiteln — für alle 20 Animationen", () => {
+    const l = animation("03.03");
+    const skript = alsSprechskript({ kennung: l.id, titel: l.title }, l.content.szenen);
+    const { zeilen, gesamt } = sprechzeilen(l.content.szenen);
+    const kopf = skript.split("\n");
+    assert.equal(kopf[0], `03.03 · ${l.title}`);
+    assert.equal(kopf[1], `${zeilen.length} Zeilen · ${zeilen.reduce((n, z) => n + z.woerter, 0)} Wörter · ${Math.floor(gesamt / 60)}:${String(Math.floor(gesamt % 60)).padStart(2, "0")} Minuten`);
+    const gezaehlt = skript.match(/^ *\d+  \[\d+:\d\d\]  .+$/gm) ?? [];
+    assert.equal(gezaehlt.length, zeilen.length);
+    zeilen.forEach((z, i) => assert.ok(gezaehlt[i].endsWith(`  ${z.text}`) && gezaehlt[i].trimStart().startsWith(`${z.nr}  [`), `Zeile ${z.nr}`));
+    const kapitel = [...new Set(zeilen.map((z) => z.kapitel))];
+    assert.deepEqual(skript.match(/^— .+ —$/gm), kapitel.map((k) => `— ${k} —`));
+    assert.ok(skript.endsWith("\n") && !skript.includes("undefined") && !skript.includes("null"));
+    let summe = 0;
+    for (const d of readdirSync(path.join(WURZEL, "content", "akademie", "lektionen"))) {
+      const g = leseLektion(JSON.parse(readFileSync(path.join(WURZEL, "content", "akademie", "lektionen", d), "utf8")));
+      if (!g.ok || g.lektion.template !== "motion") continue;
+      const text = alsSprechskript({ kennung: g.lektion.id, titel: g.lektion.title }, g.lektion.content.szenen);
+      summe += (text.match(/^ *\d+  \[\d+:\d\d\]  /gm) ?? []).length;
+    }
+    assert.equal(summe, 701, "701 Zeilen in 20 Animationen");
+  });
+
   test("Das Studio spricht nur mit dem eigenen Server: zwei Adressen, kein fremder Host, kein KI-Modul — und es liegt nicht dort, wo Lektionen ihren Code haben", () => {
     const ordner = path.join(WURZEL, "src", "components", "akademie", "sprecherstudio");
     const dateien = readdirSync(ordner).filter((d) => /\.(ts|tsx)$/.test(d));
@@ -400,7 +445,7 @@ void (async () => {
       assert.ok(!/https?:\/\/|api\.anthropic|api\.openai|googleapis|XMLHttpRequest|WebSocket\(|EventSource\(|sendBeacon\(|process\.env\./.test(text), `${d} nennt eine fremde Adresse oder einen Schlüssel`);
       for (const m of text.matchAll(/fetch\(([^)]{0,60})/g)) {
         abrufe++;
-        assert.ok(m[1].startsWith('"/api/akademie/admin/sprecher"') || m[1].startsWith("`${tonAdresse}?"), `${d}: fetch(${m[1]}`);
+        assert.ok(m[1].startsWith('"/api/akademie/admin/sprecher"') || m[1].startsWith("`/api/akademie/admin/sprecher?aufnahme="), `${d}: fetch(${m[1]}`);
       }
     }
     assert.equal(abrufe, 2, "Speichern und Arbeitskopie laden");

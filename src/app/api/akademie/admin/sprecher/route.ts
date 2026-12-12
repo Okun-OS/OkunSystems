@@ -1,10 +1,15 @@
+import { createReadStream } from "node:fs";
+import { Readable } from "node:stream";
+
 import { NextRequest, NextResponse } from "next/server";
 
 import { auth } from "@/auth";
-import { inhaltDerFassung } from "@/lib/akademie/lernen/dienst";
+import { assetDatei } from "@/lib/akademie/lernen/dienst";
 import { ausWav } from "@/lib/akademie/lernen/klang";
-import { LAENGE_TOLERANZ, MP3_KBIT, istMp3, istWav, leseAngaben, sprechzeilen } from "@/lib/akademie/lernen/sprecher";
-import { speichereAufnahme, textstandVon } from "@/lib/akademie/lernen/sprecherdienst";
+import { LAENGE_TOLERANZ, MP3_KBIT, alsSprechskript, istMp3, istWav, leseAngaben, sprechzeilen } from "@/lib/akademie/lernen/sprecher";
+import { animationAusDatei, aufnahmeMitId, speichereAufnahme, textstandVon, vertonungsaufgaben } from "@/lib/akademie/lernen/sprecherdienst";
+import { bytebereich } from "@/lib/akademie/medien";
+import { getObjectRange } from "@/lib/storage";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -14,6 +19,73 @@ export const maxDuration = 120;
 const TON_MAX = 24 * 1024 * 1024;
 /** Die Arbeitskopie: mono, 16 Bit, 48 kHz — knapp 6 MB je Minute. */
 const ARBEITSKOPIE_MAX = 96 * 1024 * 1024;
+
+async function verwaltung(): Promise<{ id: string; name: string | null } | null> {
+  const session = await auth();
+  const user = session?.user as { id?: string; role?: string; name?: string | null } | undefined;
+  return user?.id && user.role === "ADMIN" ? { id: user.id, name: user.name ?? null } : null;
+}
+
+const fest = { "Accept-Ranges": "bytes", "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff" };
+
+/**
+ * Was das Studio der Verwaltung abruft — nur für Verwaltende.
+ *
+ * `?aufnahme=<id>` — eine gespeicherte Aufnahme (mit `&art=arbeitskopie` ihre
+ * verlustfreie Fassung). `?kennung=03.03` — die Tondatei der Lektion aus dem
+ * Repository, zum Vergleich. `?kennung=03.03&art=text` — der Sprechertext
+ * als Textdatei; `?art=text` ohne Kennung: alle Sprechertexte in einer Datei.
+ */
+export async function GET(req: NextRequest) {
+  if (!(await verwaltung())) return NextResponse.json({ error: "Kein Zugriff" }, { status: 401 });
+  const frage = new URL(req.url).searchParams;
+  const wunsch = req.headers.get("range");
+
+  const id = frage.get("aufnahme");
+  if (id) {
+    const quelle = await aufnahmeMitId(id, frage.get("art") === "arbeitskopie" ? "arbeitskopie" : "ton");
+    if (!quelle) return NextResponse.json({ error: "Nicht gefunden" }, { status: 404 });
+    try {
+      const stueck = await getObjectRange(quelle.schluessel, wunsch);
+      if (stueck?.art === "bereich_ungueltig") return new NextResponse(null, { status: 416, headers: fest });
+      if (stueck?.art === "ok") {
+        const kopf: Record<string, string> = { ...fest, "Content-Type": quelle.typ };
+        if (stueck.contentLength !== null) kopf["Content-Length"] = String(stueck.contentLength);
+        if (stueck.contentRange) kopf["Content-Range"] = stueck.contentRange;
+        return new NextResponse(stueck.body, { status: stueck.contentRange ? 206 : 200, headers: kopf });
+      }
+    } catch (fehler) {
+      console.warn(`[akademie] Aufnahme ${quelle.id} ließ sich nicht aus dem Speicher lesen:`, fehler);
+    }
+    return NextResponse.json({ error: "Die Aufnahme ist im Speicher nicht zu finden" }, { status: 502 });
+  }
+
+  const kennung = frage.get("kennung");
+  if (frage.get("art") === "text") {
+    const kopf = { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff" };
+    if (kennung) {
+      const animation = await animationAusDatei(kennung);
+      if (!animation) return NextResponse.json({ error: "Nicht gefunden" }, { status: 404 });
+      return new NextResponse(alsSprechskript({ kennung: animation.id, titel: animation.title }, animation.content.szenen), { headers: { ...kopf, "Content-Disposition": `attachment; filename="sprechertext-${animation.id}.txt"` } });
+    }
+    const alle = await Promise.all((await vertonungsaufgaben()).map((a) => animationAusDatei(a.kennung)));
+    const text = alle.flatMap((a) => (a ? [alsSprechskript({ kennung: a.id, titel: a.title }, a.content.szenen)] : [])).join("\n\n");
+    return new NextResponse(text, { headers: { ...kopf, "Content-Disposition": 'attachment; filename="sprechertexte-alle-animationen.txt"' } });
+  }
+
+  if (!kennung) return NextResponse.json({ error: "Aufnahme oder Kennung wird gebraucht" }, { status: 400 });
+  const animation = await animationAusDatei(kennung);
+  const datei = animation ? await assetDatei(animation, animation.content.ton as string) : null;
+  if (!datei) return NextResponse.json({ error: "Nicht gefunden" }, { status: 404 });
+  const kopf: Record<string, string> = { ...fest, "Content-Type": datei.typ };
+  if (wunsch) {
+    const b = bytebereich(wunsch, datei.groesse);
+    if (!b) return new NextResponse(null, { status: 416, headers: { ...kopf, "Content-Range": `bytes */${datei.groesse}` } });
+    const strom = Readable.toWeb(createReadStream(datei.pfad, { start: b.von, end: b.bis })) as ReadableStream;
+    return new NextResponse(strom, { status: 206, headers: { ...kopf, "Content-Range": `bytes ${b.von}-${b.bis}/${datei.groesse}`, "Content-Length": String(b.bis - b.von + 1) } });
+  }
+  return new NextResponse(Readable.toWeb(createReadStream(datei.pfad)) as ReadableStream, { headers: { ...kopf, "Content-Length": String(datei.groesse) } });
+}
 
 /**
  * Eine eigene Sprecheraufnahme speichern.
@@ -26,9 +98,8 @@ const ARBEITSKOPIE_MAX = 96 * 1024 * 1024;
  * knappe Obergrenze für den Körper.
  */
 export async function POST(req: NextRequest) {
-  const session = await auth();
-  const user = session?.user as { id?: string; role?: string; name?: string | null } | undefined;
-  if (!user?.id || user.role !== "ADMIN") return NextResponse.json({ error: "Kein Zugriff" }, { status: 401 });
+  const wer = await verwaltung();
+  if (!wer) return NextResponse.json({ error: "Kein Zugriff" }, { status: 401 });
 
   let formular: FormData;
   try {
@@ -37,28 +108,20 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Ungültige Anfrage" }, { status: 400 });
   }
 
-  const lektionId = String(formular.get("lektionId") ?? "");
-  const fassung = Number(formular.get("fassung"));
+  const kennung = String(formular.get("kennung") ?? "");
   const ton = formular.get("ton");
   const arbeitskopie = formular.get("arbeitskopie");
-  if (!lektionId || !Number.isInteger(fassung) || fassung < 1 || !(ton instanceof File) || ton.size === 0) {
-    return NextResponse.json({ error: "Lektion, Fassung und Tonspur werden gebraucht" }, { status: 400 });
-  }
+  if (!kennung || !(ton instanceof File) || ton.size === 0) return NextResponse.json({ error: "Kennung und Tonspur werden gebraucht" }, { status: 400 });
   if (ton.size > TON_MAX) return NextResponse.json({ error: "Die Tonspur ist größer als 24 MB" }, { status: 413 });
   if (arbeitskopie instanceof File && arbeitskopie.size > ARBEITSKOPIE_MAX) return NextResponse.json({ error: "Die Arbeitskopie ist größer als 96 MB" }, { status: 413 });
 
-  const inhalt = await inhaltDerFassung(lektionId, fassung);
-  if (!inhalt || inhalt.lektion.template !== "motion" || !inhalt.lektion.content.ton) {
-    return NextResponse.json({ error: "Diese Fassung ist keine Animation mit Tonspur" }, { status: 404 });
-  }
-  const lektion = inhalt.lektion;
-  const asset = lektion.content.ton as string;
-  if (!lektion.assets.some((a) => a.id === asset)) return NextResponse.json({ error: "Die Lektion nennt keine Tondatei" }, { status: 404 });
+  const animation = await animationAusDatei(kennung);
+  if (!animation) return NextResponse.json({ error: "Zu dieser Kennung gibt es keine Animation mit Tonspur" }, { status: 404 });
 
   // Zum Sprechertext von jetzt — nicht zu dem, der beim Öffnen des Studios galt.
-  const stand = textstandVon(lektion);
+  const stand = textstandVon(animation);
   if (!stand || String(formular.get("textstand") ?? "") !== stand) {
-    return NextResponse.json({ error: "Der Sprechertext dieser Fassung hat sich geändert. Bitte das Studio neu laden." }, { status: 409 });
+    return NextResponse.json({ error: "Der Sprechertext dieser Animation hat sich geändert. Bitte das Studio neu laden." }, { status: 409 });
   }
 
   let rohAngaben: unknown = null;
@@ -70,7 +133,7 @@ export async function POST(req: NextRequest) {
   const angaben = leseAngaben(rohAngaben);
   if (!angaben) return NextResponse.json({ error: "Die Angaben zur Aufnahme fehlen" }, { status: 400 });
 
-  const { gesamt } = sprechzeilen(lektion.content.szenen);
+  const { gesamt } = sprechzeilen(animation.content.szenen);
   const tonBytes = Buffer.from(await ton.arrayBuffer());
   if (!istMp3(tonBytes)) return NextResponse.json({ error: "Die Tonspur ist keine MP3-Datei" }, { status: 415 });
   // Fester Durchsatz: Aus der Größe folgt die Länge.
@@ -88,18 +151,7 @@ export async function POST(req: NextRequest) {
   }
 
   try {
-    const id = await speichereAufnahme({
-      lektionId,
-      kennung: lektion.id,
-      asset,
-      fassung,
-      textstand: stand,
-      sekunden,
-      angaben,
-      ton: tonBytes,
-      arbeitskopie: kopieBytes,
-      wer: { id: user.id, name: user.name ?? null },
-    });
+    const id = await speichereAufnahme({ kennung: animation.id, asset: animation.content.ton as string, dateiversion: animation.version, textstand: stand, sekunden, angaben, ton: tonBytes, arbeitskopie: kopieBytes, wer });
     return NextResponse.json({ id });
   } catch (fehler) {
     console.error("[akademie] Sprecheraufnahme ließ sich nicht speichern:", fehler);
