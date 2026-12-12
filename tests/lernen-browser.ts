@@ -27,6 +27,7 @@ import puppeteer, { type Page } from "puppeteer";
 
 import { kapitelliste, untertitel } from "../src/lib/akademie/lernen/motion";
 import { bilanz, redaktionsurteile, regressionen } from "../src/lib/akademie/lernen/prompttest";
+import { alsDokument, bloecke, kennzahlenVon, leseZustand, pruefe as pruefeStand, spannen, stelle, type Bereich as Mappenbereich, type Groesse, type Regel as Mappenregel, type Wert as Mappenwert, type Zustand as Mappenzustand } from "../src/lib/akademie/lernen/mappe";
 import { alsListe, leseGewichte, notenVon, rangfolge, satz, sensitivitaet, sichtbar, startgewichte, type Gewichte, type Kandidat, type Noten } from "../src/lib/akademie/lernen/matrix";
 import { alsZahl, berechne, leseWerte, rechenweg, startwerte, stufeVon } from "../src/lib/akademie/lernen/rechner";
 import { leseLektion, type Lektionsinhalt } from "../src/lib/akademie/lernen/schema";
@@ -531,6 +532,162 @@ async function pruefeMatrixlektion(seite: Page, l: Extract<Lektionsinhalt, { tem
   };
 }
 
+async function pruefeMappenlektion(seite: Page, l: Extract<Lektionsinhalt, { template: "workspace" }>) {
+  const c = l.content;
+  const bereiche = c.bereiche as Mappenbereich[];
+  const regeln = c.regeln as Mappenregel[];
+  const band = '[role="tablist"][aria-label="Schritte in der Arbeitsmappe"]';
+  const lage = (sz: { zustand: unknown }) => leseZustand(bereiche, sz.zustand);
+  const anfang = leseZustand(bereiche, c.anfang);
+  const geladen = () => seite.evaluate(() => document.querySelector('[aria-label="Szenario laden"] [aria-pressed="true"]')?.textContent ?? "");
+  /** Ein Feld so setzen, dass React es bemerkt — gleich, ob Eingabe, Auswahl, Textfeld oder Haken. */
+  const trage = async (id: string, wert: Mappenwert) => {
+    await seite.evaluate(
+      (wo, v) => {
+        const el = document.getElementById(wo) as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement | null;
+        if (!el) return;
+        if (el instanceof HTMLInputElement && el.type === "checkbox") {
+          if (el.checked !== (v === true)) el.click();
+          return;
+        }
+        const klasse = el instanceof HTMLSelectElement ? HTMLSelectElement : el instanceof HTMLTextAreaElement ? HTMLTextAreaElement : HTMLInputElement;
+        Object.getOwnPropertyDescriptor(klasse.prototype, "value")?.set?.call(el, v === null ? "" : typeof v === "number" ? String(v).replace(".", ",") : String(v));
+        el.dispatchEvent(new Event("input", { bubbles: true }));
+        el.dispatchEvent(new Event("change", { bubbles: true }));
+      },
+      id,
+      wert
+    );
+    await warte(120);
+  };
+  /** Steht auf der Seite, was die Engine für diesen Stand ausrechnet — Prüfung, Kennzahlen, Zeitplan? */
+  const zeigt = async (zustand: Mappenzustand): Promise<string | null> => {
+    const befunde = pruefeStand(bereiche, regeln, zustand);
+    const fehler = befunde.filter((b) => b.stufe === "fehler").map((b) => flach(b.text));
+    const hinweise = befunde.filter((b) => b.stufe === "hinweis").map((b) => flach(b.text));
+    const ist = await seite.evaluate(() => ({
+      ok: Boolean(document.querySelector('section[aria-label="Prüfung"] [data-pruefung="ok"]')),
+      fehler: [...document.querySelectorAll('section[aria-label="Prüfung"] [data-befund]')].map((x) => (x as HTMLElement).innerText.replace(/\s+/g, " ").trim()),
+      hinweise: [...document.querySelectorAll('section[aria-label="Prüfung"] [data-hinweis]')].map((x) => (x as HTMLElement).innerText.replace(/\s+/g, " ").trim()),
+      kennzahlen: Object.fromEntries([...document.querySelectorAll("[data-kennzahl]")].map((x) => [x.getAttribute("data-kennzahl"), (x as HTMLElement).innerText.replace(/\s+/g, " ").trim()])),
+      bloecke: document.querySelectorAll('section[aria-label="Zeitplan"] [data-block]').length,
+      offen: document.querySelector('section[aria-label="Zeitplan"] [data-offen]')?.getAttribute("data-offen") ?? null,
+      marken: document.querySelectorAll('section[aria-label="Leiste"] [data-marke]').length,
+      ohne: document.querySelector('section[aria-label="Leiste"] [data-leiste-ohne]')?.getAttribute("data-leiste-ohne") ?? null,
+      stich: document.querySelector('section[aria-label="Gültigkeit"] [data-stich]')?.getAttribute("data-stich") ?? null,
+      spannen: [...document.querySelectorAll('section[aria-label="Gültigkeit"] [data-spanne]')].map((x) => `${x.getAttribute("data-spanne")}=${x.getAttribute("data-gilt")}`),
+    }));
+    if (ist.ok !== (fehler.length === 0)) return fehler.length === 0 ? `die Prüfung meldet: ${kurz(ist.fehler.join(" | "), 200)}` : `die Prüfung meldet nichts, erwartet: ${kurz(fehler.join(" | "), 200)}`;
+    if (JSON.stringify(ist.fehler) !== JSON.stringify(fehler)) return `Befunde ${kurz(JSON.stringify(ist.fehler), 220)} statt ${kurz(JSON.stringify(fehler), 220)}`;
+    if (JSON.stringify(ist.hinweise) !== JSON.stringify(hinweise)) return `Hinweise ${kurz(JSON.stringify(ist.hinweise), 200)} statt ${kurz(JSON.stringify(hinweise), 200)}`;
+    const erg = kennzahlenVon(c.groessen as Groesse[], c.fest, c.kennzahlen, zustand).ergebnisse;
+    for (const k of c.kennzahlen) {
+      const soll = flach(erg[k.key] === null ? (k.ohneWert ?? "Nicht berechenbar.") : alsZahl(erg[k.key], k.einheit, k.nachkomma));
+      if (!(ist.kennzahlen[k.key] ?? "").includes(soll)) return `Kennzahl „${k.label}“: ${kurz(ist.kennzahlen[k.key] ?? "fehlt", 80)} statt ${soll}`;
+    }
+    if (c.zeitplan) {
+      const zeilen = zustand[c.zeitplan.bereich] ?? [];
+      const drin = bloecke(zeilen, c.zeitplan.start, c.zeitplan.dauer, c.zeitplan.name).length;
+      if (ist.bloecke !== drin) return `${ist.bloecke} Blöcke im Zeitplan statt ${drin}`;
+      if (ist.offen !== String(zeilen.length - drin)) return `${ist.offen} nicht eingeplant statt ${zeilen.length - drin}`;
+    }
+    if (c.leiste) {
+      const reihe = c.leiste;
+      const zeilen = zustand[reihe.bereich] ?? [];
+      const drin = zeilen.filter((z) => typeof z[reihe.feld] === "number" && (z[reihe.feld] as number) >= reihe.von && (z[reihe.feld] as number) <= reihe.bis).length;
+      if (ist.marken !== drin) return `${ist.marken} Marken auf der Leiste statt ${drin}`;
+      if (ist.ohne !== String(zeilen.length - drin)) return `${ist.ohne} ohne Platz auf der Leiste statt ${zeilen.length - drin}`;
+    }
+    if (c.gueltigkeit) {
+      const g = c.gueltigkeit;
+      const stich = stelle(bereiche.find((b) => b.id === g.stich.bereich)?.felder.find((f) => f.key === g.stich.feld), zustand[g.stich.bereich]?.[0]?.[g.stich.feld]);
+      const soll = g.reihen.flatMap((r) => spannen(bereiche.find((b) => b.id === r.bereich)!, zustand[r.bereich] ?? [], r.von, r.bis, r.name, stich).map((sp) => `${r.bereich}:${sp.zeile}=${sp.gilt === null ? "offen" : sp.gilt ? "ja" : "nein"}`));
+      if (ist.stich !== (stich === null ? "" : String(stich))) return `Marke im Gültigkeitsbild an Stelle „${ist.stich}“ statt „${stich ?? ""}“`;
+      if (JSON.stringify(ist.spannen) !== JSON.stringify(soll)) return `Gültigkeit ${kurz(JSON.stringify(ist.spannen), 200)} statt ${kurz(JSON.stringify(soll), 200)}`;
+    }
+    return null;
+  };
+
+  pruefe("der Hinweis der Lektion steht über der Mappe", (await text(seite, "main")).includes(flach(c.hinweis)));
+  if (c.schritte.length > 1) pruefe(`${c.schritte.length} Schritte`, (await anzahl(seite, `${band} [role="tab"]`)) === c.schritte.length);
+  const start = c.szenarien.find((sz) => JSON.stringify(lage(sz)) === JSON.stringify(anfang));
+  let befund = await zeigt(anfang);
+  pruefe(
+    `${bereiche.length === 1 ? "ein Bereich" : `${bereiche.length} Bereiche`} mit den Einträgen des Anfangs — Prüfung und Kennzahlen wie berechnet`,
+    befund === null && (await anzahl(seite, "[data-bereich]")) === bereiche.length && (await Promise.all(bereiche.map((b) => anzahl(seite, `[data-bereich="${b.id}"] [data-zeile]`)))).every((n, i) => n === anfang[bereiche[i].id].length) && (!start || (await geladen()) === start.titel),
+    befund ?? `geladen: ${await geladen()}`
+  );
+
+  // Jedes Szenario laden: Auf der Seite steht, was die Engine für diesen Stand ausrechnet.
+  for (const sz of c.szenarien) {
+    await klicke(seite, new RegExp(`^${escapeRegex(sz.titel)}$`), 'section[aria-label="Ausgangslage"]');
+    befund = await zeigt(lage(sz));
+    pruefe(`Szenario „${sz.titel}“: Prüfung${c.kennzahlen.length ? ", Kennzahlen" : ""}${c.zeitplan ? ", Zeitplan" : ""}${c.leiste ? ", Leiste" : ""}${c.gueltigkeit ? ", Gültigkeit" : ""} wie berechnet`, befund === null, befund ?? "");
+  }
+
+  // Von Hand: vom Anfang aus Feld für Feld zu einem anderen Szenario — die Mappe erkennt es an seinen Werten.
+  await klicke(seite, /^Zurücksetzen$/, 'section[aria-label="Ausgangslage"]');
+  const zweites = c.szenarien.find((sz) => sz !== start && bereiche.every((b) => lage(sz)[b.id].length === anfang[b.id].length)) ?? null;
+  if (zweites) {
+    const ziel = lage(zweites);
+    for (const b of bereiche) for (const [i, z] of ziel[b.id].entries()) for (const f of b.felder) if (z[f.key] !== anfang[b.id][i][f.key]) await trage(`am-${b.id}-${i}-${f.key}`, z[f.key]);
+    befund = await zeigt(ziel);
+    pruefe("von Hand eingetragen ergibt dasselbe wie das geladene Szenario — und wird als dieses erkannt", befund === null && (await geladen()) === zweites.titel, befund ?? `geladen: ${await geladen()}`);
+    await klicke(seite, /^Zurücksetzen$/, 'section[aria-label="Ausgangslage"]');
+  }
+
+  // Ein neuer, leerer Eintrag: Die Prüfung nennt, was ihm fehlt. Entfernt, ist der Stand wieder der alte.
+  const liste = bereiche.find((b) => b.art === "liste" && anfang[b.id].length < (b.hoechstens ?? 24));
+  if (liste) {
+    await klicke(seite, new RegExp(`^${escapeRegex(liste.eintrag ?? "Eintrag")} hinzufügen$`), `[data-bereich="${liste.id}"]`);
+    const leer = Object.fromEntries(liste.felder.map((f) => [f.key, f.art === "haken" ? false : f.art === "text" || f.art === "lang" ? "" : null]));
+    const mehr: Mappenzustand = { ...anfang, [liste.id]: [...anfang[liste.id], leer] };
+    befund = await zeigt(mehr);
+    const n = anfang[liste.id].length;
+    pruefe("ein neuer Eintrag ist leer, und die Prüfung nennt, was ihm fehlt", befund === null && (await anzahl(seite, `[data-bereich="${liste.id}"] [data-zeile]`)) === n + 1, befund ?? "");
+    await klicke(seite, new RegExp(`^${escapeRegex(liste.eintrag ?? "Eintrag")} ${n + 1} entfernen$`), `[data-bereich="${liste.id}"]`);
+    befund = await zeigt(anfang);
+    pruefe("entfernt, ist der Stand wieder der des Anfangs", befund === null && (await anzahl(seite, `[data-bereich="${liste.id}"] [data-zeile]`)) === n, befund ?? "");
+  }
+
+  const grenzen = await text(seite, 'section[aria-label="Grenzen"]');
+  pruefe("die Grenzen der Mappe stehen bei der Prüfung", c.grenzen.every((g) => grenzen.includes(flach(g))));
+
+  // Das Dokument zum Mitnehmen: Die Datei, die der Knopf erzeugt, ist die, die die Engine für diesen Stand schreibt.
+  const loesung = c.szenarien.find((sz) => pruefeStand(bereiche, regeln, lage(sz)).every((b) => b.stufe !== "fehler")) ?? c.szenarien[0];
+  await klicke(seite, new RegExp(`^${escapeRegex(loesung.titel)}$`), 'section[aria-label="Ausgangslage"]');
+  await seite.evaluate(() => {
+    const w = window as unknown as { __dokument?: Blob };
+    const echt = URL.createObjectURL.bind(URL);
+    URL.createObjectURL = (b: Blob | MediaSource) => {
+      if (b instanceof Blob) w.__dokument = b;
+      return echt(b);
+    };
+  });
+  await klicke(seite, new RegExp(`^${escapeRegex(c.export.knopf)}$`), 'section[aria-label="Prüfung"]');
+  const datei = await seite.evaluate(async () => (await (window as unknown as { __dokument?: Blob }).__dokument?.text()) ?? "");
+  const tag = /Stand: (\d{4}-\d{2}-\d{2})/.exec(datei)?.[1] ?? "";
+  const zl = lage(loesung);
+  const erg = kennzahlenVon(c.groessen as Groesse[], c.fest, c.kennzahlen, zl).ergebnisse;
+  const erwartet = alsDokument({ titel: l.title, bereiche, zustand: zl, befunde: pruefeStand(bereiche, regeln, zl), kennzahlen: c.kennzahlen.map((k) => ({ label: k.label, text: erg[k.key] === null ? (k.ohneWert ?? "nicht berechenbar") : alsZahl(erg[k.key], k.einheit, k.nachkomma) })), hinweise: c.grenzen, datum: tag });
+  pruefe(`das heruntergeladene Dokument (${c.export.datei}) ist das, das die Engine für diesen Stand schreibt`, tag !== "" && datei === erwartet, datei === "" ? "keine Datei" : `${datei.length} Zeichen statt ${erwartet.length}`);
+
+  // Letzter Schritt, ein Szenario mit Befunden, Auflösung offen — das ist der Stand, der wiederkommen muss.
+  const letzter = c.schritte[c.schritte.length - 1];
+  if (c.schritte.length > 1) await klicke(seite, enthaelt(letzter.titel), band);
+  const mitBefund = c.szenarien.find((sz) => sz !== start && pruefeStand(bereiche, regeln, lage(sz)).some((b) => b.stufe === "fehler")) ?? c.szenarien[1];
+  await klicke(seite, new RegExp(`^${escapeRegex(mitBefund.titel)}$`), 'section[aria-label="Ausgangslage"]');
+  await klicke(seite, /^Mit der Auflösung vergleichen$/);
+  pruefe("die Auflösung des letzten Schritts lässt sich öffnen", (await text(seite, "main")).includes(flach(letzter.aufloesung).slice(0, 60)));
+  return async () => {
+    if (c.schritte.length > 1 && !(await seite.evaluate((b) => document.querySelector(`${b} [aria-selected="true"]`)?.textContent ?? "", band)).includes(letzter.titel)) return `der Schritt „${letzter.titel}“ ist nicht mehr gewählt`;
+    const nachher = await zeigt(lage(mitBefund));
+    if (nachher !== null) return `der Stand des Szenarios „${mitBefund.titel}“ steht nicht mehr da: ${nachher}`;
+    if ((await geladen()) !== mitBefund.titel) return `das Szenario „${mitBefund.titel}“ wird nicht mehr als geladen erkannt`;
+    return null;
+  };
+}
+
 // ——— Ablauf ———
 
 async function haupt(email: string, passwort: string): Promise<number> {
@@ -592,6 +749,7 @@ async function haupt(email: string, passwort: string): Promise<number> {
       else if (l.template === "vorlagen") nachNeuladen = await pruefeVorlagen(seite, l);
       else if (l.template === "rechner") nachNeuladen = await pruefeRechnerlektion(seite, l);
       else if (l.template === "matrix") nachNeuladen = await pruefeMatrixlektion(seite, l);
+      else if (l.template === "workspace") nachNeuladen = await pruefeMappenlektion(seite, l);
 
       // ——— Telefonbreite ———
       await seite.setViewport({ width: 390, height: 844 });

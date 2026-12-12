@@ -156,7 +156,7 @@ nicht gelesen.
 | 1 | Lektionsrahmen, Inhaltsschema, Verwaltung, Bühne, drei Referenzlektionen | gebaut und technisch geprüft; redaktionelle und rechtliche Abnahme offen — siehe [Abnahmebericht](abnahme-referenzlektionen.md) |
 | 2 | LLM Explorer (01.05), Prompt-Prüfstand (03.08), Vorlagenbibliothek (03.10); weitere Lektionen auf der Werkbank (03.06, 10.02, 10.10); Ton für Animationen | gebaut und technisch geprüft, alle sechs als Entwurf; redaktionelle und rechtliche Abnahme offen — siehe Abnahmebericht, Abschnitt 9 |
 | 3 | Weitere Animationen aus den Szenenvorlagen | alle 20 Animationen liegen vor: die Referenz 01.04 und 19 Entwürfe mit Arbeitsstimme. Dafür sind zwei Szenenarten dazugekommen (Matrix, Zeitachsen). Offen: redaktionelle und rechtliche Abnahme, Anhören der Stimme, Rendern der Videos |
-| 4 | Weitere Vorlagen: Rechner (14.01, 14.03, 07.08, 02.08 als Entwurf), Bewertungsmatrix (14.02 als Entwurf), danach Vergleich, Szenario, Datenlabor, Agent, Datenbank, Software, Sicherheit, Workspace | begonnen: zwei von zehn Vorlagen gebaut; 22 Kennungen auf acht Vorlagen offen |
+| 4 | Weitere Vorlagen: Rechner (14.01, 14.03, 07.08, 02.08 als Entwurf), Bewertungsmatrix (14.02 als Entwurf), Arbeitsmappe (04.02, 04.07, 05.06, 09.04, 12.05, 15.02 und 15.04 als Entwurf; 06.06 braucht noch ihre Datei und eine druckbare Fassung), danach Vergleich, Szenario, Datenlabor, Agent, Datenbank, Software, Sicherheit | drei von zehn Vorlagen gebaut; 14 Kennungen auf sieben Vorlagen offen, dazu eine Mappen-Lektion ohne Datei |
 | 5 | Barrierefreiheit im Ganzen, rechtliche Freigabe, Import in den Kurs | danach |
 
 Der Umfang je Welle wird erst nach der Abnahme der Referenzen verbindlich.
@@ -223,10 +223,10 @@ Verwaltung unter „Lektionsinhalte“.
 | 03.06 | Komplexe Aufgaben systematisch zerlegen | I | workflow-lab | **Entwurf** |
 | 03.08 | Prompts testen, bewerten und optimieren | I | prompt-test | **Entwurf** (eigene Vorlage statt Prompt Studio) |
 | 03.10 | Ein eigenes professionelles Prompt-System aufbauen | I | vorlagen | **Entwurf** (eigene Vorlage statt Prompt Studio) |
-| 04.02 | Zeitmanagement und Tagesplanung | I | workspace | offen |
-| 04.07 | Dein persönliches KI-Produktivitätssystem | I | workspace | offen |
-| 05.06 | Wissensmanagement und interne Dokumentation | I | workspace | offen |
-| 06.06 | Markenidentität und konsistente Inhalte | I | workspace | offen |
+| 04.02 | Zeitmanagement und Tagesplanung | I | workspace | **Entwurf** (Arbeitsmappe mit Zeitplan) |
+| 04.07 | Dein persönliches KI-Produktivitätssystem | I | workspace | **Entwurf** (Arbeitsmappe: Eingangsliste, Ablauf, Testwoche) |
+| 05.06 | Wissensmanagement und interne Dokumentation | I | workspace | **Entwurf** (Arbeitsmappe mit Gültigkeitsbild) |
+| 06.06 | Markenidentität und konsistente Inhalte | I | workspace | Vorlage da |
 | 07.02 | Markt- und Wettbewerbsanalysen | A | motion | **Entwurf** (mit Arbeitsstimme; neue Szene „Matrix“) |
 | 07.03 | Zielgruppen und Kundenpsychologie | I | datenlabor | offen |
 | 07.08 | Marketingdaten analysieren und optimieren | I | rechner | **Entwurf** |
@@ -234,7 +234,7 @@ Verwaltung unter „Lektionsinhalte“.
 | 08.04 | Verkaufsgespräche und Einwandbehandlung | I | szenario | offen |
 | 08.07 | Ein intelligentes Vertriebssystem aufbauen | I | datenlabor | offen |
 | 09.03 | Bewerbungsprozesse und Interviewvorbereitung | A | motion | **Entwurf** (mit Arbeitsstimme); Fachprüfung nötig |
-| 09.04 | Onboarding und Mitarbeiterentwicklung | I | workspace | offen |
+| 09.04 | Onboarding und Mitarbeiterentwicklung | I | workspace | **Entwurf** (Arbeitsmappe mit Zeitplan und Zeitfenstern); Fachprüfung nötig |
 | 09.06 | Grenzen, Fairness und Risiken im KI-Recruiting | I | datenlabor | offen |
 | 10.01 | Was Automatisierung wirklich bedeutet | A | motion | **Entwurf** (mit Arbeitsstimme) |
 | 10.02 | Geschäftsprozesse erkennen und analysieren | I | workflow-lab | **Entwurf** |
@@ -250,7 +250,7 @@ Verwaltung unter „Lektionsinhalte“.
 | 11.09 | Kontrolle, Sicherheit und menschliche Freigaben | I | agent | offen |
 | 12.02 | Die Grundlagen moderner Softwarearchitektur | A | motion | **Entwurf** (mit Arbeitsstimme) |
 | 12.03 | No-Code, Low-Code und AI Coding | A | motion | **Entwurf** (mit Arbeitsstimme) |
-| 12.05 | Von der Idee zum professionellen Softwarekonzept | I | workspace | offen |
+| 12.05 | Von der Idee zum professionellen Softwarekonzept | I | workspace | **Entwurf** (Arbeitsmappe: Umfang, Nutzergruppen, Aktionen, Datenmodell, Akzeptanzkriterien) |
 | 12.07 | Datenbanken, Backend und Schnittstellen | I | datenbank | offen |
 | 12.08 | Benutzerkonten, Authentifizierung und Sicherheit | A | motion | **Entwurf** (mit Arbeitsstimme) |
 | 12.11 | Testing, Debugging und Qualitätskontrolle | I | software | offen |
@@ -263,9 +263,9 @@ Verwaltung unter „Lektionsinhalte“.
 | 14.02 | Potenziale und Anwendungsfälle identifizieren | I | matrix | **Entwurf** (eigene Vorlage: Bewertungsmatrix) |
 | 14.03 | Wirtschaftlichkeit und KI-ROI berechnen | I | rechner | **Entwurf** |
 | 14.06 | Mitarbeiter, Change Management und KI-Kompetenz | A | motion | **Entwurf** (mit Arbeitsstimme) |
-| 15.02 | Das große KI-Abschlussprojekt | I | workspace | offen |
+| 15.02 | Das große KI-Abschlussprojekt | I | workspace | **Entwurf** (Arbeitsmappe: Projekt, Ablauf, Testfälle, Risiken, Rechnung, Selbstprüfung); keine Bewertung, kein Zertifikat |
 | 15.03 | Vorbereitung auf den finalen Wissenstest | I | szenario | offen; rechtlich separat schaltbar |
-| 15.04 | Dein persönlicher Plan für die nächsten 90 Tage | I | workspace | offen |
+| 15.04 | Dein persönlicher Plan für die nächsten 90 Tage | I | workspace | **Entwurf** (Arbeitsmappe mit Zeitplan und Wochenleiste) |
 
 „Vorlage da“ heißt nicht „fertig“: Jede dieser Lektionen braucht ihren
 Sprechertext, ihre Szenen oder ihr Szenario und die redaktionelle Abnahme.

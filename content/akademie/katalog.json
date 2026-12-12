@@ -143,7 +143,7 @@
       "kernkonzept": "Aufgaben mit Dauer, Priorität, Frist, Puffer und Kalenderblöcken planen; Konflikte visualisieren.",
       "abnahme": "Realistischen Tagesplan erstellen und exportieren.",
       "vorlage": "workspace",
-      "vorlageGebaut": false
+      "vorlageGebaut": true
     },
     {
       "id": "04.07",
@@ -154,7 +154,7 @@
       "kernkonzept": "Wiederkehrende Aufgaben, Tools, Auslöser, Prüfschritte und Wochenabschluss planen.",
       "abnahme": "Persönliches System mit Verantwortlichkeiten exportieren.",
       "vorlage": "workspace",
-      "vorlageGebaut": false
+      "vorlageGebaut": true
     },
     {
       "id": "05.06",
@@ -165,7 +165,7 @@
       "kernkonzept": "Widersprüchliche Dokumentversionen, Quellen, Eigentümer, Gültigkeit und Aktualisierung bearbeiten.",
       "abnahme": "Verlässliche Wissensgrundlage erstellen; veraltete Information erkennen.",
       "vorlage": "workspace",
-      "vorlageGebaut": false
+      "vorlageGebaut": true
     },
     {
       "id": "06.06",
@@ -176,7 +176,7 @@
       "kernkonzept": "Farben, Typografie, Tonalität, Zielgruppe, Gestaltungsregeln; vorbereitete Inhalte prüfen.",
       "abnahme": "Brandbook als druckbare Vorlage exportieren.",
       "vorlage": "workspace",
-      "vorlageGebaut": false
+      "vorlageGebaut": true
     },
     {
       "id": "07.02",
@@ -264,7 +264,7 @@
       "kernkonzept": "Rollen, Aufgaben, Materialien, Verantwortliche, Zeitplan und Wissensübergabe.",
       "abnahme": "Einarbeitungsplan exportieren.",
       "vorlage": "workspace",
-      "vorlageGebaut": false
+      "vorlageGebaut": true
     },
     {
       "id": "09.06",
@@ -441,7 +441,7 @@
       "kernkonzept": "Nutzergruppen, Anforderungen, Datenmodell, Akzeptanzkriterien und Umfang strukturieren.",
       "abnahme": "Entwicklungsbriefing als Markdown exportieren.",
       "vorlage": "workspace",
-      "vorlageGebaut": false
+      "vorlageGebaut": true
     },
     {
       "id": "12.07",
@@ -588,7 +588,7 @@
       "kernkonzept": "Ziele, Werkzeuge, Prozess, Risiken, Tests, Dokumentation und Selbstprüfung strukturieren.",
       "abnahme": "Eigenes Projektbriefing und Nachweis exportieren; keine automatische Zertifizierung.",
       "vorlage": "workspace",
-      "vorlageGebaut": false
+      "vorlageGebaut": true
     },
     {
       "id": "15.03",
@@ -611,7 +611,7 @@
       "kernkonzept": "Ziele, Maßnahmen, Termine, Verantwortliche und Meilensteine planen.",
       "abnahme": "Konkreten 90-Tage-Plan exportieren.",
       "vorlage": "workspace",
-      "vorlageGebaut": false
+      "vorlageGebaut": true
     }
   ]
 }

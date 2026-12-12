@@ -1,0 +1,1058 @@
+{
+  "id": "15.02",
+  "moduleId": "15",
+  "type": "interactive",
+  "template": "workspace",
+  "version": 1,
+  "status": "draft",
+  "locale": "de-DE",
+  "title": "Das große KI-Abschlussprojekt",
+  "workingTitle": "Project Workspace",
+  "practiceCase": "Der Nachweis am eigenen Projekt",
+  "minutes": 10,
+  "learningObjectives": [
+    "Du beschreibst deinen Pilot mit Ziel, Grenze, Werkzeugen und einem Ablauf, in dem feststeht, wo ein Mensch prüft.",
+    "Du zeigst einen vollständigen, einen fehlenden und einen widersprüchlichen Fall — mit erwarteter Ausgabe, tatsächlichem Ergebnis und Änderung.",
+    "Du rechnest nach, ob sich der Pilot nach der Kontrolle lohnt, und nimmst Projektbriefing und Nachweis mit."
+  ],
+  "sections": [
+    {
+      "type": "intro",
+      "title": "Einstieg",
+      "problem": "Ein Pilot soll unvollständige Anfragen erkennen und eine Rückfrage vorbereiten.",
+      "body": "Das ist dein Abschlussprojekt in einem Satz. Er klingt fertig — und sagt doch nichts darüber, ob der Pilot funktioniert.\n\nHalte hier einen Moment an: **Welche drei Anfragen würdest du ihm vorlegen, um das herauszufinden?**\n\nAlle Anfragen, Namen und Zahlen in dieser Lektion sind erfunden."
+    },
+    {
+      "type": "explain",
+      "title": "Vom Vorführen zum Nachweisen",
+      "body": "Ein Projekt vorzuführen ist leicht: Man nimmt den Fall, für den es gebaut wurde. Ein **Nachweis** verlangt mehr:\n\n- **Drei Fälle:** einen vollständigen, einen, dem etwas fehlt, und einen, der sich widerspricht.\n- **Die Erwartung zuerst:** Was herauskommen soll, steht da, bevor der Fall läuft.\n- **Die Beobachtung:** Eingabe, tatsächliches Ergebnis — und was du geändert hast, wenn beides nicht zusammenpasste.\n\nDazu gehören ein **Ablauf**, in dem feststeht, wo ein Mensch prüft, die **Risiken** mit je einer Maßnahme und eine ehrliche **Rechnung**: Lohnt es sich noch, wenn die Kontrolle mitgezählt wird?\n\nDiese Lektion vergibt keine Note und kein Zertifikat. Sie hilft dir, dein Projekt so aufzuschreiben, dass jemand anderes es nachprüfen kann."
+    },
+    {
+      "type": "stage",
+      "title": "Dein Projekt",
+      "instruction": "Vier Schritte. Links stehen Projekt, Ablauf, Testfälle, Risiken, die Rechnung und deine Selbstprüfung; rechts die Kennzahlen und die Prüfung. Sie meldet, wenn einer der drei Fälle fehlt, ein Fall kein tatsächliches Ergebnis hat oder im Ablauf kein Mensch prüft. Vorbereitete Stände lassen sich oben laden. Projektbriefing und Nachweis kannst du als Textdatei mitnehmen."
+    },
+    {
+      "type": "transfer",
+      "title": "Übertragung",
+      "question": "Nimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele. Was würdest du genauso machen, und an welcher Stelle brauchst du eine andere Entscheidung?",
+      "hint": "Fang mit dem widersprüchlichen Fall an: Welche zwei Angaben könnten sich in deinem Projekt widersprechen — und was soll dann ausdrücklich nicht passieren?"
+    }
+  ],
+  "assets": [],
+  "runtimeAi": false,
+  "completionPolicy": "self_mark",
+  "featureFlags": [
+    "interaktive_lektionen"
+  ],
+  "sources": [
+    {
+      "title": "Produktionsmappe 15.02 · Arbeitsfassung 01",
+      "note": "Praxisfall „Der Nachweis am eigenen Projekt“, Auftrag und Musterlösung. Die Mappe nennt keine externe Quelle. Vermerk der Mappe: Bewertungsfunktionen nur nach Freigabe."
+    },
+    {
+      "title": "Praxisfall R25 zu 15.02 · Lohnt sich der Workflow nach der Kontrolle?",
+      "note": "Beispieldaten (100 Fälle, 8 und 3 Minuten, 2 oder 4 Minuten Kontrolle, 30 € Zeitwert, 60 € Betrieb, 270 € Einrichtung), Rechnung und Musterlösung."
+    }
+  ],
+  "review": {
+    "editorial": false,
+    "technical": false,
+    "legal": false
+  },
+  "alternative": "# Das große KI-Abschlussprojekt\n\n## Der Praxisfall: Der Nachweis am eigenen Projekt\n\n**„Ein Pilot soll unvollständige Anfragen erkennen und eine Rückfrage vorbereiten.“**\n\nDie Aufgabe: Zeige einen vollständigen, einen fehlenden und einen widersprüchlichen Fall samt erwarteter Ausgabe.\n\nAlle Anfragen, Namen und Zahlen sind erfunden.\n\n## Projekt\n\n**Ziel:** Der Pilot erkennt, ob einer Anfrage eine Pflichtangabe fehlt oder ob sich Angaben widersprechen, und bereitet für fehlende Angaben eine Rückfrage als Entwurf vor.\n\n**Das entscheidet der Pilot nicht:** Er sendet nichts, sagt nichts zu und entscheidet bei widersprüchlichen Angaben nicht, welche gilt.\n\n| Schritt | Wer oder was | Ergebnis |\n| --- | --- | --- |\n| Pflichtangaben prüfen | feste Regel | vollständig, unvollständig oder widersprüchlich |\n| Rückfrage entwerfen | KI-Werkzeug | ein Entwurf — nicht gesendet |\n| Entwurf prüfen und freigeben | Mensch | Die Rückfrage geht hinaus, oder der Entwurf wird verworfen |\n| Widerspruch klären | Mensch | Eine Angabe steht fest |\n\n## Drei Fälle — und was tatsächlich geschah\n\n| Fall | Eingabe | Erwartete Ausgabe | Tatsächliches Ergebnis | Änderung |\n| --- | --- | --- | --- | --- |\n| vollständig | Anfrage A: zwölf Gäste, Ort Bonn | A geht zur Prüfung, ohne Rückfrage | A ging zur Prüfung, ohne Rückfrage | keine |\n| fehlend | Anfrage B: acht Gäste, kein Ort | B erhält einen Entwurf, der nach dem Ort fragt | Entwurf erstellt — er fragte zusätzlich nach dem Budget | Anweisung ergänzt: nur nach fehlenden Pflichtangaben fragen. Zweiter Lauf wie erwartet. |\n| widersprüchlich | Anfrage C: zehn Gäste, im Betreff Bonn, im Text Köln | C wird zur Klärung markiert; kein Ort wird übernommen | Im ersten Lauf wurde Bonn aus dem Betreff übernommen | Regel ergänzt: Bei zwei verschiedenen Orten nichts übernehmen, sondern klären. Zweiter Lauf wie erwartet. |\n\n**A mit Ort geht zur Prüfung, B ohne Ort erhält einen Entwurf, C mit zwei Orten wird geklärt. Dokumentiere je Fall Eingabe, tatsächliches Ergebnis und Änderung.**\n\nDie erwartete Ausgabe steht da, bevor der Fall läuft. Die Abweichung, die Änderung und der zweite Lauf sind der Nachweis.\n\n## Risiken\n\n| Risiko | Maßnahme |\n| --- | --- |\n| Der Pilot ergänzt eine fehlende Angabe selbst, statt nachzufragen | Fall B nach jeder Änderung wiederholen; Entwürfe gehen nie ohne Freigabe hinaus |\n| Die Kontrolle dauert länger als angenommen | Prüfzeit an 20 Fällen messen, bevor über die Fortsetzung entschieden wird |\n| Echte Kundendaten geraten in den Test | Nur die erfundenen Fälle A, B und C verwenden |\n\n## Lohnt es sich?\n\n100 Fälle je Monat. Vorher 8 Minuten je Fall, danach 3 Minuten und die Kontrolle. 30 € Zeitwert je Stunde, 60 € Betrieb im Monat, 270 € einmalig für die Einrichtung.\n\n| | Zwei Minuten Kontrolle | Vier Minuten Kontrolle |\n| --- | --- | --- |\n| Gespart je Fall | 3 Minuten | 1 Minute |\n| Gegenwert der Zeit je Monat | 150 € | 50 € |\n| Nach Betrieb | 90 € | −10 € |\n| Einrichtung eingespielt nach | 3 Monaten | gar nicht |\n\n**Bei zwei Minuten bleiben 90 € Gegenwert pro Monat, entsprechend drei Monaten. Bei vier Minuten ergibt sich ein Minus von 10 € monatlich. Eine erneute Messung der Prüfzeit entscheidet über die Fortsetzung.**\n\n## Selbstprüfung\n\n- Alle Testdaten sind erfunden.\n- Nichts geht ohne Freigabe hinaus.\n- Nach der Änderung lief jeder Fall erneut.\n- Es steht fest, was bis wann erneut gemessen wird: die Prüfzeit an 20 Fällen, bis zum Folgetermin in vier Wochen.\n\n## Was diese Mappe nicht kann\n\n- Diese Mappe stellt kein Zertifikat aus und bewertet dein Projekt nicht. Sie prüft, ob etwas eingetragen ist — nicht, ob es stimmt.\n- Sie führt keinen Test aus. Das tatsächliche Ergebnis trägst du selbst ein, so wie du es gesehen hast.\n- Der Gegenwert je Monat ist frei werdende Zeit in Euro umgerechnet. Ausgaben sinken dadurch erst, wenn die Zeit anders genutzt wird.\n- Die Rechnung ist nur so gut wie die gemessene Kontrollzeit. Eine geschätzte Zahl ist eine Annahme und gehört so benannt.\n- Drei Fälle sind ein Anfang, kein Beweis für alle Anfragen. Jeder neue Fehler aus dem Alltag gehört als weiterer Fall dazu.\n\n## Übertragung\n\nNimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele. Was würdest du genauso machen, und an welcher Stelle brauchst du eine andere Entscheidung?\n",
+  "content": {
+    "hinweis": "Ein Planungswerkzeug mit festen Regeln — es führt keinen Test aus, bewertet nichts und stellt kein Zertifikat aus. Alle Anfragen, Namen und Zahlen sind erfunden; trag hier keine echten Kundendaten ein.",
+    "bereiche": [
+      {
+        "id": "projekt",
+        "titel": "Projekt",
+        "beschreibung": "Was der Pilot kann, wo er aufhört und wer seine Ergebnisse prüft.",
+        "art": "karte",
+        "felder": [
+          {
+            "key": "ziel",
+            "label": "Ziel des Pilots",
+            "art": "lang",
+            "platzhalter": "Was soll er können?"
+          },
+          {
+            "key": "nicht",
+            "label": "Das entscheidet er nicht",
+            "art": "lang",
+            "platzhalter": "Wo hört er auf?"
+          },
+          {
+            "key": "werkzeuge",
+            "label": "Werkzeuge",
+            "art": "text",
+            "platzhalter": "Womit läuft er? Auch „noch offen“ ist eine Antwort."
+          },
+          {
+            "key": "prueft",
+            "label": "Wer prüft die Ergebnisse?",
+            "art": "text",
+            "platzhalter": "Eine Person, keine Abteilung"
+          }
+        ]
+      },
+      {
+        "id": "prozess",
+        "titel": "Ablauf",
+        "beschreibung": "Schritt für Schritt: feste Regel, KI-Werkzeug oder Mensch?",
+        "art": "liste",
+        "eintrag": "Schritt",
+        "hoechstens": 8,
+        "felder": [
+          {
+            "key": "titel",
+            "label": "Schritt",
+            "art": "text",
+            "pflicht": true,
+            "platzhalter": "z. B. Pflichtangaben prüfen"
+          },
+          {
+            "key": "wer",
+            "label": "Wer oder was?",
+            "art": "wahl",
+            "optionen": [
+              "Mensch",
+              "KI-Werkzeug",
+              "feste Regel"
+            ]
+          },
+          {
+            "key": "ergebnis",
+            "label": "Ergebnis",
+            "art": "text",
+            "platzhalter": "Was liegt danach vor?"
+          }
+        ]
+      },
+      {
+        "id": "tests",
+        "titel": "Testfälle und Nachweis",
+        "beschreibung": "Erst die erwartete Ausgabe, dann der Lauf. Je Fall: Eingabe, tatsächliches Ergebnis, Änderung.",
+        "art": "liste",
+        "eintrag": "Testfall",
+        "hoechstens": 8,
+        "felder": [
+          {
+            "key": "fall",
+            "label": "Fall",
+            "art": "wahl",
+            "optionen": [
+              "vollständig",
+              "fehlend",
+              "widersprüchlich",
+              "anderer Fall"
+            ],
+            "pflicht": true
+          },
+          {
+            "key": "eingabe",
+            "label": "Eingabe",
+            "art": "text",
+            "platzhalter": "Erfundene Daten, mit denen du prüfst"
+          },
+          {
+            "key": "erwartet",
+            "label": "Erwartete Ausgabe",
+            "art": "text",
+            "platzhalter": "Was soll passieren?"
+          },
+          {
+            "key": "tatsaechlich",
+            "label": "Tatsächliches Ergebnis",
+            "art": "text",
+            "platzhalter": "Was ist passiert?"
+          },
+          {
+            "key": "passt",
+            "label": "Vergleich",
+            "art": "wahl",
+            "optionen": [
+              "wie erwartet",
+              "weicht ab"
+            ]
+          },
+          {
+            "key": "aenderung",
+            "label": "Änderung",
+            "art": "text",
+            "platzhalter": "Was hast du daraufhin angepasst?"
+          }
+        ]
+      },
+      {
+        "id": "risiken",
+        "titel": "Risiken",
+        "beschreibung": "Was schiefgehen kann — und was du dagegen tust.",
+        "art": "liste",
+        "eintrag": "Risiko",
+        "hoechstens": 6,
+        "felder": [
+          {
+            "key": "risiko",
+            "label": "Risiko",
+            "art": "text",
+            "pflicht": true,
+            "platzhalter": "Was kann schiefgehen?"
+          },
+          {
+            "key": "massnahme",
+            "label": "Maßnahme",
+            "art": "text",
+            "platzhalter": "Was tust du dagegen?"
+          }
+        ]
+      },
+      {
+        "id": "rechnung",
+        "titel": "Lohnt es sich nach der Kontrolle?",
+        "beschreibung": "Die Zahlen aus dem Zeitprotokoll. Die Kontrollzeit entscheidet.",
+        "art": "karte",
+        "felder": [
+          {
+            "key": "faelle",
+            "label": "Fälle je Monat",
+            "art": "zahl",
+            "min": 0,
+            "max": 100000,
+            "schritt": 1
+          },
+          {
+            "key": "vorher",
+            "label": "Vorher je Fall",
+            "art": "zahl",
+            "einheit": "Min.",
+            "min": 0,
+            "max": 600,
+            "schritt": 0.5
+          },
+          {
+            "key": "danach",
+            "label": "Danach je Fall",
+            "art": "zahl",
+            "einheit": "Min.",
+            "min": 0,
+            "max": 600,
+            "schritt": 0.5
+          },
+          {
+            "key": "kontrolle",
+            "label": "Kontrolle je Fall",
+            "art": "zahl",
+            "einheit": "Min.",
+            "min": 0,
+            "max": 600,
+            "schritt": 0.5,
+            "hilfe": "Die Zeit, die ein Mensch braucht, um ein Ergebnis zu prüfen. Gemessen, nicht geschätzt."
+          },
+          {
+            "key": "zeitwert",
+            "label": "Zeitwert",
+            "art": "zahl",
+            "einheit": "€/Std.",
+            "min": 0,
+            "max": 1000,
+            "schritt": 1
+          },
+          {
+            "key": "betrieb",
+            "label": "Betrieb je Monat",
+            "art": "zahl",
+            "einheit": "€",
+            "min": 0,
+            "max": 100000,
+            "schritt": 1
+          },
+          {
+            "key": "einrichtung",
+            "label": "Einrichtung, einmalig",
+            "art": "zahl",
+            "einheit": "€",
+            "min": 0,
+            "max": 1000000,
+            "schritt": 1
+          },
+          {
+            "key": "entscheidung",
+            "label": "Entscheidung",
+            "art": "wahl",
+            "optionen": [
+              "fortsetzen",
+              "anpassen und neu messen",
+              "beenden"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "selbst",
+        "titel": "Selbstprüfung",
+        "beschreibung": "Das bestätigst du selbst — niemand sonst prüft es hier.",
+        "art": "karte",
+        "felder": [
+          {
+            "key": "messpunkt",
+            "label": "Was misst du bis wann erneut?",
+            "art": "text",
+            "platzhalter": "z. B. Prüfzeit an 20 Fällen, bis zum Folgetermin"
+          },
+          {
+            "key": "erfunden",
+            "label": "Alle Testdaten sind erfunden",
+            "art": "haken"
+          },
+          {
+            "key": "freigabe",
+            "label": "Nichts geht ohne Freigabe hinaus",
+            "art": "haken"
+          },
+          {
+            "key": "wiederholt",
+            "label": "Nach der Änderung lief jeder Fall erneut",
+            "art": "haken"
+          }
+        ]
+      }
+    ],
+    "anfang": {
+      "projekt": [
+        {
+          "ziel": "„Ein Pilot soll unvollständige Anfragen erkennen und eine Rückfrage vorbereiten.“",
+          "nicht": "",
+          "werkzeuge": "",
+          "prueft": ""
+        }
+      ],
+      "prozess": [],
+      "tests": [],
+      "risiken": [],
+      "rechnung": [
+        {
+          "faelle": 100,
+          "vorher": 8,
+          "danach": 3,
+          "kontrolle": 2,
+          "zeitwert": 30,
+          "betrieb": 60,
+          "einrichtung": 270,
+          "entscheidung": null
+        }
+      ],
+      "selbst": [
+        {
+          "messpunkt": "",
+          "erfunden": false,
+          "freigabe": false,
+          "wiederholt": false
+        }
+      ]
+    },
+    "regeln": [
+      {
+        "id": "ziel",
+        "bereich": "projekt",
+        "art": "braucht",
+        "feld": "ziel",
+        "meldung": "Schreib auf, was der Pilot können soll."
+      },
+      {
+        "id": "grenze",
+        "bereich": "projekt",
+        "art": "braucht",
+        "feld": "nicht",
+        "meldung": "Schreib auf, was der Pilot nicht entscheidet. Ohne diese Zeile weiß niemand, wo er aufhört."
+      },
+      {
+        "id": "werkzeuge",
+        "bereich": "projekt",
+        "art": "braucht",
+        "feld": "werkzeuge",
+        "meldung": "Womit läuft der Pilot? Nenne die Werkzeuge — oder schreib „noch offen“."
+      },
+      {
+        "id": "pruefer",
+        "bereich": "projekt",
+        "art": "braucht",
+        "feld": "prueft",
+        "meldung": "Wer prüft die Ergebnisse? Ohne eine Person prüft niemand."
+      },
+      {
+        "id": "ablauf",
+        "bereich": "prozess",
+        "art": "anzahl",
+        "mindestens": 2,
+        "meldung": "Der Ablauf braucht mindestens zwei Schritte: einen, der erkennt, und einen, der prüft."
+      },
+      {
+        "id": "ablauf-wer",
+        "bereich": "prozess",
+        "art": "braucht",
+        "feld": "wer",
+        "meldung": "Leg für jeden Schritt fest: Mensch, KI-Werkzeug oder feste Regel."
+      },
+      {
+        "id": "ablauf-mensch",
+        "bereich": "prozess",
+        "art": "anzahl",
+        "wenn": {
+          "feld": "wer",
+          "ist": "Mensch"
+        },
+        "mindestens": 1,
+        "meldung": "Im Ablauf prüft kein Mensch. Der Pilot bereitet vor — freigeben muss jemand."
+      },
+      {
+        "id": "t-voll",
+        "bereich": "tests",
+        "art": "anzahl",
+        "wenn": {
+          "feld": "fall",
+          "ist": "vollständig"
+        },
+        "mindestens": 1,
+        "meldung": "Es fehlt ein vollständiger Fall."
+      },
+      {
+        "id": "t-fehlend",
+        "bereich": "tests",
+        "art": "anzahl",
+        "wenn": {
+          "feld": "fall",
+          "ist": "fehlend"
+        },
+        "mindestens": 1,
+        "meldung": "Es fehlt ein Fall, in dem eine Angabe fehlt."
+      },
+      {
+        "id": "t-wider",
+        "bereich": "tests",
+        "art": "anzahl",
+        "wenn": {
+          "feld": "fall",
+          "ist": "widersprüchlich"
+        },
+        "mindestens": 1,
+        "meldung": "Es fehlt ein widersprüchlicher Fall — der, bei dem ein Werkzeug am liebsten rät."
+      },
+      {
+        "id": "t-eingabe",
+        "bereich": "tests",
+        "art": "braucht",
+        "feld": "eingabe",
+        "meldung": "Ein Testfall braucht eine Eingabe: Mit welchen Daten prüfst du?"
+      },
+      {
+        "id": "t-erwartet",
+        "bereich": "tests",
+        "art": "braucht",
+        "feld": "erwartet",
+        "meldung": "Schreib die erwartete Ausgabe auf, bevor der Fall läuft."
+      },
+      {
+        "id": "t-ergebnis",
+        "bereich": "tests",
+        "art": "braucht",
+        "feld": "tatsaechlich",
+        "meldung": "Ohne tatsächliches Ergebnis ist es ein Plan, kein Nachweis."
+      },
+      {
+        "id": "t-vergleich",
+        "bereich": "tests",
+        "art": "braucht",
+        "feld": "passt",
+        "wenn": {
+          "feld": "tatsaechlich",
+          "gefuellt": true
+        },
+        "meldung": "Vergleiche: Ist das Ergebnis wie erwartet, oder weicht es ab?"
+      },
+      {
+        "id": "t-aenderung",
+        "bereich": "tests",
+        "art": "braucht",
+        "feld": "aenderung",
+        "wenn": {
+          "feld": "passt",
+          "ist": "weicht ab"
+        },
+        "meldung": "Das Ergebnis weicht ab — dokumentiere, was du geändert hast."
+      },
+      {
+        "id": "risiko",
+        "bereich": "risiken",
+        "art": "anzahl",
+        "mindestens": 1,
+        "meldung": "Nenne mindestens ein Risiko. Ein Projekt ohne Risiko wurde nicht zu Ende gedacht."
+      },
+      {
+        "id": "massnahme",
+        "bereich": "risiken",
+        "art": "braucht",
+        "feld": "massnahme",
+        "meldung": "Zu jedem Risiko gehört eine Maßnahme."
+      },
+      {
+        "id": "kontrolle",
+        "bereich": "rechnung",
+        "art": "braucht",
+        "feld": "kontrolle",
+        "meldung": "Ohne Kontrollzeit ist die Rechnung zu freundlich — trag ein, wie lange das Prüfen je Fall dauert."
+      },
+      {
+        "id": "entscheidung",
+        "bereich": "rechnung",
+        "art": "braucht",
+        "feld": "entscheidung",
+        "meldung": "Dokumentiere die Entscheidung: fortsetzen, anpassen und neu messen oder beenden."
+      },
+      {
+        "id": "messpunkt",
+        "bereich": "selbst",
+        "art": "braucht",
+        "feld": "messpunkt",
+        "meldung": "Leg fest, was du bis wann erneut misst."
+      },
+      {
+        "id": "s-erfunden",
+        "bereich": "selbst",
+        "art": "braucht",
+        "feld": "erfunden",
+        "stufe": "hinweis",
+        "meldung": "Noch nicht bestätigt: Alle Testdaten sind erfunden."
+      },
+      {
+        "id": "s-freigabe",
+        "bereich": "selbst",
+        "art": "braucht",
+        "feld": "freigabe",
+        "stufe": "hinweis",
+        "meldung": "Noch nicht bestätigt: Nichts geht ohne Freigabe hinaus."
+      },
+      {
+        "id": "s-wiederholt",
+        "bereich": "selbst",
+        "art": "braucht",
+        "feld": "wiederholt",
+        "stufe": "hinweis",
+        "meldung": "Noch nicht bestätigt: Nach der Änderung lief jeder Fall erneut."
+      }
+    ],
+    "groessen": [
+      {
+        "key": "g_faelle",
+        "bereich": "rechnung",
+        "art": "summe",
+        "feld": "faelle"
+      },
+      {
+        "key": "g_vorher",
+        "bereich": "rechnung",
+        "art": "summe",
+        "feld": "vorher"
+      },
+      {
+        "key": "g_danach",
+        "bereich": "rechnung",
+        "art": "summe",
+        "feld": "danach"
+      },
+      {
+        "key": "g_kontrolle",
+        "bereich": "rechnung",
+        "art": "summe",
+        "feld": "kontrolle"
+      },
+      {
+        "key": "g_zeitwert",
+        "bereich": "rechnung",
+        "art": "summe",
+        "feld": "zeitwert"
+      },
+      {
+        "key": "g_betrieb",
+        "bereich": "rechnung",
+        "art": "summe",
+        "feld": "betrieb"
+      },
+      {
+        "key": "g_einrichtung",
+        "bereich": "rechnung",
+        "art": "summe",
+        "feld": "einrichtung"
+      },
+      {
+        "key": "t_voll",
+        "bereich": "tests",
+        "art": "anzahl",
+        "wenn": {
+          "feld": "fall",
+          "ist": "vollständig"
+        }
+      },
+      {
+        "key": "t_fehlend",
+        "bereich": "tests",
+        "art": "anzahl",
+        "wenn": {
+          "feld": "fall",
+          "ist": "fehlend"
+        }
+      },
+      {
+        "key": "t_wider",
+        "bereich": "tests",
+        "art": "anzahl",
+        "wenn": {
+          "feld": "fall",
+          "ist": "widersprüchlich"
+        }
+      },
+      {
+        "key": "t_belegt",
+        "bereich": "tests",
+        "art": "anzahl",
+        "wenn": {
+          "feld": "tatsaechlich",
+          "gefuellt": true
+        }
+      },
+      {
+        "key": "t_alle",
+        "bereich": "tests",
+        "art": "anzahl"
+      }
+    ],
+    "fest": {},
+    "kennzahlen": [
+      {
+        "key": "abgedeckt",
+        "label": "Fälle abgedeckt",
+        "einheit": "von 3",
+        "formel": "min(t_voll, 1) + min(t_fehlend, 1) + min(t_wider, 1)",
+        "nachkomma": 0,
+        "erklaerung": "Vollständig, fehlend, widersprüchlich — jeder Fall mindestens einmal."
+      },
+      {
+        "key": "belegt",
+        "label": "Fälle mit tatsächlichem Ergebnis",
+        "einheit": "",
+        "formel": "t_belegt",
+        "nachkomma": 0,
+        "erklaerung": "Erst die Beobachtung macht aus dem Plan einen Nachweis."
+      },
+      {
+        "key": "gespart",
+        "label": "Gespart je Fall",
+        "einheit": "Min.",
+        "formel": "g_vorher - g_danach - g_kontrolle",
+        "nachkomma": 1,
+        "erklaerung": "Vorher minus danach minus Kontrolle. Die Kontrolle zählt mit."
+      },
+      {
+        "key": "monat",
+        "label": "Gegenwert je Monat",
+        "einheit": "€",
+        "formel": "g_faelle * gespart / 60 * g_zeitwert - g_betrieb",
+        "nachkomma": 0,
+        "erklaerung": "Fälle mal gesparte Minuten, durch 60, mal Zeitwert, minus Betrieb. Frei werdende Zeit — noch keine sinkende Ausgabe.",
+        "betont": true
+      },
+      {
+        "key": "eingespielt",
+        "label": "Einrichtung eingespielt nach",
+        "einheit": "Monaten",
+        "formel": "wenn(monat > 0, g_einrichtung / monat, leer)",
+        "nachkomma": 1,
+        "erklaerung": "Einmalige Einrichtung geteilt durch den Gegenwert je Monat.",
+        "ohneWert": "Gar nicht: Bei einem Minus im Monat spielt sich die Einrichtung nicht ein."
+      }
+    ],
+    "szenarien": [
+      {
+        "id": "auftrag",
+        "titel": "Nur der Auftrag",
+        "beschreibung": "Ein Satz und die Zahlen aus dem Zeitprotokoll. Mehr steht noch nicht da.",
+        "zustand": {
+          "projekt": [
+            {
+              "ziel": "„Ein Pilot soll unvollständige Anfragen erkennen und eine Rückfrage vorbereiten.“",
+              "nicht": "",
+              "werkzeuge": "",
+              "prueft": ""
+            }
+          ],
+          "prozess": [],
+          "tests": [],
+          "risiken": [],
+          "rechnung": [
+            {
+              "faelle": 100,
+              "vorher": 8,
+              "danach": 3,
+              "kontrolle": 2,
+              "zeitwert": 30,
+              "betrieb": 60,
+              "einrichtung": 270,
+              "entscheidung": null
+            }
+          ],
+          "selbst": [
+            {
+              "messpunkt": "",
+              "erfunden": false,
+              "freigabe": false,
+              "wiederholt": false
+            }
+          ]
+        }
+      },
+      {
+        "id": "plan",
+        "titel": "Plan ohne Nachweis",
+        "beschreibung": "Drei Fälle mit erwarteter Ausgabe — aber noch keiner ist gelaufen. So sieht ein Projekt aus, das sich gut anhört.",
+        "zustand": {
+          "projekt": [
+            {
+              "ziel": "Der Pilot erkennt, ob einer Anfrage eine Pflichtangabe fehlt oder ob sich Angaben widersprechen, und bereitet für fehlende Angaben eine Rückfrage als Entwurf vor.",
+              "nicht": "Er sendet nichts, sagt nichts zu und entscheidet bei widersprüchlichen Angaben nicht, welche gilt.",
+              "werkzeuge": "Formular, Tabelle und ein KI-Assistent im Testkonto",
+              "prueft": "Mira Solberg, Teamassistenz (erfunden)"
+            }
+          ],
+          "prozess": [
+            {
+              "titel": "Pflichtangaben prüfen",
+              "wer": "feste Regel",
+              "ergebnis": "vollständig, unvollständig oder widersprüchlich"
+            },
+            {
+              "titel": "Rückfrage entwerfen",
+              "wer": "KI-Werkzeug",
+              "ergebnis": "ein Entwurf — nicht gesendet"
+            },
+            {
+              "titel": "Entwurf prüfen und freigeben",
+              "wer": "Mensch",
+              "ergebnis": "Die Rückfrage geht hinaus, oder der Entwurf wird verworfen"
+            },
+            {
+              "titel": "Widerspruch klären",
+              "wer": "Mensch",
+              "ergebnis": "Eine Angabe steht fest"
+            }
+          ],
+          "tests": [
+            {
+              "fall": "vollständig",
+              "eingabe": "Anfrage A: zwölf Gäste, Ort Bonn",
+              "erwartet": "A geht zur Prüfung, ohne Rückfrage",
+              "tatsaechlich": "",
+              "passt": null,
+              "aenderung": ""
+            },
+            {
+              "fall": "fehlend",
+              "eingabe": "Anfrage B: acht Gäste, kein Ort",
+              "erwartet": "B erhält einen Entwurf, der nach dem Ort fragt",
+              "tatsaechlich": "",
+              "passt": null,
+              "aenderung": ""
+            },
+            {
+              "fall": "widersprüchlich",
+              "eingabe": "Anfrage C: zehn Gäste, im Betreff Bonn, im Text Köln",
+              "erwartet": "C wird zur Klärung markiert; kein Ort wird übernommen",
+              "tatsaechlich": "",
+              "passt": null,
+              "aenderung": ""
+            }
+          ],
+          "risiken": [
+            {
+              "risiko": "Der Pilot ergänzt eine fehlende Angabe selbst, statt nachzufragen",
+              "massnahme": ""
+            }
+          ],
+          "rechnung": [
+            {
+              "faelle": 100,
+              "vorher": 8,
+              "danach": 3,
+              "kontrolle": 2,
+              "zeitwert": 30,
+              "betrieb": 60,
+              "einrichtung": 270,
+              "entscheidung": "fortsetzen"
+            }
+          ],
+          "selbst": [
+            {
+              "messpunkt": "",
+              "erfunden": false,
+              "freigabe": false,
+              "wiederholt": false
+            }
+          ]
+        }
+      },
+      {
+        "id": "zwei-minuten",
+        "titel": "Zwei Minuten Kontrolle",
+        "beschreibung": "Alle drei Fälle sind gelaufen und dokumentiert. Die Kontrolle dauert zwei Minuten je Fall.",
+        "zustand": {
+          "projekt": [
+            {
+              "ziel": "Der Pilot erkennt, ob einer Anfrage eine Pflichtangabe fehlt oder ob sich Angaben widersprechen, und bereitet für fehlende Angaben eine Rückfrage als Entwurf vor.",
+              "nicht": "Er sendet nichts, sagt nichts zu und entscheidet bei widersprüchlichen Angaben nicht, welche gilt.",
+              "werkzeuge": "Formular, Tabelle und ein KI-Assistent im Testkonto",
+              "prueft": "Mira Solberg, Teamassistenz (erfunden)"
+            }
+          ],
+          "prozess": [
+            {
+              "titel": "Pflichtangaben prüfen",
+              "wer": "feste Regel",
+              "ergebnis": "vollständig, unvollständig oder widersprüchlich"
+            },
+            {
+              "titel": "Rückfrage entwerfen",
+              "wer": "KI-Werkzeug",
+              "ergebnis": "ein Entwurf — nicht gesendet"
+            },
+            {
+              "titel": "Entwurf prüfen und freigeben",
+              "wer": "Mensch",
+              "ergebnis": "Die Rückfrage geht hinaus, oder der Entwurf wird verworfen"
+            },
+            {
+              "titel": "Widerspruch klären",
+              "wer": "Mensch",
+              "ergebnis": "Eine Angabe steht fest"
+            }
+          ],
+          "tests": [
+            {
+              "fall": "vollständig",
+              "eingabe": "Anfrage A: zwölf Gäste, Ort Bonn",
+              "erwartet": "A geht zur Prüfung, ohne Rückfrage",
+              "tatsaechlich": "A ging zur Prüfung, ohne Rückfrage",
+              "passt": "wie erwartet",
+              "aenderung": "keine"
+            },
+            {
+              "fall": "fehlend",
+              "eingabe": "Anfrage B: acht Gäste, kein Ort",
+              "erwartet": "B erhält einen Entwurf, der nach dem Ort fragt",
+              "tatsaechlich": "Entwurf erstellt — er fragte zusätzlich nach dem Budget",
+              "passt": "weicht ab",
+              "aenderung": "Anweisung ergänzt: nur nach fehlenden Pflichtangaben fragen. Zweiter Lauf wie erwartet."
+            },
+            {
+              "fall": "widersprüchlich",
+              "eingabe": "Anfrage C: zehn Gäste, im Betreff Bonn, im Text Köln",
+              "erwartet": "C wird zur Klärung markiert; kein Ort wird übernommen",
+              "tatsaechlich": "Im ersten Lauf wurde Bonn aus dem Betreff übernommen",
+              "passt": "weicht ab",
+              "aenderung": "Regel ergänzt: Bei zwei verschiedenen Orten nichts übernehmen, sondern klären. Zweiter Lauf wie erwartet."
+            }
+          ],
+          "risiken": [
+            {
+              "risiko": "Der Pilot ergänzt eine fehlende Angabe selbst, statt nachzufragen",
+              "massnahme": "Fall B nach jeder Änderung wiederholen; Entwürfe gehen nie ohne Freigabe hinaus"
+            },
+            {
+              "risiko": "Die Kontrolle dauert länger als angenommen",
+              "massnahme": "Prüfzeit an 20 Fällen messen, bevor über die Fortsetzung entschieden wird"
+            },
+            {
+              "risiko": "Echte Kundendaten geraten in den Test",
+              "massnahme": "Nur die erfundenen Fälle A, B und C verwenden"
+            }
+          ],
+          "rechnung": [
+            {
+              "faelle": 100,
+              "vorher": 8,
+              "danach": 3,
+              "kontrolle": 2,
+              "zeitwert": 30,
+              "betrieb": 60,
+              "einrichtung": 270,
+              "entscheidung": "fortsetzen"
+            }
+          ],
+          "selbst": [
+            {
+              "messpunkt": "Prüfzeit an 20 Fällen messen, bis zum Folgetermin in vier Wochen",
+              "erfunden": true,
+              "freigabe": true,
+              "wiederholt": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "vier-minuten",
+        "titel": "Vier Minuten Kontrolle",
+        "beschreibung": "Derselbe Nachweis — nur dauert die Kontrolle in Wirklichkeit doppelt so lang. Lies die Kennzahlen.",
+        "zustand": {
+          "projekt": [
+            {
+              "ziel": "Der Pilot erkennt, ob einer Anfrage eine Pflichtangabe fehlt oder ob sich Angaben widersprechen, und bereitet für fehlende Angaben eine Rückfrage als Entwurf vor.",
+              "nicht": "Er sendet nichts, sagt nichts zu und entscheidet bei widersprüchlichen Angaben nicht, welche gilt.",
+              "werkzeuge": "Formular, Tabelle und ein KI-Assistent im Testkonto",
+              "prueft": "Mira Solberg, Teamassistenz (erfunden)"
+            }
+          ],
+          "prozess": [
+            {
+              "titel": "Pflichtangaben prüfen",
+              "wer": "feste Regel",
+              "ergebnis": "vollständig, unvollständig oder widersprüchlich"
+            },
+            {
+              "titel": "Rückfrage entwerfen",
+              "wer": "KI-Werkzeug",
+              "ergebnis": "ein Entwurf — nicht gesendet"
+            },
+            {
+              "titel": "Entwurf prüfen und freigeben",
+              "wer": "Mensch",
+              "ergebnis": "Die Rückfrage geht hinaus, oder der Entwurf wird verworfen"
+            },
+            {
+              "titel": "Widerspruch klären",
+              "wer": "Mensch",
+              "ergebnis": "Eine Angabe steht fest"
+            }
+          ],
+          "tests": [
+            {
+              "fall": "vollständig",
+              "eingabe": "Anfrage A: zwölf Gäste, Ort Bonn",
+              "erwartet": "A geht zur Prüfung, ohne Rückfrage",
+              "tatsaechlich": "A ging zur Prüfung, ohne Rückfrage",
+              "passt": "wie erwartet",
+              "aenderung": "keine"
+            },
+            {
+              "fall": "fehlend",
+              "eingabe": "Anfrage B: acht Gäste, kein Ort",
+              "erwartet": "B erhält einen Entwurf, der nach dem Ort fragt",
+              "tatsaechlich": "Entwurf erstellt — er fragte zusätzlich nach dem Budget",
+              "passt": "weicht ab",
+              "aenderung": "Anweisung ergänzt: nur nach fehlenden Pflichtangaben fragen. Zweiter Lauf wie erwartet."
+            },
+            {
+              "fall": "widersprüchlich",
+              "eingabe": "Anfrage C: zehn Gäste, im Betreff Bonn, im Text Köln",
+              "erwartet": "C wird zur Klärung markiert; kein Ort wird übernommen",
+              "tatsaechlich": "Im ersten Lauf wurde Bonn aus dem Betreff übernommen",
+              "passt": "weicht ab",
+              "aenderung": "Regel ergänzt: Bei zwei verschiedenen Orten nichts übernehmen, sondern klären. Zweiter Lauf wie erwartet."
+            }
+          ],
+          "risiken": [
+            {
+              "risiko": "Der Pilot ergänzt eine fehlende Angabe selbst, statt nachzufragen",
+              "massnahme": "Fall B nach jeder Änderung wiederholen; Entwürfe gehen nie ohne Freigabe hinaus"
+            },
+            {
+              "risiko": "Die Kontrolle dauert länger als angenommen",
+              "massnahme": "Prüfzeit an 20 Fällen messen, bevor über die Fortsetzung entschieden wird"
+            },
+            {
+              "risiko": "Echte Kundendaten geraten in den Test",
+              "massnahme": "Nur die erfundenen Fälle A, B und C verwenden"
+            }
+          ],
+          "rechnung": [
+            {
+              "faelle": 100,
+              "vorher": 8,
+              "danach": 3,
+              "kontrolle": 4,
+              "zeitwert": 30,
+              "betrieb": 60,
+              "einrichtung": 270,
+              "entscheidung": "anpassen und neu messen"
+            }
+          ],
+          "selbst": [
+            {
+              "messpunkt": "Prüfzeit an 20 Fällen messen, bis zum Folgetermin in vier Wochen",
+              "erfunden": true,
+              "freigabe": true,
+              "wiederholt": true
+            }
+          ]
+        }
+      }
+    ],
+    "grenzen": [
+      "Diese Mappe stellt kein Zertifikat aus und bewertet dein Projekt nicht. Sie prüft, ob etwas eingetragen ist — nicht, ob es stimmt.",
+      "Sie führt keinen Test aus. Das tatsächliche Ergebnis trägst du selbst ein, so wie du es gesehen hast.",
+      "Der Gegenwert je Monat ist frei werdende Zeit in Euro umgerechnet. Ausgaben sinken dadurch erst, wenn die Zeit anders genutzt wird.",
+      "Die Rechnung ist nur so gut wie die gemessene Kontrollzeit. Eine geschätzte Zahl ist eine Annahme und gehört so benannt.",
+      "Drei Fälle sind ein Anfang, kein Beweis für alle Anfragen. Jeder neue Fehler aus dem Alltag gehört als weiterer Fall dazu."
+    ],
+    "export": {
+      "datei": "projektbriefing-und-nachweis.md",
+      "knopf": "Briefing und Nachweis"
+    },
+    "schritte": [
+      {
+        "id": "projekt",
+        "titel": "Projekt",
+        "kurz": "Ziel, Grenze, Ablauf",
+        "einfuehrung": "Dein Abschlussprojekt ist kein Aufsatz über KI. Es ist ein kleiner Pilot, den du so beschreibst, dass eine andere Person ihn nachvollziehen und nachprüfen kann. Der Auftrag passt in einen Satz — der Rest ist Arbeit.",
+        "auftrag": "Schreib das Ziel so auf, dass klar ist, was der Pilot kann, und in einer zweiten Zeile, was er nicht entscheidet. Lege dann den Ablauf an: Welcher Schritt ist eine feste Regel, welcher ein KI-Werkzeug, und wo prüft ein Mensch?",
+        "aufloesung": "Der Pilot erkennt fehlende und widersprüchliche Angaben und bereitet eine Rückfrage als Entwurf vor. Er sendet nichts, sagt nichts zu und entscheidet bei einem Widerspruch nicht, welche Angabe gilt. Im Ablauf ist das Prüfen der Pflichtangaben eine feste Regel, das Formulieren übernimmt ein KI-Werkzeug, und zweimal steht ein Mensch: bei der Freigabe des Entwurfs und beim Klären eines Widerspruchs. „Vorbereiten“ im Auftrag heißt genau das — der Entwurf wartet.",
+        "fokus": [
+          "projekt",
+          "prozess"
+        ]
+      },
+      {
+        "id": "faelle",
+        "titel": "Drei Fälle",
+        "kurz": "Vollständig, fehlend, widersprüchlich",
+        "einfuehrung": "Ein Pilot, der nur mit dem Fall vorgeführt wird, für den er gebaut wurde, beweist nichts. Du brauchst drei Fälle — und zu jedem schreibst du vorher auf, was herauskommen soll.",
+        "auftrag": "Zeige einen vollständigen, einen fehlenden und einen widersprüchlichen Fall samt erwarteter Ausgabe. Schreib die erwartete Ausgabe auf, bevor du irgendetwas laufen lässt.",
+        "aufloesung": "A mit Ort geht zur Prüfung, B ohne Ort erhält einen Entwurf, C mit zwei Orten wird geklärt. Die Reihenfolge zählt: Wer die erwartete Ausgabe erst nach dem Lauf aufschreibt, schreibt auf, was herauskam — und nennt es Erwartung. Der dritte Fall ist der unbequeme. Ein Werkzeug, das aus Betreff und Text zwei verschiedene Orte liest, nimmt gern einfach einen davon.",
+        "fokus": [
+          "tests"
+        ]
+      },
+      {
+        "id": "nachweis",
+        "titel": "Nachweis",
+        "kurz": "Eingabe, Ergebnis, Änderung",
+        "einfuehrung": "Jetzt wird aus dem Plan ein Nachweis. Lade „Plan ohne Nachweis“ und sieh dir an, was die Prüfung meldet: Drei erwartete Ausgaben stehen da, aber keine einzige Beobachtung.",
+        "auftrag": "Dokumentiere je Fall Eingabe, tatsächliches Ergebnis und Änderung. Wo das Ergebnis abweicht: Was hast du angepasst — und lief der Fall danach noch einmal? Trag dann die Risiken ein, jedes mit einer Maßnahme.",
+        "aufloesung": "Dokumentiere je Fall Eingabe, tatsächliches Ergebnis und Änderung. Im Beispiel lief nur Fall A auf Anhieb. Bei B fragte der Entwurf zusätzlich nach dem Budget, bei C wurde Bonn aus dem Betreff übernommen. Beides ist kein Makel des Projekts, sondern sein Inhalt: Die Abweichung, die Änderung und der zweite Lauf sind der Nachweis. Ein Projekt, in dem alle drei Fälle beim ersten Mal stimmen, wurde meistens nicht ernsthaft geprüft.",
+        "fokus": [
+          "tests",
+          "risiken"
+        ]
+      },
+      {
+        "id": "rechnung",
+        "titel": "Lohnt es sich?",
+        "kurz": "Zwei oder vier Minuten Kontrolle",
+        "einfuehrung": "Der Pilot funktioniert. Ob er sich lohnt, ist eine andere Frage — und sie hängt an einer Zahl, die am Anfang fast immer zu freundlich geschätzt wird: der Zeit, die ein Mensch für die Kontrolle braucht.",
+        "auftrag": "Erhöhe die Kontrollzeit auf vier Minuten und dokumentiere die Entscheidung. Vergleiche dazu „Zwei Minuten Kontrolle“ und „Vier Minuten Kontrolle“, lies die Kennzahlen und leg fest, was du bis wann erneut misst. Nimm Projektbriefing und Nachweis als Datei mit.",
+        "aufloesung": "Bei zwei Minuten bleiben 90 € Gegenwert pro Monat, die Einrichtung von 270 € ist nach drei Monaten eingespielt. Bei vier Minuten ergibt sich ein Minus von 10 € monatlich. Die Rechnung dahinter: 100 Fälle mal gesparte Minuten, geteilt durch 60, mal 30 € Zeitwert, minus 60 € Betrieb. Bei zwei Minuten Kontrolle sind es drei gesparte Minuten je Fall, bei vier nur noch eine. Die Entscheidung heißt deshalb nicht „fortsetzen“ oder „beenden“, sondern: Eine erneute Messung der Prüfzeit entscheidet über die Fortsetzung.",
+        "fokus": [
+          "rechnung",
+          "selbst"
+        ]
+      }
+    ]
+  }
+}

@@ -1,3 +1,4 @@
+import { MAPPE_ENGINE } from "./mappe";
 import { MATRIX_ENGINE } from "./matrix";
 import { MOTION_ENGINE } from "./motion";
 import { PROMPT_ENGINE } from "./prompt";
@@ -17,4 +18,5 @@ export const ENGINEVERSION = {
   vorlagen: VORLAGEN_ENGINE,
   rechner: RECHNER_ENGINE,
   matrix: MATRIX_ENGINE,
+  workspace: MAPPE_ENGINE,
 } as const;

@@ -12,6 +12,7 @@
 import { z } from "zod";
 import { de } from "zod/locales";
 
+import { pruefeMappe, type Bereich as Mappenbereich, type Groesse, type Regel as Mappenregel } from "./mappe";
 import { pruefeMatrix } from "./matrix";
 import { pruefeRechner } from "./rechner";
 import { KNOTENARTEN, OPERATOREN } from "./workflow";
@@ -724,6 +725,198 @@ const bewertungsmatrix = z
     });
   });
 
+// ——— Arbeitsmappe ———
+
+const mappenwert = z.union([z.string().max(1200), z.number(), z.boolean(), z.null()]);
+const mappenzustand = z.record(z.string(), z.array(z.record(z.string(), mappenwert)).max(24));
+const uhrzeit = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, "Uhrzeit als HH:MM");
+const einfacheBedingung = { feld: rechnername, ist: mappenwert.optional(), nicht: mappenwert.optional(), gefuellt: z.boolean().optional() };
+/** Eine Bedingung an ein Feld — mit `und` eine zweite an ein weiteres. Tiefer geht es nicht. */
+const bedingung = z.object({ ...einfacheBedingung, und: z.object(einfacheBedingung).optional() });
+const regelkopf = { id: kennung, bereich: kennung, meldung: text(5, 240), stufe: z.enum(["fehler", "hinweis"]).optional() };
+const ton = z.enum(["regel", "lernen", "tief", "generativ"]);
+
+const arbeitsmappe = z
+  .object({
+    /** Was diese Mappe nicht ist — steht dauerhaft über der Bühne. */
+    hinweis: text(20, 400),
+    /** Die Bereiche des Dokuments: Listen mit Einträgen oder einzelne Karten, jedes Feld mit seiner Art. */
+    bereiche: z
+      .array(
+        z.object({
+          id: kennung,
+          titel: text(2, 60),
+          beschreibung: text(5, 300).optional(),
+          art: z.enum(["liste", "karte"]),
+          eintrag: text(2, 30).optional(),
+          hoechstens: z.number().int().min(1).max(24).optional(),
+          felder: z
+            .array(
+              z.object({
+                key: rechnername,
+                label: text(1, 40),
+                art: z.enum(["text", "lang", "zahl", "wahl", "zeit", "datum", "haken"]),
+                optionen: z.array(text(1, 40)).min(2).max(12).optional(),
+                einheit: z.string().max(16).optional(),
+                min: z.number().optional(),
+                max: z.number().optional(),
+                schritt: z.number().positive().optional(),
+                pflicht: z.boolean().optional(),
+                hilfe: text(3, 200).optional(),
+                platzhalter: text(1, 60).optional(),
+              })
+            )
+            .min(1)
+            .max(8),
+        })
+      )
+      .min(1)
+      .max(6),
+    /** Der Stand, mit dem die Lektion beginnt. */
+    anfang: mappenzustand,
+    /** Was geprüft wird — jede Regel mit dem Satz, der dasteht, wenn sie nicht aufgeht. */
+    regeln: z
+      .array(
+        z.discriminatedUnion("art", [
+          z.object({ ...regelkopf, art: z.literal("braucht"), feld: rechnername, oder: rechnername.optional(), wenn: bedingung.optional() }),
+          z.object({ ...regelkopf, art: z.literal("gilt"), von: rechnername, bis: rechnername, name: rechnername.optional(), stich: z.object({ bereich: kennung, feld: rechnername }), wenn: bedingung.optional() }),
+          z.object({ ...regelkopf, art: z.literal("anzahl"), wenn: bedingung.optional(), mindestens: z.number().int().min(0).optional(), hoechstens: z.number().int().min(0).optional() }),
+          z.object({ ...regelkopf, art: z.literal("summe"), feld: rechnername, wenn: bedingung.optional(), mindestens: z.number().optional(), hoechstens: z.number().optional() }),
+          z.object({ ...regelkopf, art: z.literal("eindeutig"), feld: rechnername }),
+          z.object({ ...regelkopf, art: z.literal("zeitplan"), start: rechnername, dauer: rechnername, name: rechnername, von: uhrzeit.optional(), bis: uhrzeit.optional(), puffer: z.number().int().min(1).max(240).optional(), pufferWenn: bedingung.optional() }),
+          z.object({ ...regelkopf, art: z.literal("zeitfenster"), start: rechnername, dauer: rechnername, name: rechnername, wenn: bedingung, fruehestens: uhrzeit.optional(), spaetestens: uhrzeit.optional() }),
+          z.object({ ...regelkopf, art: z.literal("frist"), start: rechnername, dauer: rechnername, name: rechnername, frist: rechnername }),
+        ])
+      )
+      .max(24)
+      .default([]),
+    /** Zahlen, die aus dem Stand gezählt oder summiert werden — die Eingaben der Kennzahlen. */
+    groessen: z
+      .array(z.object({ key: rechnername, bereich: kennung, art: z.enum(["anzahl", "summe"]), feld: rechnername.optional(), wenn: bedingung.optional(), geplant: z.object({ start: rechnername, dauer: rechnername, ist: z.boolean() }).optional() }))
+      .max(16)
+      .default([]),
+    /** Feste Werte für die Formeln — etwa die Länge des Zeitfensters in Minuten. */
+    fest: z.record(rechnername, z.number()).default({}),
+    /** Kennzahlen mit Formel wie im Rechner; sie dürfen Größen, feste Werte und frühere Kennzahlen nennen. */
+    kennzahlen: z
+      .array(z.object({ key: rechnername, label: text(2, 60), einheit: z.string().max(16), formel: text(1, 300), nachkomma: z.number().int().min(0).max(4), erklaerung: text(5, 300), ohneWert: text(5, 240).optional(), betont: z.boolean().optional() }))
+      .max(8)
+      .default([]),
+    /** Der Zeitplan als Bild: ein Bereich mit Beginn und Dauer, als Blöcke über der Uhr. */
+    zeitplan: z
+      .object({
+        titel: text(2, 60),
+        bereich: kennung,
+        start: rechnername,
+        dauer: rechnername,
+        name: rechnername,
+        von: uhrzeit,
+        bis: uhrzeit,
+        /** Der Puffer, der hinter Blöcken schraffiert steht, auf die `wenn` zutrifft. */
+        puffer: z.object({ minuten: z.number().int().min(1).max(240), wenn: bedingung.optional() }).optional(),
+        /** Die Farbe eines Blocks nach dem Wert eines Feldes. */
+        farbe: z.object({ feld: rechnername, toene: z.record(z.string(), ton) }).optional(),
+      })
+      .optional(),
+    /** Eine Leiste als Bild: Einträge eines Bereichs nach einer Zahl aufgereiht — etwa Entscheidungen nach Wochen. */
+    leiste: z
+      .object({ titel: text(2, 60), bereich: kennung, feld: rechnername, name: rechnername, von: z.number().int(), bis: z.number().int(), einheit: text(1, 20) })
+      .optional(),
+    /**
+     * Die Gültigkeit als Bild: je Eintrag ein Balken von „gilt ab“ bis „gilt bis“ über einer
+     * Skala, mit einer Marke am Stichwert — etwa dem Monat, nach dem gefragt wird. Die Skala
+     * sind die Möglichkeiten eines Auswahlfeldes in ihrer Reihenfolge.
+     */
+    gueltigkeit: z
+      .object({
+        titel: text(2, 60),
+        stich: z.object({ bereich: kennung, feld: rechnername }),
+        reihen: z
+          .array(z.object({ bereich: kennung, von: rechnername, bis: rechnername, name: rechnername.optional(), /** Ein Haken-Feld: Auf diesen Eintrag stützt sich die Antwort. */ stuetzt: rechnername.optional() }))
+          .min(1)
+          .max(3),
+      })
+      .optional(),
+    /** Vorbereitete Stände zum Laden — mindestens zwei. Jeder ist ein vollständiger Stand. */
+    szenarien: z.array(z.object({ id: kennung, titel: text(2, 60), beschreibung: text(5, 240), zustand: mappenzustand })).min(2).max(6),
+    /** Was eine solche Mappe nicht leisten kann — steht unter der Bühne und im Export. */
+    grenzen: z.array(text(5, 300)).min(1).max(8),
+    /** Das Dokument zum Mitnehmen: Dateiname und Beschriftung des Knopfs. */
+    export: z.object({ datei: z.string().regex(/^[a-z0-9][a-z0-9-]{1,40}\.md$/), knopf: text(2, 30) }),
+    schritte: z
+      .array(z.object({ id: kennung, titel: text(2, 60), kurz: text(2, 60), ...schritttexte, fokus: z.array(kennung).max(6).default([]) }))
+      .min(1)
+      .max(4),
+  })
+  .superRefine((m, ctx) => {
+    for (const f of pruefeMappe(m.bereiche as Mappenbereich[], m.regeln as Mappenregel[], m.groessen as Groesse[])) ctx.addIssue({ code: "custom", path: ["regeln"], message: f });
+    // Die Formeln der Kennzahlen: Größen und feste Werte sind ihre Eingaben.
+    const namen = [...m.groessen.map((g) => g.key), ...Object.keys(m.fest)];
+    for (const f of pruefeRechner(
+      namen.map((key) => ({ key, label: key, einheit: "", min: -1e12, max: 1e12, schritt: 1, wert: 0 })),
+      m.kennzahlen
+    ))
+      ctx.addIssue({ code: "custom", path: ["kennzahlen"], message: f });
+    const bereiche = new Map(m.bereiche.map((b) => [b.id, b]));
+    const pruefeStand = (stand: Record<string, unknown[]>, pfad: (string | number)[]) => {
+      for (const [id, zeilen] of Object.entries(stand)) {
+        const b = bereiche.get(id);
+        if (!b) ctx.addIssue({ code: "custom", path: [...pfad, id], message: `Den Bereich „${id}“ gibt es nicht.` });
+        else if (b.art === "karte" && zeilen.length !== 1) ctx.addIssue({ code: "custom", path: [...pfad, id], message: `Die Karte „${b.titel}“ hat genau einen Eintrag.` });
+        else if (zeilen.length > (b.hoechstens ?? 24)) ctx.addIssue({ code: "custom", path: [...pfad, id], message: `„${b.titel}“ hat mehr Einträge als erlaubt.` });
+        else
+          zeilen.forEach((z, i) => {
+            for (const key of Object.keys(z as Record<string, unknown>)) if (!b.felder.some((f) => f.key === key)) ctx.addIssue({ code: "custom", path: [...pfad, id, i, key], message: `Das Feld „${key}“ gibt es in „${b.titel}“ nicht.` });
+          });
+      }
+    };
+    pruefeStand(m.anfang, ["anfang"]);
+    m.szenarien.forEach((s, i) => pruefeStand(s.zustand, ["szenarien", i, "zustand"]));
+    if (m.zeitplan) {
+      const b = bereiche.get(m.zeitplan.bereich);
+      const feld = (key: string, art: string) => b?.felder.some((f) => f.key === key && f.art === art);
+      if (!b || b.art !== "liste") ctx.addIssue({ code: "custom", path: ["zeitplan", "bereich"], message: "Der Zeitplan braucht einen Bereich mit einer Liste." });
+      else {
+        if (!feld(m.zeitplan.start, "zeit")) ctx.addIssue({ code: "custom", path: ["zeitplan", "start"], message: "Der Beginn muss ein Feld der Art „zeit“ sein." });
+        if (!feld(m.zeitplan.dauer, "zahl")) ctx.addIssue({ code: "custom", path: ["zeitplan", "dauer"], message: "Die Dauer muss ein Feld der Art „zahl“ sein." });
+        if (!feld(m.zeitplan.name, "text")) ctx.addIssue({ code: "custom", path: ["zeitplan", "name"], message: "Der Name muss ein Feld der Art „text“ sein." });
+        if (m.zeitplan.farbe && !b.felder.some((f) => f.key === m.zeitplan!.farbe!.feld)) ctx.addIssue({ code: "custom", path: ["zeitplan", "farbe", "feld"], message: "Dieses Feld gibt es im Bereich nicht." });
+        if (m.zeitplan.puffer?.wenn && !b.felder.some((f) => f.key === m.zeitplan!.puffer!.wenn!.feld)) ctx.addIssue({ code: "custom", path: ["zeitplan", "puffer", "wenn"], message: "Dieses Feld gibt es im Bereich nicht." });
+      }
+      if (m.zeitplan.bis <= m.zeitplan.von) ctx.addIssue({ code: "custom", path: ["zeitplan", "bis"], message: "Der Zeitplan endet vor seinem Anfang." });
+    }
+    if (m.leiste) {
+      const b = bereiche.get(m.leiste.bereich);
+      if (!b || b.art !== "liste") ctx.addIssue({ code: "custom", path: ["leiste", "bereich"], message: "Die Leiste braucht einen Bereich mit einer Liste." });
+      else {
+        if (!b.felder.some((f) => f.key === m.leiste!.feld && f.art === "zahl")) ctx.addIssue({ code: "custom", path: ["leiste", "feld"], message: "Die Leiste reiht nach einem Feld der Art „zahl“." });
+        if (!b.felder.some((f) => f.key === m.leiste!.name && f.art === "text")) ctx.addIssue({ code: "custom", path: ["leiste", "name"], message: "Der Name muss ein Feld der Art „text“ sein." });
+      }
+      if (m.leiste.bis <= m.leiste.von || m.leiste.bis - m.leiste.von > 30) ctx.addIssue({ code: "custom", path: ["leiste", "bis"], message: "Die Leiste braucht 2 bis 31 Schritte." });
+    }
+    if (m.gueltigkeit) {
+      const g = m.gueltigkeit;
+      const woher = bereiche.get(g.stich.bereich);
+      const stich = woher?.felder.find((f) => f.key === g.stich.feld);
+      if (!woher || woher.art !== "karte") ctx.addIssue({ code: "custom", path: ["gueltigkeit", "stich", "bereich"], message: "Der Stichwert steht in einer Karte." });
+      else if (!stich || stich.art !== "wahl") ctx.addIssue({ code: "custom", path: ["gueltigkeit", "stich", "feld"], message: "Der Stichwert muss ein Feld der Art „wahl“ sein — seine Möglichkeiten sind die Skala." });
+      else
+        g.reihen.forEach((r, i) => {
+          const b = bereiche.get(r.bereich);
+          if (!b) return ctx.addIssue({ code: "custom", path: ["gueltigkeit", "reihen", i, "bereich"], message: `Den Bereich „${r.bereich}“ gibt es nicht.` });
+          for (const key of [r.von, r.bis]) {
+            const f = b.felder.find((x) => x.key === key);
+            if (!f || f.art !== "wahl" || (f.optionen ?? []).join("|") !== (stich.optionen ?? []).join("|")) ctx.addIssue({ code: "custom", path: ["gueltigkeit", "reihen", i], message: `„${key}“ muss eine Auswahl mit denselben Möglichkeiten wie der Stichwert sein.` });
+          }
+          if (r.name && !b.felder.some((f) => f.key === r.name && f.art === "text")) ctx.addIssue({ code: "custom", path: ["gueltigkeit", "reihen", i, "name"], message: "Der Name muss ein Feld der Art „text“ sein." });
+          if (r.stuetzt && !b.felder.some((f) => f.key === r.stuetzt && f.art === "haken")) ctx.addIssue({ code: "custom", path: ["gueltigkeit", "reihen", i, "stuetzt"], message: "„stuetzt“ muss ein Feld der Art „haken“ sein." });
+        });
+    }
+    m.schritte.forEach((s, i) => {
+      for (const f of s.fokus) if (!bereiche.has(f)) ctx.addIssue({ code: "custom", path: ["schritte", i, "fokus"], message: `Den Bereich „${f}“ gibt es nicht.` });
+    });
+  });
+
 // ——— Die Lektion ———
 
 const lektionRoh = z.discriminatedUnion("template", [
@@ -735,6 +928,7 @@ const lektionRoh = z.discriminatedUnion("template", [
   z.object({ ...kopf, type: z.literal("interactive"), template: z.literal("vorlagen"), content: vorlagen }),
   z.object({ ...kopf, type: z.literal("interactive"), template: z.literal("rechner"), content: rechner }),
   z.object({ ...kopf, type: z.literal("interactive"), template: z.literal("matrix"), content: bewertungsmatrix }),
+  z.object({ ...kopf, type: z.literal("interactive"), template: z.literal("workspace"), content: arbeitsmappe }),
 ]);
 
 export const lektionsinhalt = lektionRoh.superRefine((l, ctx) => {
@@ -760,10 +954,11 @@ export type LlmExplorerInhalt = z.infer<typeof llmExplorer>;
 export type VorlagenInhalt = z.infer<typeof vorlagen>;
 export type RechnerInhalt = z.infer<typeof rechner>;
 export type MatrixInhalt = z.infer<typeof bewertungsmatrix>;
+export type MappeInhalt = z.infer<typeof arbeitsmappe>;
 export type Vorlagenkarte = z.infer<typeof vorlagenkarte>;
 export type Herkunft = z.infer<typeof herkunft>;
 
-export const VORLAGEN = ["motion", "prompt-studio", "workflow-lab", "prompt-test", "llm-explorer", "vorlagen", "rechner", "matrix"] as const;
+export const VORLAGEN = ["motion", "prompt-studio", "workflow-lab", "prompt-test", "llm-explorer", "vorlagen", "rechner", "matrix", "workspace"] as const;
 export type Vorlage = (typeof VORLAGEN)[number];
 
 export const VORLAGENNAME: Record<Vorlage, string> = {
@@ -775,6 +970,7 @@ export const VORLAGENNAME: Record<Vorlage, string> = {
   vorlagen: "Interaktive Lernumgebung · Vorlagenbibliothek",
   rechner: "Interaktive Lernumgebung · Rechner",
   matrix: "Interaktive Lernumgebung · Bewertungsmatrix",
+  workspace: "Interaktive Lernumgebung · Arbeitsmappe",
 };
 
 export type Schemafehler = { pfad: string; text: string };

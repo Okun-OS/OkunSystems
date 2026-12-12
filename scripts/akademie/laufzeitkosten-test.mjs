@@ -99,6 +99,49 @@ const eigenerHost = new URL(basis).host;
 const istKi = (host) => KI_DIENSTE.some((r) => r.test(host));
 const schluesselIn = (text) => SCHLUESSEL.filter(([, r]) => r.test(text)).map(([name]) => name);
 
+/**
+ * Die Cookies der eigenen Anmeldung (Auth.js). Ihr Wert ist verschlüsselter
+ * Zufall, den der eigene Server ausstellt und den nur er zurückbekommt — er
+ * kann jede Schlüsselform zufällig treffen und ist kein Schlüssel im Browser.
+ * Nur diese Cookies, und nur an den eigenen Host, bleiben bei der Suche außen vor.
+ */
+const SITZUNGSCOOKIE = /^(__Secure-|__Host-)?(authjs|next-auth)\.[a-z.-]+(\.\d+)?$/i;
+const ohneSitzung = (cookie) =>
+  cookie
+    .split(/;\s*/)
+    .filter((teil) => !SITZUNGSCOOKIE.test(teil.split("=")[0].trim()))
+    .join("; ");
+
+/** Wo in einer Anfrage ein Schlüssel steht: in der Adresse, in einem Kopf (mit Namen) oder im Körper. */
+function schluesselInAnfrage(url, koepfe, koerper, eigen) {
+  const funde = [];
+  for (const name of schluesselIn(url)) funde.push([name, "in der Adresse"]);
+  for (const [kopf, wert] of Object.entries(koepfe)) {
+    const text = kopf.toLowerCase() === "cookie" && eigen ? ohneSitzung(String(wert)) : String(wert);
+    for (const name of schluesselIn(text)) funde.push([name, `im Kopf „${kopf}“`]);
+  }
+  for (const name of schluesselIn(koerper ?? "")) funde.push([name, "im Körper"]);
+  return funde;
+}
+
+// Selbstprüfung bei jedem Lauf: Die Suche findet einen Schlüssel an jeder Stelle — und nur das eigene Sitzungs-Cookie bleibt außen vor.
+{
+  const probe = "r8_" + "Gegenprobe0".repeat(4).slice(0, 36);
+  const faelle = [
+    [schluesselInAnfrage(`http://x/?k=${probe}`, {}, "", true).length === 1, "Adresse"],
+    [schluesselInAnfrage("http://x/", { authorization: `Bearer ${probe}` }, "", true).length === 1, "Kopf"],
+    [schluesselInAnfrage("http://x/", {}, `{"key":"${probe}"}`, true).length === 1, "Körper"],
+    [schluesselInAnfrage("http://x/", { cookie: `merkzettel=${probe}; authjs.session-token=abc` }, "", true).length === 1, "fremdes Cookie"],
+    [schluesselInAnfrage("http://x/", { cookie: `authjs.session-token=eyJ-${probe}-x; __Secure-authjs.session-token.1=-${probe}; authjs.csrf-token=-${probe}` }, "", true).length === 0, "eigenes Sitzungs-Cookie"],
+    [schluesselInAnfrage("http://x/", { cookie: `authjs.session-token=-${probe}` }, "", false).length === 1, "Sitzungs-Cookie an fremden Host"],
+  ];
+  const kaputt = faelle.filter(([gut]) => !gut).map(([, name]) => name);
+  if (kaputt.length) {
+    console.error(`Selbstprüfung der Schlüsselsuche fehlgeschlagen: ${kaputt.join(", ")}`);
+    process.exit(2);
+  }
+}
+
 function einordnen(url, methode, koepfe) {
   const u = new URL(url);
   if (u.host !== eigenerHost) return "fremder Host";
@@ -252,6 +295,22 @@ async function bediene(seite) {
     if (gewichtet) getan.push("Gewicht verschieben");
     if (benotet || gewichtet) await warte(300);
     await klicke("Eigenen Eintrag anlegen", /^Eigenen Eintrag bewerten$/, 300);
+    // Arbeitsmappe: einen Eintrag anlegen und etwas hineinschreiben.
+    if (await klicke("Eintrag hinzufügen", / hinzufügen$/, 300, "[data-bereich]")) {
+      const geschrieben = await seite
+        .evaluate(() => {
+          const felder = document.querySelectorAll('[data-bereich] [data-zeile] :is(input[type="text"]:not([inputmode]), textarea)');
+          const feld = felder[felder.length - 1];
+          if (!feld) return false;
+          const art = feld instanceof HTMLTextAreaElement ? HTMLTextAreaElement : HTMLInputElement;
+          Object.getOwnPropertyDescriptor(art.prototype, "value")?.set?.call(feld, "Probe");
+          feld.dispatchEvent(new Event("input", { bubbles: true }));
+          return true;
+        })
+        .catch(() => false);
+      if (geschrieben) getan.push("In die Mappe schreiben");
+      await warte(300);
+    }
     await klicke("Auflösung ansehen", /^Mit der Auflösung vergleichen$/, 300);
     await klicke("Nächster Schritt", /^Weiter: /, 400);
   }
@@ -283,8 +342,7 @@ for (const id of lektionen) {
     anfragen.push(eintrag);
     if (offline) ohneNetz.push(eintrag);
 
-    const gesendet = `${url}\n${JSON.stringify(koepfe)}\n${anfrage.postData() ?? ""}`;
-    for (const name of schluesselIn(gesendet)) funde.push(`Schlüssel (${name}) in einer Anfrage an ${u.host}${u.pathname}`);
+    for (const [name, wo] of schluesselInAnfrage(url, koepfe, anfrage.postData(), u.host === eigenerHost)) funde.push(`Schlüssel (${name}) ${wo} einer Anfrage an ${u.host}${u.pathname}`);
     for (const k of SCHLUESSELKOEPFE) if (koepfe[k]) funde.push(`Kopfzeile „${k}“ in einer Anfrage an ${u.host}${u.pathname}`);
     if (u.host !== eigenerHost && koepfe.authorization) funde.push(`Zugangskopf an fremden Host ${u.host}`);
     if (istKi(u.host)) {

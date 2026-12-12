@@ -417,6 +417,87 @@ nach Minuten allein; der Gleichstand von 63 zu 63 bei vier Kriterien; 70 zu
 55 und 65 zu 60 bei doppeltem Gewicht; 75 zu 63 und 63 zu 50 je nach der
 einen ungemessenen Note.
 
+### 3.9 `workspace` — die Arbeitsmappe
+
+Ein Dokument aus Bereichen, das Lernende ausfüllen: ein Tagesplan, ein
+Einarbeitungsplan, ein Briefing. Regeln prüfen den Stand und sagen in ganzen
+Sätzen, was nicht aufgeht; ein Zeitplan zeigt Einträge mit Beginn und Dauer
+als Blöcke über der Uhr. Für Lektionen, an deren Ende ein Arbeitsdokument
+zum Mitnehmen steht (04.02, 04.07, 05.06, 09.04, 12.05, 15.02, 15.04 — und
+06.06, sobald die Datei geschrieben ist).
+
+| Feld | Inhalt |
+|---|---|
+| `hinweis` | was diese Mappe nicht ist — steht dauerhaft über der Bühne |
+| `bereiche` | 1–6 Bereiche: `id`, `titel`, wahlweise `beschreibung`, `art` (`liste`: beliebig viele Einträge; `karte`: genau einer), wahlweise `eintrag` (wie ein Eintrag heißt) und `hoechstens`; dazu 1–8 `felder` |
+| `felder` | je Feld `key`, `label` (höchstens 40 Zeichen — die ganze Frage gehört in `hilfe`), `art`, wahlweise `pflicht`, `hilfe`, `platzhalter`, `einheit`, `min`, `max`, `schritt`, `optionen` |
+| `anfang` | der Stand, mit dem die Lektion beginnt: je Bereich seine Einträge |
+| `regeln` | bis zu 24 Regeln, jede mit `id`, `bereich`, `meldung` und wahlweise `stufe` (`fehler` oder `hinweis`) — Arten siehe unten |
+| `groessen` | Zahlen aus dem Stand: `anzahl` oder `summe` eines Feldes, wahlweise nur für Einträge, auf die `wenn` zutrifft, oder nur für eingeplante (`geplant`) |
+| `fest` | feste Werte für Formeln — etwa die Länge des Zeitfensters |
+| `kennzahlen` | bis zu acht Kennzahlen mit Formel wie im Rechner (3.7); sie dürfen Größen, feste Werte und frühere Kennzahlen nennen |
+| `zeitplan` | wahlweise: `titel`, `bereich`, `start`, `dauer`, `name`, `von`, `bis`; dazu `puffer` (Minuten und Bedingung — steht schraffiert hinter dem Block) und `farbe` (ein Feld und je Wert einer der vier Töne) |
+| `leiste` | wahlweise: `titel`, `bereich`, `feld` (eine Zahl), `name`, `von`, `bis`, `einheit` — die Einträge als nummerierte Punkte auf einer Leiste, etwa Entscheidungen nach Wochen |
+| `gueltigkeit` | wahlweise: `titel`, `stich` (Bereich und Feld des Stichwerts — eine Karte, ein Auswahlfeld) und 1–3 `reihen` mit `bereich`, `von`, `bis`, wahlweise `name` und `stuetzt` (ein Haken: „Darauf stützt sich die Antwort“) — je Eintrag ein Balken von „gilt ab“ bis „gilt bis“, eine Marke am Stichwert |
+| `szenarien` | 2–6 vorbereitete Stände, jeder vollständig |
+| `grenzen` | 1–8 Sätze: was eine solche Mappe nicht leisten kann |
+| `export` | `datei` (Name der Markdown-Datei) und `knopf` (seine Beschriftung) |
+| `schritte` | 1–4 Schritte mit `einfuehrung`, `auftrag`, `aufloesung`, wahlweise `tipp`; `fokus` nennt die Bereiche, die der Schritt hervorhebt |
+
+**Feldarten.** `text` (ein kurzer Text ohne Zeilenumbruch, bis 160 Zeichen
+— das Feld bricht um und wächst mit, statt einen Satz abzuschneiden), `lang` (mehrere
+Zeilen, bis 1.200), `zahl`, `wahl` (aus `optionen`), `zeit` (HH:MM), `datum`
+(JJJJ-MM-TT; den 30. Februar gibt es nicht), `haken`. Was nicht in die Art
+seines Feldes passt, wird leer — nie ein Fehler. Freie Texte werden
+angezeigt und exportiert, aber nie ausgewertet.
+
+**Regelarten.**
+
+| `art` | Prüft | Eigene Felder |
+|---|---|---|
+| `braucht` | Einträge, auf die `wenn` zutrifft, haben `feld` ausgefüllt — oder, wenn genannt, stattdessen `oder` („gilt ab“ oder „gilt bis“) | `feld`, wahlweise `oder`, `wenn` |
+| `anzahl` | wie viele Einträge es gibt (auf die `wenn` zutrifft) | `mindestens` und/oder `hoechstens`, wahlweise `wenn` |
+| `summe` | die Summe eines Zahlenfeldes | `feld`, `mindestens` und/oder `hoechstens`, wahlweise `wenn` |
+| `eindeutig` | kein Wert kommt doppelt vor (Groß- und Kleinschreibung zählt nicht) | `feld` |
+| `zeitplan` | Blöcke liegen im Fenster, überschneiden sich nicht, und zwischen zwei Blöcken, auf die `pufferWenn` zutrifft, liegt der Puffer | `start`, `dauer`, `name`, wahlweise `von`, `bis`, `puffer`, `pufferWenn` |
+| `zeitfenster` | Einträge, auf die `wenn` zutrifft, beginnen frühestens um … und enden spätestens um … | `start`, `dauer`, `name`, `wenn`, `fruehestens` und/oder `spaetestens` |
+| `frist` | ein eingeplanter Eintrag endet vor der Uhrzeit in seinem Feld `frist` | `start`, `dauer`, `name`, `frist` |
+| `gilt` | Einträge, auf die `wenn` zutrifft, gelten am Stichwert: Er liegt zwischen `von` und `bis` des Eintrags; ein leeres Ende ist offen | `von`, `bis`, `stich` (Bereich und Feld), wahlweise `name`, `wenn` |
+
+Eine Bedingung (`wenn`) nennt ein Feld und, was für es gelten soll: `ist`,
+`nicht` oder `gefuellt`; mit `und` kommt eine zweite Bedingung an ein
+weiteres Feld dazu (tiefer geht es nicht). Pflichtfelder sind Regeln, die
+niemand schreiben muss. Bei `zeitplan`, `zeitfenster` und `frist` nennt
+jeder Befund die betroffenen Blöcke mit Namen und Uhrzeit, bei `gilt` den
+Eintrag und sein Ende oder seinen Anfang („gilt nur bis Mai“), gefolgt von
+der `meldung`; bei den übrigen steht die `meldung` der Regel.
+
+**Gültigkeit.** Der Stichwert steht im Feld einer Karte — etwa der Monat,
+nach dem gefragt wird. `von`, `bis` und der Stichwert brauchen dieselbe
+Skala: Auswahlfelder mit denselben Möglichkeiten in derselben Reihenfolge
+(verglichen wird nach der Reihenfolge), Zahlen, Uhrzeiten oder Daten. Ein
+Eintrag ganz ohne `von` und `bis` hat keine Gültigkeit: Die Regel `gilt`
+meldet ihn nicht — dafür gibt es `braucht` mit `oder`. Ohne Stichwert
+schweigt die Regel. Das Bild (`gueltigkeit`) verlangt ein Auswahlfeld als
+Skala; es zeigt, was am Stichwert gilt (grün), was nicht (blass) und worauf
+sich die Antwort trotzdem stützt (rot), und nennt dasselbe in Sätzen.
+
+Ein Eintrag ohne Beginn oder Dauer ist nicht eingeplant: Er steht nicht im
+Zeitplan und stört ihn nicht — die Liste darunter nennt ihn.
+
+**Der Export** ist eine Markdown-Datei: jeder Bereich (Listen als Tabelle,
+Karten als Aufzählung), die Kennzahlen, das Ergebnis der Prüfung und die
+Grenzen.
+
+Geprüft wird beim Einlesen: Bereiche, Felder, Regeln und Größen sind
+eindeutig benannt; jede Regel nennt Felder, die es gibt und die von der
+richtigen Art sind (Beginn ist `zeit`, Dauer ist `zahl`); Fenster enden nach
+ihrem Anfang; Stichwert und Spanne haben dieselbe Skala; Formeln sind lesbar; `anfang` und Szenarien nennen nur
+Bereiche und Felder, die es gibt. Der Test verlangt außerdem für jede
+Mappen-Lektion: Der Anfang ist eines der Szenarien; mindestens ein Szenario
+geht auf und mindestens eines nicht; kein vorbereiteter Wert wird beim
+Einlesen verändert; die Textfassung nennt jede Grenze.
+
 ## 4. Was eine Lektionsdatei nicht kann
 
 - Kein Code, kein HTML, keine Skripte. Texte werden als Text gezeigt.

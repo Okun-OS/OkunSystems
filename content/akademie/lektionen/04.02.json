@@ -1,0 +1,621 @@
+{
+  "id": "04.02",
+  "moduleId": "04",
+  "type": "interactive",
+  "template": "workspace",
+  "version": 1,
+  "status": "draft",
+  "locale": "de-DE",
+  "title": "Zeitmanagement und Tagesplanung",
+  "workingTitle": "Productivity Planner",
+  "practiceCase": "Ein Kalender mit Luft",
+  "minutes": 8,
+  "learningObjectives": [
+    "Du unterscheidest Anwesenheit von freier Zeit und rechnest aus, wie viel Planbares zwischen festen Terminen bleibt.",
+    "Du planst Arbeitsblöcke mit Dauer, Puffer, Priorität und Frist — und erkennst Überschneidungen, bevor der Tag sie zeigt.",
+    "Du entscheidest begründet, welche Aufgabe wartet, gibst ihr einen anderen Zeitraum und nimmst einen realistischen Tagesplan mit."
+  ],
+  "sections": [
+    {
+      "type": "intro",
+      "title": "Einstieg",
+      "problem": "Zwischen neun und zwölf liegen ein Termin von zehn bis elf und drei Aufgaben zu je 50 Minuten.",
+      "body": "Dienstagmorgen bei Talvera Teamevents. Bis zwölf Uhr sollen drei Dinge erledigt sein, dazwischen liegt die Abstimmung mit dem Team. Drei Aufgaben, drei Stunden — das sieht nach einer glatten Rechnung aus.\n\nHalte hier einen Moment an: **Wie viele der drei Aufgaben passen wirklich in diesen Vormittag?**\n\nTalvera Teamevents, der Termin und die Aufgaben sind erfunden."
+    },
+    {
+      "type": "explain",
+      "title": "Anwesenheit ist nicht freie Zeit",
+      "body": "Ein Tagesplan besteht aus vier Dingen:\n\n- **Fenster:** die Zeit, in der du überhaupt planen kannst — hier neun bis zwölf.\n- **Termine:** was feststeht. Sie nehmen nicht nur Minuten weg, sie zerteilen den Rest.\n- **Blöcke:** die Aufgaben mit ihrer Dauer.\n- **Puffer:** die Luft zwischen zwei Arbeitsblöcken. Ohne sie verschiebt die erste Verzögerung alles danach.\n\nWas nicht hineinpasst, verschwindet nicht. **Priorität** und **Frist** entscheiden, welche Aufgabe wartet — und sie bekommt einen anderen Zeitraum, statt still liegen zu bleiben."
+    },
+    {
+      "type": "stage",
+      "title": "Tagesplan",
+      "instruction": "Vier Schritte. Links stehen Termin und Aufgaben; trag bei einer Aufgabe einen Beginn ein, und sie erscheint rechts im Zeitplan. Die Prüfung sagt in ganzen Sätzen, was nicht aufgeht — Überschneidung, fehlender Puffer, verpasste Frist. Vorbereitete Stände lassen sich oben laden. Den Plan kannst du als Textdatei mitnehmen."
+    },
+    {
+      "type": "transfer",
+      "title": "Übertragung",
+      "question": "Nimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele. Was würdest du genauso machen, und an welcher Stelle brauchst du eine andere Entscheidung?",
+      "hint": "Nimm deinen nächsten Vormittag: Was steht fest, wie liegt die freie Zeit dazwischen — und welche Aufgabe bekommt bewusst einen anderen Zeitraum?"
+    }
+  ],
+  "assets": [],
+  "runtimeAi": false,
+  "completionPolicy": "self_mark",
+  "featureFlags": [
+    "interaktive_lektionen"
+  ],
+  "sources": [
+    {
+      "title": "Produktionsmappe 04.02 · Arbeitsfassung 01",
+      "note": "Praxisfall „Ein Kalender mit Luft“, Auftrag und Musterlösung. Die Mappe nennt keine externe Quelle."
+    }
+  ],
+  "review": {
+    "editorial": false,
+    "technical": false,
+    "legal": false
+  },
+  "alternative": "# Zeitmanagement und Tagesplanung\n\n## Der Praxisfall: Ein Kalender mit Luft\n\n**„Zwischen neun und zwölf liegen ein Termin von zehn bis elf und drei Aufgaben zu je 50 Minuten.“**\n\nDie Aufgabe: Plane die Aufgaben mit zehn Minuten Puffer zwischen Arbeitsblöcken.\n\nDie drei Aufgaben im Beispiel: das Angebot fertigstellen (Priorität hoch, Frist heute um zwölf), Rückfragen beantworten (mittel), Unterlagen sichten (niedrig).\n\n## Schritt 1 · Zeit zählen\n\n| | Minuten |\n| --- | --- |\n| Anwesenheit von 9 bis 12 Uhr | 180 |\n| Termin von 10 bis 11 Uhr | 60 |\n| Freie Zeit | 120 |\n| Bedarf der drei Aufgaben (3 × 50) | 150 |\n\n**Drei Stunden Anwesenheit sind hier nur zwei Stunden freie Zeit.** Die drei Aufgaben brauchen zusammen 150 Minuten — noch ohne jeden Puffer. Eine passt sicher nicht hinein.\n\n## Schritt 2 · Blöcke setzen\n\nEin Puffer von zehn Minuten liegt zwischen zwei Arbeitsblöcken.\n\n| Zeit | Was |\n| --- | --- |\n| 09:00–09:50 | Aufgabe 1 |\n| 09:50–10:00 | Luft |\n| 10:00–11:00 | Termin |\n| 11:00–11:50 | Aufgabe 2 |\n| 11:50–12:00 | Luft |\n\n**Um neun und elf passt jeweils ein Block.**\n\nWer alle drei hintereinander setzt (09:00, 09:50, 11:00), bekommt zwei Meldungen: Die zweite Aufgabe läuft von 09:50 bis 10:40 in den Termin hinein, und zwischen der ersten und der zweiten liegt kein Puffer.\n\n## Schritt 3 · Die dritte Aufgabe\n\n**Die dritte Aufgabe braucht einen anderen Zeitraum.** Welche wartet, entscheiden Priorität und Frist: Das Angebot (hoch, Frist um zwölf) steht um neun, die Rückfragen (mittel) um elf, die Unterlagen (niedrig) wandern auf den Nachmittag.\n\nAngehängt an den zweiten Block würde die dritte Aufgabe von 11:50 bis 12:40 laufen — außerhalb des Vormittags und ohne Puffer.\n\n## Schritt 4 · Gegenprobe\n\nDer Termin liegt von halb zehn bis halb elf. Es bleiben wieder 120 freie Minuten — aber zerteilt in 30 vor dem Termin und 90 danach. In die halbe Stunde passt kein Block von 50 Minuten; in die 90 Minuten passt nur einer, denn der zweite würde mit Puffer von 11:30 bis 12:20 laufen.\n\nFreie Zeit ist nicht gleich planbare Zeit; es kommt darauf an, wie sie liegt.\n\n## Was diese Mappe nicht kann\n\n- Die Mappe prüft Zeiten und Zahlen. Ob eine Aufgabe wirklich 50 Minuten dauert, weiß sie nicht — das zeigt erst dein eigener Tag.\n- Der Puffer ist hier zehn Minuten zwischen zwei Arbeitsblöcken. Wie viel Luft du brauchst, ist deine Entscheidung.\n- Priorität und Frist trägst du selbst ein. Die Mappe wählt nicht für dich aus, welche Aufgabe wartet.\n- Ein Tagesplan ist kein Versprechen: Was dazwischenkommt, steht in keinem Feld.\n\n## Übertragung\n\nNimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele. Was würdest du genauso machen, und an welcher Stelle brauchst du eine andere Entscheidung?\n",
+  "next": "04.03",
+  "content": {
+    "hinweis": "Ein Planungswerkzeug mit festen Regeln — kein Kalender und mit keinem verbunden. Termin und Aufgaben sind erfunden; nichts wird verschickt oder irgendwo eingetragen.",
+    "bereiche": [
+      {
+        "id": "bloecke",
+        "titel": "Termin und Aufgaben",
+        "beschreibung": "Was einen Beginn hat, steht im Zeitplan. Was keinen hat, ist nicht eingeplant — und braucht einen anderen Zeitraum.",
+        "art": "liste",
+        "eintrag": "Block",
+        "hoechstens": 8,
+        "felder": [
+          {
+            "key": "titel",
+            "label": "Was",
+            "art": "text",
+            "pflicht": true,
+            "platzhalter": "z. B. Angebot fertigstellen"
+          },
+          {
+            "key": "art",
+            "label": "Art",
+            "art": "wahl",
+            "optionen": [
+              "Termin",
+              "Aufgabe"
+            ],
+            "pflicht": true
+          },
+          {
+            "key": "beginn",
+            "label": "Beginn",
+            "art": "zeit"
+          },
+          {
+            "key": "dauer",
+            "label": "Dauer",
+            "art": "zahl",
+            "einheit": "Min.",
+            "min": 5,
+            "max": 240,
+            "schritt": 5,
+            "pflicht": true
+          },
+          {
+            "key": "prioritaet",
+            "label": "Priorität",
+            "art": "wahl",
+            "optionen": [
+              "hoch",
+              "mittel",
+              "niedrig"
+            ]
+          },
+          {
+            "key": "frist",
+            "label": "Frist heute",
+            "art": "zeit"
+          },
+          {
+            "key": "ausweich",
+            "label": "Wenn nicht jetzt: wann?",
+            "art": "text",
+            "platzhalter": "z. B. Nachmittag, 13:30"
+          }
+        ]
+      }
+    ],
+    "anfang": {
+      "bloecke": [
+        {
+          "titel": "Abstimmung mit dem Team",
+          "art": "Termin",
+          "beginn": "10:00",
+          "dauer": 60,
+          "prioritaet": null,
+          "frist": null,
+          "ausweich": ""
+        },
+        {
+          "titel": "Angebot fertigstellen",
+          "art": "Aufgabe",
+          "beginn": null,
+          "dauer": 50,
+          "prioritaet": "hoch",
+          "frist": "12:00",
+          "ausweich": ""
+        },
+        {
+          "titel": "Rückfragen beantworten",
+          "art": "Aufgabe",
+          "beginn": null,
+          "dauer": 50,
+          "prioritaet": "mittel",
+          "frist": null,
+          "ausweich": ""
+        },
+        {
+          "titel": "Unterlagen sichten",
+          "art": "Aufgabe",
+          "beginn": null,
+          "dauer": 50,
+          "prioritaet": "niedrig",
+          "frist": null,
+          "ausweich": ""
+        }
+      ]
+    },
+    "regeln": [
+      {
+        "id": "plan",
+        "bereich": "bloecke",
+        "art": "zeitplan",
+        "start": "beginn",
+        "dauer": "dauer",
+        "name": "titel",
+        "von": "09:00",
+        "bis": "12:00",
+        "puffer": 10,
+        "pufferWenn": {
+          "feld": "art",
+          "ist": "Aufgabe"
+        },
+        "meldung": "Der Plan geht noch nicht auf."
+      },
+      {
+        "id": "frist",
+        "bereich": "bloecke",
+        "art": "frist",
+        "start": "beginn",
+        "dauer": "dauer",
+        "name": "titel",
+        "frist": "frist",
+        "meldung": "Eine Frist wird verpasst."
+      },
+      {
+        "id": "ausweich",
+        "bereich": "bloecke",
+        "art": "braucht",
+        "feld": "ausweich",
+        "wenn": {
+          "feld": "beginn",
+          "gefuellt": false
+        },
+        "meldung": "Was nicht eingeplant ist, braucht einen anderen Zeitraum — trag ein, wann es stattdessen drankommt."
+      },
+      {
+        "id": "prioritaet",
+        "bereich": "bloecke",
+        "art": "braucht",
+        "feld": "prioritaet",
+        "wenn": {
+          "feld": "art",
+          "ist": "Aufgabe"
+        },
+        "meldung": "Jede Aufgabe braucht eine Priorität — sonst entscheidet der Zufall, welche wartet."
+      }
+    ],
+    "groessen": [
+      {
+        "key": "termine",
+        "bereich": "bloecke",
+        "art": "summe",
+        "feld": "dauer",
+        "wenn": {
+          "feld": "art",
+          "ist": "Termin"
+        },
+        "geplant": {
+          "start": "beginn",
+          "dauer": "dauer",
+          "ist": true
+        }
+      },
+      {
+        "key": "geplant",
+        "bereich": "bloecke",
+        "art": "summe",
+        "feld": "dauer",
+        "wenn": {
+          "feld": "art",
+          "ist": "Aufgabe"
+        },
+        "geplant": {
+          "start": "beginn",
+          "dauer": "dauer",
+          "ist": true
+        }
+      },
+      {
+        "key": "wartet",
+        "bereich": "bloecke",
+        "art": "summe",
+        "feld": "dauer",
+        "wenn": {
+          "feld": "art",
+          "ist": "Aufgabe"
+        },
+        "geplant": {
+          "start": "beginn",
+          "dauer": "dauer",
+          "ist": false
+        }
+      },
+      {
+        "key": "aufgaben",
+        "bereich": "bloecke",
+        "art": "summe",
+        "feld": "dauer",
+        "wenn": {
+          "feld": "art",
+          "ist": "Aufgabe"
+        }
+      }
+    ],
+    "fest": {
+      "fenster": 180
+    },
+    "kennzahlen": [
+      {
+        "key": "frei",
+        "label": "Freie Zeit",
+        "einheit": "Min.",
+        "formel": "fenster - termine",
+        "nachkomma": 0,
+        "erklaerung": "Anwesenheit von 180 Minuten minus Termine.",
+        "betont": true
+      },
+      {
+        "key": "bedarf",
+        "label": "Bedarf aller Aufgaben",
+        "einheit": "Min.",
+        "formel": "aufgaben",
+        "nachkomma": 0,
+        "erklaerung": "Die Dauer aller Aufgaben zusammen — ohne Puffer."
+      },
+      {
+        "key": "luft",
+        "label": "Luft",
+        "einheit": "Min.",
+        "formel": "frei - geplant",
+        "nachkomma": 0,
+        "erklaerung": "Freie Zeit minus eingeplante Aufgaben: Puffer und Unvorhergesehenes."
+      },
+      {
+        "key": "offen",
+        "label": "Wartet",
+        "einheit": "Min.",
+        "formel": "wartet",
+        "nachkomma": 0,
+        "erklaerung": "Was heute Vormittag nicht eingeplant ist."
+      }
+    ],
+    "zeitplan": {
+      "titel": "Dein Vormittag",
+      "bereich": "bloecke",
+      "start": "beginn",
+      "dauer": "dauer",
+      "name": "titel",
+      "von": "09:00",
+      "bis": "12:00",
+      "puffer": {
+        "minuten": 10,
+        "wenn": {
+          "feld": "art",
+          "ist": "Aufgabe"
+        }
+      },
+      "farbe": {
+        "feld": "art",
+        "toene": {
+          "Termin": "tief",
+          "Aufgabe": "generativ"
+        }
+      }
+    },
+    "szenarien": [
+      {
+        "id": "fallkarte",
+        "titel": "Fallkarte",
+        "beschreibung": "Der Termin steht, die drei Aufgaben sind noch nicht eingeplant.",
+        "zustand": {
+          "bloecke": [
+            {
+              "titel": "Abstimmung mit dem Team",
+              "art": "Termin",
+              "beginn": "10:00",
+              "dauer": 60,
+              "prioritaet": null,
+              "frist": null,
+              "ausweich": ""
+            },
+            {
+              "titel": "Angebot fertigstellen",
+              "art": "Aufgabe",
+              "beginn": null,
+              "dauer": 50,
+              "prioritaet": "hoch",
+              "frist": "12:00",
+              "ausweich": ""
+            },
+            {
+              "titel": "Rückfragen beantworten",
+              "art": "Aufgabe",
+              "beginn": null,
+              "dauer": 50,
+              "prioritaet": "mittel",
+              "frist": null,
+              "ausweich": ""
+            },
+            {
+              "titel": "Unterlagen sichten",
+              "art": "Aufgabe",
+              "beginn": null,
+              "dauer": 50,
+              "prioritaet": "niedrig",
+              "frist": null,
+              "ausweich": ""
+            }
+          ]
+        }
+      },
+      {
+        "id": "gepresst",
+        "titel": "Alles hintereinander",
+        "beschreibung": "Alle drei Aufgaben stehen im Vormittag — eine direkt nach der anderen.",
+        "zustand": {
+          "bloecke": [
+            {
+              "titel": "Abstimmung mit dem Team",
+              "art": "Termin",
+              "beginn": "10:00",
+              "dauer": 60,
+              "prioritaet": null,
+              "frist": null,
+              "ausweich": ""
+            },
+            {
+              "titel": "Angebot fertigstellen",
+              "art": "Aufgabe",
+              "beginn": "09:00",
+              "dauer": 50,
+              "prioritaet": "hoch",
+              "frist": "12:00",
+              "ausweich": ""
+            },
+            {
+              "titel": "Rückfragen beantworten",
+              "art": "Aufgabe",
+              "beginn": "09:50",
+              "dauer": 50,
+              "prioritaet": "mittel",
+              "frist": null,
+              "ausweich": ""
+            },
+            {
+              "titel": "Unterlagen sichten",
+              "art": "Aufgabe",
+              "beginn": "11:00",
+              "dauer": 50,
+              "prioritaet": "niedrig",
+              "frist": null,
+              "ausweich": ""
+            }
+          ]
+        }
+      },
+      {
+        "id": "angehaengt",
+        "titel": "Dritte angehängt",
+        "beschreibung": "Zwei Aufgaben passen; die dritte hängt direkt am zweiten Block.",
+        "zustand": {
+          "bloecke": [
+            {
+              "titel": "Abstimmung mit dem Team",
+              "art": "Termin",
+              "beginn": "10:00",
+              "dauer": 60,
+              "prioritaet": null,
+              "frist": null,
+              "ausweich": ""
+            },
+            {
+              "titel": "Angebot fertigstellen",
+              "art": "Aufgabe",
+              "beginn": "09:00",
+              "dauer": 50,
+              "prioritaet": "hoch",
+              "frist": "12:00",
+              "ausweich": ""
+            },
+            {
+              "titel": "Rückfragen beantworten",
+              "art": "Aufgabe",
+              "beginn": "11:00",
+              "dauer": 50,
+              "prioritaet": "mittel",
+              "frist": null,
+              "ausweich": ""
+            },
+            {
+              "titel": "Unterlagen sichten",
+              "art": "Aufgabe",
+              "beginn": "11:50",
+              "dauer": 50,
+              "prioritaet": "niedrig",
+              "frist": null,
+              "ausweich": ""
+            }
+          ]
+        }
+      },
+      {
+        "id": "realistisch",
+        "titel": "Mit Luft",
+        "beschreibung": "Zwei Blöcke mit Puffer; die dritte Aufgabe hat einen anderen Zeitraum.",
+        "zustand": {
+          "bloecke": [
+            {
+              "titel": "Abstimmung mit dem Team",
+              "art": "Termin",
+              "beginn": "10:00",
+              "dauer": 60,
+              "prioritaet": null,
+              "frist": null,
+              "ausweich": ""
+            },
+            {
+              "titel": "Angebot fertigstellen",
+              "art": "Aufgabe",
+              "beginn": "09:00",
+              "dauer": 50,
+              "prioritaet": "hoch",
+              "frist": "12:00",
+              "ausweich": ""
+            },
+            {
+              "titel": "Rückfragen beantworten",
+              "art": "Aufgabe",
+              "beginn": "11:00",
+              "dauer": 50,
+              "prioritaet": "mittel",
+              "frist": null,
+              "ausweich": ""
+            },
+            {
+              "titel": "Unterlagen sichten",
+              "art": "Aufgabe",
+              "beginn": null,
+              "dauer": 50,
+              "prioritaet": "niedrig",
+              "frist": null,
+              "ausweich": "Nachmittag, 13:30"
+            }
+          ]
+        }
+      },
+      {
+        "id": "halb-zehn",
+        "titel": "Termin um halb zehn",
+        "beschreibung": "Derselbe Termin, eine halbe Stunde früher: von halb zehn bis halb elf.",
+        "zustand": {
+          "bloecke": [
+            {
+              "titel": "Abstimmung mit dem Team",
+              "art": "Termin",
+              "beginn": "09:30",
+              "dauer": 60,
+              "prioritaet": null,
+              "frist": null,
+              "ausweich": ""
+            },
+            {
+              "titel": "Angebot fertigstellen",
+              "art": "Aufgabe",
+              "beginn": "10:30",
+              "dauer": 50,
+              "prioritaet": "hoch",
+              "frist": "12:00",
+              "ausweich": ""
+            },
+            {
+              "titel": "Rückfragen beantworten",
+              "art": "Aufgabe",
+              "beginn": null,
+              "dauer": 50,
+              "prioritaet": "mittel",
+              "frist": null,
+              "ausweich": "Nachmittag, 13:30"
+            },
+            {
+              "titel": "Unterlagen sichten",
+              "art": "Aufgabe",
+              "beginn": null,
+              "dauer": 50,
+              "prioritaet": "niedrig",
+              "frist": null,
+              "ausweich": "morgen, 09:00"
+            }
+          ]
+        }
+      }
+    ],
+    "grenzen": [
+      "Die Mappe prüft Zeiten und Zahlen. Ob eine Aufgabe wirklich 50 Minuten dauert, weiß sie nicht — das zeigt erst dein eigener Tag.",
+      "Der Puffer ist hier zehn Minuten zwischen zwei Arbeitsblöcken. Wie viel Luft du brauchst, ist deine Entscheidung.",
+      "Priorität und Frist trägst du selbst ein. Die Mappe wählt nicht für dich aus, welche Aufgabe wartet.",
+      "Ein Tagesplan ist kein Versprechen: Was dazwischenkommt, steht in keinem Feld."
+    ],
+    "export": {
+      "datei": "tagesplan.md",
+      "knopf": "Tagesplan"
+    },
+    "schritte": [
+      {
+        "id": "zaehlen",
+        "titel": "Zeit zählen",
+        "kurz": "Wie viel ist frei?",
+        "einfuehrung": "Drei Stunden am Schreibtisch klingen nach viel. Bevor du etwas einplanst, zähl nach: Was ist schon vergeben, was bleibt — und wie viel bräuchten die Aufgaben? Rechts stehen die Kennzahlen zum Stand links.",
+        "auftrag": "Sieh dir die Kennzahlen an: Wie viel freie Zeit bleibt zwischen neun und zwölf, wenn der Termin steht? Wie viel brauchen die drei Aufgaben zusammen? Halte fest, was daraus folgt, bevor du etwas einplanst.",
+        "aufloesung": "Drei Stunden Anwesenheit sind hier nur zwei Stunden freie Zeit: 180 Minuten minus 60 Minuten Termin sind 120. Die drei Aufgaben brauchen zusammen 150 Minuten — noch ohne jeden Puffer. Eine passt also sicher nicht hinein. Die Frage ist nicht, ob etwas wartet, sondern was.",
+        "tipp": "180 − 60 und 3 × 50.",
+        "fokus": [
+          "bloecke"
+        ]
+      },
+      {
+        "id": "setzen",
+        "titel": "Blöcke setzen",
+        "kurz": "Mit zehn Minuten Luft",
+        "einfuehrung": "Ein Arbeitsblock endet nicht in der Sekunde, in der der nächste beginnt: Du speicherst, stehst auf, liest dich ein. Dafür steht der Puffer — hier zehn Minuten zwischen zwei Arbeitsblöcken. Im Zeitplan ist er schraffiert.",
+        "auftrag": "Plane die Aufgaben mit zehn Minuten Puffer zwischen Arbeitsblöcken. Trag bei den Aufgaben einen Beginn ein und beobachte den Zeitplan. Lade zum Vergleich „Alles hintereinander“: Was meldet die Prüfung?",
+        "aufloesung": "Um neun und elf passt jeweils ein Block: 09:00 bis 09:50, dann zehn Minuten Luft bis zum Termin; 11:00 bis 11:50, dann zehn Minuten Luft bis zwölf. Wer alle drei hintereinander setzt, bekommt zwei Meldungen: Die zweite Aufgabe läuft von 09:50 bis 10:40 in den Termin hinein, und zwischen der ersten und der zweiten liegt kein Puffer.",
+        "fokus": [
+          "bloecke"
+        ]
+      },
+      {
+        "id": "dritte",
+        "titel": "Die dritte Aufgabe",
+        "kurz": "Was wartet — und bis wann?",
+        "einfuehrung": "Zwei Blöcke stehen. Jetzt kommt die eigentliche Entscheidung: Welche Aufgabe wartet? Dafür gibt es Priorität und Frist. Was heute Vormittag nicht hineinpasst, verschwindet nicht — es bekommt einen anderen Zeitraum.",
+        "auftrag": "Entscheide nach Priorität und Frist, welche Aufgabe wartet, und trag ein, wann sie stattdessen drankommt. Lade „Dritte angehängt“: Warum geht das nicht auf?",
+        "aufloesung": "Die dritte Aufgabe braucht einen anderen Zeitraum. Das Angebot hat die höchste Priorität und die Frist um zwölf, also steht es um neun. Die Rückfragen folgen um elf. Die Unterlagen mit der niedrigsten Priorität wandern auf den Nachmittag. Angehängt an den zweiten Block würde die dritte Aufgabe bis 12:40 laufen — außerhalb des Vormittags und ohne Puffer. Ein Plan, der das zeigt, ist ehrlicher als einer, der alles unterbringt.",
+        "fokus": [
+          "bloecke"
+        ]
+      },
+      {
+        "id": "gegenprobe",
+        "titel": "Gegenprobe",
+        "kurz": "Derselbe Termin, anders gelegt",
+        "einfuehrung": "Eine Angabe ändert sich: Der Termin liegt nicht von zehn bis elf, sondern von halb zehn bis halb elf. Die freie Zeit bleibt dieselbe.",
+        "auftrag": "Lade „Termin um halb zehn“. Wie viele Blöcke passen jetzt? Versuch, einen zweiten einzuplanen, und lies, was die Prüfung sagt. Lade danach deinen Tagesplan herunter.",
+        "aufloesung": "Es bleiben wieder 120 freie Minuten — aber zerteilt in 30 vor dem Termin und 90 danach. In die halbe Stunde passt kein Block von 50 Minuten, und in die 90 Minuten passt nur einer: Der zweite würde mit Puffer von 11:30 bis 12:20 laufen. Freie Zeit ist nicht gleich planbare Zeit; es kommt darauf an, wie sie liegt.",
+        "fokus": [
+          "bloecke"
+        ]
+      }
+    ]
+  }
+}

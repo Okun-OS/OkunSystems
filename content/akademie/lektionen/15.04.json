@@ -1,0 +1,571 @@
+{
+  "id": "15.04",
+  "moduleId": "15",
+  "type": "interactive",
+  "template": "workspace",
+  "version": 1,
+  "status": "draft",
+  "locale": "de-DE",
+  "title": "Dein persönlicher Plan für die nächsten 90 Tage",
+  "workingTitle": "Implementation Planner",
+  "practiceCase": "Der erste Termin steht",
+  "minutes": 8,
+  "learningObjectives": [
+    "Du planst den ersten Arbeitsblock minutengenau — mit Abschnitten, die ein vorzeigbares Ergebnis haben.",
+    "Du legst zwei Entscheidungen mit Woche, Messwert und Verantwortung fest: erst die Wiederholbarkeit, dann den Nutzen.",
+    "Du formulierst ein Ziel, das zur verfügbaren Zeit passt, und nimmst einen konkreten 90-Tage-Plan mit."
+  ],
+  "sections": [
+    {
+      "type": "intro",
+      "title": "Einstieg",
+      "problem": "Für den eigenen Pilot stehen pro Woche nur 45 Minuten zur Verfügung.",
+      "body": "Der Kurs ist fast zu Ende, die Liste der Ideen ist lang. Im Kalender ist dafür eine Lücke: dienstags, acht bis Viertel vor neun.\n\nHalte hier einen Moment an: **Was genau tust du am ersten Dienstag um acht — und wann entscheidest du, ob es sich gelohnt hat?**\n\nDer Fall und alle Angaben sind erfunden."
+    },
+    {
+      "type": "explain",
+      "title": "Ein Termin, zwei Entscheidungen",
+      "body": "Ein 90-Tage-Plan, der trägt, hat drei Teile:\n\n- **Der erste Block, minutengenau.** Nicht „dienstags an KI arbeiten“, sondern: Was passiert in welchen Minuten, und was liegt danach vor?\n- **Zwei Entscheidungen.** Früh — ist der Ablauf wiederholbar? Und am Ende — bringt er tatsächlich Nutzen? Jede mit Woche, Messwert und der Person, die entscheidet.\n- **Ein Ziel, das zur Zeit passt.** 45 Minuten in der Woche sind in zwölf Wochen neun Stunden. Ein gutes Ziel ist eine Frage, die sich in neun Stunden beantworten lässt.\n\nWas nicht dazugehört, steht ebenfalls im Plan. Sonst wächst er mit jeder guten Idee."
+    },
+    {
+      "type": "stage",
+      "title": "90-Tage-Plan",
+      "instruction": "Vier Schritte. Links stehen Ziel, der erste Block und die Entscheidungen; rechts der Block als Zeitplan, die 13 Wochen als Leiste und die Prüfung. Sie meldet, wenn der Block nicht in 45 Minuten passt, wenn eine Entscheidung fehlt oder keinen Messwert hat. Vorbereitete Stände lassen sich oben laden. Den Plan kannst du als Textdatei mitnehmen."
+    },
+    {
+      "type": "transfer",
+      "title": "Übertragung",
+      "question": "Nimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele. Was würdest du genauso machen, und an welcher Stelle brauchst du eine andere Entscheidung?",
+      "hint": "Such dir den einen Ablauf aus dem Kurs, bei dem du am ehesten wissen willst, ob er sich lohnt. Wann ist dein erster Termin — und was zählst du ab dann?"
+    }
+  ],
+  "assets": [],
+  "runtimeAi": false,
+  "completionPolicy": "self_mark",
+  "featureFlags": [
+    "interaktive_lektionen"
+  ],
+  "sources": [
+    {
+      "title": "Produktionsmappe 15.04 · Arbeitsfassung 01",
+      "note": "Praxisfall „Der erste Termin steht“, Auftrag und Musterlösung. Die Mappe nennt keine externe Quelle."
+    },
+    {
+      "title": "Praxisfall R25 zu 15.04",
+      "note": "Einen Folgetermin festlegen und entscheiden, welche Werte bis dahin real gemessen werden."
+    }
+  ],
+  "review": {
+    "editorial": false,
+    "technical": false,
+    "legal": false
+  },
+  "alternative": "# Dein persönlicher Plan für die nächsten 90 Tage\n\n## Der Praxisfall: Der erste Termin steht\n\n**„Für den eigenen Pilot stehen pro Woche nur 45 Minuten zur Verfügung.“**\n\nDie Aufgabe: Plane den ersten Block minutengenau und lege zwei spätere Entscheidungen fest.\n\n## Schritt 1 · Der erste Block\n\nDer Termin: dienstags von 08:00 bis 08:45.\n\n| Zeit | Was | Was danach vorliegt |\n| --- | --- | --- |\n| 08:00–08:10 | Fall auswählen | ein Testfall mit erwarteter Antwort |\n| 08:10–08:30 | Testen | zwei Durchläufe mit Ergebnis |\n| 08:30–08:45 | Fehler notieren | eine Liste der Abweichungen |\n\n**Zehn Minuten Fall auswählen, zwanzig Minuten testen, fünfzehn Minuten Fehler notieren.** Das sind genau 45.\n\n„KI ausprobieren“ ist kein Abschnitt, sondern eine Absicht. Und vier Abschnitte mit zusammen 75 Minuten passen nicht in einen Termin von 45 — was nicht hineinpasst, findet in dieser Woche nicht statt.\n\n## Schritt 2 · Zwei Entscheidungen\n\n| Woche | Was wird entschieden? | Woran gemessen? |\n| --- | --- | --- |\n| 4 | Ist der Ablauf wiederholbar? | Anteil der Durchläufe ohne Nacharbeit |\n| 12 | Bringt er tatsächlich Nutzen? | Minuten je Fall vorher und nachher |\n\n**Nach vier Wochen prüfe die Wiederholbarkeit, nach zwölf den tatsächlichen Nutzen.** Die Wiederholbarkeit kommt zuerst: Ein Ablauf, der nur manchmal gelingt, hat keinen messbaren Nutzen.\n\n## Schritt 3 · Woran gemessen?\n\nEine Entscheidung ohne Messwert ist eine Meinung mit Termin. Für die Wiederholbarkeit genügt eine Strichliste; für den Nutzen brauchst du zwei Zahlen, die du ab der ersten Woche notierst.\n\n## Schritt 4 · Der Plan\n\n45 Minuten in der Woche sind in zwölf Wochen neun Stunden. Das reicht nicht für „KI im Arbeitsalltag nutzen“ — aber es reicht, um für einen einzigen Ablauf zu wissen, ob er sich lohnt.\n\nZum Plan gehören: das Ziel als Frage, die in 90 Tagen entschieden sein soll; was ausdrücklich nicht dazugehört; der feste Termin; und wer ihn hält.\n\n## Was diese Mappe nicht kann\n\n- Die Mappe prüft Minuten, Wochen und ob etwas eingetragen ist. Ob dein Ziel das richtige ist, beurteilt sie nicht.\n- 45 Minuten je Woche sind in zwölf Wochen neun Stunden. Mehr Zeit entsteht nicht dadurch, dass mehr im Plan steht.\n- Ein Messwert im Plan ist noch keine Messung: Zählen musst du selbst, und zwar ab der ersten Woche.\n- Der Plan ersetzt keine Absprache — wer mitentscheiden soll, muss davon wissen.\n\n## Übertragung\n\nNimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele. Was würdest du genauso machen, und an welcher Stelle brauchst du eine andere Entscheidung?\n",
+  "next": "15.05",
+  "content": {
+    "hinweis": "Ein Planungswerkzeug mit festen Regeln — kein Kalender, keine Erinnerung, kein Zertifikat. Es trägt nichts irgendwo ein; der Plan gehört dir. Alle Beispiele sind erfunden.",
+    "bereiche": [
+      {
+        "id": "ziel",
+        "titel": "Ziel und Termin",
+        "art": "karte",
+        "felder": [
+          {
+            "key": "ziel",
+            "label": "Ziel in 90 Tagen",
+            "art": "lang",
+            "pflicht": true,
+            "hilfe": "Was soll in zwölf Wochen entschieden sein — nicht: was soll alles fertig sein.",
+            "platzhalter": "z. B. Ich weiß, ob sich der Ablauf für Terminanfragen lohnt."
+          },
+          {
+            "key": "nicht",
+            "label": "Gehört nicht dazu",
+            "art": "text",
+            "platzhalter": "Was du in diesen 90 Tagen bewusst lässt"
+          },
+          {
+            "key": "wer",
+            "label": "Verantwortlich",
+            "art": "text",
+            "pflicht": true,
+            "platzhalter": "Wer hält den Termin?"
+          },
+          {
+            "key": "termin",
+            "label": "Fester Termin",
+            "art": "text",
+            "pflicht": true,
+            "platzhalter": "z. B. dienstags, 08:00 bis 08:45"
+          }
+        ]
+      },
+      {
+        "id": "block",
+        "titel": "Der erste Block",
+        "beschreibung": "Dienstag, 08:00 bis 08:45. Jeder Abschnitt mit Beginn, Dauer und dem, was danach vorliegt.",
+        "art": "liste",
+        "eintrag": "Abschnitt",
+        "hoechstens": 6,
+        "felder": [
+          {
+            "key": "titel",
+            "label": "Was",
+            "art": "text",
+            "pflicht": true,
+            "platzhalter": "z. B. Fall auswählen"
+          },
+          {
+            "key": "beginn",
+            "label": "Beginn",
+            "art": "zeit",
+            "pflicht": true
+          },
+          {
+            "key": "dauer",
+            "label": "Dauer",
+            "art": "zahl",
+            "einheit": "Min.",
+            "min": 5,
+            "max": 90,
+            "schritt": 5,
+            "pflicht": true
+          },
+          {
+            "key": "ergebnis",
+            "label": "Was liegt danach vor?",
+            "art": "text",
+            "platzhalter": "z. B. ein Testfall mit erwarteter Antwort"
+          }
+        ]
+      },
+      {
+        "id": "entscheidungen",
+        "titel": "Entscheidungen",
+        "beschreibung": "Zeitpunkte, an denen du nicht weitermachst, sondern urteilst.",
+        "art": "liste",
+        "eintrag": "Entscheidung",
+        "hoechstens": 5,
+        "felder": [
+          {
+            "key": "frage",
+            "label": "Was wird entschieden?",
+            "art": "text",
+            "pflicht": true,
+            "platzhalter": "z. B. Weitermachen oder ändern?"
+          },
+          {
+            "key": "woche",
+            "label": "Woche",
+            "art": "zahl",
+            "min": 1,
+            "max": 13,
+            "schritt": 1,
+            "pflicht": true
+          },
+          {
+            "key": "messwert",
+            "label": "Woran gemessen?",
+            "art": "text",
+            "platzhalter": "Was du bis dahin wirklich zählst"
+          },
+          {
+            "key": "wer",
+            "label": "Wer entscheidet",
+            "art": "text"
+          }
+        ]
+      }
+    ],
+    "anfang": {
+      "ziel": [
+        {
+          "ziel": "KI im Arbeitsalltag nutzen",
+          "nicht": "",
+          "wer": "",
+          "termin": ""
+        }
+      ],
+      "block": [
+        {
+          "titel": "KI ausprobieren",
+          "beginn": "08:00",
+          "dauer": 45,
+          "ergebnis": ""
+        }
+      ],
+      "entscheidungen": []
+    },
+    "regeln": [
+      {
+        "id": "plan",
+        "bereich": "block",
+        "art": "zeitplan",
+        "start": "beginn",
+        "dauer": "dauer",
+        "name": "titel",
+        "von": "08:00",
+        "bis": "08:45",
+        "meldung": "Der Block geht noch nicht auf."
+      },
+      {
+        "id": "abschnitte",
+        "bereich": "block",
+        "art": "anzahl",
+        "mindestens": 2,
+        "meldung": "Ein Block aus einem Stück ist eine Absicht — teile ihn in Abschnitte, die jeweils ein Ergebnis haben."
+      },
+      {
+        "id": "voll",
+        "bereich": "block",
+        "art": "summe",
+        "feld": "dauer",
+        "hoechstens": 45,
+        "meldung": "Die Abschnitte brauchen zusammen mehr als 45 Minuten."
+      },
+      {
+        "id": "ergebnis",
+        "bereich": "block",
+        "art": "braucht",
+        "feld": "ergebnis",
+        "meldung": "Jeder Abschnitt braucht ein Ergebnis, das danach vorliegt.",
+        "stufe": "hinweis"
+      },
+      {
+        "id": "zwei",
+        "bereich": "entscheidungen",
+        "art": "anzahl",
+        "mindestens": 2,
+        "meldung": "Es fehlen Entscheidungen: Lege mindestens zwei fest — eine früh, eine am Ende."
+      },
+      {
+        "id": "messwert",
+        "bereich": "entscheidungen",
+        "art": "braucht",
+        "feld": "messwert",
+        "meldung": "Eine Entscheidung ohne Messwert ist eine Meinung mit Termin — trag ein, was du bis dahin zählst."
+      },
+      {
+        "id": "wer",
+        "bereich": "entscheidungen",
+        "art": "braucht",
+        "feld": "wer",
+        "meldung": "Zu jeder Entscheidung gehört, wer sie trifft."
+      },
+      {
+        "id": "wochen",
+        "bereich": "entscheidungen",
+        "art": "eindeutig",
+        "feld": "woche",
+        "meldung": "Zwei Entscheidungen liegen in derselben Woche.",
+        "stufe": "hinweis"
+      }
+    ],
+    "groessen": [
+      {
+        "key": "minuten",
+        "bereich": "block",
+        "art": "summe",
+        "feld": "dauer"
+      },
+      {
+        "key": "anzahl",
+        "bereich": "entscheidungen",
+        "art": "anzahl"
+      }
+    ],
+    "fest": {
+      "termin": 45,
+      "wochen": 12
+    },
+    "kennzahlen": [
+      {
+        "key": "block",
+        "label": "Im Block verplant",
+        "einheit": "Min.",
+        "formel": "minuten",
+        "nachkomma": 0,
+        "erklaerung": "Alle Abschnitte zusammen — der Termin hat 45 Minuten.",
+        "betont": true
+      },
+      {
+        "key": "rest",
+        "label": "Rest im Termin",
+        "einheit": "Min.",
+        "formel": "termin - minuten",
+        "nachkomma": 0,
+        "erklaerung": "Was von den 45 Minuten übrig ist. Unter null heißt: Es passt nicht."
+      },
+      {
+        "key": "gesamt",
+        "label": "Zeit in zwölf Wochen",
+        "einheit": "Std.",
+        "formel": "termin * wochen / 60",
+        "nachkomma": 0,
+        "erklaerung": "45 Minuten je Woche, zwölf Wochen lang. Dazu muss das Ziel passen."
+      },
+      {
+        "key": "entscheidungen",
+        "label": "Entscheidungen",
+        "einheit": "",
+        "formel": "anzahl",
+        "nachkomma": 0,
+        "erklaerung": "Zeitpunkte, an denen geurteilt wird."
+      }
+    ],
+    "zeitplan": {
+      "titel": "Dienstag, 08:00 bis 08:45",
+      "bereich": "block",
+      "start": "beginn",
+      "dauer": "dauer",
+      "name": "titel",
+      "von": "08:00",
+      "bis": "08:45"
+    },
+    "leiste": {
+      "titel": "Die 13 Wochen",
+      "bereich": "entscheidungen",
+      "feld": "woche",
+      "name": "frage",
+      "von": 1,
+      "bis": 13,
+      "einheit": "Woche"
+    },
+    "szenarien": [
+      {
+        "id": "zettel",
+        "titel": "Der Vorsatz",
+        "beschreibung": "Wie ein Plan oft beginnt: ein gutes Vorhaben, ein Block, keine Entscheidung.",
+        "zustand": {
+          "ziel": [
+            {
+              "ziel": "KI im Arbeitsalltag nutzen",
+              "nicht": "",
+              "wer": "",
+              "termin": ""
+            }
+          ],
+          "block": [
+            {
+              "titel": "KI ausprobieren",
+              "beginn": "08:00",
+              "dauer": 45,
+              "ergebnis": ""
+            }
+          ],
+          "entscheidungen": []
+        }
+      },
+      {
+        "id": "ueberladen",
+        "titel": "Zu viel im Block",
+        "beschreibung": "Vier Abschnitte, zusammen 75 Minuten — in einem Termin von 45.",
+        "zustand": {
+          "ziel": [
+            {
+              "ziel": "In zwölf Wochen weiß ich, ob sich der Ablauf für Terminanfragen lohnt — mit gemessenen Zahlen statt einem Gefühl.",
+              "nicht": "Weitere Abläufe, ein neues Werkzeug, eine Schulung für das ganze Team",
+              "wer": "ich selbst",
+              "termin": "dienstags, 08:00 bis 08:45"
+            }
+          ],
+          "block": [
+            {
+              "titel": "Fall auswählen",
+              "beginn": "08:00",
+              "dauer": 10,
+              "ergebnis": "ein Testfall mit erwarteter Antwort"
+            },
+            {
+              "titel": "Testen",
+              "beginn": "08:10",
+              "dauer": 30,
+              "ergebnis": "drei Durchläufe mit Ergebnis"
+            },
+            {
+              "titel": "Fehler notieren",
+              "beginn": "08:40",
+              "dauer": 20,
+              "ergebnis": "eine Liste der Abweichungen"
+            },
+            {
+              "titel": "Bericht für das Team schreiben",
+              "beginn": "09:00",
+              "dauer": 15,
+              "ergebnis": "eine Seite Zusammenfassung"
+            }
+          ],
+          "entscheidungen": [
+            {
+              "frage": "Ist der Ablauf wiederholbar?",
+              "woche": 4,
+              "messwert": "Anteil der Durchläufe ohne Nacharbeit",
+              "wer": "ich selbst"
+            },
+            {
+              "frage": "Bringt er tatsächlich Nutzen?",
+              "woche": 12,
+              "messwert": "Minuten je Fall vorher und nachher",
+              "wer": "ich selbst"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ohne-messwert",
+        "titel": "Ohne Messwert",
+        "beschreibung": "Der Block stimmt, die Entscheidungen stehen — aber woran sie fallen, steht nirgends.",
+        "zustand": {
+          "ziel": [
+            {
+              "ziel": "In zwölf Wochen weiß ich, ob sich der Ablauf für Terminanfragen lohnt — mit gemessenen Zahlen statt einem Gefühl.",
+              "nicht": "Weitere Abläufe, ein neues Werkzeug, eine Schulung für das ganze Team",
+              "wer": "ich selbst",
+              "termin": "dienstags, 08:00 bis 08:45"
+            }
+          ],
+          "block": [
+            {
+              "titel": "Fall auswählen",
+              "beginn": "08:00",
+              "dauer": 10,
+              "ergebnis": "ein Testfall mit erwarteter Antwort"
+            },
+            {
+              "titel": "Testen",
+              "beginn": "08:10",
+              "dauer": 20,
+              "ergebnis": "zwei Durchläufe mit Ergebnis"
+            },
+            {
+              "titel": "Fehler notieren",
+              "beginn": "08:30",
+              "dauer": 15,
+              "ergebnis": "eine Liste der Abweichungen"
+            }
+          ],
+          "entscheidungen": [
+            {
+              "frage": "Ist der Ablauf wiederholbar?",
+              "woche": 4,
+              "messwert": "",
+              "wer": "ich selbst"
+            },
+            {
+              "frage": "Bringt er tatsächlich Nutzen?",
+              "woche": 12,
+              "messwert": "",
+              "wer": "ich selbst"
+            }
+          ]
+        }
+      },
+      {
+        "id": "muster",
+        "titel": "Erster Termin steht",
+        "beschreibung": "Zehn, zwanzig, fünfzehn Minuten — und zwei Entscheidungen mit Messwert, in Woche 4 und Woche 12.",
+        "zustand": {
+          "ziel": [
+            {
+              "ziel": "In zwölf Wochen weiß ich, ob sich der Ablauf für Terminanfragen lohnt — mit gemessenen Zahlen statt einem Gefühl.",
+              "nicht": "Weitere Abläufe, ein neues Werkzeug, eine Schulung für das ganze Team",
+              "wer": "ich selbst",
+              "termin": "dienstags, 08:00 bis 08:45"
+            }
+          ],
+          "block": [
+            {
+              "titel": "Fall auswählen",
+              "beginn": "08:00",
+              "dauer": 10,
+              "ergebnis": "ein Testfall mit erwarteter Antwort"
+            },
+            {
+              "titel": "Testen",
+              "beginn": "08:10",
+              "dauer": 20,
+              "ergebnis": "zwei Durchläufe mit Ergebnis"
+            },
+            {
+              "titel": "Fehler notieren",
+              "beginn": "08:30",
+              "dauer": 15,
+              "ergebnis": "eine Liste der Abweichungen"
+            }
+          ],
+          "entscheidungen": [
+            {
+              "frage": "Ist der Ablauf wiederholbar?",
+              "woche": 4,
+              "messwert": "Anteil der Durchläufe ohne Nacharbeit",
+              "wer": "ich selbst"
+            },
+            {
+              "frage": "Bringt er tatsächlich Nutzen?",
+              "woche": 12,
+              "messwert": "Minuten je Fall vorher und nachher",
+              "wer": "ich selbst"
+            }
+          ]
+        }
+      }
+    ],
+    "grenzen": [
+      "Die Mappe prüft Minuten, Wochen und ob etwas eingetragen ist. Ob dein Ziel das richtige ist, beurteilt sie nicht.",
+      "45 Minuten je Woche sind in zwölf Wochen neun Stunden. Mehr Zeit entsteht nicht dadurch, dass mehr im Plan steht.",
+      "Ein Messwert im Plan ist noch keine Messung: Zählen musst du selbst, und zwar ab der ersten Woche.",
+      "Der Plan ersetzt keine Absprache — wer mitentscheiden soll, muss davon wissen."
+    ],
+    "export": {
+      "datei": "90-tage-plan.md",
+      "knopf": "90-Tage-Plan"
+    },
+    "schritte": [
+      {
+        "id": "block",
+        "titel": "Der erste Block",
+        "kurz": "45 Minuten, minutengenau",
+        "einfuehrung": "Ein Plan für 90 Tage beginnt nicht mit einer Vision, sondern mit dem ersten Termin. Im Fall sind es 45 Minuten in der Woche — dienstags von acht bis Viertel vor neun. Was in diese 45 Minuten nicht hineinpasst, findet in dieser Woche nicht statt.",
+        "auftrag": "Sieh dir „Der Vorsatz“ an: Was fehlt, damit daraus ein Termin wird, den man einhalten kann? Teile den Block in Abschnitte mit Beginn und Dauer. Lade zum Vergleich „Zu viel im Block“.",
+        "aufloesung": "Zehn Minuten Fall auswählen, zwanzig Minuten testen, fünfzehn Minuten Fehler notieren — das sind genau 45. „KI ausprobieren“ ist kein Abschnitt, sondern eine Absicht: Es sagt nicht, womit du anfängst und woran du merkst, dass du fertig bist. Und „Zu viel im Block“ zeigt die übliche Versuchung: vier Abschnitte, 75 Minuten. Der Zeitplan endet um Viertel vor neun; was danach kommt, ist rot.",
+        "tipp": "Jeder Abschnitt braucht ein Ergebnis, das man vorzeigen kann.",
+        "fokus": [
+          "block"
+        ]
+      },
+      {
+        "id": "entscheidungen",
+        "titel": "Zwei Entscheidungen",
+        "kurz": "Woche 4 und Woche 12",
+        "einfuehrung": "Ein Pilot ohne Entscheidungstermin läuft, bis er einschläft. Deshalb stehen im Plan zwei Zeitpunkte, an denen du nicht weitermachst, sondern urteilst — früh, ob der Ablauf überhaupt wiederholbar ist, und am Ende, ob er etwas bringt.",
+        "auftrag": "Lege zwei spätere Entscheidungen fest: Was wird entschieden, in welcher Woche, und wer entscheidet? Die Leiste rechts zeigt, wo sie in den 13 Wochen liegen.",
+        "aufloesung": "Nach vier Wochen prüfe die Wiederholbarkeit, nach zwölf den tatsächlichen Nutzen. Die Reihenfolge ist kein Zufall: Ein Ablauf, der nur manchmal gelingt, hat keinen messbaren Nutzen — also kommt die Wiederholbarkeit zuerst. Vier Termine reichen dafür; für den Nutzen brauchst du die ganze Strecke.",
+        "fokus": [
+          "entscheidungen"
+        ]
+      },
+      {
+        "id": "messwert",
+        "titel": "Woran gemessen?",
+        "kurz": "Ohne Zahl nur eine Meinung",
+        "einfuehrung": "„In Woche vier entscheide ich, ob es läuft“ klingt nach einem Plan. Aber woran? Wenn das nicht vorher feststeht, entscheidet am Ende die Stimmung des Tages.",
+        "auftrag": "Lade „Ohne Messwert“ und lies die Prüfung. Trag zu jeder Entscheidung ein, was du bis dahin wirklich zählst — etwas, das du in deinen 45 Minuten nebenbei festhalten kannst.",
+        "aufloesung": "Eine Entscheidung ohne Messwert ist eine Meinung mit Termin. Für die Wiederholbarkeit genügt eine Strichliste: Wie viele Durchläufe gelingen ohne Nacharbeit? Für den Nutzen brauchst du zwei Zahlen, die du ab der ersten Woche notierst — Minuten je Fall vorher und nachher. Beides lässt sich im Abschnitt „Fehler notieren“ mit erledigen; einen eigenen Termin braucht es dafür nicht.",
+        "fokus": [
+          "entscheidungen"
+        ]
+      },
+      {
+        "id": "plan",
+        "titel": "Der Plan",
+        "kurz": "Ziel, Termin, Verantwortung",
+        "einfuehrung": "Zum Schluss der Kopf des Plans: ein Ziel, das eine Entscheidung beschreibt statt einer Wunschliste; was ausdrücklich nicht dazugehört; der feste Termin; und wer ihn hält.",
+        "auftrag": "Trag dein Ziel für die 90 Tage ein — und was du in dieser Zeit bewusst lässt. Lade „Erster Termin steht“ zum Vergleich und nimm deinen Plan als Datei mit.",
+        "aufloesung": "45 Minuten in der Woche sind in zwölf Wochen neun Stunden. Das reicht nicht für „KI im Arbeitsalltag nutzen“ — aber es reicht, um für einen einzigen Ablauf zu wissen, ob er sich lohnt. Ein gutes Ziel für 90 Tage passt zu dieser Zeit: eine Frage, ein Termin, zwei Entscheidungen, jede mit Messwert. Was nicht dazugehört, steht ebenfalls da — sonst wächst der Plan mit jeder guten Idee.",
+        "fokus": [
+          "ziel"
+        ]
+      }
+    ]
+  }
+}

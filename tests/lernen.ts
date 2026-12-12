@@ -91,6 +91,7 @@ import {
   type Karte,
 } from "../src/lib/akademie/lernen/vorlagenwerk";
 import { alsBericht, alsZahl, begrenze, berechne, leseFormel, leseWerte, leseZahl, pruefeRechner, rechenweg, startwerte, stufeVon, werteAus } from "../src/lib/akademie/lernen/rechner";
+import { alsDauer as mappenDauer, alsDokument, alsText, alsUhrzeit, alsWert, bloecke, gefuellt, groessen, kennzahlenVon, leereZeile, leseZustand, minuten, obergrenze, pruefe as pruefeStand, pruefeMappe, spannen, stelle, trifft, type Bereich as Mappenbereich, type Groesse, type Regel as Mappenregel, type Zustand } from "../src/lib/akademie/lernen/mappe";
 import { alsGewicht, alsListe, alsNote, anteile, begruendung as matrixBegruendung, beitraege, erfuellung, leseGewichte, notenVon, pruefeMatrix, punkte, rangfolge, satz, sensitivitaet, sichtbar, spitze, startgewichte, type Kandidat, type Kriterium } from "../src/lib/akademie/lernen/matrix";
 
 let passed = 0;
@@ -2183,6 +2184,688 @@ test("Jede Matrix-Lektion: Start ist ein Szenario, Hervorhebungen gültig, jede 
     for (const c of m.kandidaten) for (const kr of m.kriterien) assert.ok(c.belege[kr.key] || c.annahmen.includes(kr.key), `${k}: „${c.titel}“ · ${kr.label} hat weder Beleg noch Kennzeichnung`);
     const namen = new Set([...m.kriterien.map((c) => c.key), ...m.kandidaten.map((c) => c.id)]);
     for (const s of m.schritte) for (const f of s.fokus) assert.ok(namen.has(f), `${k}: Schritt „${s.id}“ hebt „${f}“ hervor, das es nicht gibt`);
+  }
+});
+
+// ——— Arbeitsmappe ———
+
+const MB: Mappenbereich[] = [
+  {
+    id: "plan",
+    titel: "Plan",
+    art: "liste",
+    eintrag: "Block",
+    hoechstens: 5,
+    felder: [
+      { key: "was", label: "Was", art: "text", pflicht: true },
+      { key: "art", label: "Art", art: "wahl", optionen: ["Termin", "Aufgabe"] },
+      { key: "ab", label: "Beginn", art: "zeit" },
+      { key: "min", label: "Dauer", art: "zahl", einheit: "Min.", min: 5, max: 240 },
+      { key: "bis", label: "Frist", art: "zeit" },
+      { key: "wer", label: "Wer", art: "text" },
+      { key: "fertig", label: "Fertig", art: "haken" },
+    ],
+  },
+  { id: "kopf", titel: "Kopf", art: "karte", felder: [{ key: "ziel", label: "Ziel", art: "lang", pflicht: true }, { key: "tag", label: "Tag", art: "datum" }] },
+];
+const block = (was: string, art: string | null, ab: string | null, min: number | null, mehr: Record<string, unknown> = {}) => ({ was, art, ab, min, bis: null, wer: "", fertig: false, ...mehr });
+const mz = (zeilen: Record<string, unknown>[], ziel = "Ein Ziel"): Zustand => leseZustand(MB, { plan: zeilen, kopf: [{ ziel, tag: null }] });
+const PLAN: Mappenregel = { id: "plan", bereich: "plan", art: "zeitplan", start: "ab", dauer: "min", name: "was", von: "09:00", bis: "12:00", puffer: 10, pufferWenn: { feld: "art", ist: "Aufgabe" }, meldung: "Der Plan geht nicht auf." };
+
+test("Mappe: Uhrzeiten und Dauern — „09:30“ sind 570 Minuten, 110 Minuten sind „1 Std. 50 Min.“", () => {
+  assert.deepEqual(["09:30", "9:05", "00:00", "23:59", "24:00", "9", "09:60", "", null, 570].map((x) => minuten(x)), [570, 545, 0, 1439, null, null, null, null, null, null]);
+  assert.deepEqual([570, 0, 1439, 5000, -3].map(alsUhrzeit), ["09:30", "00:00", "23:59", "23:59", "00:00"]);
+  assert.deepEqual([5, 50, 60, 110, 180].map(mappenDauer), ["5 Min.", "50 Min.", "1 Std.", "1 Std. 50 Min.", "3 Std."]);
+});
+
+test("Mappe: Jeder Wert kommt in die Art seines Feldes — was nicht passt, wird leer, nie ein Fehler", () => {
+  const [was, art, ab, min, , , fertig] = MB[0].felder;
+  const [ziel, tag] = MB[1].felder;
+  assert.deepEqual(["Text", 5, null, "x".repeat(500)].map((x) => (alsWert(was, x) as string).length), [4, 0, 0, 160]);
+  assert.deepEqual(["Termin", "termin", "Sonst", 3, null].map((x) => alsWert(art, x)), ["Termin", null, null, null, null]);
+  assert.deepEqual(["9:05", "09:05", "25:00", "neun", null].map((x) => alsWert(ab, x)), ["09:05", "09:05", null, null, null]);
+  assert.deepEqual([50, "50", "12,5", "3", 900, "viel", "", null].map((x) => alsWert(min, x)), [50, 50, 12.5, 5, 240, null, null, null]);
+  assert.deepEqual([true, "true", 1, false, null].map((x) => alsWert(fertig, x)), [true, false, false, false, false]);
+  assert.deepEqual(["2026-12-24", "2028-02-29", "2026-02-30", "2026-02-29", "24.12.2026", "2026-13-01", null].map((x) => alsWert(tag, x)), ["2026-12-24", "2028-02-29", null, null, null, null, null]);
+  assert.equal((alsWert(ziel, "y".repeat(5000)) as string).length, 1200);
+  assert.deepEqual(leereZeile(MB[0]), { was: "", art: null, ab: null, min: null, bis: null, wer: "", fertig: false });
+  assert.deepEqual([null, "", "  ", "a", 0, false, true].map((x) => gefuellt(x)), [false, false, false, true, true, false, true]);
+});
+
+test("Mappe: Ein Stand wird gesiebt — Unbekanntes fällt weg, eine Karte hat genau einen Eintrag, Listen haben ihre Obergrenze", () => {
+  const z = leseZustand(MB, { plan: [{ was: "A", fremd: 1, min: "50" }, "kaputt", ...Array.from({ length: 9 }, () => ({ was: "x" }))], kopf: [{ ziel: "Z" }, { ziel: "zweite" }], fremd: [{}] });
+  assert.deepEqual(Object.keys(z), ["plan", "kopf"]);
+  assert.equal(z.plan.length, 5);
+  assert.deepEqual(z.plan[0], { was: "A", art: null, ab: null, min: 50, bis: null, wer: "", fertig: false });
+  assert.deepEqual(z.plan[1], leereZeile(MB[0]));
+  assert.deepEqual(z.kopf, [{ ziel: "Z", tag: null }]);
+  assert.deepEqual([obergrenze(MB[0]), obergrenze(MB[1])], [5, 1]);
+  // Fehlt ein Bereich, gilt der mitgegebene Stand; fehlt auch der, ist die Liste leer und die Karte leer ausgefüllt.
+  assert.deepEqual(leseZustand(MB, { kopf: [{ ziel: "neu" }] }, z).plan, z.plan);
+  assert.deepEqual(leseZustand(MB, null), { plan: [], kopf: [{ ziel: "", tag: null }] });
+});
+
+test("Mappe: Pflichtfelder, „braucht“, Anzahl, Summe und „eindeutig“ melden sich mit ihrem Satz und den betroffenen Einträgen", () => {
+  const z = mz([block("Angebot", "Aufgabe", "09:00", 50, { wer: "Ada" }), block("", "Aufgabe", null, 50), block("angebot", "Termin", "10:00", 200)], "");
+  const regeln: Mappenregel[] = [
+    { id: "wer", bereich: "plan", art: "braucht", feld: "wer", wenn: { feld: "art", ist: "Aufgabe" }, meldung: "Jede Aufgabe braucht jemanden." },
+    { id: "viele", bereich: "plan", art: "anzahl", wenn: { feld: "art", ist: "Termin" }, mindestens: 2, meldung: "Zwei Termine gehören dazu." },
+    { id: "zuviel", bereich: "plan", art: "anzahl", hoechstens: 2, meldung: "Höchstens zwei Einträge.", stufe: "hinweis" },
+    { id: "dauer", bereich: "plan", art: "summe", feld: "min", hoechstens: 180, meldung: "Mehr als drei Stunden." },
+    { id: "doppelt", bereich: "plan", art: "eindeutig", feld: "was", meldung: "Ein Name kommt zweimal vor." },
+  ];
+  const b = pruefeStand(MB, regeln, z);
+  assert.deepEqual(
+    b.map((x) => [x.regel, x.stufe, x.zeilen, x.text]),
+    [
+      ["pflicht:plan.was", "fehler", [1], "„Was“ fehlt bei Block 2."],
+      ["pflicht:kopf.ziel", "fehler", [0], "„Ziel“ fehlt."],
+      ["wer", "fehler", [1], "Jede Aufgabe braucht jemanden."],
+      ["viele", "fehler", [], "Zwei Termine gehören dazu."],
+      ["zuviel", "hinweis", [0, 1, 2], "Höchstens zwei Einträge."],
+      ["dauer", "fehler", [0, 1, 2], "Mehr als drei Stunden."],
+      ["doppelt", "fehler", [0, 2], "Ein Name kommt zweimal vor."],
+    ]
+  );
+  assert.deepEqual([trifft(undefined, z.plan[0]), trifft({ feld: "ab", gefuellt: false }, z.plan[1]), trifft({ feld: "art", nicht: "Termin" }, z.plan[2]), trifft({ feld: "art", ist: "Termin", gefuellt: true }, z.plan[2])], [true, true, false, true]);
+  // Ein Stand, der aufgeht, hat keine Befunde.
+  assert.deepEqual(pruefeStand(MB, regeln.slice(0, 1), mz([block("A", "Aufgabe", null, 50, { wer: "Ada" })])), []);
+});
+
+test("Mappe: Der Zeitplan meldet, was außerhalb liegt, was sich überschneidet und wo der Puffer fehlt — nur zwischen Arbeitsblöcken", () => {
+  const texte = (zeilen: Record<string, unknown>[]) => pruefeStand(MB, [PLAN], mz(zeilen)).map((x) => x.text);
+  // Zwei Aufgaben mit Luft um einen Termin herum: geht auf — zwischen Aufgabe und Termin braucht es keinen Puffer.
+  assert.deepEqual(texte([block("T", "Termin", "10:00", 60), block("A", "Aufgabe", "09:10", 50), block("B", "Aufgabe", "11:00", 50)]), []);
+  // Direkt hintereinander: kein Puffer. Mit fünf Minuten: zu wenig.
+  assert.deepEqual(texte([block("A", "Aufgabe", "09:00", 50), block("B", "Aufgabe", "09:50", 50)]), ["Zwischen „A“ (bis 09:50) und „B“ (ab 09:50) liegt kein Puffer — gebraucht werden 10."]);
+  assert.deepEqual(texte([block("A", "Aufgabe", "09:00", 50), block("B", "Aufgabe", "09:55", 50)]), ["Zwischen „A“ (bis 09:50) und „B“ (ab 09:55) liegen nur 5 Minuten — gebraucht werden 10."]);
+  // Überschneidung — und zwar jedes Paar: Ein langer Block überdeckt auch den übernächsten.
+  assert.deepEqual(texte([block("Lang", "Termin", "09:00", 120), block("A", "Termin", "09:30", 30), block("B", "Termin", "10:30", 30)]), ["„Lang“ (09:00–11:00) und „A“ (09:30–10:00) überschneiden sich.", "„Lang“ (09:00–11:00) und „B“ (10:30–11:00) überschneiden sich."]);
+  // Wer sich überschneidet, bekommt nicht zusätzlich den Puffer vorgehalten.
+  assert.deepEqual(texte([block("A", "Aufgabe", "09:00", 50), block("B", "Aufgabe", "09:30", 50)]), ["„A“ (09:00–09:50) und „B“ (09:30–10:20) überschneiden sich."]);
+  // Außerhalb des Fensters — vorn wie hinten.
+  assert.deepEqual(texte([block("Früh", "Termin", "08:30", 60), block("Spät", "Termin", "11:30", 60)]), ["„Früh“ (08:30–09:30) liegt außerhalb von 09:00–12:00.", "„Spät“ (11:30–12:30) liegt außerhalb von 09:00–12:00."]);
+  // Ohne Beginn oder Dauer ist ein Eintrag nicht eingeplant — und stört den Plan nicht.
+  assert.deepEqual(texte([block("A", "Aufgabe", null, 50), block("B", "Aufgabe", "09:00", null)]), []);
+  assert.deepEqual(bloecke(mz([block("B", "Aufgabe", "11:00", 50), block("", "Aufgabe", "09:00", 30), block("C", "Aufgabe", null, 50)]).plan, "ab", "min", "was"), [{ zeile: 1, name: "Eintrag 2", von: 540, bis: 570 }, { zeile: 0, name: "B", von: 660, bis: 710 }]);
+});
+
+test("Mappe: Zeitfenster und Frist gelten je Eintrag — frühestens ab, spätestens bis, fertig vor der Frist", () => {
+  const regeln: Mappenregel[] = [
+    { id: "zugang", bereich: "plan", art: "zeitfenster", start: "ab", dauer: "min", name: "was", wenn: { feld: "wer", ist: "System" }, fruehestens: "12:00", meldung: "Der Zugang steht erst ab zwölf bereit." },
+    { id: "patin", bereich: "plan", art: "zeitfenster", start: "ab", dauer: "min", name: "was", wenn: { feld: "wer", ist: "Patin" }, spaetestens: "11:00", meldung: "Die Patin ist nur bis elf da." },
+    { id: "frist", bereich: "plan", art: "frist", start: "ab", dauer: "min", name: "was", frist: "bis", meldung: "Frist verpasst." },
+  ];
+  const b = pruefeStand(MB, regeln, mz([block("Üben", "Aufgabe", "11:30", 60, { wer: "System" }), block("Beispielfall", "Aufgabe", "10:30", 45, { wer: "Patin" }), block("Rundgang", "Aufgabe", "09:00", 30, { wer: "Patin" }), block("Angebot", "Aufgabe", "11:20", 50, { bis: "12:00" }), block("Bericht", "Aufgabe", "09:00", 50, { bis: "12:00" })]));
+  assert.deepEqual(b.map((x) => [x.regel, x.zeilen, x.text]), [
+    ["zugang", [0], "„Üben“ (11:30–12:30): Der Zugang steht erst ab zwölf bereit."],
+    ["patin", [1], "„Beispielfall“ (10:30–11:15): Die Patin ist nur bis elf da."],
+    ["frist", [3], "„Angebot“ endet um 12:10 — die Frist ist 12:00."],
+  ]);
+});
+
+test("Mappe: Wo ein Wert auf seiner Skala steht — eine Auswahl nach ihrer Reihenfolge, Zahl, Uhrzeit und Datum als sie selbst", () => {
+  const monate = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli"];
+  assert.equal(stelle({ key: "m", label: "Monat", art: "wahl", optionen: monate }, "Juli"), 6);
+  assert.equal(stelle({ key: "m", label: "Monat", art: "wahl", optionen: monate }, "Oktober"), null);
+  assert.equal(stelle({ key: "m", label: "Monat", art: "wahl", optionen: monate }, null), null);
+  assert.equal(stelle({ key: "z", label: "Woche", art: "zahl" }, 12), 12);
+  assert.equal(stelle({ key: "t", label: "Beginn", art: "zeit" }, "09:30"), 570);
+  assert.equal(stelle({ key: "d", label: "Tag", art: "datum" }, "2027-06-02")! - stelle({ key: "d", label: "Tag", art: "datum" }, "2027-05-31")!, 2);
+  assert.equal(stelle({ key: "x", label: "Text", art: "text" }, "Juli"), null);
+  assert.equal(stelle(undefined, "Juli"), null);
+});
+
+test("Mappe: Gültigkeit — ein Eintrag gilt am Stichwert, wenn der zwischen „ab“ und „bis“ liegt; ein leeres Ende ist offen", () => {
+  const monate = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August"];
+  const bereiche: Mappenbereich[] = [
+    { id: "frage", titel: "Frage", art: "karte", felder: [{ key: "monat", label: "Monat", art: "wahl", optionen: monate }] },
+    {
+      id: "quellen",
+      titel: "Quellen",
+      art: "liste",
+      eintrag: "Quelle",
+      felder: [
+        { key: "titel", label: "Quelle", art: "text" },
+        { key: "von", label: "ab", art: "wahl", optionen: monate },
+        { key: "bis", label: "bis", art: "wahl", optionen: monate },
+        { key: "nutzen", label: "stützt", art: "haken" },
+        { key: "status", label: "Status", art: "wahl", optionen: ["frei", "gesperrt"] },
+      ],
+    },
+  ];
+  const quellen = [
+    { titel: "Alt", von: null, bis: "Mai", nutzen: true, status: "frei" },
+    { titel: "Neu", von: "Juni", bis: null, nutzen: false, status: "gesperrt" },
+    { titel: "", von: null, bis: null, nutzen: true, status: null },
+    { titel: "Sommer", von: "Juni", bis: "Juli", nutzen: true, status: "gesperrt" },
+  ];
+  const b = bereiche[1];
+  // Am Stichwert Juli (Stelle 6): Alt ist abgelaufen, Neu und Sommer gelten, der Eintrag ohne Daten bleibt offen.
+  assert.deepEqual(spannen(b, quellen, "von", "bis", "titel", 6).map((x) => [x.name, x.von, x.bis, x.gilt]), [["Alt", null, 4, false], ["Neu", 5, null, true], ["Quelle 3", null, null, null], ["Sommer", 5, 6, true]]);
+  // Die Grenzen zählen mit: Im Mai gilt Alt noch, im Juni Neu schon.
+  assert.deepEqual(spannen(b, quellen, "von", "bis", "titel", 4).map((x) => x.gilt), [true, false, null, false]);
+  assert.deepEqual(spannen(b, quellen, "von", "bis", "titel", 5).map((x) => x.gilt), [false, true, null, true]);
+  // Ohne Stichwert weiß niemand, was gilt.
+  assert.deepEqual(spannen(b, quellen, "von", "bis", "titel", null).map((x) => x.gilt), [null, null, null, null]);
+
+  const regel: Mappenregel = { id: "abgelaufen", bereich: "quellen", art: "gilt", von: "von", bis: "bis", name: "titel", stich: { bereich: "frage", feld: "monat" }, wenn: { feld: "nutzen", ist: true }, meldung: "Darauf kann sich die Antwort nicht stützen." };
+  const lage = (monat: string | null, regeln: Mappenregel[] = [regel]) => pruefeStand(bereiche, regeln, { frage: [{ monat }], quellen });
+  // Juli: Nur die gestützte, abgelaufene Quelle wird gemeldet — mit ihrem Namen und ihrem Ende.
+  assert.deepEqual(lage("Juli"), [{ regel: "abgelaufen", stufe: "fehler", bereich: "quellen", text: "„Alt“ gilt nur bis Mai. Darauf kann sich die Antwort nicht stützen.", zeilen: [0] }]);
+  // Mai: Alt gilt; gemeldet wird, was noch nicht gilt und trotzdem stützt.
+  assert.deepEqual(lage("Mai").map((x) => x.text), ["„Sommer“ gilt erst ab Juni. Darauf kann sich die Antwort nicht stützen."]);
+  // August: Sommer ist vorbei, Alt erst recht.
+  assert.deepEqual(lage("August").map((x) => x.zeilen), [[0], [3]]);
+  // Ohne gefragten Monat schweigt die Regel — dafür gibt es „braucht“.
+  assert.deepEqual(lage(null), []);
+  // Ohne Namen beginnt der Satz mit „Gilt …“.
+  assert.equal(lage("Juli", [{ ...regel, name: undefined }])[0].text, "Gilt nur bis Mai. Darauf kann sich die Antwort nicht stützen.");
+
+  // „braucht … oder“: Ein Anfang oder ein Ende reicht; fehlt beides, wird gemeldet.
+  const braucht: Mappenregel = { id: "datum", bereich: "quellen", art: "braucht", feld: "von", oder: "bis", meldung: "Ohne Gültigkeit." };
+  assert.deepEqual(lage("Juli", [braucht]).map((x) => x.zeilen), [[2]]);
+  assert.deepEqual(lage("Juli", [{ ...braucht, oder: undefined }]).map((x) => x.zeilen), [[0, 2]]);
+
+  // „und“: zwei Bedingungen an zwei Felder — gestützt und gesperrt ist nur „Sommer“.
+  const beides = { feld: "nutzen", ist: true, und: { feld: "status", ist: "gesperrt" } };
+  assert.deepEqual(quellen.map((z) => trifft(beides, z)), [false, false, false, true]);
+  assert.deepEqual(lage("Juli", [{ id: "gesperrt", bereich: "quellen", art: "anzahl", wenn: beides, hoechstens: 0, meldung: "Gesperrte Quelle." }]).map((x) => x.zeilen), [[3]]);
+
+  // Die Vorlage wird abgelehnt, wenn Stichwert und Spanne nicht dieselbe Skala haben oder der Stichwert in keiner Karte steht.
+  const fehler = (r: Mappenregel) => pruefeMappe(bereiche, [r], []);
+  assert.deepEqual(fehler(regel), []);
+  assert.match(fehler({ ...regel, von: "titel" }).join(" "), /„titel“ ist text/);
+  assert.match(fehler({ ...regel, bis: "status" }).join(" "), /dieselben Möglichkeiten/);
+  assert.match(fehler({ ...regel, stich: { bereich: "quellen", feld: "von" } }).join(" "), /steht in einer Karte/);
+  assert.match(fehler({ ...regel, stich: { bereich: "frage", feld: "tag" } }).join(" "), /„tag“ gibt es im Bereich „frage“ nicht/);
+  assert.match(fehler({ ...braucht, oder: "ende" }).join(" "), /„ende“ gibt es im Bereich „quellen“ nicht/);
+  assert.match(fehler({ id: "x", bereich: "quellen", art: "anzahl", wenn: { feld: "nutzen", ist: true, und: { feld: "freigabe", ist: true } }, hoechstens: 0, meldung: "…" }).join(" "), /„freigabe“ gibt es im Bereich „quellen“ nicht/);
+});
+
+test("Mappe: Größen zählen und summieren — auch nur das Eingeplante; Kennzahlen rechnen damit wie der Rechner", () => {
+  const z = mz([block("T", "Termin", "10:00", 60), block("A", "Aufgabe", "09:00", 50), block("B", "Aufgabe", null, 50), block("C", "Aufgabe", "11:00", null)]);
+  const g: Groesse[] = [
+    { key: "termine", bereich: "plan", art: "summe", feld: "min", wenn: { feld: "art", ist: "Termin" } },
+    { key: "drin", bereich: "plan", art: "summe", feld: "min", wenn: { feld: "art", ist: "Aufgabe" }, geplant: { start: "ab", dauer: "min", ist: true } },
+    { key: "draussen", bereich: "plan", art: "anzahl", wenn: { feld: "art", ist: "Aufgabe" }, geplant: { start: "ab", dauer: "min", ist: false } },
+    { key: "alle", bereich: "plan", art: "anzahl" },
+  ];
+  assert.deepEqual(groessen(g, z), { termine: 60, drin: 50, draussen: 2, alle: 4 });
+  const k = kennzahlenVon(g, { fenster: 180 }, [
+    { key: "frei", label: "Frei", einheit: "Min.", formel: "fenster - termine", nachkomma: 0, erklaerung: "x" },
+    { key: "luft", label: "Luft", einheit: "Min.", formel: "frei - drin", nachkomma: 0, erklaerung: "x" },
+    { key: "schnitt", label: "Schnitt", einheit: "Min.", formel: "wenn(alle - draussen - 2 > 0, drin / (alle - draussen - 2), leer)", nachkomma: 0, erklaerung: "x" },
+  ], z);
+  assert.deepEqual(k.ergebnisse, { frei: 120, luft: 70, schnitt: null });
+  assert.equal(k.werte.fenster, 180);
+});
+
+test("Mappe: Das Dokument nennt jeden Bereich, die Kennzahlen, was offen ist, und die Hinweise", () => {
+  const z = mz([block("Angebot | fertig", "Aufgabe", "09:00", 50, { fertig: true }), block("Rückfragen", "Aufgabe", "09:50", 50)], "Zeile eins\nZeile zwei");
+  z.kopf[0].tag = "2026-12-24";
+  const befunde = pruefeStand(MB, [PLAN, { id: "h", bereich: "plan", art: "anzahl", mindestens: 3, meldung: "Drei wären besser.", stufe: "hinweis" }], z);
+  const md = alsDokument({ titel: "Tagesplan | Entwurf", bereiche: MB, zustand: z, befunde, kennzahlen: [{ label: "Freie Zeit", text: "120 Min." }], hinweise: ["Kein Kalender."], datum: "2026-12-12" });
+  assert.match(md, /^# Tagesplan \/ Entwurf\n\nStand: 2026-12-12\n/);
+  assert.match(md, /## Plan\n\n\| Nr\. \| Was \| Art \| Beginn \| Dauer \| Frist \| Wer \| Fertig \|\n\| --- \|/);
+  assert.match(md, /\| 1 \| Angebot \/ fertig \| Aufgabe \| 09:00 \| 50 Min\. \| — \| — \| ja \|/);
+  assert.match(md, /## Kopf\n\n- \*\*Ziel:\*\* Zeile eins Zeile zwei\n- \*\*Tag:\*\* 24\.12\.2026/);
+  assert.match(md, /## Kennzahlen\n\n- \*\*Freie Zeit:\*\* 120 Min\./);
+  assert.match(md, /## Prüfung\n\nEin Punkt geht noch nicht auf:\n\n- Zwischen „Angebot \| fertig“ \(bis 09:50\) und „Rückfragen“ \(ab 09:50\) liegt kein Puffer — gebraucht werden 10\.\n\nZu beachten:\n\n- Drei wären besser\./);
+  assert.match(md, /## Hinweise\n\n- Kein Kalender\.\n$/);
+  const gut = alsDokument({ titel: "T", bereiche: MB, zustand: mz([]), befunde: [], hinweise: [], datum: "2026-12-12" });
+  assert.match(gut, /## Plan\n\nKeine Einträge\./);
+  assert.match(gut, /Nach den Regeln dieser Lektion geht der Stand auf\./);
+  assert.ok(!gut.includes("## Hinweise") && !gut.includes("## Kennzahlen"));
+  assert.deepEqual([alsText(MB[0].felder[3], 1500), alsText(MB[0].felder[3], null), alsText(MB[0].felder[6], false)], ["1.500 Min.", "—", "nein"]);
+});
+
+test("Mappe: Eine Vorlage, die Felder nennt, die es nicht gibt oder die von der falschen Art sind, wird abgelehnt", () => {
+  assert.deepEqual(pruefeMappe(MB, [PLAN], [{ key: "n", bereich: "plan", art: "anzahl" }]), []);
+  const f = pruefeMappe(
+    [...MB, MB[0], { id: "x", titel: "X", art: "liste", felder: [{ key: "a", label: "A", art: "wahl", optionen: ["nur eine"] }, { key: "a", label: "A2", art: "text" }] }],
+    [
+      PLAN,
+      PLAN,
+      { ...PLAN, id: "p2", start: "was" },
+      { ...PLAN, id: "p3", von: "12:00", bis: "09:00" },
+      { id: "r1", bereich: "fehlt", art: "eindeutig", feld: "was", meldung: "m" },
+      { id: "r2", bereich: "plan", art: "summe", feld: "was", hoechstens: 3, meldung: "m" },
+      { id: "r3", bereich: "plan", art: "anzahl", meldung: "m" },
+      { id: "r4", bereich: "plan", art: "zeitfenster", start: "ab", dauer: "min", name: "was", wenn: { feld: "nix" }, meldung: "m" },
+      { id: "r5", bereich: "plan", art: "frist", start: "ab", dauer: "min", name: "was", frist: "wer", meldung: "m" },
+    ],
+    [{ key: "g", bereich: "plan", art: "summe" }, { key: "g", bereich: "plan", art: "summe", feld: "wer" }, { key: "h", bereich: "weg", art: "anzahl" }]
+  ).join(" | ");
+  for (const s of ["Den Bereich „plan“ gibt es zweimal", "Das Feld „a“ gibt es zweimal", "mindestens zwei Möglichkeiten", "Regel „plan“ gibt es zweimal", "Regel „p2“: „was“ ist text, gebraucht wird zeit", "Regel „p3“: Das Fenster endet vor seinem Anfang", "Regel „r1“: Den Bereich „fehlt“ gibt es nicht", "Regel „r2“: „was“ ist text, gebraucht wird zahl", "Regel „r3“: Es fehlt „mindestens“ oder „hoechstens“", "Regel „r4“: Das Feld „nix“ gibt es im Bereich „plan“ nicht", "Regel „r4“: Es fehlt „fruehestens“ oder „spaetestens“", "Regel „r5“: „wer“ ist text, gebraucht wird zeit", "Größe „g“: Eine Summe braucht ein Feld", "Größe „g“ gibt es zweimal", "Größe „h“: Den Bereich „weg“ gibt es nicht"]) {
+    assert.ok(f.includes(s), `nicht gemeldet: ${s}\n${f}`);
+  }
+});
+
+const mappe0402 = () => lektion("04.02", "workspace").content;
+function lage0402(id: string) {
+  const m = mappe0402();
+  const sz = m.szenarien.find((s) => s.id === id);
+  assert.ok(sz, `Szenario „${id}“ fehlt`);
+  const bereiche = m.bereiche as Mappenbereich[];
+  const zustand = leseZustand(bereiche, sz.zustand);
+  const befunde = pruefeStand(bereiche, m.regeln as Mappenregel[], zustand);
+  return { m, zustand, befunde, fehler: befunde.filter((b) => b.stufe === "fehler").map((b) => b.text), zahlen: kennzahlenVon(m.groessen as Groesse[], m.fest, m.kennzahlen, zustand).ergebnisse };
+}
+
+test("Lektion 04.02: Drei Stunden Anwesenheit sind zwei Stunden freie Zeit — und drei Aufgaben brauchen 150 Minuten", () => {
+  const { m, zustand, fehler, zahlen } = lage0402("fallkarte");
+  // Der Anfang ist die Fallkarte: ein Termin von zehn bis elf, drei Aufgaben zu je 50 Minuten, nichts eingeplant.
+  assert.deepEqual(leseZustand(m.bereiche as Mappenbereich[], m.anfang), zustand);
+  assert.deepEqual(zustand.bloecke.map((z) => [z.art, z.beginn, z.dauer]), [["Termin", "10:00", 60], ["Aufgabe", null, 50], ["Aufgabe", null, 50], ["Aufgabe", null, 50]]);
+  assert.equal(m.fest.fenster, minuten("12:00")! - minuten("09:00")!);
+  assert.deepEqual(zahlen, { frei: 120, bedarf: 150, luft: 120, offen: 150 });
+  assert.deepEqual(fehler, ["Was nicht eingeplant ist, braucht einen anderen Zeitraum — trag ein, wann es stattdessen drankommt."]);
+  const a = m.schritte[0].aufloesung;
+  for (const s of ["Drei Stunden Anwesenheit sind hier nur zwei Stunden freie Zeit", "180 Minuten minus 60 Minuten Termin sind 120", "150 Minuten"]) assert.ok(a.includes(s), `Schritt 1 nennt „${s}“ nicht`);
+});
+
+test("Lektion 04.02: Um neun und elf passt je ein Block — alles hintereinander läuft in den Termin und hat keinen Puffer", () => {
+  const gut = lage0402("realistisch");
+  assert.deepEqual(gut.fehler, []);
+  assert.deepEqual(gut.zustand.bloecke.map((z) => z.beginn), ["10:00", "09:00", "11:00", null]);
+  assert.ok(gefuellt(gut.zustand.bloecke[3].ausweich), "Die dritte Aufgabe hat einen anderen Zeitraum");
+  assert.deepEqual(gut.zahlen, { frei: 120, bedarf: 150, luft: 20, offen: 50 });
+  // Der Puffer von zehn Minuten liegt nach jedem der beiden Blöcke im Fenster: 09:50–10:00 und 11:50–12:00.
+  assert.equal(minuten("09:00")! + 50 + 10, minuten("10:00"));
+  assert.equal(minuten("11:00")! + 50 + 10, minuten("12:00"));
+  assert.deepEqual(lage0402("gepresst").fehler, [
+    "„Rückfragen beantworten“ (09:50–10:40) und „Abstimmung mit dem Team“ (10:00–11:00) überschneiden sich.",
+    "Zwischen „Angebot fertigstellen“ (bis 09:50) und „Rückfragen beantworten“ (ab 09:50) liegt kein Puffer — gebraucht werden 10.",
+  ]);
+  const a = mappe0402().schritte[1].aufloesung;
+  for (const s of ["Um neun und elf passt jeweils ein Block", "09:00 bis 09:50", "11:00 bis 11:50", "zwei Meldungen", "09:50 bis 10:40"]) assert.ok(a.includes(s), `Schritt 2 nennt „${s}“ nicht`);
+  assert.ok(mappe0402().schritte[1].auftrag.includes("Plane die Aufgaben mit zehn Minuten Puffer zwischen Arbeitsblöcken."));
+});
+
+test("Lektion 04.02: Die dritte Aufgabe braucht einen anderen Zeitraum — angehängt liefe sie bis 12:40", () => {
+  assert.deepEqual(lage0402("angehaengt").fehler, [
+    "„Unterlagen sichten“ (11:50–12:40) liegt außerhalb von 09:00–12:00.",
+    "Zwischen „Rückfragen beantworten“ (bis 11:50) und „Unterlagen sichten“ (ab 11:50) liegt kein Puffer — gebraucht werden 10.",
+  ]);
+  // Welche wartet, entscheiden Priorität und Frist: Die mit der Frist um zwölf steht vorn, die mit der niedrigsten Priorität wartet.
+  const z = lage0402("realistisch").zustand.bloecke;
+  assert.deepEqual(z.slice(1).map((x) => [x.prioritaet, x.frist, x.beginn]), [["hoch", "12:00", "09:00"], ["mittel", null, "11:00"], ["niedrig", null, null]]);
+  // Stünde das Angebot erst um 11:20, wäre die Frist verpasst.
+  const m = mappe0402();
+  const spaet = structuredClone(z);
+  spaet[1].beginn = "11:20";
+  spaet[2].beginn = "09:00";
+  const b = pruefeStand(m.bereiche as Mappenbereich[], m.regeln as Mappenregel[], { bloecke: spaet }).map((x) => x.text);
+  assert.ok(b.includes("„Angebot fertigstellen“ endet um 12:10 — die Frist ist 12:00."), b.join(" | "));
+  const a = m.schritte[2].aufloesung;
+  for (const s of ["Die dritte Aufgabe braucht einen anderen Zeitraum", "bis 12:40", "Frist um zwölf"]) assert.ok(a.includes(s), `Schritt 3 nennt „${s}“ nicht`);
+});
+
+test("Lektion 04.02: Gegenprobe — derselbe Termin um halb zehn lässt 120 Minuten frei, aber nur einen Block zu", () => {
+  const { m, zustand, fehler, zahlen } = lage0402("halb-zehn");
+  assert.deepEqual(fehler, []);
+  assert.equal(zahlen.frei, 120);
+  assert.deepEqual(zustand.bloecke.map((z) => z.beginn), ["09:30", "10:30", null, null]);
+  // Vor dem Termin liegen 30 Minuten, danach 90 — in keine der beiden Lücken passen zwei Blöcke zu 50 Minuten mit Puffer.
+  assert.deepEqual([minuten("09:30")! - minuten("09:00")!, minuten("12:00")! - minuten("10:30")!], [30, 90]);
+  assert.ok(50 > 30 && 50 + 10 + 50 > 90);
+  // Ein zweiter Block nach dem Puffer liefe von 11:30 bis 12:20 — die Prüfung meldet es.
+  const zweiter = structuredClone(zustand.bloecke);
+  zweiter[2].beginn = "11:30";
+  const b = pruefeStand(m.bereiche as Mappenbereich[], m.regeln as Mappenregel[], { bloecke: zweiter }).map((x) => x.text);
+  assert.ok(b.includes("„Rückfragen beantworten“ (11:30–12:20) liegt außerhalb von 09:00–12:00."), b.join(" | "));
+  // Und vor dem Termin passt keiner.
+  const frueh = structuredClone(zustand.bloecke);
+  frueh[2].beginn = "09:00";
+  assert.ok(pruefeStand(m.bereiche as Mappenbereich[], m.regeln as Mappenregel[], { bloecke: frueh }).some((x) => x.text.includes("überschneiden sich")));
+  const a = m.schritte[3].aufloesung;
+  for (const s of ["120 freie Minuten", "30 vor dem Termin und 90 danach", "11:30 bis 12:20"]) assert.ok(a.includes(s), `Schritt 4 nennt „${s}“ nicht`);
+});
+
+test("Lektion 09.04: Der Plan vom Zettel scheitert an zwei Voraussetzungen — geordnet geht er auf, auch wenn der Zugang erst morgen kommt", () => {
+  const m = lektion("09.04", "workspace").content;
+  const bereiche = m.bereiche as Mappenbereich[];
+  const lage = (id: string) => {
+    const zustand = leseZustand(bereiche, m.szenarien.find((s) => s.id === id)!.zustand);
+    const befunde = pruefeStand(bereiche, m.regeln as Mappenregel[], zustand);
+    return { zustand, regeln: befunde.filter((b) => b.stufe === "fehler").map((b) => b.regel), texte: befunde.map((b) => b.text), zahlen: kennzahlenVon(m.groessen as Groesse[], m.fest, m.kennzahlen, zustand).ergebnisse };
+  };
+  // Die Fallkarte: um neun im System arbeiten, Zugang erst mittags. Dazu aus dem Praxisfall: Patin bis elf, Zugang ab zwölf.
+  const zugang = m.regeln.find((r) => r.id === "zugang");
+  const patin = m.regeln.find((r) => r.id === "patin");
+  assert.ok(zugang?.art === "zeitfenster" && zugang.fruehestens === "12:00");
+  assert.ok(patin?.art === "zeitfenster" && patin.spaetestens === "11:00");
+  const zettel = lage("fallkarte");
+  assert.deepEqual(zettel.regeln, ["pflicht:uebergabe.wo", "zugang", "patin", "person", "ersatz"]);
+  assert.ok(zettel.texte.includes("„Erster Testfall im System“ (09:30–11:00): Der eigene Zugang steht erst ab zwölf Uhr bereit."));
+  assert.ok(zettel.texte.includes("„Beispielfall gemeinsam besprechen“ (11:00–12:00): Die Patin ist nur bis elf Uhr verfügbar."));
+  // Die Abkürzung über einen fremden Zugang ist immer ein Befund.
+  assert.ok(lage("fremd").regeln.includes("fremd"));
+  // Geordnet: der Beispielfall mit der Patin endet vor elf, alles am Zugang beginnt ab zwölf und hat einen Ersatzweg.
+  const gut = lage("geordnet");
+  assert.deepEqual(gut.regeln, []);
+  for (const z of gut.zustand.tag) {
+    const ende = minuten(z.beginn)! + (z.dauer as number);
+    if (z.voraussetzung === "Patin") assert.ok(ende <= minuten("11:00")!, `${z.titel} endet nach elf`);
+    if (z.voraussetzung === "eigener Zugang") assert.ok(minuten(z.beginn)! >= minuten("12:00")! && gefuellt(z.ersatz), `${z.titel}: zu früh oder ohne Ersatzweg`);
+    assert.ok(gefuellt(z.person), `${z.titel}: ohne Ansprechperson`);
+  }
+  assert.deepEqual(gut.zahlen, { zeit: 300, zugang: 120 });
+  // Die Gegenprobe: Zugang erst am Folgetag — nichts hängt mehr am Zugang, der Tag geht auf, und es steht da, wie es weitergeht.
+  const morgen = lage("folgetag");
+  assert.deepEqual(morgen.regeln, []);
+  assert.deepEqual(morgen.zahlen, { zeit: 270, zugang: 0 });
+  assert.match(String(morgen.zustand.uebergabe[0].offen), /morgen/);
+  assert.ok(morgen.zustand.tag.every((z) => z.voraussetzung !== "eigener Zugang" && z.voraussetzung !== "fremder Zugang"));
+  // Die Musterlösung der Mappe steht im Wortlaut in den Auflösungen.
+  const alle = m.schritte.map((s) => s.aufloesung).join(" ");
+  for (const s of ["Vormittags bespricht sie mit einer Ansprechperson einen Beispielfall.", "Nach der Einrichtung folgt die angeleitete Übung im eigenen Konto.", "Fremde Zugangsdaten sind keine Lösung", "bei Verzögerung bleiben Papierfälle verfügbar", "null statt 120 Minuten", "Vier Meldungen zum Tagesplan"]) assert.ok(alle.includes(s), `Die Auflösungen nennen „${s}“ nicht`);
+  assert.ok(m.schritte[1].auftrag.includes("Ordne die Aufgaben nach Voraussetzungen und plane eine Alternative."));
+  // Keine echten Personen: Alle Namen in den Ständen sind Vornamen aus der Rollenliste.
+  const namen = new Set(gut.zustand.rollen.map((r) => r.person));
+  for (const s of m.szenarien) for (const z of leseZustand(bereiche, s.zustand).tag) if (gefuellt(z.person)) assert.ok(namen.has(z.person), `${s.id}: „${z.person}“ steht nicht in den Rollen`);
+});
+
+test("Lektion 15.04: Zehn, zwanzig, fünfzehn Minuten sind genau 45 — und zwei Entscheidungen stehen in Woche 4 und Woche 12, jede mit Messwert", () => {
+  const m = lektion("15.04", "workspace").content;
+  const bereiche = m.bereiche as Mappenbereich[];
+  const lage = (id: string) => {
+    const zustand = leseZustand(bereiche, m.szenarien.find((s) => s.id === id)!.zustand);
+    const befunde = pruefeStand(bereiche, m.regeln as Mappenregel[], zustand);
+    return { zustand, fehler: befunde.filter((b) => b.stufe === "fehler").map((b) => b.regel), hinweise: befunde.filter((b) => b.stufe === "hinweis").map((b) => b.regel), zahlen: kennzahlenVon(m.groessen as Groesse[], m.fest, m.kennzahlen, zustand).ergebnisse };
+  };
+  // Die Fallkarte: 45 Minuten in der Woche. Der Termin im Zeitplan ist genau so lang.
+  assert.equal(m.fest.termin, 45);
+  assert.equal(minuten(m.zeitplan!.bis)! - minuten(m.zeitplan!.von)!, 45);
+  // Die Musterlösung: 10 + 20 + 15 = 45, lückenlos von 08:00 bis 08:45.
+  const muster = lage("muster");
+  assert.deepEqual(muster.fehler, []);
+  assert.deepEqual(muster.hinweise, []);
+  assert.deepEqual(muster.zustand.block.map((z) => [z.titel, z.beginn, z.dauer]), [["Fall auswählen", "08:00", 10], ["Testen", "08:10", 20], ["Fehler notieren", "08:30", 15]]);
+  assert.equal(10 + 20 + 15, 45);
+  assert.deepEqual(muster.zustand.entscheidungen.map((z) => z.woche), [4, 12]);
+  assert.ok(muster.zustand.entscheidungen.every((z) => gefuellt(z.messwert) && gefuellt(z.wer)));
+  // 45 Minuten × 12 Wochen = 9 Stunden.
+  assert.deepEqual(muster.zahlen, { block: 45, rest: 0, gesamt: 9, entscheidungen: 2 });
+  assert.equal((45 * 12) / 60, 9);
+  // Der Vorsatz: ein Block aus einem Stück, keine Entscheidung. Zu viel im Block: 75 Minuten, 30 zu viel.
+  const vorsatz = lage("zettel");
+  assert.ok(vorsatz.fehler.includes("abschnitte") && vorsatz.fehler.includes("zwei"));
+  const zuviel = lage("ueberladen");
+  assert.deepEqual(zuviel.fehler, ["plan", "plan", "voll"]);
+  assert.deepEqual([zuviel.zahlen.block, zuviel.zahlen.rest], [75, -30]);
+  // Ohne Messwert ist genau das der Befund — sonst nichts.
+  assert.deepEqual(lage("ohne-messwert").fehler, ["messwert"]);
+  // Die Leiste zeigt die Entscheidungen über 13 Wochen.
+  assert.deepEqual([m.leiste?.bereich, m.leiste?.feld, m.leiste?.von, m.leiste?.bis], ["entscheidungen", "woche", 1, 13]);
+  const alle = m.schritte.map((s) => s.aufloesung).join(" ");
+  for (const s of ["Zehn Minuten Fall auswählen, zwanzig Minuten testen, fünfzehn Minuten Fehler notieren", "Nach vier Wochen prüfe die Wiederholbarkeit, nach zwölf den tatsächlichen Nutzen.", "75 Minuten", "neun Stunden"]) assert.ok(alle.includes(s), `Die Auflösungen nennen „${s}“ nicht`);
+  assert.ok(m.schritte.map((s) => s.auftrag).join(" ").includes("Lege zwei spätere Entscheidungen fest"));
+  // Das Schema lehnt eine Leiste ab, die nach einem Textfeld reihen soll.
+  const roh = structuredClone(datei("15.04")) as { content: { leiste: { feld: string } } };
+  roh.content.leiste.feld = "frage";
+  assert.equal(leseLektion(roh).ok, false);
+});
+
+test("Lektion 04.07: Fünf Notizen, zwei Fristen, drei Ideen — ohne Freitagsrückblick bleiben genau die drei Ideen ohne Entscheidung", () => {
+  const m = lektion("04.07", "workspace").content;
+  const bereiche = m.bereiche as Mappenbereich[];
+  const lage = (id: string) => {
+    const zustand = leseZustand(bereiche, m.szenarien.find((s) => s.id === id)!.zustand);
+    return { zustand, fehler: pruefeStand(bereiche, m.regeln as Mappenregel[], zustand).filter((b) => b.stufe === "fehler"), zahlen: kennzahlenVon(m.groessen as Groesse[], m.fest, m.kennzahlen, zustand).ergebnisse };
+  };
+  // Die Fallkarte: fünf Notizen, zwei feste Fristen, mehrere lose Ideen — in derselben Liste, nichts entschieden.
+  const montag = lage("liste");
+  const arten = (art: string) => montag.zustand.eingang.filter((z) => z.art === art).length;
+  assert.deepEqual([arten("Notiz"), arten("Frist"), arten("Idee")], [5, 2, 3]);
+  assert.ok(montag.zustand.eingang.every((z) => !gefuellt(z.entscheidung)));
+  assert.ok(montag.zustand.eingang.filter((z) => z.art === "Frist").every((z) => gefuellt(z.faellig)));
+  assert.deepEqual(montag.zahlen, { ohne: 10, alle: 10, fristen: 2, gestrichen: 0 });
+  assert.deepEqual(montag.fehler.map((b) => b.regel), ["pflicht:test.zaehlen", "entscheidung", "drei-schritte"]);
+  // Mit Wochenabschluss: drei Schritte, jeder mit Auslöser, Prüfschritt und Verantwortung; jeder Punkt entschieden.
+  const system = lage("system");
+  assert.deepEqual(system.fehler, []);
+  assert.deepEqual(system.zustand.ablauf.map((z) => z.titel), ["Eingang", "Tägliche Auswahl", "Freitagsrückblick"]);
+  assert.ok(system.zustand.ablauf.every((z) => gefuellt(z.ausloeser) && gefuellt(z.pruefschritt) && gefuellt(z.wer)));
+  assert.deepEqual(system.zahlen, { ohne: 0, alle: 10, fristen: 2, gestrichen: 2 });
+  // Morgens zuerst die Fristen: Jede hat einen Termin, und der liegt vor ihrem Fälligkeitstag.
+  const tage = ["Mo", "Di", "Mi", "Do", "Fr"];
+  for (const z of system.zustand.eingang.filter((x) => x.art === "Frist")) {
+    assert.equal(z.entscheidung, "Termin");
+    assert.ok(tage.indexOf(String(z.wann_wer).slice(0, 2)) < tage.indexOf(String(z.faellig)), `${z.titel}: Der Termin liegt nicht vor der Frist`);
+  }
+  // Am Freitag gibt es für jeden Rest nur drei Antworten — und jede Delegation nennt eine Person, jeder Termin einen Zeitpunkt.
+  assert.ok(system.zustand.eingang.every((z) => ["heute", "Termin", "Delegation", "Streichen"].includes(String(z.entscheidung))));
+  assert.ok(system.zustand.eingang.filter((z) => z.entscheidung === "Termin" || z.entscheidung === "Delegation").every((z) => gefuellt(z.wann_wer)));
+  // Die Gegenprobe: ohne Freitag bleiben drei Punkte ohne Entscheidung — genau die drei Ideen.
+  const ohne = lage("ohne-freitag");
+  assert.equal(ohne.zahlen.ohne, 3);
+  assert.deepEqual(ohne.zustand.eingang.filter((z) => !gefuellt(z.entscheidung)).map((z) => z.art), ["Idee", "Idee", "Idee"]);
+  assert.deepEqual(ohne.zustand.ablauf.map((z) => z.titel), ["Eingang", "Tägliche Auswahl"]);
+  assert.deepEqual(ohne.fehler.map((b) => b.regel), ["entscheidung", "drei-schritte"]);
+  const alle = m.schritte.map((s) => s.aufloesung).join(" ");
+  for (const s of ["Eine Eingangsliste sammelt alles.", "Morgens reserviere ich zuerst Fristen.", "Freitags entscheide ich für jeden Restpunkt zwischen Termin, Delegation und Streichen.", "Teste eine Woche lang, wie viele Aufgaben ohne Entscheidung bleiben.", "am Montag zehn, mit Wochenabschluss null, ohne Freitag drei"]) assert.ok(alle.includes(s), `Die Auflösungen nennen „${s}“ nicht`);
+  assert.ok(m.schritte.map((s) => s.auftrag).join(" ").includes("Baue einen Ablauf aus Eingang, täglicher Auswahl und Freitagsrückblick."));
+});
+
+test("Lektion 12.05: Zwei Aktionen in Version 1, drei Pflichtfälle — ohne Kriterium für die leere Liste geht das Konzept nicht auf", () => {
+  const m = lektion("12.05", "workspace").content;
+  const bereiche = m.bereiche as Mappenbereich[];
+  const lage = (id: string) => {
+    const zustand = leseZustand(bereiche, m.szenarien.find((s) => s.id === id)!.zustand);
+    const befunde = pruefeStand(bereiche, m.regeln as Mappenregel[], zustand);
+    return { zustand, fehler: befunde.filter((b) => b.stufe === "fehler").map((b) => b.regel), hinweise: befunde.filter((b) => b.stufe === "hinweis").map((b) => b.regel), zahlen: kennzahlenVon(m.groessen as Groesse[], m.fest, m.kennzahlen, zustand).ergebnisse };
+  };
+  // Die Fallkarte: ein Satz, eine Aktion ohne Eingabe und Ergebnis — sonst nichts.
+  const idee = lage("idee");
+  assert.equal(idee.zustand.umfang[0].idee, "„Die App soll offene Anfragen übersichtlich zeigen.“");
+  assert.deepEqual(idee.zahlen, { abgedeckt: 0, version1: 0, spaeter: 0, felder: 0, kriterien: 0 });
+  assert.deepEqual(idee.fehler, ["ziel", "grenze", "vorschau", "nutzer-da", "aktion-wann", "eine-aktion", "daten-da", "k-ort", "k-voll", "k-leer"]);
+  // Die Musterlösung: genau zwei Aktionen in Version 1, jede mit Eingabe und sichtbarem Ergebnis; der Rest steht unter „später“.
+  const muster = lage("muster");
+  assert.deepEqual([muster.fehler, muster.hinweise], [[], []]);
+  assert.deepEqual(muster.zahlen, { abgedeckt: 3, version1: 2, spaeter: 2, felder: 4, kriterien: 5 });
+  const v1 = muster.zustand.aktionen.filter((z) => z.version === "Version 1");
+  assert.deepEqual(v1.map((z) => z.titel), ["Offene Anfragen ansehen", "Ort nachtragen"]);
+  assert.ok(v1.every((z) => gefuellt(z.eingabe) && gefuellt(z.ergebnis)));
+  // Das Datenmodell des Praxisfalls: id, team_id, ort — dazu die Gäste aus den Beispieldaten. Der Ort ist kein Pflichtfeld, sonst gäbe es den Fall „Ort fehlt“ nicht.
+  assert.deepEqual(muster.zustand.daten.map((z) => z.name), ["id", "team_id", "gaeste", "ort"]);
+  assert.equal(muster.zustand.daten.find((z) => z.name === "ort")!.muss, false);
+  assert.ok(muster.zustand.daten.every((z) => gefuellt(z.typ) && gefuellt(z.wozu)));
+  assert.equal(muster.zustand.nutzer[0].sieht, "nur Einträge des eigenen Teams");
+  // Die drei Kriterien der Mappe und die zwei Tests des Praxisfalls — jedes mit Ausgangslage, Aktion und Ergebnis.
+  const kriterium = (fall: string) => muster.zustand.kriterien.find((z) => z.fall === fall)!;
+  assert.deepEqual(muster.zustand.kriterien.map((z) => z.fall), ["Ort fehlt", "Daten vollständig", "Liste leer", "Nach Neuladen", "Fremdes Team"]);
+  assert.ok(muster.zustand.kriterien.every((z) => gefuellt(z.gegeben) && gefuellt(z.tut) && gefuellt(z.dann)));
+  assert.match(String(kriterium("Ort fehlt").gegeben), /A17.*zwölf Gäste.*kein Ort/);
+  assert.match(String(kriterium("Ort fehlt").dann), /Rückfrage/);
+  assert.match(String(kriterium("Daten vollständig").gegeben), /A18.*acht Gäste.*Berlin/);
+  assert.match(String(kriterium("Daten vollständig").dann), /prüfbereit/);
+  assert.match(String(kriterium("Liste leer").dann), /Keine offenen Anfragen/);
+  assert.match(String(kriterium("Nach Neuladen").tut), /Bonn.*neu laden/);
+  assert.match(String(kriterium("Nach Neuladen").dann), /A17.*prüfbereit.*A18 ist unverändert/);
+  assert.match(String(kriterium("Fremdes Team").dann), /Kein Eintrag von Team A/);
+  // Die Gegenprobe: zwei von drei Pflichtfällen — es fehlt genau die leere Liste; die beiden Zusatztests sind Hinweise, keine Fehler.
+  const zwei = lage("zwei-von-drei");
+  assert.deepEqual([zwei.fehler, zwei.hinweise, zwei.zahlen.abgedeckt], [["k-leer"], ["k-neu", "k-fremd"], 2]);
+  // Alles in Version 1: fünf Aktionen, drei Nutzergruppen, neun Felder — und kein einziger Pflichtfall hat ein Kriterium.
+  const voll = lage("ueberladen");
+  assert.deepEqual([voll.zustand.aktionen.length, voll.zustand.nutzer.length, voll.zustand.daten.length, voll.zahlen.version1, voll.zahlen.abgedeckt], [5, 3, 9, 5, 0]);
+  for (const r of ["grenze", "zwei-aktionen", "aktion-ergebnis", "daten-wozu", "nutzer-sicht", "k-gegeben", "k-ort", "k-voll", "k-leer"]) assert.ok(voll.fehler.includes(r), `„Alles in Version 1“ meldet ${r} nicht`);
+  assert.ok(voll.hinweise.includes("oeffentlich"));
+  // Wer eine dritte Aktion in Version 1 holt, bekommt die Meldung; wer die leere Liste nachträgt, wird sie los.
+  const dazu = structuredClone(muster.zustand);
+  dazu.aktionen[2].version = "Version 1";
+  assert.ok(pruefeStand(bereiche, m.regeln as Mappenregel[], dazu).some((b) => b.regel === "zwei-aktionen"));
+  const nachgetragen = structuredClone(zwei.zustand);
+  nachgetragen.kriterien.push({ fall: "Liste leer", gegeben: "Ein Team ohne offene Anfragen", tut: "Liste öffnen", dann: "Es steht „Keine offenen Anfragen“." });
+  assert.deepEqual(pruefeStand(bereiche, m.regeln as Mappenregel[], nachgetragen).filter((b) => b.stufe === "fehler"), []);
+  const alle = m.schritte.map((s) => s.aufloesung).join(" ");
+  for (const s of ["Ohne Ort erscheint Rückfrage.", "Mit Ort erscheint prüfbereit.", "Ohne Einträge steht „Keine offenen Anfragen“.", "Damit kann eine andere Person den Prototyp abnehmen.", "A17 wechselt nach Bonn zu prüfbereit und bleibt es nach Neuladen", "Team B sieht keine Einträge von Team A."]) assert.ok(alle.includes(s), `Die Auflösungen nennen „${s}“ nicht`);
+  assert.ok(m.schritte.map((s) => s.auftrag).join(" ").includes("Schreibe je ein Akzeptanzkriterium für fehlenden Ort, vollständige Daten und leere Liste."));
+  assert.equal(m.export.datei, "entwicklungsbriefing.md");
+});
+
+test("Lektion 15.02: Drei Fälle mit Erwartung, Ergebnis und Änderung — bei zwei Minuten Kontrolle bleiben 90 €, bei vier ein Minus von 10 €", () => {
+  const m = lektion("15.02", "workspace").content;
+  const bereiche = m.bereiche as Mappenbereich[];
+  const lage = (id: string) => {
+    const zustand = leseZustand(bereiche, m.szenarien.find((s) => s.id === id)!.zustand);
+    const befunde = pruefeStand(bereiche, m.regeln as Mappenregel[], zustand);
+    return { zustand, fehler: befunde.filter((b) => b.stufe === "fehler").map((b) => b.regel), hinweise: befunde.filter((b) => b.stufe === "hinweis").map((b) => b.regel), zahlen: kennzahlenVon(m.groessen as Groesse[], m.fest, m.kennzahlen, zustand).ergebnisse };
+  };
+  // Die Fallkarte: der Auftrag in einem Satz und die Zahlen aus dem Zeitprotokoll — sonst nichts.
+  const auftrag = lage("auftrag");
+  assert.equal(auftrag.zustand.projekt[0].ziel, "„Ein Pilot soll unvollständige Anfragen erkennen und eine Rückfrage vorbereiten.“");
+  assert.deepEqual(auftrag.zustand.rechnung[0], { faelle: 100, vorher: 8, danach: 3, kontrolle: 2, zeitwert: 30, betrieb: 60, einrichtung: 270, entscheidung: null });
+  assert.deepEqual(auftrag.fehler, ["grenze", "werkzeuge", "pruefer", "ablauf", "ablauf-mensch", "t-voll", "t-fehlend", "t-wider", "risiko", "entscheidung", "messpunkt"]);
+  // Die Musterlösung der Mappe: A mit Ort geht zur Prüfung, B ohne Ort erhält einen Entwurf, C mit zwei Orten wird geklärt.
+  const zwei = lage("zwei-minuten");
+  assert.deepEqual([zwei.fehler, zwei.hinweise], [[], []]);
+  const fall = (art: string) => zwei.zustand.tests.find((z) => z.fall === art)!;
+  assert.deepEqual(zwei.zustand.tests.map((z) => z.fall), ["vollständig", "fehlend", "widersprüchlich"]);
+  assert.match(String(fall("vollständig").eingabe), /Anfrage A.*Ort Bonn/);
+  assert.match(String(fall("vollständig").erwartet), /A geht zur Prüfung/);
+  assert.match(String(fall("fehlend").eingabe), /Anfrage B.*kein Ort/);
+  assert.match(String(fall("fehlend").erwartet), /B erhält einen Entwurf/);
+  assert.match(String(fall("widersprüchlich").eingabe), /Anfrage C.*Bonn.*Köln/);
+  assert.match(String(fall("widersprüchlich").erwartet), /C wird zur Klärung markiert/);
+  // Je Fall Eingabe, tatsächliches Ergebnis und Änderung — und wo das Ergebnis abweicht, steht eine Änderung.
+  assert.ok(zwei.zustand.tests.every((z) => gefuellt(z.eingabe) && gefuellt(z.erwartet) && gefuellt(z.tatsaechlich) && gefuellt(z.passt) && gefuellt(z.aenderung)));
+  assert.deepEqual(zwei.zustand.tests.map((z) => z.passt), ["wie erwartet", "weicht ab", "weicht ab"]);
+  // Im Ablauf prüft ein Mensch, und der Entwurf wird nicht gesendet.
+  assert.ok(zwei.zustand.prozess.some((z) => z.wer === "Mensch"));
+  assert.match(String(zwei.zustand.prozess.find((z) => z.wer === "KI-Werkzeug")!.ergebnis), /nicht gesendet/);
+  // Die Rechnung des Praxisfalls: 100 × (8 − 3 − 2) ÷ 60 × 30 − 60 = 90 € im Monat; 270 ÷ 90 = 3 Monate.
+  assert.deepEqual(zwei.zahlen, { abgedeckt: 3, belegt: 3, gespart: 3, monat: 90, eingespielt: 3 });
+  // Vier Minuten Kontrolle: 100 × 1 ÷ 60 × 30 − 60 = −10 € — die Einrichtung spielt sich nicht ein; entschieden wird: neu messen.
+  const vier = lage("vier-minuten");
+  assert.deepEqual([vier.fehler, vier.hinweise], [[], []]);
+  assert.deepEqual(vier.zahlen, { abgedeckt: 3, belegt: 3, gespart: 1, monat: -10, eingespielt: null });
+  assert.equal(vier.zustand.rechnung[0].entscheidung, "anpassen und neu messen");
+  assert.ok(gefuellt(vier.zustand.selbst[0].messpunkt));
+  assert.match(m.kennzahlen.find((k) => k.key === "eingespielt")!.ohneWert ?? "", /Gar nicht/);
+  // Die Gegenprobe: ein Plan ohne Nachweis — drei erwartete Ausgaben, keine Beobachtung.
+  const plan = lage("plan");
+  assert.deepEqual([plan.zahlen.abgedeckt, plan.zahlen.belegt], [3, 0]);
+  assert.deepEqual(plan.fehler, ["t-ergebnis", "massnahme", "messpunkt"]);
+  assert.deepEqual(plan.hinweise, ["s-erfunden", "s-freigabe", "s-wiederholt"]);
+  // Wer ein abweichendes Ergebnis einträgt, ohne die Änderung zu nennen, bekommt die Meldung.
+  const ohne = structuredClone(zwei.zustand);
+  ohne.tests[1].aenderung = "";
+  assert.deepEqual(pruefeStand(bereiche, m.regeln as Mappenregel[], ohne).map((b) => b.regel), ["t-aenderung"]);
+  // Wer den Menschen aus dem Ablauf nimmt, ebenfalls.
+  const allein = structuredClone(zwei.zustand);
+  allein.prozess = allein.prozess.filter((z) => z.wer !== "Mensch");
+  assert.ok(pruefeStand(bereiche, m.regeln as Mappenregel[], allein).some((b) => b.regel === "ablauf-mensch"));
+  const alle = m.schritte.map((s) => s.aufloesung).join(" ");
+  for (const s of ["A mit Ort geht zur Prüfung, B ohne Ort erhält einen Entwurf, C mit zwei Orten wird geklärt.", "Dokumentiere je Fall Eingabe, tatsächliches Ergebnis und Änderung.", "Bei zwei Minuten bleiben 90 € Gegenwert pro Monat", "Bei vier Minuten ergibt sich ein Minus von 10 € monatlich.", "Eine erneute Messung der Prüfzeit entscheidet über die Fortsetzung."]) assert.ok(alle.includes(s), `Die Auflösungen nennen „${s}“ nicht`);
+  const auftraege = m.schritte.map((s) => s.auftrag).join(" ");
+  assert.ok(auftraege.includes("Zeige einen vollständigen, einen fehlenden und einen widersprüchlichen Fall samt erwarteter Ausgabe."));
+  assert.ok(auftraege.includes("Erhöhe die Kontrollzeit auf vier Minuten und dokumentiere die Entscheidung."));
+  // Keine automatische Zertifizierung: Die Mappe sagt es selbst, und die Lektion schließt nur durch eigenes Abhaken ab.
+  assert.match(m.hinweis, /kein Zertifikat/);
+  assert.match(m.grenzen.join(" "), /kein Zertifikat/);
+  assert.equal(lektion("15.02", "workspace").completionPolicy, "self_mark");
+});
+
+test("Lektion 05.06: Mai Büro 2, Juli Büro 4, Parken ungeklärt — wer im Juli aus der FAQ antwortet, stützt sich auf Abgelaufenes", () => {
+  const m = lektion("05.06", "workspace").content;
+  const bereiche = m.bereiche as Mappenbereich[];
+  const lage = (id: string) => {
+    const zustand = leseZustand(bereiche, m.szenarien.find((s) => s.id === id)!.zustand);
+    const befunde = pruefeStand(bereiche, m.regeln as Mappenregel[], zustand);
+    const skala = bereiche.find((b) => b.id === "frage")!.felder.find((f) => f.key === "monat");
+    const stich = stelle(skala, zustand.frage[0].monat);
+    return {
+      zustand,
+      befunde,
+      fehler: befunde.filter((b) => b.stufe === "fehler").map((b) => b.regel),
+      hinweise: befunde.filter((b) => b.stufe === "hinweis").map((b) => b.regel),
+      zahlen: kennzahlenVon(m.groessen as Groesse[], m.fest, m.kennzahlen, zustand).ergebnisse,
+      gilt: Object.fromEntries(spannen(bereiche[1], zustand.quellen, "von", "bis", "titel", stich).map((x) => [x.name, x.gilt])),
+      eintrag: spannen(bereiche[2], zustand.eintrag, "gilt_ab", "gilt_bis", undefined, stich)[0].gilt,
+    };
+  };
+  // Die Fallkarte: Eine FAQ nennt Büro 2 — ohne Datum. Der freigegebene Umzugsplan nennt ab Juni Büro 4.
+  const karte = lage("fallkarte");
+  assert.deepEqual(karte.zustand.quellen.map((z) => [z.titel, z.aussage, z.von, z.bis, z.status]), [["FAQ im Intranet", "Das Team sitzt in Büro 2.", null, null, null], ["Umzugsplan", "Ab Juni sitzt das Team in Büro 4.", "Juni", null, "freigegeben"]]);
+  assert.equal(karte.zustand.frage[0].monat, "Juli");
+  assert.deepEqual(karte.gilt, { "FAQ im Intranet": null, Umzugsplan: true });
+  assert.deepEqual(karte.fehler, ["q-gueltig", "q-status", "e-art", "e-antwort"]);
+  // Die Falle: Die FAQ hat ihr Enddatum — und die Juli-Antwort stützt sich trotzdem auf sie.
+  const falle = lage("alte-faq");
+  assert.deepEqual(falle.gilt, { "FAQ im Intranet": false, Umzugsplan: true });
+  assert.deepEqual(falle.fehler, ["q-abgelaufen", "e-gueltig"]);
+  assert.equal(falle.befunde.find((b) => b.regel === "q-abgelaufen")!.text, "„FAQ im Intranet“ gilt nur bis Mai. Darauf kann sich die Antwort für diesen Monat nicht stützen.");
+  // Die Musterlösung des Praxisfalls: Mai Büro 2 …
+  const mai = lage("mai");
+  assert.deepEqual([mai.fehler, mai.gilt, mai.eintrag], [[], { "FAQ im Intranet": true, Umzugsplan: false }, true]);
+  assert.match(String(mai.zustand.eintrag[0].antwort), /Büro 2/);
+  assert.ok(mai.zustand.quellen.find((z) => z.titel === "FAQ im Intranet")!.nutzen);
+  // … Juli Büro 4 — mit Gültigkeit ab Juni, Beleg und dem offenen Punkt der Mappe.
+  const juli = lage("juli");
+  assert.deepEqual([juli.fehler, juli.gilt, juli.eintrag], [[], { "FAQ im Intranet": false, Umzugsplan: true }, true]);
+  const eintrag = juli.zustand.eintrag[0];
+  assert.equal(eintrag.antwort, "Ab Juni gilt Büro 4 laut Umzugsplan. Der alte Eintrag gilt bis Ende Mai.");
+  assert.deepEqual([eintrag.art, eintrag.gilt_ab, eintrag.gilt_bis, eintrag.zustaendig], ["belegte Antwort", "Juni", null, ""]);
+  assert.match(String(eintrag.beleg), /Umzugsplan/);
+  assert.equal(eintrag.offen, "Eine zuständige Person für spätere Änderungen ist noch zu benennen.");
+  // Der offene Punkt ist ein Hinweis mit dem Wortlaut der Mappe, kein Fehler.
+  assert.deepEqual(juli.hinweise, ["q-pflegt", "e-zustaendig", "e-pruefen"]);
+  assert.equal(juli.befunde.find((b) => b.regel === "e-zustaendig")!.text, "Eine zuständige Person für spätere Änderungen ist noch zu benennen.");
+  // … Parken bleibt ungeklärt: keine Quelle stützt die Antwort, und im Eintrag steht, was fehlt.
+  const parken = lage("parkplatz");
+  assert.deepEqual([parken.fehler, parken.zahlen.stuetzen], [[], 0]);
+  assert.equal(parken.zustand.eintrag[0].art, "ungeklärt");
+  assert.ok(gefuellt(parken.zustand.eintrag[0].offen));
+  assert.ok(parken.hinweise.includes("q-stuetzt"));
+  // Mit benannter Person und Prüftermin geht der Juli-Eintrag ohne Hinweis auf.
+  const gepflegt = lage("gepflegt");
+  assert.deepEqual([gepflegt.fehler, gepflegt.hinweise, gepflegt.zahlen], [[], [], { stuetzen: 1, quellen: 2, frei: 1, herrenlos: 0 }]);
+  // Wer sich im Juli auf die nicht freigegebene FAQ stützt, bekommt beide Meldungen; wer den Juli-Eintrag im Mai enden lässt, ebenfalls eine.
+  const beide = structuredClone(gepflegt.zustand);
+  beide.quellen[0].nutzen = true;
+  assert.deepEqual(pruefeStand(bereiche, m.regeln as Mappenregel[], beide).map((b) => b.regel), ["q-abgelaufen", "q-freigabe"]);
+  const zuKurz = structuredClone(gepflegt.zustand);
+  zuKurz.eintrag[0].gilt_ab = null;
+  zuKurz.eintrag[0].gilt_bis = "Mai";
+  assert.deepEqual(pruefeStand(bereiche, m.regeln as Mappenregel[], zuKurz).map((b) => b.text), ["Gilt nur bis Mai. Der Eintrag beantwortet die Frage für den gefragten Monat nicht."]);
+  // Das Bild zeigt beide Quellen und den Eintrag über den zwölf Monaten, mit der Marke am gefragten Monat.
+  assert.deepEqual(m.gueltigkeit!.stich, { bereich: "frage", feld: "monat" });
+  assert.deepEqual(m.gueltigkeit!.reihen.map((r) => r.bereich), ["quellen", "eintrag"]);
+  const alle = m.schritte.map((s) => s.aufloesung).join(" ");
+  for (const s of ["Ab Juni gilt Büro 4 laut Umzugsplan.", "Der alte Eintrag gilt bis Ende Mai.", "Eine zuständige Person für spätere Änderungen ist noch zu benennen.", "Mai Büro 2, Juli Büro 4.", "Parken bleibt ungeklärt."]) assert.ok(alle.includes(s), `Die Auflösungen nennen „${s}“ nicht`);
+  assert.ok(m.schritte.map((s) => s.auftrag).join(" ").includes("Erstelle für Juli einen Wissenseintrag mit Gültigkeit und Verantwortlichkeit."));
+  // Das Schema lehnt ein Bild ab, dessen Spanne eine andere Skala hat als der Stichwert.
+  const roh = structuredClone(datei("05.06")) as { content: { gueltigkeit: { reihen: { von: string }[] } } };
+  roh.content.gueltigkeit.reihen[0].von = "status";
+  assert.equal(leseLektion(roh).ok, false);
+});
+
+test("Jede Mappen-Lektion: Anfang ist ein Szenario, mindestens eines geht auf und eines nicht, Textfassung nennt die Grenzen", () => {
+  const dateien = readdirSync(path.join(ORDNER, "lektionen")).filter((f) => f.endsWith(".json")).map((f) => f.replace(/\.json$/, ""));
+  const mappen = dateien.filter((k) => (datei(k) as { template?: string }).template === "workspace");
+  assert.ok(mappen.length >= 1);
+  for (const k of mappen) {
+    const l = lektion(k, "workspace");
+    const m = l.content;
+    const bereiche = m.bereiche as Mappenbereich[];
+    assert.deepEqual(pruefeMappe(bereiche, m.regeln as Mappenregel[], m.groessen as Groesse[]), [], k);
+    const anfang = JSON.stringify(leseZustand(bereiche, m.anfang));
+    assert.ok(m.szenarien.some((s) => JSON.stringify(leseZustand(bereiche, s.zustand)) === anfang), `${k}: Kein Szenario entspricht dem Anfang`);
+    const offen = m.szenarien.map((s) => pruefeStand(bereiche, m.regeln as Mappenregel[], leseZustand(bereiche, s.zustand)).filter((b) => b.stufe === "fehler").length);
+    assert.ok(offen.some((n) => n === 0), `${k}: Kein Szenario geht auf`);
+    assert.ok(offen.some((n) => n > 0), `${k}: Jedes Szenario geht auf — dann zeigt die Prüfung nichts`);
+    // Ein vorbereiteter Stand verliert beim Einlesen nichts: Was in der Datei steht, ist schon in der Art seines Feldes.
+    for (const s of [{ id: "anfang", zustand: m.anfang }, ...m.szenarien]) {
+      const gelesen = leseZustand(bereiche, s.zustand);
+      for (const b of bereiche) (s.zustand[b.id] ?? []).forEach((z, i) => { for (const [key, w] of Object.entries(z)) assert.deepEqual(gelesen[b.id][i][key], w, `${k} · ${s.id} · ${b.id}[${i}].${key} wird beim Einlesen verändert`); });
+    }
+    assert.match(m.hinweis, /kein|nicht/i);
+    for (const g of m.grenzen) assert.ok(l.alternative.includes(g), `${k}: Die Textfassung nennt die Grenze nicht: ${g}`);
+    assert.match(m.export.datei, /\.md$/);
   }
 });
 

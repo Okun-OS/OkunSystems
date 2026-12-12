@@ -1,0 +1,746 @@
+{
+  "id": "09.04",
+  "moduleId": "09",
+  "type": "interactive",
+  "template": "workspace",
+  "version": 1,
+  "status": "draft",
+  "locale": "de-DE",
+  "title": "Onboarding und Mitarbeiterentwicklung",
+  "workingTitle": "Onboarding Designer",
+  "practiceCase": "Der erste Arbeitstag",
+  "minutes": 10,
+  "learningObjectives": [
+    "Du ordnest die Schritte eines ersten Arbeitstags nach ihren Voraussetzungen — wer ist wann da, was steht wann bereit.",
+    "Du planst zu jedem Schritt, der an einem Zugang hängt, einen Ersatzweg und erkennst, warum fremde Zugangsdaten keiner sind.",
+    "Du hältst Rollen, Ansprechpersonen und den Ort des Wissens fest und nimmst einen Einarbeitungsplan mit."
+  ],
+  "sections": [
+    {
+      "type": "intro",
+      "title": "Einstieg",
+      "problem": "Eine neue Kollegin soll um neun im System arbeiten, erhält den Zugang aber erst mittags.",
+      "body": "Montag bei Talvera Teamevents: Lena fängt an. Auf dem Zettel für ihren ersten Tag steht „ab halb zehn im System arbeiten“. Die IT meldet: Der Zugang ist ab zwölf eingerichtet. Mira, ihre Patin, hat bis elf Zeit.\n\nHalte hier einen Moment an: **Was macht Lena zwischen neun und zwölf — und wer ist dabei?**\n\nTalvera Teamevents, alle Namen und Zeiten sind erfunden. Die Lektion ist keine Beratung im Einzelfall."
+    },
+    {
+      "type": "explain",
+      "title": "Erst die Voraussetzung, dann die Uhrzeit",
+      "body": "Ein Einarbeitungsplan scheitert selten an den Aufgaben. Er scheitert daran, dass eine Aufgabe etwas braucht, das noch nicht da ist.\n\nVier Spalten machen das sichtbar:\n\n- **Voraussetzung:** Was muss da sein, damit der Schritt stattfinden kann — eine Person, ein Zugang, nichts?\n- **Ansprechperson:** Wer ist bei diesem Schritt dabei?\n- **Material:** Was liegt bereit?\n- **Ersatzweg:** Was geschieht, wenn die Voraussetzung ausfällt?\n\nDazu kommen zwei Dinge ohne Uhrzeit: die **Rollen** — wer ist wofür zuständig — und die **Wissensübergabe**: Wo steht, was man wissen muss, wenn gerade niemand Zeit hat?"
+    },
+    {
+      "type": "stage",
+      "title": "Einarbeitungsplan",
+      "instruction": "Vier Schritte. Links stehen der Tagesplan, die Rollen und die Wissensübergabe; rechts der Tag als Zeitplan und die Prüfung. Sie meldet, wenn ein Schritt vor seiner Voraussetzung liegt, wenn eine Ansprechperson fehlt oder ein Ersatzweg. Vorbereitete Stände lassen sich oben laden. Den Plan kannst du als Textdatei mitnehmen."
+    },
+    {
+      "type": "transfer",
+      "title": "Übertragung",
+      "question": "Nimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele. Was würdest du genauso machen, und an welcher Stelle brauchst du eine andere Entscheidung?",
+      "hint": "Denk an die letzte Einarbeitung in deinem Umfeld: Welche Voraussetzung kam zu spät — und was wäre der Ersatzweg gewesen?"
+    }
+  ],
+  "assets": [],
+  "runtimeAi": false,
+  "completionPolicy": "self_mark",
+  "featureFlags": [
+    "interaktive_lektionen"
+  ],
+  "sources": [
+    {
+      "title": "Produktionsmappe 09.04 · Arbeitsfassung 01",
+      "note": "Praxisfall „Der erste Arbeitstag“, Auftrag und Musterlösung. Vermerk der Mappe: Fachprüfung vor Dreh und Veröffentlichung erforderlich. Keine Einzelfallberatung."
+    },
+    {
+      "title": "Praxisfall R23 zu 09.04",
+      "note": "Start um neun, Zugang ab zwölf, Patin bis elf; Schritte mit Voraussetzung, Ansprechperson und Ersatzweg; Papierfälle als Ersatz; auch den Fall planen, dass der Zugang erst am Folgetag kommt."
+    }
+  ],
+  "review": {
+    "editorial": false,
+    "technical": false,
+    "legal": false
+  },
+  "alternative": "# Onboarding und Mitarbeiterentwicklung\n\n*Diese Lektion ist keine Beratung im Einzelfall. Was für Zugänge, Daten und Probezeit gilt, legt das eigene Unternehmen fest.*\n\n## Der Praxisfall: Der erste Arbeitstag\n\n**„Eine neue Kollegin soll um neun im System arbeiten, erhält den Zugang aber erst mittags.“**\n\nDazu zwei Angaben: Die Patin ist nur bis elf Uhr verfügbar, und der eigene Zugang steht ab zwölf Uhr bereit.\n\nDie Aufgabe: Ordne die Aufgaben nach Voraussetzungen und plane eine Alternative.\n\n## Schritt 1 · Voraussetzungen\n\nDer Plan, wie er auf dem Zettel stand:\n\n| Zeit | Was | Voraussetzung | Was nicht aufgeht |\n| --- | --- | --- | --- |\n| 09:00–09:30 | Begrüßung und Rundgang | keine | — |\n| 09:30–11:00 | Erster Testfall im System | eigener Zugang | Der Zugang steht erst ab zwölf bereit; ein Ersatzweg fehlt. |\n| 11:00–12:00 | Beispielfall gemeinsam besprechen | Patin | Die Patin ist nur bis elf Uhr da. |\n| 13:00–14:30 | Angeleitete Übung im eigenen Konto | eigener Zugang | Ansprechperson und Ersatzweg fehlen. |\n\nVier Meldungen zum Tagesplan, und keine betrifft die Aufgaben selbst — nur ihre Reihenfolge und zwei fehlende Angaben. Eine fünfte gehört zur Wissensübergabe: Es steht noch nirgends, wo das Wissen zu finden ist.\n\n## Schritt 2 · Ordnen\n\nNach vorn kommt, was keinen Zugang braucht und die Patin nutzt, solange sie da ist:\n\n| Zeit | Was | Voraussetzung | Ansprechperson | Ersatzweg |\n| --- | --- | --- | --- | --- |\n| 09:00–09:30 | Begrüßung und Rundgang | keine | Dana | — |\n| 09:30–10:45 | Beispielfall gemeinsam besprechen | Patin | Mira | — |\n| 11:00–11:45 | Handbuch und Papierfälle lesen | keine | Dana | — |\n| 12:00–12:30 | Eigenen Zugang einrichten | eigener Zugang | Tobias | Papierfälle weiterbearbeiten |\n| 13:00–14:30 | Angeleitete Übung im eigenen Konto | eigener Zugang | Dana | Papierfälle; Übung am Folgetag |\n| 14:30–15:00 | Tagesabschluss | keine | Dana | — |\n\n**Vormittags bespricht sie mit einer Ansprechperson einen Beispielfall. Nach der Einrichtung folgt die angeleitete Übung im eigenen Konto. Fremde Zugangsdaten sind keine Lösung.**\n\n## Schritt 3 · Alternative\n\nDie naheliegende Abkürzung — vormittags mit dem Zugang der Patin arbeiten — ist keine: Was unter ihrem Namen im System geschieht, lässt sich später niemandem mehr zuordnen.\n\nDie Gegenprobe: Der Zugang kommt erst am Folgetag. Dann wird aus der Übung am Nachmittag die Arbeit an den Papierfällen, und festgehalten ist, dass die Einrichtung am nächsten Morgen um neun beginnt. Bei Verzögerung bleiben Papierfälle verfügbar — am Zugang hängen dann null statt 120 Minuten, und der Tag geht trotzdem auf.\n\n## Schritt 4 · Übergabe\n\n| Rolle | Wer | Wofür zuständig |\n| --- | --- | --- |\n| Patin | Mira | Beispielfall zeigen — bis elf Uhr verfügbar |\n| IT | Tobias | Eigenen Zugang einrichten — ab zwölf Uhr |\n| Teamleitung | Dana | Begrüßung, Übung am Nachmittag, Tagesabschluss |\n\nDazu gehört ein Ort für das Wissen — hier das Handbuch „Anfragen“, Kapitel 1 bis 3 — und eine Zeile dazu, was am Abend noch offen ist.\n\n## Was diese Mappe nicht kann\n\n- Die Mappe prüft Zeiten und ob etwas eingetragen ist. Ob ein Schritt fachlich sinnvoll ist, beurteilt sie nicht.\n- Wer wann verfügbar ist und wann ein Zugang kommt, steht hier als Annahme des Falls — im eigenen Betrieb muss man es erfragen.\n- Ein Einarbeitungsplan ersetzt keine Regeln des Unternehmens zu Zugängen, Daten und Probezeit; die gelten zusätzlich.\n- Namen, Rollen und Zeiten sind erfunden. Trag hier keine echten Zugangsdaten und keine Daten echter Personen ein.\n\n## Übertragung\n\nNimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele. Was würdest du genauso machen, und an welcher Stelle brauchst du eine andere Entscheidung?\n",
+  "next": "09.05",
+  "content": {
+    "hinweis": "Ein Planungswerkzeug mit festen Regeln — keine Personalsoftware und mit keiner verbunden. Namen, Rollen und Zeiten sind erfunden; trag hier keine echten Zugangsdaten und keine Daten echter Personen ein.",
+    "bereiche": [
+      {
+        "id": "tag",
+        "titel": "Der erste Tag",
+        "beschreibung": "Jeder Schritt mit dem, was er braucht. Was am eigenen Zugang hängt, kann erst ab zwölf beginnen; was die Patin braucht, muss um elf fertig sein.",
+        "art": "liste",
+        "eintrag": "Schritt",
+        "hoechstens": 10,
+        "felder": [
+          {
+            "key": "titel",
+            "label": "Was",
+            "art": "text",
+            "pflicht": true,
+            "platzhalter": "z. B. Beispielfall besprechen"
+          },
+          {
+            "key": "beginn",
+            "label": "Beginn",
+            "art": "zeit"
+          },
+          {
+            "key": "dauer",
+            "label": "Dauer",
+            "art": "zahl",
+            "einheit": "Min.",
+            "min": 5,
+            "max": 240,
+            "schritt": 5,
+            "pflicht": true
+          },
+          {
+            "key": "voraussetzung",
+            "label": "Voraussetzung",
+            "art": "wahl",
+            "optionen": [
+              "keine",
+              "Patin",
+              "eigener Zugang",
+              "fremder Zugang"
+            ],
+            "pflicht": true
+          },
+          {
+            "key": "person",
+            "label": "Ansprechperson",
+            "art": "text",
+            "platzhalter": "Wer ist dabei?"
+          },
+          {
+            "key": "material",
+            "label": "Material",
+            "art": "text",
+            "platzhalter": "Was liegt bereit?"
+          },
+          {
+            "key": "ersatz",
+            "label": "Ersatzweg",
+            "art": "text",
+            "platzhalter": "Was, wenn es nicht klappt?"
+          }
+        ]
+      },
+      {
+        "id": "rollen",
+        "titel": "Rollen",
+        "beschreibung": "Wer ist wofür zuständig?",
+        "art": "liste",
+        "eintrag": "Rolle",
+        "hoechstens": 6,
+        "felder": [
+          {
+            "key": "rolle",
+            "label": "Rolle",
+            "art": "text",
+            "pflicht": true
+          },
+          {
+            "key": "person",
+            "label": "Wer",
+            "art": "text",
+            "pflicht": true
+          },
+          {
+            "key": "aufgabe",
+            "label": "Wofür zuständig",
+            "art": "text"
+          }
+        ]
+      },
+      {
+        "id": "uebergabe",
+        "titel": "Wissensübergabe",
+        "art": "karte",
+        "felder": [
+          {
+            "key": "wo",
+            "label": "Wo steht das Wissen?",
+            "art": "text",
+            "pflicht": true,
+            "hilfe": "Der Ort, an dem nachzulesen ist, was sie wissen muss — auch wenn gerade niemand Zeit hat.",
+            "platzhalter": "z. B. Handbuch „Anfragen“, Kapitel 1 bis 3"
+          },
+          {
+            "key": "offen",
+            "label": "Am Abend noch offen",
+            "art": "lang",
+            "hilfe": "Was am Ende des ersten Tages nicht erledigt ist — und wann es weitergeht.",
+            "platzhalter": "Was morgen als Erstes ansteht"
+          }
+        ]
+      }
+    ],
+    "anfang": {
+      "tag": [
+        {
+          "titel": "Begrüßung und Rundgang",
+          "beginn": "09:00",
+          "dauer": 30,
+          "voraussetzung": "keine",
+          "person": "Dana",
+          "material": "",
+          "ersatz": ""
+        },
+        {
+          "titel": "Erster Testfall im System",
+          "beginn": "09:30",
+          "dauer": 90,
+          "voraussetzung": "eigener Zugang",
+          "person": "Mira",
+          "material": "Testfall A17",
+          "ersatz": ""
+        },
+        {
+          "titel": "Beispielfall gemeinsam besprechen",
+          "beginn": "11:00",
+          "dauer": 60,
+          "voraussetzung": "Patin",
+          "person": "Mira",
+          "material": "Beispielfall auf Papier",
+          "ersatz": ""
+        },
+        {
+          "titel": "Angeleitete Übung im eigenen Konto",
+          "beginn": "13:00",
+          "dauer": 90,
+          "voraussetzung": "eigener Zugang",
+          "person": "",
+          "material": "Testfall A18",
+          "ersatz": ""
+        }
+      ],
+      "rollen": [
+        {
+          "rolle": "Patin",
+          "person": "Mira",
+          "aufgabe": "Beispielfall zeigen — bis elf Uhr verfügbar"
+        },
+        {
+          "rolle": "IT",
+          "person": "Tobias",
+          "aufgabe": "Eigenen Zugang einrichten — ab zwölf Uhr"
+        },
+        {
+          "rolle": "Teamleitung",
+          "person": "Dana",
+          "aufgabe": "Begrüßung, Übung am Nachmittag, Tagesabschluss"
+        }
+      ],
+      "uebergabe": [
+        {
+          "wo": "",
+          "offen": ""
+        }
+      ]
+    },
+    "regeln": [
+      {
+        "id": "plan",
+        "bereich": "tag",
+        "art": "zeitplan",
+        "start": "beginn",
+        "dauer": "dauer",
+        "name": "titel",
+        "von": "09:00",
+        "bis": "15:00",
+        "meldung": "Der Tagesplan geht noch nicht auf."
+      },
+      {
+        "id": "zugang",
+        "bereich": "tag",
+        "art": "zeitfenster",
+        "start": "beginn",
+        "dauer": "dauer",
+        "name": "titel",
+        "wenn": {
+          "feld": "voraussetzung",
+          "ist": "eigener Zugang"
+        },
+        "fruehestens": "12:00",
+        "meldung": "Der eigene Zugang steht erst ab zwölf Uhr bereit."
+      },
+      {
+        "id": "patin",
+        "bereich": "tag",
+        "art": "zeitfenster",
+        "start": "beginn",
+        "dauer": "dauer",
+        "name": "titel",
+        "wenn": {
+          "feld": "voraussetzung",
+          "ist": "Patin"
+        },
+        "spaetestens": "11:00",
+        "meldung": "Die Patin ist nur bis elf Uhr verfügbar."
+      },
+      {
+        "id": "fremd",
+        "bereich": "tag",
+        "art": "anzahl",
+        "wenn": {
+          "feld": "voraussetzung",
+          "ist": "fremder Zugang"
+        },
+        "hoechstens": 0,
+        "meldung": "Fremde Zugangsdaten sind keine Lösung — was unter einem fremden Namen geschieht, lässt sich niemandem zuordnen."
+      },
+      {
+        "id": "person",
+        "bereich": "tag",
+        "art": "braucht",
+        "feld": "person",
+        "meldung": "Jeder Schritt braucht eine Ansprechperson."
+      },
+      {
+        "id": "ersatz",
+        "bereich": "tag",
+        "art": "braucht",
+        "feld": "ersatz",
+        "wenn": {
+          "feld": "voraussetzung",
+          "ist": "eigener Zugang"
+        },
+        "meldung": "Was am eigenen Zugang hängt, braucht einen Ersatzweg — für den Fall, dass der Zugang später kommt."
+      },
+      {
+        "id": "rollen",
+        "bereich": "rollen",
+        "art": "eindeutig",
+        "feld": "rolle",
+        "meldung": "Eine Rolle steht zweimal in der Liste."
+      }
+    ],
+    "groessen": [
+      {
+        "key": "geplant",
+        "bereich": "tag",
+        "art": "summe",
+        "feld": "dauer",
+        "geplant": {
+          "start": "beginn",
+          "dauer": "dauer",
+          "ist": true
+        }
+      },
+      {
+        "key": "am_zugang",
+        "bereich": "tag",
+        "art": "summe",
+        "feld": "dauer",
+        "wenn": {
+          "feld": "voraussetzung",
+          "ist": "eigener Zugang"
+        }
+      },
+      {
+        "key": "schritte",
+        "bereich": "tag",
+        "art": "anzahl"
+      }
+    ],
+    "fest": {},
+    "kennzahlen": [
+      {
+        "key": "zeit",
+        "label": "Geplante Zeit",
+        "einheit": "Min.",
+        "formel": "geplant",
+        "nachkomma": 0,
+        "erklaerung": "Alle Schritte mit Beginn und Dauer zusammen."
+      },
+      {
+        "key": "zugang",
+        "label": "Hängt am eigenen Zugang",
+        "einheit": "Min.",
+        "formel": "am_zugang",
+        "nachkomma": 0,
+        "erklaerung": "So viel fällt weg oder braucht den Ersatzweg, wenn der Zugang später kommt.",
+        "betont": true
+      }
+    ],
+    "zeitplan": {
+      "titel": "Der Tag",
+      "bereich": "tag",
+      "start": "beginn",
+      "dauer": "dauer",
+      "name": "titel",
+      "von": "09:00",
+      "bis": "15:00",
+      "farbe": {
+        "feld": "voraussetzung",
+        "toene": {
+          "keine": "tief",
+          "Patin": "lernen",
+          "eigener Zugang": "generativ",
+          "fremder Zugang": "regel"
+        }
+      }
+    },
+    "szenarien": [
+      {
+        "id": "fallkarte",
+        "titel": "Wie geplant",
+        "beschreibung": "Der Plan, wie er auf dem Zettel stand: um halb zehn im System arbeiten.",
+        "zustand": {
+          "tag": [
+            {
+              "titel": "Begrüßung und Rundgang",
+              "beginn": "09:00",
+              "dauer": 30,
+              "voraussetzung": "keine",
+              "person": "Dana",
+              "material": "",
+              "ersatz": ""
+            },
+            {
+              "titel": "Erster Testfall im System",
+              "beginn": "09:30",
+              "dauer": 90,
+              "voraussetzung": "eigener Zugang",
+              "person": "Mira",
+              "material": "Testfall A17",
+              "ersatz": ""
+            },
+            {
+              "titel": "Beispielfall gemeinsam besprechen",
+              "beginn": "11:00",
+              "dauer": 60,
+              "voraussetzung": "Patin",
+              "person": "Mira",
+              "material": "Beispielfall auf Papier",
+              "ersatz": ""
+            },
+            {
+              "titel": "Angeleitete Übung im eigenen Konto",
+              "beginn": "13:00",
+              "dauer": 90,
+              "voraussetzung": "eigener Zugang",
+              "person": "",
+              "material": "Testfall A18",
+              "ersatz": ""
+            }
+          ],
+          "rollen": [
+            {
+              "rolle": "Patin",
+              "person": "Mira",
+              "aufgabe": "Beispielfall zeigen — bis elf Uhr verfügbar"
+            },
+            {
+              "rolle": "IT",
+              "person": "Tobias",
+              "aufgabe": "Eigenen Zugang einrichten — ab zwölf Uhr"
+            },
+            {
+              "rolle": "Teamleitung",
+              "person": "Dana",
+              "aufgabe": "Begrüßung, Übung am Nachmittag, Tagesabschluss"
+            }
+          ],
+          "uebergabe": [
+            {
+              "wo": "",
+              "offen": ""
+            }
+          ]
+        }
+      },
+      {
+        "id": "fremd",
+        "titel": "Mit fremdem Zugang",
+        "beschreibung": "Die naheliegende Abkürzung: Die Kollegin arbeitet vormittags mit dem Zugang der Patin.",
+        "zustand": {
+          "tag": [
+            {
+              "titel": "Begrüßung und Rundgang",
+              "beginn": "09:00",
+              "dauer": 30,
+              "voraussetzung": "keine",
+              "person": "Dana",
+              "material": "",
+              "ersatz": ""
+            },
+            {
+              "titel": "Erster Testfall mit Miras Zugang",
+              "beginn": "09:30",
+              "dauer": 90,
+              "voraussetzung": "fremder Zugang",
+              "person": "Mira",
+              "material": "Testfall A17",
+              "ersatz": ""
+            },
+            {
+              "titel": "Eigenen Zugang einrichten",
+              "beginn": "12:00",
+              "dauer": 30,
+              "voraussetzung": "eigener Zugang",
+              "person": "Tobias",
+              "material": "",
+              "ersatz": "Papierfälle weiterbearbeiten"
+            },
+            {
+              "titel": "Angeleitete Übung im eigenen Konto",
+              "beginn": "13:00",
+              "dauer": 90,
+              "voraussetzung": "eigener Zugang",
+              "person": "Dana",
+              "material": "Testfall A18",
+              "ersatz": "Papierfälle; Übung am Folgetag"
+            }
+          ],
+          "rollen": [
+            {
+              "rolle": "Patin",
+              "person": "Mira",
+              "aufgabe": "Beispielfall zeigen — bis elf Uhr verfügbar"
+            },
+            {
+              "rolle": "IT",
+              "person": "Tobias",
+              "aufgabe": "Eigenen Zugang einrichten — ab zwölf Uhr"
+            },
+            {
+              "rolle": "Teamleitung",
+              "person": "Dana",
+              "aufgabe": "Begrüßung, Übung am Nachmittag, Tagesabschluss"
+            }
+          ],
+          "uebergabe": [
+            {
+              "wo": "",
+              "offen": ""
+            }
+          ]
+        }
+      },
+      {
+        "id": "geordnet",
+        "titel": "Nach Voraussetzungen",
+        "beschreibung": "Vormittags der Beispielfall mit der Patin, ab zwölf der eigene Zugang — mit Ersatzweg.",
+        "zustand": {
+          "tag": [
+            {
+              "titel": "Begrüßung und Rundgang",
+              "beginn": "09:00",
+              "dauer": 30,
+              "voraussetzung": "keine",
+              "person": "Dana",
+              "material": "",
+              "ersatz": ""
+            },
+            {
+              "titel": "Beispielfall gemeinsam besprechen",
+              "beginn": "09:30",
+              "dauer": 75,
+              "voraussetzung": "Patin",
+              "person": "Mira",
+              "material": "Beispielfall auf Papier",
+              "ersatz": ""
+            },
+            {
+              "titel": "Handbuch und Papierfälle lesen",
+              "beginn": "11:00",
+              "dauer": 45,
+              "voraussetzung": "keine",
+              "person": "Dana",
+              "material": "Handbuch „Anfragen“, drei Papierfälle",
+              "ersatz": ""
+            },
+            {
+              "titel": "Eigenen Zugang einrichten",
+              "beginn": "12:00",
+              "dauer": 30,
+              "voraussetzung": "eigener Zugang",
+              "person": "Tobias",
+              "material": "",
+              "ersatz": "Papierfälle weiterbearbeiten"
+            },
+            {
+              "titel": "Angeleitete Übung im eigenen Konto",
+              "beginn": "13:00",
+              "dauer": 90,
+              "voraussetzung": "eigener Zugang",
+              "person": "Dana",
+              "material": "Testfall A17",
+              "ersatz": "Papierfälle; Übung am Folgetag"
+            },
+            {
+              "titel": "Tagesabschluss",
+              "beginn": "14:30",
+              "dauer": 30,
+              "voraussetzung": "keine",
+              "person": "Dana",
+              "material": "",
+              "ersatz": ""
+            }
+          ],
+          "rollen": [
+            {
+              "rolle": "Patin",
+              "person": "Mira",
+              "aufgabe": "Beispielfall zeigen — bis elf Uhr verfügbar"
+            },
+            {
+              "rolle": "IT",
+              "person": "Tobias",
+              "aufgabe": "Eigenen Zugang einrichten — ab zwölf Uhr"
+            },
+            {
+              "rolle": "Teamleitung",
+              "person": "Dana",
+              "aufgabe": "Begrüßung, Übung am Nachmittag, Tagesabschluss"
+            }
+          ],
+          "uebergabe": [
+            {
+              "wo": "Handbuch „Anfragen“, Kapitel 1 bis 3",
+              "offen": "Zweiter Testfall A18 — morgen um neun mit Dana."
+            }
+          ]
+        }
+      },
+      {
+        "id": "folgetag",
+        "titel": "Zugang erst morgen",
+        "beschreibung": "Die Gegenprobe: Der Zugang kommt erst am Folgetag. Der erste Tag trägt trotzdem.",
+        "zustand": {
+          "tag": [
+            {
+              "titel": "Begrüßung und Rundgang",
+              "beginn": "09:00",
+              "dauer": 30,
+              "voraussetzung": "keine",
+              "person": "Dana",
+              "material": "",
+              "ersatz": ""
+            },
+            {
+              "titel": "Beispielfall gemeinsam besprechen",
+              "beginn": "09:30",
+              "dauer": 75,
+              "voraussetzung": "Patin",
+              "person": "Mira",
+              "material": "Beispielfall auf Papier",
+              "ersatz": ""
+            },
+            {
+              "titel": "Handbuch und Papierfälle lesen",
+              "beginn": "11:00",
+              "dauer": 45,
+              "voraussetzung": "keine",
+              "person": "Dana",
+              "material": "Handbuch „Anfragen“, drei Papierfälle",
+              "ersatz": ""
+            },
+            {
+              "titel": "Papierfälle bearbeiten und besprechen",
+              "beginn": "13:00",
+              "dauer": 90,
+              "voraussetzung": "keine",
+              "person": "Dana",
+              "material": "drei Papierfälle",
+              "ersatz": ""
+            },
+            {
+              "titel": "Tagesabschluss",
+              "beginn": "14:30",
+              "dauer": 30,
+              "voraussetzung": "keine",
+              "person": "Dana",
+              "material": "",
+              "ersatz": ""
+            }
+          ],
+          "rollen": [
+            {
+              "rolle": "Patin",
+              "person": "Mira",
+              "aufgabe": "Beispielfall zeigen — bis elf Uhr verfügbar"
+            },
+            {
+              "rolle": "IT",
+              "person": "Tobias",
+              "aufgabe": "Eigenen Zugang einrichten — ab zwölf Uhr"
+            },
+            {
+              "rolle": "Teamleitung",
+              "person": "Dana",
+              "aufgabe": "Begrüßung, Übung am Nachmittag, Tagesabschluss"
+            }
+          ],
+          "uebergabe": [
+            {
+              "wo": "Handbuch „Anfragen“, Kapitel 1 bis 3",
+              "offen": "Der Zugang kommt morgen. Einrichtung um neun mit Tobias, danach die angeleitete Übung im eigenen Konto."
+            }
+          ]
+        }
+      }
+    ],
+    "grenzen": [
+      "Die Mappe prüft Zeiten und ob etwas eingetragen ist. Ob ein Schritt fachlich sinnvoll ist, beurteilt sie nicht.",
+      "Wer wann verfügbar ist und wann ein Zugang kommt, steht hier als Annahme des Falls — im eigenen Betrieb muss man es erfragen.",
+      "Ein Einarbeitungsplan ersetzt keine Regeln des Unternehmens zu Zugängen, Daten und Probezeit; die gelten zusätzlich.",
+      "Namen, Rollen und Zeiten sind erfunden. Trag hier keine echten Zugangsdaten und keine Daten echter Personen ein."
+    ],
+    "export": {
+      "datei": "einarbeitungsplan.md",
+      "knopf": "Einarbeitungsplan"
+    },
+    "schritte": [
+      {
+        "id": "voraussetzungen",
+        "titel": "Voraussetzungen",
+        "kurz": "Was hängt woran?",
+        "einfuehrung": "Der Zettel für den ersten Tag ist schnell geschrieben: begrüßen, im System arbeiten, Beispielfall, Übung. Ob er trägt, entscheidet eine Spalte, die auf dem Zettel fehlt — die Voraussetzung. Im Fall gibt es zwei: Die Patin ist nur bis elf Uhr da, und der eigene Zugang steht erst ab zwölf.",
+        "auftrag": "Lies den Plan „Wie geplant“ Schritt für Schritt: Was braucht jeder Schritt, um stattfinden zu können? Vergleiche mit dem, was die Prüfung meldet. Welche Schritte stehen zur falschen Zeit?",
+        "aufloesung": "Zwei Schritte stehen zur falschen Zeit. Der Testfall im System beginnt um halb zehn — der eigene Zugang kommt erst um zwölf. Und der Beispielfall mit der Patin läuft bis zwölf — sie ist nur bis elf da. Dazu fehlen zwei Angaben: Die Übung am Nachmittag hat keine Ansprechperson, und für nichts, was am Zugang hängt, gibt es einen Ersatzweg. Vier Meldungen zum Tagesplan, und keine davon betrifft die Aufgaben selbst — nur ihre Reihenfolge und zwei fehlende Angaben. Die fünfte Meldung gehört zur Wissensübergabe; sie kommt im letzten Schritt dran.",
+        "fokus": [
+          "tag"
+        ]
+      },
+      {
+        "id": "ordnen",
+        "titel": "Ordnen",
+        "kurz": "Erst, was schon geht",
+        "einfuehrung": "Die Aufgaben bleiben dieselben. Sie tauschen nur die Plätze: Nach vorn kommt, was keinen Zugang braucht und die Patin nutzt, solange sie da ist. Was am Zugang hängt, rückt hinter die Einrichtung.",
+        "auftrag": "Ordne die Aufgaben nach Voraussetzungen und plane eine Alternative. Verschiebe die Schritte so, dass die Prüfung nichts mehr meldet — oder lade „Nach Voraussetzungen“ und vergleiche mit deinem Plan.",
+        "aufloesung": "Vormittags bespricht sie mit einer Ansprechperson einen Beispielfall. Nach der Einrichtung folgt die angeleitete Übung im eigenen Konto. Im geordneten Plan heißt das: um halb zehn der Beispielfall mit der Patin, fertig um Viertel vor elf; um zwölf richtet die IT den Zugang ein; um eins beginnt die Übung. Dazwischen liegen Handbuch und Papierfälle — Arbeit, die keinen Zugang braucht.",
+        "fokus": [
+          "tag"
+        ]
+      },
+      {
+        "id": "alternative",
+        "titel": "Alternative",
+        "kurz": "Und wenn der Zugang nicht kommt?",
+        "einfuehrung": "Ein Plan, der nur aufgeht, wenn alles klappt, ist eine Hoffnung. Zu jedem Schritt, der am Zugang hängt, gehört deshalb ein Ersatzweg. Und eine Abkürzung liegt nahe, die keine ist: mit dem Zugang einer Kollegin arbeiten.",
+        "auftrag": "Lade „Mit fremdem Zugang“ und lies die Meldung. Lade danach „Zugang erst morgen“: Was trägt den ersten Tag, wenn der Zugang ganz ausfällt — und wo ist festgehalten, wie es am Folgetag weitergeht?",
+        "aufloesung": "Fremde Zugangsdaten sind keine Lösung: Was unter Miras Namen im System geschieht, lässt sich später niemandem mehr zuordnen. Die Alternative steht im Plan selbst — bei Verzögerung bleiben Papierfälle verfügbar. Kommt der Zugang erst morgen, wird aus der Übung am Nachmittag die Arbeit an den Papierfällen, und im Feld „noch offen“ steht, dass die Einrichtung am Folgetag um neun beginnt. Am Zugang hängen dann null statt 120 Minuten — und der Tag geht trotzdem auf.",
+        "fokus": [
+          "tag",
+          "uebergabe"
+        ]
+      },
+      {
+        "id": "uebergabe",
+        "titel": "Übergabe",
+        "kurz": "Rollen und Wissen",
+        "einfuehrung": "Zum Plan gehören zwei Dinge, die keine Uhrzeit haben: Wer ist wofür zuständig — und wo steht, was die neue Kollegin wissen muss, wenn gerade niemand Zeit hat?",
+        "auftrag": "Prüfe die Rollen: Steht für jede Aufgabe des Tages jemand ein? Trag ein, wo das Wissen steht und was am Abend noch offen ist. Lade danach deinen Einarbeitungsplan herunter.",
+        "aufloesung": "Drei Rollen tragen den Tag: die Patin für den Beispielfall, die IT für den Zugang, die Teamleitung für Begrüßung, Übung und Abschluss. Jeder Schritt nennt seine Ansprechperson; was am Zugang hängt, nennt seinen Ersatzweg. Und die Wissensübergabe hat einen Ort — das Handbuch — statt nur einen Menschen. So bleibt der Plan lesbar, auch wenn die Patin um elf geht.",
+        "fokus": [
+          "rollen",
+          "uebergabe"
+        ]
+      }
+    ]
+  }
+}

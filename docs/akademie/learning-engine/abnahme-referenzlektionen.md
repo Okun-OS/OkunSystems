@@ -154,9 +154,31 @@ der Lektionen darf nur laden, was auf einer Liste steht (Test „Null KI im
 Betrieb“); und der Testserver lief ohne `ANTHROPIC_API_KEY` — die einzige
 Variable, aus der die Anwendung einen KI-Schlüssel liest.
 
-Das Protokoll des jüngsten Laufs — inzwischen über alle 33 Lektionen, ohne
+Das Protokoll des jüngsten Laufs — inzwischen über alle 40 Lektionen, ohne
 Verstoß: [laufzeitkosten-2026-12-12.md](laufzeitkosten-2026-12-12.md). Die
 Tabelle oben zeigt den Lauf der ersten Lieferung.
+
+**Ein Fehlalarm, und was sich dadurch geändert hat.** Ein Lauf über 40
+Lektionen meldete 42-mal „Schlüssel (Replicate) in einer Anfrage“ — in
+allen Anfragen an den eigenen Server zwischen zwei Sitzungsabfragen, auch
+in denen nach Schriften und Symbolen; in keiner Antwort. Die einzige
+Stelle, die in all diesen Anfragen steht und zwischen zwei Sitzungsabfragen
+wechselt, ist das Sitzungs-Cookie der Anmeldung: verschlüsselter Zufall,
+627 Zeichen, bei jedem Seitenaufruf neu ausgestellt. Andere Cookies als die
+drei der Anmeldung gibt es nicht; im Code und in den Inhalten steht keine
+solche Zeichenfolge; der Testserver hat keine solche Variable. Ein
+Zufallstreffer der Form `r8_` plus 30 Buchstaben und Ziffern ist je Cookie
+selten (Größenordnung 0,002 Prozent), über viele Läufe mit je einigen
+hundert Cookies aber nicht ausgeschlossen. Direkt nachsehen ließ es sich
+nicht mehr, weil der Test die Fundstelle bis dahin nicht festhielt.
+
+Seitdem gilt: Der Test nennt die Fundstelle (Adresse, Kopf mit Namen,
+Körper). Die drei Cookies der eigenen Anmeldung bleiben bei der Suche außen
+vor — nur sie, und nur an den eigenen Host; jeder andere Kopf, jedes andere
+Cookie, jede Adresse und jeder Körper wird weiter durchsucht. Vor jedem Lauf
+prüft der Test sich selbst: Er muss einen Probeschlüssel in Adresse, Kopf,
+Körper, einem fremden Cookie und einem Sitzungs-Cookie an einen fremden Host
+finden und darf ihn im eigenen Sitzungs-Cookie nicht melden.
 
 ### Gewicht
 
@@ -253,12 +275,14 @@ gemessen.
 | `vorlagen` | 03.10 | nur eine Lektionsdatei |
 | `rechner` | 02.08, 07.08, 14.01, 14.03 | nur eine Lektionsdatei |
 | `matrix` | 14.02 | nur eine Lektionsdatei |
-| weitere Vorlagen | — | je Vorlage Engine, Oberfläche, Schema: Szenario, Workspace, Datenlabor, Agent, Sicherheit, Vergleich, Datenbank, Software — zusammen 22 Kennungen |
+| `workspace` | 04.02, 04.07, 05.06, 09.04, 12.05, 15.02, 15.04 | eine weitere Kennung (06.06): eine Lektionsdatei und eine druckbare Fassung |
+| weitere Vorlagen | — | je Vorlage Engine, Oberfläche, Schema: Szenario, Datenlabor, Agent, Sicherheit, Vergleich, Datenbank, Software — zusammen 14 Kennungen |
 
 Die Zuordnung je Kennung und der Stand stehen im Katalog
 (`content/akademie/katalog.json`) und in der Verwaltung. Von 55 Kennungen
-liegen 33 als Datei vor — alle 20 Animationen und 13 der 35 interaktiven
-Lektionen; für 22 fehlt die Vorlage noch.
+liegen 40 als Datei vor — alle 20 Animationen und 20 der 35 interaktiven
+Lektionen. Für eine weitere gibt es die Vorlage (Arbeitsmappe); für 14
+fehlt sie noch.
 
 ## 6. Rückweg
 
@@ -632,6 +656,83 @@ Pixel zu breit — ein abgeschnittener Titel in der Rangfolge hatte die Spalte
 aufgedrückt. Die Browser-Abnahme hat das gemeldet; die Spalten dürfen jetzt
 schmaler werden als ihr Inhalt.
 
+### Die Arbeitsmappe und ihre sieben Lektionen
+
+Die neunte Vorlage (`workspace`) ist für die acht Kennungen gedacht, an
+deren Ende ein Arbeitsdokument zum Mitnehmen steht. Sie besteht aus
+Bereichen — Listen mit Einträgen oder einzelne Karten —, deren Felder eine
+Art haben (Text, Zahl, Auswahl, Uhrzeit, Datum, Haken). Regeln prüfen den
+Stand und sagen in ganzen Sätzen, was nicht aufgeht: zwei Blöcke, die sich
+überschneiden; ein Puffer, der fehlt; ein Schritt, der vor seiner
+Voraussetzung liegt; eine verpasste Frist; ein fehlender Eintrag; eine
+Quelle, die zum gefragten Zeitpunkt nicht mehr gilt. Kennzahlen rechnen mit
+den Formeln des Rechners. Vorbereitete Stände lassen sich laden; das
+Dokument lässt sich als Markdown-Datei mitnehmen.
+
+Drei Bilder gibt es, je nach Lektion:
+
+- **Zeitplan** — Einträge als Blöcke über der Uhr, Konflikte rot, der
+  Puffer schraffiert (04.02, 09.04, 15.04).
+- **Leiste** — Einträge nach einer Zahl aufgereiht; in 15.04 die
+  Entscheidungen über 13 Wochen.
+- **Gültigkeit** — je Eintrag ein Balken von „gilt ab“ bis „gilt bis“ über
+  den Monaten, eine Marke am gefragten Monat. Was dort gilt, ist grün; was
+  nicht gilt, blass; worauf sich die Antwort trotzdem stützt, rot. Darunter
+  steht dasselbe in Sätzen (05.06).
+
+Freie Texte werden angezeigt und exportiert, aber nie ausgewertet — geprüft
+wird nur, was sich nach festen Regeln prüfen lässt. Das steht auch so unter
+der Prüfung. Die Mappe vergibt keine Note und kein Zertifikat; in 15.02
+steht das ausdrücklich im Hinweis über der Bühne und in den Grenzen.
+
+| Lektion | Praxisfall | Was die Schritte zeigen |
+|---|---|---|
+| **04.02** Zeitmanagement und Tagesplanung | „Ein Kalender mit Luft“ | Von 180 Minuten Anwesenheit sind 120 frei; die drei Aufgaben brauchen 150. Mit zehn Minuten Puffer passt um neun und um elf je ein Block. Alle drei hintereinander: Die zweite läuft in den Termin, der Puffer fehlt. Die dritte braucht einen anderen Zeitraum — welche wartet, entscheiden Priorität und Frist. Gegenprobe: derselbe Termin um halb zehn lässt wieder 120 Minuten frei, aber nur einen Block zu. |
+| **04.07** Dein persönliches KI-Produktivitätssystem | „Der Wochenabschluss“ | Zehn Punkte in einer Liste: fünf Notizen, zwei Fristen, drei Ideen. Ein Ablauf aus Eingang, täglicher Auswahl und Freitagsrückblick, jeder Schritt mit Auslöser, Werkzeug, Prüfschritt und Verantwortung. Morgens zuerst die Fristen; freitags für jeden Rest Termin, Delegation oder Streichen. Die Zahl für die Testwoche: Punkte ohne Entscheidung — am Montag zehn, mit Wochenabschluss null. Gegenprobe: ohne Freitag bleiben drei, genau die drei Ideen. |
+| **05.06** Wissensmanagement und interne Dokumentation | „Eine Antwort mit Ablaufdatum“ | Zwei Fassungen, zwei Büros — keine ist falsch, sie gelten nacheinander. Die FAQ bekommt das Ende, das ihr fehlt (bis Mai); der Umzugsplan gilt ab Juni. Erst der gefragte Monat entscheidet: Mai Büro 2, Juli Büro 4. Wer im Juli aus der FAQ antwortet, bekommt die Meldung „gilt nur bis Mai“ und einen roten Balken. Der Wissenseintrag für Juli nennt Beleg und Gültigkeit; die fehlende zuständige Person bleibt als Hinweis stehen. Parken bleibt ungeklärt — und „ungeklärt“ ist eine vollständige Antwort. |
+| **09.04** Onboarding und Mitarbeiterentwicklung | „Der erste Arbeitstag“ | Der Plan vom Zettel scheitert an zwei Voraussetzungen: Zugang erst ab zwölf, Patin nur bis elf. Geordnet: vormittags der Beispielfall mit der Patin, nach der Einrichtung die Übung im eigenen Konto. Ein fremder Zugang ist immer ein Befund. Gegenprobe: Kommt der Zugang erst am Folgetag, tragen die Papierfälle den Tag. Dazu Rollen und der Ort des Wissens. |
+| **12.05** Von der Idee zum professionellen Softwarekonzept | „Eine Anforderung, die sich testen lässt“ | Aus „Die App soll offene Anfragen übersichtlich zeigen“ wird ein Konzept: zwei Aktionen in Version 1 (ansehen, Ort nachtragen), der Rest unter „später“; eine Nutzergruppe, die nur das eigene Team sieht; vier Felder, jedes mit Zweck. Drei Akzeptanzkriterien mit Ausgangslage, Aktion und sichtbarem Ergebnis: Ort fehlt, Daten vollständig, Liste leer. Gegenproben: „Zwei von drei“ — die leere Liste fehlt; „Alles in Version 1“ — fünf Aktionen, neun Felder, kein prüfbares Kriterium. Dazu die Tests für Neuladen und fremdes Team. |
+| **15.02** Das große KI-Abschlussprojekt | „Der Nachweis am eigenen Projekt“ | Ein Pilot mit Ziel, Grenze und einem Ablauf, in dem feststeht, wo ein Mensch prüft. Drei Fälle — vollständig, fehlend, widersprüchlich —, jeder mit erwarteter Ausgabe vor dem Lauf, tatsächlichem Ergebnis und Änderung. „Plan ohne Nachweis“ meldet: Ohne tatsächliches Ergebnis ist es ein Plan. Die Rechnung des Praxisfalls: bei zwei Minuten Kontrolle 90 € Gegenwert im Monat und drei Monate bis zur Einrichtung, bei vier Minuten ein Minus von 10 €. Dazu Risiken mit Maßnahme und eine Selbstprüfung zum Abhaken. |
+| **15.04** Dein persönlicher Plan für die nächsten 90 Tage | „Der erste Termin steht“ | Der erste Block minutengenau: zehn, zwanzig, fünfzehn Minuten — genau 45. Vier Abschnitte mit 75 Minuten passen nicht. Zwei Entscheidungen auf der Leiste der 13 Wochen: Wiederholbarkeit in Woche 4, Nutzen in Woche 12. Ohne Messwert meldet die Prüfung „eine Meinung mit Termin“. 45 Minuten je Woche sind in zwölf Wochen neun Stunden — dazu muss das Ziel passen. |
+
+**Was die Lektionen hinzufügen, das die Mappen nicht vorgeben:** in 04.02
+die Namen der drei Aufgaben, ihre Prioritäten, die Frist des Angebots und
+die Gegenprobe mit dem Termin um halb zehn; in 09.04 die einzelnen Schritte
+des Tages mit ihren Zeiten, die drei Rollen mit erfundenen Vornamen, das
+Handbuch als Ort des Wissens und das Ende des Tages um 15 Uhr. Die Angaben
+„Patin bis elf“ und „Zugang ab zwölf“ stammen aus dem Praxisfall R23. In
+15.04 kommen hinzu: der Dienstag um acht als Beispieltermin, das, was nach
+jedem Abschnitt vorliegt, die Messwerte der beiden Entscheidungen und das
+ausformulierte Ziel. In 04.07: die zehn Punkte der Liste mit ihren Namen,
+die Uhrzeiten der Auslöser und die Dauer der Schritte. In 12.05: das Ziel
+und die Grenze in je einem Satz, die Nutzergruppe, das Feld für die Gäste,
+die Aktionen unter „später“ und die überladene Gegenfassung; die
+Beispieldaten A17 und A18 und die Tests für Neuladen und fremdes Team
+stammen aus dem Praxisfall R05. In 15.02: der Ablauf in vier Schritten, die
+Wortlaute der drei Eingaben, die beiden Abweichungen beim ersten Lauf (die
+Rückfrage nach dem Budget, der übernommene Ort) samt Änderung, die drei
+Risiken und die Selbstprüfung; die Zahlen der Rechnung stammen aus dem
+Praxisfall R25. In 05.06: der Wortlaut der Frage, der Status „unklar“ der
+FAQ, der Prüftermin und der Stand „Mit Verantwortung“ mit einer erfundenen
+Person; die Fragen nach Mai, Juli und Parkplatz stammen aus dem Praxisfall
+R10, der die alte Quelle „Hausplan“ nennt — die Lektion folgt der Mappe und
+nennt sie „FAQ“.
+Redaktionell ist nichts davon abgenommen; 09.04 trägt den Vermerk der Mappe
+„Fachprüfung erforderlich, keine Einzelfallberatung“, 15.02 den Vermerk
+„Bewertungsfunktionen nur nach Freigabe“ — die Lektion bewertet nichts.
+
+**Beim Prüfen gefunden und behoben:** Auswahlfelder mit zehn oder elf
+Zeichen langen Einträgen („KI-Werkzeug“) wurden in der schmalen Spalte
+abgeschnitten; sie bekommen jetzt die doppelte Breite. Kurze Textfelder schnitten Sätze ab —
+in einer Lektion, deren Inhalt aus Sätzen besteht (Akzeptanzkriterien,
+Prüfschritte), war die Musterlösung nur durch Scrollen im Feld lesbar. Die
+Felder brechen jetzt um und wachsen mit ihrem Inhalt. Und der Browser-Test
+selbst hatte einen Fehler: Beim Eintragen von Hand ersetzte er auch in
+Texten den ersten Punkt durch ein Komma, was nur für Zahlen gedacht war.
+
+Für die achte Kennung der Vorlage (06.06, Markenidentität) fehlt noch die
+Lektionsdatei; sie braucht außerdem eine druckbare Fassung.
+
 ### Nichts geht beim Verlassen verloren
 
 Beim Bau des Browser-Tests fiel auf: Wer innerhalb von gut einer Sekunde
@@ -667,10 +768,10 @@ da) und ein Testkonto.
 
 | Prüfung | Ergebnis |
 |---|---|
-| `npm run test:lernen` | 109 von 109 — neu: Ton und Assets; unbestätigte Ausführung und Dublette; Zeiten und Prozesskarte; KI-Schritt und Abhängigkeiten; Prüfstand; Sprachmodell; Vorlagenkarte; Formelleser und Rechner; Bewertungsmatrix (Punkte, Rangfolge, Probe, Begründung, Export); für jede Werkbank-Lektion: Start ungelöst, Auflösung trifft; für 01.05, 03.08, 03.10, 02.08, 07.08, 14.01, 14.02 und 14.03: Die Datei trägt, was ihre Auflösungstexte behaupten; für jede Animation: Zeitplan, Lesetempo, Denkpause, Textfassung, Musterlösung wörtlich gesprochen, Aufnahme passt Zeile für Zeile zum Sprechertext; eigene Tests für die Matrix in 07.02, die Zeitachsen in 10.03 und Rechtsstand und Quellen in 13.02 |
+| `npm run test:lernen` | 131 von 131 — neu: Ton und Assets; unbestätigte Ausführung und Dublette; Zeiten und Prozesskarte; KI-Schritt und Abhängigkeiten; Prüfstand; Sprachmodell; Vorlagenkarte; Formelleser und Rechner; Bewertungsmatrix (Punkte, Rangfolge, Probe, Begründung, Export); Arbeitsmappe (Feldarten, Regeln, Zeitplan, Zeitfenster und Frist, Gültigkeit am Stichwert, Größen und Kennzahlen, Dokument, Ablehnen fehlerhafter Vorlagen); für jede Werkbank-Lektion: Start ungelöst, Auflösung trifft; für 01.05, 03.08, 03.10, 02.08, 07.08, 14.01, 14.02 und 14.03: Die Datei trägt, was ihre Auflösungstexte behaupten; für jede Animation: Zeitplan, Lesetempo, Denkpause, Textfassung, Musterlösung wörtlich gesprochen, Aufnahme passt Zeile für Zeile zum Sprechertext; eigene Tests für die Matrix in 07.02, die Zeitachsen in 10.03 und Rechtsstand und Quellen in 13.02; für jede der sieben Mappen-Lektionen: Die Szenarien ergeben, was die Auflösungstexte behaupten; für jede Mappen-Lektion: Anfang ist ein Szenario, eines geht auf, eines nicht |
 | `npm run test:unit` | 279 von 279 |
 | Typprüfung, Lint der geänderten Dateien, `next build` | ohne Befund |
-| `npm run test:lernen-browser` über alle 33 Lektionen | 405 von 405 |
+| `npm run test:lernen-browser` über alle 40 Lektionen | 536 von 536 |
 | Browser, 03.06 · 10.02 · 10.10 (Desktop, Selbstkontrolle an, Telefonbreite) | 50 von 50 (Stand vor dem Rechner) |
 | Browser, 01.05 · 03.08 · 03.10 (Desktop, Selbstkontrolle an, Telefonbreite) | 41 von 41 (Stand vor dem Rechner) |
 | Browser, die drei Referenzlektionen | 66 von 66 (Stand vor dem Rechner) |
@@ -679,8 +780,9 @@ da) und ein Testkonto.
 | Barrierefreiheit (axe, WCAG 2 A/AA), 31 Zustände in neun Lektionen | ohne Befund (Stand vor dem Rechner) |
 | Barrierefreiheit, Tastatur, Export und Telefonbreite der vier Rechner-Lektionen, je neun Zustände | ohne Befund |
 | Barrierefreiheit (axe), Tastatur und Telefonbreite der Bewertungsmatrix 14.02, zehn Zustände | ohne Befund |
+| Barrierefreiheit (axe), Tastatur und Telefonbreite der sieben Mappen-Lektionen, je acht bis elf Zustände | ohne Befund; Bildschirmfotos aller sieben angesehen |
 | Bilder aller 20 Animationen, je Szene eines: Text im Bild, nichts breiter als sein Kasten, kein Kasten am Untertitel, keine Kästen ineinander | ohne Befund bis auf eine gewollte Stelle (01.04: die Jahreszahlen 2017 und 2018 stehen versetzt übereinander); die Bögen der zwölf neuen Animationen sind angesehen |
-| Laufzeitkosten über alle 33 Lektionen | kein Verstoß: kein fremder Host, kein KI-Dienst, kein Schlüssel, alle Bühnen ohne Netz bedienbar |
+| Laufzeitkosten über alle 40 Lektionen | kein Verstoß: kein fremder Host, kein KI-Dienst, kein Schlüssel, alle Bühnen ohne Netz bedienbar |
 
 Zwei Adressen sind dazugekommen, beide auf dem eigenen Server: die
 Auslieferung der Sprecheraufnahme (`/api/akademie/lektionsasset`) und das
@@ -690,7 +792,7 @@ Die Zeilen eins bis vier und die letzten drei stammen aus dem Durchlauf
 auf dem Stand, der übergeben wird (12. Dezember 2026). Die Zeilen mit dem
 Vermerk „Stand vor dem Rechner“ liefen zuletzt vor dem Einbau der
 Rechner-Vorlage und sind seither nicht wiederholt; was sie prüfen, deckt
-der Test im Repository (Zeile vier) für alle 33 Lektionen großenteils ab.
+der Test im Repository (Zeile vier) für alle 40 Lektionen großenteils ab.
 Die Prüfung der vier Rechner-Lektionen stammt vom Stand vor der Matrix.
 Alle Abnahmen außer Zeile eins bis vier und dem Laufzeitkosten-Test liefen
 mit dem Testwerkzeug der Entwicklungsumgebung und liegen nicht im
