@@ -1,6 +1,6 @@
 # Laufzeitkosten-Test
 
-Stand: 2026-12-12T04:08:00.001Z · Server: http://localhost:3123 · 40 Lektion(en) · 29 gesperrte KI-Dienste
+Stand: 2026-12-12T04:54:45.200Z · Server: http://localhost:3123 · 41 Lektion(en) · 29 gesperrte KI-Dienste
 
 **Ergebnis: kein Verstoß.** Kein Aufruf eines KI-Dienstes, kein Schlüssel im Browser, die Bühnen laufen ohne Netz.
 
@@ -19,7 +19,8 @@ Stand: 2026-12-12T04:08:00.001Z · Server: http://localhost:3123 · 40 Lektion(e
 | [TEST] 03.10 · Ein eigenes professionelles Prompt-System aufbauen | 55 | keine | 7 | 6 | keine |
 | [TEST] 04.02 · Zeitmanagement und Tagesplanung | 70 | keine | 7 | 7 | keine |
 | [TEST] 04.07 · Dein persönliches KI-Produktivitätssystem | 70 | keine | 7 | 7 | keine |
-| [TEST] 05.06 · Wissensmanagement und interne Dokumentation | 68 | keine | 7 | 7 | keine |
+| [TEST] 05.06 · Wissensmanagement und interne Dokumentation | 70 | keine | 7 | 7 | keine |
+| [TEST] 06.06 · Markenidentität und konsistente Inhalte | 68 | keine | 8 | 8 | keine |
 | [TEST] 07.02 · Markt- und Wettbewerbsanalysen | 72 | keine | 3 | 3 | keine |
 | [TEST] 07.08 · Marketingdaten analysieren und optimieren | 70 | keine | 6 | 6 | keine |
 | [TEST] 08.01 · KI entlang der Customer Journey | 72 | keine | 3 | 3 | keine |
@@ -186,6 +187,17 @@ Ohne Netz versucht (und gescheitert, ohne die Bühne zu stören):
 - 1 × Serveraktion (Speichern, Fortschritt)
 
 ### [TEST] 05.06 · Wissensmanagement und interne Dokumentation
+
+- 46 × Seitenwechsel (Vorabladen)
+- 19 × ausgelieferter Code und Schrift
+- 2 × Anmeldung
+- 1 × Seite oder Datei
+- 1 × Serveraktion (Speichern, Fortschritt)
+
+Ohne Netz versucht (und gescheitert, ohne die Bühne zu stören):
+- 1 × Serveraktion (Speichern, Fortschritt)
+
+### [TEST] 06.06 · Markenidentität und konsistente Inhalte
 
 - 44 × Seitenwechsel (Vorabladen)
 - 19 × ausgelieferter Code und Schrift

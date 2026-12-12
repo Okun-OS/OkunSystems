@@ -311,6 +311,8 @@ async function bediene(seite) {
       if (geschrieben) getan.push("In die Mappe schreiben");
       await warte(300);
     }
+    // Die Druckfassung entsteht im Browser — auch sie darf nichts laden.
+    await klicke("Druckfassung erzeugen", /^Druckfassung$/, 300, 'section[aria-label="Prüfung"]');
     await klicke("Auflösung ansehen", /^Mit der Auflösung vergleichen$/, 300);
     await klicke("Nächster Schritt", /^Weiter: /, 400);
   }

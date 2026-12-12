@@ -7,14 +7,16 @@
  * nicht aufgeht: zwei Blöcke, die sich überschneiden, ein Puffer, der fehlt,
  * ein Schritt ohne Ansprechperson. Geprüft wird nach festen Regeln — kein
  * Modell liest mit, freie Texte werden angezeigt und exportiert, aber nie
- * bewertet.
+ * bewertet. Die eine Ausnahme ist dokumentiert und mechanisch: Die Regel
+ * `woerter` sucht in einem Text nach den Wörtern einer Liste, die in der
+ * Mappe selbst steht — sie zählt Treffer, sie versteht nichts.
  */
 
 import { berechne, type Kennzahl } from "./rechner";
 
 export const MAPPE_ENGINE = 1;
 
-export type Feldart = "text" | "lang" | "zahl" | "wahl" | "zeit" | "datum" | "haken";
+export type Feldart = "text" | "lang" | "zahl" | "wahl" | "zeit" | "datum" | "haken" | "farbe";
 
 export type Feld = {
   key: string;
@@ -100,6 +102,8 @@ export function alsWert(feld: Feld, roh: unknown): Wert {
       return typeof roh === "string" && minuten(roh) !== null ? alsUhrzeit(minuten(roh)!) : null;
     case "datum":
       return typeof roh === "string" && istDatum(roh.trim()) ? roh.trim() : null;
+    case "farbe":
+      return typeof roh === "string" && /^#[0-9a-f]{6}$/i.test(roh.trim()) ? roh.trim().toLowerCase() : null;
     case "lang":
       return typeof roh === "string" ? roh.slice(0, LANG_MAX) : "";
     default:
@@ -172,6 +176,16 @@ export type Regel =
    * Einträge ganz ohne `von` und `bis` meldet diese Regel nicht.
    */
   | (Regelkopf & { art: "gilt"; von: string; bis: string; name?: string; stich: { bereich: string; feld: string }; wenn?: Bedingung })
+  /** Zwei Farben eines Eintrags stehen im Kontrast von mindestens … zu eins (nach WCAG 2). Fehlt eine Farbe, schweigt die Regel. */
+  | (Regelkopf & { art: "kontrast"; vorder: string; hinter: string; mindestens: number; wenn?: Bedingung })
+  /**
+   * Ein Text gegen eine Wortliste, die in einem anderen Bereich der Mappe steht:
+   * `verboten` meldet jedes Wort der Liste, das im Text vorkommt; `verlangt`
+   * meldet einen Text, in dem keines vorkommt. Gesucht werden ganze Wörter;
+   * Groß- und Kleinschreibung zählt nur bei Einträgen, deren Haken `genau` gesetzt ist.
+   * Leere Texte und eine leere Liste meldet die Regel nicht.
+   */
+  | (Regelkopf & { art: "woerter"; feld: string; name?: string; modus: "verboten" | "verlangt"; liste: Wortliste; wenn?: Bedingung })
   /** Wie viele Einträge es gibt (auf die `wenn` zutrifft). */
   | (Regelkopf & { art: "anzahl"; wenn?: Bedingung; mindestens?: number; hoechstens?: number })
   /** Die Summe eines Zahlenfeldes. */
@@ -190,6 +204,9 @@ export type Regel =
   /** Ein eingeplanter Eintrag endet spätestens zu der Uhrzeit, die in seinem Feld `frist` steht. */
   | (Regelkopf & { art: "frist"; start: string; dauer: string; name: string; frist: string });
 
+/** Woher die Wörter kommen: ein Bereich mit einer Liste, das Feld mit dem Wort, wahlweise der Haken „genau“ und eine Bedingung an die Einträge. */
+export type Wortliste = { bereich: string; feld: string; genau?: string; nur?: Bedingung };
+
 export type Befund = { regel: string; stufe: "fehler" | "hinweis"; bereich: string; text: string; zeilen: number[] };
 
 export type Block = { zeile: number; name: string; von: number; bis: number };
@@ -206,6 +223,69 @@ export function bloecke(zeilen: Zeile[], start: string, dauer: string, name: str
 }
 
 const spanne = (b: Block) => `${alsUhrzeit(b.von)}–${alsUhrzeit(b.bis)}`;
+
+// ——— Farben und Kontrast ———
+
+/** Die relative Helligkeit einer Farbe nach WCAG 2 — 0 ist Schwarz, 1 ist Weiß. */
+export function helligkeit(hex: unknown): number | null {
+  if (typeof hex !== "string") return null;
+  const m = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(hex.trim());
+  if (!m) return null;
+  const [r, g, b] = [m[1], m[2], m[3]].map((x) => {
+    const c = parseInt(x, 16) / 255;
+    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+/** Das Kontrastverhältnis zweier Farben nach WCAG 2 — von 1 (gleich) bis 21 (Schwarz auf Weiß). */
+export function kontrast(a: unknown, b: unknown): number | null {
+  const x = helligkeit(a);
+  const y = helligkeit(b);
+  if (x === null || y === null) return null;
+  return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+}
+
+/** 4.54 → „4,5:1“ — abgerundet, damit „4,5:1“ nie dasteht, wenn es knapp darunter liegt. */
+export const alsKontrast = (k: number): string => `${(Math.floor(k * 10 + 1e-9) / 10).toLocaleString("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}:1`;
+
+// ——— Wörter in einem Text ———
+
+export type Wort = { wort: string; genau: boolean };
+export type Fundstelle = { wort: string; von: number; bis: number };
+
+/** Die Wörter einer Liste aus dem Stand: ohne leere, ohne doppelte. */
+export function wortliste(liste: Wortliste, zustand: Zustand): Wort[] {
+  const gesehen = new Set<string>();
+  return (zustand[liste.bereich] ?? []).flatMap((z) => {
+    const wort = typeof z[liste.feld] === "string" ? (z[liste.feld] as string).trim() : "";
+    const genau = liste.genau ? z[liste.genau] === true : false;
+    const schluessel = `${genau ? wort : wort.toLocaleLowerCase("de-DE")}|${genau}`;
+    if (!wort || !trifft(liste.nur, z) || gesehen.has(schluessel)) return [];
+    gesehen.add(schluessel);
+    return [{ wort, genau }];
+  });
+}
+
+/**
+ * Wo die Wörter im Text stehen — als ganze Wörter (oder Wortfolgen): „beste“
+ * trifft „die beste Lösung“, nicht „Bestellung“. Ohne `genau` zählt Groß- und
+ * Kleinschreibung nicht. Überlappende Treffer zählen einmal; die Reihenfolge
+ * ist die des Textes.
+ */
+export function fundstellen(text: string, woerter: Wort[]): Fundstelle[] {
+  const funde: Fundstelle[] = [];
+  for (const w of woerter) {
+    const muster = w.wort.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "\\s+");
+    if (!muster) continue;
+    const re = new RegExp(`(?<![\\p{L}\\p{N}])${muster}(?![\\p{L}\\p{N}])`, w.genau ? "gu" : "giu");
+    for (const m of text.matchAll(re)) funde.push({ wort: w.wort, von: m.index, bis: m.index + m[0].length });
+  }
+  funde.sort((a, b) => a.von - b.von || b.bis - a.bis);
+  const aus: Fundstelle[] = [];
+  for (const f of funde) if (aus.length === 0 || f.von >= aus[aus.length - 1].bis) aus.push(f);
+  return aus;
+}
 
 // ——— Gültigkeit: von … bis ———
 
@@ -274,6 +354,22 @@ export function pruefe(bereiche: Bereich[], regeln: Regel[], zustand: Zustand): 
           melde(r.name ? `„${sp.name}“ gilt ${grund}. ${r.meldung}` : `Gilt ${grund}. ${r.meldung}`, [sp.zeile]);
         }
       }
+    } else if (r.art === "kontrast") {
+      zeilen.forEach((z, i) => {
+        const k = trifft(r.wenn, z) ? kontrast(z[r.vorder], z[r.hinter]) : null;
+        if (k !== null && k < r.mindestens) melde(`${r.meldung} (Kontrast ${alsKontrast(k)}, gebraucht ${alsKontrast(r.mindestens)})`, [i]);
+      });
+    } else if (r.art === "woerter") {
+      const woerter = wortliste(r.liste, zustand);
+      const b = bereiche.find((x) => x.id === r.bereich);
+      zeilen.forEach((z, i) => {
+        const text = typeof z[r.feld] === "string" ? (z[r.feld] as string) : "";
+        if (!text.trim() || woerter.length === 0 || !trifft(r.wenn, z)) return;
+        const name = (r.name && typeof z[r.name] === "string" && (z[r.name] as string).trim()) || (b?.art === "karte" ? b.titel : `${b?.eintrag ?? "Eintrag"} ${i + 1}`);
+        const funde = [...new Set(fundstellen(text, woerter).map((f) => text.slice(f.von, f.bis)))];
+        if (r.modus === "verboten" && funde.length) melde(`„${name}“ enthält ${funde.map((f) => `„${f}“`).join(", ")}. ${r.meldung}`, [i]);
+        if (r.modus === "verlangt" && funde.length === 0) melde(`„${name}“: ${r.meldung}`, [i]);
+      });
     } else if (r.art === "anzahl") {
       const treffer = zeilen.flatMap((z, i) => (trifft(r.wenn, z) ? [i] : []));
       if ((r.mindestens !== undefined && treffer.length < r.mindestens) || (r.hoechstens !== undefined && treffer.length > r.hoechstens)) melde(r.meldung, r.hoechstens !== undefined && treffer.length > r.hoechstens ? treffer : []);
@@ -336,7 +432,7 @@ export function pruefe(bereiche: Bereich[], regeln: Regel[], zustand: Zustand): 
 // ——— Größen und Kennzahlen ———
 
 /** Eine Zahl, die aus dem Stand gezählt oder summiert wird — der Stoff für Kennzahlen. */
-export type Groesse = { key: string; bereich: string; art: "anzahl" | "summe"; feld?: string; wenn?: Bedingung; /** Nur Einträge mit Beginn und Dauer zählen (eingeplant) — oder gerade die ohne. */ geplant?: { start: string; dauer: string; ist: boolean } };
+export type Groesse = { key: string; bereich: string; art: "anzahl" | "summe" | "kontrast"; feld?: string; /** Für `kontrast`: die zweite Farbe. */ gegen?: string; wenn?: Bedingung; /** Nur Einträge mit Beginn und Dauer zählen (eingeplant) — oder gerade die ohne. */ geplant?: { start: string; dauer: string; ist: boolean } };
 
 /** Die Größen eines Stands. */
 export function groessen(liste: Groesse[], zustand: Zustand): Record<string, number> {
@@ -348,6 +444,8 @@ export function groessen(liste: Groesse[], zustand: Zustand): Record<string, num
         const drin = minuten(z[g.geplant.start]) !== null && typeof z[g.geplant.dauer] === "number" && (z[g.geplant.dauer] as number) > 0;
         return drin === g.geplant.ist;
       });
+      // Der Kontrast des ersten passenden Eintrags; 0, solange eine der beiden Farben fehlt.
+      if (g.art === "kontrast") return [g.key, (zeilen[0] && g.feld && g.gegen ? kontrast(zeilen[0][g.feld], zeilen[0][g.gegen]) : null) ?? 0];
       return [g.key, g.art === "anzahl" ? zeilen.length : zeilen.reduce((a, z) => a + (g.feld && typeof z[g.feld] === "number" ? (z[g.feld] as number) : 0), 0)];
     })
   );
@@ -407,6 +505,74 @@ export function alsDokument(d: Dokument): string {
   return z.join("\n");
 }
 
+// ——— Druckfassung ———
+
+const html = (t: string) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+/** Die Schriftfamilien, die eine Mappe nennen darf — nur, was jedes Gerät mitbringt; nichts wird nachgeladen. */
+export const SCHRIFTEN: Record<string, string> = {
+  Serifenlos: 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
+  Serife: 'Georgia, "Times New Roman", Times, serif',
+  Schreibmaschine: 'ui-monospace, "SF Mono", Menlo, Consolas, "Courier New", monospace',
+};
+
+/** Das Aussehen der Druckseite: drei Farben und zwei Schriften. Was fehlt oder unbekannt ist, wird schlicht. */
+export type Druckbild = { hinter?: Wert; text?: Wert; akzent?: Wert; kopfschrift?: Wert; textschrift?: Wert };
+
+/**
+ * Die Mappe als eigenständige Seite zum Drucken: eine HTML-Datei ohne Skript
+ * und ohne fremde Quelle. Farbfelder erscheinen als Farbfläche mit ihrem
+ * Wert; jeder Text ist maskiert. Mit einem `Druckbild` trägt die Seite die
+ * Farben und Schriften der Mappe — sonst Schwarz auf Weiß.
+ */
+export function alsDruckseite(d: Dokument, bild: Druckbild = {}): string {
+  const farbe = (w: Wert | undefined, sonst: string) => (helligkeit(w) === null ? sonst : String(w));
+  const schrift = (w: Wert | undefined) => (typeof w === "string" && SCHRIFTEN[w]) || SCHRIFTEN.Serifenlos;
+  const wert = (f: Feld, w: Wert | undefined) =>
+    f.art === "farbe" && helligkeit(w) !== null ? `<span class="farbe"><span class="flaeche" style="background:${html(String(w))}"></span>${html(String(w))}</span>` : html(alsText(f, w)).replace(/\s*\n\s*/g, "<br>");
+  const teile: string[] = [];
+  for (const b of d.bereiche) {
+    const zeilen = d.zustand[b.id] ?? [];
+    teile.push(`<section><h2>${html(b.titel)}</h2>`);
+    if (b.art === "karte") {
+      teile.push("<dl>", ...b.felder.map((f) => `<div><dt>${html(f.label)}</dt><dd>${wert(f, zeilen[0]?.[f.key])}</dd></div>`), "</dl>");
+    } else if (zeilen.length === 0) {
+      teile.push("<p>Keine Einträge.</p>");
+    } else {
+      teile.push(`<table><thead><tr><th>Nr.</th>${b.felder.map((f) => `<th>${html(f.label)}</th>`).join("")}</tr></thead><tbody>`);
+      zeilen.forEach((zeile, i) => teile.push(`<tr><td>${i + 1}</td>${b.felder.map((f) => `<td>${wert(f, zeile[f.key])}</td>`).join("")}</tr>`));
+      teile.push("</tbody></table>");
+    }
+    teile.push("</section>");
+  }
+  if (d.kennzahlen?.length) teile.push("<section><h2>Kennzahlen</h2><dl>", ...d.kennzahlen.map((k) => `<div><dt>${html(k.label)}</dt><dd>${html(k.text)}</dd></div>`), "</dl></section>");
+  const fehler = d.befunde.filter((b) => b.stufe === "fehler");
+  const hinweise = d.befunde.filter((b) => b.stufe === "hinweis");
+  teile.push("<section><h2>Prüfung</h2>");
+  teile.push(fehler.length === 0 ? "<p>Nach den Regeln dieser Lektion geht der Stand auf.</p>" : `<p>${fehler.length === 1 ? "Ein Punkt geht" : `${fehler.length} Punkte gehen`} noch nicht auf:</p><ul>${fehler.map((b) => `<li>${html(b.text)}</li>`).join("")}</ul>`);
+  if (hinweise.length) teile.push(`<p>Zu beachten:</p><ul>${hinweise.map((b) => `<li>${html(b.text)}</li>`).join("")}</ul>`);
+  teile.push("</section>");
+  if (d.hinweise.length) teile.push(`<section class="klein"><h2>Hinweise</h2><ul>${d.hinweise.map((h) => `<li>${html(h)}</li>`).join("")}</ul></section>`);
+  const css = [
+    `:root{--hinter:${html(farbe(bild.hinter, "#ffffff"))};--text:${html(farbe(bild.text, "#111111"))};--akzent:${html(farbe(bild.akzent, "#111111"))}}`,
+    "*{box-sizing:border-box}",
+    `body{margin:0;padding:32px;background:var(--hinter);color:var(--text);font:15px/1.5 ${schrift(bild.textschrift)};-webkit-print-color-adjust:exact;print-color-adjust:exact}`,
+    "main{max-width:820px;margin:0 auto}",
+    `h1,h2{font-family:${schrift(bild.kopfschrift)};line-height:1.2;margin:0}`,
+    "h1{font-size:30px;padding-bottom:12px;border-bottom:4px solid var(--akzent)}",
+    "h2{font-size:18px;margin:28px 0 10px}",
+    ".stand{margin:8px 0 0;font-size:13px;opacity:.75}",
+    "section{break-inside:avoid}",
+    "dl{margin:0}dl div{display:grid;grid-template-columns:200px 1fr;gap:12px;padding:6px 0;border-bottom:1px solid color-mix(in srgb,var(--text) 18%,transparent)}dt{font-weight:600}dd{margin:0}",
+    "table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid color-mix(in srgb,var(--text) 18%,transparent)}th{font-weight:600}",
+    "ul{margin:6px 0;padding-left:20px}",
+    ".farbe{display:inline-flex;align-items:center;gap:8px;font-family:ui-monospace,Menlo,Consolas,monospace}.flaeche{display:inline-block;width:44px;height:22px;border:1px solid color-mix(in srgb,var(--text) 40%,transparent)}",
+    ".klein{font-size:13px;opacity:.85}",
+    "@media print{body{padding:0}@page{margin:18mm}}",
+  ].join("");
+  return `<!doctype html>\n<html lang="de">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>${html(d.titel)}</title>\n<style>${css}</style>\n</head>\n<body>\n<main>\n<h1>${html(d.titel)}</h1>\n<p class="stand">Stand: ${html(d.datum)}</p>\n${teile.join("\n")}\n</main>\n</body>\n</html>\n`;
+}
+
 // ——— Prüfung der Vorlage selbst ———
 
 /** Prüfungen an einer Mappe, die das Schema nicht ausdrücken kann. Leere Liste heißt: in Ordnung. */
@@ -441,6 +607,21 @@ export function pruefeMappe(bereiche: Bereich[], regeln: Regel[], liste: Groesse
     if ("wenn" in r && r.wenn) for (let w: Bedingung | undefined = r.wenn; w; w = w.und) feld(wo, r.bereich, w.feld);
     if (r.art === "braucht" || r.art === "eindeutig") feld(wo, r.bereich, r.feld);
     if (r.art === "braucht") feld(wo, r.bereich, r.oder);
+    if (r.art === "kontrast") {
+      feld(wo, r.bereich, r.vorder, ["farbe"]);
+      feld(wo, r.bereich, r.hinter, ["farbe"]);
+      if (!(r.mindestens >= 1 && r.mindestens <= 21)) f.push(`${wo}: Ein Kontrast liegt zwischen 1 und 21.`);
+    }
+    if (r.art === "woerter") {
+      feld(wo, r.bereich, r.feld, ["text", "lang"]);
+      feld(wo, r.bereich, r.name, ["text"]);
+      if (bereiche.find((b) => b.id === r.liste.bereich)?.art !== "liste") f.push(`${wo}: Die Wortliste steht in einem Bereich mit einer Liste — „${r.liste.bereich}“ ist keiner.`);
+      else {
+        feld(wo, r.liste.bereich, r.liste.feld, ["text"]);
+        feld(wo, r.liste.bereich, r.liste.genau, ["haken"]);
+        for (let w: Bedingung | undefined = r.liste.nur; w; w = w.und) feld(wo, r.liste.bereich, w.feld);
+      }
+    }
     if (r.art === "gilt") {
       const skala: Feldart[] = ["wahl", "zahl", "zeit", "datum"];
       feld(wo, r.bereich, r.von, skala);
@@ -489,6 +670,13 @@ export function pruefeMappe(bereiche: Bereich[], regeln: Regel[], liste: Groesse
     if (g.art === "summe") {
       if (!g.feld) f.push(`${wo}: Eine Summe braucht ein Feld.`);
       else feld(wo, g.bereich, g.feld, ["zahl"]);
+    }
+    if (g.art === "kontrast") {
+      if (!g.feld || !g.gegen) f.push(`${wo}: Ein Kontrast braucht zwei Farbfelder („feld“ und „gegen“).`);
+      else {
+        feld(wo, g.bereich, g.feld, ["farbe"]);
+        feld(wo, g.bereich, g.gegen, ["farbe"]);
+      }
     }
     if (g.wenn) feld(wo, g.bereich, g.wenn.feld);
     if (g.geplant) {

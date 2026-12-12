@@ -423,8 +423,8 @@ Ein Dokument aus Bereichen, das Lernende ausfüllen: ein Tagesplan, ein
 Einarbeitungsplan, ein Briefing. Regeln prüfen den Stand und sagen in ganzen
 Sätzen, was nicht aufgeht; ein Zeitplan zeigt Einträge mit Beginn und Dauer
 als Blöcke über der Uhr. Für Lektionen, an deren Ende ein Arbeitsdokument
-zum Mitnehmen steht (04.02, 04.07, 05.06, 09.04, 12.05, 15.02, 15.04 — und
-06.06, sobald die Datei geschrieben ist).
+zum Mitnehmen steht (04.02, 04.07, 05.06, 06.06, 09.04, 12.05, 15.02,
+15.04).
 
 | Feld | Inhalt |
 |---|---|
@@ -439,17 +439,21 @@ zum Mitnehmen steht (04.02, 04.07, 05.06, 09.04, 12.05, 15.02, 15.04 — und
 | `zeitplan` | wahlweise: `titel`, `bereich`, `start`, `dauer`, `name`, `von`, `bis`; dazu `puffer` (Minuten und Bedingung — steht schraffiert hinter dem Block) und `farbe` (ein Feld und je Wert einer der vier Töne) |
 | `leiste` | wahlweise: `titel`, `bereich`, `feld` (eine Zahl), `name`, `von`, `bis`, `einheit` — die Einträge als nummerierte Punkte auf einer Leiste, etwa Entscheidungen nach Wochen |
 | `gueltigkeit` | wahlweise: `titel`, `stich` (Bereich und Feld des Stichwerts — eine Karte, ein Auswahlfeld) und 1–3 `reihen` mit `bereich`, `von`, `bis`, wahlweise `name` und `stuetzt` (ein Haken: „Darauf stützt sich die Antwort“) — je Eintrag ein Balken von „gilt ab“ bis „gilt bis“, eine Marke am Stichwert |
+| `marke` | wahlweise: `titel`, `name` und wahlweise `zeile` (je Bereich und Feld einer Karte), `farben` (`bereich`, `hinter`, `text`, `akzent` — drei Farbfelder), wahlweise `schrift` (`bereich`, `kopf`, `text` — zwei Auswahlfelder), `proben` (`bereich`, `feld`, wahlweise `name` — Texte, die auf der Karte stehen) und `woerter` (eine Wortliste, deren Treffer in den Proben markiert werden) — die Marke als Karte in ihren Farben und Schriften |
 | `szenarien` | 2–6 vorbereitete Stände, jeder vollständig |
 | `grenzen` | 1–8 Sätze: was eine solche Mappe nicht leisten kann |
-| `export` | `datei` (Name der Markdown-Datei) und `knopf` (seine Beschriftung) |
+| `export` | `datei` (Name der Markdown-Datei) und `knopf` (seine Beschriftung); wahlweise `druck` mit `datei` (Name einer HTML-Datei) und `knopf` — eine zweite Fassung zum Drucken |
 | `schritte` | 1–4 Schritte mit `einfuehrung`, `auftrag`, `aufloesung`, wahlweise `tipp`; `fokus` nennt die Bereiche, die der Schritt hervorhebt |
 
 **Feldarten.** `text` (ein kurzer Text ohne Zeilenumbruch, bis 160 Zeichen
 — das Feld bricht um und wächst mit, statt einen Satz abzuschneiden), `lang` (mehrere
 Zeilen, bis 1.200), `zahl`, `wahl` (aus `optionen`), `zeit` (HH:MM), `datum`
-(JJJJ-MM-TT; den 30. Februar gibt es nicht), `haken`. Was nicht in die Art
+(JJJJ-MM-TT; den 30. Februar gibt es nicht), `haken`, `farbe` (`#rrggbb`).
+Was nicht in die Art
 seines Feldes passt, wird leer — nie ein Fehler. Freie Texte werden
-angezeigt und exportiert, aber nie ausgewertet.
+angezeigt und exportiert, aber nie bewertet. Die eine Ausnahme ist
+mechanisch und steht dann unter der Prüfung: Die Regel `woerter` sucht in
+einem Text nach den Wörtern einer Liste, die in der Mappe selbst steht.
 
 **Regelarten.**
 
@@ -462,6 +466,8 @@ angezeigt und exportiert, aber nie ausgewertet.
 | `zeitplan` | Blöcke liegen im Fenster, überschneiden sich nicht, und zwischen zwei Blöcken, auf die `pufferWenn` zutrifft, liegt der Puffer | `start`, `dauer`, `name`, wahlweise `von`, `bis`, `puffer`, `pufferWenn` |
 | `zeitfenster` | Einträge, auf die `wenn` zutrifft, beginnen frühestens um … und enden spätestens um … | `start`, `dauer`, `name`, `wenn`, `fruehestens` und/oder `spaetestens` |
 | `frist` | ein eingeplanter Eintrag endet vor der Uhrzeit in seinem Feld `frist` | `start`, `dauer`, `name`, `frist` |
+| `kontrast` | zwei Farben eines Eintrags stehen im Verhältnis von mindestens … zu 1 (Formel der WCAG 2); fehlt eine Farbe, schweigt die Regel | `vorder`, `hinter`, `mindestens` (1–21), wahlweise `wenn` |
+| `woerter` | ein Text gegen eine Wortliste aus einem anderen Bereich: `verboten` meldet jedes Wort der Liste, das im Text vorkommt; `verlangt` meldet einen Text, in dem keines vorkommt | `feld`, `modus`, `liste` (`bereich`, `feld`, wahlweise `genau` und `nur`), wahlweise `name`, `wenn` |
 | `gilt` | Einträge, auf die `wenn` zutrifft, gelten am Stichwert: Er liegt zwischen `von` und `bis` des Eintrags; ein leeres Ende ist offen | `von`, `bis`, `stich` (Bereich und Feld), wahlweise `name`, `wenn` |
 
 Eine Bedingung (`wenn`) nennt ein Feld und, was für es gelten soll: `ist`,
@@ -485,14 +491,49 @@ sich die Antwort trotzdem stützt (rot), und nennt dasselbe in Sätzen.
 Ein Eintrag ohne Beginn oder Dauer ist nicht eingeplant: Er steht nicht im
 Zeitplan und stört ihn nicht — die Liste darunter nennt ihn.
 
+**Kontrast.** Gerechnet wird nach der Formel der WCAG 2: die relative
+Helligkeit beider Farben, dann (heller + 0,05) : (dunkler + 0,05) — von 1
+(gleich) bis 21 (Schwarz auf Weiß). Die Schwellen setzt die Lektion; üblich
+sind 4,5 für Fließtext und 3 für Bedienelemente (WCAG 2.2, Kriterien 1.4.3
+und 1.4.11). Angezeigt wird abgerundet auf eine Stelle, damit „4,5:1“ nie
+dasteht, wenn es knapp darunter liegt. Als Größe (`art: kontrast`, mit
+`feld` und `gegen`) geht der Kontrast auch in Kennzahlen ein; solange eine
+Farbe fehlt, ist er 0.
+
+**Wortlisten.** Die Liste steht in einem Bereich der Mappe und gehört damit
+zum Dokument: Lernende sehen sie, ändern sie und nehmen sie mit. Gesucht
+werden ganze Wörter und Wendungen — „beste“ trifft „die beste Lösung“,
+nicht „Bestellung“; Umlaute zählen als Buchstaben. Groß- und
+Kleinschreibung zählt nur bei Einträgen, deren Haken (`genau`) gesetzt ist
+— sonst träfe „Sie“ jedes „sie“. Überlappende Treffer zählen einmal, die
+längere Wendung gewinnt. Mit `nur` nimmt eine Regel bloß einen Teil der
+Liste (etwa die Einträge einer Art). Leere Texte und eine leere Liste
+meldet die Regel nicht: Ohne Liste wird nichts geprüft. Die Suche zählt
+Treffer; sie versteht keinen Satz. Das gehört in die `grenzen` der Lektion.
+
+**Die Markenkarte** zeigt Name, Zeile und Proben in den Farben und
+Schriften der Mappe und markiert die Treffer der Wortliste; darunter stehen
+die beiden Kontraste. Schriften sind Auswahlfelder, deren Möglichkeiten aus
+einer festen Liste stammen — `Serifenlos`, `Serife`, `Schreibmaschine` —,
+drei Familien, die jedes Gerät mitbringt. Es wird nichts nachgeladen; eine
+andere Schrift lehnt das Schema ab. Das Muster zeigt die gewählten Farben,
+wie sie sind, auch zu blasse — was es zeigt, steht daneben als Text in den
+Farben der Oberfläche.
+
 **Der Export** ist eine Markdown-Datei: jeder Bereich (Listen als Tabelle,
 Karten als Aufzählung), die Kennzahlen, das Ergebnis der Prüfung und die
-Grenzen.
+Grenzen. Die **Druckfassung** (`export.druck`) ist dasselbe als
+eigenständige HTML-Datei: ohne Skript, ohne Bild, ohne fremde Quelle; jeder
+Text ist maskiert; Farbfelder erscheinen als Farbfläche mit ihrem Wert. Hat
+die Mappe eine Markenkarte, trägt die Seite deren Farben und Schriften —
+nur geprüfte Farbwerte und die festen Schriftfamilien gelangen in den Stil.
 
 Geprüft wird beim Einlesen: Bereiche, Felder, Regeln und Größen sind
 eindeutig benannt; jede Regel nennt Felder, die es gibt und die von der
 richtigen Art sind (Beginn ist `zeit`, Dauer ist `zahl`); Fenster enden nach
-ihrem Anfang; Stichwert und Spanne haben dieselbe Skala; Formeln sind lesbar; `anfang` und Szenarien nennen nur
+ihrem Anfang; Stichwert und Spanne haben dieselbe Skala; ein Kontrast steht
+zwischen zwei Farbfeldern; eine Wortliste steht in einer Liste, ihr Feld ist
+ein Text; die Markenkarte nennt Felder der richtigen Art; Formeln sind lesbar; `anfang` und Szenarien nennen nur
 Bereiche und Felder, die es gibt. Der Test verlangt außerdem für jede
 Mappen-Lektion: Der Anfang ist eines der Szenarien; mindestens ein Szenario
 geht auf und mindestens eines nicht; kein vorbereiteter Wert wird beim

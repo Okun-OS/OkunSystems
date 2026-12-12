@@ -1,17 +1,23 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { CalendarClock, CheckCircle2, ChevronRight, CircleAlert, ClipboardList, Download, Info, ListChecks, Plus, RotateCcw, Trash2, TriangleAlert } from "lucide-react";
+import { CalendarClock, CheckCircle2, ChevronRight, CircleAlert, ClipboardList, Download, Info, ListChecks, Plus, Printer, RotateCcw, Trash2, TriangleAlert } from "lucide-react";
 
 import {
   LANG_MAX,
+  SCHRIFTEN,
   TEXT_MAX,
   alsDauer,
   alsDokument,
+  alsDruckseite,
+  alsKontrast,
   alsUhrzeit,
   alsWert,
   bloecke,
+  fundstellen,
+  helligkeit,
   kennzahlenVon,
+  kontrast,
   leereZeile,
   leseZustand,
   minuten,
@@ -20,6 +26,7 @@ import {
   spannen,
   stelle,
   trifft,
+  wortliste,
   type Bedingung,
   type Befund,
   type Bereich,
@@ -127,6 +134,38 @@ function Textzeile({ id, feld, wert, onWert }: { id: string; feld: Feld; wert: W
   );
 }
 
+/**
+ * Eine Farbe: die Farbauswahl des Browsers und daneben der Wert zum Tippen.
+ * Solange der getippte Wert keine Farbe ist, bleibt die bisherige stehen.
+ */
+function Farbfeld({ id, feld, wert, onWert }: { id: string; feld: Feld; wert: Wert; onWert: (w: Wert) => void }) {
+  const [entwurf, setEntwurf] = useState<string | null>(null);
+  const hex = typeof wert === "string" ? wert : "";
+  return (
+    <div className="flex items-center gap-2">
+      <input id={id} type="color" value={hex || "#000000"} onChange={(ev) => onWert(alsWert(feld, ev.target.value))} className={`h-[34px] w-11 shrink-0 cursor-pointer rounded-lg border bg-[#080c14] p-1 ${hex ? "border-[#1a2840]" : "border-dashed border-[#f5a524]/60 opacity-60"}`} />
+      <input
+        type="text"
+        aria-label={`${feld.label} als Hexwert`}
+        maxLength={7}
+        spellCheck={false}
+        autoComplete="off"
+        placeholder="#rrggbb"
+        className={`${feldKlasse} font-mono`}
+        value={entwurf ?? hex}
+        onChange={(ev) => {
+          const text = ev.target.value.trim();
+          setEntwurf(text);
+          const gelesen = alsWert(feld, text);
+          if (gelesen !== null) onWert(gelesen);
+          else if (text === "") onWert(null);
+        }}
+        onBlur={() => setEntwurf(null)}
+      />
+    </div>
+  );
+}
+
 function Eingabe({ id, feld, wert, onWert }: { id: string; feld: Feld; wert: Wert; onWert: (w: Wert) => void }) {
   if (feld.art === "haken") {
     return (
@@ -144,6 +183,7 @@ function Eingabe({ id, feld, wert, onWert }: { id: string; feld: Feld; wert: Wer
         {feld.pflicht ? <span className="text-[#f5c46b]"> *</span> : null}
       </label>
       {feld.art === "zahl" && <Zahl id={id} feld={feld} wert={wert} onWert={onWert} />}
+      {feld.art === "farbe" && <Farbfeld id={id} feld={feld} wert={wert} onWert={onWert} />}
       {feld.art === "text" && <Textzeile id={id} feld={feld} wert={wert} onWert={onWert} />}
       {feld.art === "lang" && <textarea id={id} rows={3} maxLength={LANG_MAX} placeholder={feld.platzhalter} className={`${feldKlasse} resize-y leading-relaxed`} value={typeof wert === "string" ? wert : ""} onChange={(ev) => onWert(alsWert(feld, ev.target.value))} />}
       {feld.art === "wahl" && (
@@ -423,6 +463,106 @@ function Gueltigkeit({ bild, bereiche, zustand }: { bild: Geltung; bereiche: Ber
   );
 }
 
+type Markenbild = NonNullable<MappeInhalt["marke"]>;
+
+/**
+ * Die Marke als Karte: Name und Zeile in den Farben und Schriften der Mappe,
+ * darunter die Beispieltexte — die Wörter der Liste sind markiert. Unter der
+ * Karte stehen die Kontraste. Die Karte ist ein Bild; was sie zeigt, steht
+ * in den Feldern und in der Prüfung noch einmal als Text.
+ */
+function Markenkarte({ bild, zustand }: { bild: Markenbild; zustand: Zustand }) {
+  const text = (w: Wert | undefined) => (typeof w === "string" ? w.trim() : "");
+  const farben = zustand[bild.farben.bereich]?.[0] ?? {};
+  const farbe = (key: string) => (helligkeit(farben[key]) === null ? null : String(farben[key]));
+  const hinter = farbe(bild.farben.hinter);
+  const schrift = farbe(bild.farben.text);
+  const akzent = farbe(bild.farben.akzent);
+  const familie = (key: string | undefined) => {
+    const w = bild.schrift && key ? zustand[bild.schrift.bereich]?.[0]?.[key] : null;
+    return (typeof w === "string" && SCHRIFTEN[w]) || SCHRIFTEN.Serifenlos;
+  };
+  const name = text(zustand[bild.name.bereich]?.[0]?.[bild.name.feld]);
+  const zeile = bild.zeile ? text(zustand[bild.zeile.bereich]?.[0]?.[bild.zeile.feld]) : "";
+  const woerter = bild.woerter ? wortliste(bild.woerter, zustand) : [];
+  const proben = bild.proben ? (zustand[bild.proben.bereich] ?? []).map((z) => text(z[bild.proben!.feld])).filter(Boolean) : [];
+  const stuecke = proben.map((p) => {
+    const funde = fundstellen(p, woerter);
+    const teile: { text: string; fund: boolean }[] = [];
+    let stelle = 0;
+    for (const f of funde) {
+      if (f.von > stelle) teile.push({ text: p.slice(stelle, f.von), fund: false });
+      teile.push({ text: p.slice(f.von, f.bis), fund: true });
+      stelle = f.bis;
+    }
+    if (stelle < p.length) teile.push({ text: p.slice(stelle), fund: false });
+    return teile;
+  });
+  const markiert = stuecke.flat().filter((t) => t.fund).length;
+  const kText = kontrast(schrift, hinter);
+  const kAkzent = kontrast(akzent, hinter);
+  return (
+    <div data-marke-funde={markiert}>
+      {/* Das Muster zeigt die gewählten Farben, wie sie sind — auch zu blasse. Was es zeigt, steht daneben als Text in den Farben der Oberfläche. */}
+      <div
+        role="img"
+        data-muster="farben"
+        aria-label={`Markenkarte${name ? ` „${name}“` : ""}: Hintergrund ${hinter ?? "fehlt"}, Text ${schrift ?? "fehlt"}, Akzent ${akzent ?? "fehlt"}; ${proben.length === 1 ? "ein Beispieltext" : `${proben.length} Beispieltexte`}, ${markiert === 1 ? "ein Wort" : `${markiert} Wörter`} der Liste markiert.`}
+        className={`overflow-hidden rounded-lg border ${hinter && schrift ? "border-[#33496b]" : "border-dashed border-[#f5a524]/60"}`}
+        style={{ background: hinter ?? "#ffffff", color: schrift ?? "#111111" }}
+      >
+        <div className="h-1.5" style={{ background: akzent ?? "transparent" }} />
+        <div className="px-4 pb-4 pt-3">
+          <p className="text-[21px] font-bold leading-tight" style={{ fontFamily: familie(bild.schrift?.kopf) }}>
+            {name || "Name der Marke"}
+          </p>
+          {zeile && (
+            <p className="mt-1 text-[12.5px] leading-snug" style={{ fontFamily: familie(bild.schrift?.text) }}>
+              {zeile}
+            </p>
+          )}
+          {stuecke.map((teile, i) => (
+            <p key={i} className="mt-3 text-[14px] leading-relaxed" style={{ fontFamily: familie(bild.schrift?.text) }}>
+              {teile.map((t, n) =>
+                t.fund ? (
+                  <span key={n} className="rounded-sm px-0.5" style={{ background: "rgba(229, 72, 77, 0.22)", boxShadow: "inset 0 -2px 0 #e5484d" }}>
+                    {t.text}
+                  </span>
+                ) : (
+                  <span key={n}>{t.text}</span>
+                )
+              )}
+            </p>
+          ))}
+          <span className="mt-3 inline-block rounded-md px-3 py-1.5 text-[12.5px] font-semibold" style={{ background: akzent ?? "transparent", color: hinter ?? "#ffffff", fontFamily: familie(bild.schrift?.text) }}>
+            Schaltfläche
+          </span>
+        </div>
+      </div>
+      <dl className="mt-3 space-y-1 text-[12.5px] leading-snug">
+        <div className="flex gap-2">
+          <dt className="shrink-0 text-[#8a9bb0]">Text auf Hintergrund:</dt>
+          <dd className="font-mono text-[#f0f0f0]" data-kontrast="text">
+            {kText === null ? "—" : alsKontrast(kText)}
+          </dd>
+        </div>
+        <div className="flex gap-2">
+          <dt className="shrink-0 text-[#8a9bb0]">Akzent auf Hintergrund:</dt>
+          <dd className="font-mono text-[#f0f0f0]" data-kontrast="akzent">
+            {kAkzent === null ? "—" : alsKontrast(kAkzent)}
+          </dd>
+        </div>
+        {bild.woerter && (
+          <div className="flex gap-2">
+            <dt className="shrink-0 text-[#8a9bb0]">Markierte Wörter:</dt>
+            <dd className="font-mono text-[#f0f0f0]">{markiert}</dd>
+          </div>
+        )}
+      </dl>
+    </div>
+  );
+}
+
 /**
  * Die Arbeitsmappe einer Lektion.
  *
@@ -453,12 +593,33 @@ export function Arbeitsmappe({ inhalt, gespeichert, onStand, titel }: { inhalt: 
   const fehler = befunde.filter((b) => b.stufe === "fehler");
   const hinweise = befunde.filter((b) => b.stufe === "hinweis");
   const { ergebnisse } = kennzahlenVon(inhalt.groessen as Groesse[], inhalt.fest, inhalt.kennzahlen, stand.zustand);
+  /** Sucht diese Mappe in Texten nach Wörtern? Dann sagt sie es unter der Prüfung — sonst stimmt der Satz „liest niemand mit“ nicht. */
+  const sucht = (inhalt.regeln as Regel[]).some((r) => r.art === "woerter");
   const jetzt = JSON.stringify(stand.zustand);
   const geladen = inhalt.szenarien.find((sz) => JSON.stringify(leseZustand(bereiche, sz.zustand)) === jetzt)?.id ?? null;
   const zuZeile = (bereich: string, i: number) => befunde.filter((b: Befund) => b.bereich === bereich && b.zeilen.includes(i));
 
   const setze = (bereich: Bereich, i: number, feld: Feld, wert: Wert) =>
     setStand((s) => ({ ...s, zustand: { ...s.zustand, [bereich.id]: s.zustand[bereich.id].map((z, j) => (j === i ? { ...z, [feld.key]: wert } : z)) } }));
+
+  /** Das Dokument zum Mitnehmen — für die Textdatei und für die Druckfassung dasselbe. */
+  const dokument = () => ({
+    titel,
+    bereiche,
+    zustand: stand.zustand,
+    befunde,
+    kennzahlen: inhalt.kennzahlen.map((k) => ({ label: k.label, text: ergebnisse[k.key] === null ? (k.ohneWert ?? "nicht berechenbar") : alsZahl(ergebnisse[k.key], k.einheit, k.nachkomma) })),
+    hinweise: inhalt.grenzen,
+    datum: new Date().toISOString().slice(0, 10),
+  });
+  /** Farben und Schriften der Marke für die Druckfassung — ohne Markenkarte bleibt sie schlicht. */
+  const druckbild = () => {
+    const m = inhalt.marke;
+    if (!m) return {};
+    const farben = stand.zustand[m.farben.bereich]?.[0] ?? {};
+    const schrift = m.schrift ? (stand.zustand[m.schrift.bereich]?.[0] ?? {}) : {};
+    return { hinter: farben[m.farben.hinter], text: farben[m.farben.text], akzent: farben[m.farben.akzent], kopfschrift: m.schrift ? schrift[m.schrift.kopf] : null, textschrift: m.schrift ? schrift[m.schrift.text] : null };
+  };
 
   const plan = inhalt.zeitplan;
   const planzeilen = plan ? (stand.zustand[plan.bereich] ?? []) : [];
@@ -539,7 +700,7 @@ export function Arbeitsmappe({ inhalt, gespeichert, onStand, titel }: { inhalt: 
                           {/* Auch am Telefon zwei Spalten: Kurze Felder stehen nebeneinander, Texte nehmen die ganze Breite. */}
                           <div className="grid grid-cols-2 gap-x-3 gap-y-2.5 xl:grid-cols-4">
                             {b.felder.map((f) => (
-                              <div key={f.key} className={f.art === "lang" ? "col-span-2 xl:col-span-4" : f.art === "text" || breiteWahl(f) ? "col-span-2" : f.art === "haken" ? "self-end pb-1.5" : "min-w-0"}>
+                              <div key={f.key} className={f.art === "lang" ? "col-span-2 xl:col-span-4" : f.art === "text" || f.art === "farbe" || breiteWahl(f) ? "col-span-2" : f.art === "haken" ? "self-end pb-1.5" : "min-w-0"}>
                                 <Eingabe id={`am-${b.id}-${i}-${f.key}`} feld={f} wert={z[f.key] ?? null} onWert={(w) => setze(b, i, f, w)} />
                               </div>
                             ))}
@@ -579,6 +740,13 @@ export function Arbeitsmappe({ inhalt, gespeichert, onStand, titel }: { inhalt: 
               </section>
             )}
 
+            {inhalt.marke && (
+              <section className="rounded-xl border border-[#1a2840] bg-[#0c1520] p-5" aria-label="Markenkarte">
+                <h4 className="mb-3 text-[13px] font-semibold text-[#f0f0f0]">{inhalt.marke.titel}</h4>
+                <Markenkarte bild={inhalt.marke} zustand={stand.zustand} />
+              </section>
+            )}
+
             {inhalt.gueltigkeit && (
               <section className="rounded-xl border border-[#1a2840] bg-[#0c1520] p-5" aria-label="Gültigkeit" aria-live="polite">
                 <h4 className="mb-3 text-[13px] font-semibold text-[#f0f0f0]">{inhalt.gueltigkeit.titel}</h4>
@@ -610,28 +778,14 @@ export function Arbeitsmappe({ inhalt, gespeichert, onStand, titel }: { inhalt: 
               <div className="mb-3 flex flex-wrap items-center gap-2">
                 <h4 className="text-[13px] font-semibold text-[#f0f0f0]">Prüfung</h4>
                 <span className="flex-1" />
-                <button
-                  type="button"
-                  className={knopf}
-                  title="Das Dokument mit Kennzahlen, Prüfung und Hinweisen als Textdatei"
-                  onClick={() =>
-                    ladeHerunter(
-                      inhalt.export.datei,
-                      alsDokument({
-                        titel,
-                        bereiche,
-                        zustand: stand.zustand,
-                        befunde,
-                        kennzahlen: inhalt.kennzahlen.map((k) => ({ label: k.label, text: ergebnisse[k.key] === null ? (k.ohneWert ?? "nicht berechenbar") : alsZahl(ergebnisse[k.key], k.einheit, k.nachkomma) })),
-                        hinweise: inhalt.grenzen,
-                        datum: new Date().toISOString().slice(0, 10),
-                      }),
-                      "text/markdown;charset=utf-8"
-                    )
-                  }
-                >
+                <button type="button" className={knopf} title="Das Dokument mit Kennzahlen, Prüfung und Hinweisen als Textdatei" onClick={() => ladeHerunter(inhalt.export.datei, alsDokument(dokument()), "text/markdown;charset=utf-8")}>
                   <Download size={12} /> {inhalt.export.knopf}
                 </button>
+                {inhalt.export.druck && (
+                  <button type="button" className={knopf} title="Dasselbe Dokument als eigenständige Seite zum Drucken — ohne Skript, ohne fremde Quelle" onClick={() => ladeHerunter(inhalt.export.druck!.datei, alsDruckseite(dokument(), druckbild()), "text/html;charset=utf-8")}>
+                    <Printer size={12} /> {inhalt.export.druck.knopf}
+                  </button>
+                )}
               </div>
               {fehler.length === 0 ? (
                 <p className="flex items-start gap-2 text-[13px] leading-snug text-[#3ddc97]" data-pruefung="ok">
@@ -658,7 +812,11 @@ export function Arbeitsmappe({ inhalt, gespeichert, onStand, titel }: { inhalt: 
                   ))}
                 </ul>
               )}
-              <p className="mt-3 text-[11.5px] leading-snug text-[#8a9bb0]">Geprüft wird nach festen Regeln — Zeiten, Zahlen und ob etwas ausgefüllt ist. Was in den Textfeldern steht, liest niemand mit.</p>
+              <p className="mt-3 text-[11.5px] leading-snug text-[#8a9bb0]">
+                {sucht
+                  ? "Geprüft wird nach festen Regeln — Zahlen, Farben, ob etwas ausgefüllt ist und ob Wörter aus der Wortliste in den Texten vorkommen. Verstanden wird dabei kein Satz; kein Modell liest mit."
+                  : "Geprüft wird nach festen Regeln — Zeiten, Zahlen und ob etwas ausgefüllt ist. Was in den Textfeldern steht, liest niemand mit."}
+              </p>
             </section>
 
             <section className="rounded-xl border border-[#1a2840] bg-[#0c1520] p-5" aria-label="Grenzen">

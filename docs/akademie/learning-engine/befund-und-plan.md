@@ -156,7 +156,7 @@ nicht gelesen.
 | 1 | Lektionsrahmen, Inhaltsschema, Verwaltung, Bühne, drei Referenzlektionen | gebaut und technisch geprüft; redaktionelle und rechtliche Abnahme offen — siehe [Abnahmebericht](abnahme-referenzlektionen.md) |
 | 2 | LLM Explorer (01.05), Prompt-Prüfstand (03.08), Vorlagenbibliothek (03.10); weitere Lektionen auf der Werkbank (03.06, 10.02, 10.10); Ton für Animationen | gebaut und technisch geprüft, alle sechs als Entwurf; redaktionelle und rechtliche Abnahme offen — siehe Abnahmebericht, Abschnitt 9 |
 | 3 | Weitere Animationen aus den Szenenvorlagen | alle 20 Animationen liegen vor: die Referenz 01.04 und 19 Entwürfe mit Arbeitsstimme. Dafür sind zwei Szenenarten dazugekommen (Matrix, Zeitachsen). Offen: redaktionelle und rechtliche Abnahme, Anhören der Stimme, Rendern der Videos |
-| 4 | Weitere Vorlagen: Rechner (14.01, 14.03, 07.08, 02.08 als Entwurf), Bewertungsmatrix (14.02 als Entwurf), Arbeitsmappe (04.02, 04.07, 05.06, 09.04, 12.05, 15.02 und 15.04 als Entwurf; 06.06 braucht noch ihre Datei und eine druckbare Fassung), danach Vergleich, Szenario, Datenlabor, Agent, Datenbank, Software, Sicherheit | drei von zehn Vorlagen gebaut; 14 Kennungen auf sieben Vorlagen offen, dazu eine Mappen-Lektion ohne Datei |
+| 4 | Weitere Vorlagen: Rechner (14.01, 14.03, 07.08, 02.08 als Entwurf), Bewertungsmatrix (14.02 als Entwurf), Arbeitsmappe (alle acht Kennungen als Entwurf: 04.02, 04.07, 05.06, 06.06, 09.04, 12.05, 15.02, 15.04), danach Vergleich, Szenario, Datenlabor, Agent, Datenbank, Software, Sicherheit | drei von zehn Vorlagen gebaut; 14 Kennungen auf sieben Vorlagen offen |
 | 5 | Barrierefreiheit im Ganzen, rechtliche Freigabe, Import in den Kurs | danach |
 
 Der Umfang je Welle wird erst nach der Abnahme der Referenzen verbindlich.
@@ -226,7 +226,7 @@ Verwaltung unter „Lektionsinhalte“.
 | 04.02 | Zeitmanagement und Tagesplanung | I | workspace | **Entwurf** (Arbeitsmappe mit Zeitplan) |
 | 04.07 | Dein persönliches KI-Produktivitätssystem | I | workspace | **Entwurf** (Arbeitsmappe: Eingangsliste, Ablauf, Testwoche) |
 | 05.06 | Wissensmanagement und interne Dokumentation | I | workspace | **Entwurf** (Arbeitsmappe mit Gültigkeitsbild) |
-| 06.06 | Markenidentität und konsistente Inhalte | I | workspace | Vorlage da |
+| 06.06 | Markenidentität und konsistente Inhalte | I | workspace | **Entwurf** (Arbeitsmappe mit Markenkarte, Kontrast, Wortliste und Druckfassung) |
 | 07.02 | Markt- und Wettbewerbsanalysen | A | motion | **Entwurf** (mit Arbeitsstimme; neue Szene „Matrix“) |
 | 07.03 | Zielgruppen und Kundenpsychologie | I | datenlabor | offen |
 | 07.08 | Marketingdaten analysieren und optimieren | I | rechner | **Entwurf** |

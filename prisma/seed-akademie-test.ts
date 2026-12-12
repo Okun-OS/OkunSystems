@@ -84,6 +84,7 @@ const KAPITEL = [
       { id: "test-ak-lek-r-1205", titel: "[TEST] 12.05 · Von der Idee zum professionellen Softwarekonzept", art: "text", minuten: 12 },
       { id: "test-ak-lek-r-1502", titel: "[TEST] 15.02 · Das große KI-Abschlussprojekt", art: "text", minuten: 10 },
       { id: "test-ak-lek-r-0506", titel: "[TEST] 05.06 · Wissensmanagement und interne Dokumentation", art: "text", minuten: 10 },
+      { id: "test-ak-lek-r-0606", titel: "[TEST] 06.06 · Markenidentität und konsistente Inhalte", art: "text", minuten: 10 },
       { id: "test-ak-lek-r-1002", titel: "[TEST] 10.02 · Geschäftsprozesse erkennen und analysieren", art: "text", minuten: 10 },
       { id: "test-ak-lek-r-1010", titel: "[TEST] 10.10 · Fehlerbehandlung, Sicherheit und Monitoring", art: "text", minuten: 12 },
     ],
@@ -130,6 +131,7 @@ const REFERENZEN: Record<string, string> = {
   "test-ak-lek-r-1205": "12.05",
   "test-ak-lek-r-1502": "15.02",
   "test-ak-lek-r-0506": "05.06",
+  "test-ak-lek-r-0606": "06.06",
   "test-ak-lek-r-1002": "10.02",
   "test-ak-lek-r-1010": "10.10",
 };

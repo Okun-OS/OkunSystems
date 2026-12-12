@@ -12,7 +12,7 @@
 import { z } from "zod";
 import { de } from "zod/locales";
 
-import { pruefeMappe, type Bereich as Mappenbereich, type Groesse, type Regel as Mappenregel } from "./mappe";
+import { SCHRIFTEN, pruefeMappe, type Bereich as Mappenbereich, type Groesse, type Regel as Mappenregel } from "./mappe";
 import { pruefeMatrix } from "./matrix";
 import { pruefeRechner } from "./rechner";
 import { KNOTENARTEN, OPERATOREN } from "./workflow";
@@ -733,6 +733,8 @@ const uhrzeit = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, "Uhrzeit als HH:MM
 const einfacheBedingung = { feld: rechnername, ist: mappenwert.optional(), nicht: mappenwert.optional(), gefuellt: z.boolean().optional() };
 /** Eine Bedingung an ein Feld — mit `und` eine zweite an ein weiteres. Tiefer geht es nicht. */
 const bedingung = z.object({ ...einfacheBedingung, und: z.object(einfacheBedingung).optional() });
+/** Eine Wortliste, die in der Mappe selbst steht: Bereich, Feld mit dem Wort, wahlweise der Haken „Großschreibung zählt“ und eine Bedingung an die Einträge. */
+const wortliste = z.object({ bereich: kennung, feld: rechnername, genau: rechnername.optional(), nur: bedingung.optional() });
 const regelkopf = { id: kennung, bereich: kennung, meldung: text(5, 240), stufe: z.enum(["fehler", "hinweis"]).optional() };
 const ton = z.enum(["regel", "lernen", "tief", "generativ"]);
 
@@ -755,7 +757,7 @@ const arbeitsmappe = z
               z.object({
                 key: rechnername,
                 label: text(1, 40),
-                art: z.enum(["text", "lang", "zahl", "wahl", "zeit", "datum", "haken"]),
+                art: z.enum(["text", "lang", "zahl", "wahl", "zeit", "datum", "haken", "farbe"]),
                 optionen: z.array(text(1, 40)).min(2).max(12).optional(),
                 einheit: z.string().max(16).optional(),
                 min: z.number().optional(),
@@ -780,6 +782,8 @@ const arbeitsmappe = z
         z.discriminatedUnion("art", [
           z.object({ ...regelkopf, art: z.literal("braucht"), feld: rechnername, oder: rechnername.optional(), wenn: bedingung.optional() }),
           z.object({ ...regelkopf, art: z.literal("gilt"), von: rechnername, bis: rechnername, name: rechnername.optional(), stich: z.object({ bereich: kennung, feld: rechnername }), wenn: bedingung.optional() }),
+          z.object({ ...regelkopf, art: z.literal("kontrast"), vorder: rechnername, hinter: rechnername, mindestens: z.number().min(1).max(21), wenn: bedingung.optional() }),
+          z.object({ ...regelkopf, art: z.literal("woerter"), feld: rechnername, name: rechnername.optional(), modus: z.enum(["verboten", "verlangt"]), liste: wortliste, wenn: bedingung.optional() }),
           z.object({ ...regelkopf, art: z.literal("anzahl"), wenn: bedingung.optional(), mindestens: z.number().int().min(0).optional(), hoechstens: z.number().int().min(0).optional() }),
           z.object({ ...regelkopf, art: z.literal("summe"), feld: rechnername, wenn: bedingung.optional(), mindestens: z.number().optional(), hoechstens: z.number().optional() }),
           z.object({ ...regelkopf, art: z.literal("eindeutig"), feld: rechnername }),
@@ -792,7 +796,7 @@ const arbeitsmappe = z
       .default([]),
     /** Zahlen, die aus dem Stand gezählt oder summiert werden — die Eingaben der Kennzahlen. */
     groessen: z
-      .array(z.object({ key: rechnername, bereich: kennung, art: z.enum(["anzahl", "summe"]), feld: rechnername.optional(), wenn: bedingung.optional(), geplant: z.object({ start: rechnername, dauer: rechnername, ist: z.boolean() }).optional() }))
+      .array(z.object({ key: rechnername, bereich: kennung, art: z.enum(["anzahl", "summe", "kontrast"]), feld: rechnername.optional(), gegen: rechnername.optional(), wenn: bedingung.optional(), geplant: z.object({ start: rechnername, dauer: rechnername, ist: z.boolean() }).optional() }))
       .max(16)
       .default([]),
     /** Feste Werte für die Formeln — etwa die Länge des Zeitfensters in Minuten. */
@@ -837,12 +841,34 @@ const arbeitsmappe = z
           .max(3),
       })
       .optional(),
+    /**
+     * Die Marke als Bild: eine Karte in den Farben und Schriften der Mappe, mit Namen,
+     * einer Zeile darunter und Beispieltexten, in denen die Wörter einer Liste markiert
+     * sind. Schriften sind Auswahlfelder, deren Möglichkeiten aus der festen Liste der
+     * Systemschriften stammen — es wird nichts nachgeladen.
+     */
+    marke: z
+      .object({
+        titel: text(2, 60),
+        name: z.object({ bereich: kennung, feld: rechnername }),
+        zeile: z.object({ bereich: kennung, feld: rechnername }).optional(),
+        farben: z.object({ bereich: kennung, hinter: rechnername, text: rechnername, akzent: rechnername }),
+        schrift: z.object({ bereich: kennung, kopf: rechnername, text: rechnername }).optional(),
+        proben: z.object({ bereich: kennung, feld: rechnername, name: rechnername.optional() }).optional(),
+        woerter: wortliste.optional(),
+      })
+      .optional(),
     /** Vorbereitete Stände zum Laden — mindestens zwei. Jeder ist ein vollständiger Stand. */
     szenarien: z.array(z.object({ id: kennung, titel: text(2, 60), beschreibung: text(5, 240), zustand: mappenzustand })).min(2).max(6),
     /** Was eine solche Mappe nicht leisten kann — steht unter der Bühne und im Export. */
     grenzen: z.array(text(5, 300)).min(1).max(8),
     /** Das Dokument zum Mitnehmen: Dateiname und Beschriftung des Knopfs. */
-    export: z.object({ datei: z.string().regex(/^[a-z0-9][a-z0-9-]{1,40}\.md$/), knopf: text(2, 30) }),
+    export: z.object({
+      datei: z.string().regex(/^[a-z0-9][a-z0-9-]{1,40}\.md$/),
+      knopf: text(2, 30),
+      /** Wahlweise eine zweite Fassung zum Drucken: eine eigenständige HTML-Datei ohne Skript und ohne fremde Quelle. */
+      druck: z.object({ datei: z.string().regex(/^[a-z0-9][a-z0-9-]{1,40}\.html$/), knopf: text(2, 30) }).optional(),
+    }),
     schritte: z
       .array(z.object({ id: kennung, titel: text(2, 60), kurz: text(2, 60), ...schritttexte, fokus: z.array(kennung).max(6).default([]) }))
       .min(1)
@@ -911,6 +937,35 @@ const arbeitsmappe = z
           if (r.name && !b.felder.some((f) => f.key === r.name && f.art === "text")) ctx.addIssue({ code: "custom", path: ["gueltigkeit", "reihen", i, "name"], message: "Der Name muss ein Feld der Art „text“ sein." });
           if (r.stuetzt && !b.felder.some((f) => f.key === r.stuetzt && f.art === "haken")) ctx.addIssue({ code: "custom", path: ["gueltigkeit", "reihen", i, "stuetzt"], message: "„stuetzt“ muss ein Feld der Art „haken“ sein." });
         });
+    }
+    if (m.marke) {
+      const k = m.marke;
+      const feld = (pfad: string, bereich: string, key: string | undefined, arten: string[], karte = true) => {
+        if (key === undefined) return;
+        const b = bereiche.get(bereich);
+        const f = b?.felder.find((x) => x.key === key);
+        if (!b || (karte && b.art !== "karte")) ctx.addIssue({ code: "custom", path: ["marke", pfad], message: `„${bereich}“ muss eine Karte sein, die es gibt.` });
+        else if (!f || !arten.includes(f.art)) ctx.addIssue({ code: "custom", path: ["marke", pfad], message: `„${key}“ muss ein Feld der Art ${arten.join(" oder ")} sein.` });
+        return f;
+      };
+      feld("name", k.name.bereich, k.name.feld, ["text"]);
+      if (k.zeile) feld("zeile", k.zeile.bereich, k.zeile.feld, ["text", "lang"]);
+      for (const key of [k.farben.hinter, k.farben.text, k.farben.akzent]) feld("farben", k.farben.bereich, key, ["farbe"]);
+      if (k.schrift)
+        for (const key of [k.schrift.kopf, k.schrift.text]) {
+          const f = feld("schrift", k.schrift.bereich, key, ["wahl"]);
+          if (f && !(f.optionen ?? []).every((o) => o in SCHRIFTEN)) ctx.addIssue({ code: "custom", path: ["marke", "schrift"], message: `„${key}“ darf nur diese Schriften anbieten: ${Object.keys(SCHRIFTEN).join(", ")}.` });
+        }
+      if (k.proben) {
+        feld("proben", k.proben.bereich, k.proben.feld, ["text", "lang"], false);
+        feld("proben", k.proben.bereich, k.proben.name, ["text"], false);
+      }
+      if (k.woerter) {
+        if (bereiche.get(k.woerter.bereich)?.art !== "liste") ctx.addIssue({ code: "custom", path: ["marke", "woerter"], message: "Die Wortliste steht in einem Bereich mit einer Liste." });
+        feld("woerter", k.woerter.bereich, k.woerter.feld, ["text"], false);
+        feld("woerter", k.woerter.bereich, k.woerter.genau, ["haken"], false);
+        if (k.woerter.nur) feld("woerter", k.woerter.bereich, k.woerter.nur.feld, ["text", "lang", "zahl", "wahl", "zeit", "datum", "haken", "farbe"], false);
+      }
     }
     m.schritte.forEach((s, i) => {
       for (const f of s.fokus) if (!bereiche.has(f)) ctx.addIssue({ code: "custom", path: ["schritte", i, "fokus"], message: `Den Bereich „${f}“ gibt es nicht.` });

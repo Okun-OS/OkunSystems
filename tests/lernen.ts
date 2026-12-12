@@ -91,7 +91,7 @@ import {
   type Karte,
 } from "../src/lib/akademie/lernen/vorlagenwerk";
 import { alsBericht, alsZahl, begrenze, berechne, leseFormel, leseWerte, leseZahl, pruefeRechner, rechenweg, startwerte, stufeVon, werteAus } from "../src/lib/akademie/lernen/rechner";
-import { alsDauer as mappenDauer, alsDokument, alsText, alsUhrzeit, alsWert, bloecke, gefuellt, groessen, kennzahlenVon, leereZeile, leseZustand, minuten, obergrenze, pruefe as pruefeStand, pruefeMappe, spannen, stelle, trifft, type Bereich as Mappenbereich, type Groesse, type Regel as Mappenregel, type Zustand } from "../src/lib/akademie/lernen/mappe";
+import { SCHRIFTEN, alsDauer as mappenDauer, alsDokument, alsDruckseite, alsKontrast, alsText, alsUhrzeit, alsWert, bloecke, fundstellen, gefuellt, groessen, helligkeit, kennzahlenVon, kontrast, leereZeile, leseZustand, minuten, obergrenze, pruefe as pruefeStand, pruefeMappe, spannen, stelle, trifft, wortliste, type Bereich as Mappenbereich, type Groesse, type Regel as Mappenregel, type Zustand } from "../src/lib/akademie/lernen/mappe";
 import { alsGewicht, alsListe, alsNote, anteile, begruendung as matrixBegruendung, beitraege, erfuellung, leseGewichte, notenVon, pruefeMatrix, punkte, rangfolge, satz, sensitivitaet, sichtbar, spitze, startgewichte, type Kandidat, type Kriterium } from "../src/lib/akademie/lernen/matrix";
 
 let passed = 0;
@@ -2383,6 +2383,141 @@ test("Mappe: Gültigkeit — ein Eintrag gilt am Stichwert, wenn der zwischen �
   assert.match(fehler({ id: "x", bereich: "quellen", art: "anzahl", wenn: { feld: "nutzen", ist: true, und: { feld: "freigabe", ist: true } }, hoechstens: 0, meldung: "…" }).join(" "), /„freigabe“ gibt es im Bereich „quellen“ nicht/);
 });
 
+test("Mappe: Farben und Kontrast nach WCAG 2 — Schwarz auf Weiß ist 21 zu 1, das Grau #767676 schafft 4,5 gerade, #777777 nicht mehr", () => {
+  const feld = { key: "f", label: "Farbe", art: "farbe" as const };
+  assert.equal(alsWert(feld, "#ABCDEF"), "#abcdef");
+  assert.equal(alsWert(feld, " #0b5cad "), "#0b5cad");
+  for (const kein of ["#abc", "rot", "0b5cad", "#0b5cadff", 255, null]) assert.equal(alsWert(feld, kein), null);
+  assert.equal(helligkeit("#000000"), 0);
+  assert.ok(Math.abs(helligkeit("#ffffff")! - 1) < 1e-9);
+  assert.equal(helligkeit("weiß"), null);
+  assert.ok(Math.abs(kontrast("#000000", "#ffffff")! - 21) < 1e-9);
+  assert.equal(kontrast("#336699", "#336699"), 1);
+  // Die Reihenfolge ist gleichgültig: Es zählt das Hellere gegen das Dunklere.
+  assert.equal(kontrast("#1f2933", "#fbfaf7"), kontrast("#fbfaf7", "#1f2933"));
+  assert.ok(kontrast("#767676", "#ffffff")! >= 4.5);
+  assert.ok(kontrast("#777777", "#ffffff")! < 4.5);
+  assert.equal(kontrast("#777777", null), null);
+  // Abgerundet angezeigt — „4,5:1“ steht nie da, wenn es knapp darunter liegt.
+  assert.equal(alsKontrast(kontrast("#777777", "#ffffff")!), "4,4:1");
+  assert.equal(alsKontrast(21), "21,0:1");
+  assert.equal(alsKontrast(3), "3,0:1");
+
+  const bereiche: Mappenbereich[] = [{ id: "farben", titel: "Farben", art: "karte", felder: [{ key: "text", label: "Text", art: "farbe" }, { key: "grund", label: "Grund", art: "farbe" }, { key: "name", label: "Name", art: "text" }] }];
+  const regel: Mappenregel = { id: "lesbar", bereich: "farben", art: "kontrast", vorder: "text", hinter: "grund", mindestens: 4.5, meldung: "Nicht lesbar." };
+  const lage = (text: string | null, grund: string | null) => pruefeStand(bereiche, [regel], { farben: [{ text, grund, name: "" }] });
+  assert.deepEqual(lage("#1f2933", "#fbfaf7"), []);
+  assert.deepEqual(lage("#a9b1ba", "#ffffff"), [{ regel: "lesbar", stufe: "fehler", bereich: "farben", text: "Nicht lesbar. (Kontrast 2,1:1, gebraucht 4,5:1)", zeilen: [0] }]);
+  // Fehlt eine Farbe, schweigt die Regel — dafür gibt es Pflichtfelder.
+  assert.deepEqual(lage(null, "#ffffff"), []);
+  // Als Größe für Kennzahlen: der Kontrast, oder 0, solange eine Farbe fehlt.
+  const g: Groesse[] = [{ key: "k", bereich: "farben", art: "kontrast", feld: "text", gegen: "grund" }];
+  assert.ok(Math.abs(groessen(g, { farben: [{ text: "#000000", grund: "#ffffff", name: "" }] }).k - 21) < 1e-9);
+  assert.equal(groessen(g, { farben: [{ text: null, grund: "#ffffff", name: "" }] }).k, 0);
+  // Die Vorlage wird abgelehnt, wenn der Kontrast zwischen Feldern stehen soll, die keine Farben sind.
+  assert.match(pruefeMappe(bereiche, [{ ...regel, vorder: "name" }], []).join(" "), /„name“ ist text, gebraucht wird farbe/);
+  assert.match(pruefeMappe(bereiche, [{ ...regel, mindestens: 30 }], []).join(" "), /zwischen 1 und 21/);
+  assert.match(pruefeMappe(bereiche, [], [{ key: "k", bereich: "farben", art: "kontrast", feld: "text" }]).join(" "), /zwei Farbfelder/);
+});
+
+test("Mappe: Wörter in einem Text — ganze Wörter, Großschreibung nur auf Wunsch, die längste Wendung zählt einmal", () => {
+  const w = (wort: string, genau = false) => ({ wort, genau });
+  const stellen = (text: string, woerter: { wort: string; genau: boolean }[]) => fundstellen(text, woerter).map((f) => text.slice(f.von, f.bis));
+  assert.deepEqual(stellen("Erleben Sie die beste Lösung aller Zeiten", [w("Sie", true), w("beste"), w("aller Zeiten")]), ["Sie", "beste", "aller Zeiten"]);
+  // Ganze Wörter: „beste“ steckt nicht in „Bestellung“ und nicht in „bestens“ — aber Groß und Klein ist ohne „genau“ gleich.
+  assert.deepEqual(stellen("Die Bestellung lief bestens. Beste Grüße!", [w("beste")]), ["Beste"]);
+  // „Sie“ mit Großschreibung trifft die Anrede, nicht das Pronomen.
+  assert.deepEqual(stellen("Hat sie die Datei? Können Sie sie schicken?", [w("Sie", true)]), ["Sie"]);
+  // Umlaute zählen als Buchstaben: „prüfe“ trifft nicht „überprüfe“.
+  assert.deepEqual(stellen("Ich überprüfe das. Prüfe du den Entwurf.", [w("prüfe")]), ["Prüfe"]);
+  // Eine Wendung über mehrere Leerzeichen oder einen Zeilenumbruch.
+  assert.deepEqual(stellen("die beste Lösung aller\n  Zeiten", [w("aller Zeiten")]), ["aller\n  Zeiten"]);
+  // Überlappendes zählt einmal — die längere Wendung gewinnt.
+  assert.deepEqual(stellen("die beste Lösung", [w("beste"), w("beste Lösung")]), ["beste Lösung"]);
+  // Zeichen mit Sonderbedeutung sind nur Zeichen.
+  assert.deepEqual(stellen("Platz Nr. 1 im Test (wirklich).", [w("Nr. 1"), w("(wirklich)")]), ["Nr. 1", "(wirklich)"]);
+  assert.deepEqual(stellen("Platz Nrx 1", [w("Nr. 1")]), []);
+  assert.deepEqual(stellen("irgendein Text", [w(""), w("   ")]), []);
+
+  const bereiche: Mappenbereich[] = [
+    { id: "liste", titel: "Wortliste", art: "liste", eintrag: "Wort", felder: [{ key: "wort", label: "Wort", art: "text" }, { key: "art", label: "Art", art: "wahl", optionen: ["tabu", "verb"] }, { key: "genau", label: "genau", art: "haken" }] },
+    { id: "texte", titel: "Texte", art: "liste", eintrag: "Text", felder: [{ key: "titel", label: "Titel", art: "text" }, { key: "text", label: "Text", art: "text" }, { key: "art", label: "Art", art: "wahl", optionen: ["Aufforderung", "Frage"] }] },
+    { id: "karte", titel: "Karte", art: "karte", felder: [{ key: "name", label: "Name", art: "text" }] },
+  ];
+  const liste = [
+    { wort: "Sie", art: "tabu", genau: true },
+    { wort: "beste", art: "tabu", genau: false },
+    { wort: " Beste ", art: "tabu", genau: false },
+    { wort: "", art: "tabu", genau: false },
+    { wort: "öffne", art: "verb", genau: false },
+  ];
+  // Die Liste: ohne Leeres, ohne Doppeltes, auf Wunsch nur eine Art.
+  assert.deepEqual(wortliste({ bereich: "liste", feld: "wort", genau: "genau" }, { liste }), [w("Sie", true), w("beste"), w("öffne")]);
+  assert.deepEqual(wortliste({ bereich: "liste", feld: "wort", genau: "genau", nur: { feld: "art", ist: "verb" } }, { liste }), [w("öffne")]);
+  assert.deepEqual(wortliste({ bereich: "liste", feld: "wort" }, {}), []);
+
+  const tabu: Mappenregel = { id: "tabu", bereich: "texte", art: "woerter", feld: "text", name: "titel", modus: "verboten", liste: { bereich: "liste", feld: "wort", genau: "genau", nur: { feld: "art", ist: "tabu" } }, meldung: "Gegen die Regel." };
+  const handlung: Mappenregel = { id: "handlung", bereich: "texte", art: "woerter", feld: "text", name: "titel", modus: "verlangt", wenn: { feld: "art", ist: "Aufforderung" }, liste: { bereich: "liste", feld: "wort", nur: { feld: "art", ist: "verb" } }, meldung: "Keine Handlung." };
+  const texte = [
+    { titel: "Start", text: "Erleben Sie die beste Lösung", art: "Aufforderung" },
+    { titel: "", text: "Öffne die Vorlage.", art: "Aufforderung" },
+    { titel: "Frage", text: "Wann passt es dir?", art: "Frage" },
+    { titel: "Leer", text: "  ", art: "Aufforderung" },
+  ];
+  assert.deepEqual(pruefeStand(bereiche, [tabu, handlung], { liste, texte, karte: [{ name: "" }] }), [
+    { regel: "tabu", stufe: "fehler", bereich: "texte", text: "„Start“ enthält „Sie“, „beste“. Gegen die Regel.", zeilen: [0] },
+    { regel: "handlung", stufe: "fehler", bereich: "texte", text: "„Start“: Keine Handlung.", zeilen: [0] },
+  ]);
+  // Ohne Wortliste schweigen beide Regeln — eine leere Liste prüft nichts.
+  assert.deepEqual(pruefeStand(bereiche, [tabu, handlung], { liste: [], texte, karte: [{ name: "" }] }), []);
+  // Ein Eintrag ohne Titel heißt nach seiner Stelle.
+  assert.equal(pruefeStand(bereiche, [handlung], { liste, texte: [{ titel: "", text: "Erleben und staunen", art: "Aufforderung" }], karte: [{ name: "" }] })[0].text, "„Text 1“: Keine Handlung.");
+  // Die Vorlage wird abgelehnt, wenn die Wortliste in einer Karte steht oder ihr Feld kein Text ist.
+  assert.match(pruefeMappe(bereiche, [{ ...tabu, liste: { bereich: "karte", feld: "name" } }], []).join(" "), /„karte“ ist keiner/);
+  assert.match(pruefeMappe(bereiche, [{ ...tabu, liste: { bereich: "liste", feld: "genau" } }], []).join(" "), /„genau“ ist haken, gebraucht wird text/);
+  assert.match(pruefeMappe(bereiche, [{ ...tabu, feld: "art" }], []).join(" "), /„art“ ist wahl, gebraucht wird text oder lang/);
+  assert.deepEqual(pruefeMappe(bereiche, [tabu, handlung], []), []);
+});
+
+test("Mappe: Die Druckfassung ist eine eigenständige Seite — ohne Skript, ohne fremde Quelle, jeder Text maskiert, Farben als Fläche", () => {
+  const bereiche: Mappenbereich[] = [
+    { id: "marke", titel: "Marke <b>", art: "karte", felder: [{ key: "name", label: "Name", art: "text" }, { key: "grund", label: "Hintergrund", art: "farbe" }, { key: "notiz", label: "Notiz", art: "lang" }] },
+    { id: "texte", titel: "Texte", art: "liste", eintrag: "Text", felder: [{ key: "text", label: "Text", art: "text" }] },
+    { id: "leer", titel: "Leer", art: "liste", felder: [{ key: "x", label: "X", art: "text" }] },
+  ];
+  const zustand = { marke: [{ name: 'Vorlagen<script>alert(1)</script> & "Werk"', grund: "#fbfaf7", notiz: "Zeile eins\nZeile zwei" }], texte: [{ text: "Öffne die Vorlage." }, { text: "<img src=x onerror=alert(1)>" }], leer: [] };
+  const d = { titel: "Brandbook <Test>", bereiche, zustand, befunde: [{ regel: "r", stufe: "fehler" as const, bereich: "texte", text: "„Start“ enthält <Sie>.", zeilen: [0] }, { regel: "h", stufe: "hinweis" as const, bereich: "marke", text: "Noch offen.", zeilen: [0] }], kennzahlen: [{ label: "Kontrast", text: "14,1 zu 1" }], hinweise: ["Sucht Wörter, versteht keine Sätze."], datum: "2026-12-12" };
+  const seite = alsDruckseite(d, { hinter: "#fbfaf7", text: "#1f2933", akzent: "#0b5cad", kopfschrift: "Serife", textschrift: "Schreibmaschine" });
+  assert.ok(seite.startsWith("<!doctype html>"));
+  assert.match(seite, /<html lang="de">/);
+  // Nichts Ausführbares und nichts von außen: kein Skript, kein Ereignisattribut, keine Adresse.
+  assert.ok(!/<script|<img|<link|<iframe|<[^>]*\son[a-z]+\s*=|javascript:|https?:|url\(/i.test(seite), "Die Druckseite enthält etwas, das lädt oder ausführt");
+  assert.ok(seite.includes("Vorlagen&lt;script&gt;alert(1)&lt;/script&gt; &amp; &quot;Werk&quot;"));
+  assert.ok(seite.includes("<td>&lt;img src=x onerror=alert(1)&gt;</td>"));
+  assert.ok(seite.includes("<title>Brandbook &lt;Test&gt;</title>"));
+  assert.ok(seite.includes("<h2>Marke &lt;b&gt;</h2>"));
+  // Farben als Fläche mit ihrem Wert; mehrzeilige Texte behalten ihren Umbruch.
+  assert.ok(seite.includes('<span class="flaeche" style="background:#fbfaf7"></span>#fbfaf7'));
+  assert.ok(seite.includes("Zeile eins<br>Zeile zwei"));
+  // Listen als Tabelle, leere Listen als Satz, dazu Kennzahlen, Prüfung und Hinweise.
+  assert.ok(seite.includes("<td>1</td><td>Öffne die Vorlage.</td>"));
+  assert.ok(seite.includes("<p>Keine Einträge.</p>"));
+  assert.ok(seite.includes("<dt>Kontrast</dt><dd>14,1 zu 1</dd>"));
+  assert.ok(seite.includes("Ein Punkt geht noch nicht auf") && seite.includes("<li>„Start“ enthält &lt;Sie&gt;.</li>") && seite.includes("<li>Noch offen.</li>"));
+  assert.ok(seite.includes("<li>Sucht Wörter, versteht keine Sätze.</li>"));
+  // Das Aussehen: die Farben und Schriften der Mappe.
+  assert.ok(seite.includes("--hinter:#fbfaf7;--text:#1f2933;--akzent:#0b5cad"));
+  assert.ok(seite.includes(`h1,h2{font-family:${SCHRIFTEN.Serife}`));
+  assert.ok(seite.includes(`font:15px/1.5 ${SCHRIFTEN.Schreibmaschine}`));
+  // Ohne Druckbild — oder mit Unsinn darin — bleibt die Seite schlicht: Schwarz auf Weiß, Systemschrift. Nichts davon landet ungeprüft im Stil.
+  const schlicht = alsDruckseite({ ...d, befunde: [] }, { hinter: "red;} body{display:none", text: null, akzent: "#12", kopfschrift: "Comic Sans; }", textschrift: 7 });
+  assert.ok(schlicht.includes("--hinter:#ffffff;--text:#111111;--akzent:#111111"));
+  assert.ok(!schlicht.includes("display:none") && !schlicht.includes("Comic Sans"));
+  assert.ok(schlicht.includes(`font:15px/1.5 ${SCHRIFTEN.Serifenlos}`));
+  assert.ok(schlicht.includes("Nach den Regeln dieser Lektion geht der Stand auf."));
+  assert.equal(alsDruckseite(d), alsDruckseite(d, {}));
+});
+
 test("Mappe: Größen zählen und summieren — auch nur das Eingeplante; Kennzahlen rechnen damit wie der Rechner", () => {
   const z = mz([block("T", "Termin", "10:00", 60), block("A", "Aufgabe", "09:00", 50), block("B", "Aufgabe", null, 50), block("C", "Aufgabe", "11:00", null)]);
   const g: Groesse[] = [
@@ -2841,6 +2976,65 @@ test("Lektion 05.06: Mai Büro 2, Juli Büro 4, Parken ungeklärt — wer im Jul
   // Das Schema lehnt ein Bild ab, dessen Spanne eine andere Skala hat als der Stichwert.
   const roh = structuredClone(datei("05.06")) as { content: { gueltigkeit: { reihen: { von: string }[] } } };
   roh.content.gueltigkeit.reihen[0].von = "status";
+  assert.equal(leseLektion(roh).ok, false);
+});
+
+test("Lektion 06.06: Der alte Satz siezt, übertreibt und nennt keine Handlung — der neue hält alle drei Regeln, und der Freitag ist kein Stil", () => {
+  const m = lektion("06.06", "workspace").content;
+  const bereiche = m.bereiche as Mappenbereich[];
+  const lage = (id: string) => {
+    const zustand = leseZustand(bereiche, m.szenarien.find((s) => s.id === id)!.zustand);
+    const befunde = pruefeStand(bereiche, m.regeln as Mappenregel[], zustand);
+    return { zustand, befunde, fehler: befunde.filter((b) => b.stufe === "fehler").map((b) => b.regel), hinweise: befunde.filter((b) => b.stufe === "hinweis").map((b) => b.regel), zahlen: kennzahlenVon(m.groessen as Groesse[], m.fest, m.kennzahlen, zustand).ergebnisse };
+  };
+  // Die Fallkarte: drei Stilregeln, jede mit Probe — und auf der Startseite der alte Satz.
+  const vorher = lage("vorher");
+  assert.deepEqual(vorher.zustand.stil.map((z) => z.regel), ["Wir duzen.", "Wir nennen konkrete Handlungen.", "Wir vermeiden Superlative."]);
+  assert.ok(vorher.zustand.stil.every((z) => gefuellt(z.probe)));
+  assert.equal(vorher.zustand.marke[0].anrede, "Du");
+  assert.equal(vorher.zustand.inhalte[0].text, "Erleben Sie die beste Lösung aller Zeiten");
+  assert.deepEqual(vorher.fehler, ["tabu", "handlung"]);
+  // Jede der drei Regeln lässt sich am Satz kontrollieren: Anrede, Superlativ — und die fehlende Handlung.
+  assert.equal(vorher.befunde[0].text, "„Startseite, erste Zeile“ enthält „Sie“, „beste“, „aller Zeiten“. Das widerspricht einer Stilregel der Marke.");
+  assert.equal(vorher.befunde[1].text, "„Startseite, erste Zeile“: Die Aufforderung nennt keine konkrete Handlung aus der Liste der Marke.");
+  // Die Farben der Marke: Text gut lesbar, Akzent deutlich.
+  const farben = vorher.zustand.gestaltung[0];
+  assert.ok(kontrast(farben.text, farben.hintergrund)! >= 4.5 && kontrast(farben.akzent, farben.hintergrund)! >= 3);
+  assert.deepEqual(vorher.zahlen, { kontrast_text: 14.1, kontrast_akzent: 6.3, regeln: 3, woerter: 12 });
+  // Die Musterlösung der Mappe und die des Praxisfalls: beide ohne Befund.
+  const nachher = lage("nachher");
+  assert.deepEqual([nachher.fehler, nachher.hinweise], [[], []]);
+  assert.deepEqual(nachher.zustand.inhalte.map((z) => z.text), ["Öffne die Vorlage, ergänze deine Anfrage und prüfe den Entwurf.", "Wann passt dir die Demo?"]);
+  // Der neue Satz nennt drei Verben aus der Liste der Marke.
+  const verben = wortliste({ bereich: "woerter", feld: "wort", genau: "genau", nur: { feld: "art", ist: "Handlungsverb" } }, nachher.zustand);
+  assert.deepEqual(fundstellen(String(nachher.zustand.inhalte[0].text), verben).map((f) => f.wort), ["öffne", "ergänze", "prüfe"]);
+  // Die Einladung ist eine Frage — von ihr wird kein Handlungsverb verlangt.
+  assert.equal(nachher.zustand.inhalte[1].art, "Frage");
+  // Eine Freitagsfrist wäre frei hinzugefügt: Der Freitag steht im ersten Beispielsatz, nicht im Auftrag.
+  const freitag = lage("freitag");
+  assert.deepEqual(freitag.fehler, ["fakt"]);
+  assert.equal(freitag.befunde[0].text, "„Einladung zur Demo“ enthält „Freitag“. Das ist eine Angabe aus einem Beispielsatz. Übertragen wird der Stil, nicht der Inhalt.");
+  assert.match(String(freitag.zustand.marke[0].beispiele), /bis Freitag schicken/);
+  // Die Gegenprobe: Stimmungen statt Regeln, keine Wortliste, blasse Farben — der alte Satz geht durch, gemeldet wird alles andere.
+  const ohne = lage("ohne-regeln");
+  assert.equal(ohne.zustand.inhalte[0].text, vorher.zustand.inhalte[0].text);
+  assert.deepEqual(ohne.fehler, ["kontrast-text", "kontrast-akzent", "probe", "liste-da"]);
+  assert.deepEqual(ohne.zahlen, { kontrast_text: 2.1, kontrast_akzent: 1.3, regeln: 0, woerter: 0 });
+  assert.match(ohne.befunde[0].text, /\(Kontrast 2,1:1, gebraucht 4,5:1\)$/);
+  assert.match(ohne.befunde[1].text, /\(Kontrast 1,3:1, gebraucht 3,0:1\)$/);
+  // Wer „Sie“ ohne Großschreibung in die Liste nimmt, trifft jedes „sie“ — deshalb der Haken.
+  assert.equal(vorher.zustand.woerter.find((z) => z.wort === "Sie")!.genau, true);
+  // Die Markenkarte zeigt Name, Zielgruppe, Farben, Schriften und die Texte; markiert wird, was nicht verwendet werden soll — nicht die Verben.
+  assert.deepEqual(m.marke!.woerter!.nur, { feld: "art", nicht: "Handlungsverb" });
+  assert.deepEqual([m.marke!.farben.bereich, m.marke!.proben!.bereich], ["gestaltung", "inhalte"]);
+  // Zwei Fassungen zum Mitnehmen: Text und Druck.
+  assert.deepEqual([m.export.datei, m.export.druck?.datei], ["brandbook.md", "brandbook.html"]);
+  const alle = m.schritte.map((s) => s.aufloesung).join(" ");
+  for (const s of ["„Öffne die Vorlage, ergänze deine Anfrage und prüfe den Entwurf.“ Jede der drei Stilregeln lässt sich am Satz kontrollieren.", "Die Marke duzt, nennt konkrete Handlungen und vermeidet Superlative.", "„Wann passt dir die Demo?“ passt.", "Eine Freitagsfrist wäre frei hinzugefügt"]) assert.ok(alle.includes(s), `Die Auflösungen nennen „${s}“ nicht`);
+  assert.ok(m.schritte.map((s) => s.auftrag).join(" ").includes("Überarbeite „Erleben Sie die beste Lösung aller Zeiten“ für einen Kurs mit praktischen Vorlagen."));
+  // Das Schema lehnt eine Markenkarte ab, deren Schriftfeld eine Schrift anbietet, die nachgeladen werden müsste.
+  const roh = structuredClone(datei("06.06")) as { content: { bereiche: { id: string; felder: { key: string; optionen?: string[] }[] }[] } };
+  roh.content.bereiche.find((b) => b.id === "gestaltung")!.felder.find((f) => f.key === "kopfschrift")!.optionen = ["Serife", "Hausschrift Pro"];
   assert.equal(leseLektion(roh).ok, false);
 });
 
