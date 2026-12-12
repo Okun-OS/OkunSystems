@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { ArrowLeft, Check, Scale } from "lucide-react";
+import { ArrowLeft, Check, Mic, Scale } from "lucide-react";
 
 import { auth } from "@/auth";
 import { istAktiv } from "@/lib/akademie/freigaben";
 import { KATALOGSTAND, KATALOGSTANDNAME, PRUEFUNGEN, PRUEFUNGSNAME, katalogstand, type Katalogstand } from "@/lib/akademie/lernen/dienst";
+import { eingeschalteteJeLektion } from "@/lib/akademie/lernen/sprecherdienst";
 import { abgeschaltete } from "@/lib/akademie/zugriff";
 
 export const dynamic = "force-dynamic";
@@ -36,6 +37,8 @@ export default async function Katalogseite() {
   const nurTest = zeilen.filter((z) => z.stand === "veroeffentlicht" && z.istTest).length;
   const modulnummern = [...new Set(zeilen.map((z) => z.moduleId))];
   const schalterAn = istAktiv("interaktive_lektionen", aus);
+  // Zu welchen Animationen eine eigene Sprecheraufnahme eingeschaltet ist — sonst läuft die Tondatei der Lektion.
+  const eigeneStimme = await eingeschalteteJeLektion(zeilen.flatMap((z) => (z.format === "A" && z.lektionId ? [z.lektionId] : [])));
 
   return (
     <div className="max-w-[980px] mx-auto">
@@ -123,6 +126,11 @@ export default async function Katalogseite() {
                         <span className="text-[#5b6b7f]">
                           {z.veroeffentlicht != null ? `Fassung ${z.veroeffentlicht} veröffentlicht` : `Fassung ${z.neuesteFassung} im Entwurf`}
                         </span>
+                        {z.format === "A" && (
+                          <Link href={`/admin/akademie/lektion/${z.lektionId}/programm/vertonen`} className="inline-flex items-center gap-1 text-[#00b8ff] hover:underline" data-stimme={eigeneStimme.has(z.lektionId) ? "aufnahme" : "datei"}>
+                            <Mic size={11} /> {eigeneStimme.has(z.lektionId) ? "eigene Aufnahme eingeschaltet — Studio öffnen" : "Arbeitsstimme — selbst vertonen"}
+                          </Link>
+                        )}
                         <span className="flex items-center gap-2">
                           {PRUEFUNGEN.map((p) => (
                             <span key={p} className={`inline-flex items-center gap-1 ${z.pruefung[p] ? "text-[#4ade80]" : "text-[#3a4a5f]"}`}>

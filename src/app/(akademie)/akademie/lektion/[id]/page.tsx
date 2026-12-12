@@ -9,6 +9,7 @@ import { db } from "@/lib/db";
 import { istAktiv, istFreigabe } from "@/lib/akademie/freigaben";
 import { ladeUmgebung } from "@/lib/akademie/lektionsdaten";
 import { aktiverInhalt, meinLektionsstand } from "@/lib/akademie/lernen/dienst";
+import { eingeschalteteAufnahme } from "@/lib/akademie/lernen/sprecherdienst";
 import { ENGINEVERSION } from "@/lib/akademie/lernen/versionen";
 import { aufgabenZurLektion, eigenerKontext } from "@/lib/akademie/uebung";
 import { wache } from "@/lib/akademie/wache";
@@ -94,6 +95,9 @@ export default async function LektionSeite({
     inhalt.lektion.featureFlags.every((f) => istFreigabe(f) && istAktiv(f, aus));
   const programm = schalterAn ? inhalt : null;
   const gespeichert = programm ? await meinLektionsstand(stand.userId, id, programm.lektion.template) : null;
+  // Läuft zur Animation eine eigene Sprecheraufnahme, trägt die Adresse des Tons ihre Kennung:
+  // Wer die Lektion nach einem Wechsel öffnet, bekommt nicht den Ton von vorher aus dem Zwischenspeicher.
+  const eigenerTon = programm?.lektion.template === "motion" && programm.lektion.content.ton ? await eingeschalteteAufnahme(id, programm.lektion, programm.lektion.content.ton) : null;
   const ersatztext = !programm && inhalt && art === "text" && !umgebung.text ? inhalt.lektion.alternative : null;
 
   // Die Seite kennt nur die eigene Adresse des Videos. Was dahinter liegt,
@@ -129,6 +133,7 @@ export default async function LektionSeite({
             selbstkontrolle={istAktiv("lektion_selbstkontrolle", aus)}
             merkschluessel={`${stand.userId}:${id}:${programm.fassung}`}
             assetBasis={`/api/akademie/lektionsasset/${id}`}
+            assetAnhang={eigenerTon ? `?a=${encodeURIComponent(eigenerTon.id)}` : ""}
             sofortAdresse={`/api/akademie/lektionsstand/${encodeURIComponent(id)}`}
             vorschau={false}
             speichere={lektionsstandSpeichern.bind(null, id, programm.lektion.template)}

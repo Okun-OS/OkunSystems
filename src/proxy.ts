@@ -148,9 +148,14 @@ export async function proxy(req: NextRequest) {
  *
  * Alles in `public/` ist ohnehin öffentlich; Privates läuft über API-Routen
  * mit eigener Prüfung.
+ *
+ * Ebenfalls außen vor: die beiden Schnittstellen der Academy-Verwaltung, die
+ * große Dateien annehmen (Sprecheraufnahme, Material). Was hier durchläuft,
+ * wird nur bis 10 MB weitergereicht — der Rest einer größeren Datei käme
+ * nicht an. Beide prüfen Anmeldung und Rolle selbst, bevor sie etwas lesen.
  */
 export const config = {
   matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:png|jpe?g|gif|webp|avif|svg|ico|mjs|js|css|map|pdf|txt|xml|json|woff2?|ttf|otf|eot|mp4|webm|wasm)$).*)",
+    "/((?!_next/static|_next/image|favicon.ico|api/akademie/admin/(?:sprecher|material)$|.*\\.(?:png|jpe?g|gif|webp|avif|svg|ico|mjs|js|css|map|pdf|txt|xml|json|woff2?|ttf|otf|eot|mp4|webm|wasm)$).*)",
   ],
 };

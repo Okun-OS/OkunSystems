@@ -222,6 +222,14 @@ Beide Browser-Tests brauchen ein Konto mit Zugang zu den Lektionen und ohne
 zweiten Faktor. Die Zugangsdaten stehen nur in der Umgebung des einen
 Aufrufs.
 
+## Eine Animation selbst vertonen
+
+Die Entwürfe sprechen mit einer synthetischen Arbeitsstimme. Ersetzen lässt
+sie sich im Sprecherstudio der Verwaltung — am Teleprompter, ohne Schnitt,
+ohne Datei hin- und herzuschicken: [sprecherstudio.md](sprecherstudio.md).
+Eine gespeicherte Aufnahme ändert für Lernende nichts, bis sie eingeschaltet
+wird.
+
 ## Was Code braucht
 
 - eine neue Vorlage — es gibt vierzehn: Animation, Prompt Studio,

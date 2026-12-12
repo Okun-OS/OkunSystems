@@ -889,6 +889,7 @@ model LearningLesson {
   akademieEintraege   AkademieEintrag[]
   akademieInhalte     AkademieLektionsinhalt[]
   akademieStaende     AkademieLektionsstand[]
+  akademieAufnahmen   AkademieSprecheraufnahme[]
 }
 
 model LearningTag {
@@ -3326,4 +3327,43 @@ model AkademieLektionsstand {
   updatedAt DateTime @updatedAt
 
   @@unique([userId, lektionId])
+}
+
+/// Eine eigene Sprecheraufnahme zu einer animierten Lektion — im Studio der
+/// Verwaltung eingesprochen.
+///
+/// Sie ersetzt die Tondatei der Lektionsdatei, solange sie aktiv ist und zum
+/// Sprechertext passt (`textstand`). Sonst läuft die Datei aus dem Repository.
+/// Die Tonspur (MP3) und die verlustfreie Arbeitskopie (WAV) liegen im Speicher.
+model AkademieSprecheraufnahme {
+  id        String         @id @default(cuid())
+  lektionId String
+  lektion   LearningLesson @relation(fields: [lektionId], references: [id], onDelete: Cascade)
+
+  kennung String
+  /// Welche Datei der Lektion sie ersetzt — die Kennung aus `assets`, etwa "sprecher".
+  asset   String
+  /// Kennung des Sprechertexts (Zeilen und Zeiten), zu dem gesprochen wurde.
+  textstand String
+  /// Die Fassung, an der aufgenommen wurde — zur Orientierung.
+  fassung Int
+
+  r2Key    String
+  groesse  Int
+  sekunden Float
+  /// Die Arbeitskopie zum Weiterarbeiten; fehlt sie, laesst sich nur neu aufnehmen.
+  rohKey     String?
+  rohGroesse Int?
+  /// Klangstufe, Lautheit, Rauschen, Befund je Zeile.
+  angaben Json
+
+  /// Hoeren Lernende diese Aufnahme? Je Lektion und Asset hoechstens eine.
+  aktiv Boolean @default(false)
+
+  erstelltVonId String?
+  erstelltVon   String?
+  createdAt     DateTime  @default(now())
+  aktiviertAm   DateTime?
+
+  @@index([lektionId, asset, aktiv])
 }

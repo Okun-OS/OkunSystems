@@ -1348,6 +1348,10 @@ test("Null KI im Betrieb: Keine Engine und keine Komponente der Lektionen lädt 
     /^node:(path|fs\/promises)$/,
   ];
   const nurImDienst = /^@\/lib\/db$/;
+  // Die Dienste der Lektionen laufen auf dem Server. Der für Sprecheraufnahmen braucht außer der Datenbank den
+  // Speicher, in dem die Aufnahmen liegen — sonst niemand hier.
+  const dienste = ["lernen/dienst.ts", "lernen/sprecherdienst.ts"];
+  const nurImSprecherdienst = /^@\/lib\/storage$/;
   const fremd = /api\.anthropic\.com|api\.openai\.com|generativelanguage\.googleapis\.com|\bfetch\(|XMLHttpRequest|WebSocket\(|EventSource\(|process\.env\./;
   // Ein Beacon ist an genau einer Stelle erlaubt: im Rahmen der Lektion, beim Verlassen der Seite, an die
   // eigene Speicheradresse. Keine Engine und keine Bühne schickt selbst etwas ins Netz.
@@ -1364,7 +1368,8 @@ test("Null KI im Betrieb: Keine Engine und keine Komponente der Lektionen lädt 
         assert.ok(ordner.some((o) => ziel.startsWith(o)) || ["src/lib/akademie/freigaben", "src/lib/akademie/vorlage"].includes(ziel), `${d} lädt ${quelle}`);
         continue;
       }
-      const ok = erlaubt.some((r) => r.test(quelle)) || (nurImDienst.test(quelle) && d.endsWith("lernen/dienst.ts"));
+      const datei = d.replace(/\\/g, "/");
+      const ok = erlaubt.some((r) => r.test(quelle)) || (nurImDienst.test(quelle) && dienste.some((x) => datei.endsWith(x))) || (nurImSprecherdienst.test(quelle) && datei.endsWith("lernen/sprecherdienst.ts"));
       assert.ok(ok, `${d} lädt „${quelle}“ — das steht nicht auf der Liste`);
     }
     // Kein Netzaufruf, kein Schlüssel aus der Umgebung: Gespeichert wird über Aktionen des Rahmens.

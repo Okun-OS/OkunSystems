@@ -1,6 +1,6 @@
 # Laufzeitkosten-Test
 
-Stand: 2026-12-12T11:24:12.088Z · Server: http://localhost:3123 · 55 Lektion(en) · 29 gesperrte KI-Dienste
+Stand: 2026-12-12T15:40:38.493Z · Server: http://localhost:3123 · 55 Lektion(en) · 29 gesperrte KI-Dienste
 
 **Ergebnis: kein Verstoß.** Kein Aufruf eines KI-Dienstes, kein Schlüssel im Browser, die Bühnen laufen ohne Netz.
 
@@ -11,7 +11,7 @@ Stand: 2026-12-12T11:24:12.088Z · Server: http://localhost:3123 · 55 Lektion(e
 | [TEST] 01.05 · Wie moderne Sprachmodelle funktionieren | 55 | keine | 7 | 6 | keine |
 | [TEST] 02.01 · Die wichtigsten KI-Anbieter und Modelle | 61 | keine | 3 | 3 | keine |
 | [TEST] 02.08 · Abonnements, APIs und KI-Kosten verstehen | 70 | keine | 6 | 6 | keine |
-| [TEST] 02.09 · Welches KI-Modell für welche Aufgabe? | 57 | keine | 8 | 7 | keine |
+| [TEST] 02.09 · Welches KI-Modell für welche Aufgabe? | 59 | keine | 8 | 7 | keine |
 | [TEST] 03.02 · Die Anatomie eines professionellen Prompts | 70 | keine | 8 | 8 | keine |
 | [TEST] 03.03 · Rollen, Kontext, Ziele und Anforderungen | 72 | keine | 3 | 3 | keine |
 | [TEST] 03.05 · Zero-Shot und Few-Shot Prompting | 72 | keine | 3 | 3 | keine |
@@ -46,7 +46,7 @@ Stand: 2026-12-12T11:24:12.088Z · Server: http://localhost:3123 · 55 Lektion(e
 | [TEST] 12.02 · Die Grundlagen moderner Softwarearchitektur | 72 | keine | 3 | 3 | keine |
 | [TEST] 12.03 · No-Code, Low-Code und AI Coding | 72 | keine | 3 | 3 | keine |
 | [TEST] 12.05 · Von der Idee zum professionellen Softwarekonzept | 71 | keine | 7 | 7 | keine |
-| [TEST] 12.07 · Datenbanken, Backend und Schnittstellen | 64 | keine | 10 | 8 | keine |
+| [TEST] 12.07 · Datenbanken, Backend und Schnittstellen | 62 | keine | 10 | 8 | keine |
 | [TEST] 12.08 · Benutzerkonten, Authentifizierung und Sicherheit | 72 | keine | 3 | 3 | keine |
 | [TEST] 12.11 · Testing, Debugging und Qualitätskontrolle | 70 | keine | 8 | 7 | keine |
 | [TEST] 13.01 · Datenschutz beim Einsatz künstlicher Intelligenz | 70 | keine | 8 | 8 | keine |
@@ -117,7 +117,7 @@ Ohne Netz versucht (und gescheitert, ohne die Bühne zu stören):
 
 ### [TEST] 02.09 · Welches KI-Modell für welche Aufgabe?
 
-- 34 × Seitenwechsel (Vorabladen)
+- 36 × Seitenwechsel (Vorabladen)
 - 18 × ausgelieferter Code und Schrift
 - 2 × Anmeldung
 - 1 × Seite oder Datei
@@ -477,7 +477,7 @@ Ohne Netz versucht (und gescheitert, ohne die Bühne zu stören):
 
 ### [TEST] 12.07 · Datenbanken, Backend und Schnittstellen
 
-- 36 × Seitenwechsel (Vorabladen)
+- 34 × Seitenwechsel (Vorabladen)
 - 18 × ausgelieferter Code und Schrift
 - 3 × Seite oder Datei
 - 3 × Serveraktion (Speichern, Fortschritt)

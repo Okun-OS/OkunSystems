@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { ArrowLeft, Check, CircleDashed, Download, Eye, Film, RotateCcw, Rocket } from "lucide-react";
+import { ArrowLeft, Check, CircleDashed, Download, Eye, Film, Mic, RotateCcw, Rocket } from "lucide-react";
 
 import { auth } from "@/auth";
 import { db } from "@/lib/db";
@@ -238,6 +238,9 @@ export default async function ProgrammSeite({
                   )}
                   {f.lesbar && f.vorlage === "motion" && (
                     <>
+                      <Link href={`/admin/akademie/lektion/${id}/programm/vertonen?fassung=${f.fassung}`} className={knopf} title="Den Sprechertext selbst einsprechen — am Teleprompter, im Takt der Animation.">
+                        <Mic size={12} /> Vertonen
+                      </Link>
                       <Link href={`/admin/akademie/lektion/${id}/programm/bild/${f.fassung}`} className={knopf} title="Das reine Bild in 1920 × 1080 — daraus rendert das Skript das Video.">
                         <Film size={12} /> Renderansicht
                       </Link>
