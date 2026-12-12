@@ -423,8 +423,8 @@ Ein Dokument aus Bereichen, das Lernende ausfüllen: ein Tagesplan, ein
 Einarbeitungsplan, ein Briefing. Regeln prüfen den Stand und sagen in ganzen
 Sätzen, was nicht aufgeht; ein Zeitplan zeigt Einträge mit Beginn und Dauer
 als Blöcke über der Uhr. Für Lektionen, an deren Ende ein Arbeitsdokument
-zum Mitnehmen steht (04.02, 04.07, 05.06, 06.06, 09.04, 12.05, 15.02,
-15.04).
+zum Mitnehmen steht (04.02, 04.07, 05.06, 06.06, 07.03, 09.04, 12.05,
+15.02, 15.04).
 
 | Feld | Inhalt |
 |---|---|
@@ -439,6 +439,7 @@ zum Mitnehmen steht (04.02, 04.07, 05.06, 06.06, 09.04, 12.05, 15.02,
 | `zeitplan` | wahlweise: `titel`, `bereich`, `start`, `dauer`, `name`, `von`, `bis`; dazu `puffer` (Minuten und Bedingung — steht schraffiert hinter dem Block) und `farbe` (ein Feld und je Wert einer der vier Töne) |
 | `leiste` | wahlweise: `titel`, `bereich`, `feld` (eine Zahl), `name`, `von`, `bis`, `einheit` — die Einträge als nummerierte Punkte auf einer Leiste, etwa Entscheidungen nach Wochen |
 | `gueltigkeit` | wahlweise: `titel`, `stich` (Bereich und Feld des Stichwerts — eine Karte, ein Auswahlfeld) und 1–3 `reihen` mit `bereich`, `von`, `bis`, wahlweise `name` und `stuetzt` (ein Haken: „Darauf stützt sich die Antwort“) — je Eintrag ein Balken von „gilt ab“ bis „gilt bis“, eine Marke am Stichwert |
+| `belege` | wahlweise: `titel`, `bereich`, `feld`, `name` (die Einträge, die gestützt werden — etwa Hypothesen mit ihrem Code), `in` (`bereich`, `feld`, `name`, wahlweise `quelle` — die Belege, etwa Aussagen mit Code, Wortlaut und Gespräch), `mindestens` und wahlweise `quellen` (ab wann ein Eintrag als gestützt gezeichnet wird) — je Eintrag die Belege mit demselben Wert |
 | `marke` | wahlweise: `titel`, `name` und wahlweise `zeile` (je Bereich und Feld einer Karte), `farben` (`bereich`, `hinter`, `text`, `akzent` — drei Farbfelder), wahlweise `schrift` (`bereich`, `kopf`, `text` — zwei Auswahlfelder), `proben` (`bereich`, `feld`, wahlweise `name` — Texte, die auf der Karte stehen) und `woerter` (eine Wortliste, deren Treffer in den Proben markiert werden) — die Marke als Karte in ihren Farben und Schriften |
 | `szenarien` | 2–6 vorbereitete Stände, jeder vollständig |
 | `grenzen` | 1–8 Sätze: was eine solche Mappe nicht leisten kann |
@@ -460,6 +461,7 @@ einem Text nach den Wörtern einer Liste, die in der Mappe selbst steht.
 | `art` | Prüft | Eigene Felder |
 |---|---|---|
 | `braucht` | Einträge, auf die `wenn` zutrifft, haben `feld` ausgefüllt — oder, wenn genannt, stattdessen `oder` („gilt ab“ oder „gilt bis“) | `feld`, wahlweise `oder`, `wenn` |
+| `stuetze` | Einträge, auf die `wenn` zutrifft, haben genug Belege in einem anderen Bereich: Einträge dort, deren Feld denselben Wert trägt — und, wenn verlangt, aus genug verschiedenen Quellen. Ein Eintrag ohne Wert wird nicht gemeldet | `feld`, `in` (`bereich`, `feld`, wahlweise `quelle` und `nur`), `mindestens`, wahlweise `quellen`, `name`, `wenn` |
 | `anzahl` | wie viele Einträge es gibt (auf die `wenn` zutrifft) | `mindestens` und/oder `hoechstens`, wahlweise `wenn` |
 | `summe` | die Summe eines Zahlenfeldes | `feld`, `mindestens` und/oder `hoechstens`, wahlweise `wenn` |
 | `eindeutig` | kein Wert kommt doppelt vor (Groß- und Kleinschreibung zählt nicht) | `feld` |
@@ -477,6 +479,20 @@ niemand schreiben muss. Bei `zeitplan`, `zeitfenster` und `frist` nennt
 jeder Befund die betroffenen Blöcke mit Namen und Uhrzeit, bei `gilt` den
 Eintrag und sein Ende oder seinen Anfang („gilt nur bis Mai“), gefolgt von
 der `meldung`; bei den übrigen steht die `meldung` der Regel.
+
+**Belege.** Die Regel `stuetze` und das Bild `belege` verbinden zwei
+Bereiche über einen gemeinsamen Wert — etwa den Code, den eine Aussage
+trägt und auf den sich eine Hypothese stützt. Gezählt werden die Einträge
+mit demselben Wert und, wenn ein Feld für die Quelle genannt ist, die
+verschiedenen Quellen darunter: Zwei Aussagen derselben Person sind zwei
+Belege aus einer Quelle. Der Befund nennt beides („hat einen Beleg aus
+einer Quelle“), gefolgt von der `meldung`. Sind beide Felder Auswahlfelder,
+brauchen sie dieselben Möglichkeiten. Das Bild zeigt je Eintrag seine
+Belege mit Quelle — grün gefasst, wenn es genug sind, gelb, wenn es zu
+wenige sind —, dazu Werte, zu denen es Belege gibt, aber keinen Eintrag,
+und wie viele Belege noch keinen Wert tragen. Ob ein Wert zu einem Beleg
+*passt*, prüft niemand: Die Mappe zählt, was zugeordnet ist. Das gehört in
+die `grenzen` der Lektion.
 
 **Gültigkeit.** Der Stichwert steht im Feld einer Karte — etwa der Monat,
 nach dem gefragt wird. `von`, `bis` und der Stichwert brauchen dieselbe

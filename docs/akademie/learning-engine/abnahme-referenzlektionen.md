@@ -154,7 +154,7 @@ der Lektionen darf nur laden, was auf einer Liste steht (Test „Null KI im
 Betrieb“); und der Testserver lief ohne `ANTHROPIC_API_KEY` — die einzige
 Variable, aus der die Anwendung einen KI-Schlüssel liest.
 
-Das Protokoll des jüngsten Laufs — inzwischen über alle 47 Lektionen, ohne
+Das Protokoll des jüngsten Laufs — inzwischen über alle 48 Lektionen, ohne
 Verstoß: [laufzeitkosten-2026-12-12.md](laufzeitkosten-2026-12-12.md). Die
 Tabelle oben zeigt den Lauf der ersten Lieferung.
 
@@ -275,16 +275,18 @@ gemessen.
 | `vorlagen` | 03.10 | nur eine Lektionsdatei |
 | `rechner` | 02.08, 07.08, 14.01, 14.03 | nur eine Lektionsdatei |
 | `matrix` | 14.02 | nur eine Lektionsdatei |
-| `workspace` | alle acht: 04.02, 04.07, 05.06, 06.06, 09.04, 12.05, 15.02, 15.04 | keine weitere Kennung im Katalog; eine neue Mappe braucht nur eine Lektionsdatei |
+| `workspace` | 04.02, 04.07, 05.06, 06.06, 07.03, 09.04, 12.05, 15.02, 15.04 | nur eine Lektionsdatei |
 | `szenario` | 08.04, 13.03, 13.05, 15.03 | nur eine Lektionsdatei |
-| `datenlabor` | 09.06, 13.01 | nur eine Lektionsdatei — für 07.03 und 08.07 steht die Vorlage, die Datei fehlt |
+| `datenlabor` | 09.06, 13.01 | nur eine Lektionsdatei — für 08.07 steht die Vorlage, die Datei fehlt |
 | weitere Vorlagen | — | je Vorlage Engine, Oberfläche, Schema: Agent, Vergleich, Datenbank, Software — zusammen 6 Kennungen |
 
 Die Zuordnung je Kennung und der Stand stehen im Katalog
 (`content/akademie/katalog.json`) und in der Verwaltung. Von 55 Kennungen
-liegen 47 als Datei vor — alle 20 Animationen und 27 der 35 interaktiven
-Lektionen. Von den übrigen 8 fehlt bei zweien nur die Lektionsdatei
-(Datenlabor), bei sechs die Vorlage. 13.01 und 13.05 waren im Katalog der
+liegen 48 als Datei vor — alle 20 Animationen und 28 der 35 interaktiven
+Lektionen. Von den übrigen 7 fehlt bei einer nur die Lektionsdatei
+(08.07), bei sechs die Vorlage. 07.03 war im Katalog dem Datenlabor
+zugeordnet und ist als Arbeitsmappe gebaut: Aussagen codieren und
+Hypothesen belegen ist ein Dokument, das man ausfüllt und mitnimmt. 13.01 und 13.05 waren im Katalog der
 Vorlage „Sicherheit“ zugeordnet; 13.01 ist als Datenlabor gebaut, weil ihr
 Kernkonzept — Datenfelder prüfen, minimieren, Weitergabe begrenzen — eine
 Tabelle und ihre Spalten ist. 13.05 war im Katalog
@@ -973,6 +975,32 @@ rechten Rand der Tabelle und rollte schon bei voller Breite aus dem Bild —
 die wichtigste Spalte war nicht zu sehen. Sie steht jetzt gleich neben der
 Nummer der Bewerbung; der Browser-Test prüft die Reihenfolge.
 
+### Belege in der Arbeitsmappe und die Lektion 07.03
+
+Die Arbeitsmappe kann jetzt zwei Bereiche über einen gemeinsamen Wert
+verbinden. Eine neue Regel (`stuetze`) verlangt, dass ein Eintrag genug
+Belege in einem anderen Bereich hat — gezählt nach Einträgen und, wenn
+gewünscht, nach verschiedenen Quellen. Ein neues Bild (`belege`) zeigt je
+Eintrag seine Belege mit Quelle, dazu Werte ohne Eintrag und was noch nicht
+zugeordnet ist.
+
+| Lektion | Praxisfall | Was die Schritte zeigen |
+|---|---|---|
+| **07.03** Zielgruppen und Kundenpsychologie | „Ein echter Kundensatz“ | Acht erfundene Aussagen aus vier Gesprächen, darunter der Satz der Mappe. Erst codieren: Vier handeln vom ersten Schritt (je eine aus jedem Gespräch), zwei von der Sicherheit, je eine von Zeit und Preis. Dann Hypothesen: belegt ist, was zwei Aussagen aus zwei Gesprächen tragen — der erste Umsetzungsschritt ist es, fehlende Zeit ist eine Vermutung. Dann die Karte der Mappe: beobachtetes Problem, vermutete Ursache, testbare Botschaft und woran sich zeigt, ob sie trägt. Gegenprobe: Wer „Den Leuten fehlt die Zeit“ als belegt führt und die Botschaft danach baut, stützt beides auf eine Aussage. |
+
+**Was die Lektion hinzufügt, das die Mappe nicht vorgibt:** die sieben
+weiteren Aussagen und ihre Verteilung auf vier Gespräche, die vier Codes,
+die Schwelle „zwei Aussagen aus zwei Gesprächen“, die dritte Hypothese zur
+Sicherheit, die Formulierung der Botschaft und die Gegenprobe.
+
+**Was die Mappe hier nicht tut, und wo das steht:** Sie zählt Aussagen mit
+demselben Code; ob ein Code zu einer Aussage passt, prüft sie nicht. Wer
+alle acht Aussagen „Zeit“ nennt, bekommt eine belegte Zeit-Hypothese. Das
+steht im Hinweis über der Bühne, in der ersten Grenze und unter der
+Prüfung. Die Schwelle ist als Vereinbarung der Übung benannt, nicht als
+Regel der Marktforschung; „belegt“ ist als „von den Befragten gesagt“
+erklärt, nicht als „wahr für die Zielgruppe“.
+
 ### Nichts geht beim Verlassen verloren
 
 Beim Bau des Browser-Tests fiel auf: Wer innerhalb von gut einer Sekunde
@@ -1008,10 +1036,10 @@ da) und ein Testkonto.
 
 | Prüfung | Ergebnis |
 |---|---|
-| `npm run test:lernen` | 152 von 152 — neu: Ton und Assets; unbestätigte Ausführung und Dublette; Zeiten und Prozesskarte; KI-Schritt und Abhängigkeiten; Prüfstand; Sprachmodell; Vorlagenkarte; Formelleser und Rechner; Bewertungsmatrix (Punkte, Rangfolge, Probe, Begründung, Export); Arbeitsmappe (Feldarten, Regeln, Zeitplan, Zeitfenster und Frist, Gültigkeit am Stichwert, Farben und Kontrast, Wortsuche, Druckfassung, Größen und Kennzahlen, Dokument, Ablehnen fehlerhafter Vorlagen); Szenario (Weg nachspielen, Ausgänge, Protokoll, Ablehnen fehlerhafter Fälle; für jede Szenario-Lektion: jeder Ausgang erreichbar, jede Zugart und jedes Vermerkfeld kommt vor); Datenlabor (rechnen mit den Spalten, die da sind; Schlüssel und Vorzeichen; was eine Frage braucht; Lage lesen und erkennen; Bericht; Ablehnen fehlerhafter Labore; für jede Labor-Lektion: Anfang nicht sparsam, alle drei Stände vertreten, sparsame Stände rechnen richtig; Vorauswahl: Bedingungen, Quote je Gruppe, zu Unrecht drin und draußen, die vier Stände, Bericht, Ablehnen fehlerhafter Vorauswahlen); für jede Werkbank-Lektion: Start ungelöst, Auflösung trifft; für 01.05, 03.08, 03.10, 02.08, 07.08, 14.01, 14.02 und 14.03: Die Datei trägt, was ihre Auflösungstexte behaupten; für jede Animation: Zeitplan, Lesetempo, Denkpause, Textfassung, Musterlösung wörtlich gesprochen, Aufnahme passt Zeile für Zeile zum Sprechertext; eigene Tests für die Matrix in 07.02, die Zeitachsen in 10.03 und Rechtsstand und Quellen in 13.02; für jede der acht Mappen-Lektionen: Die Szenarien ergeben, was die Auflösungstexte behaupten; für jede Mappen-Lektion: Anfang ist ein Szenario, eines geht auf, eines nicht |
+| `npm run test:lernen` | 154 von 154 — neu: Ton und Assets; unbestätigte Ausführung und Dublette; Zeiten und Prozesskarte; KI-Schritt und Abhängigkeiten; Prüfstand; Sprachmodell; Vorlagenkarte; Formelleser und Rechner; Bewertungsmatrix (Punkte, Rangfolge, Probe, Begründung, Export); Arbeitsmappe (Feldarten, Regeln, Zeitplan, Zeitfenster und Frist, Gültigkeit am Stichwert, Farben und Kontrast, Wortsuche, Druckfassung, Belege aus einem anderen Bereich nach Einträgen und Quellen, Größen und Kennzahlen, Dokument, Ablehnen fehlerhafter Vorlagen); Szenario (Weg nachspielen, Ausgänge, Protokoll, Ablehnen fehlerhafter Fälle; für jede Szenario-Lektion: jeder Ausgang erreichbar, jede Zugart und jedes Vermerkfeld kommt vor); Datenlabor (rechnen mit den Spalten, die da sind; Schlüssel und Vorzeichen; was eine Frage braucht; Lage lesen und erkennen; Bericht; Ablehnen fehlerhafter Labore; für jede Labor-Lektion: Anfang nicht sparsam, alle drei Stände vertreten, sparsame Stände rechnen richtig; Vorauswahl: Bedingungen, Quote je Gruppe, zu Unrecht drin und draußen, die vier Stände, Bericht, Ablehnen fehlerhafter Vorauswahlen); für jede Werkbank-Lektion: Start ungelöst, Auflösung trifft; für 01.05, 03.08, 03.10, 02.08, 07.08, 14.01, 14.02 und 14.03: Die Datei trägt, was ihre Auflösungstexte behaupten; für jede Animation: Zeitplan, Lesetempo, Denkpause, Textfassung, Musterlösung wörtlich gesprochen, Aufnahme passt Zeile für Zeile zum Sprechertext; eigene Tests für die Matrix in 07.02, die Zeitachsen in 10.03 und Rechtsstand und Quellen in 13.02; für jede der acht Mappen-Lektionen: Die Szenarien ergeben, was die Auflösungstexte behaupten; für jede Mappen-Lektion: Anfang ist ein Szenario, eines geht auf, eines nicht |
 | `npm run test:unit` | 279 von 279 |
 | Typprüfung, Lint der geänderten Dateien, `next build` | ohne Befund |
-| `npm run test:lernen-browser` über alle 47 Lektionen | 683 von 683 |
+| `npm run test:lernen-browser` über alle 48 Lektionen | 701 von 701 |
 | Browser, 03.06 · 10.02 · 10.10 (Desktop, Selbstkontrolle an, Telefonbreite) | 50 von 50 (Stand vor dem Rechner) |
 | Browser, 01.05 · 03.08 · 03.10 (Desktop, Selbstkontrolle an, Telefonbreite) | 41 von 41 (Stand vor dem Rechner) |
 | Browser, die drei Referenzlektionen | 66 von 66 (Stand vor dem Rechner) |
@@ -1023,11 +1051,12 @@ da) und ein Testkonto.
 | Barrierefreiheit (axe), Tastatur und Telefonbreite der acht Mappen-Lektionen, je acht bis elf Zustände | ohne Befund — mit einer benannten Ausnahme: im Farbmuster der Markenkarte von 06.06 acht Meldungen zu absichtlich blassen Farben (siehe oben); Bildschirmfotos aller acht angesehen |
 | Barrierefreiheit (axe), Tastatur samt Fokus nach jeder Entscheidung und Telefonbreite der vier Szenario-Lektionen, je acht Zustände | ohne Befund; Bildschirmfotos von 08.04, 13.03 und 13.05 angesehen |
 | Barrierefreiheit (axe), Tastatur und Telefonbreite des Datenlabors 13.01, zehn Zustände | ohne Befund (nach der Korrektur der Ergebniskarte); Bildschirmfotos von drei Ständen und der Telefonbreite angesehen |
+| Barrierefreiheit (axe), Tastatur und Telefonbreite der Mappe 07.03 mit Belegbild, acht Zustände | ohne Befund; Bildschirmfoto angesehen |
 | Barrierefreiheit (axe), Tastatur und Telefonbreite der Vorauswahl 09.06, elf Zustände | ohne Befund; Bildschirmfotos von zwei Ständen angesehen |
 | Die 20 gerenderten Videos: schwarze Schlüsselbilder, Tonspur und Pegel, Untertitel, Vorschaubild | ohne Befund; Einzelbilder aus 03.03 und 13.02 angesehen |
 | Druckfassung von 06.06 im Browser geöffnet und als PDF gedruckt | lädt nichts nach (eine Anfrage: die Datei selbst), drei Seiten A4, in den Farben und Schriften der Marke |
 | Bilder aller 20 Animationen, je Szene eines: Text im Bild, nichts breiter als sein Kasten, kein Kasten am Untertitel, keine Kästen ineinander | ohne Befund bis auf eine gewollte Stelle (01.04: die Jahreszahlen 2017 und 2018 stehen versetzt übereinander); die Bögen der zwölf neuen Animationen sind angesehen |
-| Laufzeitkosten über alle 47 Lektionen | kein Verstoß: kein fremder Host, kein KI-Dienst, kein Schlüssel, alle Bühnen ohne Netz bedienbar |
+| Laufzeitkosten über alle 48 Lektionen | kein Verstoß: kein fremder Host, kein KI-Dienst, kein Schlüssel, alle Bühnen ohne Netz bedienbar |
 
 Zwei Adressen sind dazugekommen, beide auf dem eigenen Server: die
 Auslieferung der Sprecheraufnahme (`/api/akademie/lektionsasset`) und das
@@ -1037,7 +1066,7 @@ Die Zeilen eins bis vier und die letzten drei stammen aus dem Durchlauf
 auf dem Stand, der übergeben wird (12. Dezember 2026). Die Zeilen mit dem
 Vermerk „Stand vor dem Rechner“ liefen zuletzt vor dem Einbau der
 Rechner-Vorlage und sind seither nicht wiederholt; was sie prüfen, deckt
-der Test im Repository (Zeile vier) für alle 47 Lektionen großenteils ab.
+der Test im Repository (Zeile vier) für alle 48 Lektionen großenteils ab.
 Die Prüfung der vier Rechner-Lektionen stammt vom Stand vor der Matrix.
 Alle Abnahmen außer Zeile eins bis vier und dem Laufzeitkosten-Test liefen
 mit dem Testwerkzeug der Entwicklungsumgebung und liegen nicht im

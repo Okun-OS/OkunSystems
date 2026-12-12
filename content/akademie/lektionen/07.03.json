@@ -1,0 +1,709 @@
+{
+  "id": "07.03",
+  "moduleId": "07",
+  "type": "interactive",
+  "template": "workspace",
+  "version": 1,
+  "status": "draft",
+  "locale": "de-DE",
+  "title": "Zielgruppen und Kundenpsychologie",
+  "workingTitle": "Audience Research Lab",
+  "practiceCase": "Ein echter Kundensatz",
+  "minutes": 10,
+  "learningObjectives": [
+    "Du codierst Aussagen aus Gesprächen nach dem, wovon sie handeln — nicht nach dem, was du dahinter vermutest.",
+    "Du unterscheidest eine belegte Hypothese von einer Vermutung: an der Zahl der Aussagen und der Personen.",
+    "Du trennst beobachtetes Problem, vermutete Ursache und testbare Botschaft."
+  ],
+  "sections": [
+    {
+      "type": "intro",
+      "title": "Einstieg",
+      "problem": "„Ich weiß nach dem Kurs immer noch nicht, wie ich die erste Mail automatisiere.“",
+      "body": "Das hat jemand nach einem Kurs gesagt — einem, der genau das beibringen sollte. Ein Satz wie dieser ist wertvoll, und er wird leicht verschenkt: weil man sofort zu wissen glaubt, was er bedeutet.\n\nHalte hier einen Moment an: **Was steht in dem Satz — und was liest du nur hinein?**\n\nDie Gespräche in dieser Lektion sind erfunden."
+    },
+    {
+      "type": "explain",
+      "title": "Drei Dinge, die gern verschwimmen",
+      "body": "**Beobachtet** ist, was jemand gesagt oder getan hat. **Vermutet** ist, warum. **Testbar** ist eine Botschaft, wenn vorher feststeht, woran man sieht, ob sie trägt.\n\nZielgruppenarbeit geht meist an der zweiten Stelle schief: Die Vermutung wird zur Tatsache, weil sie einleuchtet. Dagegen hilft ein schlichtes Verfahren:\n\n- **Codieren:** Jede Aussage bekommt ein Stichwort für das, wovon sie handelt.\n- **Zählen:** Wie viele Aussagen tragen eine Hypothese — und von wie vielen Personen stammen sie?\n- **Benennen:** Was die Schwelle nicht erreicht, heißt Vermutung. Sie darf bleiben; sie darf nur nicht als Befund auftreten.\n\nEin KI-Werkzeug kann beim Codieren helfen. Die Zählung prüfst du selbst: Ob eine Deutung belegt ist, steht in den Aussagen — nicht darin, wie überzeugend sie formuliert ist."
+    },
+    {
+      "type": "stage",
+      "title": "Die Auswertung",
+      "instruction": "Vier Schritte. Links die Mappe: acht Aussagen, die Hypothesen und die Karte für die Botschaft. Rechts die Belege je Hypothese, die Zahlen je Code und die Prüfung in ganzen Sätzen. Vorbereitete Stände lassen sich oben laden. Die Mappe zählt, was du zuordnest; sie bewertet keine Texte, und es läuft kein Modell."
+    },
+    {
+      "type": "transfer",
+      "title": "Übertragung",
+      "question": "Nimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele. Was würdest du genauso machen, und an welcher Stelle brauchst du eine andere Entscheidung?",
+      "hint": "Nimm drei Sätze, die Kundinnen oder Kunden wirklich zu dir gesagt haben — umformuliert, ohne Namen: Wovon handelt jeder? Welche deiner Annahmen über die Zielgruppe trägt mehr als einer davon?"
+    }
+  ],
+  "assets": [],
+  "runtimeAi": false,
+  "completionPolicy": "self_mark",
+  "featureFlags": [
+    "interaktive_lektionen"
+  ],
+  "sources": [
+    {
+      "title": "Produktionsmappe 07.03 · Arbeitsfassung 01",
+      "note": "Praxisfall „Ein echter Kundensatz“, Auftrag und Musterlösung. Die Mappe nennt keine externe Quelle. Vermerk der Mappe: Bewertungsfunktionen nur nach Freigabe."
+    }
+  ],
+  "review": {
+    "editorial": false,
+    "technical": false,
+    "legal": false
+  },
+  "alternative": "# Zielgruppen und Kundenpsychologie\n\n## Der Praxisfall: Ein echter Kundensatz\n\n**„Ich weiß nach dem Kurs immer noch nicht, wie ich die erste Mail automatisiere.“**\n\nDie Aufgabe: Trenne beobachtetes Problem, vermutete Ursache und testbare Botschaft.\n\nDie Gespräche in dieser Lektion sind erfunden.\n\n## Acht Aussagen, codiert\n\n| Gespräch | Wörtlich | Code |\n| --- | --- | --- |\n| Gespräch 1 | „Ich weiß nach dem Kurs immer noch nicht, wie ich die erste Mail automatisiere.“ | Erster Schritt |\n| Gespräch 1 | „Abends komme ich selten dazu, mich hinzusetzen.“ | Zeit |\n| Gespräch 2 | „Die Videos waren klar. Aber als ich das Werkzeug aufgemacht habe, wusste ich nicht, wo ich anfange.“ | Erster Schritt |\n| Gespräch 2 | „Ich würde es erst an mir selbst testen, bevor ein Kunde etwas bekommt.“ | Sicherheit |\n| Gespräch 3 | „Eine Vorlage, die ich nur anpassen muss — damit hätte ich sofort losgelegt.“ | Erster Schritt |\n| Gespräch 3 | „Der Preis war in Ordnung.“ | Preis |\n| Gespräch 4 | „Ich habe Sorge, dass eine falsche Mail an alle rausgeht.“ | Sicherheit |\n| Gespräch 4 | „Nach Modul 2 war mir nicht klar, was ich als Erstes bauen soll.“ | Erster Schritt |\n\nVier Aussagen handeln vom ersten Schritt — je eine aus jedem Gespräch. Zwei handeln von der Sicherheit, eine von der Zeit, eine vom Preis.\n\n## Belegt oder vermutet\n\nAls belegt gilt in dieser Übung, was mindestens zwei Aussagen aus zwei Gesprächen tragen.\n\n| Hypothese | Code | Belege | Status |\n| --- | --- | --- | --- |\n| Die Hürde ist der erste Umsetzungsschritt. | Erster Schritt | vier Aussagen aus vier Gesprächen | belegt |\n| Den Leuten fehlt die Zeit. | Zeit | eine Aussage aus einem Gespräch | Vermutung |\n| Die Sorge vor einem Fehler bremst. | Sicherheit | zwei Aussagen aus zwei Gesprächen | belegt |\n\n## Problem, Ursache, Botschaft\n\n**Das Problem ist der erste Umsetzungsschritt. Fehlende Zeit wäre eine Vermutung. Zeige als Test eine Beispielmail, die in einem prüfbaren Entwurf endet.**\n\n- **Beobachtetes Problem:** Nach dem Kurs fehlt der erste Umsetzungsschritt — das sagen vier von vier Gesprächen.\n- **Vermutete Ursache:** Fehlende Zeit. Das nennt eine Person; es bleibt eine Vermutung.\n- **Testbare Botschaft:** Deine erste automatisierte Mail in einer Sitzung — als Entwurf, den du prüfst, bevor etwas rausgeht.\n- **Woran sich zeigt, ob sie trägt:** Eine Beispielmail zeigen, die in einem prüfbaren Entwurf endet. Zählen, wer den Entwurf fertigstellt.\n\n## Gegenprobe: die naheliegende Deutung\n\nWer „Den Leuten fehlt die Zeit.“ als belegt führt, stützt sich auf eine Aussage aus einem Gespräch. Die Botschaft, die daraus folgt — „Automatisieren in zehn Minuten am Tag.“ —, antwortet auf ein Bedürfnis, das eine Person genannt hat. Vier von vier haben etwas anderes gesagt.\n\n## Was diese Mappe nicht kann\n\n- Die Mappe zählt Aussagen mit demselben Code. Ob ein Code zu einer Aussage passt, entscheidest du — das liest hier niemand nach.\n- Acht Sätze aus vier Gesprächen sind eine Übung, keine Marktforschung. Die Schwelle „zwei Aussagen aus zwei Gesprächen“ ist eine Vereinbarung für diese Lektion.\n- Belegt heißt: von den Befragten gesagt. Es heißt nicht: wahr für die ganze Zielgruppe. Das zeigt erst der Test der Botschaft.\n- Die Gespräche und alle Aussagen sind erfunden. Bei echten Interviews gehört die Frage dazu, was davon in ein KI-Werkzeug gegeben werden darf.\n- Freie Texte — Hypothesen, Problem, Botschaft — werden angezeigt und mitgenommen, aber nicht bewertet.\n\n## Übertragung\n\nNimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele. Was würdest du genauso machen, und an welcher Stelle brauchst du eine andere Entscheidung?\n",
+  "content": {
+    "hinweis": "Eine Arbeitsmappe mit acht erfundenen Aussagen — keine Marktforschung und keine Auswertung durch ein KI-Modell. Sie zählt, was du zuordnest; ob eine Zuordnung stimmt, prüft sie nicht.",
+    "bereiche": [
+      {
+        "id": "aussagen",
+        "titel": "Aussagen",
+        "beschreibung": "Acht Sätze aus vier erfundenen Gesprächen, wörtlich. Der Code sagt, wovon eine Aussage handelt — nicht, was dahinterstecken könnte.",
+        "art": "liste",
+        "eintrag": "Aussage",
+        "hoechstens": 10,
+        "felder": [
+          {
+            "key": "gespraech",
+            "label": "Gespräch",
+            "art": "wahl",
+            "optionen": [
+              "Gespräch 1",
+              "Gespräch 2",
+              "Gespräch 3",
+              "Gespräch 4"
+            ],
+            "pflicht": true
+          },
+          {
+            "key": "zitat",
+            "label": "Wörtlich",
+            "art": "text",
+            "pflicht": true,
+            "platzhalter": "Was die Person gesagt hat"
+          },
+          {
+            "key": "code",
+            "label": "Code",
+            "art": "wahl",
+            "optionen": [
+              "Erster Schritt",
+              "Zeit",
+              "Sicherheit",
+              "Preis"
+            ],
+            "hilfe": "Wovon handelt die Aussage?"
+          }
+        ]
+      },
+      {
+        "id": "hypothesen",
+        "titel": "Hypothesen",
+        "beschreibung": "Sätze über die Zielgruppe. Jede stützt sich auf einen Code — und ist entweder belegt oder eine Vermutung.",
+        "art": "liste",
+        "eintrag": "Hypothese",
+        "hoechstens": 5,
+        "felder": [
+          {
+            "key": "aussage",
+            "label": "Hypothese",
+            "art": "text",
+            "pflicht": true,
+            "platzhalter": "Ein Satz über die Zielgruppe"
+          },
+          {
+            "key": "code",
+            "label": "Stützt sich auf",
+            "art": "wahl",
+            "optionen": [
+              "Erster Schritt",
+              "Zeit",
+              "Sicherheit",
+              "Preis"
+            ]
+          },
+          {
+            "key": "status",
+            "label": "Status",
+            "art": "wahl",
+            "optionen": [
+              "belegt",
+              "Vermutung"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "botschaft",
+        "titel": "Vom Satz zur Botschaft",
+        "beschreibung": "Drei Dinge, getrennt aufgeschrieben — und woran sich zeigt, ob die Botschaft trägt.",
+        "art": "karte",
+        "felder": [
+          {
+            "key": "problem",
+            "label": "Beobachtetes Problem",
+            "art": "text",
+            "pflicht": true,
+            "hilfe": "Was haben die Leute gesagt?"
+          },
+          {
+            "key": "ursache",
+            "label": "Vermutete Ursache",
+            "art": "text",
+            "pflicht": true,
+            "hilfe": "Was nimmst du an — ohne dass es belegt ist?"
+          },
+          {
+            "key": "botschaft",
+            "label": "Testbare Botschaft",
+            "art": "text",
+            "pflicht": true
+          },
+          {
+            "key": "test",
+            "label": "Woran zeigt sich, ob sie trägt?",
+            "art": "text",
+            "pflicht": true
+          },
+          {
+            "key": "code",
+            "label": "Die Botschaft antwortet auf",
+            "art": "wahl",
+            "optionen": [
+              "Erster Schritt",
+              "Zeit",
+              "Sicherheit",
+              "Preis"
+            ]
+          }
+        ]
+      }
+    ],
+    "anfang": {
+      "aussagen": [
+        {
+          "gespraech": "Gespräch 1",
+          "zitat": "Ich weiß nach dem Kurs immer noch nicht, wie ich die erste Mail automatisiere.",
+          "code": null
+        },
+        {
+          "gespraech": "Gespräch 1",
+          "zitat": "Abends komme ich selten dazu, mich hinzusetzen.",
+          "code": null
+        },
+        {
+          "gespraech": "Gespräch 2",
+          "zitat": "Die Videos waren klar. Aber als ich das Werkzeug aufgemacht habe, wusste ich nicht, wo ich anfange.",
+          "code": null
+        },
+        {
+          "gespraech": "Gespräch 2",
+          "zitat": "Ich würde es erst an mir selbst testen, bevor ein Kunde etwas bekommt.",
+          "code": null
+        },
+        {
+          "gespraech": "Gespräch 3",
+          "zitat": "Eine Vorlage, die ich nur anpassen muss — damit hätte ich sofort losgelegt.",
+          "code": null
+        },
+        {
+          "gespraech": "Gespräch 3",
+          "zitat": "Der Preis war in Ordnung.",
+          "code": null
+        },
+        {
+          "gespraech": "Gespräch 4",
+          "zitat": "Ich habe Sorge, dass eine falsche Mail an alle rausgeht.",
+          "code": null
+        },
+        {
+          "gespraech": "Gespräch 4",
+          "zitat": "Nach Modul 2 war mir nicht klar, was ich als Erstes bauen soll.",
+          "code": null
+        }
+      ],
+      "hypothesen": [
+        {
+          "aussage": "Den Leuten fehlt die Zeit.",
+          "code": null,
+          "status": null
+        },
+        {
+          "aussage": "Die Hürde ist der erste Umsetzungsschritt.",
+          "code": null,
+          "status": null
+        }
+      ],
+      "botschaft": [
+        {
+          "problem": "",
+          "ursache": "",
+          "botschaft": "",
+          "test": "",
+          "code": null
+        }
+      ]
+    },
+    "regeln": [
+      {
+        "id": "a-code",
+        "bereich": "aussagen",
+        "art": "braucht",
+        "feld": "code",
+        "meldung": "Eine Aussage ohne Code zählt für keine Hypothese. Gib jeder ein Stichwort für das, wovon sie handelt."
+      },
+      {
+        "id": "h-zwei",
+        "bereich": "hypothesen",
+        "art": "anzahl",
+        "mindestens": 2,
+        "meldung": "Stell mindestens zwei Hypothesen nebeneinander — die naheliegende und eine, die ihr widerspricht."
+      },
+      {
+        "id": "h-code",
+        "bereich": "hypothesen",
+        "art": "braucht",
+        "feld": "code",
+        "meldung": "Auf welchen Code stützt sich die Hypothese? Ohne Zuordnung lässt sie sich nicht prüfen."
+      },
+      {
+        "id": "h-status",
+        "bereich": "hypothesen",
+        "art": "braucht",
+        "feld": "status",
+        "meldung": "Belegt oder Vermutung? Jede Hypothese trägt ihren Status — sonst sehen beide gleich aus."
+      },
+      {
+        "id": "h-beleg",
+        "bereich": "hypothesen",
+        "art": "stuetze",
+        "feld": "code",
+        "name": "aussage",
+        "in": {
+          "bereich": "aussagen",
+          "feld": "code",
+          "quelle": "gespraech"
+        },
+        "mindestens": 2,
+        "quellen": 2,
+        "wenn": {
+          "feld": "status",
+          "ist": "belegt"
+        },
+        "meldung": "Als belegt gilt hier, was mindestens zwei Aussagen aus zwei Gesprächen tragen. Sonst ist es eine Vermutung — und so sollte sie heißen."
+      },
+      {
+        "id": "b-code",
+        "bereich": "botschaft",
+        "art": "braucht",
+        "feld": "code",
+        "meldung": "Auf welches Bedürfnis antwortet die Botschaft? Trag den Code ein."
+      },
+      {
+        "id": "b-beleg",
+        "bereich": "botschaft",
+        "art": "stuetze",
+        "feld": "code",
+        "name": "botschaft",
+        "in": {
+          "bereich": "aussagen",
+          "feld": "code",
+          "quelle": "gespraech"
+        },
+        "mindestens": 2,
+        "quellen": 2,
+        "meldung": "Eine Botschaft, die auf ein kaum genanntes Bedürfnis antwortet, testet eine Vermutung — nicht das, was die Leute gesagt haben."
+      }
+    ],
+    "groessen": [
+      {
+        "key": "n_aussagen",
+        "bereich": "aussagen",
+        "art": "anzahl"
+      },
+      {
+        "key": "n_codiert",
+        "bereich": "aussagen",
+        "art": "anzahl",
+        "wenn": {
+          "feld": "code",
+          "gefuellt": true
+        }
+      },
+      {
+        "key": "n_schritt",
+        "bereich": "aussagen",
+        "art": "anzahl",
+        "wenn": {
+          "feld": "code",
+          "ist": "Erster Schritt"
+        }
+      },
+      {
+        "key": "n_zeit",
+        "bereich": "aussagen",
+        "art": "anzahl",
+        "wenn": {
+          "feld": "code",
+          "ist": "Zeit"
+        }
+      },
+      {
+        "key": "n_sicher",
+        "bereich": "aussagen",
+        "art": "anzahl",
+        "wenn": {
+          "feld": "code",
+          "ist": "Sicherheit"
+        }
+      },
+      {
+        "key": "n_preis",
+        "bereich": "aussagen",
+        "art": "anzahl",
+        "wenn": {
+          "feld": "code",
+          "ist": "Preis"
+        }
+      }
+    ],
+    "fest": {},
+    "kennzahlen": [
+      {
+        "key": "offen",
+        "label": "Aussagen ohne Code",
+        "einheit": "",
+        "formel": "n_aussagen - n_codiert",
+        "nachkomma": 0,
+        "erklaerung": "Was noch für keine Hypothese zählt.",
+        "betont": true
+      },
+      {
+        "key": "schritt",
+        "label": "Erster Schritt",
+        "einheit": "",
+        "formel": "n_schritt",
+        "nachkomma": 0,
+        "erklaerung": "Wo fange ich an, was baue ich zuerst?"
+      },
+      {
+        "key": "zeit",
+        "label": "Zeit",
+        "einheit": "",
+        "formel": "n_zeit",
+        "nachkomma": 0,
+        "erklaerung": "Wann komme ich dazu?"
+      },
+      {
+        "key": "sicher",
+        "label": "Sicherheit",
+        "einheit": "",
+        "formel": "n_sicher",
+        "nachkomma": 0,
+        "erklaerung": "Was, wenn etwas Falsches rausgeht?"
+      },
+      {
+        "key": "preis",
+        "label": "Preis",
+        "einheit": "",
+        "formel": "n_preis",
+        "nachkomma": 0,
+        "erklaerung": "War es das Geld wert?"
+      }
+    ],
+    "belege": {
+      "titel": "Was die Hypothesen trägt",
+      "bereich": "hypothesen",
+      "feld": "code",
+      "name": "aussage",
+      "in": {
+        "bereich": "aussagen",
+        "feld": "code",
+        "name": "zitat",
+        "quelle": "gespraech"
+      },
+      "mindestens": 2,
+      "quellen": 2
+    },
+    "szenarien": [
+      {
+        "id": "roh",
+        "titel": "Die Mitschrift",
+        "beschreibung": "Acht Aussagen ohne Code, zwei Hypothesen ohne Zuordnung, eine leere Karte.",
+        "zustand": {
+          "aussagen": [
+            {
+              "gespraech": "Gespräch 1",
+              "zitat": "Ich weiß nach dem Kurs immer noch nicht, wie ich die erste Mail automatisiere.",
+              "code": null
+            },
+            {
+              "gespraech": "Gespräch 1",
+              "zitat": "Abends komme ich selten dazu, mich hinzusetzen.",
+              "code": null
+            },
+            {
+              "gespraech": "Gespräch 2",
+              "zitat": "Die Videos waren klar. Aber als ich das Werkzeug aufgemacht habe, wusste ich nicht, wo ich anfange.",
+              "code": null
+            },
+            {
+              "gespraech": "Gespräch 2",
+              "zitat": "Ich würde es erst an mir selbst testen, bevor ein Kunde etwas bekommt.",
+              "code": null
+            },
+            {
+              "gespraech": "Gespräch 3",
+              "zitat": "Eine Vorlage, die ich nur anpassen muss — damit hätte ich sofort losgelegt.",
+              "code": null
+            },
+            {
+              "gespraech": "Gespräch 3",
+              "zitat": "Der Preis war in Ordnung.",
+              "code": null
+            },
+            {
+              "gespraech": "Gespräch 4",
+              "zitat": "Ich habe Sorge, dass eine falsche Mail an alle rausgeht.",
+              "code": null
+            },
+            {
+              "gespraech": "Gespräch 4",
+              "zitat": "Nach Modul 2 war mir nicht klar, was ich als Erstes bauen soll.",
+              "code": null
+            }
+          ],
+          "hypothesen": [
+            {
+              "aussage": "Den Leuten fehlt die Zeit.",
+              "code": null,
+              "status": null
+            },
+            {
+              "aussage": "Die Hürde ist der erste Umsetzungsschritt.",
+              "code": null,
+              "status": null
+            }
+          ],
+          "botschaft": [
+            {
+              "problem": "",
+              "ursache": "",
+              "botschaft": "",
+              "test": "",
+              "code": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "vorschnell",
+        "titel": "Die naheliegende Deutung",
+        "beschreibung": "Alles codiert — aber die Zeit-Hypothese heißt „belegt“, und die Botschaft folgt ihr.",
+        "zustand": {
+          "aussagen": [
+            {
+              "gespraech": "Gespräch 1",
+              "zitat": "Ich weiß nach dem Kurs immer noch nicht, wie ich die erste Mail automatisiere.",
+              "code": "Erster Schritt"
+            },
+            {
+              "gespraech": "Gespräch 1",
+              "zitat": "Abends komme ich selten dazu, mich hinzusetzen.",
+              "code": "Zeit"
+            },
+            {
+              "gespraech": "Gespräch 2",
+              "zitat": "Die Videos waren klar. Aber als ich das Werkzeug aufgemacht habe, wusste ich nicht, wo ich anfange.",
+              "code": "Erster Schritt"
+            },
+            {
+              "gespraech": "Gespräch 2",
+              "zitat": "Ich würde es erst an mir selbst testen, bevor ein Kunde etwas bekommt.",
+              "code": "Sicherheit"
+            },
+            {
+              "gespraech": "Gespräch 3",
+              "zitat": "Eine Vorlage, die ich nur anpassen muss — damit hätte ich sofort losgelegt.",
+              "code": "Erster Schritt"
+            },
+            {
+              "gespraech": "Gespräch 3",
+              "zitat": "Der Preis war in Ordnung.",
+              "code": "Preis"
+            },
+            {
+              "gespraech": "Gespräch 4",
+              "zitat": "Ich habe Sorge, dass eine falsche Mail an alle rausgeht.",
+              "code": "Sicherheit"
+            },
+            {
+              "gespraech": "Gespräch 4",
+              "zitat": "Nach Modul 2 war mir nicht klar, was ich als Erstes bauen soll.",
+              "code": "Erster Schritt"
+            }
+          ],
+          "hypothesen": [
+            {
+              "aussage": "Den Leuten fehlt die Zeit.",
+              "code": "Zeit",
+              "status": "belegt"
+            },
+            {
+              "aussage": "Die Hürde ist der erste Umsetzungsschritt.",
+              "code": "Erster Schritt",
+              "status": "Vermutung"
+            }
+          ],
+          "botschaft": [
+            {
+              "problem": "Die Leute setzen nach dem Kurs nichts um.",
+              "ursache": "Ihnen fehlt die Zeit.",
+              "botschaft": "Automatisieren in zehn Minuten am Tag.",
+              "test": "",
+              "code": "Zeit"
+            }
+          ]
+        }
+      },
+      {
+        "id": "fertig",
+        "titel": "Codiert und belegt",
+        "beschreibung": "Jede Aussage hat ihren Code, jede Hypothese ihren Status, die Botschaft antwortet auf das, was vier von vier gesagt haben.",
+        "zustand": {
+          "aussagen": [
+            {
+              "gespraech": "Gespräch 1",
+              "zitat": "Ich weiß nach dem Kurs immer noch nicht, wie ich die erste Mail automatisiere.",
+              "code": "Erster Schritt"
+            },
+            {
+              "gespraech": "Gespräch 1",
+              "zitat": "Abends komme ich selten dazu, mich hinzusetzen.",
+              "code": "Zeit"
+            },
+            {
+              "gespraech": "Gespräch 2",
+              "zitat": "Die Videos waren klar. Aber als ich das Werkzeug aufgemacht habe, wusste ich nicht, wo ich anfange.",
+              "code": "Erster Schritt"
+            },
+            {
+              "gespraech": "Gespräch 2",
+              "zitat": "Ich würde es erst an mir selbst testen, bevor ein Kunde etwas bekommt.",
+              "code": "Sicherheit"
+            },
+            {
+              "gespraech": "Gespräch 3",
+              "zitat": "Eine Vorlage, die ich nur anpassen muss — damit hätte ich sofort losgelegt.",
+              "code": "Erster Schritt"
+            },
+            {
+              "gespraech": "Gespräch 3",
+              "zitat": "Der Preis war in Ordnung.",
+              "code": "Preis"
+            },
+            {
+              "gespraech": "Gespräch 4",
+              "zitat": "Ich habe Sorge, dass eine falsche Mail an alle rausgeht.",
+              "code": "Sicherheit"
+            },
+            {
+              "gespraech": "Gespräch 4",
+              "zitat": "Nach Modul 2 war mir nicht klar, was ich als Erstes bauen soll.",
+              "code": "Erster Schritt"
+            }
+          ],
+          "hypothesen": [
+            {
+              "aussage": "Die Hürde ist der erste Umsetzungsschritt.",
+              "code": "Erster Schritt",
+              "status": "belegt"
+            },
+            {
+              "aussage": "Den Leuten fehlt die Zeit.",
+              "code": "Zeit",
+              "status": "Vermutung"
+            },
+            {
+              "aussage": "Die Sorge vor einem Fehler bremst.",
+              "code": "Sicherheit",
+              "status": "belegt"
+            }
+          ],
+          "botschaft": [
+            {
+              "problem": "Nach dem Kurs fehlt der erste Umsetzungsschritt — das sagen vier von vier Gesprächen.",
+              "ursache": "Fehlende Zeit. Das nennt eine Person; es bleibt eine Vermutung.",
+              "botschaft": "Deine erste automatisierte Mail in einer Sitzung — als Entwurf, den du prüfst, bevor etwas rausgeht.",
+              "test": "Eine Beispielmail zeigen, die in einem prüfbaren Entwurf endet. Zählen, wer den Entwurf fertigstellt.",
+              "code": "Erster Schritt"
+            }
+          ]
+        }
+      }
+    ],
+    "grenzen": [
+      "Die Mappe zählt Aussagen mit demselben Code. Ob ein Code zu einer Aussage passt, entscheidest du — das liest hier niemand nach.",
+      "Acht Sätze aus vier Gesprächen sind eine Übung, keine Marktforschung. Die Schwelle „zwei Aussagen aus zwei Gesprächen“ ist eine Vereinbarung für diese Lektion.",
+      "Belegt heißt: von den Befragten gesagt. Es heißt nicht: wahr für die ganze Zielgruppe. Das zeigt erst der Test der Botschaft.",
+      "Die Gespräche und alle Aussagen sind erfunden. Bei echten Interviews gehört die Frage dazu, was davon in ein KI-Werkzeug gegeben werden darf.",
+      "Freie Texte — Hypothesen, Problem, Botschaft — werden angezeigt und mitgenommen, aber nicht bewertet."
+    ],
+    "export": {
+      "datei": "zielgruppen-auswertung.md",
+      "knopf": "Auswertung"
+    },
+    "schritte": [
+      {
+        "id": "codieren",
+        "titel": "Codieren",
+        "kurz": "Wovon handelt die Aussage?",
+        "fokus": [
+          "aussagen"
+        ],
+        "einfuehrung": "Acht Sätze aus vier erfundenen Gesprächen mit Leuten, die den Kurs gemacht haben. Noch steht bei keinem, wovon er handelt.",
+        "auftrag": "Gib jeder Aussage einen Code: Worum geht es der Person — den ersten Schritt, die Zeit, die Sicherheit, den Preis? Sieh rechts zu, wie sich die Zahlen füllen.",
+        "aufloesung": "Vier Aussagen handeln vom ersten Schritt, je eine aus jedem Gespräch: wie die erste Mail entsteht, wo man anfängt, was man zuerst baut, dass eine Vorlage geholfen hätte. Zwei handeln von der Sicherheit, eine von der Zeit, eine vom Preis. Codieren heißt festhalten, was gesagt wurde — nicht, was du dahinter vermutest. „Abends komme ich selten dazu“ ist eine Aussage über Zeit, auch wenn du ahnst, dass etwas anderes dahintersteckt."
+      },
+      {
+        "id": "hypothesen",
+        "titel": "Hypothesen",
+        "kurz": "Belegt oder vermutet?",
+        "fokus": [
+          "hypothesen"
+        ],
+        "einfuehrung": "Eine Hypothese ist ein Satz über die Zielgruppe. Ob sie trägt, entscheidet nicht, wie einleuchtend sie klingt, sondern wie viele Aussagen sie stützen — und von wie vielen Personen.",
+        "auftrag": "Ordne jeder Hypothese ihren Code zu und entscheide: belegt oder Vermutung? Als belegt gilt hier, was mindestens zwei Aussagen aus zwei Gesprächen tragen. Das Bild rechts zeigt dir die Belege.",
+        "aufloesung": "Das Problem ist der erste Umsetzungsschritt. Vier Aussagen aus vier Gesprächen tragen das. Fehlende Zeit wäre eine Vermutung. Eine einzige Aussage aus einem Gespräch stützt sie; sie kann stimmen, belegt ist sie nicht. Die Sorge vor einem Fehler steht dazwischen: zwei Aussagen aus zwei Gesprächen, gerade genug. Die Schwelle ist eine Vereinbarung für diese Übung, kein Naturgesetz — wichtig ist, dass sie feststeht, bevor du zählst."
+      },
+      {
+        "id": "trennen",
+        "titel": "Trennen",
+        "kurz": "Problem, Ursache, Botschaft",
+        "fokus": [
+          "botschaft"
+        ],
+        "einfuehrung": "Jetzt der Satz aus der Fallkarte. Drei Dinge stecken darin oder werden schnell hineingelesen: was beobachtet ist, was vermutet wird, und was sich daraus machen lässt.",
+        "auftrag": "Trenne beobachtetes Problem, vermutete Ursache und testbare Botschaft. Trag alle drei in die Karte ein — und dazu, woran sich zeigt, ob die Botschaft trägt.",
+        "aufloesung": "Das Problem ist der erste Umsetzungsschritt. Fehlende Zeit wäre eine Vermutung. Zeige als Test eine Beispielmail, die in einem prüfbaren Entwurf endet. Beobachtet ist, was Leute gesagt haben; vermutet ist, warum. Testbar ist eine Botschaft, wenn vorher feststeht, was zu sehen sein müsste: Hier endet die Beispielmail in einem Entwurf, den man prüfen kann — und es lässt sich zählen, wer so weit kommt."
+      },
+      {
+        "id": "gegenprobe",
+        "titel": "Gegenprobe",
+        "kurz": "Die naheliegende Deutung",
+        "fokus": [
+          "hypothesen",
+          "botschaft"
+        ],
+        "einfuehrung": "Die naheliegende Deutung wäre eine andere gewesen: Den Leuten fehlt die Zeit. Sie klingt vernünftig, und fast jede Zielgruppe würde ihr zustimmen.",
+        "auftrag": "Lade „Die naheliegende Deutung“ und lies die Prüfung. Was trägt die Zeit-Hypothese — und worauf antwortet die Botschaft, die aus ihr folgt? Nimm die Auswertung als Datei mit.",
+        "aufloesung": "Die Zeit-Hypothese hat einen Beleg aus einem Gespräch und heißt trotzdem „belegt“. Die Botschaft „in zehn Minuten am Tag“ antwortet auf ein Bedürfnis, das eine Person genannt hat; vier von vier haben etwas anderes gesagt. Wer auf die naheliegende Deutung baut, wirbt mit Zeitersparnis bei Leuten, die nicht wissen, wo sie anfangen sollen. Dieselben acht Sätze, zwei Kampagnen — der Unterschied liegt im Zählen."
+      }
+    ]
+  }
+}

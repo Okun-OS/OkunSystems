@@ -786,6 +786,7 @@ const arbeitsmappe = z
           z.object({ ...regelkopf, art: z.literal("gilt"), von: rechnername, bis: rechnername, name: rechnername.optional(), stich: z.object({ bereich: kennung, feld: rechnername }), wenn: bedingung.optional() }),
           z.object({ ...regelkopf, art: z.literal("kontrast"), vorder: rechnername, hinter: rechnername, mindestens: z.number().min(1).max(21), wenn: bedingung.optional() }),
           z.object({ ...regelkopf, art: z.literal("woerter"), feld: rechnername, name: rechnername.optional(), modus: z.enum(["verboten", "verlangt"]), liste: wortliste, wenn: bedingung.optional() }),
+          z.object({ ...regelkopf, art: z.literal("stuetze"), feld: rechnername, name: rechnername.optional(), in: z.object({ bereich: kennung, feld: rechnername, quelle: rechnername.optional(), nur: bedingung.optional() }), mindestens: z.number().int().min(1).max(12), quellen: z.number().int().min(1).max(12).optional(), wenn: bedingung.optional() }),
           z.object({ ...regelkopf, art: z.literal("anzahl"), wenn: bedingung.optional(), mindestens: z.number().int().min(0).optional(), hoechstens: z.number().int().min(0).optional() }),
           z.object({ ...regelkopf, art: z.literal("summe"), feld: rechnername, wenn: bedingung.optional(), mindestens: z.number().optional(), hoechstens: z.number().optional() }),
           z.object({ ...regelkopf, art: z.literal("eindeutig"), feld: rechnername }),
@@ -841,6 +842,23 @@ const arbeitsmappe = z
           .array(z.object({ bereich: kennung, von: rechnername, bis: rechnername, name: rechnername.optional(), /** Ein Haken-Feld: Auf diesen Eintrag stützt sich die Antwort. */ stuetzt: rechnername.optional() }))
           .min(1)
           .max(3),
+      })
+      .optional(),
+    /**
+     * Die Belege als Bild: je Eintrag eines Bereichs (etwa je Hypothese) die Einträge
+     * eines anderen (etwa die Aussagen), die denselben Wert tragen — und was noch
+     * keinem Eintrag zugeordnet ist.
+     */
+    belege: z
+      .object({
+        titel: text(2, 60),
+        bereich: kennung,
+        feld: rechnername,
+        name: rechnername,
+        in: z.object({ bereich: kennung, feld: rechnername, name: rechnername, quelle: rechnername.optional() }),
+        /** Ab wie vielen Belegen ein Eintrag als gestützt gezeichnet wird — und aus wie vielen Quellen. */
+        mindestens: z.number().int().min(1).max(12).default(2),
+        quellen: z.number().int().min(1).max(12).optional(),
       })
       .optional(),
     /**
@@ -939,6 +957,21 @@ const arbeitsmappe = z
           if (r.name && !b.felder.some((f) => f.key === r.name && f.art === "text")) ctx.addIssue({ code: "custom", path: ["gueltigkeit", "reihen", i, "name"], message: "Der Name muss ein Feld der Art „text“ sein." });
           if (r.stuetzt && !b.felder.some((f) => f.key === r.stuetzt && f.art === "haken")) ctx.addIssue({ code: "custom", path: ["gueltigkeit", "reihen", i, "stuetzt"], message: "„stuetzt“ muss ein Feld der Art „haken“ sein." });
         });
+    }
+    if (m.belege) {
+      const k = m.belege;
+      const feld = (pfad: string, bereich: string, key: string | undefined, arten: string[]) => {
+        if (key === undefined) return;
+        const b = bereiche.get(bereich);
+        const f = b?.felder.find((x) => x.key === key);
+        if (!b || b.art !== "liste") ctx.addIssue({ code: "custom", path: ["belege", pfad], message: `„${bereich}“ muss ein Bereich mit einer Liste sein, den es gibt.` });
+        else if (!f || !arten.includes(f.art)) ctx.addIssue({ code: "custom", path: ["belege", pfad], message: `„${key}“ muss ein Feld der Art ${arten.join(" oder ")} sein.` });
+      };
+      feld("feld", k.bereich, k.feld, ["wahl", "text"]);
+      feld("name", k.bereich, k.name, ["text"]);
+      feld("in", k.in.bereich, k.in.feld, ["wahl", "text"]);
+      feld("in", k.in.bereich, k.in.name, ["text", "lang"]);
+      feld("in", k.in.bereich, k.in.quelle, ["text", "wahl"]);
     }
     if (m.marke) {
       const k = m.marke;

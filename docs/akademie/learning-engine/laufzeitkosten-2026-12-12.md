@@ -1,16 +1,16 @@
 # Laufzeitkosten-Test
 
-Stand: 2026-12-12T07:07:13.416Z · Server: http://localhost:3123 · 47 Lektion(en) · 29 gesperrte KI-Dienste
+Stand: 2026-12-12T07:31:33.618Z · Server: http://localhost:3123 · 48 Lektion(en) · 29 gesperrte KI-Dienste
 
 **Ergebnis: kein Verstoß.** Kein Aufruf eines KI-Dienstes, kein Schlüssel im Browser, die Bühnen laufen ohne Netz.
 
 | Lektion | Anfragen | fremde Hosts | bedient | ohne Netz bedient | Verstöße |
 |---|---|---|---|---|---|
-| [TEST] 01.02 · Eine neue technologische Ära | 62 | keine | 3 | 3 | keine |
-| [TEST] 01.04 · Die Geschichte und Evolution der KI | 60 | keine | 3 | 3 | keine |
-| [TEST] 01.05 · Wie moderne Sprachmodelle funktionieren | 57 | keine | 7 | 6 | keine |
-| [TEST] 02.01 · Die wichtigsten KI-Anbieter und Modelle | 62 | keine | 3 | 3 | keine |
-| [TEST] 02.08 · Abonnements, APIs und KI-Kosten verstehen | 72 | keine | 6 | 6 | keine |
+| [TEST] 01.02 · Eine neue technologische Ära | 61 | keine | 3 | 3 | keine |
+| [TEST] 01.04 · Die Geschichte und Evolution der KI | 59 | keine | 3 | 3 | keine |
+| [TEST] 01.05 · Wie moderne Sprachmodelle funktionieren | 55 | keine | 7 | 6 | keine |
+| [TEST] 02.01 · Die wichtigsten KI-Anbieter und Modelle | 61 | keine | 3 | 3 | keine |
+| [TEST] 02.08 · Abonnements, APIs und KI-Kosten verstehen | 70 | keine | 6 | 6 | keine |
 | [TEST] 03.02 · Die Anatomie eines professionellen Prompts | 70 | keine | 8 | 8 | keine |
 | [TEST] 03.03 · Rollen, Kontext, Ziele und Anforderungen | 72 | keine | 3 | 3 | keine |
 | [TEST] 03.05 · Zero-Shot und Few-Shot Prompting | 72 | keine | 3 | 3 | keine |
@@ -22,12 +22,13 @@ Stand: 2026-12-12T07:07:13.416Z · Server: http://localhost:3123 · 47 Lektion(e
 | [TEST] 05.06 · Wissensmanagement und interne Dokumentation | 70 | keine | 7 | 7 | keine |
 | [TEST] 06.06 · Markenidentität und konsistente Inhalte | 70 | keine | 8 | 8 | keine |
 | [TEST] 07.02 · Markt- und Wettbewerbsanalysen | 72 | keine | 3 | 3 | keine |
+| [TEST] 07.03 · Zielgruppen und Kundenpsychologie | 68 | keine | 7 | 7 | keine |
 | [TEST] 07.08 · Marketingdaten analysieren und optimieren | 70 | keine | 6 | 6 | keine |
 | [TEST] 08.01 · KI entlang der Customer Journey | 72 | keine | 3 | 3 | keine |
 | [TEST] 08.04 · Verkaufsgespräche und Einwandbehandlung | 70 | keine | 4 | 3 | keine |
 | [TEST] 09.03 · Bewerbungsprozesse und Interviewvorbereitung | 61 | keine | 3 | 3 | keine |
 | [TEST] 09.04 · Onboarding und Mitarbeiterentwicklung | 70 | keine | 7 | 7 | keine |
-| [TEST] 09.06 · Grenzen, Fairness und Risiken im KI-Recruiting | 68 | keine | 7 | 7 | keine |
+| [TEST] 09.06 · Grenzen, Fairness und Risiken im KI-Recruiting | 70 | keine | 7 | 7 | keine |
 | [TEST] 10.01 · Was Automatisierung wirklich bedeutet | 61 | keine | 3 | 3 | keine |
 | [TEST] 10.02 · Geschäftsprozesse erkennen und analysieren | 72 | keine | 7 | 7 | keine |
 | [TEST] 10.03 · APIs, Webhooks und Schnittstellen verstehen | 72 | keine | 3 | 3 | keine |
@@ -64,8 +65,8 @@ Was eine Lektion beim Laden und Bedienen an den eigenen Server schickt — nicht
 - 19 × ausgelieferter Code und Schrift
 - 2 × Seite oder Datei
 - 2 × Anmeldung
-- 2 × Serveraktion (Speichern, Fortschritt)
 - 1 × Academy-Schnittstelle /api/akademie/lektionsasset
+- 1 × Serveraktion (Speichern, Fortschritt)
 
 ### [TEST] 01.04 · Die Geschichte und Evolution der KI
 
@@ -73,16 +74,16 @@ Was eine Lektion beim Laden und Bedienen an den eigenen Server schickt — nicht
 - 19 × ausgelieferter Code und Schrift
 - 2 × Seite oder Datei
 - 2 × Anmeldung
-- 2 × Serveraktion (Speichern, Fortschritt)
 - 1 × Academy-Schnittstelle /api/akademie/lektionsasset
+- 1 × Serveraktion (Speichern, Fortschritt)
 
 ### [TEST] 01.05 · Wie moderne Sprachmodelle funktionieren
 
 - 32 × Seitenwechsel (Vorabladen)
 - 18 × ausgelieferter Code und Schrift
-- 3 × Serveraktion (Speichern, Fortschritt)
 - 2 × Anmeldung
 - 1 × Seite oder Datei
+- 1 × Serveraktion (Speichern, Fortschritt)
 
 Ohne Netz versucht (und gescheitert, ohne die Bühne zu stören):
 - 1 × Serveraktion (Speichern, Fortschritt)
@@ -93,16 +94,16 @@ Ohne Netz versucht (und gescheitert, ohne die Bühne zu stören):
 - 19 × ausgelieferter Code und Schrift
 - 2 × Seite oder Datei
 - 2 × Anmeldung
-- 2 × Serveraktion (Speichern, Fortschritt)
 - 1 × Academy-Schnittstelle /api/akademie/lektionsasset
+- 1 × Serveraktion (Speichern, Fortschritt)
 
 ### [TEST] 02.08 · Abonnements, APIs und KI-Kosten verstehen
 
 - 46 × Seitenwechsel (Vorabladen)
 - 19 × ausgelieferter Code und Schrift
-- 3 × Serveraktion (Speichern, Fortschritt)
 - 2 × Anmeldung
 - 1 × Seite oder Datei
+- 1 × Serveraktion (Speichern, Fortschritt)
 
 Ohne Netz versucht (und gescheitert, ohne die Bühne zu stören):
 - 1 × Serveraktion (Speichern, Fortschritt)
@@ -223,6 +224,17 @@ Ohne Netz versucht (und gescheitert, ohne die Bühne zu stören):
 - 1 × Academy-Schnittstelle /api/akademie/lektionsasset
 - 1 × Serveraktion (Speichern, Fortschritt)
 
+### [TEST] 07.03 · Zielgruppen und Kundenpsychologie
+
+- 44 × Seitenwechsel (Vorabladen)
+- 19 × ausgelieferter Code und Schrift
+- 2 × Anmeldung
+- 1 × Seite oder Datei
+- 1 × Serveraktion (Speichern, Fortschritt)
+
+Ohne Netz versucht (und gescheitert, ohne die Bühne zu stören):
+- 1 × Serveraktion (Speichern, Fortschritt)
+
 ### [TEST] 07.08 · Marketingdaten analysieren und optimieren
 
 - 46 × Seitenwechsel (Vorabladen)
@@ -276,7 +288,7 @@ Ohne Netz versucht (und gescheitert, ohne die Bühne zu stören):
 
 ### [TEST] 09.06 · Grenzen, Fairness und Risiken im KI-Recruiting
 
-- 44 × Seitenwechsel (Vorabladen)
+- 46 × Seitenwechsel (Vorabladen)
 - 19 × ausgelieferter Code und Schrift
 - 2 × Anmeldung
 - 1 × Seite oder Datei

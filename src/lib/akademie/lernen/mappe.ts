@@ -186,6 +186,14 @@ export type Regel =
    * Leere Texte und eine leere Liste meldet die Regel nicht.
    */
   | (Regelkopf & { art: "woerter"; feld: string; name?: string; modus: "verboten" | "verlangt"; liste: Wortliste; wenn?: Bedingung })
+  /**
+   * Einträge, auf die `wenn` zutrifft, brauchen Belege aus einem anderen Bereich:
+   * mindestens so viele Einträge dort, deren Feld denselben Wert trägt wie `feld`
+   * hier — und, wenn `quellen` genannt ist, aus so vielen verschiedenen Quellen
+   * (ein Feld dort, etwa das Gespräch). Ein Eintrag ohne Wert in `feld` wird nicht
+   * gemeldet; dafür gibt es `braucht`.
+   */
+  | (Regelkopf & { art: "stuetze"; feld: string; name?: string; in: Belegquelle; mindestens: number; quellen?: number; wenn?: Bedingung })
   /** Wie viele Einträge es gibt (auf die `wenn` zutrifft). */
   | (Regelkopf & { art: "anzahl"; wenn?: Bedingung; mindestens?: number; hoechstens?: number })
   /** Die Summe eines Zahlenfeldes. */
@@ -203,6 +211,9 @@ export type Regel =
   | (Regelkopf & { art: "zeitfenster"; start: string; dauer: string; name: string; wenn: Bedingung; fruehestens?: string; spaetestens?: string })
   /** Ein eingeplanter Eintrag endet spätestens zu der Uhrzeit, die in seinem Feld `frist` steht. */
   | (Regelkopf & { art: "frist"; start: string; dauer: string; name: string; frist: string });
+
+/** Wo die Belege stehen: ein Bereich mit einer Liste, das Feld mit dem gemeinsamen Wert, wahlweise das Feld mit der Quelle und eine Bedingung an die Einträge. */
+export type Belegquelle = { bereich: string; feld: string; quelle?: string; nur?: Bedingung };
 
 /** Woher die Wörter kommen: ein Bereich mit einer Liste, das Feld mit dem Wort, wahlweise der Haken „genau“ und eine Bedingung an die Einträge. */
 export type Wortliste = { bereich: string; feld: string; genau?: string; nur?: Bedingung };
@@ -412,6 +423,17 @@ export function pruefe(bereiche: Bereich[], regeln: Regel[], zustand: Zustand): 
           if (luft >= 0 && luft < r.puffer) melde(`Zwischen „${a.name}“ (bis ${alsUhrzeit(a.bis)}) und „${b.name}“ (ab ${alsUhrzeit(b.von)}) ${luft === 0 ? "liegt kein Puffer" : `liegen nur ${luft} Minuten`} — gebraucht werden ${r.puffer}.`, [a.zeile, b.zeile].sort((x, y) => x - y));
         }
       }
+    } else if (r.art === "stuetze") {
+      const hier = bereiche.find((x) => x.id === r.bereich);
+      zeilen.forEach((z, i) => {
+        if (!trifft(r.wenn, z) || !gefuellt(z[r.feld])) return;
+        const { belege, quellen } = belegeFuer(z[r.feld], r.in, zustand);
+        if (belege.length >= r.mindestens && (r.quellen === undefined || quellen >= r.quellen)) return;
+        const name = r.name && gefuellt(z[r.name]) ? `„${z[r.name]}“` : `${hier?.eintrag ?? "Eintrag"} ${i + 1}`;
+        const zahl = belege.length === 0 ? "keinen Beleg" : belege.length === 1 ? "einen Beleg" : `${belege.length} Belege`;
+        const woher = r.in.quelle && belege.length > 0 ? ` aus ${quellen === 1 ? "einer Quelle" : `${quellen} Quellen`}` : "";
+        melde(`${name} hat ${zahl}${woher}. ${r.meldung}`, [i]);
+      });
     } else if (r.art === "zeitfenster") {
       const frueh = minuten(r.fruehestens);
       const spaet = minuten(r.spaetestens);
@@ -427,6 +449,49 @@ export function pruefe(bereiche: Bereich[], regeln: Regel[], zustand: Zustand): 
     }
   }
   return aus;
+}
+
+// ——— Belege ———
+
+export type Beleg = { zeile: number; text: string; quelle: string | null };
+
+/** Die Einträge eines anderen Bereichs, die denselben Wert tragen — und aus wie vielen verschiedenen Quellen sie stammen. */
+export function belegeFuer(wert: Wert | undefined, quelle: Belegquelle, zustand: Zustand, text?: string): { belege: Beleg[]; quellen: number } {
+  if (!gefuellt(wert)) return { belege: [], quellen: 0 };
+  const belege = (zustand[quelle.bereich] ?? []).flatMap((z, i) =>
+    z[quelle.feld] === wert && trifft(quelle.nur, z) ? [{ zeile: i, text: text && gefuellt(z[text]) ? String(z[text]) : `Eintrag ${i + 1}`, quelle: quelle.quelle && gefuellt(z[quelle.quelle]) ? String(z[quelle.quelle]) : null }] : []
+  );
+  return { belege, quellen: quelle.quelle ? new Set(belege.map((b) => b.quelle).filter((q) => q !== null)).size : belege.length };
+}
+
+/** Das Bild der Belege: je Eintrag eines Bereichs die Einträge eines anderen, die denselben Wert tragen. */
+export type Belegbild = { bereich: string; feld: string; name: string; in: { bereich: string; feld: string; name: string; quelle?: string } };
+
+export type Beleggruppe = { zeile: number; name: string; wert: string | null; belege: Beleg[]; quellen: number };
+
+/**
+ * Ordnet die Belege zu: je Eintrag (etwa je Hypothese) die Belege mit demselben
+ * Wert; dazu, was noch keinem Eintrag zugeordnet ist — weil sein Feld leer ist
+ * oder weil kein Eintrag diesen Wert trägt.
+ */
+export function belegbild(bild: Belegbild, zustand: Zustand): { gruppen: Beleggruppe[]; offen: Beleg[]; ohneEintrag: { wert: string; belege: Beleg[] }[] } {
+  const zeilen = zustand[bild.bereich] ?? [];
+  const dort = zustand[bild.in.bereich] ?? [];
+  const gruppen: Beleggruppe[] = zeilen.map((z, i) => {
+    const w = z[bild.feld];
+    const { belege, quellen } = belegeFuer(w, bild.in, zustand, bild.in.name);
+    return { zeile: i, name: gefuellt(z[bild.name]) ? String(z[bild.name]) : `Eintrag ${i + 1}`, wert: gefuellt(w) ? String(w) : null, belege, quellen };
+  });
+  const beleg = (z: Zeile, i: number): Beleg => ({ zeile: i, text: gefuellt(z[bild.in.name]) ? String(z[bild.in.name]) : `Eintrag ${i + 1}`, quelle: bild.in.quelle && gefuellt(z[bild.in.quelle]) ? String(z[bild.in.quelle]) : null });
+  const offen = dort.flatMap((z, i) => (gefuellt(z[bild.in.feld]) ? [] : [beleg(z, i)]));
+  const vergeben = new Set(zeilen.map((z) => z[bild.feld]).filter(gefuellt));
+  const frei = new Map<string, Beleg[]>();
+  dort.forEach((z, i) => {
+    const w = z[bild.in.feld];
+    if (!gefuellt(w) || vergeben.has(w)) return;
+    frei.set(String(w), [...(frei.get(String(w)) ?? []), beleg(z, i)]);
+  });
+  return { gruppen, offen, ohneEintrag: [...frei.entries()].map(([wert, belege]) => ({ wert, belege })) };
 }
 
 // ——— Größen und Kennzahlen ———
@@ -637,6 +702,21 @@ export function pruefeMappe(bereiche: Bereich[], regeln: Regel[], liste: Groesse
           if (x.art !== stich.art) f.push(`${wo}: „${key}“ ist ${x.art}, der Stichwert „${r.stich.feld}“ ist ${stich.art} — beide brauchen dieselbe Skala.`);
           else if (x.art === "wahl" && (x.optionen ?? []).join("|") !== (stich.optionen ?? []).join("|")) f.push(`${wo}: „${key}“ und der Stichwert „${r.stich.feld}“ brauchen dieselben Möglichkeiten in derselben Reihenfolge.`);
         }
+    }
+    if (r.art === "stuetze") {
+      feld(wo, r.bereich, r.feld, ["wahl", "text"]);
+      feld(wo, r.bereich, r.name, ["text"]);
+      if (bereiche.find((b) => b.id === r.in.bereich)?.art !== "liste") f.push(`${wo}: Die Belege stehen in einem Bereich mit einer Liste — „${r.in.bereich}“ ist keiner.`);
+      else {
+        feld(wo, r.in.bereich, r.in.feld, ["wahl", "text"]);
+        feld(wo, r.in.bereich, r.in.quelle, ["text", "wahl"]);
+        for (let w: Bedingung | undefined = r.in.nur; w; w = w.und) feld(wo, r.in.bereich, w.feld);
+        const hier = felder.get(r.bereich)?.get(r.feld);
+        const dort = felder.get(r.in.bereich)?.get(r.in.feld);
+        if (hier && dort && hier.art === "wahl" && dort.art === "wahl" && (hier.optionen ?? []).join("|") !== (dort.optionen ?? []).join("|")) f.push(`${wo}: „${r.feld}“ und „${r.in.feld}“ brauchen dieselben Möglichkeiten — sonst passt kein Beleg.`);
+      }
+      if (!(r.mindestens >= 1)) f.push(`${wo}: Gebraucht wird mindestens ein Beleg.`);
+      if (r.quellen !== undefined && (!r.in.quelle || r.quellen < 1 || r.quellen > r.mindestens)) f.push(`${wo}: „quellen“ braucht ein Feld für die Quelle und liegt zwischen 1 und „mindestens“.`);
     }
     if (r.art === "summe") feld(wo, r.bereich, r.feld, ["zahl"]);
     if (r.art === "anzahl" || r.art === "summe") {

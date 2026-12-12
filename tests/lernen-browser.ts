@@ -27,7 +27,7 @@ import puppeteer, { type Page } from "puppeteer";
 
 import { kapitelliste, untertitel } from "../src/lib/akademie/lernen/motion";
 import { bilanz, redaktionsurteile, regressionen } from "../src/lib/akademie/lernen/prompttest";
-import { alsDokument, alsDruckseite, alsKontrast, bloecke, fundstellen, kennzahlenVon, kontrast, leseZustand, pruefe as pruefeStand, spannen, stelle, wortliste, type Bereich as Mappenbereich, type Groesse, type Regel as Mappenregel, type Wert as Mappenwert, type Zustand as Mappenzustand } from "../src/lib/akademie/lernen/mappe";
+import { alsDokument, alsDruckseite, alsKontrast, belegbild, bloecke, fundstellen, kennzahlenVon, kontrast, leseZustand, pruefe as pruefeStand, spannen, stelle, wortliste, type Bereich as Mappenbereich, type Groesse, type Regel as Mappenregel, type Wert as Mappenwert, type Zustand as Mappenzustand } from "../src/lib/akademie/lernen/mappe";
 import { AUSWAHLSTAND as LABORWAHLSTAND, STANDTEXT as LABORSTAND, alsAuswahlbericht as alsLaborwahlbericht, waehle as waehleLabor, alsBericht as alsLaborbericht, alsErgebnis as alsLaborergebnis, alsZahl as alsLaborzahl, alsZelle as alsLaborzelle, erkenne as erkenneLabor, lageVon as lageVonLabor, rechne as rechneLabor, reihe as reiheLabor, type Labor, type Lage } from "../src/lib/akademie/lernen/datenlabor";
 import { alleWege, alsProtokoll, spiele, type Fall } from "../src/lib/akademie/lernen/szenario";
 import { alsListe, leseGewichte, notenVon, rangfolge, satz, sensitivitaet, sichtbar, startgewichte, type Gewichte, type Kandidat, type Noten } from "../src/lib/akademie/lernen/matrix";
@@ -1020,6 +1020,10 @@ async function pruefeMappenlektion(seite: Page, l: Extract<Lektionsinhalt, { tem
       offen: document.querySelector('section[aria-label="Zeitplan"] [data-offen]')?.getAttribute("data-offen") ?? null,
       marken: document.querySelectorAll('section[aria-label="Leiste"] [data-marke]').length,
       ohne: document.querySelector('section[aria-label="Leiste"] [data-leiste-ohne]')?.getAttribute("data-leiste-ohne") ?? null,
+      belege: [...document.querySelectorAll('section[aria-label="Belege"] [data-gruppe]')].map((x) => `${x.getAttribute("data-gruppe")}:${x.getAttribute("data-belege")}:${x.getAttribute("data-quellen")}:${x.getAttribute("data-genug")}`),
+      belegtext: (document.querySelector('section[aria-label="Belege"]') as HTMLElement | null)?.innerText.replace(/\s+/g, " ") ?? "",
+      belegOffen: document.querySelector('section[aria-label="Belege"] [data-offen]')?.getAttribute("data-offen") ?? null,
+      belegFrei: [...document.querySelectorAll('section[aria-label="Belege"] [data-frei]')].map((x) => x.getAttribute("data-frei")),
       stich: document.querySelector('section[aria-label="Gültigkeit"] [data-stich]')?.getAttribute("data-stich") ?? null,
       spannen: [...document.querySelectorAll('section[aria-label="Gültigkeit"] [data-spanne]')].map((x) => `${x.getAttribute("data-spanne")}=${x.getAttribute("data-gilt")}`),
       markenfunde: document.querySelector('section[aria-label="Markenkarte"] [data-marke-funde]')?.getAttribute("data-marke-funde") ?? null,
@@ -1045,6 +1049,15 @@ async function pruefeMappenlektion(seite: Page, l: Extract<Lektionsinhalt, { tem
       const drin = zeilen.filter((z) => typeof z[reihe.feld] === "number" && (z[reihe.feld] as number) >= reihe.von && (z[reihe.feld] as number) <= reihe.bis).length;
       if (ist.marken !== drin) return `${ist.marken} Marken auf der Leiste statt ${drin}`;
       if (ist.ohne !== String(zeilen.length - drin)) return `${ist.ohne} ohne Platz auf der Leiste statt ${zeilen.length - drin}`;
+    }
+    if (c.belege) {
+      const k = c.belege;
+      const b = belegbild(k, zustand);
+      const soll = b.gruppen.map((g) => `${g.zeile}:${g.belege.length}:${g.quellen}:${g.belege.length >= k.mindestens && (k.quellen === undefined || g.quellen >= k.quellen) ? 1 : 0}`);
+      if (JSON.stringify(ist.belege) !== JSON.stringify(soll)) return `Belege ${JSON.stringify(ist.belege)} statt ${JSON.stringify(soll)}`;
+      for (const g of b.gruppen) for (const x of g.belege) if (!ist.belegtext.includes(flach(x.text))) return `im Belegbild fehlt unter „${g.name}“: ${kurz(x.text, 60)}`;
+      if (ist.belegOffen !== String(b.offen.length)) return `${ist.belegOffen} nicht zugeordnet statt ${b.offen.length}`;
+      if (JSON.stringify(ist.belegFrei) !== JSON.stringify(b.ohneEintrag.map((f) => f.wert))) return `ohne Eintrag: ${JSON.stringify(ist.belegFrei)}`;
     }
     if (c.gueltigkeit) {
       const g = c.gueltigkeit;
@@ -1082,7 +1095,7 @@ async function pruefeMappenlektion(seite: Page, l: Extract<Lektionsinhalt, { tem
   for (const sz of c.szenarien) {
     await klicke(seite, new RegExp(`^${escapeRegex(sz.titel)}$`), 'section[aria-label="Ausgangslage"]');
     befund = await zeigt(lage(sz));
-    pruefe(`Szenario „${sz.titel}“: Prüfung${c.kennzahlen.length ? ", Kennzahlen" : ""}${c.zeitplan ? ", Zeitplan" : ""}${c.leiste ? ", Leiste" : ""}${c.gueltigkeit ? ", Gültigkeit" : ""}${c.marke ? ", Markenkarte" : ""} wie berechnet`, befund === null, befund ?? "");
+    pruefe(`Szenario „${sz.titel}“: Prüfung${c.kennzahlen.length ? ", Kennzahlen" : ""}${c.zeitplan ? ", Zeitplan" : ""}${c.leiste ? ", Leiste" : ""}${c.gueltigkeit ? ", Gültigkeit" : ""}${c.belege ? ", Belege" : ""}${c.marke ? ", Markenkarte" : ""} wie berechnet`, befund === null, befund ?? "");
   }
 
   // Von Hand: vom Anfang aus Feld für Feld zu einem anderen Szenario — die Mappe erkennt es an seinen Werten.

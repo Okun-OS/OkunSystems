@@ -13,6 +13,7 @@ import {
   alsKontrast,
   alsUhrzeit,
   alsWert,
+  belegbild,
   bloecke,
   fundstellen,
   helligkeit,
@@ -354,6 +355,56 @@ function Leiste({ leiste, zeilen }: { leiste: Reihe; zeilen: Zeile[] }) {
       </ul>
       <p className="mt-2 text-[12px] leading-snug text-[#8a9bb0]" data-leiste-ohne={ohne.length}>
         {marken.length === 0 && ohne.length === 0 ? "Noch nichts eingetragen." : ohne.length === 0 ? `Alles liegt zwischen ${leiste.einheit} ${leiste.von} und ${leiste.bis}.` : `Ohne ${leiste.einheit}: ${ohne.join(", ")}.`}
+      </p>
+    </div>
+  );
+}
+
+type Belegtafel = NonNullable<MappeInhalt["belege"]>;
+
+/**
+ * Die Belege als Bild: je Eintrag — etwa je Hypothese — die Einträge eines
+ * anderen Bereichs, die denselben Wert tragen, mit ihrer Quelle. Wer genug
+ * Belege aus genug Quellen hat, ist grün gefasst; wer keine hat, bleibt blass.
+ * Darunter, was noch keinem Eintrag zugeordnet ist.
+ */
+function Belege({ bild, zustand }: { bild: Belegtafel; zustand: Zustand }) {
+  const { gruppen, offen, ohneEintrag } = belegbild(bild, zustand);
+  const genug = (g: (typeof gruppen)[number]) => g.belege.length >= bild.mindestens && (bild.quellen === undefined || g.quellen >= bild.quellen);
+  const zahl = (n: number) => (n === 0 ? "kein Beleg" : n === 1 ? "ein Beleg" : `${n} Belege`);
+  return (
+    <div>
+      {gruppen.length === 0 ? (
+        <p className="text-[12.5px] leading-snug text-[#8a9bb0]">Noch kein Eintrag.</p>
+      ) : (
+        <ul className="space-y-3">
+          {gruppen.map((g) => (
+            <li key={g.zeile} data-gruppe={g.zeile} data-belege={g.belege.length} data-quellen={g.quellen} data-genug={genug(g) ? 1 : 0} className={`rounded-lg border px-3.5 py-3 ${genug(g) ? "border-[#3ddc97]/45 bg-[#3ddc97]/[0.04]" : g.belege.length > 0 ? "border-[#f5a524]/45 bg-[#f5a524]/[0.04]" : "border-[#12203a] bg-[#080c14]"}`}>
+              <p className="text-[13px] font-semibold leading-snug text-[#f0f0f0]">{g.name}</p>
+              <p className="mt-0.5 font-mono text-[10.5px] text-[#8a9bb0]">
+                {g.wert === null ? "noch ohne Zuordnung" : `${g.wert} · ${zahl(g.belege.length)}${bild.in.quelle && g.belege.length > 0 ? ` aus ${g.quellen === 1 ? "einer Quelle" : `${g.quellen} Quellen`}` : ""}`}
+              </p>
+              {g.belege.length > 0 && (
+                <ul className="mt-2 space-y-1.5">
+                  {g.belege.map((b) => (
+                    <li key={b.zeile} className="border-l-2 border-[#1a2840] pl-2.5 text-[12.5px] leading-snug text-[#c9d4e4]">
+                      {b.quelle && <span className="mr-1.5 font-mono text-[10.5px] text-[#8ad8ff]">{b.quelle}</span>}
+                      {b.text}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+      {ohneEintrag.map((f) => (
+        <p key={f.wert} data-frei={f.wert} className="mt-3 text-[12.5px] leading-snug text-[#f5c46b]">
+          {f.wert}: {zahl(f.belege.length)} — dazu gibt es noch keinen Eintrag.
+        </p>
+      ))}
+      <p className="mt-3 text-[12.5px] leading-snug text-[#a8b6c8]" data-offen={offen.length}>
+        {offen.length === 0 ? "Alles ist zugeordnet." : offen.length === 1 ? "Noch nicht zugeordnet: ein Eintrag." : `Noch nicht zugeordnet: ${offen.length} Einträge.`}
       </p>
     </div>
   );
@@ -771,6 +822,13 @@ export function Arbeitsmappe({ inhalt, gespeichert, onStand, titel }: { inhalt: 
               </section>
             )}
 
+            {inhalt.belege && (
+              <section className="rounded-xl border border-[#1a2840] bg-[#0c1520] p-5" aria-label="Belege" aria-live="polite">
+                <h4 className="mb-3 text-[13px] font-semibold text-[#f0f0f0]">{inhalt.belege.titel}</h4>
+                <Belege bild={inhalt.belege} zustand={stand.zustand} />
+              </section>
+            )}
+
             {inhalt.gueltigkeit && (
               <section className="rounded-xl border border-[#1a2840] bg-[#0c1520] p-5" aria-label="Gültigkeit" aria-live="polite">
                 <h4 className="mb-3 text-[13px] font-semibold text-[#f0f0f0]">{inhalt.gueltigkeit.titel}</h4>
@@ -839,7 +897,9 @@ export function Arbeitsmappe({ inhalt, gespeichert, onStand, titel }: { inhalt: 
               <p className="mt-3 text-[11.5px] leading-snug text-[#8a9bb0]">
                 {sucht
                   ? "Geprüft wird nach festen Regeln — Zahlen, Farben, ob etwas ausgefüllt ist und ob Wörter aus der Wortliste in den Texten vorkommen. Verstanden wird dabei kein Satz; kein Modell liest mit."
-                  : "Geprüft wird nach festen Regeln — Zeiten, Zahlen und ob etwas ausgefüllt ist. Was in den Textfeldern steht, liest niemand mit."}
+                  : (inhalt.regeln as Regel[]).some((r) => r.art === "stuetze")
+                    ? "Geprüft wird nach festen Regeln — ob etwas ausgefüllt ist und wie viele Einträge denselben Code tragen. Ob ein Code passt und was in den Textfeldern steht, liest niemand mit."
+                    : "Geprüft wird nach festen Regeln — Zeiten, Zahlen und ob etwas ausgefüllt ist. Was in den Textfeldern steht, liest niemand mit."}
               </p>
             </section>
 

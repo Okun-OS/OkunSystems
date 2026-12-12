@@ -91,7 +91,7 @@ import {
   type Karte,
 } from "../src/lib/akademie/lernen/vorlagenwerk";
 import { alsBericht, alsZahl, begrenze, berechne, leseFormel, leseWerte, leseZahl, pruefeRechner, rechenweg, startwerte, stufeVon, werteAus } from "../src/lib/akademie/lernen/rechner";
-import { SCHRIFTEN, alsDauer as mappenDauer, alsDokument, alsDruckseite, alsKontrast, alsText, alsUhrzeit, alsWert, bloecke, fundstellen, gefuellt, groessen, helligkeit, kennzahlenVon, kontrast, leereZeile, leseZustand, minuten, obergrenze, pruefe as pruefeStand, pruefeMappe, spannen, stelle, trifft, wortliste, type Bereich as Mappenbereich, type Groesse, type Regel as Mappenregel, type Zustand } from "../src/lib/akademie/lernen/mappe";
+import { SCHRIFTEN, alsDauer as mappenDauer, alsDokument, alsDruckseite, alsKontrast, alsText, alsUhrzeit, alsWert, belegbild, belegeFuer, bloecke, fundstellen, gefuellt, groessen, helligkeit, kennzahlenVon, kontrast, leereZeile, leseZustand, minuten, obergrenze, pruefe as pruefeStand, pruefeMappe, spannen, stelle, trifft, wortliste, type Bereich as Mappenbereich, type Groesse, type Regel as Mappenregel, type Zustand } from "../src/lib/akademie/lernen/mappe";
 import { alsAuswahlbericht, alsBericht as alsLaborbericht, alsZahl as alsLaborzahl, erkenne, lageVon, leseLage, pruefeLabor, rechne as rechneLabor, reihe, trifft as trifftLabor, waehle, type Labor } from "../src/lib/akademie/lernen/datenlabor";
 import { WEG_MAX, alleWege, alsProtokoll, leseWahlen, pruefeSzenario, spiele, type Fall } from "../src/lib/akademie/lernen/szenario";
 import { alsGewicht, alsListe, alsNote, anteile, begruendung as matrixBegruendung, beitraege, erfuellung, leseGewichte, notenVon, pruefeMatrix, punkte, rangfolge, satz, sensitivitaet, sichtbar, spitze, startgewichte, type Kandidat, type Kriterium } from "../src/lib/akademie/lernen/matrix";
@@ -3038,6 +3038,119 @@ test("Lektion 06.06: Der alte Satz siezt, übertreibt und nennt keine Handlung �
   const roh = structuredClone(datei("06.06")) as { content: { bereiche: { id: string; felder: { key: string; optionen?: string[] }[] }[] } };
   roh.content.bereiche.find((b) => b.id === "gestaltung")!.felder.find((f) => f.key === "kopfschrift")!.optionen = ["Serife", "Hausschrift Pro"];
   assert.equal(leseLektion(roh).ok, false);
+});
+
+test("Mappe: Belege aus einem anderen Bereich — gezählt nach Einträgen und nach Quellen; das Belegbild ordnet zu, was denselben Wert trägt, und nennt, was übrig bleibt", () => {
+  const codes = ["X", "Y", "Z"];
+  const bereiche: Mappenbereich[] = [
+    { id: "a", titel: "Aussagen", art: "liste", eintrag: "Aussage", felder: [{ key: "wer", label: "Wer", art: "text" }, { key: "satz", label: "Satz", art: "text" }, { key: "code", label: "Code", art: "wahl", optionen: codes }] },
+    { id: "h", titel: "Hypothesen", art: "liste", eintrag: "Hypothese", felder: [{ key: "name", label: "Name", art: "text" }, { key: "code", label: "Code", art: "wahl", optionen: codes }, { key: "status", label: "Status", art: "wahl", optionen: ["belegt", "Vermutung"] }] },
+  ];
+  const regel: Mappenregel = { id: "beleg", bereich: "h", art: "stuetze", feld: "code", name: "name", in: { bereich: "a", feld: "code", quelle: "wer" }, mindestens: 2, quellen: 2, wenn: { feld: "status", ist: "belegt" }, meldung: "Zu wenig." };
+  const zustand: Zustand = {
+    a: [
+      { wer: "Ada", satz: "eins", code: "X" },
+      { wer: "Bo", satz: "zwei", code: "X" },
+      { wer: "Ada", satz: "drei", code: "Y" },
+      { wer: "Ada", satz: "vier", code: "Y" },
+      { wer: "Cy", satz: "fünf", code: "Z" },
+      { wer: "Cy", satz: "sechs", code: null },
+    ],
+    h: [
+      { name: "Zwei aus zwei", code: "X", status: "belegt" },
+      { name: "Zwei aus einer", code: "Y", status: "belegt" },
+      { name: "Eine", code: "Z", status: "Vermutung" },
+      { name: "", code: "Z", status: "belegt" },
+      { name: "Ohne Code", code: null, status: "belegt" },
+    ],
+  };
+  assert.deepEqual(pruefeMappe(bereiche, [regel], []), []);
+  // Zwei Aussagen aus zwei Quellen tragen; zwei aus einer nicht; eine Vermutung wird nicht gemessen; ohne Code schweigt die Regel.
+  const befunde = pruefeStand(bereiche, [regel], zustand);
+  assert.deepEqual(befunde.map((b) => [b.zeilen, b.text]), [
+    [[1], "„Zwei aus einer“ hat 2 Belege aus einer Quelle. Zu wenig."],
+    [[3], "Hypothese 4 hat einen Beleg aus einer Quelle. Zu wenig."],
+  ]);
+  // Ohne Vorgabe zu den Quellen zählen nur die Einträge — dann tragen auch zwei aus einer.
+  assert.deepEqual(pruefeStand(bereiche, [{ ...regel, quellen: undefined }], zustand).map((b) => b.zeilen[0]), [3]);
+  // Kein Beleg: Der Satz sagt es, ohne eine Quelle zu nennen.
+  assert.equal(pruefeStand(bereiche, [regel], { ...zustand, a: [] })[0].text, "„Zwei aus zwei“ hat keinen Beleg. Zu wenig.");
+  // Eine Bedingung an die Belege: nur die von Ada. Dann hat X einen Beleg, Y zwei aus einer Quelle.
+  assert.deepEqual(belegeFuer("X", { bereich: "a", feld: "code", quelle: "wer", nur: { feld: "wer", ist: "Ada" } }, zustand), { belege: [{ zeile: 0, text: "Eintrag 1", quelle: "Ada" }], quellen: 1 });
+  assert.deepEqual(belegeFuer(null, { bereich: "a", feld: "code" }, zustand), { belege: [], quellen: 0 });
+  // Das Bild: je Hypothese ihre Belege mit Quelle; die Aussage ohne Code ist offen; kein Code bleibt ohne Hypothese.
+  const bild = belegbild({ bereich: "h", feld: "code", name: "name", in: { bereich: "a", feld: "code", name: "satz", quelle: "wer" } }, zustand);
+  assert.deepEqual(bild.gruppen.map((g) => [g.name, g.wert, g.belege.map((b) => `${b.quelle}:${b.text}`), g.quellen]), [
+    ["Zwei aus zwei", "X", ["Ada:eins", "Bo:zwei"], 2],
+    ["Zwei aus einer", "Y", ["Ada:drei", "Ada:vier"], 1],
+    ["Eine", "Z", ["Cy:fünf"], 1],
+    ["Eintrag 4", "Z", ["Cy:fünf"], 1],
+    ["Ohne Code", null, [], 0],
+  ]);
+  assert.deepEqual([bild.offen, bild.ohneEintrag], [[{ zeile: 5, text: "sechs", quelle: "Cy" }], []]);
+  // Fällt die Hypothese zu X weg, stehen ihre beiden Aussagen als „ohne Eintrag“ da.
+  assert.deepEqual(belegbild({ bereich: "h", feld: "code", name: "name", in: { bereich: "a", feld: "code", name: "satz" } }, { ...zustand, h: zustand.h.slice(1) }).ohneEintrag, [{ wert: "X", belege: [{ zeile: 0, text: "eins", quelle: null }, { zeile: 1, text: "zwei", quelle: null }] }]);
+  // Abgelehnt: Belege in einer Karte, verschiedene Möglichkeiten, Quellen ohne Quellenfeld, mehr Quellen als Belege.
+  const karte: Mappenbereich[] = [{ ...bereiche[0], art: "karte" }, bereiche[1]];
+  assert.match(pruefeMappe(karte, [regel], []).join(" "), /Die Belege stehen in einem Bereich mit einer Liste — „a“ ist keiner/);
+  const anders: Mappenbereich[] = [{ ...bereiche[0], felder: [bereiche[0].felder[0], bereiche[0].felder[1], { key: "code", label: "Code", art: "wahl", optionen: ["X", "Q"] }] }, bereiche[1]];
+  assert.match(pruefeMappe(anders, [regel], []).join(" "), /brauchen dieselben Möglichkeiten — sonst passt kein Beleg/);
+  assert.match(pruefeMappe(bereiche, [{ ...regel, in: { bereich: "a", feld: "code" } }], []).join(" "), /„quellen“ braucht ein Feld für die Quelle/);
+  assert.match(pruefeMappe(bereiche, [{ ...regel, quellen: 3 }], []).join(" "), /liegt zwischen 1 und „mindestens“/);
+  assert.match(pruefeMappe(bereiche, [{ ...regel, feld: "gibtsnicht" }], []).join(" "), /Das Feld „gibtsnicht“ gibt es im Bereich „h“ nicht/);
+});
+
+test("Lektion 07.03: Vier Aussagen aus vier Gesprächen tragen den ersten Schritt, eine die Zeit — fehlende Zeit ist eine Vermutung, und eine Botschaft, die ihr folgt, testet sie nur", () => {
+  const l = lektion("07.03", "workspace");
+  const m = l.content;
+  const bereiche = m.bereiche as Mappenbereich[];
+  const regeln = m.regeln as Mappenregel[];
+  const stand = (id: string) => leseZustand(bereiche, m.szenarien.find((s) => s.id === id)!.zustand);
+  const befunde = (id: string) => pruefeStand(bereiche, regeln, stand(id));
+  // Die Fallkarte der Mappe steht im Einstieg — und ist die erste der acht Aussagen.
+  const einstieg = l.sections.find((s) => s.type === "intro");
+  assert.ok(einstieg && "problem" in einstieg && einstieg.problem === "„Ich weiß nach dem Kurs immer noch nicht, wie ich die erste Mail automatisiere.“");
+  const fertig = stand("fertig");
+  assert.equal(fertig.aussagen[0].zitat, "Ich weiß nach dem Kurs immer noch nicht, wie ich die erste Mail automatisiere.");
+  // Acht Aussagen aus vier Gesprächen, je zwei; codiert: vier zum ersten Schritt, zwei zur Sicherheit, je eine zu Zeit und Preis.
+  assert.deepEqual([fertig.aussagen.length, new Set(fertig.aussagen.map((a) => a.gespraech)).size], [8, 4]);
+  const zahlen = kennzahlenVon(m.groessen as Groesse[], m.fest, m.kennzahlen, fertig).ergebnisse;
+  assert.deepEqual([zahlen.offen, zahlen.schritt, zahlen.zeit, zahlen.sicher, zahlen.preis], [0, 4, 1, 2, 1]);
+  // Das Bild der Belege: der erste Schritt aus vier Gesprächen, die Zeit aus einem, die Sicherheit aus zweien.
+  const bild = belegbild(m.belege!, fertig);
+  assert.deepEqual(bild.gruppen.map((g) => [g.wert, g.belege.length, g.quellen]), [["Erster Schritt", 4, 4], ["Zeit", 1, 1], ["Sicherheit", 2, 2]]);
+  assert.deepEqual([bild.offen.length, bild.ohneEintrag.map((f) => f.wert)], [0, ["Preis"]]);
+  assert.deepEqual([m.belege!.mindestens, m.belege!.quellen], [2, 2]);
+  // Die Musterlösung geht auf: Das Problem ist der erste Umsetzungsschritt; fehlende Zeit heißt Vermutung.
+  assert.deepEqual(befunde("fertig"), []);
+  assert.deepEqual(fertig.hypothesen.map((h) => `${h.code}: ${h.status}`), ["Erster Schritt: belegt", "Zeit: Vermutung", "Sicherheit: belegt"]);
+  assert.equal(fertig.botschaft[0].code, "Erster Schritt");
+  assert.match(String(fertig.botschaft[0].ursache), /^Fehlende Zeit\..*Vermutung/);
+  assert.match(String(fertig.botschaft[0].test), /Beispielmail zeigen, die in einem prüfbaren Entwurf endet/);
+  // Der Anfang: nichts codiert, nichts zugeordnet, die Karte leer — acht Aussagen sind offen.
+  const roh = stand("roh");
+  assert.ok(roh.aussagen.every((a) => a.code === null) && roh.hypothesen.every((h) => h.code === null && h.status === null));
+  assert.deepEqual(belegbild(m.belege!, roh).offen.length, 8);
+  assert.deepEqual(new Set(befunde("roh").map((b) => b.regel)), new Set(["pflicht:botschaft.problem", "pflicht:botschaft.ursache", "pflicht:botschaft.botschaft", "pflicht:botschaft.test", "a-code", "h-code", "h-status", "b-code"]));
+  // Die naheliegende Deutung: „Den Leuten fehlt die Zeit“ heißt belegt — mit einem Beleg aus einem Gespräch. Die Botschaft folgt ihr.
+  const vorschnell = befunde("vorschnell");
+  const texte = vorschnell.map((b) => b.text).join(" ");
+  assert.deepEqual(vorschnell.map((b) => b.regel), ["pflicht:botschaft.test", "h-beleg", "b-beleg"]);
+  assert.match(texte, /„Den Leuten fehlt die Zeit\.“ hat einen Beleg aus einer Quelle\. Als belegt gilt hier, was mindestens zwei Aussagen aus zwei Gesprächen tragen\./);
+  assert.match(texte, /„Automatisieren in zehn Minuten am Tag\.“ hat einen Beleg aus einer Quelle\./);
+  // Dieselbe Hypothese als Vermutung geführt, ist kein Befund: Eine Vermutung darf bleiben.
+  const alsVermutung = { ...stand("vorschnell"), hypothesen: stand("vorschnell").hypothesen.map((h) => (h.code === "Zeit" ? { ...h, status: "Vermutung" } : h)) };
+  assert.ok(!pruefeStand(bereiche, regeln, alsVermutung).some((b) => b.regel === "h-beleg"));
+  // Die Sicherheit trägt gerade so: Fällt eine der beiden Aussagen weg, ist sie nicht mehr belegt.
+  const knapp = { ...fertig, aussagen: fertig.aussagen.filter((a) => !(a.code === "Sicherheit" && a.gespraech === "Gespräch 4")) };
+  assert.deepEqual(pruefeStand(bereiche, regeln, knapp).map((b) => b.regel), ["h-beleg"]);
+  // Die Auflösungen tragen die Sätze der Mappe; der Auftrag der Mappe steht im dritten Schritt.
+  const alle = m.schritte.map((s) => s.aufloesung).join(" ");
+  for (const s of ["Das Problem ist der erste Umsetzungsschritt.", "Fehlende Zeit wäre eine Vermutung.", "Zeige als Test eine Beispielmail, die in einem prüfbaren Entwurf endet.", "Vier Aussagen handeln vom ersten Schritt, je eine aus jedem Gespräch", "zwei Aussagen aus zwei Gesprächen, gerade genug", "hat einen Beleg aus einem Gespräch und heißt trotzdem „belegt“"]) assert.ok(alle.includes(s), `Die Auflösungen nennen „${s}“ nicht`);
+  assert.ok(m.schritte[2].auftrag.startsWith("Trenne beobachtetes Problem, vermutete Ursache und testbare Botschaft."));
+  // Keine Marktforschung, keine Bewertung von Texten: Das sagen Hinweis und Grenzen.
+  assert.match(m.hinweis, /keine Marktforschung[\s\S]*ob eine Zuordnung stimmt, prüft sie nicht/);
+  assert.match(m.grenzen.join(" "), /Vereinbarung für diese Lektion[\s\S]*erfunden[\s\S]*nicht bewertet/);
 });
 
 test("Jede Mappen-Lektion: Anfang ist ein Szenario, mindestens eines geht auf und eines nicht, Textfassung nennt die Grenzen", () => {
