@@ -19,6 +19,7 @@ const PUBLIC_PAGES = new Set([
   "/leistungen",
   "/ueber-uns",
   "/kontakt",
+  "/academy",
   "/impressum",
   "/datenschutz",
 ]);

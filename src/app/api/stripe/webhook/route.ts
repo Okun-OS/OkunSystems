@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import Stripe from "stripe";
 import { db } from "@/lib/db";
 import { handleStripePaymentSucceeded } from "@/lib/closing/payments";
-import { verbucheKauf } from "@/lib/akademie/kauf";
+import { storniereZahlung, verbucheKauf } from "@/lib/akademie/kauf";
 
 export const dynamic = "force-dynamic";
 
@@ -101,6 +101,16 @@ export async function POST(req: NextRequest) {
             startedAt: new Date(),
           },
         });
+      }
+    }
+
+    // Eine Lastschrift, die die Bank zurückgibt: Der Zugang zur Academy, der beim
+    // Abschluss der Kasse entstanden ist, endet. Andere Zahlungsarten kennen dieses Ereignis nicht.
+    if (event.type === "checkout.session.async_payment_failed") {
+      const session = event.data.object as Stripe.Checkout.Session;
+      if (session.metadata?.type === "akademie_kauf") {
+        const storniert = await storniereZahlung(session.id);
+        console.warn(`[stripe] Academy-Zahlung fehlgeschlagen (${session.id}) — Zugang ${storniert ? "beendet" : "war nicht offen"}.`);
       }
     }
 
