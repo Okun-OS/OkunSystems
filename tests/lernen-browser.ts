@@ -27,7 +27,7 @@ import puppeteer, { type Page } from "puppeteer";
 
 import { kapitelliste, untertitel } from "../src/lib/akademie/lernen/motion";
 import { bilanz, redaktionsurteile, regressionen } from "../src/lib/akademie/lernen/prompttest";
-import { alsDokument, alsDruckseite, alsKontrast, belegbild, bloecke, fundstellen, kennzahlenVon, kontrast, leseZustand, pruefe as pruefeStand, spannen, stelle, wortliste, type Bereich as Mappenbereich, type Groesse, type Regel as Mappenregel, type Wert as Mappenwert, type Zustand as Mappenzustand } from "../src/lib/akademie/lernen/mappe";
+import { alsDokument, alsDruckseite, alsKontrast, belegbild, bloecke, fundstellen, kennzahlenVon, kontrast, leseZustand, pruefe as pruefeStand, spannen, stelle, tafelbild, wortliste, type Bereich as Mappenbereich, type Groesse, type Regel as Mappenregel, type Wert as Mappenwert, type Zustand as Mappenzustand } from "../src/lib/akademie/lernen/mappe";
 import { AUSWAHLSTAND as LABORWAHLSTAND, STANDTEXT as LABORSTAND, alsAuswahlbericht as alsLaborwahlbericht, waehle as waehleLabor, alsBericht as alsLaborbericht, alsErgebnis as alsLaborergebnis, alsZahl as alsLaborzahl, alsZelle as alsLaborzelle, erkenne as erkenneLabor, lageVon as lageVonLabor, rechne as rechneLabor, reihe as reiheLabor, type Labor, type Lage } from "../src/lib/akademie/lernen/datenlabor";
 import { alleWege, alsProtokoll, spiele, type Fall } from "../src/lib/akademie/lernen/szenario";
 import { alsListe, leseGewichte, notenVon, rangfolge, satz, sensitivitaet, sichtbar, startgewichte, type Gewichte, type Kandidat, type Noten } from "../src/lib/akademie/lernen/matrix";
@@ -1024,6 +1024,9 @@ async function pruefeMappenlektion(seite: Page, l: Extract<Lektionsinhalt, { tem
       belegtext: (document.querySelector('section[aria-label="Belege"]') as HTMLElement | null)?.innerText.replace(/\s+/g, " ") ?? "",
       belegOffen: document.querySelector('section[aria-label="Belege"] [data-offen]')?.getAttribute("data-offen") ?? null,
       belegFrei: [...document.querySelectorAll('section[aria-label="Belege"] [data-frei]')].map((x) => x.getAttribute("data-frei")),
+      tafel: [...document.querySelectorAll('section[aria-label="Tafel"] [data-spalte]')].map((x) => `${x.getAttribute("data-spalte")}|${[...x.querySelectorAll("[data-karte]")].map((k) => k.getAttribute("data-karte")).join(",")}|${x.getAttribute("data-summe")}|${x.getAttribute("data-ueber")}`),
+      tafeltext: [...document.querySelectorAll('section[aria-label="Tafel"] [data-spalte]')].map((x) => (x as HTMLElement).innerText.replace(/\s+/g, " ")),
+      tafelOffen: document.querySelector('section[aria-label="Tafel"] [data-offen]')?.getAttribute("data-offen") ?? null,
       stich: document.querySelector('section[aria-label="Gültigkeit"] [data-stich]')?.getAttribute("data-stich") ?? null,
       spannen: [...document.querySelectorAll('section[aria-label="Gültigkeit"] [data-spanne]')].map((x) => `${x.getAttribute("data-spanne")}=${x.getAttribute("data-gilt")}`),
       markenfunde: document.querySelector('section[aria-label="Markenkarte"] [data-marke-funde]')?.getAttribute("data-marke-funde") ?? null,
@@ -1058,6 +1061,15 @@ async function pruefeMappenlektion(seite: Page, l: Extract<Lektionsinhalt, { tem
       for (const g of b.gruppen) for (const x of g.belege) if (!ist.belegtext.includes(flach(x.text))) return `im Belegbild fehlt unter „${g.name}“: ${kurz(x.text, 60)}`;
       if (ist.belegOffen !== String(b.offen.length)) return `${ist.belegOffen} nicht zugeordnet statt ${b.offen.length}`;
       if (JSON.stringify(ist.belegFrei) !== JSON.stringify(b.ohneEintrag.map((f) => f.wert))) return `ohne Eintrag: ${JSON.stringify(ist.belegFrei)}`;
+    }
+    if (c.tafel) {
+      // Die Tafel: je Spalte ihre Einträge in der Reihenfolge der Liste, die Summe und ob sie über der Grenze liegt — und die Namen stehen da.
+      const t = tafelbild(c.tafel, zustand);
+      const soll = t.spalten.map((s) => `${s.id}|${s.karten.map((k) => k.zeile).join(",")}|${s.summe ?? ""}|${s.ueber ? 1 : 0}`);
+      if (JSON.stringify(ist.tafel) !== JSON.stringify(soll)) return `Tafel ${JSON.stringify(ist.tafel)} statt ${JSON.stringify(soll)}`;
+      for (const [i, s] of t.spalten.entries()) for (const k of s.karten) if (!ist.tafeltext[i].includes(flach(k.name))) return `auf der Tafel fehlt unter „${s.titel}“: ${kurz(k.name, 60)}`;
+      for (const [i, s] of t.spalten.entries()) if (s.hoechstens !== null && !ist.tafeltext[i].includes(`von höchstens ${s.hoechstens.toLocaleString("de-DE")}`)) return `unter „${s.titel}“ fehlt die Obergrenze`;
+      if (ist.tafelOffen !== String(t.offen.length)) return `${ist.tafelOffen} neben der Tafel statt ${t.offen.length}`;
     }
     if (c.gueltigkeit) {
       const g = c.gueltigkeit;
@@ -1095,7 +1107,7 @@ async function pruefeMappenlektion(seite: Page, l: Extract<Lektionsinhalt, { tem
   for (const sz of c.szenarien) {
     await klicke(seite, new RegExp(`^${escapeRegex(sz.titel)}$`), 'section[aria-label="Ausgangslage"]');
     befund = await zeigt(lage(sz));
-    pruefe(`Szenario „${sz.titel}“: Prüfung${c.kennzahlen.length ? ", Kennzahlen" : ""}${c.zeitplan ? ", Zeitplan" : ""}${c.leiste ? ", Leiste" : ""}${c.gueltigkeit ? ", Gültigkeit" : ""}${c.belege ? ", Belege" : ""}${c.marke ? ", Markenkarte" : ""} wie berechnet`, befund === null, befund ?? "");
+    pruefe(`Szenario „${sz.titel}“: Prüfung${c.kennzahlen.length ? ", Kennzahlen" : ""}${c.zeitplan ? ", Zeitplan" : ""}${c.leiste ? ", Leiste" : ""}${c.gueltigkeit ? ", Gültigkeit" : ""}${c.belege ? ", Belege" : ""}${c.tafel ? ", Tafel" : ""}${c.marke ? ", Markenkarte" : ""} wie berechnet`, befund === null, befund ?? "");
   }
 
   // Von Hand: vom Anfang aus Feld für Feld zu einem anderen Szenario — die Mappe erkennt es an seinen Werten.
@@ -1142,7 +1154,8 @@ async function pruefeMappenlektion(seite: Page, l: Extract<Lektionsinhalt, { tem
   const tag = /Stand: (\d{4}-\d{2}-\d{2})/.exec(datei)?.[1] ?? "";
   const zl = lage(loesung);
   const erg = kennzahlenVon(c.groessen as Groesse[], c.fest, c.kennzahlen, zl).ergebnisse;
-  const erwartet = alsDokument({ titel: l.title, bereiche, zustand: zl, befunde: pruefeStand(bereiche, regeln, zl), kennzahlen: c.kennzahlen.map((k) => ({ label: k.label, text: erg[k.key] === null ? (k.ohneWert ?? "nicht berechenbar") : alsZahl(erg[k.key], k.einheit, k.nachkomma) })), hinweise: c.grenzen, datum: tag });
+  const tafel = c.tafel ? { titel: c.tafel.titel, einheit: c.tafel.summe?.einheit, ...tafelbild(c.tafel, zl) } : undefined;
+  const erwartet = alsDokument({ titel: l.title, bereiche, zustand: zl, befunde: pruefeStand(bereiche, regeln, zl), kennzahlen: c.kennzahlen.map((k) => ({ label: k.label, text: erg[k.key] === null ? (k.ohneWert ?? "nicht berechenbar") : alsZahl(erg[k.key], k.einheit, k.nachkomma) })), tafel, hinweise: c.grenzen, datum: tag });
   pruefe(`das heruntergeladene Dokument (${c.export.datei}) ist das, das die Engine für diesen Stand schreibt`, tag !== "" && datei === erwartet, datei === "" ? "keine Datei" : `${datei.length} Zeichen statt ${erwartet.length}`);
   if (c.export.druck) {
     // Die Druckfassung: dieselbe Mappe als eigenständige Seite — ohne Skript, ohne fremde Quelle, in den Farben der Marke.
@@ -1156,7 +1169,7 @@ async function pruefeMappenlektion(seite: Page, l: Extract<Lektionsinhalt, { tem
     const farben = m ? (zl[m.farben.bereich]?.[0] ?? {}) : {};
     const schrift = m?.schrift ? (zl[m.schrift.bereich]?.[0] ?? {}) : {};
     const bild = m ? { hinter: farben[m.farben.hinter], text: farben[m.farben.text], akzent: farben[m.farben.akzent], kopfschrift: m.schrift ? schrift[m.schrift.kopf] : null, textschrift: m.schrift ? schrift[m.schrift.text] : null } : {};
-    const soll = alsDruckseite({ titel: l.title, bereiche, zustand: zl, befunde: pruefeStand(bereiche, regeln, zl), kennzahlen: c.kennzahlen.map((k) => ({ label: k.label, text: erg[k.key] === null ? (k.ohneWert ?? "nicht berechenbar") : alsZahl(erg[k.key], k.einheit, k.nachkomma) })), hinweise: c.grenzen, datum: tag }, bild);
+    const soll = alsDruckseite({ titel: l.title, bereiche, zustand: zl, befunde: pruefeStand(bereiche, regeln, zl), kennzahlen: c.kennzahlen.map((k) => ({ label: k.label, text: erg[k.key] === null ? (k.ohneWert ?? "nicht berechenbar") : alsZahl(erg[k.key], k.einheit, k.nachkomma) })), tafel, hinweise: c.grenzen, datum: tag }, bild);
     pruefe(
       `die Druckfassung (${c.export.druck.datei}) ist die Seite, die die Engine für diesen Stand schreibt — ohne Skript und ohne fremde Quelle`,
       druck.text === soll && druck.typ.startsWith("text/html") && !/<script|<img|<link|<iframe|<[^>]*\son[a-z]+\s*=|javascript:|https?:|url\(/i.test(druck.text),

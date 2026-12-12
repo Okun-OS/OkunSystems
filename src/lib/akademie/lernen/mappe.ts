@@ -494,6 +494,64 @@ export function belegbild(bild: Belegbild, zustand: Zustand): { gruppen: Beleggr
   return { gruppen, offen, ohneEintrag: [...frei.entries()].map(([wert, belege]) => ({ wert, belege })) };
 }
 
+// ——— Tafel ———
+
+/**
+ * Die Tafel als Bild: die Einträge einer Liste, in Spalten gelegt nach dem Wert
+ * eines Auswahlfeldes. Eine Spalte kann mehrere Werte aufnehmen, und ein Wert kann
+ * in mehreren Spalten stehen — etwa „dauerhaft gespeichert“ in „heute im Kontext“
+ * und in „im nächsten Vorgang“. Wahlweise summiert jede Spalte ein Zahlenfeld und
+ * hat dafür eine Obergrenze.
+ */
+export type Tafelbild = {
+  bereich: string;
+  feld: string;
+  name: string;
+  summe?: { feld: string; einheit: string };
+  spalten: { id: string; titel: string; beschreibung?: string; werte: string[]; hoechstens?: number; leer?: string }[];
+};
+
+export type Tafelkarte = { zeile: number; name: string; wert: string | null; zahl: number | null };
+export type Tafelspalte = { id: string; titel: string; beschreibung?: string; leer?: string; karten: Tafelkarte[]; summe: number | null; hoechstens: number | null; ueber: boolean };
+
+/** Legt die Einträge in ihre Spalten; was noch keinen Wert hat, bleibt daneben liegen. */
+export function tafelbild(bild: Tafelbild, zustand: Zustand): { spalten: Tafelspalte[]; offen: Tafelkarte[] } {
+  const karten: Tafelkarte[] = (zustand[bild.bereich] ?? []).map((z, i) => ({
+    zeile: i,
+    name: gefuellt(z[bild.name]) ? String(z[bild.name]) : `Eintrag ${i + 1}`,
+    wert: gefuellt(z[bild.feld]) ? String(z[bild.feld]) : null,
+    zahl: bild.summe && typeof z[bild.summe.feld] === "number" ? (z[bild.summe.feld] as number) : null,
+  }));
+  const spalten = bild.spalten.map((s) => {
+    const hier = karten.filter((k) => k.wert !== null && s.werte.includes(k.wert));
+    const summe = bild.summe ? hier.reduce((a, k) => a + (k.zahl ?? 0), 0) : null;
+    const hoechstens = bild.summe && s.hoechstens !== undefined ? s.hoechstens : null;
+    return { id: s.id, titel: s.titel, beschreibung: s.beschreibung, leer: s.leer, karten: hier, summe, hoechstens, ueber: summe !== null && hoechstens !== null && summe > hoechstens };
+  });
+  return { spalten, offen: karten.filter((k) => k.wert === null) };
+}
+
+/** Prüft die Beschreibung einer Tafel gegen die Bereiche: Liste, Auswahlfeld, Namen, Summe — und dass keine Möglichkeit ohne Spalte bleibt. */
+export function pruefeTafel(bereiche: Bereich[], bild: Tafelbild): string[] {
+  const f: string[] = [];
+  const b = bereiche.find((x) => x.id === bild.bereich);
+  if (!b || b.art !== "liste") return ["Die Tafel braucht einen Bereich mit einer Liste."];
+  const feld = b.felder.find((x) => x.key === bild.feld);
+  if (!feld || feld.art !== "wahl") f.push("Die Tafel ordnet nach einem Feld der Art „wahl“.");
+  if (!b.felder.some((x) => x.key === bild.name && x.art === "text")) f.push("Der Name muss ein Feld der Art „text“ sein.");
+  if (bild.summe && !b.felder.some((x) => x.key === bild.summe!.feld && x.art === "zahl")) f.push("Die Summe braucht ein Feld der Art „zahl“.");
+  const ids = new Set<string>();
+  const optionen = feld?.optionen ?? [];
+  for (const s of bild.spalten) {
+    if (ids.has(s.id)) f.push(`Die Spalte „${s.id}“ gibt es zweimal.`);
+    ids.add(s.id);
+    for (const w of s.werte) if (feld && !optionen.includes(w)) f.push(`Spalte „${s.titel}“: „${w}“ ist keine Möglichkeit von „${feld.label}“.`);
+    if (s.hoechstens !== undefined && !bild.summe) f.push(`Spalte „${s.titel}“: Eine Obergrenze braucht eine Summe.`);
+  }
+  for (const o of optionen) if (!bild.spalten.some((s) => s.werte.includes(o))) f.push(`„${o}“ steht in keiner Spalte — Einträge mit diesem Wert verschwänden von der Tafel.`);
+  return f;
+}
+
 // ——— Größen und Kennzahlen ———
 
 /** Eine Zahl, die aus dem Stand gezählt oder summiert wird — der Stoff für Kennzahlen. */
@@ -538,7 +596,7 @@ export function alsText(feld: Feld, w: Wert | undefined): string {
   return String(w).trim();
 }
 
-export type Dokument = { titel: string; bereiche: Bereich[]; zustand: Zustand; befunde: Befund[]; kennzahlen?: { label: string; text: string }[]; hinweise: string[]; datum: string };
+export type Dokument = { titel: string; bereiche: Bereich[]; zustand: Zustand; befunde: Befund[]; kennzahlen?: { label: string; text: string }[]; /** Die Tafel, wie sie auf der Seite steht: je Spalte ihre Einträge und, wenn gezählt wird, die Summe. */ tafel?: { titel: string; einheit?: string; spalten: Tafelspalte[]; offen: Tafelkarte[] }; hinweise: string[]; datum: string };
 
 /** Die Mappe als Markdown zum Mitnehmen: jeder Bereich, die Kennzahlen, was offen ist, und die Hinweise. */
 export function alsDokument(d: Dokument): string {
@@ -554,6 +612,15 @@ export function alsDokument(d: Dokument): string {
       z.push(`| Nr. | ${b.felder.map((f) => zelle(f.label)).join(" | ")} |`, `| --- | ${b.felder.map(() => "---").join(" | ")} |`);
       zeilen.forEach((zeile, i) => z.push(`| ${i + 1} | ${b.felder.map((f) => zelle(alsText(f, zeile[f.key]))).join(" | ")} |`));
     }
+  }
+  if (d.tafel) {
+    const einheit = d.tafel.einheit ? ` ${d.tafel.einheit}` : "";
+    z.push("", `## ${zelle(d.tafel.titel)}`, "");
+    for (const s of d.tafel.spalten) {
+      const summe = s.summe === null ? "" : ` — ${s.summe.toLocaleString("de-DE")}${s.hoechstens === null ? "" : ` von höchstens ${s.hoechstens.toLocaleString("de-DE")}`}${einheit}${s.ueber ? " (zu viel)" : ""}`;
+      z.push(`- **${zelle(s.titel)}**${summe}: ${s.karten.length === 0 ? "nichts" : s.karten.map((k) => zelle(k.name)).join("; ")}`);
+    }
+    if (d.tafel.offen.length) z.push(`- **Noch nicht zugeordnet:** ${d.tafel.offen.map((k) => zelle(k.name)).join("; ")}`);
   }
   if (d.kennzahlen?.length) {
     z.push("", "## Kennzahlen", "");
@@ -609,6 +676,14 @@ export function alsDruckseite(d: Dokument, bild: Druckbild = {}): string {
       teile.push("</tbody></table>");
     }
     teile.push("</section>");
+  }
+  if (d.tafel) {
+    const einheit = d.tafel.einheit ? ` ${d.tafel.einheit}` : "";
+    const zeile = (titel: string, summe: string, karten: Tafelkarte[]) => `<div><dt>${html(titel)}${summe ? `<br>${html(summe)}` : ""}</dt><dd>${karten.length === 0 ? "nichts" : karten.map((k) => html(k.name)).join("<br>")}</dd></div>`;
+    teile.push(`<section><h2>${html(d.tafel.titel)}</h2><dl>`);
+    for (const s of d.tafel.spalten) teile.push(zeile(s.titel, s.summe === null ? "" : `${s.summe.toLocaleString("de-DE")}${s.hoechstens === null ? "" : ` von höchstens ${s.hoechstens.toLocaleString("de-DE")}`}${einheit}${s.ueber ? " (zu viel)" : ""}`, s.karten));
+    if (d.tafel.offen.length) teile.push(zeile("Noch nicht zugeordnet", "", d.tafel.offen));
+    teile.push("</dl></section>");
   }
   if (d.kennzahlen?.length) teile.push("<section><h2>Kennzahlen</h2><dl>", ...d.kennzahlen.map((k) => `<div><dt>${html(k.label)}</dt><dd>${html(k.text)}</dd></div>`), "</dl></section>");
   const fehler = d.befunde.filter((b) => b.stufe === "fehler");

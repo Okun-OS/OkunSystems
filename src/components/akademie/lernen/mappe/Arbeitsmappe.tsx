@@ -26,6 +26,7 @@ import {
   pruefe,
   spannen,
   stelle,
+  tafelbild,
   trifft,
   wortliste,
   type Bedingung,
@@ -410,6 +411,61 @@ function Belege({ bild, zustand }: { bild: Belegtafel; zustand: Zustand }) {
   );
 }
 
+type Tafelplan = NonNullable<MappeInhalt["tafel"]>;
+
+/**
+ * Die Tafel als Bild: die Einträge einer Liste, in Spalten gelegt nach dem Wert
+ * eines Auswahlfeldes. Ein Eintrag kann in mehreren Spalten stehen, wenn sein
+ * Wert dort mitzählt. Zählt die Tafel ein Zahlenfeld zusammen, steht die Summe
+ * am Kopf der Spalte — mit einem Balken, wenn die Spalte eine Obergrenze hat.
+ * Einträge, an denen die Prüfung etwas findet, sind gefasst wie ihr Befund.
+ */
+function Tafel({ bild, zustand, fehler, hinweise }: { bild: Tafelplan; zustand: Zustand; fehler: Set<number>; hinweise: Set<number> }) {
+  const { spalten, offen } = tafelbild(bild, zustand);
+  const einheit = bild.summe?.einheit ?? "";
+  const zahl = (n: number) => `${n.toLocaleString("de-DE")}${einheit ? ` ${einheit}` : ""}`;
+  return (
+    <div>
+      <ul className="grid gap-3 sm:grid-cols-2">
+        {spalten.map((s) => (
+          <li key={s.id} data-spalte={s.id} data-karten={s.karten.length} data-summe={s.summe ?? ""} data-ueber={s.ueber ? 1 : 0} className={`flex min-w-0 flex-col rounded-lg border px-3.5 py-3 ${s.ueber ? "border-[#ff6b6b]/50 bg-[#ff6b6b]/[0.04]" : "border-[#12203a] bg-[#080c14]"}`}>
+            <p className="text-[13px] font-semibold leading-snug text-[#f0f0f0]">{s.titel}</p>
+            {s.beschreibung && <p className="mt-0.5 text-[11.5px] leading-snug text-[#8a9bb0]">{s.beschreibung}</p>}
+            {s.summe !== null && (
+              <p className={`mt-1.5 font-mono text-[11px] ${s.ueber ? "text-[#ff9c9c]" : "text-[#8ad8ff]"}`}>
+                {zahl(s.summe)}
+                {s.hoechstens !== null && ` von höchstens ${zahl(s.hoechstens)}`}
+                {s.ueber && " — zu viel"}
+              </p>
+            )}
+            {s.summe !== null && s.hoechstens !== null && (
+              <span className="mt-1.5 block h-1.5 overflow-hidden rounded-full bg-[#12203a]" aria-hidden>
+                <span className={`block h-full rounded-full ${s.ueber ? "bg-[#ff6b6b]" : "bg-[#3ddc97]"}`} style={{ width: `${Math.min(100, (s.summe / s.hoechstens) * 100)}%` }} />
+              </span>
+            )}
+            {s.karten.length === 0 ? (
+              <p className="mt-2.5 text-[12px] leading-snug text-[#8a9bb0]">{s.leer ?? "Hier liegt nichts."}</p>
+            ) : (
+              <ul className="mt-2.5 space-y-1.5">
+                {s.karten.map((k) => (
+                  <li key={k.zeile} data-karte={k.zeile} className={`rounded-md border px-2.5 py-1.5 text-[12.5px] leading-snug text-[#c9d4e4] ${fehler.has(k.zeile) ? "border-[#ff6b6b]/60 bg-[#ff6b6b]/[0.06]" : hinweise.has(k.zeile) ? "border-[#f5a524]/55 bg-[#f5a524]/[0.05]" : "border-[#1a2840] bg-[#0c1520]"}`}>
+                    {k.name}
+                    {k.zahl !== null && <span className="ml-1.5 whitespace-nowrap font-mono text-[10.5px] text-[#8a9bb0]">{zahl(k.zahl)}</span>}
+                    {fehler.has(k.zeile) ? <span className="sr-only"> — die Prüfung meldet hier einen Fehler</span> : hinweise.has(k.zeile) ? <span className="sr-only"> — die Prüfung hat hier einen Hinweis</span> : null}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ul>
+      <p className="mt-3 text-[12.5px] leading-snug text-[#a8b6c8]" data-offen={offen.length}>
+        {offen.length === 0 ? "Alles ist zugeordnet." : offen.length === 1 ? `Noch nicht zugeordnet: ${offen[0].name}.` : `Noch nicht zugeordnet: ${offen.length} Einträge.`}
+      </p>
+    </div>
+  );
+}
+
 type Geltung = NonNullable<MappeInhalt["gueltigkeit"]>;
 
 /**
@@ -676,6 +732,7 @@ export function Arbeitsmappe({ inhalt, gespeichert, onStand, titel }: { inhalt: 
     zustand: stand.zustand,
     befunde,
     kennzahlen: inhalt.kennzahlen.map((k) => ({ label: k.label, text: ergebnisse[k.key] === null ? (k.ohneWert ?? "nicht berechenbar") : alsZahl(ergebnisse[k.key], k.einheit, k.nachkomma) })),
+    tafel: inhalt.tafel ? { titel: inhalt.tafel.titel, einheit: inhalt.tafel.summe?.einheit, ...tafelbild(inhalt.tafel, stand.zustand) } : undefined,
     hinweise: inhalt.grenzen,
     datum: new Date().toISOString().slice(0, 10),
   });
@@ -687,6 +744,9 @@ export function Arbeitsmappe({ inhalt, gespeichert, onStand, titel }: { inhalt: 
     const schrift = m.schrift ? (stand.zustand[m.schrift.bereich]?.[0] ?? {}) : {};
     return { hinter: farben[m.farben.hinter], text: farben[m.farben.text], akzent: farben[m.farben.akzent], kopfschrift: m.schrift ? schrift[m.schrift.kopf] : null, textschrift: m.schrift ? schrift[m.schrift.text] : null };
   };
+
+  /** Die Einträge der Tafel, an denen die Prüfung etwas findet — getrennt nach Fehler und Hinweis. */
+  const tafelzeilen = (stufe: "fehler" | "hinweis") => new Set(inhalt.tafel ? befunde.filter((b) => b.bereich === inhalt.tafel!.bereich && b.stufe === stufe).flatMap((b) => b.zeilen) : []);
 
   const plan = inhalt.zeitplan;
   const planzeilen = plan ? (stand.zustand[plan.bereich] ?? []) : [];
@@ -819,6 +879,13 @@ export function Arbeitsmappe({ inhalt, gespeichert, onStand, titel }: { inhalt: 
               <section className="rounded-xl border border-[#1a2840] bg-[#0c1520] p-5" aria-label="Markenkarte">
                 <h4 className="mb-3 text-[13px] font-semibold text-[#f0f0f0]">{inhalt.marke.titel}</h4>
                 <Markenkarte bild={inhalt.marke} zustand={stand.zustand} />
+              </section>
+            )}
+
+            {inhalt.tafel && (
+              <section className="rounded-xl border border-[#1a2840] bg-[#0c1520] p-5" aria-label="Tafel" aria-live="polite">
+                <h4 className="mb-3 text-[13px] font-semibold text-[#f0f0f0]">{inhalt.tafel.titel}</h4>
+                <Tafel bild={inhalt.tafel} zustand={stand.zustand} fehler={tafelzeilen("fehler")} hinweise={tafelzeilen("hinweis")} />
               </section>
             )}
 

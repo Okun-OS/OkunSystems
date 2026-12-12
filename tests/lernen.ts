@@ -91,7 +91,7 @@ import {
   type Karte,
 } from "../src/lib/akademie/lernen/vorlagenwerk";
 import { alsBericht, alsZahl, begrenze, berechne, leseFormel, leseWerte, leseZahl, pruefeRechner, rechenweg, startwerte, stufeVon, werteAus } from "../src/lib/akademie/lernen/rechner";
-import { SCHRIFTEN, alsDauer as mappenDauer, alsDokument, alsDruckseite, alsKontrast, alsText, alsUhrzeit, alsWert, belegbild, belegeFuer, bloecke, fundstellen, gefuellt, groessen, helligkeit, kennzahlenVon, kontrast, leereZeile, leseZustand, minuten, obergrenze, pruefe as pruefeStand, pruefeMappe, spannen, stelle, trifft, wortliste, type Bereich as Mappenbereich, type Groesse, type Regel as Mappenregel, type Zustand } from "../src/lib/akademie/lernen/mappe";
+import { SCHRIFTEN, alsDauer as mappenDauer, alsDokument, alsDruckseite, alsKontrast, alsText, alsUhrzeit, alsWert, belegbild, belegeFuer, bloecke, fundstellen, gefuellt, groessen, helligkeit, kennzahlenVon, kontrast, leereZeile, leseZustand, minuten, obergrenze, pruefe as pruefeStand, pruefeMappe, pruefeTafel, spannen, stelle, tafelbild, trifft, wortliste, type Bereich as Mappenbereich, type Groesse, type Regel as Mappenregel, type Tafelbild, type Zustand } from "../src/lib/akademie/lernen/mappe";
 import { alsAuswahlbericht, alsBericht as alsLaborbericht, alsZahl as alsLaborzahl, erkenne, lageVon, leseLage, pruefeLabor, rechne as rechneLabor, reihe, trifft as trifftLabor, waehle, type Labor } from "../src/lib/akademie/lernen/datenlabor";
 import { WEG_MAX, alleWege, alsProtokoll, leseWahlen, pruefeSzenario, spiele, type Fall } from "../src/lib/akademie/lernen/szenario";
 import { alsGewicht, alsListe, alsNote, anteile, begruendung as matrixBegruendung, beitraege, erfuellung, leseGewichte, notenVon, pruefeMatrix, punkte, rangfolge, satz, sensitivitaet, sichtbar, spitze, startgewichte, type Kandidat, type Kriterium } from "../src/lib/akademie/lernen/matrix";
@@ -3255,6 +3255,145 @@ test("Lektion 07.03: Vier Aussagen aus vier Gesprächen tragen den ersten Schrit
   // Keine Marktforschung, keine Bewertung von Texten: Das sagen Hinweis und Grenzen.
   assert.match(m.hinweis, /keine Marktforschung[\s\S]*ob eine Zuordnung stimmt, prüft sie nicht/);
   assert.match(m.grenzen.join(" "), /Vereinbarung für diese Lektion[\s\S]*erfunden[\s\S]*nicht bewertet/);
+});
+
+test("Arbeitsmappe: Die Tafel legt Einträge nach einem Auswahlfeld in Spalten — ein Wert in mehreren Spalten, Summe mit Obergrenze, Offenes daneben, und alles steht im Dokument", () => {
+  const bereiche: Mappenbereich[] = [
+    {
+      id: "z",
+      titel: "Zettel",
+      art: "liste",
+      eintrag: "Zettel",
+      felder: [
+        { key: "name", label: "Name", art: "text" },
+        { key: "ort", label: "Ort", art: "wahl", optionen: ["Tisch", "Schrank", "Papierkorb"] },
+        { key: "gewicht", label: "Gewicht", art: "zahl", einheit: "g" },
+      ],
+    },
+  ];
+  const bild: Tafelbild = {
+    bereich: "z",
+    feld: "ort",
+    name: "name",
+    summe: { feld: "gewicht", einheit: "g" },
+    spalten: [
+      { id: "greifbar", titel: "Greifbar", werte: ["Tisch", "Schrank"], hoechstens: 30 },
+      { id: "morgen", titel: "Morgen noch da", werte: ["Schrank"], hoechstens: 10 },
+      { id: "weg", titel: "Weg", werte: ["Papierkorb"] },
+    ],
+  };
+  assert.deepEqual(pruefeTafel(bereiche, bild), []);
+  const zustand: Zustand = {
+    z: [
+      { name: "Auftrag", ort: "Tisch", gewicht: 12 },
+      { name: "Vorliebe", ort: "Schrank", gewicht: 8 },
+      { name: "", ort: "Schrank", gewicht: 5 },
+      { name: "Randnotiz", ort: "Papierkorb", gewicht: null },
+      { name: "Unentschieden", ort: null, gewicht: 40 },
+    ],
+  };
+  const t = tafelbild(bild, zustand);
+  // Was im Schrank liegt, ist greifbar und morgen noch da; der Tisch nur greifbar. Ein Eintrag ohne Namen heißt nach seiner Stelle.
+  assert.deepEqual(t.spalten.map((s) => [s.id, s.karten.map((k) => k.name), s.summe, s.hoechstens, s.ueber]), [
+    ["greifbar", ["Auftrag", "Vorliebe", "Eintrag 3"], 25, 30, false],
+    ["morgen", ["Vorliebe", "Eintrag 3"], 13, 10, true],
+    ["weg", ["Randnotiz"], 0, null, false],
+  ]);
+  // Ohne Wert liegt ein Eintrag in keiner Spalte — und zählt in keiner Summe.
+  assert.deepEqual(t.offen, [{ zeile: 4, name: "Unentschieden", wert: null, zahl: 40 }]);
+  // Ohne Summe gibt es keine Zahlen und kein „zu viel“.
+  const ohne = tafelbild({ ...bild, summe: undefined, spalten: bild.spalten.map((s) => ({ ...s, hoechstens: undefined })) }, zustand);
+  assert.deepEqual(ohne.spalten.map((s) => [s.summe, s.hoechstens, s.ueber]), [[null, null, false], [null, null, false], [null, null, false]]);
+  // Im Dokument steht die Tafel, wie sie auf der Seite steht — in der Textdatei und in der Druckfassung.
+  const dokument = { titel: "Probe", bereiche, zustand, befunde: [], tafel: { titel: "Wo es liegt", einheit: "g", ...t }, hinweise: [], datum: "2026-12-12" };
+  const text = alsDokument(dokument);
+  assert.match(text, /## Wo es liegt\n\n- \*\*Greifbar\*\* — 25 von höchstens 30 g: Auftrag; Vorliebe; Eintrag 3\n- \*\*Morgen noch da\*\* — 13 von höchstens 10 g \(zu viel\): Vorliebe; Eintrag 3\n- \*\*Weg\*\* — 0 g: Randnotiz\n- \*\*Noch nicht zugeordnet:\*\* Unentschieden\n/);
+  const druck = alsDruckseite(dokument);
+  assert.match(druck, /<h2>Wo es liegt<\/h2>[\s\S]*<dt>Morgen noch da<br>13 von höchstens 10 g \(zu viel\)<\/dt><dd>Vorliebe<br>Eintrag 3<\/dd>[\s\S]*<dt>Noch nicht zugeordnet<\/dt><dd>Unentschieden<\/dd>/);
+  // Abgelehnt: eine Karte statt einer Liste, ein Wert, den das Feld nicht kennt, eine Möglichkeit ohne Spalte, eine Obergrenze ohne Summe, eine Spalte doppelt.
+  assert.deepEqual(pruefeTafel([{ ...bereiche[0], art: "karte" }], bild), ["Die Tafel braucht einen Bereich mit einer Liste."]);
+  assert.match(pruefeTafel(bereiche, { ...bild, spalten: [...bild.spalten, { id: "keller", titel: "Keller", werte: ["Keller"] }] }).join(" "), /Spalte „Keller“: „Keller“ ist keine Möglichkeit von „Ort“/);
+  assert.match(pruefeTafel(bereiche, { ...bild, spalten: bild.spalten.slice(0, 2) }).join(" "), /„Papierkorb“ steht in keiner Spalte — Einträge mit diesem Wert verschwänden von der Tafel/);
+  assert.match(pruefeTafel(bereiche, { ...bild, summe: undefined }).join(" "), /Spalte „Greifbar“: Eine Obergrenze braucht eine Summe/);
+  assert.match(pruefeTafel(bereiche, { ...bild, spalten: [bild.spalten[0], { ...bild.spalten[1], id: "greifbar" }, bild.spalten[2]] }).join(" "), /Die Spalte „greifbar“ gibt es zweimal/);
+  assert.match(pruefeTafel(bereiche, { ...bild, feld: "name" }).join(" "), /ordnet nach einem Feld der Art „wahl“/);
+  assert.match(pruefeTafel(bereiche, { ...bild, name: "gewicht" }).join(" "), /Der Name muss ein Feld der Art „text“ sein/);
+  assert.match(pruefeTafel(bereiche, { ...bild, summe: { feld: "name", einheit: "g" } }).join(" "), /Die Summe braucht ein Feld der Art „zahl“/);
+});
+
+test("Lektion 11.05: Die Stuhlzahl gehört in den Vorgang, die Vorliebe auf Wunsch in den Speicher — und wer alles merkt, hat nächste Woche 368 Wörter vor sich", () => {
+  const l = lektion("11.05", "workspace");
+  const m = l.content;
+  const bereiche = m.bereiche as Mappenbereich[];
+  const regeln = m.regeln as Mappenregel[];
+  const stand = (id: string) => leseZustand(bereiche, m.szenarien.find((s) => s.id === id)!.zustand);
+  const befunde = (z: Zustand) => pruefeStand(bereiche, regeln, z);
+  const tafel = (z: Zustand) => Object.fromEntries(tafelbild(m.tafel as Tafelbild, z).spalten.map((s) => [s.id, s]));
+  // Die Fallkarte der Mappe steht im Einstieg; ihre beiden Informationen sind die ersten beiden Zeilen.
+  const einstieg = l.sections.find((s) => s.type === "intro");
+  assert.ok(einstieg && "problem" in einstieg && einstieg.problem === "„Ein Nutzer bevorzugt kurze Antworten und benötigt heute einmalig 20 Stühle.“");
+  const zwei = stand("zwei");
+  assert.deepEqual(zwei.infos.map((i) => [i.text, i.art, i.ort]), [["Bevorzugt kurze Antworten", null, null], ["Braucht heute einmalig 20 Stühle", null, null]]);
+  assert.deepEqual(leseZustand(bereiche, m.anfang), zwei);
+  // Am Anfang ist nichts zugeordnet: Beide Zeilen liegen neben der Tafel, alle Spalten sind leer.
+  assert.deepEqual(tafelbild(m.tafel as Tafelbild, zwei).offen.map((k) => k.zeile), [0, 1]);
+  assert.deepEqual(new Set(befunde(zwei).map((b) => b.regel)), new Set(["i-art", "i-ort", "s-sehen", "s-aendern", "s-ende"]));
+  // Die Musterlösung der Mappe an den beiden Zeilen: die Stuhlzahl in den Vorgang, die Vorliebe — mit Wunsch — in den Speicher.
+  const geloest: Zustand = { ...zwei, infos: [{ ...zwei.infos[0], art: "Wunsch zur Arbeitsweise", ort: "Dauerhaft, änderbar", wunsch: true }, { ...zwei.infos[1], art: "Auftrag von heute", ort: "Nur dieser Vorgang" }] };
+  assert.ok(!befunde(geloest).some((b) => b.bereich === "infos"));
+  assert.deepEqual([tafel(geloest).heute.karten.map((k) => k.zeile), tafel(geloest).naechster.karten.map((k) => k.name)], [[0, 1], ["Bevorzugt kurze Antworten"]]);
+  // Die Stuhlzahl im Speicher: Sie steht unter „Im nächsten Vorgang“ — und die Prüfung sagt es doppelt (Auftrag am falschen Ort, kein Wunsch).
+  const stuehle: Zustand = { ...geloest, infos: [geloest.infos[0], { ...geloest.infos[1], ort: "Dauerhaft, änderbar" }] };
+  assert.deepEqual(tafel(stuehle).naechster.karten.map((k) => k.name), ["Bevorzugt kurze Antworten", "Braucht heute einmalig 20 Stühle"]);
+  assert.deepEqual(befunde(stuehle).filter((b) => b.bereich === "infos").map((b) => [b.regel, b.zeilen]), [["auftrag-ort", [1]], ["dauer-wunsch", [1]]]);
+  // Die Vorliebe ohne Wunsch im Speicher ist ein Fehler: „auf Wunsch“ steht in der Mappe. Gar nicht festgehalten, fehlt der Auftrag.
+  assert.deepEqual(befunde({ ...geloest, infos: [{ ...geloest.infos[0], wunsch: false }, geloest.infos[1]] }).filter((b) => b.bereich === "infos").map((b) => [b.regel, b.stufe, b.zeilen]), [["dauer-wunsch", "fehler", [0]]]);
+  assert.deepEqual(befunde({ ...geloest, infos: [geloest.infos[0], { ...geloest.infos[1], ort: "Nicht festhalten" }] }).filter((b) => b.bereich === "infos").map((b) => b.regel), ["auftrag-ort"]);
+  // Ein Wunsch, der nur im Vorgang liegt, ist kein Fehler — aber ein Hinweis: Der Nutzer muss ihn wieder sagen.
+  assert.deepEqual(befunde({ ...geloest, infos: [{ ...geloest.infos[0], ort: "Nur dieser Vorgang" }, geloest.infos[1]] }).filter((b) => b.bereich === "infos").map((b) => [b.regel, b.stufe]), [["wunsch-ort", "hinweis"]]);
+  // Der ganze Vorgang: sieben Zeilen, die ersten beiden abgelegt, fünf offen.
+  const vorgang = stand("vorgang");
+  assert.deepEqual([vorgang.infos.length, tafelbild(m.tafel as Tafelbild, vorgang).offen.length, vorgang.infos.every((i) => i.art !== null)], [7, 5, true]);
+  assert.deepEqual(vorgang.infos.slice(0, 2), geloest.infos);
+  // Aufgeräumt: 28 Wörter heute, 13 im Speicher, 332 bleiben in der Quelle, eine Bemerkung wird nicht festgehalten. Nichts zu melden.
+  const fertig = stand("fertig");
+  assert.deepEqual(befunde(fertig), []);
+  const t = tafel(fertig);
+  assert.deepEqual([t.heute.summe, t.heute.ueber, t.naechster.summe, t.naechster.ueber, t.quelle.summe, t.nicht.summe], [28, false, 13, false, 332, 8]);
+  assert.deepEqual([t.naechster.karten.map((k) => k.zeile), t.quelle.karten.map((k) => k.zeile), t.nicht.karten.map((k) => k.name)], [[0, 6], [3, 4], ["Die Kollegin, die sonst bestellt, ist krank"]]);
+  assert.deepEqual([t.heute.hoechstens, t.naechster.hoechstens], [120, 40]);
+  // Alles merken: 368 Wörter in jedem Vorgang, beide Budgets gerissen — und sechs Regeln für die Zeilen schlagen an.
+  const alles = stand("alles");
+  assert.deepEqual([tafel(alles).naechster.summe, tafel(alles).naechster.ueber, tafel(alles).heute.ueber, tafel(alles).naechster.karten.length], [368, true, true, 7]);
+  assert.deepEqual(befunde(alles).map((b) => [b.regel, b.stufe, b.zeilen.length]), [
+    ["auftrag-ort", "fehler", 2],
+    ["dauer-wunsch", "fehler", 6],
+    ["system-kopie", "hinweis", 2],
+    ["dritte", "fehler", 1],
+    ["budget-dauer", "fehler", 7],
+    ["budget-heute", "fehler", 7],
+    ["s-sehen", "fehler", 1],
+    ["s-aendern", "fehler", 1],
+    ["s-liegen", "fehler", 1],
+  ]);
+  // Die Preisliste allein sprengt das Budget von heute, wenn sie als Ganzes in den Vorgang gelegt wird.
+  const liste: Zustand = { ...fertig, infos: fertig.infos.map((i, n) => (n === 4 ? { ...i, ort: "Nur dieser Vorgang" } : i)) };
+  assert.deepEqual([tafel(liste).heute.summe, befunde(liste).map((b) => b.regel)], [348, ["budget-heute"]]);
+  // Die Bemerkung über die Kollegin: schon im Vorgang ein Fehler — die Aufgabe braucht sie nicht.
+  assert.deepEqual(befunde({ ...fertig, infos: fertig.infos.map((i, n) => (n === 5 ? { ...i, ort: "Nur dieser Vorgang" } : i)) }).map((b) => [b.regel, b.zeilen]), [["dritte", [5]]]);
+  // Bleiben die Notizen liegen, ist „nur dieser Vorgang“ keine Zusage — das sagt die Prüfung mit den Stühlen.
+  assert.match(befunde({ ...fertig, speicher: [{ ...fertig.speicher[0], ende: "Bleiben liegen" }] }).map((b) => b.text).join(" "), /Dann sind die 20 Stühle nächste Woche noch da/);
+  // Die Tafel: Der dauerhafte Speicher zählt heute und im nächsten Vorgang; jede Möglichkeit hat ihre Spalte.
+  assert.deepEqual((m.tafel as Tafelbild).spalten.map((s) => [s.id, s.werte]), [["heute", ["Nur dieser Vorgang", "Dauerhaft, änderbar"]], ["naechster", ["Dauerhaft, änderbar"]], ["quelle", ["Bei Bedarf aus der Quelle"]], ["nicht", ["Nicht festhalten"]]]);
+  // Die Sätze der Mappe stehen in der ersten Auflösung, ihr Auftrag im ersten Schritt; die Zahlen der Texte sind die der Tafel.
+  for (const s of ["Die Stuhlzahl gehört nur zum heutigen Vorgang.", "Kurze Antworten können auf Wunsch als änderbare Präferenz gespeichert werden.", "Im nächsten Vorgang darf die Zahl nicht wieder auftauchen."]) assert.ok(m.schritte[0].aufloesung.includes(s), s);
+  assert.ok(m.schritte[0].auftrag.startsWith("Ordne beide Informationen einer dauerhaften Präferenz oder einem aktuellen Auftrag zu."));
+  assert.match(m.schritte[1].aufloesung, /heute 28 Wörter im Kontext und 13 im dauerhaften Speicher/);
+  assert.match(m.schritte[2].aufloesung, /Nächste Woche liegen 368 Wörter im Kontext/);
+  assert.match(l.alternative, /heute 28 Wörter im Kontext und 13 im dauerhaften Speicher[\s\S]*zusammen 332 Wörter[\s\S]*368 Wörter im Kontext/);
+  // Was die Mappe nicht ist: kein Assistent, kein Urteil über die Art, winzige Budgets, keine Datenschutzberatung, alles erfunden.
+  assert.match(m.hinweis, /kein Assistent, kein Gedächtnis[\s\S]*Budgets sind für die Übung klein gewählt/);
+  assert.match(m.grenzen.join(" "), /liest hier niemand nach[\s\S]*zählen in Tokens, nicht in Wörtern[\s\S]*von Anbieter zu Anbieter verschieden[\s\S]*keine Datenschutzberatung[\s\S]*erfunden/);
 });
 
 test("Jede Mappen-Lektion: Anfang ist ein Szenario, mindestens eines geht auf und eines nicht, Textfassung nennt die Grenzen", () => {

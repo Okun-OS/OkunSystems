@@ -374,8 +374,8 @@
       "arbeitstitel": "Agent Memory Lab",
       "kernkonzept": "Kontextbudget, Sitzungsdaten, dauerhafte Speicherung, Löschung und externe Quellen konfigurieren.",
       "abnahme": "Relevante Informationen auswählen und unnötige Speicherung vermeiden.",
-      "vorlage": "agent",
-      "vorlageGebaut": false
+      "vorlage": "workspace",
+      "vorlageGebaut": true
     },
     {
       "id": "11.06",

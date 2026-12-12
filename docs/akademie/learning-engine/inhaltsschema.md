@@ -440,6 +440,7 @@ zum Mitnehmen steht (04.02, 04.07, 05.06, 06.06, 07.03, 09.04, 12.05,
 | `leiste` | wahlweise: `titel`, `bereich`, `feld` (eine Zahl), `name`, `von`, `bis`, `einheit` — die Einträge als nummerierte Punkte auf einer Leiste, etwa Entscheidungen nach Wochen |
 | `gueltigkeit` | wahlweise: `titel`, `stich` (Bereich und Feld des Stichwerts — eine Karte, ein Auswahlfeld) und 1–3 `reihen` mit `bereich`, `von`, `bis`, wahlweise `name` und `stuetzt` (ein Haken: „Darauf stützt sich die Antwort“) — je Eintrag ein Balken von „gilt ab“ bis „gilt bis“, eine Marke am Stichwert |
 | `belege` | wahlweise: `titel`, `bereich`, `feld`, `name` (die Einträge, die gestützt werden — etwa Hypothesen mit ihrem Code), `in` (`bereich`, `feld`, `name`, wahlweise `quelle` — die Belege, etwa Aussagen mit Code, Wortlaut und Gespräch), `mindestens` und wahlweise `quellen` (ab wann ein Eintrag als gestützt gezeichnet wird) — je Eintrag die Belege mit demselben Wert |
+| `tafel` | wahlweise: `titel`, `bereich`, `feld` (ein Auswahlfeld), `name`, wahlweise `summe` (`feld` — eine Zahl —, `einheit`) und 2–5 `spalten` mit `id`, `titel`, wahlweise `beschreibung`, `werte` (die Möglichkeiten des Auswahlfelds, die in dieser Spalte liegen), wahlweise `hoechstens` (Obergrenze der Summe) und `leer` (was dasteht, solange nichts darin liegt) — die Einträge einer Liste, in Spalten gelegt |
 | `marke` | wahlweise: `titel`, `name` und wahlweise `zeile` (je Bereich und Feld einer Karte), `farben` (`bereich`, `hinter`, `text`, `akzent` — drei Farbfelder), wahlweise `schrift` (`bereich`, `kopf`, `text` — zwei Auswahlfelder), `proben` (`bereich`, `feld`, wahlweise `name` — Texte, die auf der Karte stehen) und `woerter` (eine Wortliste, deren Treffer in den Proben markiert werden) — die Marke als Karte in ihren Farben und Schriften |
 | `szenarien` | 2–6 vorbereitete Stände, jeder vollständig |
 | `grenzen` | 1–8 Sätze: was eine solche Mappe nicht leisten kann |
@@ -493,6 +494,21 @@ wenige sind —, dazu Werte, zu denen es Belege gibt, aber keinen Eintrag,
 und wie viele Belege noch keinen Wert tragen. Ob ein Wert zu einem Beleg
 *passt*, prüft niemand: Die Mappe zählt, was zugeordnet ist. Das gehört in
 die `grenzen` der Lektion.
+
+**Tafel.** Das Bild `tafel` legt die Einträge einer Liste nach dem Wert
+eines Auswahlfelds in Spalten. Eine Spalte nimmt einen oder mehrere Werte
+auf, und ein Wert darf in mehreren Spalten stehen — so liegt, was
+„dauerhaft“ gespeichert ist, zugleich unter „heute im Kontext“ und unter
+„im nächsten Vorgang“. Jede Möglichkeit des Felds braucht mindestens eine
+Spalte; sonst verschwände ein Eintrag von der Tafel, und die Datei wird
+abgelehnt. Mit `summe` zählt jede Spalte ein Zahlenfeld zusammen; hat sie
+dazu `hoechstens`, steht ein Balken da, und über der Grenze wird die Spalte
+rot. Das Bild selbst meldet nichts: Soll die Überschreitung ein Befund
+sein, braucht es eine Regel `summe` mit derselben Grenze. Einträge, an
+denen die Prüfung etwas findet, sind auf der Tafel gefasst wie ihr Befund
+(rot für Fehler, gelb für Hinweise); was noch keinen Wert hat, steht
+darunter als „noch nicht zugeordnet“. Die Tafel steht auch im Dokument zum
+Mitnehmen und in der Druckfassung.
 
 **Gültigkeit.** Der Stichwert steht im Feld einer Karte — etwa der Monat,
 nach dem gefragt wird. `von`, `bis` und der Stichwert brauchen dieselbe

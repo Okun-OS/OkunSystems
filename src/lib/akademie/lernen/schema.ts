@@ -12,7 +12,7 @@
 import { z } from "zod";
 import { de } from "zod/locales";
 
-import { SCHRIFTEN, pruefeMappe, type Bereich as Mappenbereich, type Groesse, type Regel as Mappenregel } from "./mappe";
+import { SCHRIFTEN, pruefeMappe, pruefeTafel, type Bereich as Mappenbereich, type Groesse, type Regel as Mappenregel, type Tafelbild } from "./mappe";
 import { pruefeLabor, type Labor } from "./datenlabor";
 import { pruefeSzenario, type Fall } from "./szenario";
 import { pruefeMatrix } from "./matrix";
@@ -862,6 +862,25 @@ const arbeitsmappe = z
       })
       .optional(),
     /**
+     * Die Tafel als Bild: die Einträge einer Liste, in Spalten gelegt nach dem Wert eines
+     * Auswahlfeldes. Eine Spalte nimmt einen oder mehrere Werte auf; ein Wert darf in
+     * mehreren Spalten stehen. Mit `summe` zählt jede Spalte ein Zahlenfeld zusammen,
+     * mit `hoechstens` hat sie dafür eine Obergrenze.
+     */
+    tafel: z
+      .object({
+        titel: text(2, 60),
+        bereich: kennung,
+        feld: rechnername,
+        name: rechnername,
+        summe: z.object({ feld: rechnername, einheit: text(1, 16) }).optional(),
+        spalten: z
+          .array(z.object({ id: kennung, titel: text(2, 40), beschreibung: text(5, 200).optional(), werte: z.array(text(1, 40)).min(1).max(12), hoechstens: z.number().positive().optional(), /** Was dasteht, solange die Spalte leer ist. */ leer: text(3, 120).optional() }))
+          .min(2)
+          .max(5),
+      })
+      .optional(),
+    /**
      * Die Marke als Bild: eine Karte in den Farben und Schriften der Mappe, mit Namen,
      * einer Zeile darunter und Beispieltexten, in denen die Wörter einer Liste markiert
      * sind. Schriften sind Auswahlfelder, deren Möglichkeiten aus der festen Liste der
@@ -931,6 +950,7 @@ const arbeitsmappe = z
       }
       if (m.zeitplan.bis <= m.zeitplan.von) ctx.addIssue({ code: "custom", path: ["zeitplan", "bis"], message: "Der Zeitplan endet vor seinem Anfang." });
     }
+    if (m.tafel) for (const f of pruefeTafel(m.bereiche as Mappenbereich[], m.tafel as Tafelbild)) ctx.addIssue({ code: "custom", path: ["tafel"], message: f });
     if (m.leiste) {
       const b = bereiche.get(m.leiste.bereich);
       if (!b || b.art !== "liste") ctx.addIssue({ code: "custom", path: ["leiste", "bereich"], message: "Die Leiste braucht einen Bereich mit einer Liste." });
