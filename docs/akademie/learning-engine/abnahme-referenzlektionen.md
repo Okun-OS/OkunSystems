@@ -1143,10 +1143,16 @@ Datenschutzberatung ist.
 betrifft Dritte“ war im Auswahlfeld abgeschnitten; sie heißt jetzt
 „Nebenbei, betrifft Dritte“. Drei Hilfetexte standen unter jedem der
 sieben Einträge noch einmal; sie stehen jetzt einmal in der Beschreibung
-des Bereichs. **Nicht behoben, weil es alle Mappen betrifft:** Reißt eine
-Summe ihre Grenze, steht der Satz dazu an jedem Eintrag, der mitzählt — im
-Stand „Alles merken“ also an allen sieben. Das ist das Verhalten der Regel
-`summe` seit der ersten Mappe.
+des Bereichs. **Zunächst nicht behoben, weil es alle Mappen betrifft —
+inzwischen behoben:** Riss eine Summe ihre Grenze, stand der Satz dazu an
+jedem Eintrag, der mitzählt — im Stand „Alles merken“ an allen sieben, und
+dort mehrere solcher Sätze untereinander. Eine Meldung der Regeln `summe` und
+`anzahl`, die mehr als einen Eintrag betrifft, steht jetzt einmal unter
+der Liste ihres Bereichs und nennt, wen sie betrifft („Betrifft
+Information 2 und 3“, „Betrifft alle 7 Einträge zusammen“); die Einträge
+bleiben markiert. Meldungen zu einem einzelnen Eintrag stehen weiter an
+ihm, und die Prüfung rechts ist unverändert. Das gilt für alle zehn
+Mappen-Lektionen; der Browser-Test prüft es an jedem vorbereiteten Stand.
 
 ### Das Testlabor und die Lektion 12.11
 
@@ -1380,7 +1386,7 @@ da) und ein Testkonto.
 | `npm run test:lernen` | 176 von 176 (167 und, mit SQLite, 9) — neu: Ton und Assets; unbestätigte Ausführung und Dublette; Zeiten und Prozesskarte; KI-Schritt und Abhängigkeiten; Prüfstand; Sprachmodell; Vorlagenkarte; Formelleser und Rechner; Bewertungsmatrix (Punkte, Rangfolge, Probe, Begründung, Export); Arbeitsmappe (Feldarten, Regeln, Zeitplan, Zeitfenster und Frist, Gültigkeit am Stichwert, Farben und Kontrast, Wortsuche, Druckfassung, Belege aus einem anderen Bereich nach Einträgen und Quellen, Größen und Kennzahlen, Dokument, Ablehnen fehlerhafter Vorlagen); Szenario (Weg nachspielen, Ausgänge, Protokoll, Ablehnen fehlerhafter Fälle; für jede Szenario-Lektion: jeder Ausgang erreichbar, jede Zugart und jedes Vermerkfeld kommt vor); Datenlabor (rechnen mit den Spalten, die da sind; Schlüssel und Vorzeichen; was eine Frage braucht; Lage lesen und erkennen; Bericht; Ablehnen fehlerhafter Labore; für jede Labor-Lektion: Anfang nicht sparsam, alle drei Stände vertreten, sparsame Stände rechnen richtig; Vorauswahl: Bedingungen, Quote je Gruppe, zu Unrecht drin und draußen, die vier Stände, Bericht, Ablehnen fehlerhafter Vorauswahlen); für jede Werkbank-Lektion: Start ungelöst, Auflösung trifft; für 01.05, 03.08, 03.10, 02.08, 07.08, 14.01, 14.02 und 14.03: Die Datei trägt, was ihre Auflösungstexte behaupten; für jede Animation: Zeitplan, Lesetempo, Denkpause, Textfassung, Musterlösung wörtlich gesprochen, Aufnahme passt Zeile für Zeile zum Sprechertext; eigene Tests für die Matrix in 07.02, die Zeitachsen in 10.03 und Rechtsstand und Quellen in 13.02; für jede der acht Mappen-Lektionen: Die Szenarien ergeben, was die Auflösungstexte behaupten; für jede Mappen-Lektion: Anfang ist ein Szenario, eines geht auf, eines nicht; Modellvergleich: verdeckte Reihenfolge wechselt über die Fälle, Bilanz, Ausschluss vor jeder Rechnung, Rangfolge, Protokoll — und für 02.09: Die vorbereiteten Stände ergeben, was die Auflösungen behaupten |
 | `npm run test:unit` | 279 von 279 |
 | Typprüfung, Lint der geänderten Dateien, `next build` | ohne Befund |
-| `npm run test:lernen-browser` über alle 55 Lektionen | 847 von 847 |
+| `npm run test:lernen-browser` über alle 55 Lektionen | 850 von 850 |
 | Browser, 03.06 · 10.02 · 10.10 (Desktop, Selbstkontrolle an, Telefonbreite) | 50 von 50 (Stand vor dem Rechner) |
 | Browser, 01.05 · 03.08 · 03.10 (Desktop, Selbstkontrolle an, Telefonbreite) | 41 von 41 (Stand vor dem Rechner) |
 | Browser, die drei Referenzlektionen | 66 von 66 (Stand vor dem Rechner) |
@@ -1400,6 +1406,7 @@ da) und ein Testkonto.
 | Barrierefreiheit (axe), Tastatur samt Fokus nach Anlegen und Entfernen eines Falls und Telefonbreite des Testlabors 12.11, 13 Zustände | ohne Befund (nach der Korrektur der Ergebnistabelle); Bildschirmfotos des Stands „Vorher und nachher“ und der Telefonbreite angesehen |
 | Barrierefreiheit (axe), Tastatur (Änderung per Enter, Abfrage mit Strg + Enter, Schritte per Pfeil) und Telefonbreite des Datenbank-Labors 12.07, 13 Zustände | ohne Befund; Bildschirmfoto des vierten Schritts angesehen |
 | `tests/lernen-datenbank.ts` (Teil von `npm run test:lernen`): Engine und 12.07 mit echtem SQLite | 9 von 9 |
+| Sammelmeldungen der Arbeitsmappe: Browser-Test der zehn Mappen-Lektionen; axe, Tastatur und Telefonbreite für 05.06, 11.05 und 12.05 | 189 von 189; axe ohne Befund; Bildschirmfoto von 11.05 im Stand mit überschrittenem Budget angesehen |
 | Barrierefreiheit (axe), Tastatur (Urteil und Aufdecken per Enter, Gewicht per Pfeiltaste, Schritte per Pfeil) und Telefonbreite des Modellvergleichs 02.09, 11 Zustände | ohne Befund; Bildschirmfotos des verdeckten Anfangs, des Stands „Geprüft, Tempo zählt“ und der Telefonbreite angesehen — danach die Bilanztabelle für schmale Bildschirme verschlankt und erneut geprüft |
 | Die 20 gerenderten Videos: schwarze Schlüsselbilder, Tonspur und Pegel, Untertitel, Vorschaubild | ohne Befund; Einzelbilder aus 03.03 und 13.02 angesehen |
 | Druckfassung von 06.06 im Browser geöffnet und als PDF gedruckt | lädt nichts nach (eine Anfrage: die Datei selbst), drei Seiten A4, in den Farben und Schriften der Marke |

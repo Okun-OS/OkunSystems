@@ -1693,11 +1693,22 @@ async function pruefeMappenlektion(seite: Page, l: Extract<Lektionsinhalt, { tem
   );
 
   // Jedes Szenario laden: Auf der Seite steht, was die Engine für diesen Stand ausrechnet.
+  // Eine Regel über Summe oder Anzahl spricht über mehrere Einträge zugleich: Ihr Satz steht einmal unter der Liste, nicht an jedem Eintrag.
+  const sammelregeln = new Set(regeln.filter((r) => r.art === "summe" || r.art === "anzahl").map((r) => r.id));
+  let zusammenGesehen = 0;
+  let zusammenFalsch: string | null = null;
   for (const sz of c.szenarien) {
     await klicke(seite, new RegExp(`^${escapeRegex(sz.titel)}$`), 'section[aria-label="Ausgangslage"]');
     befund = await zeigt(lage(sz));
     pruefe(`Szenario „${sz.titel}“: Prüfung${c.kennzahlen.length ? ", Kennzahlen" : ""}${c.zeitplan ? ", Zeitplan" : ""}${c.leiste ? ", Leiste" : ""}${c.gueltigkeit ? ", Gültigkeit" : ""}${c.belege ? ", Belege" : ""}${c.tafel ? ", Tafel" : ""}${c.marke ? ", Markenkarte" : ""} wie berechnet`, befund === null, befund ?? "");
+    const gemeinsame = pruefeStand(bereiche, regeln, lage(sz)).filter((b) => sammelregeln.has(b.regel) && b.zeilen.length > 1);
+    const soll = gemeinsame.map((b) => `${b.bereich}:${b.regel}:${b.zeilen.length}`).sort();
+    const da = (await seite.evaluate(() => [...document.querySelectorAll("[data-bereich]")].flatMap((b) => [...b.querySelectorAll("[data-zusammen] li")].map((li) => `${b.getAttribute("data-bereich")}:${li.getAttribute("data-regel")}:${li.getAttribute("data-eintraege")}`)))).sort();
+    const wiederholt = await seite.evaluate((texte) => [...document.querySelectorAll("[data-zeile]")].filter((z) => texte.some((t) => (z as HTMLElement).innerText.includes(t))).length, gemeinsame.map((b) => b.text));
+    zusammenGesehen += soll.length;
+    if (JSON.stringify(da) !== JSON.stringify(soll) || wiederholt > 0) zusammenFalsch ??= `„${sz.titel}“: unter den Listen ${da.join(", ") || "nichts"}, erwartet ${soll.join(", ") || "nichts"}; an ${wiederholt} Einträgen wiederholt`;
   }
+  if (zusammenGesehen > 0) pruefe("eine Meldung über mehrere Einträge steht einmal unter ihrer Liste — nicht an jedem Eintrag", zusammenFalsch === null, zusammenFalsch ?? "");
 
   // Von Hand: vom Anfang aus Feld für Feld zu einem anderen Szenario — die Mappe erkennt es an seinen Werten.
   await klicke(seite, /^Zurücksetzen$/, 'section[aria-label="Ausgangslage"]');

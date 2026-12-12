@@ -473,6 +473,11 @@ einem Text nach den Wörtern einer Liste, die in der Mappe selbst steht.
 | `woerter` | ein Text gegen eine Wortliste aus einem anderen Bereich: `verboten` meldet jedes Wort der Liste, das im Text vorkommt; `verlangt` meldet einen Text, in dem keines vorkommt | `feld`, `modus`, `liste` (`bereich`, `feld`, wahlweise `genau` und `nur`), wahlweise `name`, `wenn` |
 | `gilt` | Einträge, auf die `wenn` zutrifft, gelten am Stichwert: Er liegt zwischen `von` und `bis` des Eintrags; ein leeres Ende ist offen | `von`, `bis`, `stich` (Bereich und Feld), wahlweise `name`, `wenn` |
 
+Wo eine Meldung steht: rechts in der Prüfung jede; am Eintrag die, die ihn
+allein betrifft. Eine Meldung von `anzahl` oder `summe`, die mehrere
+Einträge zugleich betrifft, steht einmal unter der Liste des Bereichs und
+nennt die Einträge; an ihnen selbst bleibt die Markierung.
+
 Eine Bedingung (`wenn`) nennt ein Feld und, was für es gelten soll: `ist`,
 `nicht` oder `gefuellt`; mit `und` kommt eine zweite Bedingung an ein
 weiteres Feld dazu (tiefer geht es nicht). Pflichtfelder sind Regeln, die

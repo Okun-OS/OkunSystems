@@ -210,6 +210,9 @@ const breiteWahl = (f: Feld) => f.art === "wahl" && (f.optionen ?? []).some((o) 
 
 type Plan = NonNullable<MappeInhalt["zeitplan"]>;
 
+/** „1 und 3“, „1, 3 und 5“ — für den Satz, welche Einträge eine gemeinsame Meldung betrifft. */
+const aufgezaehlt = (ns: number[]): string => (ns.length < 2 ? ns.join("") : `${ns.slice(0, -1).join(", ")} und ${ns[ns.length - 1]}`);
+
 /**
  * Der Zeitplan als Bild: die Uhr von oben nach unten, jeder Eintrag mit
  * Beginn und Dauer ein Block. Was sich überschneidet, steht nebeneinander
@@ -721,6 +724,12 @@ export function Arbeitsmappe({ inhalt, gespeichert, onStand, titel }: { inhalt: 
   const jetzt = JSON.stringify(stand.zustand);
   const geladen = inhalt.szenarien.find((sz) => JSON.stringify(leseZustand(bereiche, sz.zustand)) === jetzt)?.id ?? null;
   const zuZeile = (bereich: string, i: number) => befunde.filter((b: Befund) => b.bereich === bereich && b.zeilen.includes(i));
+  /**
+   * Eine Regel über die Summe oder die Anzahl spricht über mehrere Einträge zugleich.
+   * Ihr Satz steht einmal unter der Liste; an den Einträgen selbst bleibt die Markierung.
+   */
+  const sammelregeln = new Set((inhalt.regeln as Regel[]).filter((r) => r.art === "summe" || r.art === "anzahl").map((r) => r.id));
+  const gemeinsam = (b: Befund) => sammelregeln.has(b.regel) && b.zeilen.length > 1;
 
   const setze = (bereich: Bereich, i: number, feld: Feld, wert: Wert) =>
     setStand((s) => ({ ...s, zustand: { ...s.zustand, [bereich.id]: s.zustand[bereich.id].map((z, j) => (j === i ? { ...z, [feld.key]: wert } : z)) } }));
@@ -795,6 +804,7 @@ export function Arbeitsmappe({ inhalt, gespeichert, onStand, titel }: { inhalt: 
             {bereiche.map((b) => {
               const zeilen = stand.zustand[b.id] ?? [];
               const voll = zeilen.length >= obergrenze(b);
+              const zusammen = befunde.filter((x) => x.bereich === b.id && gemeinsam(x));
               return (
                 <section key={b.id} data-bereich={b.id} className={`rounded-xl border bg-[#0c1520] p-5 ${fokus.has(b.id) ? "border-[#00b8ff]/45" : "border-[#1a2840]"}`} aria-label={b.titel}>
                   <div className="mb-1 flex flex-wrap items-center gap-2">
@@ -815,6 +825,7 @@ export function Arbeitsmappe({ inhalt, gespeichert, onStand, titel }: { inhalt: 
                   <ol className="space-y-3">
                     {zeilen.map((z, i) => {
                       const zu = zuZeile(b.id, i);
+                      const eigene = zu.filter((x) => !gemeinsam(x));
                       const rot = zu.some((x) => x.stufe === "fehler");
                       const name = b.art === "liste" ? `${b.eintrag ?? "Eintrag"} ${i + 1}` : b.titel;
                       return (
@@ -840,9 +851,9 @@ export function Arbeitsmappe({ inhalt, gespeichert, onStand, titel }: { inhalt: 
                               </div>
                             ))}
                           </div>
-                          {zu.length > 0 && (
+                          {eigene.length > 0 && (
                             <ul className="mt-2.5 space-y-1">
-                              {zu.map((x, n) => (
+                              {eigene.map((x, n) => (
                                 <li key={n} className={`flex items-start gap-1.5 text-[11.5px] leading-snug ${x.stufe === "fehler" ? "text-[#ff9c9c]" : "text-[#f5c46b]"}`}>
                                   {x.stufe === "fehler" ? <CircleAlert size={12} className="mt-0.5 shrink-0" /> : <TriangleAlert size={12} className="mt-0.5 shrink-0" />}
                                   {x.text}
@@ -854,6 +865,21 @@ export function Arbeitsmappe({ inhalt, gespeichert, onStand, titel }: { inhalt: 
                       );
                     })}
                   </ol>
+                  {zusammen.length > 0 && (
+                    <ul className="mt-3 space-y-1.5" data-zusammen>
+                      {zusammen.map((x, n) => (
+                        <li key={n} data-regel={x.regel} data-eintraege={x.zeilen.length} className={`flex items-start gap-1.5 text-[11.5px] leading-snug ${x.stufe === "fehler" ? "text-[#ff9c9c]" : "text-[#f5c46b]"}`}>
+                          {x.stufe === "fehler" ? <CircleAlert size={12} className="mt-0.5 shrink-0" /> : <TriangleAlert size={12} className="mt-0.5 shrink-0" />}
+                          <span>
+                            {x.text}{" "}
+                            <span className="text-[#8a9bb0]" data-wen>
+                              {x.zeilen.length === zeilen.length ? `Betrifft alle ${zeilen.length} Einträge zusammen.` : `Betrifft ${b.eintrag ?? "Eintrag"} ${aufgezaehlt(x.zeilen.map((i) => i + 1))}.`}
+                            </span>
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </section>
               );
             })}
