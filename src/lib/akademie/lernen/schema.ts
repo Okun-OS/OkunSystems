@@ -13,6 +13,7 @@ import { z } from "zod";
 import { de } from "zod/locales";
 
 import { SCHRIFTEN, pruefeMappe, pruefeTafel, type Bereich as Mappenbereich, type Groesse, type Regel as Mappenregel, type Tafelbild } from "./mappe";
+import { ABFRAGE_MAX, pruefeDatenbank, type Labor as Datenbankbeschreibung } from "./datenbank";
 import { pruefeLabor, type Labor } from "./datenlabor";
 import { EINGABE_MAX, FAELLE_MAX, pruefeTestlabor, type Labor as Testlaborbeschreibung } from "./testlabor";
 import { pruefeSzenario, type Fall } from "./szenario";
@@ -1251,6 +1252,72 @@ const testlabor = z
     });
   });
 
+// ——— Datenbank-Labor ———
+
+const sqlname = z.string().regex(/^[a-z][a-z0-9_]{0,29}$/, "Kleinbuchstaben, Ziffern, Unterstrich");
+const sqltext = z.string().min(8).max(ABFRAGE_MAX);
+const aufgabe = z.object({ frage: text(10, 300), muster: sqltext, reihenfolge: z.boolean().default(false) });
+
+const datenbank = z
+  .object({
+    /** Was dieses Labor nicht ist — steht dauerhaft über der Bühne. */
+    hinweis: text(20, 400),
+    /**
+     * Die Entwürfe: je einer ist eine eigene kleine Datenbank — Tabellen mit Spalten und Zeilen,
+     * vorbereitete Änderungen und vorbereitete Abfragen. Aus den Tabellen entstehen die
+     * CREATE-TABLE-Anweisungen, die auf der Seite stehen und mit denen die Datenbank angelegt wird.
+     */
+    entwuerfe: z
+      .array(
+        z.object({
+          id: kennung,
+          titel: text(2, 40),
+          beschreibung: text(10, 300),
+          tabellen: z
+            .array(
+              z.object({
+                name: sqlname,
+                titel: text(2, 40),
+                beschreibung: text(5, 200).optional(),
+                spalten: z
+                  .array(z.object({ name: sqlname, typ: z.enum(["text", "zahl"]), schluessel: z.boolean().optional(), leer: z.boolean().optional(), verweis: z.object({ tabelle: sqlname, spalte: sqlname }).optional(), erklaerung: text(5, 200).optional() }))
+                  .min(2)
+                  .max(7),
+                zeilen: z.array(z.array(z.union([z.string().max(60), z.number().int(), z.null()]))).max(12),
+              })
+            )
+            .min(1)
+            .max(3),
+          /** Vorbereitete Änderungen: eine bis drei Anweisungen (INSERT, UPDATE, DELETE), die zusammen gelten. `scheitert`: Die Datenbank soll sie ablehnen. */
+          aenderungen: z.array(z.object({ id: kennung, titel: text(2, 60), beschreibung: text(5, 240), sql: z.array(sqltext).min(1).max(3), scheitert: z.boolean().optional() })).max(8).default([]),
+          /** Vorbereitete Abfragen zum Laden ins Feld. */
+          abfragen: z.array(z.object({ id: kennung, titel: text(2, 40), sql: sqltext })).max(6).default([]),
+        })
+      )
+      .min(1)
+      .max(3),
+    /** Vorbereitete Stände: Entwurf, ausgeführte Änderungen, was im Abfragefeld steht und was zuletzt gelaufen ist. Der erste ist der Anfang. */
+    szenarien: z
+      .array(z.object({ id: kennung, titel: text(2, 40), beschreibung: text(5, 300), entwurf: kennung, angewandt: z.array(kennung).max(8).default([]), abfrage: z.string().max(ABFRAGE_MAX), gelaufen: z.string().max(ABFRAGE_MAX).nullable().default(null) }))
+      .min(2)
+      .max(8),
+    /** Was ein solches Labor nicht leisten kann — steht unter der Bühne und im Protokoll. */
+    grenzen: z.array(text(5, 300)).min(1).max(8),
+    export: z.object({ datei: z.string().regex(/^[a-z0-9][a-z0-9-]{1,40}\.md$/), knopf: text(2, 30) }),
+    /** Die Schritte; jeder arbeitet an einem Entwurf und kann eine Aufgabe stellen, deren Lösung am Ergebnis der Musterabfrage gemessen wird. */
+    schritte: z
+      .array(z.object({ id: kennung, titel: text(2, 60), kurz: text(2, 60), entwurf: kennung, aufgabe: aufgabe.optional(), ...schritttexte }))
+      .min(1)
+      .max(4),
+  })
+  .superRefine((m, ctx) => {
+    const aufgaben = m.schritte.flatMap((s) => (s.aufgabe ? [{ entwurf: s.entwurf, aufgabe: s.aufgabe }] : []));
+    for (const f of pruefeDatenbank(m as Datenbankbeschreibung, aufgaben)) ctx.addIssue({ code: "custom", path: ["entwuerfe"], message: f });
+    m.schritte.forEach((s, i) => {
+      if (!m.entwuerfe.some((e) => e.id === s.entwurf)) ctx.addIssue({ code: "custom", path: ["schritte", i, "entwurf"], message: `Den Entwurf „${s.entwurf}“ gibt es nicht.` });
+    });
+  });
+
 // ——— Die Lektion ———
 
 const lektionRoh = z.discriminatedUnion("template", [
@@ -1266,6 +1333,7 @@ const lektionRoh = z.discriminatedUnion("template", [
   z.object({ ...kopf, type: z.literal("interactive"), template: z.literal("szenario"), content: szenario }),
   z.object({ ...kopf, type: z.literal("interactive"), template: z.literal("datenlabor"), content: datenlabor }),
   z.object({ ...kopf, type: z.literal("interactive"), template: z.literal("testlabor"), content: testlabor }),
+  z.object({ ...kopf, type: z.literal("interactive"), template: z.literal("datenbank"), content: datenbank }),
 ]);
 
 export const lektionsinhalt = lektionRoh.superRefine((l, ctx) => {
@@ -1295,10 +1363,11 @@ export type MappeInhalt = z.infer<typeof arbeitsmappe>;
 export type SzenarioInhalt = z.infer<typeof szenario>;
 export type DatenlaborInhalt = z.infer<typeof datenlabor>;
 export type TestlaborInhalt = z.infer<typeof testlabor>;
+export type DatenbankInhalt = z.infer<typeof datenbank>;
 export type Vorlagenkarte = z.infer<typeof vorlagenkarte>;
 export type Herkunft = z.infer<typeof herkunft>;
 
-export const VORLAGEN = ["motion", "prompt-studio", "workflow-lab", "prompt-test", "llm-explorer", "vorlagen", "rechner", "matrix", "workspace", "szenario", "datenlabor", "testlabor"] as const;
+export const VORLAGEN = ["motion", "prompt-studio", "workflow-lab", "prompt-test", "llm-explorer", "vorlagen", "rechner", "matrix", "workspace", "szenario", "datenlabor", "testlabor", "datenbank"] as const;
 export type Vorlage = (typeof VORLAGEN)[number];
 
 export const VORLAGENNAME: Record<Vorlage, string> = {
@@ -1314,6 +1383,7 @@ export const VORLAGENNAME: Record<Vorlage, string> = {
   szenario: "Interaktive Lernumgebung · Szenario",
   datenlabor: "Interaktive Lernumgebung · Datenlabor",
   testlabor: "Interaktive Lernumgebung · Testlabor",
+  datenbank: "Interaktive Lernumgebung · Datenbank-Labor",
 };
 
 export type Schemafehler = { pfad: string; text: string };

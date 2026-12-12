@@ -224,10 +224,10 @@ Aufrufs.
 
 ## Was Code braucht
 
-- eine neue Vorlage (zum Beispiel Vergleich oder Datenbank) — es
-  gibt zwölf: Animation, Prompt Studio, Werkbank, Prüfstand, LLM Explorer,
+- eine neue Vorlage (zum Beispiel Vergleich) — es gibt dreizehn:
+  Animation, Prompt Studio, Werkbank, Prüfstand, LLM Explorer,
   Vorlagenbibliothek, Rechner, Bewertungsmatrix, Arbeitsmappe, Szenario,
-  Datenlabor, Testlabor,
+  Datenlabor, Testlabor, Datenbank-Labor,
 - eine neue Szenenart in Animationen,
 - eine neue Schrittart oder Regelart.
 

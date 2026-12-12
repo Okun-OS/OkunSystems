@@ -1,3 +1,4 @@
+import { DATENBANK_ENGINE } from "./datenbank";
 import { DATENLABOR_ENGINE } from "./datenlabor";
 import { MAPPE_ENGINE } from "./mappe";
 import { MATRIX_ENGINE } from "./matrix";
@@ -25,4 +26,5 @@ export const ENGINEVERSION = {
   szenario: SZENARIO_ENGINE,
   datenlabor: DATENLABOR_ENGINE,
   testlabor: TESTLABOR_ENGINE,
+  datenbank: DATENBANK_ENGINE,
 } as const;

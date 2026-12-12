@@ -452,7 +452,7 @@
       "kernkonzept": "Lokale SQLite-WASM-Datenbank mit synthetischen Tabellen, Beziehungen und SELECT-Abfragen; kontrollierte Änderungen.",
       "abnahme": "Abfragen und Beziehungen verstehen; keine Produktionsdatenbank berühren.",
       "vorlage": "datenbank",
-      "vorlageGebaut": false
+      "vorlageGebaut": true
     },
     {
       "id": "12.08",

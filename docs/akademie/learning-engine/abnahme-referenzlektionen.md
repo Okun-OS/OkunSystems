@@ -154,7 +154,7 @@ der Lektionen darf nur laden, was auf einer Liste steht (Test „Null KI im
 Betrieb“); und der Testserver lief ohne `ANTHROPIC_API_KEY` — die einzige
 Variable, aus der die Anwendung einen KI-Schlüssel liest.
 
-Das Protokoll des jüngsten Laufs — inzwischen über alle 53 Lektionen, ohne
+Das Protokoll des jüngsten Laufs — inzwischen über alle 54 Lektionen, ohne
 Verstoß: [laufzeitkosten-2026-12-12.md](laufzeitkosten-2026-12-12.md). Die
 Tabelle oben zeigt den Lauf der ersten Lieferung.
 
@@ -279,12 +279,15 @@ gemessen.
 | `szenario` | 08.04, 11.09, 13.03, 13.05, 15.03 | nur eine Lektionsdatei |
 | `datenlabor` | 09.06, 13.01 | nur eine Lektionsdatei |
 | `testlabor` | 12.11 | nur eine Lektionsdatei; eine neue Operation des Prüflings braucht Code |
-| weitere Vorlagen | — | je Vorlage Engine, Oberfläche, Schema: Vergleich (02.09), Datenbank (12.07) — zusammen 2 Kennungen |
+| `datenbank` | 12.07 | eine Lektionsdatei — und der Test mit SQLite, der ihre Abfragen ausführt |
+| weitere Vorlagen | — | Engine, Oberfläche, Schema: Vergleich (02.09) — 1 Kennung |
 
 Die Zuordnung je Kennung und der Stand stehen im Katalog
 (`content/akademie/katalog.json`) und in der Verwaltung. Von 55 Kennungen
-liegen 53 als Datei vor — alle 20 Animationen und 33 der 35 interaktiven
-Lektionen. Für die übrigen 2 fehlt die Vorlage. 08.07 (im Katalog
+liegen 54 als Datei vor — alle 20 Animationen und 34 der 35 interaktiven
+Lektionen. Offen ist 02.09: Sie braucht echte, vorab erhobene Ausgaben
+mehrerer Modelle mit Modellversion und Datum; die lassen sich nicht
+erfinden. 08.07 (im Katalog
 „Datenlabor“) und 11.08 (im Katalog „Agent“) sind auf der Werkbank gebaut:
 Beide handeln von Abläufen — Ereignisse und ihr Schlüssel, Rollen und ihre
 Übergabe —, und die Werkbank konnte beides schon. 11.09 (im Katalog
@@ -1198,6 +1201,63 @@ zunächst alle Leerzeichen einer Codezeile als ␣ gezeigt, auch die zwischen
 den Wörtern des Codes; jetzt steht der Code, wie er ist, und der sichtbare
 Leerraum nur im Satz daneben.
 
+### Das Datenbank-Labor und die Lektion 12.07
+
+Die dreizehnte Vorlage (`datenbank`) folgt der Spezifikation wörtlich:
+„Lokale SQLite-WASM-Datenbank mit synthetischen Tabellen, Beziehungen und
+SELECT-Abfragen; kontrollierte Änderungen.“ Links das Schema — jede Tabelle
+mit ihren Spalten, dem Schlüssel, dem Verweis und der Anweisung, mit der
+sie angelegt ist —, ihr Inhalt und die vorbereiteten Änderungen. Rechts ein
+Feld für eigene Abfragen, das Ergebnis und die Aufgabe des Schritts.
+
+**Eine neue Abhängigkeit, kein neuer Dienst.** SQLite kommt aus dem Paket
+sql.js (Version 1.17.0, MIT-Lizenz; SQLite selbst ist gemeinfrei). Zwei
+Dateien daraus liegen unter `public/akademie/sqlite` — zusammen rund
+750 Kilobyte, geladen erst, wenn die Bühne einer Datenbank-Lektion
+aufgeht, vom eigenen Server. Im Paket `package.json` steht sql.js unter den
+Entwicklungsabhängigkeiten: Die Anwendung bündelt es nicht, sie liefert die
+beiden Dateien aus; das Paket selbst brauchen nur die Tests. Es entstehen
+keine laufenden Kosten, es gibt keinen Aufruf nach außen, und nach dem
+Laden läuft das Labor ohne Netz — das prüft der Laufzeitkosten-Test.
+
+**Was „kontrollierte Änderungen“ hier heißt.** Im Abfragefeld wird nur
+gelesen: Schreibende Anweisungen werden vor SQLite abgewiesen, und die
+Verbindung steht während jeder Abfrage zusätzlich auf „nur lesen“.
+Geschrieben wird mit vorbereiteten Anweisungen, die auf der Seite im
+Wortlaut stehen; ihre Reihenfolge ist der gespeicherte Stand. Eine davon
+ist dazu da, zu scheitern (ein Ereignis für eine Anfrage, die es nicht
+gibt) — sie zeigt, was der Verweis verhindert.
+
+| Lektion | Praxisfall | Was die Schritte zeigen |
+|---|---|---|
+| **12.07** Datenbanken, Backend und Schnittstellen | „Zwei Tabellen für den Verlauf“ | Zwei Entwürfe. *Eine Tabelle:* der Status als Spalte; nach zwei Bearbeitungen von A17 steht „prüfbereit“ da, und „Ort fehlt“ kommt in der Datenbank nicht mehr vor. *Zwei Tabellen:* Anfragen ohne Status, daneben Ereignisse mit Verweis auf die Anfrage; die beiden Bearbeitungen sind zwei eingefügte Zeilen; Aufgabe: beide Tabellen über die ID verbinden (JOIN). *Der Verlauf:* Zeitpunkt und Status von A17, das älteste zuerst — zwei Zeilen. *Der aktuelle Stand:* je Anfrage das jüngste gültige Ereignis; eine irrtümliche Ablehnung von A18 wird für ungültig erklärt, bleibt stehen und zählt nicht. Wer „gültig“ in der Abfrage weglässt, bekommt in diesem Stand das falsche Ergebnis, und die Aufgabe meldet es. |
+
+**Was die Lektion hinzufügt, das die Mappe nicht vorgibt:** den ersten
+Entwurf als Gegenprobe, die Spalten `gaeste` und `gueltig`, die Zeitpunkte,
+das eine Ereignis von A18 am Anfang, den Irrtum und seine
+Ungültigkeitserklärung, das abgelehnte Ereignis für A99 und alle
+Abfragen. Die Mappe gibt den Satz der Fallkarte, den Auftrag und die drei
+Sätze der Lösung; sie stehen wörtlich in den Auflösungen, der Auftrag
+beginnt den zweiten Schritt. Aus der Praxisergänzung (R05) stammen die
+Spalten `id`, `team_id` und `ort`, A17 mit zwölf Gästen ohne Ort, A18 mit
+acht Gästen in Berlin und die zwei Teams.
+
+**Wo die Lektion vom Auftrag der Mappe abweicht.** Der Auftrag heißt „Lege
+Anfragen und Ereignisse als getrennte Beispieltabelle an“. Angelegt werden
+die Tabellen hier vom Labor — aus Anweisungen, die auf der Seite stehen;
+Lernende schreiben kein `CREATE TABLE`. Was sie selbst tun: die Änderungen
+ausführen und die Tabellen in einer Abfrage verbinden. Das steht in den
+Grenzen der Lektion.
+
+**SQLite ist nicht die Datenbank des Praxisfalls.** Dort ist es Postgres
+(über Supabase). Die Lektion sagt das und behauptet nur, dass SELECT,
+WHERE, ORDER BY und JOIN dort im Kern genauso geschrieben werden;
+Zugriffsregeln, um die es im Praxisfall auch geht, kommen nicht vor — sie
+sind Thema von 12.08. Fachlich zu prüfen bleibt, ob die Abfrage zum
+„jüngsten gültigen Ereignis“ für die Zielgruppe zu schwer ist; sie ist die
+einzige mit einer Unterabfrage und steht mit Erklärung in Tipp und
+Auflösung.
+
 ### Nichts geht beim Verlassen verloren
 
 Beim Bau des Browser-Tests fiel auf: Wer innerhalb von gut einer Sekunde
@@ -1233,10 +1293,10 @@ da) und ein Testkonto.
 
 | Prüfung | Ergebnis |
 |---|---|
-| `npm run test:lernen` | 164 von 164 — neu: Ton und Assets; unbestätigte Ausführung und Dublette; Zeiten und Prozesskarte; KI-Schritt und Abhängigkeiten; Prüfstand; Sprachmodell; Vorlagenkarte; Formelleser und Rechner; Bewertungsmatrix (Punkte, Rangfolge, Probe, Begründung, Export); Arbeitsmappe (Feldarten, Regeln, Zeitplan, Zeitfenster und Frist, Gültigkeit am Stichwert, Farben und Kontrast, Wortsuche, Druckfassung, Belege aus einem anderen Bereich nach Einträgen und Quellen, Größen und Kennzahlen, Dokument, Ablehnen fehlerhafter Vorlagen); Szenario (Weg nachspielen, Ausgänge, Protokoll, Ablehnen fehlerhafter Fälle; für jede Szenario-Lektion: jeder Ausgang erreichbar, jede Zugart und jedes Vermerkfeld kommt vor); Datenlabor (rechnen mit den Spalten, die da sind; Schlüssel und Vorzeichen; was eine Frage braucht; Lage lesen und erkennen; Bericht; Ablehnen fehlerhafter Labore; für jede Labor-Lektion: Anfang nicht sparsam, alle drei Stände vertreten, sparsame Stände rechnen richtig; Vorauswahl: Bedingungen, Quote je Gruppe, zu Unrecht drin und draußen, die vier Stände, Bericht, Ablehnen fehlerhafter Vorauswahlen); für jede Werkbank-Lektion: Start ungelöst, Auflösung trifft; für 01.05, 03.08, 03.10, 02.08, 07.08, 14.01, 14.02 und 14.03: Die Datei trägt, was ihre Auflösungstexte behaupten; für jede Animation: Zeitplan, Lesetempo, Denkpause, Textfassung, Musterlösung wörtlich gesprochen, Aufnahme passt Zeile für Zeile zum Sprechertext; eigene Tests für die Matrix in 07.02, die Zeitachsen in 10.03 und Rechtsstand und Quellen in 13.02; für jede der acht Mappen-Lektionen: Die Szenarien ergeben, was die Auflösungstexte behaupten; für jede Mappen-Lektion: Anfang ist ein Szenario, eines geht auf, eines nicht |
+| `npm run test:lernen` | 173 von 173 (164 und, mit SQLite, 9) — neu: Ton und Assets; unbestätigte Ausführung und Dublette; Zeiten und Prozesskarte; KI-Schritt und Abhängigkeiten; Prüfstand; Sprachmodell; Vorlagenkarte; Formelleser und Rechner; Bewertungsmatrix (Punkte, Rangfolge, Probe, Begründung, Export); Arbeitsmappe (Feldarten, Regeln, Zeitplan, Zeitfenster und Frist, Gültigkeit am Stichwert, Farben und Kontrast, Wortsuche, Druckfassung, Belege aus einem anderen Bereich nach Einträgen und Quellen, Größen und Kennzahlen, Dokument, Ablehnen fehlerhafter Vorlagen); Szenario (Weg nachspielen, Ausgänge, Protokoll, Ablehnen fehlerhafter Fälle; für jede Szenario-Lektion: jeder Ausgang erreichbar, jede Zugart und jedes Vermerkfeld kommt vor); Datenlabor (rechnen mit den Spalten, die da sind; Schlüssel und Vorzeichen; was eine Frage braucht; Lage lesen und erkennen; Bericht; Ablehnen fehlerhafter Labore; für jede Labor-Lektion: Anfang nicht sparsam, alle drei Stände vertreten, sparsame Stände rechnen richtig; Vorauswahl: Bedingungen, Quote je Gruppe, zu Unrecht drin und draußen, die vier Stände, Bericht, Ablehnen fehlerhafter Vorauswahlen); für jede Werkbank-Lektion: Start ungelöst, Auflösung trifft; für 01.05, 03.08, 03.10, 02.08, 07.08, 14.01, 14.02 und 14.03: Die Datei trägt, was ihre Auflösungstexte behaupten; für jede Animation: Zeitplan, Lesetempo, Denkpause, Textfassung, Musterlösung wörtlich gesprochen, Aufnahme passt Zeile für Zeile zum Sprechertext; eigene Tests für die Matrix in 07.02, die Zeitachsen in 10.03 und Rechtsstand und Quellen in 13.02; für jede der acht Mappen-Lektionen: Die Szenarien ergeben, was die Auflösungstexte behaupten; für jede Mappen-Lektion: Anfang ist ein Szenario, eines geht auf, eines nicht |
 | `npm run test:unit` | 279 von 279 |
 | Typprüfung, Lint der geänderten Dateien, `next build` | ohne Befund |
-| `npm run test:lernen-browser` über alle 53 Lektionen | 797 von 797 |
+| `npm run test:lernen-browser` über alle 54 Lektionen | 824 von 824 |
 | Browser, 03.06 · 10.02 · 10.10 (Desktop, Selbstkontrolle an, Telefonbreite) | 50 von 50 (Stand vor dem Rechner) |
 | Browser, 01.05 · 03.08 · 03.10 (Desktop, Selbstkontrolle an, Telefonbreite) | 41 von 41 (Stand vor dem Rechner) |
 | Browser, die drei Referenzlektionen | 66 von 66 (Stand vor dem Rechner) |
@@ -1254,20 +1314,25 @@ da) und ein Testkonto.
 | Barrierefreiheit (axe), Tastatur samt Fokus nach jeder Entscheidung und Telefonbreite der Szenario-Lektion 11.09, acht Zustände | ohne Befund; Bildschirmfoto des ersten Verlaufs am Ende angesehen |
 | Barrierefreiheit (axe), Tastatur und Telefonbreite der Mappe 11.05 mit Tafel, neun Zustände | ohne Befund; Bildschirmfotos der Stände „Aufgeräumt“ und „Alles merken“ angesehen |
 | Barrierefreiheit (axe), Tastatur samt Fokus nach Anlegen und Entfernen eines Falls und Telefonbreite des Testlabors 12.11, 13 Zustände | ohne Befund (nach der Korrektur der Ergebnistabelle); Bildschirmfotos des Stands „Vorher und nachher“ und der Telefonbreite angesehen |
+| Barrierefreiheit (axe), Tastatur (Änderung per Enter, Abfrage mit Strg + Enter, Schritte per Pfeil) und Telefonbreite des Datenbank-Labors 12.07, 13 Zustände | ohne Befund; Bildschirmfoto des vierten Schritts angesehen |
+| `tests/lernen-datenbank.ts` (Teil von `npm run test:lernen`): Engine und 12.07 mit echtem SQLite | 9 von 9 |
 | Die 20 gerenderten Videos: schwarze Schlüsselbilder, Tonspur und Pegel, Untertitel, Vorschaubild | ohne Befund; Einzelbilder aus 03.03 und 13.02 angesehen |
 | Druckfassung von 06.06 im Browser geöffnet und als PDF gedruckt | lädt nichts nach (eine Anfrage: die Datei selbst), drei Seiten A4, in den Farben und Schriften der Marke |
 | Bilder aller 20 Animationen, je Szene eines: Text im Bild, nichts breiter als sein Kasten, kein Kasten am Untertitel, keine Kästen ineinander | ohne Befund bis auf eine gewollte Stelle (01.04: die Jahreszahlen 2017 und 2018 stehen versetzt übereinander); die Bögen der zwölf neuen Animationen sind angesehen |
-| Laufzeitkosten über alle 53 Lektionen | kein Verstoß: kein fremder Host, kein KI-Dienst, kein Schlüssel, alle Bühnen ohne Netz bedienbar |
+| Laufzeitkosten über alle 54 Lektionen | kein Verstoß: kein fremder Host, kein KI-Dienst, kein Schlüssel, alle Bühnen ohne Netz bedienbar — auch das Datenbank-Labor, nachdem SQLite einmal geladen ist |
 
 Zwei Adressen sind dazugekommen, beide auf dem eigenen Server: die
 Auslieferung der Sprecheraufnahme (`/api/akademie/lektionsasset`) und das
-Sichern beim Verlassen (`/api/akademie/lektionsstand`).
+Sichern beim Verlassen (`/api/akademie/lektionsstand`). Mit dem
+Datenbank-Labor kommen zwei feste Dateien dazu, ebenfalls vom eigenen
+Server und ohne Anmeldung abrufbar (`/akademie/sqlite/sql-wasm.js` und
+`/akademie/sqlite/sql-wasm.wasm`): SQLite selbst, ohne jeden Lektionsinhalt.
 
 Die Zeilen eins bis vier und die letzten drei stammen aus dem Durchlauf
 auf dem Stand, der übergeben wird (12. Dezember 2026). Die Zeilen mit dem
 Vermerk „Stand vor dem Rechner“ liefen zuletzt vor dem Einbau der
 Rechner-Vorlage und sind seither nicht wiederholt; was sie prüfen, deckt
-der Test im Repository (Zeile vier) für alle 53 Lektionen großenteils ab.
+der Test im Repository (Zeile vier) für alle 54 Lektionen großenteils ab.
 Die Prüfung der vier Rechner-Lektionen stammt vom Stand vor der Matrix.
 Alle Abnahmen außer Zeile eins bis vier und dem Laufzeitkosten-Test liefen
 mit dem Testwerkzeug der Entwicklungsumgebung und liegen nicht im

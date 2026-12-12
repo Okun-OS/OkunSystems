@@ -382,6 +382,14 @@ async function bediene(seite) {
     await klicke("Tests ausführen", /^Tests ausführen/, 300, '[aria-label^="Testlabor"] section[aria-label="Testfälle"]');
     await klicke("Protokoll erzeugen", /\S/, 300, '[aria-label^="Testlabor"] section[aria-label="Prüfung"]');
   }
+  // Datenbank-Labor: warten, bis SQLite vom eigenen Server geladen ist; eine vorbereitete Änderung ausführen, eine Abfrage stellen, das Protokoll erzeugen.
+  if (await seite.evaluate(() => Boolean(document.querySelector('[aria-label^="Datenbank-Labor"]'))).catch(() => false)) {
+    await seite.waitForSelector('[aria-label^="Datenbank-Labor"][data-sqlite="da"]', { timeout: 15000 }).catch(() => null);
+    await klicke("Im Datenbank-Labor eine vorbereitete Änderung ausführen", / ausführen$/, 400, '[aria-label^="Datenbank-Labor"] section[aria-label="Änderungen"]');
+    await klicke("Im Datenbank-Labor eine vorbereitete Abfrage ins Feld laden", /\S/, 200, '[aria-label^="Datenbank-Labor"] [role="group"][aria-label="Vorbereitete Abfrage ins Feld laden"]');
+    await klicke("Im Datenbank-Labor die Abfrage ausführen", /^Abfrage ausführen$/, 400, '[aria-label^="Datenbank-Labor"] section[aria-label="Abfrage"]');
+    await klicke("Protokoll erzeugen", /\S/, 300, '[aria-label^="Datenbank-Labor"] section[aria-label="Prüfung"]');
+  }
   // Bühne
   if (await klicke("Animation abspielen", /^(Animation abspielen|Abspielen|Von vorn)$/, 2500)) {
     await klicke("Anhalten", /^Anhalten$/, 200);

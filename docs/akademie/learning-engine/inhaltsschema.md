@@ -801,6 +801,70 @@ Operationen oben; Leerzeichen werden als ␣ sichtbar gemacht, damit man
 sieht, was ankommt. Das gehört in die `grenzen`: kein eigener Code, vier
 vorbereitete Fassungen, Testfälle bleiben Stichproben.
 
+### 3.13 `datenbank` — das Datenbank-Labor
+
+Für Lektionen, in denen Tabellen, eine Beziehung und Abfragen an einer
+echten, aber winzigen Datenbank geübt werden. Für 12.07.
+
+| Feld | Inhalt |
+|---|---|
+| `hinweis` | was das Labor nicht ist — steht dauerhaft über der Bühne |
+| `entwuerfe` | 1–3 Entwürfe; jeder ist eine eigene kleine Datenbank: `id`, `titel`, `beschreibung`, `tabellen`, `aenderungen`, `abfragen` |
+| `entwuerfe[].tabellen` | 1–3 Tabellen: `name`, `titel`, wahlweise `beschreibung`, 2–7 `spalten` (`name`, `typ`: `text` oder `zahl`, wahlweise `schluessel`, `leer`, `verweis` auf Tabelle und Spalte, `erklaerung`) und bis zu zwölf `zeilen` |
+| `entwuerfe[].aenderungen` | bis zu acht vorbereitete Änderungen: `id`, `titel`, `beschreibung`, `sql` (eine bis drei Anweisungen: INSERT, UPDATE oder DELETE; sie gelten zusammen oder gar nicht) und wahlweise `scheitert` (die Datenbank soll sie ablehnen) |
+| `entwuerfe[].abfragen` | bis zu sechs vorbereitete Abfragen zum Laden ins Feld: `id`, `titel`, `sql` |
+| `szenarien` | 2–8 vorbereitete Stände: `entwurf`, `angewandt` (die ausgeführten Änderungen in ihrer Reihenfolge), `abfrage` (was im Feld steht), `gelaufen` (die zuletzt ausgeführte Abfrage oder nichts). Der erste ist der Anfang |
+| `grenzen` | 1–8 Sätze: was ein solches Labor nicht leisten kann |
+| `export` | `datei` und `knopf` für das Protokoll |
+| `schritte` | 1–4 Schritte mit Einführung, Auftrag, Auflösung; jeder nennt seinen `entwurf` und wahlweise eine `aufgabe` (`frage`, `muster` — die Musterabfrage —, `reihenfolge`) |
+
+**Die Datenbank ist SQLite, im Browser.** Sie wird als WebAssembly geladen
+— zwei Dateien des Pakets sql.js, die unter `public/akademie/sqlite` liegen
+und vom eigenen Server kommen; daneben die Lizenz und eine Datei
+`herkunft.json` mit Paket und Version. Ein Test vergleicht die Dateien Byte
+für Byte mit dem installierten Paket. Die Datenbank lebt nur im
+Arbeitsspeicher; gespeichert wird die *Lage* (Entwurf, ausgeführte
+Änderungen, Abfrage), und aus ihr wird die Datenbank bei jedem Rechnen neu
+aufgebaut und wieder geschlossen.
+
+**Das Schema entsteht aus der Lektionsdatei.** Aus jeder Tabelle wird eine
+`CREATE TABLE`-Anweisung erzeugt: `text` wird `TEXT`, `zahl` wird `INTEGER`;
+die Schlüsselspalte bekommt `PRIMARY KEY`, jede andere `NOT NULL`, wenn sie
+nicht `leer` sein darf; ein `verweis` wird `REFERENCES tabelle(spalte)`.
+Diese Anweisung steht auf der Seite und legt die Tabelle an. Verweise prüft
+die Datenbank selbst (`PRAGMA foreign_keys = ON`). Eine Tabelle, auf die
+verwiesen wird, steht in der Datei vor der, die verweist.
+
+**Freie Eingaben sind Abfragen in SQL.** Sie werden von SQLite ausgewertet,
+unter vier Regeln, die geprüft werden, bevor die Abfrage SQLite erreicht:
+eine einzige Anweisung; sie beginnt mit `SELECT` (oder `WITH`); keine
+schreibenden oder verwaltenden Wörter (`INSERT`, `UPDATE`, `DELETE`, `DROP`,
+`CREATE`, `ALTER`, `PRAGMA`, `ATTACH` …) und nichts Rekursives; höchstens
+sechs Tabellennennungen und 800 Zeichen. Zusätzlich steht die Verbindung
+während jeder Abfrage auf „nur lesen“ (`PRAGMA query_only`) — eine
+Anweisung, die an der Wortprüfung vorbeikäme, änderte trotzdem nichts.
+Gelesen werden höchstens 50 Zeilen. Fehlermeldungen von SQLite stehen als
+deutscher Satz da, mit der Meldung im Wortlaut dahinter.
+
+**Aufgaben messen am Ergebnis.** Hat ein Schritt eine `aufgabe`, läuft ihre
+Musterabfrage auf derselben Datenbank; verglichen wird das Ergebnis der
+eigenen Abfrage mit dem der Musterabfrage — gleich viele Spalten, dieselben
+Zeilen, mit `reihenfolge` auch in derselben Folge. Spaltennamen und der
+Wortlaut der Abfrage zählen nicht. Das Urteil ist „richtig“, „anders“ (mit
+dem Grund: Zahl der Spalten, Zahl der Zeilen, Reihenfolge, Inhalt) oder
+„offen“. Es gibt keinen Punktestand. Eine Abfrage kann in einem Stand
+zufällig dasselbe liefern und trotzdem etwas anderes fragen — das gehört in
+die `grenzen`.
+
+**Was das Schema der Lektionsdatei nicht prüfen kann.** Die Prüfung beim
+Einlesen sieht Namen, Schlüssel, Verweise, Zeilen und die Form der
+Anweisungen — sie startet keine Datenbank. Ob jede vorbereitete Abfrage und
+jede Musterabfrage wirklich läuft und jede Änderung tut, was sie ankündigt,
+prüft erst `tests/lernen-datenbank.ts` (Teil von `npm run test:lernen`), das
+für jede Datenbank-Lektion jeden vorbereiteten Stand mit SQLite aufbaut.
+Eine neue Lektion dieser Vorlage ist deshalb erst geprüft, wenn dieser Test
+gelaufen ist.
+
 ## 4. Was eine Lektionsdatei nicht kann
 
 - Kein Code, kein HTML, keine Skripte. Texte werden als Text gezeigt.

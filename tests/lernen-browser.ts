@@ -28,6 +28,7 @@ import puppeteer, { type Page } from "puppeteer";
 import { kapitelliste, untertitel } from "../src/lib/akademie/lernen/motion";
 import { bilanz, redaktionsurteile, regressionen } from "../src/lib/akademie/lernen/prompttest";
 import { alsDokument, alsDruckseite, alsKontrast, belegbild, bloecke, fundstellen, kennzahlenVon, kontrast, leseZustand, pruefe as pruefeStand, spannen, stelle, tafelbild, wortliste, type Bereich as Mappenbereich, type Groesse, type Regel as Mappenregel, type Wert as Mappenwert, type Zustand as Mappenzustand } from "../src/lib/akademie/lernen/mappe";
+import { alsProtokoll as alsDatenbankprotokoll, alsSchema, alsZelle as alsDatenbankzelle, berechne as berechneDatenbank, entwurfVon, lageVon as lageVonDatenbank, type Aufgabe as Datenbankaufgabe, type Db, type Labor as Datenbanklabor, type Lage as Datenbanklage } from "../src/lib/akademie/lernen/datenbank";
 import { AUSWAHLSTAND as LABORWAHLSTAND, STANDTEXT as LABORSTAND, alsAuswahlbericht as alsLaborwahlbericht, waehle as waehleLabor, alsBericht as alsLaborbericht, alsErgebnis as alsLaborergebnis, alsZahl as alsLaborzahl, alsZelle as alsLaborzelle, erkenne as erkenneLabor, lageVon as lageVonLabor, rechne as rechneLabor, reihe as reiheLabor, type Labor, type Lage } from "../src/lib/akademie/lernen/datenlabor";
 import { alleWege, alsProtokoll, spiele, type Fall } from "../src/lib/akademie/lernen/szenario";
 import { STANDTEXT as TESTSTAND, alsCode as alsTestcode, alsEingabe as alsTesteingabe, alsErgebnis as alsTestergebnis, alsProtokoll as alsTestprotokoll, bewerte as bewerteTestfaelle, lageVon as lageVonTest, laufe as laufeTest, matrix as testmatrix, type Labor as Testlaborbeschreibung, type Lage as Testlage } from "../src/lib/akademie/lernen/testlabor";
@@ -853,6 +854,210 @@ async function pruefeDatenlaborlektion(seite: Page, l: Extract<Lektionsinhalt, {
 }
 
 /**
+ * Datenbank-Labor: Der Test baut dieselbe Datenbank mit demselben SQLite in Node
+ * auf und vergleicht — Schema, Inhalt der Tabellen, Ausgang der Änderungen,
+ * Ergebnis der Abfrage und das Urteil zur Aufgabe. Von Hand ausgeführt ergibt sich
+ * dasselbe; schreibende Anweisungen im Abfragefeld ändern nichts; das Protokoll ist
+ * das der Engine, und nach dem Neuladen steht alles wieder da.
+ */
+async function pruefeDatenbanklektion(seite: Page, l: Extract<Lektionsinhalt, { template: "datenbank" }>) {
+  const c = l.content;
+  const labor = c as Datenbanklabor;
+  // sql.js bringt keine Typen mit; gebraucht wird nur der Start und die Klasse der Datenbank.
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const sqlite = await (require("sql.js") as () => Promise<{ Database: new () => Db }>)();
+  const neu = () => new sqlite.Database();
+  const band = '[role="tablist"][aria-label="Schritte im Datenbank-Labor"]';
+  const wurzel = '[aria-label^="Datenbank-Labor"]';
+  const geladen = () => seite.evaluate(() => document.querySelector("[data-geladen]")?.getAttribute("data-geladen") ?? "");
+  const bereit = await seite.waitForSelector(`${wurzel}[data-sqlite="da"]`, { timeout: 20000 }).then(() => true, () => false);
+  pruefe("SQLite ist geladen — vom eigenen Server", bereit);
+  /** Steht auf der Seite, was dasselbe SQLite im Test für diese Lage liefert? */
+  const zeigt = async (lage: Datenbanklage, aufgabe: Datenbankaufgabe | null): Promise<string | null> => {
+    const soll = berechneDatenbank(neu, labor, lage, aufgabe);
+    const e = soll.entwurf;
+    const ist = await seite.evaluate(() => {
+      return {
+        entwurf: document.querySelector('[aria-label="Entwurf wählen"] [aria-pressed="true"]')?.textContent?.trim() ?? null,
+        schema: [...document.querySelectorAll("pre[data-schema]")].map((x) => `${x.getAttribute("data-schema")}|${x.textContent}`),
+        inhalt: [...document.querySelectorAll("table[data-inhalt]")].map((t) => ({ name: t.getAttribute("data-inhalt"), zeilen: [...t.querySelectorAll("tbody tr")].map((r) => [...r.querySelectorAll("td")].map((z) => (z as HTMLElement).innerText.trim())) })),
+        aenderungen: [...document.querySelectorAll('section[aria-label="Änderungen"] [data-aenderung]')].map((x) => `${x.getAttribute("data-aenderung")}:${x.getAttribute("data-angewandt")}:${x.getAttribute("data-ok")}`),
+        aenderungstext: (document.querySelector('section[aria-label="Änderungen"]') as HTMLElement | null)?.innerText.replace(/\s+/g, " ") ?? "",
+        feld: (document.getElementById("db-abfrage") as HTMLTextAreaElement | null)?.value ?? null,
+        gelaufen: document.querySelector("pre[data-gelaufen]")?.textContent ?? null,
+        leer: Boolean(document.querySelector("[data-ergebnis-leer]")),
+        kopf: [...document.querySelectorAll("table[data-ergebnis] thead th")].map((x) => (x as HTMLElement).innerText.trim()),
+        zeilen: [...document.querySelectorAll("table[data-ergebnis] tbody tr")].map((r) => [...r.querySelectorAll("td")].map((z) => (z as HTMLElement).innerText.trim())),
+        fehler: (document.querySelector('section[aria-label="Ergebnis"] [data-fehler]') as HTMLElement | null)?.innerText.replace(/\s+/g, " ").trim() ?? null,
+        urteil: document.querySelector('section[aria-label="Prüfung"] [data-urteil]')?.getAttribute("data-urteil") ?? null,
+        pruefung: (document.querySelector('section[aria-label="Prüfung"]') as HTMLElement | null)?.innerText.replace(/\s+/g, " ") ?? "",
+      };
+    });
+    const zelle = (w: Parameters<typeof alsDatenbankzelle>[0]) => (w === null ? "∅" : alsDatenbankzelle(w));
+    if (labor.entwuerfe.length > 1 && ist.entwurf !== e.titel) return `gewählt ist der Entwurf „${ist.entwurf}“ statt „${e.titel}“`;
+    // Das Schema ist die Anweisung, mit der die Engine die Tabelle anlegt; der Inhalt ist der, den SQLite liefert.
+    const schema = e.tabellen.map((t) => `${t.name}|${alsSchema(t)}`);
+    if (JSON.stringify(ist.schema) !== JSON.stringify(schema)) return `Schema ${kurz(JSON.stringify(ist.schema), 140)}`;
+    const inhalt = soll.tabellen.map((t) => ({ name: t.tabelle.name, zeilen: t.zeilen.map((z) => z.map(zelle)) }));
+    if (JSON.stringify(ist.inhalt) !== JSON.stringify(inhalt)) return `Inhalt der Tabellen ${kurz(JSON.stringify(ist.inhalt), 160)} statt ${kurz(JSON.stringify(inhalt), 160)}`;
+    // Die Änderungen: ausgeführt oder nicht, gelungen oder abgelehnt — mit dem Satz dazu.
+    const aenderungen = e.aenderungen.map((a) => {
+      const s = soll.verlauf.find((x) => x.aenderung.id === a.id);
+      return `${a.id}:${lage.angewandt.includes(a.id) ? 1 : 0}:${s ? (s.ok ? 1 : 0) : ""}`;
+    });
+    if (JSON.stringify(ist.aenderungen) !== JSON.stringify(aenderungen)) return `Änderungen ${JSON.stringify(ist.aenderungen)} statt ${JSON.stringify(aenderungen)}`;
+    for (const s of soll.verlauf) if (!s.ok && !ist.aenderungstext.includes(flach(s.fehler ?? ""))) return `bei „${s.aenderung.titel}“ steht nicht, warum die Datenbank ablehnt`;
+    // Das Feld, die gelaufene Abfrage und ihr Ergebnis.
+    if (ist.feld !== lage.abfrage) return `im Feld steht ${kurz(JSON.stringify(ist.feld), 80)} statt ${kurz(JSON.stringify(lage.abfrage), 80)}`;
+    if (lage.gelaufen === null) {
+      if (!ist.leer) return "ohne ausgeführte Abfrage steht nicht da, dass keine gelaufen ist";
+    } else {
+      if (ist.gelaufen !== lage.gelaufen.trim()) return `als gelaufen steht ${kurz(JSON.stringify(ist.gelaufen), 80)} da`;
+      const erg = soll.ergebnis!;
+      if (!erg.ok) {
+        if (ist.fehler !== flach(erg.fehler)) return `Fehler „${ist.fehler}“ statt „${erg.fehler}“`;
+      } else {
+        if (JSON.stringify(ist.kopf) !== JSON.stringify(erg.spalten)) return `das Ergebnis hat die Spalten ${JSON.stringify(ist.kopf)} statt ${JSON.stringify(erg.spalten)}`;
+        const zeilen = erg.zeilen.map((z) => z.map(zelle));
+        if (JSON.stringify(ist.zeilen) !== JSON.stringify(zeilen)) return `das Ergebnis zeigt ${kurz(JSON.stringify(ist.zeilen), 140)} statt ${kurz(JSON.stringify(zeilen), 140)}`;
+      }
+    }
+    // Die Aufgabe: gemessen am Ergebnis der Musterabfrage auf derselben Datenbank.
+    const urteil = soll.aufgabe ? soll.aufgabe.urteil : "";
+    if (ist.urteil !== urteil) return `Urteil „${ist.urteil}“ statt „${urteil}“`;
+    if (soll.aufgabe && !ist.pruefung.includes(flach(soll.aufgabe.aufgabe.frage))) return "die Frage der Aufgabe steht nicht da";
+    if (soll.aufgabe?.urteil === "anders" && soll.aufgabe.grund && !ist.pruefung.includes(flach(soll.aufgabe.grund))) return `der Grund steht nicht da: ${soll.aufgabe.grund}`;
+    return null;
+  };
+  const lade = (titel: string) => klicke(seite, new RegExp(`^${escapeRegex(titel)}$`), '[role="group"][aria-label="Szenario laden"]');
+  /** Schreibt in das Abfragefeld — so, wie es eine Eingabe von Hand auslöst. */
+  const schreibe = async (sql: string) => {
+    await seite.evaluate((v) => {
+      const el = document.getElementById("db-abfrage") as HTMLTextAreaElement | null;
+      if (!el) return;
+      Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value")?.set?.call(el, v);
+      el.dispatchEvent(new Event("input", { bubbles: true }));
+    }, sql);
+    await warte(100);
+  };
+  const fuehreAus = async () => {
+    await seite.evaluate(() => (document.querySelector("button[data-ausfuehren]") as HTMLElement | null)?.click());
+    await warte(200);
+  };
+
+  pruefe("der Hinweis der Lektion steht über dem Labor", (await text(seite, "main")).includes(flach(c.hinweis)));
+  if (c.schritte.length > 1) pruefe(`${c.schritte.length} Schritte`, (await anzahl(seite, `${band} [role="tab"]`)) === c.schritte.length);
+  const erster = c.schritte[0];
+  const aufgabeAn = (schritt: (typeof c.schritte)[number], entwurf: string): Datenbankaufgabe | null => (schritt.aufgabe && schritt.entwurf === entwurf ? schritt.aufgabe : null);
+  const anfang = lageVonDatenbank(labor.szenarien[0]);
+  let befund = await zeigt(anfang, aufgabeAn(erster, anfang.entwurf));
+  pruefe("am Anfang steht der erste vorbereitete Stand — Schema, Inhalt und Ergebnis wie von SQLite geliefert", befund === null && (await geladen()) === labor.szenarien[0].id, befund ?? `geladen: ${await geladen()}`);
+
+  // Jeden vorbereiteten Stand laden: Tabellen, Änderungen und Ergebnis wie berechnet.
+  for (const v of labor.szenarien) {
+    await lade(v.titel);
+    const lage = lageVonDatenbank(v);
+    befund = await zeigt(lage, aufgabeAn(erster, lage.entwurf));
+    const b = berechneDatenbank(neu, labor, lage);
+    pruefe(`Stand „${v.titel}“ (${b.entwurf.titel}): ${b.verlauf.length ? b.verlauf.map((s) => (s.ok ? "ausgeführt" : "abgelehnt")).join(", ") : "keine Änderung"}; Ergebnis ${b.ergebnis && b.ergebnis.ok ? `${b.ergebnis.zeilen.length} ${b.ergebnis.zeilen.length === 1 ? "Zeile" : "Zeilen"}` : "keines"} — wie berechnet`, befund === null && (await geladen()) === v.id, befund ?? `geladen: ${await geladen()}`);
+  }
+
+  // Von Hand: im letzten Schritt mit Aufgabe den ersten Stand seines Entwurfs laden, die Änderungen eines vorbereiteten Stands ausführen, die Musterabfrage schreiben und ausführen.
+  const schritt = [...c.schritte].reverse().find((s) => s.aufgabe) ?? null;
+  if (schritt?.aufgabe) {
+    const aufgabe = schritt.aufgabe;
+    if (c.schritte.length > 1) await klicke(seite, enthaelt(schritt.titel), band);
+    const e = entwurfVon(labor, schritt.entwurf);
+    const start = labor.szenarien.find((v) => v.entwurf === e.id)!;
+    const ziel = [...labor.szenarien].reverse().find((v) => v.entwurf === e.id && v.angewandt.length > 0 && v.angewandt.every((id) => e.aenderungen.find((a) => a.id === id)?.scheitert !== true)) ?? start;
+    await lade(start.titel);
+    befund = await zeigt(lageVonDatenbank(start), aufgabe);
+    pruefe(`der Schritt „${schritt.titel}“ arbeitet am Entwurf „${e.titel}“ und stellt seine Aufgabe`, befund === null, befund ?? "");
+    for (const id of ziel.angewandt) await klicke(seite, new RegExp(`^${escapeRegex(e.aenderungen.find((a) => a.id === id)!.titel)} ausführen$`), 'section[aria-label="Änderungen"]', 200);
+    await schreibe(aufgabe.muster);
+    const geschrieben: Datenbanklage = { ...lageVonDatenbank(start), angewandt: [...ziel.angewandt], abfrage: aufgabe.muster };
+    befund = await zeigt(geschrieben, aufgabe);
+    pruefe("Änderungen ausgeführt, Abfrage geschrieben: Die Tabellen sind neu, das Ergebnis gehört noch zur alten Abfrage", befund === null, befund ?? "");
+    await fuehreAus();
+    const gelaufen: Datenbanklage = { ...geschrieben, gelaufen: aufgabe.muster };
+    befund = await zeigt(gelaufen, aufgabe);
+    pruefe("die Musterabfrage, von Hand ausgeführt: Das Ergebnis ist das gefragte", befund === null && berechneDatenbank(neu, labor, gelaufen, aufgabe).aufgabe?.urteil === "richtig", befund ?? "");
+
+    // Eine andere Abfrage: Das Urteil nennt den Unterschied. Mit Strg + Enter ausgeführt.
+    const andere = `SELECT * FROM ${e.tabellen[0].name};`;
+    await schreibe(andere);
+    await seite.focus("#db-abfrage");
+    await seite.keyboard.down("Control");
+    await seite.keyboard.press("Enter");
+    await seite.keyboard.up("Control");
+    await warte(200);
+    const anders: Datenbanklage = { ...gelaufen, abfrage: andere, gelaufen: andere };
+    befund = await zeigt(anders, aufgabe);
+    pruefe("eine andere Abfrage, mit Strg + Enter ausgeführt: Ergebnis wie von SQLite, und die Prüfung nennt den Unterschied", befund === null && berechneDatenbank(neu, labor, anders, aufgabe).aufgabe?.urteil === "anders", befund ?? "");
+
+    // Schreiben im Abfragefeld: abgewiesen, und in den Tabellen ändert sich nichts.
+    const schreibend = `DELETE FROM ${e.tabellen[e.tabellen.length - 1].name};`;
+    await schreibe(schreibend);
+    await fuehreAus();
+    const versucht: Datenbanklage = { ...gelaufen, abfrage: schreibend, gelaufen: schreibend };
+    befund = await zeigt(versucht, aufgabe);
+    const abgewiesen = berechneDatenbank(neu, labor, versucht, aufgabe);
+    pruefe("eine löschende Anweisung im Abfragefeld wird abgewiesen — die Tabellen stehen unverändert da", befund === null && abgewiesen.ergebnis?.ok === false && /nur gelesen/.test(abgewiesen.ergebnis.fehler), befund ?? "");
+
+    // Eine vorbereitete Abfrage ins Feld laden: Das Feld ändert sich, das Ergebnis bleibt, bis ausgeführt wird.
+    if (e.abfragen.length > 0) {
+      await seite.evaluate((id) => (document.querySelector(`button[data-vorbereitet="${id}"]`) as HTMLElement | null)?.click(), e.abfragen[0].id);
+      await warte(120);
+      befund = await zeigt({ ...versucht, abfrage: e.abfragen[0].sql }, aufgabe);
+      pruefe("eine vorbereitete Abfrage steht im Feld; ausgeführt ist sie damit noch nicht", befund === null && (await text(seite, 'section[aria-label="Ergebnis"]')).includes("Im Feld steht inzwischen etwas anderes"), befund ?? "");
+    }
+
+    // Die letzte Änderung zurücknehmen: Die Datenbank wird ohne sie neu aufgebaut.
+    await klicke(seite, /^Letzte zurücknehmen$/, 'section[aria-label="Änderungen"]', 200);
+    const zurueck: Datenbanklage = { ...versucht, abfrage: e.abfragen.length > 0 ? e.abfragen[0].sql : versucht.abfrage, angewandt: ziel.angewandt.slice(0, -1) };
+    befund = await zeigt(zurueck, aufgabe);
+    pruefe("„Letzte zurücknehmen“ baut die Datenbank ohne die letzte Änderung neu auf", befund === null, befund ?? "");
+    await klicke(seite, /^Zurücksetzen$/, 'section[aria-label="Ausgangslage"]');
+    befund = await zeigt(lageVonDatenbank(start), aufgabe);
+    pruefe("„Zurücksetzen“ stellt den ersten Stand des Entwurfs wieder her", befund === null && (await geladen()) === start.id, befund ?? "");
+  }
+
+  const grenzen = await text(seite, 'section[aria-label="Grenzen"]');
+  pruefe("die Grenzen des Labors stehen daneben", c.grenzen.every((g) => grenzen.includes(flach(g))));
+
+  // Das Protokoll zum Mitnehmen: die Datei, die die Engine für diese Lage schreibt — hier für den Stand mit den meisten Änderungen.
+  const letzter = c.schritte[c.schritte.length - 1];
+  if (c.schritte.length > 1) await klicke(seite, enthaelt(letzter.titel), band);
+  const voll = [...labor.szenarien].filter((v) => v.entwurf === letzter.entwurf).sort((a, b) => b.angewandt.length - a.angewandt.length)[0] ?? labor.szenarien[0];
+  await lade(voll.titel);
+  await seite.evaluate(() => {
+    const w = window as unknown as { __dokument?: Blob };
+    const echt = URL.createObjectURL.bind(URL);
+    URL.createObjectURL = (b: Blob | MediaSource) => {
+      if (b instanceof Blob) w.__dokument = b;
+      return echt(b);
+    };
+  });
+  await klicke(seite, new RegExp(`^${escapeRegex(c.export.knopf)}$`), 'section[aria-label="Prüfung"]');
+  const datei = await seite.evaluate(async () => (await (window as unknown as { __dokument?: Blob }).__dokument?.text()) ?? "");
+  const tag = /Stand vom (\d{4}-\d{2}-\d{2})/.exec(datei)?.[1] ?? "";
+  const erwartet = alsDatenbankprotokoll({ titel: l.title, bild: berechneDatenbank(neu, labor, lageVonDatenbank(voll), aufgabeAn(letzter, voll.entwurf)), hinweise: c.grenzen, datum: tag });
+  pruefe(`das heruntergeladene Protokoll (${c.export.datei}) ist das, das die Engine für diese Lage schreibt`, tag !== "" && datei === erwartet, datei === "" ? "keine Datei" : `${datei.length} Zeichen statt ${erwartet.length}`);
+
+  // Letzter Schritt, der Stand mit den meisten Änderungen, Auflösung offen — das ist der Stand, der wiederkommen muss.
+  await klicke(seite, /^Mit der Auflösung vergleichen$/);
+  pruefe("die Auflösung des letzten Schritts lässt sich öffnen", (await text(seite, "main")).includes(flach(letzter.aufloesung).slice(0, 60)));
+  return async () => {
+    const gewaehlt = await seite.evaluate((b) => document.querySelector(`${b} [aria-selected="true"]`)?.textContent ?? "", band);
+    if (c.schritte.length > 1 && !gewaehlt.includes(letzter.titel)) return `der Schritt „${letzter.titel}“ ist nicht mehr gewählt, sondern „${gewaehlt}“`;
+    if (!(await seite.waitForSelector(`${wurzel}[data-sqlite="da"]`, { timeout: 20000 }).then(() => true, () => false))) return "SQLite ist nach dem Neuladen nicht wieder geladen";
+    const nachher = await zeigt(lageVonDatenbank(voll), aufgabeAn(letzter, voll.entwurf));
+    if (nachher !== null) return `der Stand „${voll.titel}“ steht nicht mehr da: ${nachher}`;
+    return (await geladen()) === voll.id ? null : `der Stand „${voll.titel}“ wird nicht mehr als geladen erkannt`;
+  };
+}
+
+/**
  * Testlabor: Jeder vorbereitete Stand zeigt die Anwendung, den Code der gewählten
  * Fassung, die Spur der Eingabe, die Fälle, ihre Läufe und die Bewertung so, wie
  * die Engine sie berechnet. Von Hand gebaut ergibt sich dasselbe; eine Änderung an
@@ -1456,6 +1661,7 @@ async function haupt(email: string, passwort: string): Promise<number> {
       else if (l.template === "szenario") nachNeuladen = await pruefeSzenariolektion(seite, l);
       else if (l.template === "datenlabor") nachNeuladen = l.content.tabellen.every((x) => x.auswahl) ? await pruefeVorauswahllektion(seite, l) : await pruefeDatenlaborlektion(seite, l);
       else if (l.template === "testlabor") nachNeuladen = await pruefeTestlaborlektion(seite, l);
+      else if (l.template === "datenbank") nachNeuladen = await pruefeDatenbanklektion(seite, l);
 
       // ——— Telefonbreite ———
       await seite.setViewport({ width: 390, height: 844 });

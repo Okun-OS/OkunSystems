@@ -1,6 +1,6 @@
 # Laufzeitkosten-Test
 
-Stand: 2026-12-12T09:35:15.243Z · Server: http://localhost:3123 · 53 Lektion(en) · 29 gesperrte KI-Dienste
+Stand: 2026-12-12T10:03:17.439Z · Server: http://localhost:3123 · 54 Lektion(en) · 29 gesperrte KI-Dienste
 
 **Ergebnis: kein Verstoß.** Kein Aufruf eines KI-Dienstes, kein Schlüssel im Browser, die Bühnen laufen ohne Netz.
 
@@ -45,6 +45,7 @@ Stand: 2026-12-12T09:35:15.243Z · Server: http://localhost:3123 · 53 Lektion(e
 | [TEST] 12.02 · Die Grundlagen moderner Softwarearchitektur | 72 | keine | 3 | 3 | keine |
 | [TEST] 12.03 · No-Code, Low-Code und AI Coding | 72 | keine | 3 | 3 | keine |
 | [TEST] 12.05 · Von der Idee zum professionellen Softwarekonzept | 70 | keine | 7 | 7 | keine |
+| [TEST] 12.07 · Datenbanken, Backend und Schnittstellen | 64 | keine | 10 | 8 | keine |
 | [TEST] 12.08 · Benutzerkonten, Authentifizierung und Sicherheit | 72 | keine | 3 | 3 | keine |
 | [TEST] 12.11 · Testing, Debugging und Qualitätskontrolle | 68 | keine | 8 | 7 | keine |
 | [TEST] 13.01 · Datenschutz beim Einsatz künstlicher Intelligenz | 70 | keine | 8 | 8 | keine |
@@ -461,6 +462,17 @@ Ohne Netz versucht (und gescheitert, ohne die Bühne zu stören):
 
 Ohne Netz versucht (und gescheitert, ohne die Bühne zu stören):
 - 1 × Serveraktion (Speichern, Fortschritt)
+
+### [TEST] 12.07 · Datenbanken, Backend und Schnittstellen
+
+- 36 × Seitenwechsel (Vorabladen)
+- 18 × ausgelieferter Code und Schrift
+- 3 × Seite oder Datei
+- 3 × Serveraktion (Speichern, Fortschritt)
+- 2 × Anmeldung
+
+Ohne Netz versucht (und gescheitert, ohne die Bühne zu stören):
+- 2 × Serveraktion (Speichern, Fortschritt)
 
 ### [TEST] 12.08 · Benutzerkonten, Authentifizierung und Sicherheit
 

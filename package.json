@@ -14,7 +14,7 @@
     "test:unit": "tsx tests/unit.ts",
     "test:radar": "tsx tests/radar.ts",
     "test:strategie": "tsx tests/strategie.ts",
-    "test:lernen": "tsx tests/lernen.ts",
+    "test:lernen": "tsx tests/lernen.ts && tsx tests/lernen-datenbank.ts",
     "test:lernen-browser": "tsx tests/lernen-browser.ts",
     "test:radar-e2e": "tsx tests/radar-e2e.ts",
     "test:e2e": "tsx tests/e2e-closing.ts",
@@ -91,6 +91,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.2.6",
+    "sql.js": "1.17.0",
     "tailwindcss": "^4",
     "tsx": "^4.22.4",
     "typescript": "^5"
