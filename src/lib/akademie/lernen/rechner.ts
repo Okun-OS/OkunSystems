@@ -26,6 +26,8 @@ export type Eingabe = {
   /** Der Wert im Ausgangszustand. */
   wert: number;
   hilfe?: string;
+  /** Wofür jeder Wert steht — von `min` bis `max`, je Schritt eine Beschriftung („nicht belegt“, „wiederholbar“ …). */
+  stufen?: string[];
 };
 
 export type Kennzahl = {
@@ -150,7 +152,10 @@ export function leseFormel(text: string): { ok: true; formel: Formel } | { ok: f
         }
         verlange(")");
         const soll = FUNKTIONEN[m.text as Funktion];
-        if (args.length !== soll) throw new Lesefehler(`„${m.text}“ braucht ${soll} ${soll === 1 ? "Angabe" : "Angaben"}, hier stehen ${args.length}.`);
+        // „min“ und „max“ nehmen auch mehr als zwei — das Kleinste von fünf ist ein Ausdruck, kein Schachtelsatz.
+        const reihe = m.text === "min" || m.text === "max";
+        if (reihe ? args.length < soll : args.length !== soll)
+          throw new Lesefehler(`„${m.text}“ braucht ${reihe ? "mindestens " : ""}${soll} ${soll === 1 ? "Angabe" : "Angaben"}, hier ${args.length === 1 ? "steht" : "stehen"} ${args.length}.`);
         return { art: "ruf", name: m.text as Funktion, args };
       }
       if (m.text in FUNKTIONEN) throw new Lesefehler(`Nach „${m.text}“ fehlt die Klammer.`);
@@ -218,8 +223,8 @@ export function werteAus(baum: Baum, werte: Record<string, number | null | undef
       const a = baum.args.map((x) => werteAus(x, werte));
       if (a.some((x) => x === null)) return null;
       const z = a as number[];
-      if (baum.name === "min") return Math.min(z[0], z[1]);
-      if (baum.name === "max") return Math.max(z[0], z[1]);
+      if (baum.name === "min") return Math.min(...z);
+      if (baum.name === "max") return Math.max(...z);
       if (baum.name === "runde") return Math.round(z[0]);
       // Mit einem Hauch Spielraum: 1999,9999999999998 ist 2000 und wird nicht zu 1999 abgerundet.
       if (baum.name === "auf") return Math.ceil(z[0] - 1e-9);
@@ -243,6 +248,10 @@ export function pruefeRechner(eingaben: Eingabe[], kennzahlen: Kennzahl[]): stri
     if (!(e.min < e.max)) fehler.push(`„${e.label}“: Das Minimum liegt nicht unter dem Maximum.`);
     if (!(e.schritt > 0)) fehler.push(`„${e.label}“: Die Schrittweite muss größer als null sein.`);
     if (e.wert < e.min || e.wert > e.max) fehler.push(`„${e.label}“: Der Ausgangswert liegt außerhalb des erlaubten Bereichs.`);
+    if (e.stufen) {
+      const soll = (e.max - e.min) / e.schritt + 1;
+      if (Math.abs(soll - Math.round(soll)) > 1e-9 || e.stufen.length !== Math.round(soll)) fehler.push(`„${e.label}“: ${e.stufen.length} Stufen beschriftet, der Bereich hat ${Number.isInteger(soll) ? soll : "keine ganze Zahl von"} Werte${Number.isInteger(soll) ? "" : "n"}.`);
+    }
   }
   for (const k of kennzahlen) {
     if (bekannt.has(k.key) || k.key in FUNKTIONEN || k.key === "leer") fehler.push(`Der Name „${k.key}“ ist doppelt oder vergeben.`);
@@ -293,6 +302,12 @@ export function begrenze(e: Eingabe, roh: unknown): number {
   const gestuft = Math.round((n - e.min) / e.schritt) * e.schritt + e.min;
   const stellen = Math.max(0, (String(e.schritt).split(".")[1] ?? "").length);
   return Math.min(e.max, Math.max(e.min, Number(gestuft.toFixed(stellen))));
+}
+
+/** Die Beschriftung der Stufe, auf der eine Eingabe steht — `null`, wenn sie keine Stufen hat. */
+export function stufeVon(e: Eingabe, wert: number): string | null {
+  if (!e.stufen) return null;
+  return e.stufen[Math.round((wert - e.min) / e.schritt)] ?? null;
 }
 
 export function startwerte(eingaben: Eingabe[]): Werte {
@@ -346,7 +361,8 @@ export function rechenweg(formel: string, werte: Record<string, number | null | 
         if (anderer.art === "leer") return zeige(gewaehlt);
         return `${zeige(gewaehlt)} (weil ${zeige(b.args[0])}${gilt !== 0 ? "" : " nicht gilt"})`;
       }
-      const name = { min: "das Kleinere von", max: "das Größere von", runde: "gerundet", auf: "aufgerundet", ab: "abgerundet" }[b.name];
+      const viele = b.args.length > 2;
+      const name = { min: viele ? "das Kleinste von" : "das Kleinere von", max: viele ? "das Größte von" : "das Größere von", runde: "gerundet", auf: "aufgerundet", ab: "abgerundet" }[b.name];
       return `${name} (${b.args.map(zeige).join("; ")})`;
     }
     const zeichen = b.art === "vgl" ? { ">": ">", "<": "<", ">=": "≥", "<=": "≤", "==": "=", "!=": "≠" }[b.op] : { "+": "+", "-": "−", "*": "×", "/": "÷" }[b.op];
@@ -365,7 +381,11 @@ export function alsBericht(titel: string, eingaben: Eingabe[], kennzahlen: Kennz
   const erg = berechne(kennzahlen, werte);
   const alles: Record<string, number | null> = { ...werte, ...erg };
   const z = [`# ${einzeilig(titel)}`, "", `Stand: ${datum}`, "", "## Eingaben", "", "| Größe | Wert |", "| --- | --- |"];
-  for (const e of eingaben) z.push(`| ${einzeilig(e.label)} | ${alsZahl(werte[e.key] ?? e.wert, e.einheit, Math.max(0, (String(e.schritt).split(".")[1] ?? "").length))} |`);
+  for (const e of eingaben) {
+    const w = werte[e.key] ?? e.wert;
+    const stufe = stufeVon(e, w);
+    z.push(`| ${einzeilig(e.label)} | ${alsZahl(w, e.einheit, Math.max(0, (String(e.schritt).split(".")[1] ?? "").length))}${stufe ? ` — ${einzeilig(stufe)}` : ""} |`);
+  }
   z.push("", "## Ergebnisse", "", "| Kennzahl | Wert | Rechenweg |", "| --- | --- | --- |");
   for (const k of kennzahlen) {
     const w = erg[k.key];

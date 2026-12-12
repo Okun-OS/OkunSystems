@@ -154,7 +154,7 @@ der Lektionen darf nur laden, was auf einer Liste steht (Test „Null KI im
 Betrieb“); und der Testserver lief ohne `ANTHROPIC_API_KEY` — die einzige
 Variable, aus der die Anwendung einen KI-Schlüssel liest.
 
-Das Protokoll des jüngsten Laufs — inzwischen über alle 13 Lektionen, ohne
+Das Protokoll des jüngsten Laufs — inzwischen über alle 15 Lektionen, ohne
 Verstoß: [laufzeitkosten-2026-12-11.md](laufzeitkosten-2026-12-11.md). Die
 Tabelle oben zeigt den Lauf der ersten Lieferung.
 
@@ -245,19 +245,19 @@ gemessen.
 
 | Vorlage | Liegt vor | Was eine weitere Lektion braucht |
 |---|---|---|
-| `motion` | 01.04, 10.01 | 18 weitere Kennungen: Sprechertext mit Zeitmarken, Szenen aus den zwölf Arten, Quellen, Textfassung; danach Ton erzeugen. Zu bauen ist nichts — außer für 10.03 die Szene „Datenpakete“ |
+| `motion` | 01.02, 01.04, 10.01 | 17 weitere Kennungen: Sprechertext mit Zeitmarken, Szenen aus den zwölf Arten, Quellen, Textfassung; danach Ton erzeugen. Zu bauen ist nichts — außer für 10.03 die Szene „Datenpakete“ |
 | `workflow-lab` | 03.06, 10.02, 10.04, 10.10 | nur eine Lektionsdatei |
 | `prompt-studio` | 03.02 | nur eine Lektionsdatei |
 | `prompt-test` | 03.08 | nur eine Lektionsdatei |
 | `llm-explorer` | 01.05 | nur eine Lektionsdatei (eigener Übungstext) |
 | `vorlagen` | 03.10 | nur eine Lektionsdatei |
-| `rechner` | 02.08, 07.08, 14.03 | nur eine Lektionsdatei (offen: 14.01) |
+| `rechner` | 02.08, 07.08, 14.01, 14.03 | nur eine Lektionsdatei |
 | weitere Vorlagen | — | je Vorlage Engine, Oberfläche, Schema: Szenario, Workspace, Datenlabor, Agent, Sicherheit, Vergleich, Datenbank, Software, Matrix — zusammen 23 Kennungen |
 
 Die Zuordnung je Kennung und der Stand stehen im Katalog
 (`content/akademie/katalog.json`) und in der Verwaltung. Von 55 Kennungen
-liegen 13 als Datei vor; für weitere 19 gibt es die Vorlage (18 Animationen
-und 14.01); für 23 fehlt sie noch.
+liegen 15 als Datei vor; für weitere 17 gibt es die Vorlage (Animationen);
+für 23 fehlt sie noch.
 
 ## 6. Rückweg
 
@@ -417,8 +417,25 @@ Szenenarten, 39 Sprecherzeilen mit 377 Wörtern, sechs Kapitel, eine
 Denkpause. Die Tonspur ist mit demselben Werkzeug und derselben
 Arbeitsstimme entstanden wie die von 01.04; keine Zeile musste beschleunigt
 werden. Zu bauen war dafür nichts — die Lektion ist eine Datei und eine
-Aufnahme. Damit ist der Weg für die übrigen 18 Animationen erprobt; sie
+Aufnahme. Damit ist der Weg für die übrigen Animationen erprobt; sie
 sind Schreibarbeit, keine Entwicklungsarbeit (außer 10.03).
+
+**01.02 — Eine neue technologische Ära („Entwurf oder Entscheidung?“).**
+3:48 Minuten, zwölf Szenen, 40 Sprecherzeilen mit 403 Wörtern, sieben
+Kapitel, eine Denkpause. Vier technische Wellen und was jede an Arbeit
+abnimmt, der Unterschied zwischen Automatisierung und generativer KI, dann
+der Praxisfall: eine freie Antwort mit einem Datum, das niemand genannt
+hat, gegen eine Antwort, die nur Belegtes enthält. Die Lektion nennt keine
+Jahreszahlen und keine Produktivitätszahlen.
+
+Beim Prüfen der Bilder von 01.02 fielen zwei Schwächen der Bühne bei
+längeren Texten auf: Eine lange Nachricht in der Fallstudie reichte bis in
+den Bereich der Untertitel, und in der Modell-Demonstration schob sich die
+Antwort über eine dreizeilige Anfrage. Die Schrift richtet sich dort jetzt
+nach der Textlänge; bei vier Prozessschritten mit langen Texten werden die
+Kästen etwas höher und die Schrift kleiner. In 10.01 ändert das zwei Szenen
+leicht (kleinere Schrift, mehr Abstand); 01.04 bleibt, wie es war. Das für
+10.01 gerenderte Video stammt vom Stand davor.
 
 ### Die Rechner-Vorlage und drei Lektionen
 
@@ -437,6 +454,7 @@ nichts durchkommt, was nach Programm aussieht.
 |---|---|---|
 | **14.03** Wirtschaftlichkeit und KI-ROI berechnen | „Was bleibt nach der Kontrolle?“ | Die Fallkarte ergibt 5 Stunden, 150 Euro Zeitwert, 90 Euro nach Betrieb, 3 Monate. Mit vier statt zwei Minuten Prüfung: minus 10 Euro, keine Amortisation. Wird nur die halbe Zeit genutzt: 18 Monate. Zahlungswirksam: minus 60 Euro — Kapazität ist nicht Geld. |
 | **07.08** Marketingdaten analysieren und optimieren | „Welche Anzeige verkauft?“ | A: 60 Cent je Klick, 30 Euro je Kauf. B: 30 Cent, 45 Euro. Ohne Kaufdaten ist die Frage nicht zu beantworten; mit einem Kauf mehr liegt B gleichauf. Klickrate, Kosten je Anfrage, ROAS — und warum ein ROAS von 1 kein Gewinn ist. |
+| **14.01** Den eigenen KI-Reifegrad bestimmen | „Was funktioniert ohne dich?“ | Fünf Dimensionen auf fünf benannten Stufen, als Profil. Die Fallkarte ergibt 1,0 von 4, Daten sind nicht belegt. Nach dem Probedurchlauf 2,2 — Daten bleiben bei 0, daraus folgt die nächste Maßnahme. Ein starkes Team mit einer Lücke: 2,6 ungewichtet, 1,9 mit dreifachem Gewicht für Governance — die Zahl ändert sich, das Team nicht. |
 | **02.08** Abonnements, APIs und KI-Kosten verstehen | „Was kostet ein Durchlauf?“ | 40 Cent Eingabe, 80 Cent Ausgabe, 1,20 Euro. Eine Annahme ändern: lange Antworten 3,60 Euro, langer Kontext 2,40 Euro. 20 Personen: 24 Euro, das Budget von 20 Euro reicht für 3.333 Aufrufe. |
 
 Zu den Vorgaben der Spezifikation: 14.03 trennt Kapazitätsgewinn und
@@ -445,15 +463,20 @@ und keine Garantie“ und sagt, dass sich aus den Zahlen nicht ablesen lässt,
 was bei mehr Budget geschieht. 02.08 nennt keinen Anbieter und keinen
 echten Preis; die Preise sind als erfunden gekennzeichnet und frei
 einstellbar — der Test prüft, dass kein Anbietername im Lernstoff steht.
+14.01 behauptet keine wissenschaftliche Validierung: Hinweis, Annahmen und
+die Auflösung des dritten Schritts sagen, dass Dimensionen und Stufen eine
+Arbeitshilfe der Lektion sind und für Vergleiche zwischen Unternehmen nicht
+taugen; die Gewichte sind offen einstellbar.
 
 Was über die Fallkarten hinausgeht, ist ergänzt und an Ort und Stelle so
 bezeichnet: in 14.03 der genutzte Anteil der frei werdenden Zeit und die
 wegfallenden Ausgaben, in 07.08 Einblendungen, Anfragen und der Umsatz je
-Kauf, in 02.08 die Zahl der Personen und das Monatsbudget. Diese
-Ergänzungen sind redaktionell nicht abgenommen.
+Kauf, in 02.08 die Zahl der Personen und das Monatsbudget, in 14.01 die
+fünf Dimensionen mit ihren Stufen, die Einstufung der Fallkarte und die
+beiden weiteren Szenarien. Diese Ergänzungen sind redaktionell nicht
+abgenommen.
 
-Für 14.01 (Reifegrad) steht die Vorlage; die Lektionsdatei fehlt. 14.02
-(Opportunity Matrix) braucht mehr als einen Rechner — mehrere
+14.02 (Opportunity Matrix) braucht mehr als einen Rechner — mehrere
 Anwendungsfälle nebeneinander bewerten und reihen — und ist im Katalog
 deshalb einer eigenen Vorlage zugeordnet, die es noch nicht gibt.
 
@@ -492,18 +515,19 @@ da) und ein Testkonto.
 
 | Prüfung | Ergebnis |
 |---|---|
-| `npm run test:lernen` | 87 von 87 — neu: Ton und Assets; unbestätigte Ausführung und Dublette; Zeiten und Prozesskarte; KI-Schritt und Abhängigkeiten; Prüfstand; Sprachmodell; Vorlagenkarte; Formelleser und Rechner; für jede Werkbank-Lektion: Start ungelöst, Auflösung trifft; für 01.05, 03.08, 03.10, 02.08, 07.08 und 14.03: Die Datei trägt, was ihre Auflösungstexte behaupten |
+| `npm run test:lernen` | 90 von 90 — neu: Ton und Assets; unbestätigte Ausführung und Dublette; Zeiten und Prozesskarte; KI-Schritt und Abhängigkeiten; Prüfstand; Sprachmodell; Vorlagenkarte; Formelleser und Rechner; für jede Werkbank-Lektion: Start ungelöst, Auflösung trifft; für 01.05, 03.08, 03.10, 02.08, 07.08, 14.01 und 14.03: Die Datei trägt, was ihre Auflösungstexte behaupten |
 | `npm run test:unit` | 279 von 279 |
 | Typprüfung, Lint der geänderten Dateien, `next build` | ohne Befund |
-| `npm run test:lernen-browser` über alle 13 Lektionen | 198 von 198 |
+| `npm run test:lernen-browser` über alle 15 Lektionen | 227 von 227 |
 | Browser, 03.06 · 10.02 · 10.10 (Desktop, Selbstkontrolle an, Telefonbreite) | 50 von 50 (Stand vor dem Rechner) |
 | Browser, 01.05 · 03.08 · 03.10 (Desktop, Selbstkontrolle an, Telefonbreite) | 41 von 41 (Stand vor dem Rechner) |
 | Browser, die drei Referenzlektionen | 66 von 66 (Stand vor dem Rechner) |
 | Navigation, langsame und fehlende Verbindung | 11 von 11 (Stand vor dem Rechner) |
 | Ton und Auslieferung | 18 von 18 (Stand vor dem Rechner) |
 | Barrierefreiheit (axe, WCAG 2 A/AA), 31 Zustände in neun Lektionen | ohne Befund (Stand vor dem Rechner) |
-| Barrierefreiheit, Tastatur, Export und Telefonbreite der drei Rechner-Lektionen, je neun Zustände | ohne Befund |
-| Laufzeitkosten über alle 13 Lektionen | kein Verstoß: kein fremder Host, kein KI-Dienst, kein Schlüssel, alle Bühnen ohne Netz bedienbar |
+| Barrierefreiheit, Tastatur, Export und Telefonbreite der vier Rechner-Lektionen, je neun Zustände | ohne Befund |
+| Bilder der Animationen 01.02, 10.01 und 01.04, je Szene eines, auf Überläufe geprüft | ohne Befund, nachdem die Bühne die Schrift an die Textlänge anpasst |
+| Laufzeitkosten über alle 15 Lektionen | kein Verstoß: kein fremder Host, kein KI-Dienst, kein Schlüssel, alle Bühnen ohne Netz bedienbar |
 
 Zwei Adressen sind dazugekommen, beide auf dem eigenen Server: die
 Auslieferung der Sprecheraufnahme (`/api/akademie/lektionsasset`) und das
@@ -513,7 +537,7 @@ Die Zeilen eins bis vier und die letzten beiden stammen aus dem Durchlauf
 auf dem Stand, der übergeben wird. Die Zeilen mit dem Vermerk „Stand vor
 dem Rechner“ liefen zuletzt vor dem Einbau der Rechner-Vorlage und sind
 seither nicht wiederholt; was sie prüfen, deckt der Test im Repository
-(Zeile vier) für alle 13 Lektionen großenteils ab. Alle Abnahmen außer
+(Zeile vier) für alle 15 Lektionen großenteils ab. Alle Abnahmen außer
 Zeile eins bis vier liefen mit dem Testwerkzeug der Entwicklungsumgebung
 und liegen nicht im Repository.
 

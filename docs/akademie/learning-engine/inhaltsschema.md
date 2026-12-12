@@ -283,23 +283,25 @@ in die Prompt Library legen.
 
 Eingaben, Kennzahlen mit Formel und sichtbarem Rechenweg, vorbereitete
 Szenarien, Annahmen. Für Lektionen, in denen etwas ausgerechnet und die
-Rechnung an einer Annahme geprüft wird (14.03, 07.08, 02.08).
+Rechnung an einer Annahme geprüft wird (14.03, 07.08, 02.08) — oder eine
+Einstufung mit offener Gewichtung entsteht (14.01).
 
 | Feld | Inhalt |
 |---|---|
 | `hinweis` | was diese Rechnung nicht ist — steht dauerhaft über dem Rechner („keine Prognose“, „keine Preisauskunft“) |
-| `eingaben` | 2–16 Größen: `key`, `label`, `einheit`, `min`, `max`, `schritt`, `wert` (Ausgangswert), wahlweise `hilfe` |
+| `eingaben` | 2–16 Größen: `key`, `label`, `einheit`, `min`, `max`, `schritt`, `wert` (Ausgangswert), wahlweise `hilfe` und `stufen` (je Wert von `min` bis `max` eine Beschriftung — „nicht belegt“, „wiederholbar“ …) |
 | `kennzahlen` | 1–16 Ergebnisse in Rechenreihenfolge: `key`, `label`, `einheit`, `formel`, `nachkomma`, `erklaerung`, wahlweise `ohneWert` (der Satz, der statt einer Zahl steht, wenn sich nichts rechnen lässt) und `betont` |
 | `annahmen` | 1–8 Sätze: worauf die Rechnung beruht |
 | `szenarien` | 2–6 vorbereitete Lagen zum Laden: `id`, `titel`, `beschreibung`, `werte` je Eingabe |
 | `vergleiche` | bis zu vier Balkenbilder: `kennzahl`, `titel`, wahlweise `gut` (`hoch` oder `niedrig` — der beste Wert wird grün) |
+| `profil` | wahlweise: `titel` und 2–8 `eingaben`, die als Balken untereinander stehen; der niedrigste Wert ist markiert — für Einstufungen, bei denen das Muster mehr sagt als der Durchschnitt (14.01) |
 | `schritte` | 1–4 Schritte mit `einfuehrung`, `auftrag`, `aufloesung`, wahlweise `tipp`; `fokus` nennt die Eingaben und Kennzahlen, die der Schritt hervorhebt |
 
 **Formeln.** Eine Formel ist nur Rechnen: Zahlen (mit Punkt als
 Dezimalzeichen), Namen von Eingaben und von Kennzahlen, die weiter oben
 stehen, `+ - * /`, Klammern, Vergleiche (`> < >= <= == !=`) und sechs
-Funktionen: `min(a, b)`, `max(a, b)`, `wenn(bedingung, dann, sonst)`,
-`runde(x)`, `auf(x)`, `ab(x)`. Das Wort `leer` steht für „nicht
+Funktionen: `min(a, b, …)`, `max(a, b, …)` (zwei oder mehr Angaben),
+`wenn(bedingung, dann, sonst)`, `runde(x)`, `auf(x)`, `ab(x)`. Das Wort `leer` steht für „nicht
 berechenbar“. Mehr gibt es nicht — eine Formel kann nichts aufrufen, nichts
 lesen und nichts verändern; sie wird von einem eigenen kleinen Leser
 verstanden, nicht als Programm ausgeführt.
@@ -320,7 +322,8 @@ jetzt („100 × 3 ÷ 60“).
 Geprüft wird beim Einlesen: Jede Formel ist lesbar; sie nennt nur Eingaben
 und frühere Kennzahlen (so gibt es keinen Kreis); Namen sind eindeutig und
 keine Funktionsnamen; Ausgangswerte und Szenarien liegen im Bereich ihrer
-Eingabe; `vergleiche` und `fokus` nennen nur, was es gibt.
+Eingabe; `stufen` beschriften jeden Wert genau einmal; `vergleiche`,
+`profil` und `fokus` nennen nur, was es gibt.
 
 Eingaben nimmt die Seite mit Komma oder Punkt an („3,5“, „1.900,50“),
 bringt sie in den erlaubten Bereich und sagt es, wenn sie dabei etwas

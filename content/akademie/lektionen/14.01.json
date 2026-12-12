@@ -1,0 +1,377 @@
+{
+  "id": "14.01",
+  "moduleId": "14",
+  "type": "interactive",
+  "template": "rechner",
+  "version": 1,
+  "status": "draft",
+  "locale": "de-DE",
+  "title": "Den eigenen KI-Reifegrad bestimmen",
+  "workingTitle": "AI Maturity Assessment",
+  "practiceCase": "Was funktioniert ohne dich?",
+  "minutes": 10,
+  "learningObjectives": [
+    "Du bewertest Wiederholbarkeit, Dokumentation und Vertretbarkeit eines Arbeitsablaufs an einem Probedurchlauf.",
+    "Du unterscheidest, was belegt ist, von dem, was du vermutest — und leitest aus dem Profil die nächste Maßnahme ab.",
+    "Du zeigst, wie eine Gewichtung das Ergebnis verändert, und legst sie offen."
+  ],
+  "sections": [
+    {
+      "type": "intro",
+      "title": "Einstieg",
+      "problem": "Eine Person nutzt täglich einen Prompt. Niemand sonst kennt die aktuelle Fassung.",
+      "body": "Bei Talvera Teamevents beantwortet eine Kollegin Anfragen mit einem Prompt, den sie über Monate verfeinert hat. Die Antworten sind gut. Nächste Woche ist sie im Urlaub.\n\nHalte hier einen Moment an: **Was davon würde ohne sie funktionieren — und woher weißt du das?**\n\nTalvera Teamevents und der Fall sind erfunden."
+    },
+    {
+      "type": "explain",
+      "title": "Fünf Dimensionen, fünf Stufen",
+      "body": "„Reifegrad“ klingt nach einer Zahl. Brauchbar wird er erst als Profil — fünf Dimensionen, jede mit einer Frage:\n\n- **Daten:** Ist bekannt, mit welchen Daten gearbeitet wird, woher sie kommen und ob sie dort hineindürfen?\n- **Prozesse:** Läuft die Aufgabe wiederholbar ab?\n- **Kompetenzen:** Können es mehrere? Könnte morgen jemand übernehmen?\n- **Governance:** Ist festgehalten, was gilt — aktuelle Fassung, Zuständigkeit, Grenzen?\n- **Technik:** Stehen Werkzeug und Zugang allen bereit, die sie brauchen?\n\nJede Dimension bekommt eine Stufe von 0 bis 4: **nicht belegt · hängt an einer Person · wiederholbar · dokumentiert und übergeben · gemessen und gepflegt.**\n\nDie Regel dazu: Eine Stufe gilt nur, wenn du sie belegen kannst. Was du vermutest, steht auf 0."
+    },
+    {
+      "type": "stage",
+      "title": "Rechner",
+      "instruction": "Drei Schritte. Links stellst du für jede Dimension eine Stufe ein oder lädst ein Szenario; rechts stehen Reifegrad und schwächste Dimension mit Rechenweg, darunter dein Profil. Die Gewichte kommen im dritten Schritt dazu."
+    },
+    {
+      "type": "transfer",
+      "title": "Übertragung",
+      "question": "Nimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele. Was würdest du genauso machen, und an welcher Stelle brauchst du eine andere Entscheidung?",
+      "hint": "Wähle einen Ablauf, den nur du beherrschst. Für welche Dimension hättest du heute einen Beleg — und wer wäre deine zweite Person für den Probedurchlauf?"
+    }
+  ],
+  "assets": [],
+  "runtimeAi": false,
+  "completionPolicy": "self_mark",
+  "featureFlags": [
+    "interaktive_lektionen"
+  ],
+  "sources": [
+    {
+      "title": "Produktionsmappe 14.01 · Arbeitsfassung 01",
+      "note": "Praxisfall „Was funktioniert ohne dich?“, Auftrag und Musterlösung."
+    }
+  ],
+  "review": {
+    "editorial": false,
+    "technical": false,
+    "legal": false
+  },
+  "alternative": "# Den eigenen KI-Reifegrad bestimmen\n\nWie weit ist ein Team mit KI? Die ehrlichste Probe ist eine einfache Frage: **Was funktioniert ohne dich?**\n\n## Der Praxisfall\n\n**„Eine Person nutzt täglich einen Prompt. Niemand sonst kennt die aktuelle Fassung.“**\n\nBewerte Wiederholbarkeit, Dokumentation und Vertretbarkeit anhand eines Probedurchlaufs.\n\n## Fünf Dimensionen, fünf Stufen\n\n| Dimension | Die Frage dahinter |\n| --- | --- |\n| Daten | Ist bekannt, mit welchen Daten gearbeitet wird, woher sie kommen und ob sie dort hineindürfen? |\n| Prozesse | Läuft die Aufgabe wiederholbar ab? |\n| Kompetenzen | Können es mehrere? Könnte morgen jemand übernehmen? |\n| Governance | Ist festgehalten, was gilt: aktuelle Fassung, Zuständigkeit, Grenzen? |\n| Technik | Stehen Werkzeug und Zugang allen bereit, die sie brauchen? |\n\n| Stufe | Bedeutung |\n| --- | --- |\n| 0 | nicht belegt |\n| 1 | hängt an einer Person |\n| 2 | wiederholbar |\n| 3 | dokumentiert und übergeben |\n| 4 | gemessen und gepflegt |\n\nEine Stufe gilt nur, wenn du sie belegen kannst. Was sich nicht belegen lässt, steht auf 0.\n\n## Die Einstufung der Fallkarte\n\n**Die Nutzung ist regelmäßig, die Übergabe ungeprüft. Lass eine zweite Person denselben Beispielfall allein bearbeiten und protokolliere jede notwendige Rückfrage.**\n\n| Dimension | Stufe | Beleg |\n| --- | --- | --- |\n| Daten | 0 | Die Fallkarte nennt nicht, womit der Prompt arbeitet. |\n| Prozesse | 2 | Tägliche Nutzung — für diese eine Person läuft es wiederholbar. |\n| Kompetenzen | 1 | Das Wissen hängt an einer Person. |\n| Governance | 1 | Niemand sonst kennt die aktuelle Fassung. |\n| Technik | 1 | Ein Werkzeug gibt es; ob andere Zugang haben, steht nicht da. |\n\nDurchschnitt: 5 ÷ 5 = **1,0 von 4**. Ob die Übergabe gelingt, weiß niemand, bevor sie jemand versucht hat — deshalb der Probedurchlauf. Jede Rückfrage der zweiten Person ist eine Stelle, die in die Dokumentation gehört.\n\n## Nach der Übergabe\n\nEine Kollegin hat denselben Beispielfall allein bearbeitet und vier Rückfragen gebraucht. Die aktuelle Fassung und die Antworten stehen jetzt in einem gemeinsamen Dokument; beim zweiten Versuch kam sie ohne Rückfrage aus.\n\n| Dimension | vorher | nachher |\n| --- | --- | --- |\n| Daten | 0 | 0 |\n| Prozesse | 2 | 3 |\n| Kompetenzen | 1 | 3 |\n| Governance | 1 | 3 |\n| Technik | 1 | 2 |\n| **Durchschnitt** | **1,0** | **2,2** |\n\nNicht bewegt hat sich Daten. Daraus ergibt sich die nächste Maßnahme: klären, mit welchen Daten der Prompt arbeitet, woher sie kommen und ob sie dort hineindürfen. So wird aus einem Selbstbild ein Arbeitsplan — die eine Dimension, für die der Beleg fehlt, und der eine Schritt, der ihn bringt.\n\n## Die Gewichtung\n\nEin anderes Team: Daten 3, Prozesse 3, Kompetenzen 3, Technik 4 — und Governance 0, weil nichts aufgeschrieben ist.\n\n- Ungewichtet: 13 ÷ 5 = **2,6 von 4**.\n- Mit dreifachem Gewicht für Governance: 13 ÷ 7 = **1,9 von 4**.\n\nGeändert hat sich die Zahl, nicht das Team. Eine Gewichtung ist eine Entscheidung darüber, was dir wichtig ist — sie gehört offen neben das Ergebnis. Und der Durchschnitt verdeckt in beiden Fällen, was das Profil zeigt: eine Dimension bei 0.\n\n## Was dieses Werkzeug nicht ist\n\nDie fünf Dimensionen und fünf Stufen sind eine Arbeitshilfe dieser Lektion — kein wissenschaftlich geprüftes Messinstrument und kein Zertifikat. Sie taugen, um im eigenen Team über Belege zu sprechen und den nächsten Schritt zu finden. Für Vergleiche zwischen Unternehmen oder als Nachweis nach außen taugen sie nicht.\n",
+  "next": "14.02",
+  "content": {
+    "hinweis": "Ein Selbstbild mit offener Gewichtung — kein wissenschaftlich geprüftes Verfahren und kein Zertifikat. Die Stufen beschreiben, was sich belegen lässt. Für Vergleiche zwischen Unternehmen taugt die Zahl nicht.",
+    "eingaben": [
+      {
+        "key": "daten",
+        "label": "Daten",
+        "einheit": "",
+        "min": 0,
+        "max": 4,
+        "schritt": 1,
+        "wert": 0,
+        "hilfe": "Ist bekannt, mit welchen Daten gearbeitet wird, woher sie kommen und ob sie dort hineindürfen?",
+        "stufen": [
+          "nicht belegt",
+          "hängt an einer Person",
+          "wiederholbar",
+          "dokumentiert und übergeben",
+          "gemessen und gepflegt"
+        ]
+      },
+      {
+        "key": "prozesse",
+        "label": "Prozesse",
+        "einheit": "",
+        "min": 0,
+        "max": 4,
+        "schritt": 1,
+        "wert": 0,
+        "hilfe": "Läuft die Aufgabe wiederholbar ab — jedes Mal auf dieselbe Weise?",
+        "stufen": [
+          "nicht belegt",
+          "hängt an einer Person",
+          "wiederholbar",
+          "dokumentiert und übergeben",
+          "gemessen und gepflegt"
+        ]
+      },
+      {
+        "key": "kompetenzen",
+        "label": "Kompetenzen",
+        "einheit": "",
+        "min": 0,
+        "max": 4,
+        "schritt": 1,
+        "wert": 0,
+        "hilfe": "Können es mehrere? Könnte morgen jemand übernehmen?",
+        "stufen": [
+          "nicht belegt",
+          "hängt an einer Person",
+          "wiederholbar",
+          "dokumentiert und übergeben",
+          "gemessen und gepflegt"
+        ]
+      },
+      {
+        "key": "governance",
+        "label": "Governance",
+        "einheit": "",
+        "min": 0,
+        "max": 4,
+        "schritt": 1,
+        "wert": 0,
+        "hilfe": "Ist festgehalten, was gilt: die aktuelle Fassung, die Zuständigkeit, die Grenzen?",
+        "stufen": [
+          "nicht belegt",
+          "hängt an einer Person",
+          "wiederholbar",
+          "dokumentiert und übergeben",
+          "gemessen und gepflegt"
+        ]
+      },
+      {
+        "key": "technik",
+        "label": "Technik",
+        "einheit": "",
+        "min": 0,
+        "max": 4,
+        "schritt": 1,
+        "wert": 0,
+        "hilfe": "Stehen Werkzeug und Zugang allen bereit, die sie brauchen?",
+        "stufen": [
+          "nicht belegt",
+          "hängt an einer Person",
+          "wiederholbar",
+          "dokumentiert und übergeben",
+          "gemessen und gepflegt"
+        ]
+      },
+      {
+        "key": "g_daten",
+        "label": "Gewicht: Daten",
+        "einheit": "",
+        "min": 1,
+        "max": 3,
+        "schritt": 1,
+        "wert": 1,
+        "stufen": [
+          "einfach",
+          "doppelt",
+          "dreifach"
+        ]
+      },
+      {
+        "key": "g_prozesse",
+        "label": "Gewicht: Prozesse",
+        "einheit": "",
+        "min": 1,
+        "max": 3,
+        "schritt": 1,
+        "wert": 1,
+        "stufen": [
+          "einfach",
+          "doppelt",
+          "dreifach"
+        ]
+      },
+      {
+        "key": "g_kompetenzen",
+        "label": "Gewicht: Kompetenzen",
+        "einheit": "",
+        "min": 1,
+        "max": 3,
+        "schritt": 1,
+        "wert": 1,
+        "stufen": [
+          "einfach",
+          "doppelt",
+          "dreifach"
+        ]
+      },
+      {
+        "key": "g_governance",
+        "label": "Gewicht: Governance",
+        "einheit": "",
+        "min": 1,
+        "max": 3,
+        "schritt": 1,
+        "wert": 1,
+        "stufen": [
+          "einfach",
+          "doppelt",
+          "dreifach"
+        ]
+      },
+      {
+        "key": "g_technik",
+        "label": "Gewicht: Technik",
+        "einheit": "",
+        "min": 1,
+        "max": 3,
+        "schritt": 1,
+        "wert": 1,
+        "stufen": [
+          "einfach",
+          "doppelt",
+          "dreifach"
+        ]
+      }
+    ],
+    "kennzahlen": [
+      {
+        "key": "reifegrad",
+        "label": "Reifegrad, gewichtet",
+        "einheit": "von 4",
+        "formel": "(daten * g_daten + prozesse * g_prozesse + kompetenzen * g_kompetenzen + governance * g_governance + technik * g_technik) / (g_daten + g_prozesse + g_kompetenzen + g_governance + g_technik)",
+        "nachkomma": 1,
+        "betont": true,
+        "erklaerung": "Jede Dimension mal ihrem Gewicht, geteilt durch die Summe der Gewichte."
+      },
+      {
+        "key": "einfach",
+        "label": "Durchschnitt ohne Gewichtung",
+        "einheit": "von 4",
+        "formel": "(daten + prozesse + kompetenzen + governance + technik) / 5",
+        "nachkomma": 1,
+        "erklaerung": "Alle fünf Dimensionen zählen gleich. Zum Vergleich: Der Unterschied zum Reifegrad ist das, was die Gewichte tun."
+      },
+      {
+        "key": "schwaechste",
+        "label": "Schwächste Dimension",
+        "einheit": "von 4",
+        "formel": "min(daten, prozesse, kompetenzen, governance, technik)",
+        "nachkomma": 0,
+        "betont": true,
+        "erklaerung": "Die niedrigste Stufe im Profil. Sie sagt mehr darüber, was ohne dich funktioniert, als der Durchschnitt."
+      },
+      {
+        "key": "spanne",
+        "label": "Abstand zwischen stärkster und schwächster",
+        "einheit": "Stufen",
+        "formel": "max(daten, prozesse, kompetenzen, governance, technik) - schwaechste",
+        "nachkomma": 0,
+        "erklaerung": "Je größer der Abstand, desto weniger sagt eine einzelne Zahl über das Ganze."
+      }
+    ],
+    "annahmen": [
+      "Fünf Dimensionen und fünf Stufen sind eine Arbeitshilfe dieser Lektion — kein wissenschaftlich geprüftes Messinstrument.",
+      "Was sich nicht belegen lässt, steht auf 0. Eine Stufe ohne Beleg ist eine Vermutung.",
+      "Alle Stufen haben denselben Abstand. In Wirklichkeit ist der Schritt von 1 auf 2 nicht derselbe wie der von 3 auf 4.",
+      "Die Gewichte sind eine Entscheidung, kein Ergebnis. Im Ausgangszustand zählen alle Dimensionen gleich."
+    ],
+    "szenarien": [
+      {
+        "id": "fallkarte",
+        "titel": "Fallkarte",
+        "beschreibung": "Die Einstufung der Redaktion für die Fallkarte: tägliche Nutzung durch eine Person, Daten nicht belegt.",
+        "werte": {
+          "daten": 0,
+          "prozesse": 2,
+          "kompetenzen": 1,
+          "governance": 1,
+          "technik": 1,
+          "g_daten": 1,
+          "g_prozesse": 1,
+          "g_kompetenzen": 1,
+          "g_governance": 1,
+          "g_technik": 1
+        }
+      },
+      {
+        "id": "uebergabe",
+        "titel": "Nach der Übergabe",
+        "beschreibung": "Nach dem Probedurchlauf: Die Fassung ist aufgeschrieben, eine zweite Person hat den Fall allein bearbeitet.",
+        "werte": {
+          "daten": 0,
+          "prozesse": 3,
+          "kompetenzen": 3,
+          "governance": 3,
+          "technik": 2,
+          "g_daten": 1,
+          "g_prozesse": 1,
+          "g_kompetenzen": 1,
+          "g_governance": 1,
+          "g_technik": 1
+        }
+      },
+      {
+        "id": "luecke",
+        "titel": "Starkes Team, eine Lücke",
+        "beschreibung": "Ein anderes Team: gute Werkzeuge, geübte Leute, eingespielte Abläufe — und nichts aufgeschrieben.",
+        "werte": {
+          "daten": 3,
+          "prozesse": 3,
+          "kompetenzen": 3,
+          "governance": 0,
+          "technik": 4,
+          "g_daten": 1,
+          "g_prozesse": 1,
+          "g_kompetenzen": 1,
+          "g_governance": 1,
+          "g_technik": 1
+        }
+      }
+    ],
+    "vergleiche": [
+      {
+        "kennzahl": "reifegrad",
+        "titel": "Reifegrad — die Szenarien nebeneinander"
+      }
+    ],
+    "profil": {
+      "titel": "Das Profil",
+      "eingaben": [
+        "daten",
+        "prozesse",
+        "kompetenzen",
+        "governance",
+        "technik"
+      ]
+    },
+    "schritte": [
+      {
+        "id": "probedurchlauf",
+        "titel": "Der Probedurchlauf",
+        "kurz": "Drei Dimensionen am Fall",
+        "einfuehrung": "Auf der Fallkarte steht: „Eine Person nutzt täglich einen Prompt. Niemand sonst kennt die aktuelle Fassung.“\n\nZwei Sätze. Wie reif ist das — und woran machst du es fest?",
+        "auftrag": "Bewerte Wiederholbarkeit, Dokumentation und Vertretbarkeit anhand eines Probedurchlaufs — zuerst am Schreibtisch: Stelle Prozesse (läuft es wiederholbar?), Governance (ist festgehalten, was gilt?) und Kompetenzen (könnte jemand übernehmen?) auf die Stufe, die du mit der Fallkarte belegen kannst. Was bleibt für Daten und Technik?",
+        "aufloesung": "Die Nutzung ist regelmäßig, die Übergabe ungeprüft. Lass eine zweite Person denselben Beispielfall allein bearbeiten und protokolliere jede notwendige Rückfrage.\n\nIn Stufen: Prozesse 2 — die Person nutzt den Prompt täglich, für sie läuft es wiederholbar. Governance 1 und Kompetenzen 1 — die aktuelle Fassung und das Wissen darum hängen an einer Person. Technik 1: Ein Werkzeug gibt es; ob andere Zugang haben, steht nicht da. Daten 0: Womit der Prompt arbeitet, nennt die Fallkarte nicht — nicht belegt.\n\nDer Durchschnitt liegt bei 1,0 von 4. Aufschlussreicher ist die Frage der Lektion: Was funktioniert ohne dich? Belegt ist hier nichts davon. Ob die Übergabe gelingt, weiß niemand, bevor sie jemand versucht hat — deshalb der Probedurchlauf. Jede Rückfrage der zweiten Person ist eine Stelle, die in die Dokumentation gehört.\n\nAndere Einstufungen sind vertretbar, wenn du sie belegen kannst. Eine Stufe ohne Beleg ist eine Vermutung.",
+        "tipp": "Der Knopf „Fallkarte“ lädt die Einstufung der Redaktion. Vergleiche erst danach.",
+        "fokus": [
+          "prozesse",
+          "governance",
+          "kompetenzen",
+          "schwaechste"
+        ]
+      },
+      {
+        "id": "uebergabe",
+        "titel": "Nach der Übergabe",
+        "kurz": "Was sich bewegt hat",
+        "einfuehrung": "Der Probedurchlauf hat stattgefunden: Eine Kollegin hat denselben Beispielfall allein bearbeitet und vier Rückfragen gebraucht. Die aktuelle Fassung des Prompts und die Antworten auf die vier Fragen stehen jetzt in einem gemeinsamen Dokument. Beim zweiten Versuch kam sie ohne Rückfrage aus.",
+        "auftrag": "Lade „Nach der Übergabe“ und vergleiche das Profil mit der Fallkarte. Welche Dimensionen haben sich bewegt, welche nicht? Leite aus dem Profil die nächste Maßnahme ab.",
+        "aufloesung": "Prozesse, Kompetenzen und Governance stehen jetzt auf 3: Es ist aufgeschrieben, und eine zweite Person hat es allein geschafft. Die Technik steht auf 2 — zwei Personen haben Zugang. Der Reifegrad steigt von 1,0 auf 2,2.\n\nNicht bewegt hat sich Daten: weiterhin nicht belegt. Die schwächste Dimension bleibt bei 0, der Abstand zur stärksten wächst auf 3 Stufen. Die nächste Maßnahme ergibt sich daraus: klären, mit welchen Daten der Prompt arbeitet, woher sie kommen und ob sie dort hineindürfen.\n\nSo wird aus einem Selbstbild ein Arbeitsplan: nicht „wir müssen reifer werden“, sondern die eine Dimension, für die der Beleg fehlt — und der eine Schritt, der ihn bringt.",
+        "fokus": [
+          "daten",
+          "reifegrad",
+          "schwaechste",
+          "spanne"
+        ]
+      },
+      {
+        "id": "gewichtung",
+        "titel": "Die Gewichtung",
+        "kurz": "Eine Zahl ist kein Profil",
+        "einfuehrung": "Ein anderes Team: gute Werkzeuge, geübte Leute, eingespielte Abläufe, gepflegte Daten. Nur aufgeschrieben ist nichts — keine Zuständigkeit, keine Regel, was in ein KI-Werkzeug hineindarf.",
+        "auftrag": "Lade „Starkes Team, eine Lücke“ und lies Reifegrad und schwächste Dimension. Stelle dann das Gewicht von Governance auf „dreifach“. Was ändert sich — und was nicht?",
+        "aufloesung": "Ungewichtet ergibt das Profil 2,6 von 4 — das klingt ordentlich. Die schwächste Dimension steht bei 0. Mit dreifachem Gewicht für Governance sinkt der Reifegrad auf 1,9.\n\nGeändert hat sich die Zahl, nicht das Team. Eine Gewichtung ist eine Entscheidung darüber, was dir wichtig ist — sie gehört deshalb offen neben das Ergebnis. Wer nur „2,6“ oder nur „1,9“ weitergibt, gibt eine Entscheidung als Messwert aus.\n\nUnd die Grenze dieses Werkzeugs: Die fünf Dimensionen und die fünf Stufen sind eine Arbeitshilfe dieser Lektion, kein geprüftes Messinstrument. Sie taugen, um im eigenen Team über Belege zu sprechen und den nächsten Schritt zu finden. Für Vergleiche zwischen Unternehmen oder als Nachweis nach außen taugen sie nicht.",
+        "fokus": [
+          "g_governance",
+          "governance",
+          "reifegrad",
+          "einfach"
+        ]
+      }
+    ]
+  }
+}

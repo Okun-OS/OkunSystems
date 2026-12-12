@@ -49,6 +49,12 @@ function Kopfzeile({ text, t }: { text: string; t: number }) {
   );
 }
 
+/** Die Schriftgröße nach der Länge des Texts: Je länger, desto kleiner — damit nichts aus seinem Kasten läuft. */
+function nachLaenge(text: string, stufen: [number, number][], sonst: number): number {
+  const n = Array.from(text).length;
+  return stufen.find(([bis]) => n <= bis)?.[1] ?? sonst;
+}
+
 function Fusszeile({ text }: { text: string }) {
   return <p style={{ position: "absolute", left: 120, bottom: 214, fontSize: 23, color: MATT, fontStyle: "italic", maxWidth: 1500 }}>{text}</p>;
 }
@@ -162,7 +168,7 @@ function Fallstudie({ s, t, dauer }: { s: Extract<Szene, { art: "fallstudie" }>;
           <span style={{ fontSize: 30, color: GRAU }}>{s.absender}</span>
           <span style={{ marginLeft: "auto", fontSize: 24, color: MATT, fontFamily: "var(--font-geist-mono), monospace" }}>neu</span>
         </div>
-        <p style={{ fontSize: 100, fontWeight: 700, lineHeight: 1.1, color: WEISS, letterSpacing: "-0.03em" }}>
+        <p style={{ fontSize: nachLaenge(s.nachricht, [[68, 100], [95, 84], [125, 72]], 62), fontWeight: 700, lineHeight: 1.1, color: WEISS, letterSpacing: "-0.03em" }}>
           {getippt("„", t, 1.3, 40)}
           {getippt(teile[0], t, 1.3, 20)}
           <span
@@ -473,7 +479,7 @@ function DemoGenerator({ s, t, dauer }: { s: Extract<Szene, { art: "demo_generat
       <Auf t={t} ab={0.4} style={{ position: "absolute", left: 120, top: 240, width: 820 }}>
         <p style={{ fontSize: 24, color: BLAU, fontFamily: "var(--font-geist-mono), monospace", letterSpacing: "0.2em", textTransform: "uppercase", marginBottom: 16 }}>Eingang</p>
         <div style={{ borderRadius: 24, borderBottomLeftRadius: 6, border: `2px solid ${LINIE}`, background: FLAECHE, padding: "28px 34px" }}>
-          <p style={{ fontSize: 52, fontWeight: 700, color: WEISS, letterSpacing: "-0.02em" }}>„{s.eingabe}“</p>
+          <p style={{ fontSize: nachLaenge(s.eingabe, [[56, 52], [80, 44], [115, 38]], 32), fontWeight: 700, lineHeight: 1.2, color: WEISS, letterSpacing: "-0.02em" }}>„{s.eingabe}“</p>
         </div>
       </Auf>
       <Auf t={t} ab={ab - 0.5} style={{ position: "absolute", left: 560, top: 470, width: 1240 }}>
@@ -600,7 +606,10 @@ function Prozess({ s, t, dauer }: { s: Extract<Szene, { art: "prozess" }>; t: nu
   const luecke = 70;
   const breite = (BREITE - 240 - luecke * (n - 1)) / n;
   const y = 300;
-  const hoehe = 330;
+  // Bei vier Schritten sind die Kästen schmal. Passt der längste Text nicht mehr hinein, wird die Schrift kleiner und der Kasten etwas höher.
+  const zeilen = (text: string, jeZeile: number) => Math.ceil(Array.from(text).length / jeZeile);
+  const eng = n === 4 && s.schritte.some((sch) => zeilen(sch.titel, 13) * 46 + 18 + zeilen(sch.text, 20) * 39 > 217);
+  const hoehe = eng ? 350 : 330;
   const ab = (i: number) => 0.8 + i * dauer * 0.15;
   const paket = zwischen(t, [ab(n - 1) + 1, dauer * 0.92], [0, n - 1], kurve.einAus);
   const paketDa = ein(t, ab(n - 1) + 0.8, 0.4);
@@ -646,8 +655,8 @@ function Prozess({ s, t, dauer }: { s: Extract<Szene, { art: "prozess" }>; t: nu
             }}
           >
             <p style={{ fontFamily: "var(--font-geist-mono), monospace", fontSize: 24, color: farbe }}>{String(i + 1).padStart(2, "0")}</p>
-            <p style={{ marginTop: 16, fontSize: 42, fontWeight: 700, color: WEISS, letterSpacing: "-0.02em", lineHeight: 1.1 }}>{sch.titel}</p>
-            <p style={{ marginTop: 18, fontSize: 30, lineHeight: 1.3, color: "#c9d4e4" }}>{sch.text}</p>
+            <p style={{ marginTop: 16, fontSize: eng ? 36 : 42, fontWeight: 700, color: WEISS, letterSpacing: "-0.02em", lineHeight: 1.1 }}>{sch.titel}</p>
+            <p style={{ marginTop: eng ? 14 : 18, fontSize: eng ? 26 : 30, lineHeight: 1.3, color: "#c9d4e4" }}>{sch.text}</p>
           </div>
         );
       })}

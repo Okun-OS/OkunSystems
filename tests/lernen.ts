@@ -90,7 +90,7 @@ import {
   vorschau,
   type Karte,
 } from "../src/lib/akademie/lernen/vorlagenwerk";
-import { alsBericht, alsZahl, begrenze, berechne, leseFormel, leseWerte, leseZahl, pruefeRechner, rechenweg, startwerte, werteAus } from "../src/lib/akademie/lernen/rechner";
+import { alsBericht, alsZahl, begrenze, berechne, leseFormel, leseWerte, leseZahl, pruefeRechner, rechenweg, startwerte, stufeVon, werteAus } from "../src/lib/akademie/lernen/rechner";
 
 let passed = 0;
 function test(name: string, fn: () => void) {
@@ -1395,6 +1395,10 @@ test("Rechner: Formeln rechnen Punkt vor Strich, mit Klammern, Vergleichen und s
   assert.equal(rechne("a * (b - c) / 60", { a: 100, b: 8, c: 3 }), 100 * 5 / 60);
   assert.equal(rechne("min(4, 9)"), 4);
   assert.equal(rechne("max(4, 9)"), 9);
+  assert.equal(rechne("min(4, 9, 2, 7, 5)"), 2);
+  assert.equal(rechne("max(4, 9, 2, 7, 5)"), 9);
+  assert.equal(rechenweg("min(a, b, c)", { a: 4, b: 9, c: 2 }), "das Kleinste von (4; 9; 2)");
+  assert.equal(rechenweg("max(a, b)", { a: 4, b: 9 }), "das Größere von (4; 9)");
   assert.equal(rechne("runde(2.5)"), 3);
   assert.equal(rechne("auf(2.1)"), 3);
   assert.equal(rechne("ab(2.9)"), 2);
@@ -1425,7 +1429,8 @@ test("Rechner: Eine Formel ist nur Rechnen — unlesbare werden mit Grund abgele
   assert.match(formelfehler("1 2"), /steht noch „2“/);
   assert.match(formelfehler("foo(1)"), /Funktion „foo“ gibt es nicht/);
   assert.match(formelfehler("wenn(1, 2)"), /braucht 3 Angaben/);
-  assert.match(formelfehler("max(1, 2, 3)"), /braucht 2 Angaben/);
+  assert.match(formelfehler("max(1)"), /braucht mindestens 2 Angaben, hier steht 1/);
+  assert.match(formelfehler("runde(1, 2)"), /braucht 1 Angabe, hier stehen 2/);
   assert.match(formelfehler("1,5"), /steht noch/);
   // Nichts, was nach Programm aussieht, kommt durch.
   for (const f of ["a.b", "a[0]", "a = 1", "alert(1)", "1; 2", "`x`", "'x'", "a => a", "this", "1e3", "0x10", "a ? b : c", "new Date()", "process.exit()"]) {
@@ -1652,8 +1657,65 @@ test("Lektion 02.08: 20 Personen kosten 24 Euro — das Budget von 20 Euro reich
   for (const name of ["OpenAI", "Anthropic", "Google", "Gemini", "GPT", "Claude", "Mistral"]) assert.ok(!alles.includes(name), `kein Anbietername im Lernstoff: ${name}`);
 });
 
+const reife = lektion("14.01", "rechner").content;
+const profilVon = (id: string, mehr: Record<string, number> = {}) => berechne(reife.kennzahlen, leseWerte(reife.eingaben, { ...reife.szenarien.find((s) => s.id === id)!.werte, ...mehr }));
+
+test("Lektion 14.01: Die Fallkarte ergibt 1,0 von 4 — und nichts davon funktioniert belegt ohne die eine Person", () => {
+  const f = profilVon("fallkarte");
+  assert.ok(nah(f.reifegrad, 1) && nah(f.einfach, 1));
+  assert.equal(f.schwaechste, 0);
+  assert.equal(f.spanne, 2);
+  const werte = reife.szenarien[0].werte;
+  assert.deepEqual([werte.daten, werte.prozesse, werte.kompetenzen, werte.governance, werte.technik], [0, 2, 1, 1, 1]);
+  const muster = "Die Nutzung ist regelmäßig, die Übergabe ungeprüft. Lass eine zweite Person denselben Beispielfall allein bearbeiten und protokolliere jede notwendige Rückfrage.";
+  assert.ok(reife.schritte[0].aufloesung.includes(muster));
+  assert.ok(lektion("14.01", "rechner").alternative.includes(muster));
+  // Der Wortlaut des Auftrags steht im ersten Schritt.
+  assert.ok(reife.schritte[0].auftrag.includes("Bewerte Wiederholbarkeit, Dokumentation und Vertretbarkeit anhand eines Probedurchlaufs"));
+});
+
+test("Lektion 14.01: Nach der Übergabe 2,2 — Daten bleiben unbelegt; die Gewichtung ändert die Zahl, nicht das Profil", () => {
+  const nach = profilVon("uebergabe");
+  assert.ok(nah(nach.reifegrad, 2.2));
+  assert.equal(nach.schwaechste, 0);
+  assert.equal(nach.spanne, 3);
+  assert.equal(reife.szenarien[1].werte.daten, 0);
+  const luecke = profilVon("luecke");
+  assert.ok(nah(luecke.reifegrad, 2.6) && nah(luecke.einfach, 2.6));
+  const gewichtet = profilVon("luecke", { g_governance: 3 });
+  assert.equal(alsZahl(gewichtet.reifegrad, "", 1), "1,9");
+  assert.ok(nah(gewichtet.einfach, 2.6), "der ungewichtete Durchschnitt bleibt");
+  assert.equal(gewichtet.schwaechste, 0, "die schwächste Dimension bleibt");
+  assert.match(reife.schritte[1].aufloesung, /von 1,0 auf 2,2/);
+  assert.match(reife.schritte[2].aufloesung, /2,6 von 4/);
+  assert.match(reife.schritte[2].aufloesung, /sinkt der Reifegrad auf 1,9/);
+  // Keine wissenschaftliche Validierung behaupten.
+  assert.match(reife.hinweis, /kein wissenschaftlich geprüftes Verfahren und kein Zertifikat/);
+  assert.match(reife.schritte[2].aufloesung, /kein geprüftes Messinstrument/);
+  assert.ok(reife.annahmen.some((a) => /kein wissenschaftlich geprüftes Messinstrument/.test(a)));
+});
+
+test("Rechner: Stufen haben Namen — je Wert einer, sonst wird die Datei abgelehnt", () => {
+  const daten = reife.eingaben.find((e) => e.key === "daten")!;
+  assert.equal(daten.stufen?.length, 5);
+  assert.equal(stufeVon(daten, 0), "nicht belegt");
+  assert.equal(stufeVon(daten, 3), "dokumentiert und übergeben");
+  const gewicht = reife.eingaben.find((e) => e.key === "g_daten")!;
+  assert.equal(stufeVon(gewicht, 1), "einfach");
+  assert.equal(stufeVon(gewicht, 3), "dreifach");
+  assert.equal(stufeVon(kalkul.eingaben[0], 100), null, "ohne Stufen keine Beschriftung");
+  assert.ok(pruefeRechner([{ ...daten, stufen: ["a", "b"] }, reife.eingaben[1]], []).some((f) => /2 Stufen beschriftet, der Bereich hat 5 Werte/.test(f)));
+  assert.deepEqual(reife.profil?.eingaben, ["daten", "prozesse", "kompetenzen", "governance", "technik"]);
+  const roh = JSON.parse(readFileSync(path.join(process.cwd(), "content", "akademie", "lektionen", "14.01.json"), "utf8"));
+  roh.content.profil.eingaben[0] = "reifegrad";
+  assert.ok(!leseLektion(roh).ok, "das Profil zeigt Eingaben, keine Kennzahlen");
+  const md = alsBericht("Reifegrad", reife.eingaben, reife.kennzahlen, leseWerte(reife.eingaben, reife.szenarien[0].werte), reife.annahmen, "2026-12-12");
+  assert.match(md, /\| Prozesse \| 2 — wiederholbar \|/);
+  assert.match(md, /\| Gewicht: Daten \| 1 — einfach \|/);
+});
+
 test("Jede Rechner-Lektion: Szenarien im Bereich, Hervorhebungen gültig, Hinweis und Annahmen vorhanden", () => {
-  for (const id of ["02.08", "07.08", "14.03"]) {
+  for (const id of ["02.08", "07.08", "14.01", "14.03"]) {
     const c = lektion(id, "rechner").content;
     assert.deepEqual(pruefeRechner(c.eingaben, c.kennzahlen), [], id);
     assert.ok(c.szenarien.length >= 2 && c.annahmen.length >= 3 && c.hinweis.length > 40, id);

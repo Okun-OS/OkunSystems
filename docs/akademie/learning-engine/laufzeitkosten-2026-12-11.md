@@ -1,14 +1,15 @@
 # Laufzeitkosten-Test
 
-Stand: 2026-12-12T00:04:41.769Z · Server: http://localhost:3123 · 13 Lektion(en) · 29 gesperrte KI-Dienste
+Stand: 2026-12-12T00:26:51.445Z · Server: http://localhost:3123 · 15 Lektion(en) · 29 gesperrte KI-Dienste
 
 **Ergebnis: kein Verstoß.** Kein Aufruf eines KI-Dienstes, kein Schlüssel im Browser, die Bühnen laufen ohne Netz.
 
 | Lektion | Anfragen | fremde Hosts | bedient | ohne Netz bedient | Verstöße |
 |---|---|---|---|---|---|
+| [TEST] 01.02 · Eine neue technologische Ära | 59 | keine | 3 | 3 | keine |
 | [TEST] 01.04 · Die Geschichte und Evolution der KI | 59 | keine | 3 | 3 | keine |
 | [TEST] 01.05 · Wie moderne Sprachmodelle funktionieren | 55 | keine | 7 | 6 | keine |
-| [TEST] 02.08 · Abonnements, APIs und KI-Kosten verstehen | 68 | keine | 6 | 6 | keine |
+| [TEST] 02.08 · Abonnements, APIs und KI-Kosten verstehen | 70 | keine | 6 | 6 | keine |
 | [TEST] 03.02 · Die Anatomie eines professionellen Prompts | 70 | keine | 8 | 8 | keine |
 | [TEST] 03.06 · Komplexe Aufgaben systematisch zerlegen | 63 | keine | 7 | 7 | keine |
 | [TEST] 03.08 · Prompts testen, bewerten und optimieren | 55 | keine | 8 | 7 | keine |
@@ -18,11 +19,21 @@ Stand: 2026-12-12T00:04:41.769Z · Server: http://localhost:3123 · 13 Lektion(e
 | [TEST] 10.02 · Geschäftsprozesse erkennen und analysieren | 72 | keine | 7 | 7 | keine |
 | [TEST] 10.04 · Trigger, Aktionen, Bedingungen und Datenflüsse | 72 | keine | 7 | 7 | keine |
 | [TEST] 10.10 · Fehlerbehandlung, Sicherheit und Monitoring | 72 | keine | 7 | 7 | keine |
+| [TEST] 14.01 · Den eigenen KI-Reifegrad bestimmen | 70 | keine | 6 | 6 | keine |
 | [TEST] 14.03 · Wirtschaftlichkeit und KI-ROI berechnen | 70 | keine | 6 | 6 | keine |
 
 ## Gewöhnliche Anfragen der Academy
 
 Was eine Lektion beim Laden und Bedienen an den eigenen Server schickt — nichts davon erreicht einen KI-Dienst.
+
+### [TEST] 01.02 · Eine neue technologische Ära
+
+- 34 × Seitenwechsel (Vorabladen)
+- 19 × ausgelieferter Code und Schrift
+- 2 × Seite oder Datei
+- 2 × Anmeldung
+- 1 × Academy-Schnittstelle /api/akademie/lektionsasset
+- 1 × Serveraktion (Speichern, Fortschritt)
 
 ### [TEST] 01.04 · Die Geschichte und Evolution der KI
 
@@ -46,7 +57,7 @@ Ohne Netz versucht (und gescheitert, ohne die Bühne zu stören):
 
 ### [TEST] 02.08 · Abonnements, APIs und KI-Kosten verstehen
 
-- 44 × Seitenwechsel (Vorabladen)
+- 46 × Seitenwechsel (Vorabladen)
 - 19 × ausgelieferter Code und Schrift
 - 2 × Anmeldung
 - 1 × Seite oder Datei
@@ -149,6 +160,17 @@ Ohne Netz versucht (und gescheitert, ohne die Bühne zu stören):
 - 2 × Anmeldung
 - 2 × Serveraktion (Speichern, Fortschritt)
 - 1 × Seite oder Datei
+
+Ohne Netz versucht (und gescheitert, ohne die Bühne zu stören):
+- 1 × Serveraktion (Speichern, Fortschritt)
+
+### [TEST] 14.01 · Den eigenen KI-Reifegrad bestimmen
+
+- 46 × Seitenwechsel (Vorabladen)
+- 19 × ausgelieferter Code und Schrift
+- 2 × Anmeldung
+- 1 × Seite oder Datei
+- 1 × Serveraktion (Speichern, Fortschritt)
 
 Ohne Netz versucht (und gescheitert, ohne die Bühne zu stören):
 - 1 × Serveraktion (Speichern, Fortschritt)

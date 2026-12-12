@@ -155,8 +155,8 @@ nicht gelesen.
 | 0 | Befund, Referenzdesign | dieses Dokument |
 | 1 | Lektionsrahmen, Inhaltsschema, Verwaltung, Bühne, drei Referenzlektionen | gebaut und technisch geprüft; redaktionelle und rechtliche Abnahme offen — siehe [Abnahmebericht](abnahme-referenzlektionen.md) |
 | 2 | LLM Explorer (01.05), Prompt-Prüfstand (03.08), Vorlagenbibliothek (03.10); weitere Lektionen auf der Werkbank (03.06, 10.02, 10.10); Ton für Animationen | gebaut und technisch geprüft, alle sechs als Entwurf; redaktionelle und rechtliche Abnahme offen — siehe Abnahmebericht, Abschnitt 9 |
-| 3 | Weitere Animationen aus den Szenenvorlagen | begonnen: 10.01 liegt als Entwurf mit Arbeitsstimme vor, 18 offen |
-| 4 | Weitere Vorlagen: Rechner (14.03, 07.08, 02.08 als Entwurf; 14.01 offen), danach Matrix, Vergleich, Szenario, Datenlabor, Agent, Datenbank, Software, Sicherheit, Workspace | begonnen: eine von zehn Vorlagen gebaut |
+| 3 | Weitere Animationen aus den Szenenvorlagen | begonnen: 10.01 und 01.02 liegen als Entwurf mit Arbeitsstimme vor, 17 offen |
+| 4 | Weitere Vorlagen: Rechner (14.01, 14.03, 07.08, 02.08 als Entwurf), danach Matrix, Vergleich, Szenario, Datenlabor, Agent, Datenbank, Software, Sicherheit, Workspace | begonnen: eine von zehn Vorlagen gebaut |
 | 5 | Barrierefreiheit im Ganzen, rechtliche Freigabe, Import in den Kurs | danach |
 
 Der Umfang je Welle wird erst nach der Abnahme der Referenzen verbindlich.
@@ -211,7 +211,7 @@ Verwaltung unter „Lektionsinhalte“.
 
 | ID | Titel | Format | Vorlage | Stand |
 |---|---|---|---|---|
-| 01.02 | Eine neue technologische Ära | A | motion | Vorlage da |
+| 01.02 | Eine neue technologische Ära | A | motion | **Entwurf** (mit Arbeitsstimme) |
 | 01.04 | Die Geschichte und Evolution der KI | A | motion | **Referenz** |
 | 01.05 | Wie moderne Sprachmodelle funktionieren | I | llm-explorer | **Entwurf** |
 | 02.01 | Die wichtigsten KI-Anbieter und Modelle | A | motion | Vorlage da |
@@ -259,7 +259,7 @@ Verwaltung unter „Lektionsinhalte“.
 | 13.03 | Urheberrecht und KI-generierte Inhalte | I | szenario | offen; Rechtsprüfung nötig |
 | 13.04 | Deepfakes, Manipulation und Desinformation | A | motion | Vorlage da |
 | 13.05 | Prompt Injection und KI-Sicherheitsrisiken | I | sicherheit | offen |
-| 14.01 | Den eigenen KI-Reifegrad bestimmen | I | rechner | Vorlage da |
+| 14.01 | Den eigenen KI-Reifegrad bestimmen | I | rechner | **Entwurf** |
 | 14.02 | Potenziale und Anwendungsfälle identifizieren | I | matrix | offen (mehrere Anwendungsfälle nebeneinander bewerten und reihen — eigene Vorlage) |
 | 14.03 | Wirtschaftlichkeit und KI-ROI berechnen | I | rechner | **Entwurf** |
 | 14.06 | Mitarbeiter, Change Management und KI-Kompetenz | A | motion | Vorlage da |

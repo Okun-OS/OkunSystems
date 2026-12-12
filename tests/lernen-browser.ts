@@ -27,7 +27,7 @@ import puppeteer, { type Page } from "puppeteer";
 
 import { kapitelliste, untertitel } from "../src/lib/akademie/lernen/motion";
 import { bilanz, redaktionsurteile, regressionen } from "../src/lib/akademie/lernen/prompttest";
-import { alsZahl, berechne, leseWerte, rechenweg, startwerte } from "../src/lib/akademie/lernen/rechner";
+import { alsZahl, berechne, leseWerte, rechenweg, startwerte, stufeVon } from "../src/lib/akademie/lernen/rechner";
 import { leseLektion, type Lektionsinhalt } from "../src/lib/akademie/lernen/schema";
 import { alsSatz, baueModell, erzeuge, tokenisiere, verteilung } from "../src/lib/akademie/lernen/sprachmodell";
 import { vorschau } from "../src/lib/akademie/lernen/vorlagenwerk";
@@ -358,6 +358,17 @@ async function pruefeRechnerlektion(seite: Page, l: Extract<Lektionsinhalt, { te
     const balken = await anzahl(seite, 'section[aria-label="Szenarien im Vergleich"] li');
     const bild = await text(seite, 'section[aria-label="Szenarien im Vergleich"]');
     pruefe(`${c.vergleiche.length === 1 ? "der Vergleich zeigt" : `${c.vergleiche.length} Vergleiche zeigen`} jedes Szenario und den eigenen Stand`, balken === c.vergleiche.length * (c.szenarien.length + 1) && bild.includes("Dein Stand") && c.vergleiche.every((v) => bild.includes(flach(v.titel))), `${balken} Balken`);
+  }
+  if (c.profil) {
+    // Das Profil zeigt die Eingaben des Stands von eben: das erste Szenario, die erste Eingabe am Maximum.
+    const profil = await text(seite, 'section[aria-label="Profil"]');
+    const zeilen = await anzahl(seite, 'section[aria-label="Profil"] li');
+    const stufen = c.profil.eingaben.every((key) => {
+      const e = c.eingaben.find((x) => x.key === key);
+      const stufe = e ? stufeVon(e, amMaximum[key]) : null;
+      return !!e && profil.includes(flach(e.label)) && (stufe === null || profil.includes(flach(stufe)));
+    });
+    pruefe(`das Profil zeigt ${c.profil.eingaben.length} Eingaben mit der Stufe, auf der sie stehen`, zeilen === c.profil.eingaben.length && stufen, kurz(profil, 200));
   }
   const annahmen = await text(seite, 'section[aria-label="Annahmen"]');
   pruefe("die Annahmen stehen unter der Rechnung", c.annahmen.every((a) => annahmen.includes(flach(a))));

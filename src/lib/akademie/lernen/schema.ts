@@ -525,7 +525,20 @@ const rechner = z
     /** Was diese Rechnung nicht ist — steht dauerhaft über der Bühne (keine Prognose, keine Livepreise). */
     hinweis: text(20, 400),
     eingaben: z
-      .array(z.object({ key: rechnername, label: text(2, 60), einheit: z.string().max(16), min: z.number(), max: z.number(), schritt: z.number().positive(), wert: z.number(), hilfe: text(3, 240).optional() }))
+      .array(
+        z.object({
+          key: rechnername,
+          label: text(2, 60),
+          einheit: z.string().max(16),
+          min: z.number(),
+          max: z.number(),
+          schritt: z.number().positive(),
+          wert: z.number(),
+          hilfe: text(3, 240).optional(),
+          /** Wofür jeder Wert steht: je Schritt von `min` bis `max` eine Beschriftung. */
+          stufen: z.array(text(1, 40)).min(2).max(11).optional(),
+        })
+      )
       .min(2)
       .max(16),
     /** Jede Kennzahl mit ihrer Formel. Eine Formel darf Eingaben und frühere Kennzahlen nennen. */
@@ -549,6 +562,8 @@ const rechner = z
     szenarien: z.array(z.object({ id: kennung, titel: text(2, 60), beschreibung: text(5, 240), werte: z.record(z.string(), z.number()) })).min(2).max(6),
     /** Welche Kennzahlen die Szenarien nebeneinander zeigen — je Kennzahl ein Balkenbild. */
     vergleiche: z.array(z.object({ kennzahl: rechnername, titel: text(2, 80), gut: z.enum(["hoch", "niedrig"]).optional() })).max(4).default([]),
+    /** Ein Profil: ausgewählte Eingaben als Balken nebeneinander — für Einstufungen, bei denen das Muster mehr sagt als der Durchschnitt. */
+    profil: z.object({ titel: text(2, 80), eingaben: z.array(rechnername).min(2).max(8) }).optional(),
     schritte: z
       .array(z.object({ id: kennung, titel: text(2, 60), kurz: text(2, 60), ...schritttexte, fokus: z.array(rechnername).max(16).default([]) }))
       .min(1)
@@ -567,6 +582,9 @@ const rechner = z
     });
     r.vergleiche.forEach((v, i) => {
       if (!r.kennzahlen.some((k) => k.key === v.kennzahl)) ctx.addIssue({ code: "custom", path: ["vergleiche", i, "kennzahl"], message: "Diese Kennzahl gibt es nicht." });
+    });
+    r.profil?.eingaben.forEach((k, i) => {
+      if (!eingaben.has(k)) ctx.addIssue({ code: "custom", path: ["profil", "eingaben", i], message: `„${k}“ ist keine Eingabe.` });
     });
     r.schritte.forEach((s, i) => {
       for (const f of s.fokus) if (!alle.has(f)) ctx.addIssue({ code: "custom", path: ["schritte", i, "fokus"], message: `„${f}“ ist weder Eingabe noch Kennzahl.` });

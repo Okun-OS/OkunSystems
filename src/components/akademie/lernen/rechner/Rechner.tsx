@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Calculator, ChevronRight, Download, FlaskConical, Info, RotateCcw, Scale, TrendingUp } from "lucide-react";
 
-import { alsBericht, alsZahl, begrenze, berechne, leseWerte, leseZahl, rechenweg, startwerte, type Eingabe, type Werte } from "@/lib/akademie/lernen/rechner";
+import { alsBericht, alsZahl, begrenze, berechne, leseWerte, leseZahl, rechenweg, startwerte, stufeVon, type Eingabe, type Werte } from "@/lib/akademie/lernen/rechner";
 import type { RechnerInhalt } from "@/lib/akademie/lernen/schema";
 
 import { Aufloesung, Auftragskarten, Schrittband, beschriftung, feldKlasse, knopf, ladeHerunter, type Schritt } from "../teile/Schritte";
@@ -126,6 +126,16 @@ export function Rechner({ inhalt, gespeichert, onStand, titel }: { inhalt: Rechn
     return [{ v, k, reihen, groesste: Math.max(1e-9, ...zahlen.map(Math.abs)), hatMinus: zahlen.some((w) => w < 0), bester }];
   });
 
+  // Das Profil: ausgewählte Eingaben als Balken. Markiert wird, was am niedrigsten steht — wenn nicht alles gleich ist.
+  const anteil = (e: Eingabe, wert: number) => (wert - e.min) / (e.max - e.min);
+  const profilwerte = (inhalt.profil?.eingaben ?? []).flatMap((key) => {
+    const e = inhalt.eingaben.find((x) => x.key === key);
+    return e ? [{ e, wert: stand.werte[key] ?? e.wert }] : [];
+  });
+  const tiefster = Math.min(...profilwerte.map((p) => anteil(p.e, p.wert)));
+  const ungleich = profilwerte.some((p) => anteil(p.e, p.wert) !== tiefster);
+  const profil = profilwerte.map((p) => ({ ...p, unten: ungleich && anteil(p.e, p.wert) === tiefster }));
+
   return (
     <div aria-label={`Rechner: ${titel}`}>
       <p className="mb-4 flex items-start gap-2.5 rounded-xl border border-[#f5a524]/35 bg-[#f5a524]/[0.05] px-4 py-3 text-[12.5px] leading-relaxed text-[#f5c46b]">
@@ -176,9 +186,14 @@ export function Rechner({ inhalt, gespeichert, onStand, titel }: { inhalt: Rechn
                     </label>
                     <div className="grid grid-cols-[110px_1fr] items-center gap-3">
                       <Zahlfeld id={id} eingabe={e} wert={wert} onWert={(n) => setzeWert(e.key, n)}>
-                        <input type="range" aria-label={`${e.label} — Regler`} min={e.min} max={e.max} step={e.schritt} value={wert} onChange={(ev) => setzeWert(e.key, Number(ev.target.value))} className="w-full accent-[#00b8ff]" />
+                        <input type="range" aria-label={`${e.label} — Regler`} aria-valuetext={e.stufen ? `${alsEingabe(wert)} — ${stufeVon(e, wert)}` : undefined} min={e.min} max={e.max} step={e.schritt} value={wert} onChange={(ev) => setzeWert(e.key, Number(ev.target.value))} className="w-full accent-[#00b8ff]" />
                       </Zahlfeld>
                     </div>
+                    {e.stufen && (
+                      <p className="mt-1 text-[12px] leading-snug text-[#c9d4e4]">
+                        <span className="font-mono text-[#00b8ff]">{alsEingabe(wert)}</span> · {stufeVon(e, wert)}
+                      </p>
+                    )}
                     {e.hilfe && <p className="mt-1 text-[11.5px] leading-snug text-[#8a9bb0]">{e.hilfe}</p>}
                   </div>
                 );
@@ -186,42 +201,65 @@ export function Rechner({ inhalt, gespeichert, onStand, titel }: { inhalt: Rechn
             </div>
           </section>
 
-          {/* ——— Ergebnisse ——— */}
-          <section className="rounded-xl border border-[#1a2840] bg-[#0c1520] p-5" aria-label="Ergebnisse" aria-live="polite">
-            <div className="mb-3 flex flex-wrap items-center gap-2">
-              <h4 className="text-[13px] font-semibold text-[#f0f0f0]">Ergebnisse</h4>
-              <span className="flex-1" />
-              <button
-                type="button"
-                className={knopf}
-                onClick={() => ladeHerunter("rechnung.md", alsBericht(titel, inhalt.eingaben, inhalt.kennzahlen, stand.werte, inhalt.annahmen, new Date().toISOString().slice(0, 10)), "text/markdown;charset=utf-8")}
-                title="Eingaben, Ergebnisse mit Rechenweg und Annahmen als Textdatei"
-              >
-                <Download size={12} /> Rechnung
-              </button>
-            </div>
-            <dl className="space-y-2.5">
-              {inhalt.kennzahlen.map((k) => {
-                const w = ergebnisse[k.key];
-                const weg = rechenweg(k.formel, alles);
-                const wichtig = fokus.has(k.key) || k.betont;
-                return (
-                  <div key={k.key} className={`rounded-lg border px-3.5 py-3 ${wichtig ? "border-[#00b8ff]/40 bg-[#00b8ff]/[0.05]" : "border-[#12203a] bg-[#080c14]"}`}>
-                    <dt className="text-[12px] text-[#8a9bb0]">{k.label}</dt>
-                    <dd>
-                      {w === null ? (
-                        <span className="block text-[13.5px] leading-snug text-[#f5c46b]">{k.ohneWert ?? "Nicht berechenbar mit diesen Eingaben."}</span>
-                      ) : (
-                        <span className={`font-mono ${wichtig ? "text-[24px]" : "text-[18px]"} ${w < 0 ? "text-[#ff9c9c]" : "text-[#f0f0f0]"}`}>{alsZahl(w, k.einheit, k.nachkomma)}</span>
-                      )}
-                      {!(w === null && weg.startsWith("nicht berechenbar")) && <span className="mt-0.5 block font-mono text-[11px] text-[#8a9bb0]">= {weg}</span>}
-                      <span className="mt-1 block text-[11.5px] leading-snug text-[#8a9bb0]">{k.erklaerung}</span>
-                    </dd>
-                  </div>
-                );
-              })}
-            </dl>
-          </section>
+          {/* ——— Ergebnisse, darunter das Profil ——— */}
+          <div className="space-y-4">
+            <section className="rounded-xl border border-[#1a2840] bg-[#0c1520] p-5" aria-label="Ergebnisse" aria-live="polite">
+              <div className="mb-3 flex flex-wrap items-center gap-2">
+                <h4 className="text-[13px] font-semibold text-[#f0f0f0]">Ergebnisse</h4>
+                <span className="flex-1" />
+                <button
+                  type="button"
+                  className={knopf}
+                  onClick={() => ladeHerunter("rechnung.md", alsBericht(titel, inhalt.eingaben, inhalt.kennzahlen, stand.werte, inhalt.annahmen, new Date().toISOString().slice(0, 10)), "text/markdown;charset=utf-8")}
+                  title="Eingaben, Ergebnisse mit Rechenweg und Annahmen als Textdatei"
+                >
+                  <Download size={12} /> Rechnung
+                </button>
+              </div>
+              <dl className="space-y-2.5">
+                {inhalt.kennzahlen.map((k) => {
+                  const w = ergebnisse[k.key];
+                  const weg = rechenweg(k.formel, alles);
+                  const wichtig = fokus.has(k.key) || k.betont;
+                  return (
+                    <div key={k.key} className={`rounded-lg border px-3.5 py-3 ${wichtig ? "border-[#00b8ff]/40 bg-[#00b8ff]/[0.05]" : "border-[#12203a] bg-[#080c14]"}`}>
+                      <dt className="text-[12px] text-[#8a9bb0]">{k.label}</dt>
+                      <dd>
+                        {w === null ? (
+                          <span className="block text-[13.5px] leading-snug text-[#f5c46b]">{k.ohneWert ?? "Nicht berechenbar mit diesen Eingaben."}</span>
+                        ) : (
+                          <span className={`font-mono ${wichtig ? "text-[24px]" : "text-[18px]"} ${w < 0 ? "text-[#ff9c9c]" : "text-[#f0f0f0]"}`}>{alsZahl(w, k.einheit, k.nachkomma)}</span>
+                        )}
+                        {!(w === null && weg.startsWith("nicht berechenbar")) && <span className="mt-0.5 block font-mono text-[11px] text-[#8a9bb0]">= {weg}</span>}
+                        <span className="mt-1 block text-[11.5px] leading-snug text-[#8a9bb0]">{k.erklaerung}</span>
+                      </dd>
+                    </div>
+                  );
+                })}
+              </dl>
+            </section>
+            {profil.length > 0 && inhalt.profil && (
+              <section className="rounded-xl border border-[#1a2840] bg-[#0c1520] p-5" aria-label="Profil">
+                <h4 className="mb-3 text-[13px] font-semibold text-[#f0f0f0]">{inhalt.profil.titel}</h4>
+                <ul className="space-y-2.5">
+                  {profil.map(({ e, wert, unten }) => (
+                    <li key={e.key} className="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1.5">
+                      <span className="truncate text-[12.5px] text-[#c9d4e4]">{e.label}</span>
+                      <span className={`text-right text-[12px] ${unten ? "text-[#f5c46b]" : "text-[#f0f0f0]"}`}>
+                        <span className="font-mono">{alsZahl(wert, e.einheit, stellen(e.schritt))}</span>
+                        {stufeVon(e, wert) ? ` · ${stufeVon(e, wert)}` : ""}
+                        {unten && <span className="sr-only"> — niedrigster Wert im Profil</span>}
+                      </span>
+                      <span className="relative col-span-2 h-[12px] rounded-full bg-[#101b2c]" aria-hidden>
+                        <span className="absolute left-0 top-0 h-full rounded-full transition-[width] duration-300 motion-reduce:transition-none" style={{ width: `${anteil(e, wert) * 100}%`, background: unten ? "#f5a524" : "#00b8ff" }} />
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-3 text-[11.5px] text-[#8a9bb0]">Gelb: der niedrigste Wert im Profil.</p>
+              </section>
+            )}
+          </div>
         </div>
 
         {bilder.length > 0 && (

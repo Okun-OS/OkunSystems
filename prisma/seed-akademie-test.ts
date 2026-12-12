@@ -57,6 +57,8 @@ const KAPITEL = [
       { id: "test-ak-lek-r-1403", titel: "[TEST] 14.03 · Wirtschaftlichkeit und KI-ROI berechnen", art: "text", minuten: 12 },
       { id: "test-ak-lek-r-0708", titel: "[TEST] 07.08 · Marketingdaten analysieren und optimieren", art: "text", minuten: 12 },
       { id: "test-ak-lek-r-0208", titel: "[TEST] 02.08 · Abonnements, APIs und KI-Kosten verstehen", art: "text", minuten: 8 },
+      { id: "test-ak-lek-r-1401", titel: "[TEST] 14.01 · Den eigenen KI-Reifegrad bestimmen", art: "text", minuten: 10 },
+      { id: "test-ak-lek-r-0102", titel: "[TEST] 01.02 · Eine neue technologische Ära", art: "text", minuten: 6 },
       { id: "test-ak-lek-r-1002", titel: "[TEST] 10.02 · Geschäftsprozesse erkennen und analysieren", art: "text", minuten: 10 },
       { id: "test-ak-lek-r-1010", titel: "[TEST] 10.10 · Fehlerbehandlung, Sicherheit und Monitoring", art: "text", minuten: 12 },
     ],
@@ -76,6 +78,8 @@ const REFERENZEN: Record<string, string> = {
   "test-ak-lek-r-1403": "14.03",
   "test-ak-lek-r-0708": "07.08",
   "test-ak-lek-r-0208": "02.08",
+  "test-ak-lek-r-1401": "14.01",
+  "test-ak-lek-r-0102": "01.02",
   "test-ak-lek-r-1002": "10.02",
   "test-ak-lek-r-1010": "10.10",
 };
