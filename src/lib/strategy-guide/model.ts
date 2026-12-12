@@ -27,6 +27,13 @@ export interface Aufruf {
   aufwand?: Aufwand;
   /** Für die Protokollzeile, damit man sieht, welcher Schritt was kostet. */
   label: string;
+  /**
+   * Ein anderes Modell als das übliche.
+   *
+   * Nur dort, wo der Vergleich zweier Modelle selbst der Zweck ist. Alles
+   * andere läuft auf dem einen Modell, auf das die Aufträge abgestimmt sind.
+   */
+  modell?: string;
 }
 
 /** Was ein Aufruf verbraucht hat. */
@@ -65,6 +72,19 @@ export class AbgeschnittenError extends Error {
 }
 
 /**
+ * Das Modell hat die Anfrage aus Sicherheitsgründen abgelehnt.
+ *
+ * Kein Fehler der Verbindung und keiner, den ein zweiter Versuch behebt:
+ * Dieselbe Anfrage wird wieder abgelehnt und kostet wieder.
+ */
+export class VerweigertError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "VerweigertError";
+  }
+}
+
+/**
  * Ein Fehler, bei dem ein zweiter Versuch Sinn ergibt.
  *
  * Vorher wurde jeder Fehler zweimal wiederholt — auch eine abgelehnte
@@ -72,7 +92,7 @@ export class AbgeschnittenError extends Error {
  * dreifachen Preis für ein Ergebnis, das feststand.
  */
 function lohntWiederholung(e: unknown): boolean {
-  if (e instanceof AbgeschnittenError) return false;
+  if (e instanceof AbgeschnittenError || e instanceof VerweigertError) return false;
   if (e instanceof Anthropic.APIError) {
     const s = e.status ?? 0;
     return s === 408 || s === 409 || s === 429 || s >= 500;
@@ -102,7 +122,7 @@ export async function askModel(
   const begonnen = Date.now();
   try {
     const strom = client.messages.stream({
-      model: MODELL,
+      model: aufruf.modell ?? MODELL,
       max_tokens: aufruf.maxTokens ?? 16000,
       output_config: { effort: aufruf.aufwand ?? "medium" },
       system: aufruf.system,
@@ -124,6 +144,21 @@ export async function askModel(
         `${aufruf.label}: Die Antwort stieß an die Obergrenze von ` +
           `${aufruf.maxTokens ?? 16000} Token und wurde abgeschnitten.`
       );
+    }
+
+    // Eine Ablehnung kommt als gewöhnliche Antwort ohne Text. Ohne diese
+    // Prüfung sähe sie aus wie eine leere Antwort und würde zweimal
+    // wiederholt — dreimal bezahlt für ein Ergebnis, das feststand.
+    if (antwort.stop_reason === "refusal") {
+      sammler?.push({
+        label: aufruf.label,
+        eingabe: antwort.usage.input_tokens,
+        ausgabe: antwort.usage.output_tokens,
+        ausCache: antwort.usage.cache_read_input_tokens ?? 0,
+        inCache: antwort.usage.cache_creation_input_tokens ?? 0,
+        sekunden: Math.round((Date.now() - begonnen) / 100) / 10,
+      });
+      throw new VerweigertError(`${aufruf.label}: Das Modell hat die Anfrage abgelehnt.`);
     }
 
     sammler?.push({

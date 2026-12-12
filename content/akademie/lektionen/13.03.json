@@ -1,0 +1,626 @@
+{
+  "id": "13.03",
+  "moduleId": "13",
+  "type": "interactive",
+  "template": "szenario",
+  "version": 1,
+  "status": "draft",
+  "locale": "de-DE",
+  "title": "Urheberrecht und KI-generierte Inhalte",
+  "workingTitle": "Rights & Licensing Lab",
+  "practiceCase": "Wer darf das Bild verwenden?",
+  "minutes": 10,
+  "learningObjectives": [
+    "Du hältst zu fremdem Material vier Punkte fest: Herkunft, Erlaubnis, Bearbeitung und Veröffentlichung.",
+    "Du erkennst, wann ein neuer Zweck eine neue Frage ist — und dass eine KI-Bearbeitung sie nicht beantwortet.",
+    "Du gibst offene Rechtsfragen als Fragen weiter, statt sie selbst zu entscheiden."
+  ],
+  "sections": [
+    {
+      "type": "intro",
+      "title": "Einstieg",
+      "problem": "Ein Kunde schickt ein Foto für einen internen Entwurf. Später soll es in eine Anzeige.",
+      "body": "Zwischen den beiden Sätzen liegen zwei Wochen — und ein Wechsel, der leicht zu übersehen ist: Das Foto ist dasselbe, der Zweck nicht.\n\nHalte hier einen Moment an: **Was wurde dir am ersten Tag erlaubt — und was nicht?**\n\nKunde, Foto und alle Antworten in dieser Lektion sind erfunden. Sie ist keine Rechtsberatung."
+    },
+    {
+      "type": "explain",
+      "title": "Vier Punkte, die jemand gefragt haben muss",
+      "body": "Fotos können urheberrechtlich geschützt sein; das Urheberrechtsgesetz nennt Lichtbildwerke ausdrücklich unter den geschützten Werken (§ 2 UrhG). Ob und wie weit das im einzelnen Fall gilt, entscheidest nicht du — aber du sorgst dafür, dass es jemand entscheiden kann.\n\nDafür gibt es den **Rechtevermerk**. Er hält vier Punkte fest:\n\n- **Herkunft:** Von wem stammt das Material, und wer hat es geschaffen?\n- **Erlaubnis:** Wofür wurde es dir gegeben — und von wem?\n- **Bearbeitung:** Was wurde verändert, und wusste jemand davon?\n- **Veröffentlichung:** Wo erscheint es, wie lange, für wen?\n\nZwei Dinge gehen dabei leicht schief. Ein **neuer Zweck** ist eine neue Frage: „Für den Entwurf“ sagt nichts über eine Anzeige. Und eine **Bearbeitung** beantwortet keine der anderen Fragen — auch nicht, wenn ein KI-Werkzeug sie vornimmt.\n\nWas du nicht klären kannst, gibst du weiter: als Frage, nicht als Annahme."
+    },
+    {
+      "type": "stage",
+      "title": "Der Fall",
+      "instruction": "Vier Schritte. Links steht der Fall: An jeder Station entscheidest du und liest, was daraufhin geschieht und warum — danach auch, wohin die anderen Möglichkeiten geführt hätten. Rechts füllt sich der Rechtevermerk. Jeden Schritt kannst du zurücknehmen. Zwei Verläufe lassen sich oben wählen: das Foto und ein Vertragsauszug. Das Protokoll kannst du als Textdatei mitnehmen."
+    },
+    {
+      "type": "transfer",
+      "title": "Übertragung",
+      "question": "Nimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele. Was würdest du genauso machen, und an welcher Stelle brauchst du eine andere Entscheidung?",
+      "hint": "Nimm ein Bild, einen Text oder eine Datei, die du zuletzt von jemand anderem bekommen hast: Zu welchem der vier Punkte könntest du heute keine Auskunft geben?"
+    }
+  ],
+  "assets": [],
+  "runtimeAi": false,
+  "completionPolicy": "self_mark",
+  "featureFlags": [
+    "interaktive_lektionen"
+  ],
+  "sources": [
+    {
+      "title": "Produktionsmappe 13.03 · Arbeitsfassung 01",
+      "note": "Praxisfall „Wer darf das Bild verwenden?“, Auftrag und Musterlösung. Vermerk der Mappe: Fachprüfung vor Dreh und Veröffentlichung erforderlich. Keine Einzelfallberatung."
+    },
+    {
+      "title": "Praxisfall R13 zu 13.03 · Vertragsfragen für die Prüfung sammeln",
+      "note": "Vor dem Teilen eines Vertragsauszugs den Rahmen prüfen; selbst geschriebener Mustertext; nur Textbefunde und Fragen; Musterlösung mit der Rückfrage zur Lieferfrist."
+    },
+    {
+      "title": "Urheberrechtsgesetz § 2 · Geschützte Werke",
+      "url": "https://www.gesetze-im-internet.de/urhg/__2.html",
+      "note": "Von der Mappe genannte Quelle. Die Seite war aus der Entwicklungsumgebung nicht abrufbar; der Wortlaut von Absatz 1 Nummer 5 (Lichtbildwerke) ist über eine Websuche bestätigt (12. Dezember 2026). Vor Veröffentlichung am Gesetzestext prüfen."
+    }
+  ],
+  "review": {
+    "editorial": false,
+    "technical": false,
+    "legal": false
+  },
+  "alternative": "# Urheberrecht und KI-generierte Inhalte\n\n## Der Praxisfall: Wer darf das Bild verwenden?\n\n**„Ein Kunde schickt ein Foto für einen internen Entwurf. Später soll es in eine Anzeige.“**\n\nDie Aufgabe: Erstelle einen Rechtevermerk mit Herkunft, Erlaubnis, Bearbeitung und Veröffentlichung.\n\nKunde, Foto, Vertrag und alle Antworten sind erfunden. Diese Lektion ist keine Rechtsberatung.\n\n## Der Rechtevermerk\n\n| Punkt | Was im Vermerk steht |\n| --- | --- |\n| Herkunft | Vom Kunden per E-Mail; aufgenommen von einem Auszubildenden des Betriebs |\n| Erlaubnis | Zuerst: für den internen Entwurf. Für die Anzeige eigens angefragt; schriftliche Antwort mit Ort und Dauer; Fotograf und Abgebildete sind laut Kunde einverstanden |\n| Bearbeitung | Zugeschnitten und aufgehellt; vom Kunden bestätigt |\n| Veröffentlichung | Anzeige, online und gedruckt, zwölf Monate — laut schriftlicher Antwort |\n\n**Die interne Bereitstellung klärt die Werbenutzung nicht. Frage nach dem erlaubten Umfang und dokumentiere die Antwort. Eine KI-Bearbeitung ersetzt diese Klärung nicht.**\n\nOb die Auskünfte rechtlich tragen, beurteilt eine fachliche Prüfung. Der Vermerk ist ihre Grundlage: Er zeigt, wer wann was gesagt hat.\n\n## Drei Stationen\n\n1. **Das Foto kommt an.** Zwei Zeilen genügen: von wem, wofür. Wer fotografiert hat, bleibt als offene Frage stehen. Wer nichts notiert, sucht dieselbe Auskunft später einen halben Tag lang.\n2. **Der Entwurf gefällt.** Aus dem Entwurf soll eine Anzeige werden. Das ist ein anderer Zweck, also eine neue Frage: wo, wie lange, und wer kann das zusagen?\n3. **Vor der Veröffentlichung.** Was am Bild verändert wurde, ist ein eigener Punkt. Und was offen ist, geht vor dem Termin in eine fachliche Prüfung — nicht danach.\n\n## Gegenprobe\n\n| Abkürzung | Was danach im Vermerk steht |\n| --- | --- |\n| Das Foto einfach übernehmen | Unter „Veröffentlichung“ eine Annahme: eingeplant, Erlaubnis liegt nicht vor |\n| Das Foto mit einem KI-Werkzeug stark verändern | Unter „Bearbeitung“ eine zweite offene Frage; die erste ist geblieben |\n\nDas Bild sieht nach der Bearbeitung anders aus. Es ist dasselbe Foto derselben Menschen.\n\n## Derselbe Vermerk für einen Vertragsauszug\n\nPrüfe vor dem Teilen eines Vertragsauszugs, ob das Material im vorgesehenen Rahmen verwendet werden darf.\n\nEine Kundin gibt dir ihren Liefervertrag, damit du Fragen für ihre Rechtsberatung sammelst. Abschnitt 2 nennt fünf Tage Lieferzeit, Abschnitt 4 nimmt Sonderanfertigungen aus, der Auftrag ist eine Sonderanfertigung.\n\n- **Erlaubnis:** Zum Vorbereiten ja — in einem KI-Werkzeug nur ohne Namen, Preise und Originalwortlaut.\n- **Bearbeitung:** Ein selbst geschriebener Mustertext mit den beiden Regelungen.\n- **Weitergabe:** Nur Textbefunde und Fragen. Die Frist für Sonderanfertigungen ist offen. Die konkrete Rückfrage lautet „Welche Lieferfrist soll für diese Bestellung gelten?“\n\nSchlägt das Werkzeug „vermutlich zehn Tage“ vor, steht das nicht im Vertrag. Wer es übernimmt, gibt eine Auskunft weiter, die niemand gegeben hat.\n\n## Was dieses Szenario nicht kann\n\n- Diese Lektion ist keine Rechtsberatung und ersetzt keine. Sie zeigt, welche Fragen zu stellen und festzuhalten sind — nicht, wie sie rechtlich zu beantworten sind.\n- Ob ein Foto geschützt ist, wem daran Rechte zustehen und was eine Zusage abdeckt, hängt vom Einzelfall ab und gehört in eine fachliche Prüfung.\n- Abgebildete Personen können eigene Rechte haben. Auch das ist eine Frage für die Prüfung, keine, die ein Vermerk beantwortet.\n- Ein vollständiger Vermerk beweist nicht, dass eine Nutzung erlaubt ist. Er zeigt, wer wann was gesagt hat.\n- Kunde, Foto, Vertrag und alle Antworten sind erfunden.\n\n## Übertragung\n\nNimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele. Was würdest du genauso machen, und an welcher Stelle brauchst du eine andere Entscheidung?\n",
+  "content": {
+    "hinweis": "Ein vorbereiteter Fall mit festen Antworten — keine Rechtsberatung und keine Prüfung deines eigenen Materials. Niemand spielt die Gegenseite; jede Antwort steht in der Lektion. Kunde, Foto und Vertrag sind erfunden.",
+    "groessen": [
+      {
+        "key": "geklaert",
+        "label": "Geklärte Punkte",
+        "start": 0,
+        "min": 0,
+        "max": 4,
+        "gut": "hoch",
+        "erklaerung": "Punkte, zu denen jemand eine Auskunft gegeben hat."
+      },
+      {
+        "key": "aufwand",
+        "label": "Aufwand",
+        "start": 0,
+        "min": 0,
+        "max": 4,
+        "gut": "niedrig",
+        "erklaerung": "Nachfragen kostet Zeit. Wie viel, hängt davon ab, wann gefragt wird."
+      }
+    ],
+    "zugarten": [
+      {
+        "key": "nachfragen",
+        "label": "Nachfragen",
+        "ton": "gut"
+      },
+      {
+        "key": "dokumentieren",
+        "label": "Festhalten",
+        "ton": "gut"
+      },
+      {
+        "key": "pruefung",
+        "label": "Fachprüfung",
+        "ton": "gut"
+      },
+      {
+        "key": "nichts",
+        "label": "Nichts festhalten",
+        "ton": "neutral"
+      },
+      {
+        "key": "annehmen",
+        "label": "Annahme",
+        "ton": "heikel"
+      },
+      {
+        "key": "verwenden",
+        "label": "Einfach verwenden",
+        "ton": "heikel"
+      },
+      {
+        "key": "ki",
+        "label": "KI-Bearbeitung",
+        "ton": "heikel"
+      }
+    ],
+    "vermerktitel": "Rechtevermerk",
+    "vermerk": [
+      {
+        "key": "herkunft",
+        "label": "Herkunft"
+      },
+      {
+        "key": "erlaubnis",
+        "label": "Erlaubnis"
+      },
+      {
+        "key": "bearbeitung",
+        "label": "Bearbeitung"
+      },
+      {
+        "key": "veroeffentlichung",
+        "label": "Veröffentlichung oder Weitergabe"
+      }
+    ],
+    "verlaeufe": [
+      {
+        "id": "foto",
+        "titel": "Das Foto vom Kunden",
+        "beschreibung": "Ein Foto kommt für einen internen Entwurf — und soll zwei Wochen später in eine Anzeige.",
+        "start": "f1"
+      },
+      {
+        "id": "auszug",
+        "titel": "Der Vertragsauszug",
+        "beschreibung": "Ein vertraulicher Vertrag, eine Fragenliste für die Rechtsberatung — und ein KI-Werkzeug, das beim Ordnen helfen soll.",
+        "start": "a1"
+      }
+    ],
+    "stationen": [
+      {
+        "id": "f1",
+        "titel": "Das Foto kommt an",
+        "quelle": "Posteingang",
+        "lage": "Ein Kunde schickt ein Foto per E-Mail: „Für euren Entwurf.“ Es zeigt seine Werkstatt, im Hintergrund sind zwei Mitarbeitende zu erkennen. Wer das Foto aufgenommen hat, steht nicht dabei.",
+        "frage": "Was tust du, bevor das Foto in den Entwurf wandert?",
+        "moeglichkeiten": [
+          {
+            "id": "notieren",
+            "text": "Festhalten, woher das Foto kommt und wofür es geschickt wurde.",
+            "art": "dokumentieren",
+            "folge": "Zwei Zeilen in der Projektdatei: vom Kunden per E-Mail, für den internen Entwurf. Wer fotografiert hat, bleibt als offene Frage stehen.",
+            "begruendung": "Die E-Mail nennt einen Zweck, und der ist eine Erlaubnis mit Grenze: für den Entwurf. Wer das jetzt aufschreibt, weiß in zwei Wochen noch, was zugesagt war — und was nicht.",
+            "weiter": "f2",
+            "wirkung": {
+              "geklaert": 1
+            },
+            "notiz": [
+              {
+                "feld": "herkunft",
+                "text": "Vom Kunden per E-Mail erhalten; wer fotografiert hat, ist nicht bekannt"
+              },
+              {
+                "feld": "erlaubnis",
+                "text": "Laut E-Mail des Kunden: für den internen Entwurf"
+              }
+            ]
+          },
+          {
+            "id": "fragen",
+            "text": "Gleich zurückschreiben: „Wer hat das Foto aufgenommen, und wofür dürfen wir es verwenden?“",
+            "art": "nachfragen",
+            "folge": "Der Kunde antwortet am selben Tag: „Das hat unser Azubi gemacht, glaube ich. Für den Entwurf könnt ihr es nehmen.“",
+            "begruendung": "Die Antwort ist ehrlich und halb: „glaube ich“ ist keine Auskunft über die Herkunft, und „für den Entwurf“ ist keine für mehr. Aber beides steht jetzt da, mit Datum und Absender.",
+            "weiter": "f2",
+            "wirkung": {
+              "geklaert": 1,
+              "aufwand": 1
+            },
+            "notiz": [
+              {
+                "feld": "herkunft",
+                "text": "Vom Kunden per E-Mail; aufgenommen laut Kunde von einem Auszubildenden des Betriebs — nicht bestätigt"
+              },
+              {
+                "feld": "erlaubnis",
+                "text": "Für den internen Entwurf — E-Mail des Kunden"
+              }
+            ]
+          },
+          {
+            "id": "nichts",
+            "text": "Nichts — es ist ja nur für intern.",
+            "art": "nichts",
+            "folge": "Das Foto liegt im Projektordner, zwischen zwanzig anderen Bildern. Die E-Mail verschwindet im Posteingang.",
+            "begruendung": "Für den Entwurf mag das genügen. Aber ein Entwurf bleibt selten einer — und dann fragt jemand, woher das Bild kam, und niemand weiß es mehr.",
+            "weiter": "f2x"
+          }
+        ]
+      },
+      {
+        "id": "f2",
+        "titel": "Der Entwurf gefällt",
+        "quelle": "Der Kunde",
+        "lage": "Zwei Wochen später ruft der Kunde an. „Genau so. Das soll unsere Anzeige werden — mit dem Foto.“ In der Projektdatei steht: für den internen Entwurf.",
+        "frage": "Was machst du mit dem Foto?",
+        "moeglichkeiten": [
+          {
+            "id": "umfang",
+            "text": "Nach dem erlaubten Umfang fragen: „Dürfen wir das Foto für die Anzeige verwenden — wo, wie lange, und wer kann das zusagen?“",
+            "art": "nachfragen",
+            "folge": "Der Kunde klärt es im Betrieb und schreibt zurück: Anzeige online und gedruckt, zwölf Monate. Der Auszubildende, der fotografiert hat, und die beiden Mitarbeitenden im Bild seien einverstanden.",
+            "begruendung": "Die interne Bereitstellung klärt die Werbenutzung nicht. Frage nach dem erlaubten Umfang und dokumentiere die Antwort. Eine Anzeige ist ein anderer Zweck als ein Entwurf — und die Frage, wer das zusagen kann, führt zu den Personen, um die es geht.",
+            "weiter": "f3",
+            "wirkung": {
+              "geklaert": 2,
+              "aufwand": 1
+            },
+            "notiz": [
+              {
+                "feld": "erlaubnis",
+                "text": "Für die Anzeige angefragt. Schriftliche Antwort des Kunden: Anzeige online und gedruckt, zwölf Monate; der Auszubildende, der fotografiert hat, und die beiden abgebildeten Mitarbeitenden sind laut Kunde einverstanden"
+              },
+              {
+                "feld": "veroeffentlichung",
+                "text": "Anzeige, online und gedruckt, zwölf Monate — laut schriftlicher Antwort des Kunden"
+              }
+            ]
+          },
+          {
+            "id": "uebernehmen",
+            "text": "Es übernehmen — der Kunde hat das Foto selbst geschickt und will die Anzeige ja.",
+            "art": "annehmen",
+            "folge": "Die Anzeige wird mit dem Foto gestaltet. Ob der Fotograf und die beiden Personen im Bild davon wissen, hat niemand gefragt.",
+            "begruendung": "Der Wunsch des Kunden ist keine Auskunft darüber, was er zusagen kann. Zugesagt war ein Zweck: der Entwurf. Alles darüber hinaus ist eine Annahme — und sie steht jetzt im Vermerk, wo eine Antwort stehen sollte.",
+            "weiter": "f3",
+            "notiz": [
+              {
+                "feld": "veroeffentlichung",
+                "text": "Für die Anzeige eingeplant — eine Erlaubnis dafür liegt nicht vor"
+              }
+            ]
+          },
+          {
+            "id": "ki",
+            "text": "Das Foto mit einem KI-Werkzeug so stark verändern, dass es wie ein neues Bild aussieht.",
+            "art": "ki",
+            "folge": "Das Ergebnis sieht anders aus: anderes Licht, andere Farben, ein neuer Hintergrund. Es ist dasselbe Foto derselben Werkstatt mit denselben zwei Menschen.",
+            "begruendung": "Eine KI-Bearbeitung ersetzt diese Klärung nicht. Sie fügt eine Frage hinzu, statt eine zu beantworten: Durfte das Foto überhaupt bearbeitet werden? Woher es stammt und wer darauf zu sehen ist, ändert kein Filter.",
+            "weiter": "f3",
+            "notiz": [
+              {
+                "feld": "bearbeitung",
+                "text": "Mit einem KI-Werkzeug stark verändert — ohne Erlaubnis zur Bearbeitung; Herkunft und abgebildete Personen unverändert"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "f2x",
+        "titel": "Der Entwurf gefällt — woher kam das Foto?",
+        "quelle": "Der Kunde",
+        "lage": "Zwei Wochen später ruft der Kunde an. „Genau so. Das soll unsere Anzeige werden — mit dem Foto.“ In der Projektdatei steht nichts zu dem Bild. Im Team weiß niemand mehr sicher, wer es geschickt hat und wofür.",
+        "frage": "Was machst du jetzt?",
+        "moeglichkeiten": [
+          {
+            "id": "nachforschen",
+            "text": "Nachforschen und nachfragen: die E-Mail suchen, den Kunden nach Fotograf, Zweck und Umfang fragen.",
+            "art": "nachfragen",
+            "folge": "Es dauert einen halben Tag, bis die E-Mail gefunden ist. Der Kunde schreibt zurück: vom Auszubildenden aufgenommen, ursprünglich für den Entwurf; für die Anzeige sagt er zu — online und gedruckt, zwölf Monate, die Abgebildeten seien einverstanden.",
+            "begruendung": "Dieselbe Klärung wie mit Notiz, nur teurer: Was am ersten Tag zwei Zeilen gewesen wären, ist jetzt eine Suche. Die interne Bereitstellung klärt die Werbenutzung nicht — also fragst du nach dem Umfang und dokumentierst die Antwort.",
+            "weiter": "f3",
+            "wirkung": {
+              "geklaert": 3,
+              "aufwand": 2
+            },
+            "notiz": [
+              {
+                "feld": "herkunft",
+                "text": "Nachträglich geklärt: vom Kunden per E-Mail, aufgenommen von einem Auszubildenden des Betriebs"
+              },
+              {
+                "feld": "erlaubnis",
+                "text": "Ursprünglich für den internen Entwurf. Für die Anzeige angefragt. Schriftliche Antwort des Kunden: Anzeige online und gedruckt, zwölf Monate; der Auszubildende, der fotografiert hat, und die beiden abgebildeten Mitarbeitenden sind laut Kunde einverstanden"
+              },
+              {
+                "feld": "veroeffentlichung",
+                "text": "Anzeige, online und gedruckt, zwölf Monate — laut schriftlicher Antwort des Kunden"
+              }
+            ]
+          },
+          {
+            "id": "uebernehmen",
+            "text": "Es übernehmen — es lag im Projektordner, also wird es schon passen.",
+            "art": "annehmen",
+            "folge": "Die Anzeige wird mit dem Foto gestaltet. Woher es stammt und wofür es gedacht war, weiß weiterhin niemand.",
+            "begruendung": "„Es lag im Ordner“ ist keine Herkunft. Hier fehlt nicht nur die Erlaubnis für die Anzeige, sondern schon die Auskunft, von wem das Bild ist.",
+            "weiter": "f3",
+            "notiz": [
+              {
+                "feld": "veroeffentlichung",
+                "text": "Für die Anzeige eingeplant — Herkunft und Erlaubnis unbekannt"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "f3",
+        "titel": "Vor der Veröffentlichung",
+        "quelle": "Die Gestaltung",
+        "lage": "Die Anzeige ist gestaltet. Das Foto wurde zugeschnitten und aufgehellt, damit das Firmenschild lesbar ist. Morgen ist Abgabe.",
+        "frage": "Was geschieht mit dem Vermerk?",
+        "moeglichkeiten": [
+          {
+            "id": "festhalten",
+            "text": "Die Bearbeitung eintragen und den Kunden fragen, ob Zuschnitt und Aufhellung in Ordnung sind.",
+            "art": "dokumentieren",
+            "folge": "Der Kunde bestätigt kurz: zuschneiden und aufhellen ja. Die Zeile steht im Vermerk, mit Datum.",
+            "begruendung": "Bearbeitung ist ein eigener Punkt. Eine Zusage zur Verwendung sagt nicht von selbst, was an einem Bild verändert werden darf — also steht da, was verändert wurde und wer es wusste.",
+            "weiter": null,
+            "wirkung": {
+              "geklaert": 1
+            },
+            "notiz": [
+              {
+                "feld": "bearbeitung",
+                "text": "Zugeschnitten und aufgehellt; vom Kunden bestätigt"
+              }
+            ]
+          },
+          {
+            "id": "vorlegen",
+            "text": "Den Vermerk mit allem, was offen ist, zur fachlichen Prüfung geben — die Anzeige wartet so lange.",
+            "art": "pruefung",
+            "folge": "Die Abgabe verschiebt sich um zwei Tage. Die Prüfung bekommt einen Vermerk, in dem steht, was bekannt ist und was nicht.",
+            "begruendung": "Wer nicht weiß, ob eine Nutzung trägt, muss das nicht selbst entscheiden. Aber er muss es sagen — und so, dass jemand anderes damit arbeiten kann.",
+            "weiter": null,
+            "wirkung": {
+              "aufwand": 1
+            },
+            "notiz": [
+              {
+                "feld": "bearbeitung",
+                "text": "Zugeschnitten und aufgehellt — zusammen mit den offenen Punkten zur fachlichen Prüfung gegeben"
+              }
+            ]
+          },
+          {
+            "id": "raus",
+            "text": "Abgeben — es ist alles besprochen, und morgen ist Termin.",
+            "art": "verwenden",
+            "folge": "Die Anzeige geht in den Druck. Im Vermerk steht zur Bearbeitung nichts.",
+            "begruendung": "Ein Termin beantwortet keine offene Frage. Was jetzt nicht im Vermerk steht, lässt sich später nur noch behaupten.",
+            "weiter": null
+          }
+        ]
+      },
+      {
+        "id": "a1",
+        "titel": "Der Vertrag liegt vor",
+        "quelle": "Auftrag",
+        "lage": "Eine Kundin bittet dich, Fragen zu ihrem Liefervertrag zu sammeln, bevor ihre Rechtsberatung ihn prüft. Abschnitt 2 nennt fünf Tage Lieferzeit, Abschnitt 4 nimmt Sonderanfertigungen aus — und ihr Auftrag ist eine Sonderanfertigung. Du willst ein KI-Werkzeug nutzen, um die Fragen zu ordnen.",
+        "frage": "Was klärst du, bevor du Text aus dem Vertrag teilst?",
+        "moeglichkeiten": [
+          {
+            "id": "rahmen",
+            "text": "Nachfragen: „Wofür darf ich den Vertrag verwenden — und darf Text daraus in ein KI-Werkzeug?“",
+            "art": "nachfragen",
+            "folge": "Die Kundin antwortet: „Der Vertrag ist vertraulich. Zum Vorbereiten ja — aber ohne Namen, ohne Preise und nicht im Originalwortlaut.“",
+            "begruendung": "Prüfe vor dem Teilen eines Vertragsauszugs, ob das Material im vorgesehenen Rahmen verwendet werden darf. Der Vertrag gehört nicht dir, und „zum Fragen sammeln“ ist ein Rahmen wie „für den Entwurf“. Ob ein Werkzeug dazugehört, weiß nur, wer den Vertrag aus der Hand gegeben hat.",
+            "weiter": "a2",
+            "wirkung": {
+              "geklaert": 2,
+              "aufwand": 1
+            },
+            "notiz": [
+              {
+                "feld": "herkunft",
+                "text": "Liefervertrag der Kundin, vertraulich"
+              },
+              {
+                "feld": "erlaubnis",
+                "text": "Zur Vorbereitung der Prüfung; in einem KI-Werkzeug nur ohne Namen, Preise und Originalwortlaut — Auskunft der Kundin"
+              }
+            ]
+          },
+          {
+            "id": "annehmen",
+            "text": "Davon ausgehen, dass es in Ordnung ist — sie hat dir den Vertrag ja selbst geschickt.",
+            "art": "annehmen",
+            "folge": "Du öffnest das Werkzeug. Eine Auskunft, was mit dem Vertrag geschehen darf, hast du nicht.",
+            "begruendung": "Geschickt bekommen heißt: Du darfst ihn lesen. Ob er in ein Werkzeug darf, das Texte verarbeitet, ist eine andere Frage — und sie ist nicht gestellt.",
+            "weiter": "a2",
+            "notiz": [
+              {
+                "feld": "erlaubnis",
+                "text": "Angenommen, nicht erfragt: Verwendung in einem KI-Werkzeug"
+              }
+            ]
+          },
+          {
+            "id": "hochladen",
+            "text": "Den ganzen Vertrag hochladen — du brauchst ja nur zwei Abschnitte daraus.",
+            "art": "verwenden",
+            "folge": "Achtzehn Seiten mit Firmennamen, Preisen und Unterschriften liegen in einem Werkzeug. Gebraucht hättest du zwei Absätze.",
+            "begruendung": "Mehr zu teilen, als die Aufgabe braucht, macht aus einer offenen Frage ein Risiko. Und was einmal geteilt ist, lässt sich nicht zurückholen.",
+            "weiter": "a3",
+            "notiz": [
+              {
+                "feld": "veroeffentlichung",
+                "text": "Der gesamte Vertrag wurde in ein KI-Werkzeug gegeben — ob das erlaubt war, ist nicht geklärt"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "a2",
+        "titel": "Der Text für das Werkzeug",
+        "quelle": "Vorbereitung",
+        "lage": "Der Vertrag liegt vor dir, das Werkzeug ist geöffnet. Für die Fragenliste brauchst du zwei Regelungen: die Lieferzeit aus Abschnitt 2 und die Ausnahme aus Abschnitt 4.",
+        "frage": "Welchen Text gibst du hinein?",
+        "moeglichkeiten": [
+          {
+            "id": "muster",
+            "text": "Einen selbst geschriebenen Mustertext: beide Regelungen in eigenen Worten, ohne Namen und Preise.",
+            "art": "dokumentieren",
+            "folge": "Du schreibst vier Sätze: fünf Tage Lieferzeit; Sonderanfertigungen sind ausgenommen; der Auftrag ist eine Sonderanfertigung; eine Frist dafür nennt der Text nicht.",
+            "begruendung": "Die Fragen hängen an den Regelungen, nicht am Papier. Ein Mustertext trägt die Aufgabe und lässt alles zurück, was niemand außerhalb sehen muss.",
+            "weiter": "a3",
+            "wirkung": {
+              "geklaert": 1,
+              "aufwand": 1
+            },
+            "notiz": [
+              {
+                "feld": "bearbeitung",
+                "text": "Eigener Mustertext mit den Regelungen aus Abschnitt 2 und 4 — ohne Namen, Preise und Originalwortlaut"
+              }
+            ]
+          },
+          {
+            "id": "original",
+            "text": "Die beiden Abschnitte im Original kopieren — mit Firmennamen und Preisen ist es am genauesten.",
+            "art": "verwenden",
+            "folge": "Zwei Absätze Originaltext stehen im Werkzeug, mit beiden Firmennamen und dem Auftragswert.",
+            "begruendung": "Genauer wird die Fragenliste dadurch nicht: Die Lücke im Vertrag ist dieselbe. Geteilt ist jetzt aber, was für die Aufgabe nicht nötig war.",
+            "weiter": "a3",
+            "notiz": [
+              {
+                "feld": "bearbeitung",
+                "text": "Originalauszug mit Firmennamen und Preisen verwendet"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "a3",
+        "titel": "Die Fragenliste",
+        "quelle": "Das Werkzeug",
+        "lage": "Das Werkzeug ordnet in vier Spalten: Wortlaut, Abschnitt, mögliche Unklarheit, Frage. Darunter steht ein Vorschlag: „Für Sonderanfertigungen gilt vermutlich eine Lieferfrist von zehn Tagen.“ Im Vertrag steht davon nichts.",
+        "frage": "Was gibst du weiter?",
+        "moeglichkeiten": [
+          {
+            "id": "befunde",
+            "text": "Nur Textbefunde und Fragen: „Die Frist für Sonderanfertigungen ist offen. Welche Lieferfrist soll für diese Bestellung gelten?“",
+            "art": "dokumentieren",
+            "folge": "Die Kundin leitet die Liste an ihre Rechtsberatung weiter. Dort ist in einer Minute klar, worum es geht.",
+            "begruendung": "Die Frist für Sonderanfertigungen ist offen. Die konkrete Rückfrage lautet „Welche Lieferfrist soll für diese Bestellung gelten?“ Mehr gibt der Text nicht her — und mehr ist auch nicht deine Aufgabe: Befunde und Fragen, keine Auslegung.",
+            "weiter": null,
+            "wirkung": {
+              "geklaert": 1
+            },
+            "notiz": [
+              {
+                "feld": "veroeffentlichung",
+                "text": "Fragenliste an die Kundin für ihre Rechtsberatung — nur Textbefunde und Fragen, keine eigene Auslegung"
+              }
+            ]
+          },
+          {
+            "id": "zehn",
+            "text": "Die zehn Tage übernehmen — das klingt plausibel und erspart der Kundin eine Rückfrage.",
+            "art": "annehmen",
+            "folge": "In der Liste steht jetzt: „Lieferfrist für Sonderanfertigungen: zehn Tage.“ Die Kundin plant damit.",
+            "begruendung": "Die Zahl stammt nicht aus dem Vertrag, sondern aus einem Vorschlag. In deiner Liste sieht sie aus wie ein Befund. So wird aus einer Lücke im Text eine Auskunft, die niemand gegeben hat.",
+            "weiter": null,
+            "notiz": [
+              {
+                "feld": "veroeffentlichung",
+                "text": "Weitergegeben mit der Angabe „zehn Tage“ — sie steht nicht im Vertrag"
+              }
+            ]
+          },
+          {
+            "id": "vorlegen",
+            "text": "Liste und Vermerk an die Rechtsberatung geben und dazuschreiben, was du nicht klären konntest.",
+            "art": "pruefung",
+            "folge": "Die Rechtsberatung bekommt die Fragen und sieht, wie die Liste entstanden ist: welcher Text in welchem Werkzeug war und was dabei offen blieb.",
+            "begruendung": "Ein Vermerk ist auch dann nützlich, wenn nicht alles darin gut aussieht. Wer weiß, was geteilt wurde und was angenommen ist, kann es beurteilen.",
+            "weiter": null,
+            "wirkung": {
+              "aufwand": 1
+            },
+            "notiz": [
+              {
+                "feld": "veroeffentlichung",
+                "text": "Fragenliste und Vermerk an die Rechtsberatung; offene Punkte benannt"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "ausgaenge": [
+      {
+        "id": "geklaert",
+        "titel": "Der Vermerk ist vollständig",
+        "text": "Zu Herkunft, Erlaubnis, Bearbeitung und Veröffentlichung steht eine Auskunft im Vermerk, und keine davon ist eine Annahme. Ob die Auskünfte rechtlich tragen, beurteilt eine fachliche Prüfung — der Vermerk ist ihre Grundlage.",
+        "wenn": [
+          {
+            "zugart": "annehmen",
+            "hoechstens": 0
+          },
+          {
+            "zugart": "verwenden",
+            "hoechstens": 0
+          },
+          {
+            "zugart": "ki",
+            "hoechstens": 0
+          },
+          {
+            "vermerk": true,
+            "mindestens": 4
+          }
+        ]
+      },
+      {
+        "id": "vorgelegt",
+        "titel": "Offenes benannt und vorgelegt",
+        "text": "Nicht alles ist geklärt. Aber was offen ist, steht im Vermerk und liegt bei jemandem, der es beurteilen kann. Bis dahin wird nichts veröffentlicht und nichts weitergegeben, was nicht besprochen ist.",
+        "wenn": [
+          {
+            "zugart": "pruefung",
+            "mindestens": 1
+          }
+        ]
+      },
+      {
+        "id": "luecke",
+        "titel": "Verwendet mit Lücke",
+        "text": "Das Material ist verwendet, und im Vermerk steht mindestens eine Annahme oder eine Lücke. Ob das gut geht, weiß niemand — auch du nicht. Die Frage, die jetzt offen ist, hätte sich vorher stellen lassen."
+      }
+    ],
+    "grenzen": [
+      "Diese Lektion ist keine Rechtsberatung und ersetzt keine. Sie zeigt, welche Fragen zu stellen und festzuhalten sind — nicht, wie sie rechtlich zu beantworten sind.",
+      "Ob ein Foto geschützt ist, wem daran Rechte zustehen und was eine Zusage abdeckt, hängt vom Einzelfall ab und gehört in eine fachliche Prüfung.",
+      "Abgebildete Personen können eigene Rechte haben. Auch das ist eine Frage für die Prüfung, keine, die ein Vermerk beantwortet.",
+      "Ein vollständiger Vermerk beweist nicht, dass eine Nutzung erlaubt ist. Er zeigt, wer wann was gesagt hat.",
+      "Kunde, Foto, Vertrag und alle Antworten sind erfunden."
+    ],
+    "export": {
+      "datei": "rechtevermerk-protokoll.md",
+      "knopf": "Protokoll"
+    },
+    "schritte": [
+      {
+        "id": "ankunft",
+        "titel": "Das Foto",
+        "kurz": "Woher, wofür?",
+        "einfuehrung": "Ein Foto kommt per E-Mail, mit drei Wörtern Begleittext. In diesem Moment ist am leichtesten festzuhalten, was später niemand mehr weiß.",
+        "auftrag": "Spiel den Verlauf „Das Foto vom Kunden“ bis zum Ende — so, wie du im Alltag handeln würdest. Sieh dir danach an, was im Rechtevermerk steht und was fehlt.",
+        "aufloesung": "Am ersten Tag sind es zwei Zeilen: von wem das Foto kam und wofür. „Für euren Entwurf“ ist eine Erlaubnis mit einer Grenze, und wer fotografiert hat, ist eine offene Frage — beides gehört in den Vermerk, auch wenn es noch keine Antwort gibt. Wer nichts notiert, muss dieselbe Auskunft zwei Wochen später suchen: einen halben Tag statt zwei Zeilen."
+      },
+      {
+        "id": "vermerk",
+        "titel": "Der Rechtevermerk",
+        "kurz": "Vier Punkte",
+        "einfuehrung": "Aus dem Entwurf soll eine Anzeige werden. Das Foto ist dasselbe, der Zweck nicht. Jetzt entscheidet sich, ob im Vermerk Antworten stehen oder Annahmen.",
+        "auftrag": "Erstelle einen Rechtevermerk mit Herkunft, Erlaubnis, Bearbeitung und Veröffentlichung. Geh den Verlauf so, dass am Ende zu allen vier Punkten eine Auskunft steht, die jemand gegeben hat.",
+        "aufloesung": "Die interne Bereitstellung klärt die Werbenutzung nicht. Frage nach dem erlaubten Umfang und dokumentiere die Antwort. Eine KI-Bearbeitung ersetzt diese Klärung nicht. Im Vermerk steht dann: Herkunft — vom Kunden, aufgenommen von einem Auszubildenden des Betriebs. Erlaubnis — zuerst für den Entwurf, dann schriftlich für die Anzeige, mit Ort und Dauer. Bearbeitung — zugeschnitten und aufgehellt, bestätigt. Veröffentlichung — online und gedruckt, zwölf Monate. Ob das rechtlich genügt, entscheidet der Vermerk nicht. Er sorgt dafür, dass jemand es entscheiden kann."
+      },
+      {
+        "id": "gegenprobe",
+        "titel": "Gegenprobe",
+        "kurz": "Übernehmen oder verändern",
+        "einfuehrung": "Zwei Abkürzungen liegen nahe, wenn der Termin drängt: das Foto einfach übernehmen — oder es mit einem KI-Werkzeug so verändern, dass es wie ein anderes aussieht.",
+        "auftrag": "Geh den Verlauf noch zweimal: einmal mit „Es übernehmen“, einmal mit der KI-Bearbeitung. Was steht danach im Vermerk — und welche Frage ist jeweils dazugekommen?",
+        "aufloesung": "Nach dem Übernehmen steht unter „Veröffentlichung“ eine Annahme: eingeplant, Erlaubnis liegt nicht vor. Nach der KI-Bearbeitung steht unter „Bearbeitung“ eine zweite offene Frage, und die erste ist geblieben. Eine KI-Bearbeitung ersetzt diese Klärung nicht: Das Bild sieht anders aus, aber es ist dasselbe Foto derselben Menschen. Beide Wege lassen sich noch auffangen — indem der Vermerk mit allem, was offen ist, in eine fachliche Prüfung geht, bevor etwas erscheint."
+      },
+      {
+        "id": "auszug",
+        "titel": "Der Vertragsauszug",
+        "kurz": "Derselbe Vermerk, anderes Material",
+        "einfuehrung": "Die vier Punkte gelten nicht nur für Bilder. Auch ein Vertrag, den dir jemand zum Lesen gibt, hat eine Herkunft, eine Erlaubnis mit Grenze — und die Frage, was davon wohin weitergegeben wird.",
+        "auftrag": "Prüfe vor dem Teilen eines Vertragsauszugs, ob das Material im vorgesehenen Rahmen verwendet werden darf. Lade „Der Vertragsauszug“ und entscheide, was du klärst, welchen Text du in das Werkzeug gibst und was du weitergibst. Nimm am Ende das Protokoll mit.",
+        "aufloesung": "Die Kundin gibt den Rahmen vor: zum Vorbereiten ja, aber ohne Namen, Preise und Originalwortlaut. Ein selbst geschriebener Mustertext mit den beiden Regelungen trägt die Aufgabe. Und weitergegeben werden nur Textbefunde und Fragen: Die Frist für Sonderanfertigungen ist offen. Die konkrete Rückfrage lautet „Welche Lieferfrist soll für diese Bestellung gelten?“ Die zehn Tage, die das Werkzeug vorschlägt, stehen nicht im Vertrag — wer sie übernimmt, gibt eine Auskunft weiter, die niemand gegeben hat."
+      }
+    ]
+  }
+}

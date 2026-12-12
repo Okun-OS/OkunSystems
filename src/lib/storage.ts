@@ -33,6 +33,42 @@ function getBucket(): string {
   return bucket;
 }
 
+/**
+ * Liest einen Ausschnitt eines Objekts — für Videos.
+ *
+ * Ein Browser holt ein Video nicht am Stück, sondern in Bereichen: den
+ * Anfang, dann die Stelle, an die jemand springt. Die Bereichsangabe geht
+ * unverändert an den Speicher, seine Antwort unverändert zurück.
+ */
+export async function getObjectRange(
+  key: string,
+  range: string | null
+): Promise<
+  | { art: "ok"; body: ReadableStream<Uint8Array>; contentType: string | null; contentLength: number | null; contentRange: string | null }
+  | { art: "bereich_ungueltig" }
+  | null
+> {
+  const client = getR2Client();
+  try {
+    const result = await client.send(
+      new GetObjectCommand({ Bucket: getBucket(), Key: key, ...(range ? { Range: range } : {}) })
+    );
+    if (!result.Body) return null;
+    return {
+      art: "ok",
+      body: result.Body.transformToWebStream() as ReadableStream<Uint8Array>,
+      contentType: result.ContentType ?? null,
+      contentLength: typeof result.ContentLength === "number" ? result.ContentLength : null,
+      contentRange: result.ContentRange ?? null,
+    };
+  } catch (fehler) {
+    const f = fehler as { name?: string; $metadata?: { httpStatusCode?: number } };
+    if (f.name === "InvalidRange" || f.$metadata?.httpStatusCode === 416) return { art: "bereich_ungueltig" };
+    if (f.name === "NoSuchKey" || f.$metadata?.httpStatusCode === 404) return null;
+    throw fehler;
+  }
+}
+
 /** Generate a presigned GET URL for reading an R2 object. */
 export async function getPresignedReadUrl(
   key: string,

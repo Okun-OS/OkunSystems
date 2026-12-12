@@ -1,0 +1,429 @@
+{
+  "id": "11.06",
+  "moduleId": "11",
+  "type": "animated_video",
+  "template": "motion",
+  "version": 1,
+  "status": "draft",
+  "locale": "de-DE",
+  "title": "MCP und die Vernetzung von KI-Systemen",
+  "workingTitle": "MCP Architecture",
+  "practiceCase": "Wie ein Client Werkzeuge findet",
+  "minutes": 5,
+  "learningObjectives": [
+    "Du beschreibst Host, Client und Server und den Weg von der Werkzeugliste zum Aufruf.",
+    "Du erklärst MCP als Schnittstellenprotokoll: Es regelt den Austausch, nicht die Erlaubnis.",
+    "Du unterstellst einem Server keine Vertrauenswürdigkeit, nur weil er das Protokoll spricht."
+  ],
+  "sections": [
+    {
+      "type": "intro",
+      "title": "Einstieg",
+      "problem": "Ein Testserver bietet raum_lesen und raum_buchen an.",
+      "body": "Zwei Werkzeuge auf einem Testserver — eines liest, eines bucht. Wer sorgt dafür, dass ein Assistent nur das eine benutzt?\n\nDie Animation dauert gut drei Minuten. An einer Stelle hält sie an und fragt dich etwas — nimm dir die Zeit. Der Testserver und seine Werkzeuge sind erfunden."
+    },
+    {
+      "type": "stage",
+      "title": "Animation",
+      "instruction": "Leertaste startet und hält an, die Pfeiltasten springen fünf Sekunden, M schaltet den Ton. Unter der Animation stehen Kapitel und Transkript. Die Stimme ist synthetisch erzeugt; der Sprechertext läuft als Untertitel mit."
+    },
+    {
+      "type": "transfer",
+      "title": "Übertragung",
+      "question": "Welche Werkzeuge würdest du einem Assistenten zum Lesen freigeben — und welche nur mit deiner Bestätigung?",
+      "hint": "Nimm einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele. Was würdest du genauso machen, und an welcher Stelle brauchst du eine andere Entscheidung?"
+    }
+  ],
+  "assets": [
+    {
+      "id": "sprecher",
+      "kind": "audio",
+      "path": "11.06/sprecher.mp3"
+    }
+  ],
+  "runtimeAi": false,
+  "completionPolicy": "self_mark",
+  "featureFlags": [
+    "interaktive_lektionen"
+  ],
+  "sources": [
+    {
+      "title": "Produktionsmappe 11.06 · Arbeitsfassung 01",
+      "note": "Praxisfall „Wie ein Client Werkzeuge findet“, Auftrag und Musterlösung."
+    },
+    {
+      "title": "Model Context Protocol: Architecture overview",
+      "url": "https://modelcontextprotocol.io/docs/learn/architecture",
+      "note": "Host, Client und Server; Werkzeuge auflisten und aufrufen. Abgerufen am 12. Dezember 2026 (Fassung 2026-07-28). Die Mappe nennt die Einführungsseite derselben Dokumentation."
+    }
+  ],
+  "review": {
+    "editorial": false,
+    "technical": false,
+    "legal": false
+  },
+  "alternative": "# MCP und die Vernetzung von KI-Systemen\n\nEin Sprachmodell kann von sich aus keinen Raum nachschlagen und nichts buchen. Dafür braucht es Werkzeuge — und eine gemeinsame Sprache, um sie anzusprechen. Eine solche Sprache ist **MCP**, das Model Context Protocol.\n\n## Der Praxisfall: Wie ein Client Werkzeuge findet\n\n**„Ein Testserver bietet raum_lesen und raum_buchen an.“**\n\nDas eine Werkzeug sieht nur nach. Das andere verändert etwas.\n\nDie Aufgabe: Zeichne Host, MCP-Client und Server. Simuliere die Werkzeugliste und wähle nur die Lesefunktion aus.\n\n## Host, Client, Server\n\n| Rolle | Was sie ist |\n| --- | --- |\n| Host | die Anwendung, in der das Modell arbeitet |\n| Client | hält im Host die Verbindung zu einem Server |\n| Server | bietet Werkzeuge an — hier `raum_lesen` und `raum_buchen` |\n\nDer Client vermittelt — er entscheidet nicht.\n\n## Finden, wählen, aufrufen\n\n1. **Liste:** Der Client fragt den Server, welche Werkzeuge es gibt.\n2. **Auswahl:** Freigegeben wird nur `raum_lesen`.\n3. **Aufruf:** `raum_lesen` für Raum Nord.\n4. **Ergebnis:** Kapazität 12 Personen.\n\nEntdecken heißt nicht benutzen dürfen.\n\n## Was MCP regelt — und was nicht\n\nMCP legt fest, wie Anwendungen Werkzeuge finden und aufrufen — einheitlich, egal von wem der Server stammt. Es ist ein Protokoll, kein Gütesiegel: Es sagt, wie ein Aufruf aussieht, nicht, ob er erlaubt sein sollte.\n\n**Der Client vermittelt den Aufruf an den Server. MCP standardisiert den Austausch. Die Freigabe für eine Buchung ergibt sich daraus nicht. Unser Test endet mit der Kapazität.**\n\n## Wer entscheidet\n\n- Der **Server** bietet an, was er kann.\n- Der **Host** legt fest, welche Werkzeuge freigegeben sind.\n- Ein **Mensch** gibt frei, was etwas verändert — wie eine Buchung.\n\nDie Berechtigung liegt beim Host und beim Menschen, nicht im Protokoll.\n\n## Die Gegenprobe: ein fremder Server\n\nEin Server unbekannter Herkunft spricht dasselbe Protokoll. Vertrauenswürdig ist er deshalb nicht. Vor der Freigabe steht die Frage: Wer betreibt ihn, und was tun seine Werkzeuge wirklich?\n\n## Das nimmst du mit\n\n- Host, Client und Server: Der Client vermittelt zwischen Anwendung und Werkzeugen.\n- MCP standardisiert, wie Werkzeuge gefunden und aufgerufen werden.\n- Entdecken heißt nicht benutzen dürfen: Freigaben setzt der Host.\n- Ein Protokoll macht keinen Server vertrauenswürdig.\n\n## Übertragung\n\nWelche Werkzeuge würdest du einem Assistenten zum Lesen freigeben — und welche nur mit deiner Bestätigung?\n",
+  "next": "11.07",
+  "content": {
+    "fps": 30,
+    "ton": "sprecher",
+    "szenen": [
+      {
+        "id": "titel",
+        "art": "titel",
+        "dauer": 16,
+        "kapitel": "Einstieg",
+        "kennung": "11.06",
+        "titel": "MCP und die Vernetzung von KI-Systemen",
+        "untertitel": "Wie ein Client Werkzeuge findet",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Ein Sprachmodell kann von sich aus keinen Raum nachschlagen und nichts buchen."
+          },
+          {
+            "at": 6.8,
+            "text": "Dafür braucht es Werkzeuge — und eine gemeinsame Sprache, um sie anzusprechen. Eine solche Sprache ist MCP."
+          }
+        ]
+      },
+      {
+        "id": "fall",
+        "art": "fallstudie",
+        "dauer": 14,
+        "kapitel": "Der Praxisfall",
+        "ueberschrift": "Ein Testserver",
+        "absender": "Testserver · Werkzeugliste",
+        "nachricht": "Ein Testserver bietet raum_lesen und raum_buchen an.",
+        "markierung": "raum_lesen und raum_buchen",
+        "notizen": [
+          {
+            "at": 8.3,
+            "text": "raum_lesen: sieht nur nach"
+          },
+          {
+            "at": 10.100000000000001,
+            "text": "raum_buchen: verändert etwas"
+          }
+        ],
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Der Fall: Ein Testserver bietet zwei Werkzeuge an."
+          },
+          {
+            "at": 4.8,
+            "text": "Raum lesen und Raum buchen."
+          },
+          {
+            "at": 8.3,
+            "text": "Das eine sieht nur nach. Das andere verändert etwas."
+          }
+        ]
+      },
+      {
+        "id": "denkpause",
+        "art": "frage",
+        "dauer": 13,
+        "ueberschrift": "Denkpause",
+        "haltepunkt": true,
+        "frage": "Was braucht es, damit ein Modell „raum_lesen“ aufrufen kann — und wer erlaubt das?",
+        "hinweis": "Zeichne Host, MCP-Client und Server.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Halte hier für einen Moment an."
+          },
+          {
+            "at": 4.0,
+            "text": "Zeichne Host, MCP-Client und Server. Simuliere die Werkzeugliste und wähle nur die Lesefunktion aus."
+          }
+        ]
+      },
+      {
+        "id": "rollen",
+        "art": "prozess",
+        "dauer": 18,
+        "kapitel": "Drei Rollen",
+        "ueberschrift": "Host, Client, Server",
+        "schritte": [
+          {
+            "titel": "Host",
+            "text": "Die Anwendung, in der das Modell arbeitet.",
+            "ton": "tief"
+          },
+          {
+            "titel": "Client",
+            "text": "Hält im Host die Verbindung zu einem Server.",
+            "ton": "generativ"
+          },
+          {
+            "titel": "Server",
+            "text": "Bietet Werkzeuge an.",
+            "ton": "regel"
+          }
+        ],
+        "fazit": "Der Client vermittelt — er entscheidet nicht.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Drei Rollen gehören dazu."
+          },
+          {
+            "at": 4.0,
+            "text": "Der Host: die Anwendung, in der das Modell arbeitet."
+          },
+          {
+            "at": 8.5,
+            "text": "Der Client: Er hält im Host die Verbindung zu einem Server."
+          },
+          {
+            "at": 13.5,
+            "text": "Und der Server: Er bietet Werkzeuge an."
+          }
+        ]
+      },
+      {
+        "id": "ablauf",
+        "art": "prozess",
+        "dauer": 22,
+        "kapitel": "Der Ablauf",
+        "ueberschrift": "Finden, wählen, aufrufen",
+        "schritte": [
+          {
+            "titel": "Liste",
+            "text": "Welche Werkzeuge gibt es?",
+            "ton": "tief"
+          },
+          {
+            "titel": "Auswahl",
+            "text": "Freigegeben: nur raum_lesen.",
+            "ton": "lernen"
+          },
+          {
+            "titel": "Aufruf",
+            "text": "raum_lesen für Raum Nord.",
+            "ton": "generativ"
+          },
+          {
+            "titel": "Ergebnis",
+            "text": "Kapazität: 12 Personen.",
+            "ton": "regel"
+          }
+        ],
+        "fazit": "Entdecken heißt nicht benutzen dürfen.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Der Ablauf hat vier Schritte."
+          },
+          {
+            "at": 4.0,
+            "text": "Der Client fragt den Server: Welche Werkzeuge gibt es?"
+          },
+          {
+            "at": 8.6,
+            "text": "Aus der Liste wird nur die Lesefunktion freigegeben."
+          },
+          {
+            "at": 13.1,
+            "text": "Dann der Aufruf: Raum lesen für Raum Nord."
+          },
+          {
+            "at": 16.9,
+            "text": "Und das Ergebnis kommt zurück: zwölf Personen."
+          }
+        ]
+      },
+      {
+        "id": "mcp",
+        "art": "definition",
+        "dauer": 19,
+        "begriff": "MCP",
+        "erklaerung": "Model Context Protocol: eine gemeinsame Regel dafür, wie Anwendungen Werkzeuge finden und aufrufen. Ein Protokoll — kein Gütesiegel.",
+        "beispiel": "MCP sagt, wie ein Aufruf aussieht. Nicht, ob er erlaubt sein sollte.",
+        "ton": "tief",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "MCP steht für Model Context Protocol."
+          },
+          {
+            "at": 4.0,
+            "text": "Es legt fest, wie Anwendungen Werkzeuge finden und aufrufen — einheitlich, egal von wem der Server stammt."
+          },
+          {
+            "at": 12.2,
+            "text": "Es ist ein Protokoll. Ob ein Server vertrauenswürdig ist, sagt es nicht."
+          }
+        ]
+      },
+      {
+        "id": "regelt",
+        "art": "vergleich",
+        "dauer": 16,
+        "kapitel": "Auflösung",
+        "ueberschrift": "Was MCP regelt — und was nicht",
+        "etikett": "Im Fall",
+        "spalten": [
+          {
+            "titel": "MCP regelt",
+            "kern": "Wie Werkzeuge aufgelistet und aufgerufen werden.",
+            "urteil": "Der Client vermittelt raum_lesen an den Server.",
+            "ton": "lernen"
+          },
+          {
+            "titel": "MCP regelt nicht",
+            "kern": "Ob ein Werkzeug benutzt werden darf.",
+            "urteil": "Für raum_buchen gibt es keine Freigabe.",
+            "ton": "regel"
+          }
+        ],
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Der Client vermittelt den Aufruf an den Server. MCP standardisiert den Austausch."
+          },
+          {
+            "at": 7.0,
+            "text": "Die Freigabe für eine Buchung ergibt sich daraus nicht."
+          },
+          {
+            "at": 11.7,
+            "text": "Unser Test endet mit der Kapazität."
+          }
+        ]
+      },
+      {
+        "id": "entscheidet",
+        "art": "prozess",
+        "dauer": 19,
+        "kapitel": "Berechtigungen",
+        "ueberschrift": "Wer entscheidet",
+        "schritte": [
+          {
+            "titel": "Server",
+            "text": "Bietet an, was er kann.",
+            "ton": "regel"
+          },
+          {
+            "titel": "Host",
+            "text": "Legt fest, welche Werkzeuge freigegeben sind.",
+            "ton": "tief"
+          },
+          {
+            "titel": "Mensch",
+            "text": "Gibt frei, was etwas verändert.",
+            "ton": "lernen"
+          }
+        ],
+        "fazit": "Die Berechtigung liegt beim Host und beim Menschen — nicht im Protokoll.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Wer entscheidet also, was benutzt wird?"
+          },
+          {
+            "at": 4.1,
+            "text": "Der Server bietet nur an."
+          },
+          {
+            "at": 7.6,
+            "text": "Der Host legt fest, welche Werkzeuge freigegeben sind."
+          },
+          {
+            "at": 12.2,
+            "text": "Und was etwas verändert — wie eine Buchung —, gibt ein Mensch frei."
+          }
+        ]
+      },
+      {
+        "id": "gegenprobe",
+        "art": "vergleich",
+        "dauer": 18,
+        "ueberschrift": "Gegenprobe: ein fremder Server",
+        "etikett": "Folge",
+        "spalten": [
+          {
+            "titel": "Bekannter Testserver",
+            "kern": "Bekannte Herkunft, zwei beschriebene Werkzeuge.",
+            "urteil": "Lesefunktion freigeben.",
+            "ton": "lernen"
+          },
+          {
+            "titel": "Unbekannter Server",
+            "kern": "Spricht dasselbe Protokoll — Herkunft unklar.",
+            "urteil": "Erst prüfen: Wer betreibt ihn, was tun seine Werkzeuge?",
+            "ton": "regel"
+          }
+        ],
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Die Gegenprobe: ein Server unbekannter Herkunft."
+          },
+          {
+            "at": 4.7,
+            "text": "Er spricht dasselbe Protokoll. Vertrauenswürdig ist er deshalb nicht."
+          },
+          {
+            "at": 10.4,
+            "text": "Vor der Freigabe steht die Frage: Wer betreibt ihn, und was tun seine Werkzeuge wirklich?"
+          }
+        ]
+      },
+      {
+        "id": "fazit",
+        "art": "zusammenfassung",
+        "dauer": 23,
+        "kapitel": "Zusammenfassung",
+        "ueberschrift": "Das nimmst du mit",
+        "punkte": [
+          "Host, Client und Server: Der Client vermittelt zwischen Anwendung und Werkzeugen.",
+          "MCP standardisiert, wie Werkzeuge gefunden und aufgerufen werden.",
+          "Entdecken heißt nicht benutzen dürfen: Freigaben setzt der Host.",
+          "Ein Protokoll macht keinen Server vertrauenswürdig."
+        ],
+        "ausblick": "Weiter mit 11.07 · Einen eigenen Recherche-Agenten entwickeln",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Host, Client und Server: Der Client vermittelt zwischen Anwendung und Werkzeugen."
+          },
+          {
+            "at": 7.0,
+            "text": "MCP standardisiert, wie Werkzeuge gefunden und aufgerufen werden."
+          },
+          {
+            "at": 12.4,
+            "text": "Entdecken heißt nicht benutzen dürfen: Freigaben setzt der Host."
+          },
+          {
+            "at": 17.7,
+            "text": "Und ein Protokoll macht keinen Server vertrauenswürdig."
+          }
+        ]
+      },
+      {
+        "id": "transfer",
+        "art": "frage",
+        "dauer": 15,
+        "kapitel": "Übertragung",
+        "ueberschrift": "Jetzt dein Fall",
+        "haltepunkt": false,
+        "frage": "Welche Werkzeuge würdest du einem Assistenten zum Lesen freigeben — und welche nur mit deiner Bestätigung?",
+        "hinweis": "Nimm einen eigenen Fall und ersetze die Angaben durch erfundene.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Nimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele."
+          },
+          {
+            "at": 6.9,
+            "text": "Welche Werkzeuge würdest du zum Lesen freigeben — und welche nur mit deiner Bestätigung?"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -2,7 +2,12 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { CheckCircle2, Loader2, PenLine, Sparkles, Target } from "lucide-react";
+import { CheckCircle2, Lightbulb, Loader2, PenLine, Sparkles, Target } from "lucide-react";
+
+import type { Spielkarte } from "@/lib/akademie/spiele";
+import type { Musterloesung } from "@/lib/akademie/uebung";
+
+import { Spiel } from "./Spiel";
 
 type Rueckmeldung = {
   punkte: number;
@@ -15,7 +20,8 @@ type Lauf = {
   runde: number;
   eingabe: string;
   ergebnis: string;
-  punkte: number;
+  /** Null, wenn Übungen gerade nicht bewertet werden. */
+  punkte: number | null;
   bestanden: boolean;
   rueckmeldung: Rueckmeldung;
   letzteRunde: boolean;
@@ -42,12 +48,15 @@ export function Uebung({
   schritte = [],
   eigenerKontext = null,
   laufId = null,
+  spiel = null,
+  loesung = null,
 }: {
   aufgabeId: string;
   art: string;
   titel: string;
   auftrag: string;
-  xp: number;
+  /** Null, wenn XP gerade nicht gezeigt werden. */
+  xp: number | null;
   schwelle: number;
   bereitsBestanden: boolean;
   /** Bei „Wo klemmt's?": der Ablauf zur Auswahl. */
@@ -56,6 +65,10 @@ export function Uebung({
   eigenerKontext?: string[] | null;
   /** In der Prüfung: der Lauf, zu dem dieser Versuch gehört. */
   laufId?: string | null;
+  /** Bei Spielen: die Bausteine. Dann gibt es kein Textfeld. */
+  spiel?: Spielkarte | null;
+  /** Die Musterlösung, wenn sie schon gezeigt werden darf. */
+  loesung?: Musterloesung | null;
 }) {
   const router = useRouter();
   const [wahl, setWahl] = useState<number | null>(null);
@@ -63,6 +76,7 @@ export function Uebung({
   const [laeuft, setLaeuft] = useState(false);
   const [fehler, setFehler] = useState<string | null>(null);
   const [laeufe, setLaeufe] = useState<Lauf[]>([]);
+  const [muster, setMuster] = useState<Musterloesung | null>(loesung);
 
   const letzter = laeufe[laeufe.length - 1] ?? null;
   const geschafft = bereitsBestanden || laeufe.some((l) => l.bestanden);
@@ -77,11 +91,11 @@ export function Uebung({
   async function schicken(e: React.FormEvent) {
     e.preventDefault();
     if (istEngpass && wahl === null) {
-      setFehler("Wählen Sie zuerst einen Schritt.");
+      setFehler("Wähle zuerst einen Schritt.");
       return;
     }
     if (text.trim().length < 10) {
-      setFehler("Schreiben Sie ein paar Sätze mehr.");
+      setFehler("Schreib ein paar Sätze mehr.");
       return;
     }
     setFehler(null);
@@ -114,40 +128,45 @@ export function Uebung({
           letzteRunde: daten.letzteRunde,
         },
       ]);
+      if (daten.loesung) setMuster(daten.loesung);
       setText("");
       setWahl(null);
       // In der Prüfung zählt die Seite mit, wie viele Aufgaben offen sind —
       // die Zahl muss stimmen, sobald eine beantwortet ist.
-      if (laufId) router.refresh();
+      if (laufId || daten.bestanden) router.refresh();
     } catch {
-      setFehler("Keine Verbindung. Ihr Text steht noch da.");
+      setFehler("Keine Verbindung. Dein Text steht noch da.");
     } finally {
       setLaeuft(false);
     }
   }
 
   return (
-    <div className="bg-[#0c1520] border border-[#1a2840] rounded-xl p-6">
+    <div id={`uebung-${aufgabeId}`} className="scroll-mt-6 bg-[#0c1520] border border-[#1a2840] rounded-xl p-6">
       <div className="flex items-start justify-between gap-4 mb-4">
         <div className="flex items-center gap-2 min-w-0">
           <Target size={16} className="text-[#00b8ff] shrink-0" />
           <h3 className="text-[#f0f0f0] font-semibold text-sm truncate">{titel}</h3>
         </div>
-        <span className="text-[11px] text-[#5b6b7f] shrink-0">
-          {geschafft ? "geschafft" : `${xp} XP ab ${schwelle} Punkten`}
+        <span className="text-[11px] text-[#7b8da5] shrink-0">
+          {spiel && <span className="mr-2 text-[#8a9bb0]">{spiel.name}</span>}
+          {geschafft ? "geschafft" : xp !== null ? `${xp} XP ab ${schwelle} Punkten` : ""}
         </span>
       </div>
 
       <p className="text-[#a8b5c6] text-sm leading-relaxed whitespace-pre-wrap mb-5">{auftrag}</p>
 
+      {spiel && <Spiel aufgabeId={aufgabeId} karte={spiel} schwelle={schwelle} laufId={laufId} loesungAmAnfang={loesung} />}
+      {!spiel && <>
+
       {laeufe.map((l, i) => (
         <div key={i} className="mb-5 border-l-2 border-[#1a2840] pl-4">
-          <p className="text-[11px] uppercase tracking-wide text-[#5b6b7f] mb-2">
-            {l.runde === 1 ? "Ihr erster Auftrag" : "Ihr überarbeiteter Auftrag"}
+          <p className="text-[11px] uppercase tracking-wide text-[#7b8da5] mb-2">
+            {l.runde === 1 ? "Dein erster Auftrag" : "Dein überarbeiteter Auftrag"}
           </p>
           <p className="text-[12.5px] text-[#8b9bb0] whitespace-pre-wrap mb-3">{l.eingabe}</p>
 
-          <p className="text-[11px] uppercase tracking-wide text-[#5b6b7f] mb-2 flex items-center gap-1.5">
+          <p className="text-[11px] uppercase tracking-wide text-[#7b8da5] mb-2 flex items-center gap-1.5">
             <Sparkles size={11} /> {istEngpass ? "Der Ablauf in Zahlen" : "Was dabei herauskam"}
           </p>
           <div className="bg-[#080c14] border border-[#12203a] rounded-lg p-4 mb-3">
@@ -156,16 +175,18 @@ export function Uebung({
             </p>
           </div>
 
-          <div className="flex items-center gap-2 mb-2">
-            <span
-              className={`text-sm font-semibold ${
-                l.bestanden ? "text-[#4ade80]" : l.punkte >= 50 ? "text-[#f59e0b]" : "text-[#ff6b6b]"
-              }`}
-            >
-              {l.punkte} Punkte
-            </span>
-            {l.bestanden && <CheckCircle2 size={14} className="text-[#4ade80]" />}
-          </div>
+          {l.punkte !== null && (
+            <div className="flex items-center gap-2 mb-2">
+              <span
+                className={`text-sm font-semibold ${
+                  l.bestanden ? "text-[#4ade80]" : l.punkte >= 50 ? "text-[#f59e0b]" : "text-[#ff6b6b]"
+                }`}
+              >
+                {l.punkte} Punkte
+              </span>
+              {l.bestanden && <CheckCircle2 size={14} className="text-[#4ade80]" />}
+            </div>
+          )}
 
           {l.rueckmeldung.staerken.length > 0 && (
             <ul className="mb-2 space-y-0.5">
@@ -201,13 +222,13 @@ export function Uebung({
       ) : geschafft ? (
         <div className="flex items-center gap-2 text-[#4ade80] text-sm">
           <CheckCircle2 size={15} />
-          <span>Geschafft. Sie können die Übung jederzeit wiederholen.</span>
+          <span>Geschafft. Du kannst die Übung jederzeit wiederholen.</span>
         </div>
       ) : (
         <form onSubmit={schicken}>
           {zweiteRunde && (
             <p className="text-[12px] text-[#00b8ff] mb-2">
-              Jetzt noch einmal — mit dem, was Ihnen aufgefallen ist.
+              Jetzt noch einmal — mit dem, was dir aufgefallen ist.
             </p>
           )}
 
@@ -232,7 +253,7 @@ export function Uebung({
                       className="accent-[#00b8ff]"
                     />
                     <span className="text-[12.5px] text-[#c9d4e4] flex-1 min-w-0">{s.name}</span>
-                    <span className="text-[11px] text-[#5b6b7f] shrink-0">
+                    <span className="text-[11px] text-[#7b8da5] shrink-0">
                       {s.minuten} min × {s.jeMonat} = {stunden} h
                       {!s.vonHand && " · läuft automatisch"}
                     </span>
@@ -244,8 +265,8 @@ export function Uebung({
 
           {eigenerKontext && eigenerKontext.length > 0 && (
             <div className="mb-3 rounded-lg border border-[#12203a] bg-[#080c14] px-3 py-2.5">
-              <p className="text-[10px] uppercase tracking-wide text-[#5b6b7f] mb-1.5">
-                Aus Ihrem Blueprint — falls es hilft
+              <p className="text-[10px] uppercase tracking-wide text-[#7b8da5] mb-1.5">
+                Aus deinem Blueprint — falls es hilft
               </p>
               <ul className="space-y-0.5">
                 {eigenerKontext.map((k, i) => (
@@ -262,16 +283,16 @@ export function Uebung({
             rows={5}
             placeholder={
               istEngpass
-                ? "Warum dieser Schritt zuerst? Rechnen Sie mit den Zahlen."
+                ? "Warum dieser Schritt zuerst? Rechne mit den Zahlen."
                 : zweiteRunde
-                  ? "Ihr überarbeiteter Auftrag…"
+                  ? "Dein überarbeiteter Auftrag…"
                   : art === "eigener_betrieb"
-                    ? "Ihr Fall und Ihr Auftrag — mit Zahlen, Programmen und Beteiligten…"
-                    : "Schreiben Sie den Auftrag…"
+                    ? "Dein Fall und dein Auftrag — mit Zahlen, Programmen und Beteiligten…"
+                    : "Schreib den Auftrag…"
             }
             disabled={laeuft}
             className="w-full bg-[#080c14] border border-[#1a2840] rounded-lg px-4 py-3 text-sm
-              text-[#f0f0f0] placeholder-[#4a5568] focus:border-[#00b8ff] focus:outline-none
+              text-[#f0f0f0] placeholder-[#7b8da5] focus:border-[#00b8ff] focus:outline-none
               disabled:opacity-60 resize-y"
           />
           {fehler && <p className="text-[#ff6b6b] text-xs mt-2">{fehler}</p>}
@@ -292,6 +313,18 @@ export function Uebung({
           </button>
         </form>
       )}
+
+      {muster?.text && !inPruefung && (
+        <details className="mt-5 rounded-lg border border-[#1a2840] bg-[#080c14]">
+          <summary className="flex cursor-pointer items-center gap-2 px-4 py-3 text-xs text-[#c9d4e4] hover:text-[#f0f0f0]">
+            <Lightbulb size={14} className="text-[#00b8ff]" /> Musterlösung ansehen
+          </summary>
+          <p className="whitespace-pre-wrap border-t border-[#12203a] px-4 py-3.5 text-[13px] leading-relaxed text-[#c9d4e4]">
+            {muster.text}
+          </p>
+        </details>
+      )}
+      </>}
     </div>
   );
 }

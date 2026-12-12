@@ -6,7 +6,8 @@ import { auth } from "@/auth";
 import { db } from "@/lib/db";
 import { leseEngpass } from "@/lib/akademie/aufgaben";
 import { istFreigegeben } from "@/lib/akademie/zugriff";
-import { eigenerKontext } from "@/lib/akademie/uebung";
+import { istSpielart, spielkarte } from "@/lib/akademie/spiele";
+import { eigenerKontext, mischschluessel } from "@/lib/akademie/uebung";
 
 import { Uebung } from "../../lektion/[id]/Uebung";
 import { schliesseAb } from "../aktionen";
@@ -57,11 +58,29 @@ export default async function LaufSeite({ params }: { params: Promise<{ laufId: 
 
   if (lauf.beendetAm) {
     return (
-      <div className="max-w-[560px] mx-auto bg-[#0c1520] border border-[#1a2840] rounded-xl p-8 text-center">
-        <Award
-          size={24}
-          className={`mx-auto mb-4 ${lauf.bestanden ? "text-[#4ade80]" : "text-[#5b6b7f]"}`}
-        />
+      <div className="ak-auf max-w-[560px] mx-auto bg-[#0c1520] border border-[#1a2840] rounded-xl p-8 text-center">
+        {lauf.bestanden ? (
+          <div className="relative mx-auto mb-5 h-20 w-20">
+            <span className="ak-glimmen absolute inset-2 rounded-full bg-[#4ade80]/20 blur-lg" aria-hidden />
+            <svg viewBox="0 0 80 80" className="absolute inset-0 -rotate-90" aria-hidden>
+              <circle cx="40" cy="40" r="36" fill="none" stroke="#12203a" strokeWidth="2" />
+              <circle
+                cx="40"
+                cy="40"
+                r="36"
+                fill="none"
+                stroke="#4ade80"
+                strokeWidth="2"
+                strokeLinecap="round"
+                pathLength={1}
+                className="ak-zeichnen"
+              />
+            </svg>
+            <Award size={30} className="absolute inset-0 m-auto text-[#4ade80]" aria-hidden />
+          </div>
+        ) : (
+          <Award size={24} className="mx-auto mb-4 text-[#7b8da5]" aria-hidden />
+        )}
         <h1 className="text-xl font-bold text-[#f0f0f0] mb-2">
           {lauf.bestanden ? "Bestanden" : "Diesmal nicht"}
         </h1>
@@ -77,7 +96,7 @@ export default async function LaufSeite({ params }: { params: Promise<{ laufId: 
           </Link>
         )}
         {!lauf.bestanden && (
-          <p className="text-[11px] text-[#5b6b7f]">
+          <p className="text-[11px] text-[#7b8da5]">
             Ein neuer Anlauf ist morgen möglich. Bis dahin lohnt sich das Üben.
           </p>
         )}
@@ -118,7 +137,7 @@ export default async function LaufSeite({ params }: { params: Promise<{ laufId: 
               <span className="text-sm text-[#8b9bb0] flex-1 min-w-0 truncate">
                 {i + 1}. {a.titel}
               </span>
-              <span className="text-[11px] text-[#5b6b7f] shrink-0">beantwortet</span>
+              <span className="text-[11px] text-[#7b8da5] shrink-0">beantwortet</span>
             </div>
           ) : (
             <Uebung
@@ -127,12 +146,13 @@ export default async function LaufSeite({ params }: { params: Promise<{ laufId: 
               art={a.art}
               titel={`${i + 1}. ${a.titel}`}
               auftrag={a.auftrag}
-              xp={a.xp}
+              xp={null}
               schwelle={a.schwelle}
               bereitsBestanden={false}
               schritte={a.art === "engpass" ? (leseEngpass(a.konfig)?.schritte ?? []) : []}
               eigenerKontext={a.art === "eigener_betrieb" ? kontext : null}
               laufId={lauf.id}
+              spiel={istSpielart(a.art) ? spielkarte(a.art, a.konfig, mischschluessel(a.id, user.id as string)) : null}
             />
           )
         )}
@@ -144,7 +164,7 @@ export default async function LaufSeite({ params }: { params: Promise<{ laufId: 
           type="submit"
           disabled={offen.length > 0}
           className="bg-[#00b8ff] text-black font-semibold text-sm rounded-lg px-5 py-2.5
-            hover:bg-[#33c7ff] transition-colors disabled:bg-[#1a2840] disabled:text-[#5b6b7f]"
+            hover:bg-[#33c7ff] transition-colors disabled:bg-[#1a2840] disabled:text-[#7b8da5]"
         >
           {offen.length > 0
             ? `Noch ${offen.length} ${offen.length === 1 ? "Aufgabe" : "Aufgaben"} offen`

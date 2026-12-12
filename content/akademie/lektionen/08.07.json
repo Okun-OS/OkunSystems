@@ -1,0 +1,895 @@
+{
+  "id": "08.07",
+  "moduleId": "08",
+  "type": "interactive",
+  "template": "workflow-lab",
+  "version": 1,
+  "status": "draft",
+  "locale": "de-DE",
+  "title": "Ein intelligentes Vertriebssystem aufbauen",
+  "workingTitle": "CRM & Sales Lab",
+  "practiceCase": "Ein Kontakt, zwei Ereignisse",
+  "minutes": 12,
+  "learningObjectives": [
+    "Du liest den Status eines Kontakts als Ergebnis seiner Ereignisse — und baust den Wechsel in den Ablauf.",
+    "Du verhinderst, dass ein doppelt zugestelltes Ereignis eine zweite Folgeaufgabe auslöst.",
+    "Du wählst den Schlüssel, an dem ein Ereignis wiedererkannt wird, und erkennst einen, der zu grob greift."
+  ],
+  "sections": [
+    {
+      "type": "intro",
+      "title": "Einstieg",
+      "problem": "Dieselbe Anfrage A17 erreicht das CRM zweimal. Danach kommt ein bestätigter Kauf K8.",
+      "body": "Drei Eingänge, ein Kontakt. Am Ende des Tages soll im CRM genau eine Rückruf-Aufgabe gelegen haben — und der Kontakt soll auf „gekauft“ stehen. Beides ist nicht selbstverständlich.\n\nHalte hier einen Moment an: **Woran erkennt ein System, dass das zweite A17 dieselbe Anfrage ist — und K8 nicht?**\n\nDas Unternehmen und alle Kontakte in dieser Lektion sind erfunden."
+    },
+    {
+      "type": "explain",
+      "title": "Ereignis, Schlüssel, Status",
+      "body": "Ein Vertriebssystem ist im Kern eine Liste von Ereignissen: eine Anfrage, ein Angebot, ein Kauf. Drei Begriffe tragen den Rest.\n\n- **Der Status** eines Kontakts — neu, angefragt, gekauft — ist das Ergebnis der Ereignisse, die eingegangen sind. Er wird nicht gepflegt, er entsteht.\n- **Ein Ereignis kann mehrfach ankommen.** Formulare werden doppelt abgeschickt, Schnittstellen stellen nach einer Störung erneut zu. Ein Ablauf muss damit rechnen.\n- **Der Schlüssel** ist das Feld, an dem eine Aktion erkennt, dass sie für dieses Ereignis schon gelaufen ist. Er muss das Ereignis bezeichnen — nicht die Person, nicht den Tag.\n\nDass eine Aktion mehrfach angestoßen werden darf und trotzdem nur einmal wirkt, heißt Idempotenz. In Lektion 10.10 begegnet dir dieselbe Idee bei Zeitüberschreitungen."
+    },
+    {
+      "type": "stage",
+      "title": "Werkbank",
+      "instruction": "Drei Stufen, jede baut auf der vorigen auf. Verbinde Schritte, indem du einen Ausgang anklickst und dann den Schritt, zu dem er führen soll. „Alle Testfälle prüfen“ lässt die Ereignisse nacheinander durchlaufen — so, wie sie an einem Tag eingehen würden. Auf kleinen Bildschirmen und mit der Tastatur arbeitest du am besten in der Listenansicht."
+    },
+    {
+      "type": "transfer",
+      "title": "Übertragung",
+      "question": "Nimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele. Was würdest du genauso machen, und an welcher Stelle brauchst du eine andere Entscheidung?",
+      "hint": "Nimm einen Vorgang, der bei euch automatisch etwas auslöst — eine Aufgabe, eine Mail, einen Vermerk: Was passiert, wenn derselbe Auslöser zweimal eintrifft? Und woran würdest du die Wiederholung erkennen?"
+    }
+  ],
+  "assets": [],
+  "runtimeAi": false,
+  "completionPolicy": "self_mark",
+  "featureFlags": [
+    "interaktive_lektionen"
+  ],
+  "sources": [
+    {
+      "title": "Produktionsmappe 08.07 · Arbeitsfassung 01",
+      "note": "Praxisfall „Ein Kontakt, zwei Ereignisse“, Auftrag und Musterlösung. Die Mappe nennt keine externe Quelle. Vermerk der Mappe: Bewertungsfunktionen nur nach Freigabe."
+    }
+  ],
+  "review": {
+    "editorial": false,
+    "technical": false,
+    "legal": false
+  },
+  "alternative": "# Ein intelligentes Vertriebssystem aufbauen\n\n## Der Praxisfall: Ein Kontakt, zwei Ereignisse\n\n**Dieselbe Anfrage A17 erreicht das CRM zweimal. Danach kommt ein bestätigter Kauf K8.**\n\nDie Aufgabe: Zeichne den Statuswechsel und verhindere doppelte Folgeaufgaben.\n\nDas Unternehmen, die Kontakte und alle Ereignisse sind erfunden. Das CRM ist simuliert.\n\n## Der Statuswechsel\n\nEin Kontakt hat einen Status: neu, angefragt, gekauft. Er ändert sich durch Ereignisse — nicht dadurch, dass jemand ein Feld pflegt.\n\n| Ereignis | Art | Weg im Ablauf | Status danach | Was im CRM entsteht |\n| --- | --- | --- | --- | --- |\n| A17 | Anfrage | Ist es ein Kauf? Nein → Status: angefragt → Folgeaufgabe anlegen | angefragt | eine Rückruf-Aufgabe |\n| A17, zweiter Eingang | Anfrage | derselbe Weg — die Aktion erkennt die Nummer | angefragt | nichts |\n| K8 | Kauf | Ist es ein Kauf? Ja → Status: gekauft → Kauf verbuchen | gekauft | der Kauf, keine Aufgabe |\n\n**A17 erzeugt eine Aufgabe. Ihr zweiter Eingang ändert nichts. K8 ist ein neues Ereignis und wechselt den Status zu gekauft. Kontaktnamen eignen sich nicht als Ereignisschlüssel.**\n\n## Doppelte Folgeaufgaben verhindern\n\nEreignisse kommen nicht immer genau einmal an. Ohne Schutz erzeugt das zweite A17 eine zweite Rückruf-Aufgabe. Der Schutz sitzt an der Aktion: Sie merkt sich, für welches Ereignis sie schon gelaufen ist („Höchstens einmal je Ereignis“). Das doppelte Ereignis darf ankommen — es darf nur nichts mehr auslösen.\n\n## Der falsche Schlüssel\n\n| Schlüssel | A17, zweiter Eingang | A21: neue Anfrage desselben Kontakts | A22: andere Person, gleicher Name |\n| --- | --- | --- | --- |\n| Kontakt | richtig übersprungen | fälschlich übersprungen — keine Aufgabe | fälschlich übersprungen — keine Aufgabe |\n| Ereignis | richtig übersprungen | Aufgabe angelegt | Aufgabe angelegt |\n\nEin Kontakt hat viele Ereignisse, und zwei Kontakte können gleich heißen. Als Schlüssel taugt nur, was das Ereignis selbst bezeichnet. Ein Schutz, der zu grob greift, ist gefährlicher als gar keiner: Fehlende Aufgaben meldet niemand.\n\n## Was diese Werkbank nicht kann\n\n- Sie ist an kein CRM angeschlossen. Aktionen sind simuliert; es wird nichts angelegt und niemand angerufen.\n- Wie ein echtes System Ereignisse nummeriert und ob es doppelte Zustellung selbst erkennt, steht in dessen Dokumentation — nicht hier.\n\n## Übertragung\n\nNimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele. Was würdest du genauso machen, und an welcher Stelle brauchst du eine andere Entscheidung?\n",
+  "content": {
+    "welt": {
+      "firma": "Talvera Teamevents GmbH",
+      "hinweis": "Ein erfundenes Unternehmen mit erfundenen Kontakten und Ereignissen. Das CRM ist simuliert: Es wird nichts angelegt, nichts verbucht und niemand angerufen."
+    },
+    "felder": [
+      {
+        "key": "ereignis",
+        "label": "Ereignis",
+        "art": "text"
+      },
+      {
+        "key": "art",
+        "label": "Art",
+        "art": "text"
+      },
+      {
+        "key": "kontakt",
+        "label": "Kontakt",
+        "art": "text"
+      },
+      {
+        "key": "kunde",
+        "label": "Kundennummer",
+        "art": "text"
+      },
+      {
+        "key": "anliegen",
+        "label": "Anliegen",
+        "art": "text"
+      },
+      {
+        "key": "status",
+        "label": "Status",
+        "art": "text"
+      }
+    ],
+    "aktionen": [
+      {
+        "key": "aufgabe",
+        "label": "Folgeaufgabe anlegen",
+        "pflicht": [
+          "ereignis",
+          "kontakt"
+        ],
+        "ergebnis": "Im CRM liegt eine Aufgabe bei {{kontakt}} ({{kunde}}): Rückruf zu {{ereignis}} — {{anliegen}}. Status: {{status}}."
+      },
+      {
+        "key": "kauf",
+        "label": "Kauf verbuchen",
+        "pflicht": [
+          "ereignis",
+          "kontakt",
+          "status"
+        ],
+        "ergebnis": "Im CRM steht {{kontakt}} ({{kunde}}) jetzt auf „{{status}}“ — Kauf {{ereignis}}."
+      }
+    ],
+    "testfaelle": [
+      {
+        "id": "A17",
+        "titel": "A17 · Anfrage von M. Lindner",
+        "beschreibung": "Eine neue Anfrage: ein Angebot für das Vertriebsteam.",
+        "daten": {
+          "ereignis": "A17",
+          "art": "Anfrage",
+          "kontakt": "M. Lindner",
+          "kunde": "K-104",
+          "anliegen": "Angebot für das Vertriebsteam",
+          "status": "neu"
+        }
+      },
+      {
+        "id": "A17b",
+        "titel": "A17 kommt ein zweites Mal",
+        "beschreibung": "Dieselbe Anfrage erreicht das CRM noch einmal — ein doppeltes Ereignis, etwa weil das Formular zweimal abgeschickt wurde.",
+        "daten": {
+          "ereignis": "A17",
+          "art": "Anfrage",
+          "kontakt": "M. Lindner",
+          "kunde": "K-104",
+          "anliegen": "Angebot für das Vertriebsteam",
+          "status": "neu"
+        }
+      },
+      {
+        "id": "K8",
+        "titel": "K8 · bestätigter Kauf",
+        "beschreibung": "M. Lindner hat gekauft. Im CRM steht der Kontakt noch auf „angefragt“.",
+        "daten": {
+          "ereignis": "K8",
+          "art": "Kauf",
+          "kontakt": "M. Lindner",
+          "kunde": "K-104",
+          "anliegen": "Paket für das Vertriebsteam",
+          "status": "angefragt"
+        }
+      },
+      {
+        "id": "K8b",
+        "titel": "K8 kommt ein zweites Mal",
+        "beschreibung": "Die Kaufbestätigung wird ein zweites Mal zugestellt.",
+        "daten": {
+          "ereignis": "K8",
+          "art": "Kauf",
+          "kontakt": "M. Lindner",
+          "kunde": "K-104",
+          "anliegen": "Paket für das Vertriebsteam",
+          "status": "angefragt"
+        }
+      },
+      {
+        "id": "A21",
+        "titel": "A21 · neue Anfrage desselben Kontakts",
+        "beschreibung": "M. Lindner fragt drei Wochen später etwas Neues an: eine Schulung für ein zweites Team.",
+        "daten": {
+          "ereignis": "A21",
+          "art": "Anfrage",
+          "kontakt": "M. Lindner",
+          "kunde": "K-104",
+          "anliegen": "Schulung für ein zweites Team",
+          "status": "gekauft"
+        }
+      },
+      {
+        "id": "A22",
+        "titel": "A22 · eine andere M. Lindner",
+        "beschreibung": "Eine Anfrage aus einem anderen Unternehmen. Die Person heißt genauso — die Kundennummer ist eine andere.",
+        "daten": {
+          "ereignis": "A22",
+          "art": "Anfrage",
+          "kontakt": "M. Lindner",
+          "kunde": "K-231",
+          "anliegen": "Erstgespräch",
+          "status": "neu"
+        }
+      }
+    ],
+    "stufen": [
+      {
+        "id": "status",
+        "titel": "Der Statuswechsel",
+        "einfuehrung": "Im CRM hat jeder Kontakt einen Status: neu, angefragt, gekauft. Er ändert sich nicht von selbst, sondern durch Ereignisse. Der Ablauf kennt bisher nur eines: Jedes Ereignis wird wie eine Anfrage behandelt. Die Schritte für den Kauf stehen schon auf der Fläche, sind aber mit nichts verbunden.",
+        "auftrag": "Lass K8 laufen und lies, was im CRM ankommt. Zeichne dann den Statuswechsel: Führe den Auslöser zur Frage „Ist es ein Kauf?“, ihren Ja-Ausgang über „Status: gekauft“ zu „Kauf verbuchen“ und ihren Nein-Ausgang zu „Status: angefragt“.",
+        "palette": [],
+        "start": {
+          "schema": 1,
+          "knoten": [
+            {
+              "id": "t1",
+              "art": "trigger",
+              "titel": "Ereignis im CRM",
+              "x": 30,
+              "y": 170
+            },
+            {
+              "id": "b1",
+              "art": "bedingung",
+              "titel": "Ist es ein Kauf?",
+              "x": 250,
+              "y": 170,
+              "feld": "art",
+              "operator": "gleich",
+              "wert": "Kauf"
+            },
+            {
+              "id": "z2",
+              "art": "transform",
+              "titel": "Status: gekauft",
+              "x": 490,
+              "y": 50,
+              "zuordnungen": [
+                {
+                  "ziel": "status",
+                  "quelle": "gekauft",
+                  "fest": true
+                }
+              ]
+            },
+            {
+              "id": "a2",
+              "art": "aktion",
+              "titel": "Kauf verbuchen",
+              "x": 730,
+              "y": 50,
+              "aktion": "kauf"
+            },
+            {
+              "id": "z1",
+              "art": "transform",
+              "titel": "Status: angefragt",
+              "x": 490,
+              "y": 290,
+              "zuordnungen": [
+                {
+                  "ziel": "status",
+                  "quelle": "angefragt",
+                  "fest": true
+                }
+              ]
+            },
+            {
+              "id": "a1",
+              "art": "aktion",
+              "titel": "Folgeaufgabe anlegen",
+              "x": 730,
+              "y": 290,
+              "aktion": "aufgabe"
+            }
+          ],
+          "kanten": [
+            {
+              "id": "t1-weiter-z1",
+              "von": "t1",
+              "ausgang": "weiter",
+              "nach": "z1"
+            },
+            {
+              "id": "z1-weiter-a1",
+              "von": "z1",
+              "ausgang": "weiter",
+              "nach": "a1"
+            }
+          ]
+        },
+        "testfaelle": [
+          "K8",
+          "A17"
+        ],
+        "erwartet": [
+          {
+            "testfall": "K8",
+            "ergebnis": "kauf",
+            "daten": {
+              "feld": "status",
+              "wert": "gekauft"
+            }
+          },
+          {
+            "testfall": "A17",
+            "ergebnis": "aufgabe",
+            "daten": {
+              "feld": "status",
+              "wert": "angefragt"
+            }
+          }
+        ],
+        "aufloesung": {
+          "text": "K8 ist ein neues Ereignis und wechselt den Status zu gekauft.\n\nVorher hat der Ablauf aus dem Kauf eine Rückruf-Aufgabe gemacht und den Kontakt auf „angefragt“ gelassen — der Vertrieb hätte eine Kundin angerufen, die längst gekauft hat. Jetzt entscheidet die Art des Ereignisses über den Weg: Eine Anfrage setzt den Status auf „angefragt“ und erzeugt eine Folgeaufgabe; ein Kauf setzt ihn auf „gekauft“ und erzeugt keine.\n\nDer Status ist damit kein Feld, das jemand pflegt, sondern das Ergebnis der Ereignisse, die eingegangen sind. Wer wissen will, warum ein Kontakt auf „gekauft“ steht, findet die Antwort im Verlauf: K8.",
+          "workflow": {
+            "schema": 1,
+            "knoten": [
+              {
+                "id": "t1",
+                "art": "trigger",
+                "titel": "Ereignis im CRM",
+                "x": 30,
+                "y": 170
+              },
+              {
+                "id": "b1",
+                "art": "bedingung",
+                "titel": "Ist es ein Kauf?",
+                "x": 250,
+                "y": 170,
+                "feld": "art",
+                "operator": "gleich",
+                "wert": "Kauf"
+              },
+              {
+                "id": "z2",
+                "art": "transform",
+                "titel": "Status: gekauft",
+                "x": 490,
+                "y": 50,
+                "zuordnungen": [
+                  {
+                    "ziel": "status",
+                    "quelle": "gekauft",
+                    "fest": true
+                  }
+                ]
+              },
+              {
+                "id": "a2",
+                "art": "aktion",
+                "titel": "Kauf verbuchen",
+                "x": 730,
+                "y": 50,
+                "aktion": "kauf"
+              },
+              {
+                "id": "z1",
+                "art": "transform",
+                "titel": "Status: angefragt",
+                "x": 490,
+                "y": 290,
+                "zuordnungen": [
+                  {
+                    "ziel": "status",
+                    "quelle": "angefragt",
+                    "fest": true
+                  }
+                ]
+              },
+              {
+                "id": "a1",
+                "art": "aktion",
+                "titel": "Folgeaufgabe anlegen",
+                "x": 730,
+                "y": 290,
+                "aktion": "aufgabe"
+              }
+            ],
+            "kanten": [
+              {
+                "id": "t1-weiter-b1",
+                "von": "t1",
+                "ausgang": "weiter",
+                "nach": "b1"
+              },
+              {
+                "id": "b1-ja-z2",
+                "von": "b1",
+                "ausgang": "ja",
+                "nach": "z2"
+              },
+              {
+                "id": "z2-weiter-a2",
+                "von": "z2",
+                "ausgang": "weiter",
+                "nach": "a2"
+              },
+              {
+                "id": "b1-nein-z1",
+                "von": "b1",
+                "ausgang": "nein",
+                "nach": "z1"
+              },
+              {
+                "id": "z1-weiter-a1",
+                "von": "z1",
+                "ausgang": "weiter",
+                "nach": "a1"
+              }
+            ]
+          }
+        },
+        "tipp": "Ein Ausgang hat immer nur ein Ziel: Klick den Ausgang des Auslösers an und dann „Ist es ein Kauf?“ — die alte Verbindung wird ersetzt. Danach Ja, Nein und der Ausgang von „Status: gekauft“."
+      },
+      {
+        "id": "doppelt",
+        "titel": "Zweimal dieselbe Anfrage",
+        "einfuehrung": "Ereignisse kommen nicht immer genau einmal an. Ein Formular wird doppelt abgeschickt, eine Schnittstelle stellt nach einer Störung noch einmal zu. Für den Ablauf sieht das zweite A17 aus wie eine neue Anfrage.",
+        "auftrag": "Prüfe alle Testfälle und zähle die Aufgaben, die bei M. Lindner im CRM liegen. Stelle dann bei beiden Aktionen „Höchstens einmal je …“ auf das Feld, an dem sich ein Ereignis wiedererkennen lässt, und prüfe noch einmal.",
+        "palette": [],
+        "erweitert": true,
+        "start": {
+          "schema": 1,
+          "knoten": [
+            {
+              "id": "t1",
+              "art": "trigger",
+              "titel": "Ereignis im CRM",
+              "x": 30,
+              "y": 170
+            },
+            {
+              "id": "b1",
+              "art": "bedingung",
+              "titel": "Ist es ein Kauf?",
+              "x": 250,
+              "y": 170,
+              "feld": "art",
+              "operator": "gleich",
+              "wert": "Kauf"
+            },
+            {
+              "id": "z2",
+              "art": "transform",
+              "titel": "Status: gekauft",
+              "x": 490,
+              "y": 50,
+              "zuordnungen": [
+                {
+                  "ziel": "status",
+                  "quelle": "gekauft",
+                  "fest": true
+                }
+              ]
+            },
+            {
+              "id": "a2",
+              "art": "aktion",
+              "titel": "Kauf verbuchen",
+              "x": 730,
+              "y": 50,
+              "aktion": "kauf"
+            },
+            {
+              "id": "z1",
+              "art": "transform",
+              "titel": "Status: angefragt",
+              "x": 490,
+              "y": 290,
+              "zuordnungen": [
+                {
+                  "ziel": "status",
+                  "quelle": "angefragt",
+                  "fest": true
+                }
+              ]
+            },
+            {
+              "id": "a1",
+              "art": "aktion",
+              "titel": "Folgeaufgabe anlegen",
+              "x": 730,
+              "y": 290,
+              "aktion": "aufgabe"
+            }
+          ],
+          "kanten": [
+            {
+              "id": "t1-weiter-b1",
+              "von": "t1",
+              "ausgang": "weiter",
+              "nach": "b1"
+            },
+            {
+              "id": "b1-ja-z2",
+              "von": "b1",
+              "ausgang": "ja",
+              "nach": "z2"
+            },
+            {
+              "id": "z2-weiter-a2",
+              "von": "z2",
+              "ausgang": "weiter",
+              "nach": "a2"
+            },
+            {
+              "id": "b1-nein-z1",
+              "von": "b1",
+              "ausgang": "nein",
+              "nach": "z1"
+            },
+            {
+              "id": "z1-weiter-a1",
+              "von": "z1",
+              "ausgang": "weiter",
+              "nach": "a1"
+            }
+          ]
+        },
+        "testfaelle": [
+          "A17",
+          "A17b",
+          "K8",
+          "K8b"
+        ],
+        "erwartet": [
+          {
+            "testfall": "A17",
+            "ergebnis": "aufgabe"
+          },
+          {
+            "testfall": "A17b",
+            "ergebnis": "schon_erledigt"
+          },
+          {
+            "testfall": "K8",
+            "ergebnis": "kauf",
+            "daten": {
+              "feld": "status",
+              "wert": "gekauft"
+            }
+          },
+          {
+            "testfall": "K8b",
+            "ergebnis": "schon_erledigt"
+          }
+        ],
+        "aufloesung": {
+          "text": "A17 erzeugt eine Aufgabe. Ihr zweiter Eingang ändert nichts. K8 ist ein neues Ereignis und wechselt den Status zu gekauft.\n\nOhne Schutz lagen zwei Rückruf-Aufgaben zu derselben Anfrage im CRM — zwei Leute hätten M. Lindner am selben Tag angerufen. Mit „Höchstens einmal je Ereignis“ merkt sich jede Aktion, für welches Ereignis sie schon gelaufen ist. Kommt A17 ein zweites Mal, erkennt sie die Nummer und tut nichts. Dasselbe gilt für die doppelt zugestellte Kaufbestätigung.\n\nDer Schutz sitzt an der Aktion, nicht am Eingang: Das doppelte Ereignis darf ankommen. Es darf nur nichts mehr auslösen.",
+          "workflow": {
+            "schema": 1,
+            "knoten": [
+              {
+                "id": "t1",
+                "art": "trigger",
+                "titel": "Ereignis im CRM",
+                "x": 30,
+                "y": 170
+              },
+              {
+                "id": "b1",
+                "art": "bedingung",
+                "titel": "Ist es ein Kauf?",
+                "x": 250,
+                "y": 170,
+                "feld": "art",
+                "operator": "gleich",
+                "wert": "Kauf"
+              },
+              {
+                "id": "z2",
+                "art": "transform",
+                "titel": "Status: gekauft",
+                "x": 490,
+                "y": 50,
+                "zuordnungen": [
+                  {
+                    "ziel": "status",
+                    "quelle": "gekauft",
+                    "fest": true
+                  }
+                ]
+              },
+              {
+                "id": "a2",
+                "art": "aktion",
+                "titel": "Kauf verbuchen",
+                "x": 730,
+                "y": 50,
+                "aktion": "kauf",
+                "einmalJe": "ereignis"
+              },
+              {
+                "id": "z1",
+                "art": "transform",
+                "titel": "Status: angefragt",
+                "x": 490,
+                "y": 290,
+                "zuordnungen": [
+                  {
+                    "ziel": "status",
+                    "quelle": "angefragt",
+                    "fest": true
+                  }
+                ]
+              },
+              {
+                "id": "a1",
+                "art": "aktion",
+                "titel": "Folgeaufgabe anlegen",
+                "x": 730,
+                "y": 290,
+                "aktion": "aufgabe",
+                "einmalJe": "ereignis"
+              }
+            ],
+            "kanten": [
+              {
+                "id": "t1-weiter-b1",
+                "von": "t1",
+                "ausgang": "weiter",
+                "nach": "b1"
+              },
+              {
+                "id": "b1-ja-z2",
+                "von": "b1",
+                "ausgang": "ja",
+                "nach": "z2"
+              },
+              {
+                "id": "z2-weiter-a2",
+                "von": "z2",
+                "ausgang": "weiter",
+                "nach": "a2"
+              },
+              {
+                "id": "b1-nein-z1",
+                "von": "b1",
+                "ausgang": "nein",
+                "nach": "z1"
+              },
+              {
+                "id": "z1-weiter-a1",
+                "von": "z1",
+                "ausgang": "weiter",
+                "nach": "a1"
+              }
+            ]
+          }
+        },
+        "tipp": "Wähle eine Aktion aus. Unter „Höchstens einmal je …“ stellst du das Feld ein: Ereignis. Dasselbe bei der zweiten Aktion."
+      },
+      {
+        "id": "schluessel",
+        "titel": "Der falsche Schlüssel",
+        "einfuehrung": "Jemand hat den Schutz schon eingebaut — mit dem Feld, das am vertrautesten aussah: dem Kontakt. Für das doppelte A17 funktioniert das. Zwei andere Anfragen gehen seitdem verloren, und niemand hat es bemerkt, weil kein Fehler erscheint.",
+        "auftrag": "Prüfe alle Testfälle. Was passiert mit A21 und A22 — und warum meldet der Ablauf keinen Fehler? Stelle den Schlüssel bei beiden Aktionen richtig und prüfe noch einmal.",
+        "palette": [],
+        "erweitert": true,
+        "start": {
+          "schema": 1,
+          "knoten": [
+            {
+              "id": "t1",
+              "art": "trigger",
+              "titel": "Ereignis im CRM",
+              "x": 30,
+              "y": 170
+            },
+            {
+              "id": "b1",
+              "art": "bedingung",
+              "titel": "Ist es ein Kauf?",
+              "x": 250,
+              "y": 170,
+              "feld": "art",
+              "operator": "gleich",
+              "wert": "Kauf"
+            },
+            {
+              "id": "z2",
+              "art": "transform",
+              "titel": "Status: gekauft",
+              "x": 490,
+              "y": 50,
+              "zuordnungen": [
+                {
+                  "ziel": "status",
+                  "quelle": "gekauft",
+                  "fest": true
+                }
+              ]
+            },
+            {
+              "id": "a2",
+              "art": "aktion",
+              "titel": "Kauf verbuchen",
+              "x": 730,
+              "y": 50,
+              "aktion": "kauf",
+              "einmalJe": "kontakt"
+            },
+            {
+              "id": "z1",
+              "art": "transform",
+              "titel": "Status: angefragt",
+              "x": 490,
+              "y": 290,
+              "zuordnungen": [
+                {
+                  "ziel": "status",
+                  "quelle": "angefragt",
+                  "fest": true
+                }
+              ]
+            },
+            {
+              "id": "a1",
+              "art": "aktion",
+              "titel": "Folgeaufgabe anlegen",
+              "x": 730,
+              "y": 290,
+              "aktion": "aufgabe",
+              "einmalJe": "kontakt"
+            }
+          ],
+          "kanten": [
+            {
+              "id": "t1-weiter-b1",
+              "von": "t1",
+              "ausgang": "weiter",
+              "nach": "b1"
+            },
+            {
+              "id": "b1-ja-z2",
+              "von": "b1",
+              "ausgang": "ja",
+              "nach": "z2"
+            },
+            {
+              "id": "z2-weiter-a2",
+              "von": "z2",
+              "ausgang": "weiter",
+              "nach": "a2"
+            },
+            {
+              "id": "b1-nein-z1",
+              "von": "b1",
+              "ausgang": "nein",
+              "nach": "z1"
+            },
+            {
+              "id": "z1-weiter-a1",
+              "von": "z1",
+              "ausgang": "weiter",
+              "nach": "a1"
+            }
+          ]
+        },
+        "testfaelle": [
+          "A17",
+          "A17b",
+          "A21",
+          "A22",
+          "K8"
+        ],
+        "erwartet": [
+          {
+            "testfall": "A17",
+            "ergebnis": "aufgabe"
+          },
+          {
+            "testfall": "A17b",
+            "ergebnis": "schon_erledigt"
+          },
+          {
+            "testfall": "A21",
+            "ergebnis": "aufgabe"
+          },
+          {
+            "testfall": "A22",
+            "ergebnis": "aufgabe"
+          },
+          {
+            "testfall": "K8",
+            "ergebnis": "kauf",
+            "daten": {
+              "feld": "status",
+              "wert": "gekauft"
+            }
+          }
+        ],
+        "aufloesung": {
+          "text": "Kontaktnamen eignen sich nicht als Ereignisschlüssel.\n\nMit dem Kontakt als Schlüssel gilt jede weitere Anfrage von „M. Lindner“ als schon erledigt. A21 ist eine neue Anfrage desselben Kontakts — sie bekommt keine Aufgabe. A22 kommt von einer anderen Person mit demselben Namen in einem anderen Unternehmen — auch sie bekommt keine. Beide Male steht im Protokoll „schon erledigt“, und das sieht aus wie ein Erfolg.\n\nEin Kontakt hat viele Ereignisse, und zwei Kontakte können gleich heißen. Als Schlüssel taugt nur, was das Ereignis selbst bezeichnet: seine Nummer. Mit ihr bleibt das doppelte A17 wirkungslos, während A21, A22 und K8 als das behandelt werden, was sie sind — neue Ereignisse.\n\nDie Regel dahinter: Ein Schutz vor Dubletten, der zu grob greift, ist gefährlicher als gar keiner. Fehlende Aufgaben meldet niemand.",
+          "workflow": {
+            "schema": 1,
+            "knoten": [
+              {
+                "id": "t1",
+                "art": "trigger",
+                "titel": "Ereignis im CRM",
+                "x": 30,
+                "y": 170
+              },
+              {
+                "id": "b1",
+                "art": "bedingung",
+                "titel": "Ist es ein Kauf?",
+                "x": 250,
+                "y": 170,
+                "feld": "art",
+                "operator": "gleich",
+                "wert": "Kauf"
+              },
+              {
+                "id": "z2",
+                "art": "transform",
+                "titel": "Status: gekauft",
+                "x": 490,
+                "y": 50,
+                "zuordnungen": [
+                  {
+                    "ziel": "status",
+                    "quelle": "gekauft",
+                    "fest": true
+                  }
+                ]
+              },
+              {
+                "id": "a2",
+                "art": "aktion",
+                "titel": "Kauf verbuchen",
+                "x": 730,
+                "y": 50,
+                "aktion": "kauf",
+                "einmalJe": "ereignis"
+              },
+              {
+                "id": "z1",
+                "art": "transform",
+                "titel": "Status: angefragt",
+                "x": 490,
+                "y": 290,
+                "zuordnungen": [
+                  {
+                    "ziel": "status",
+                    "quelle": "angefragt",
+                    "fest": true
+                  }
+                ]
+              },
+              {
+                "id": "a1",
+                "art": "aktion",
+                "titel": "Folgeaufgabe anlegen",
+                "x": 730,
+                "y": 290,
+                "aktion": "aufgabe",
+                "einmalJe": "ereignis"
+              }
+            ],
+            "kanten": [
+              {
+                "id": "t1-weiter-b1",
+                "von": "t1",
+                "ausgang": "weiter",
+                "nach": "b1"
+              },
+              {
+                "id": "b1-ja-z2",
+                "von": "b1",
+                "ausgang": "ja",
+                "nach": "z2"
+              },
+              {
+                "id": "z2-weiter-a2",
+                "von": "z2",
+                "ausgang": "weiter",
+                "nach": "a2"
+              },
+              {
+                "id": "b1-nein-z1",
+                "von": "b1",
+                "ausgang": "nein",
+                "nach": "z1"
+              },
+              {
+                "id": "z1-weiter-a1",
+                "von": "z1",
+                "ausgang": "weiter",
+                "nach": "a1"
+              }
+            ]
+          }
+        },
+        "tipp": "Vergleiche im Protokoll von A21 den Schritt „Folgeaufgabe anlegen“: Woran hat er die Anfrage „wiedererkannt“? Dieses Feld ist bei A17 und A21 gleich — die Ereignisnummer nicht."
+      }
+    ]
+  }
+}

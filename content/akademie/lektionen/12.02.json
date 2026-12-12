@@ -1,0 +1,388 @@
+{
+  "id": "12.02",
+  "moduleId": "12",
+  "type": "animated_video",
+  "template": "motion",
+  "version": 1,
+  "status": "draft",
+  "locale": "de-DE",
+  "title": "Die Grundlagen moderner Softwarearchitektur",
+  "workingTitle": "From Click to Database",
+  "practiceCase": "Was passiert nach dem Klick?",
+  "minutes": 5,
+  "learningObjectives": [
+    "Du zeichnest den Weg eines Klicks: Oberfläche, Schnittstelle, Server, Datenspeicher — und zurück.",
+    "Du unterscheidest, wofür jede Schicht zuständig ist und wofür nicht.",
+    "Du erkennst, dass eine Bestätigung erst zählt, wenn sie vom Server kommt."
+  ],
+  "sections": [
+    {
+      "type": "intro",
+      "title": "Einstieg",
+      "problem": "Eine Person klickt auf Speichern und sieht danach A17.",
+      "body": "Ein Klick, eine Nummer auf dem Bildschirm — dazwischen liegt ein Weg durch mehrere Schichten. Wer ihn kennt, versteht, wo Fehler entstehen und wo geprüft wird.\n\nDie Animation dauert gut drei Minuten. An einer Stelle hält sie an und fragt dich etwas — nimm dir die Zeit. Der Fall ist erfunden."
+    },
+    {
+      "type": "stage",
+      "title": "Animation",
+      "instruction": "Leertaste startet und hält an, die Pfeiltasten springen fünf Sekunden, M schaltet den Ton. Unter der Animation stehen Kapitel und Transkript. Die Stimme ist synthetisch erzeugt; der Sprechertext läuft als Untertitel mit."
+    },
+    {
+      "type": "transfer",
+      "title": "Übertragung",
+      "question": "Bei welcher Anwendung, die du täglich nutzt, könntest du Hinweg und Rückweg eines Klicks nachzeichnen?",
+      "hint": "Nimm einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele. Was würdest du genauso machen, und an welcher Stelle brauchst du eine andere Entscheidung?"
+    }
+  ],
+  "assets": [
+    {
+      "id": "sprecher",
+      "kind": "audio",
+      "path": "12.02/sprecher.mp3"
+    }
+  ],
+  "runtimeAi": false,
+  "completionPolicy": "self_mark",
+  "featureFlags": [
+    "interaktive_lektionen"
+  ],
+  "sources": [
+    {
+      "title": "Produktionsmappe 12.02 · Arbeitsfassung 01",
+      "note": "Praxisfall „Was passiert nach dem Klick?“, Auftrag und Musterlösung."
+    },
+    {
+      "title": "MDN Web Docs: Learn web development",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development",
+      "note": "Vertiefung; genannt in der Produktionsmappe 12.02. Seite am 12. Dezember 2026 erreichbar; die Aussagen der Lektion stammen aus der Mappe."
+    }
+  ],
+  "review": {
+    "editorial": false,
+    "technical": false,
+    "legal": false
+  },
+  "alternative": "# Die Grundlagen moderner Softwarearchitektur\n\nEin Klick auf „Speichern“ dauert einen Augenblick. In diesem Augenblick wandert deine Eingabe durch mehrere Schichten — und wieder zurück.\n\n## Der Praxisfall: Was passiert nach dem Klick?\n\nJemand füllt ein Buchungsformular aus. **„Eine Person klickt auf Speichern und sieht danach A17.“**\n\nA17 ist die Nummer der neuen Buchung. Aber woher kommt sie?\n\nDie Aufgabe: Zeichne Oberfläche, Server und Datenspeicher mit Hin- und Rückweg.\n\n## Der Hinweg\n\n1. **Oberfläche (Frontend):** nimmt die Eingabe entgegen und schickt sie los.\n2. **Schnittstelle (API):** der vereinbarte Weg zwischen Oberfläche und Server.\n3. **Server (Backend):** prüft — darf diese Person das? Sind die Daten vollständig?\n4. **Datenspeicher (Datenbank):** legt den Eintrag ab und vergibt die Nummer A17.\n\n## Der Rückweg\n\n1. Der **Datenspeicher** meldet dem Server: gespeichert als A17.\n2. Der **Server** bestätigt den Vorgang.\n3. Erst jetzt zeigt die **Oberfläche** A17 an.\n\nA17 auf dem Bildschirm ist die Antwort des Servers.\n\n## Wer wofür zuständig ist\n\n| Schicht | Aufgabe | Nicht zuständig für |\n| --- | --- | --- |\n| Oberfläche | zeigt an, nimmt Eingaben entgegen, sendet sie | die Entscheidung, ob etwas erlaubt ist |\n| Server | prüft Berechtigung und Daten, bestätigt | das Aussehen der Seite |\n| Datenspeicher | bewahrt Einträge dauerhaft auf | die Prüfung, wer etwas darf |\n\n**Die Oberfläche sendet Eingaben. Der Server prüft Berechtigung und Daten. Erst nach erfolgreichem Speichern bestätigt er den Vorgang. Ein grüner Button allein ist kein Speichernachweis.**\n\n## Die Gegenprobe: der grüne Button\n\nStell dir vor, der Button wird sofort beim Klick grün. Das zeigt nur, dass geklickt wurde. Die Nummer A17 dagegen kann nur vom Server kommen — sie belegt, dass der Eintrag im Datenspeicher liegt.\n\nDeshalb prüft der Server immer selbst. Auch wenn die Oberfläche einen Knopf ausblendet: Der Server prüft die Berechtigung trotzdem. Jede Schicht erledigt ihre Aufgabe und verlässt sich nicht auf die anderen.\n\n## Das nimmst du mit\n\n- Oberfläche, Server und Datenspeicher haben getrennte Aufgaben.\n- Zwischen Oberfläche und Server liegt eine Schnittstelle.\n- Geprüft und entschieden wird auf dem Server.\n- Eine Bestätigung zählt erst, wenn sie vom Server zurückkommt.\n\n## Übertragung\n\nBei welcher Anwendung, die du täglich nutzt, könntest du Hinweg und Rückweg eines Klicks nachzeichnen?\n",
+  "next": "12.03",
+  "content": {
+    "fps": 30,
+    "ton": "sprecher",
+    "szenen": [
+      {
+        "id": "titel",
+        "art": "titel",
+        "dauer": 13,
+        "kapitel": "Einstieg",
+        "kennung": "12.02",
+        "titel": "Die Grundlagen moderner Softwarearchitektur",
+        "untertitel": "Was passiert nach dem Klick?",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Ein Klick auf Speichern dauert einen Augenblick."
+          },
+          {
+            "at": 4.7,
+            "text": "In diesem Augenblick wandert deine Eingabe durch mehrere Schichten — und wieder zurück."
+          }
+        ]
+      },
+      {
+        "id": "fall",
+        "art": "fallstudie",
+        "dauer": 15,
+        "kapitel": "Der Praxisfall",
+        "ueberschrift": "Ein Klick auf Speichern",
+        "absender": "Buchungsformular",
+        "nachricht": "Eine Person klickt auf Speichern und sieht danach A17.",
+        "markierung": "sieht danach A17",
+        "notizen": [
+          {
+            "at": 8.6,
+            "text": "Woher kommt A17?"
+          },
+          {
+            "at": 10.8,
+            "text": "Wer hat gespeichert?"
+          }
+        ],
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Jemand füllt ein Buchungsformular aus."
+          },
+          {
+            "at": 4.0,
+            "text": "Eine Person klickt auf Speichern und sieht danach A17."
+          },
+          {
+            "at": 8.6,
+            "text": "A17 ist die Nummer der neuen Buchung. Aber woher kommt sie?"
+          }
+        ]
+      },
+      {
+        "id": "denkpause",
+        "art": "frage",
+        "dauer": 10,
+        "ueberschrift": "Denkpause",
+        "haltepunkt": true,
+        "frage": "Welche Stationen liegen zwischen dem Klick und der Anzeige „A17“?",
+        "hinweis": "Oberfläche, Server, Datenspeicher — mit Hin- und Rückweg.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Halte hier für einen Moment an."
+          },
+          {
+            "at": 4.0,
+            "text": "Zeichne Oberfläche, Server und Datenspeicher mit Hin- und Rückweg."
+          }
+        ]
+      },
+      {
+        "id": "hinweg",
+        "art": "prozess",
+        "dauer": 28,
+        "kapitel": "Der Hinweg",
+        "ueberschrift": "Der Hinweg",
+        "schritte": [
+          {
+            "titel": "Oberfläche",
+            "text": "Frontend: nimmt die Eingabe entgegen und sendet sie.",
+            "ton": "tief"
+          },
+          {
+            "titel": "Schnittstelle",
+            "text": "API: der vereinbarte Weg zum Server.",
+            "ton": "generativ"
+          },
+          {
+            "titel": "Server",
+            "text": "Backend: prüft Berechtigung und Daten.",
+            "ton": "regel"
+          },
+          {
+            "titel": "Datenspeicher",
+            "text": "Datenbank: legt ab, vergibt A17.",
+            "ton": "lernen"
+          }
+        ],
+        "fazit": "Vier Stationen — jede mit eigener Aufgabe.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Der Hinweg beginnt in der Oberfläche, dem Frontend. Sie nimmt die Eingabe entgegen und schickt sie los."
+          },
+          {
+            "at": 8.5,
+            "text": "Über eine Schnittstelle, die API, gelangt sie zum Server."
+          },
+          {
+            "at": 13.3,
+            "text": "Der Server, das Backend, prüft: Darf diese Person das? Sind die Daten vollständig?"
+          },
+          {
+            "at": 19.9,
+            "text": "Erst dann legt der Datenspeicher, die Datenbank, den Eintrag ab — und vergibt die Nummer A17."
+          }
+        ]
+      },
+      {
+        "id": "rueckweg",
+        "art": "prozess",
+        "dauer": 17,
+        "kapitel": "Der Rückweg",
+        "ueberschrift": "Der Rückweg",
+        "schritte": [
+          {
+            "titel": "Datenspeicher",
+            "text": "Meldet: gespeichert als A17.",
+            "ton": "lernen"
+          },
+          {
+            "titel": "Server",
+            "text": "Bestätigt den Vorgang.",
+            "ton": "regel"
+          },
+          {
+            "titel": "Oberfläche",
+            "text": "Zeigt A17 an.",
+            "ton": "tief"
+          }
+        ],
+        "fazit": "A17 auf dem Bildschirm ist die Antwort des Servers.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Dann der Rückweg."
+          },
+          {
+            "at": 4.0,
+            "text": "Der Datenspeicher meldet dem Server: gespeichert als A17."
+          },
+          {
+            "at": 8.8,
+            "text": "Der Server bestätigt den Vorgang."
+          },
+          {
+            "at": 12.3,
+            "text": "Und erst jetzt zeigt die Oberfläche A17 an."
+          }
+        ]
+      },
+      {
+        "id": "zustaendig",
+        "art": "vergleich",
+        "dauer": 14,
+        "kapitel": "Auflösung",
+        "ueberschrift": "Wer wofür zuständig ist",
+        "etikett": "Nicht zuständig für",
+        "spalten": [
+          {
+            "titel": "Oberfläche",
+            "kern": "Zeigt an, nimmt Eingaben entgegen, sendet sie.",
+            "urteil": "Die Entscheidung, ob etwas erlaubt ist.",
+            "ton": "tief"
+          },
+          {
+            "titel": "Server",
+            "kern": "Prüft Berechtigung und Daten, bestätigt.",
+            "urteil": "Das Aussehen der Seite.",
+            "ton": "regel"
+          },
+          {
+            "titel": "Datenspeicher",
+            "kern": "Bewahrt Einträge dauerhaft auf.",
+            "urteil": "Die Prüfung, wer etwas darf.",
+            "ton": "lernen"
+          }
+        ],
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Die Oberfläche sendet Eingaben."
+          },
+          {
+            "at": 4.0,
+            "text": "Der Server prüft Berechtigung und Daten."
+          },
+          {
+            "at": 7.7,
+            "text": "Erst nach erfolgreichem Speichern bestätigt er den Vorgang."
+          }
+        ]
+      },
+      {
+        "id": "button",
+        "art": "vergleich",
+        "dauer": 18,
+        "ueberschrift": "Gegenprobe: der grüne Button",
+        "etikett": "Was es belegt",
+        "spalten": [
+          {
+            "titel": "Grüner Button",
+            "kern": "Die Oberfläche färbt ihn sofort beim Klick.",
+            "urteil": "Nur: Es wurde geklickt.",
+            "ton": "tief"
+          },
+          {
+            "titel": "A17 vom Server",
+            "kern": "Die Nummer kommt erst nach dem Speichern zurück.",
+            "urteil": "Der Eintrag liegt im Datenspeicher.",
+            "ton": "lernen"
+          }
+        ],
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Die Gegenprobe: Stell dir vor, der Button wird sofort beim Klick grün."
+          },
+          {
+            "at": 6.2,
+            "text": "Ein grüner Button allein ist kein Speichernachweis."
+          },
+          {
+            "at": 10.6,
+            "text": "Er zeigt nur, dass geklickt wurde. Die Nummer A17 dagegen kann nur vom Server kommen."
+          }
+        ]
+      },
+      {
+        "id": "schicht",
+        "art": "definition",
+        "dauer": 18,
+        "begriff": "Schicht",
+        "erklaerung": "Jede Schicht hat eine Aufgabe und verlässt sich nicht darauf, dass eine andere sie miterledigt.",
+        "beispiel": "Die Oberfläche blendet einen Knopf aus — der Server prüft die Berechtigung trotzdem.",
+        "ton": "regel",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Deshalb prüft der Server immer selbst."
+          },
+          {
+            "at": 4.0,
+            "text": "Auch wenn die Oberfläche einen Knopf ausblendet: Der Server prüft die Berechtigung trotzdem."
+          },
+          {
+            "at": 11.3,
+            "text": "Jede Schicht erledigt ihre Aufgabe und verlässt sich nicht auf die anderen."
+          }
+        ]
+      },
+      {
+        "id": "fazit",
+        "art": "zusammenfassung",
+        "dauer": 20,
+        "kapitel": "Zusammenfassung",
+        "ueberschrift": "Das nimmst du mit",
+        "punkte": [
+          "Oberfläche, Server und Datenspeicher haben getrennte Aufgaben.",
+          "Zwischen Oberfläche und Server liegt eine Schnittstelle.",
+          "Geprüft und entschieden wird auf dem Server.",
+          "Eine Bestätigung zählt erst, wenn sie vom Server zurückkommt."
+        ],
+        "ausblick": "Weiter mit 12.03 · No-Code, Low-Code und AI Coding",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Oberfläche, Server und Datenspeicher haben getrennte Aufgaben."
+          },
+          {
+            "at": 5.7,
+            "text": "Zwischen Oberfläche und Server liegt eine Schnittstelle."
+          },
+          {
+            "at": 10.4,
+            "text": "Geprüft und entschieden wird auf dem Server."
+          },
+          {
+            "at": 14.4,
+            "text": "Eine Bestätigung zählt erst, wenn sie vom Server zurückkommt."
+          }
+        ]
+      },
+      {
+        "id": "transfer",
+        "art": "frage",
+        "dauer": 14,
+        "kapitel": "Übertragung",
+        "ueberschrift": "Jetzt dein Fall",
+        "haltepunkt": false,
+        "frage": "Bei welcher Anwendung, die du täglich nutzt, könntest du Hinweg und Rückweg eines Klicks nachzeichnen?",
+        "hinweis": "Nimm einen eigenen Fall und ersetze die Angaben durch erfundene.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Nimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele."
+          },
+          {
+            "at": 6.9,
+            "text": "Bei welcher Anwendung könntest du Hinweg und Rückweg eines Klicks nachzeichnen?"
+          }
+        ]
+      }
+    ]
+  }
+}

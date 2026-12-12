@@ -1,0 +1,274 @@
+{
+  "kennung": "11.01",
+  "dateiversion": 1,
+  "stimme": "de_DE-thorsten-high",
+  "grundtempo": 1.0,
+  "sekunden": 191.0,
+  "woerterJeSekunde": 3.11,
+  "zeilen": [
+    {
+      "szene": "titel",
+      "ab": 0.5,
+      "dauer": 1.9,
+      "luecke": 3.42,
+      "dehnung": 1.0,
+      "gesprochen": "Das Wort Agent wird für vieles benutzt."
+    },
+    {
+      "szene": "titel",
+      "ab": 4.1,
+      "dauer": 3.54,
+      "luecke": 7.22,
+      "dehnung": 1.0,
+      "gesprochen": "Im Kern geht es um eine einzige Frage: Wer bestimmt den nächsten Schritt?"
+    },
+    {
+      "szene": "fall",
+      "ab": 11.5,
+      "dauer": 4.62,
+      "luecke": 6.22,
+      "dehnung": 1.0,
+      "gesprochen": "Bei Talwera Tiem-Iwents lautet ein Auftrag: Kläre, ob Raum Nord für zwölf reicht."
+    },
+    {
+      "szene": "fall",
+      "ab": 17.9,
+      "dauer": 2.48,
+      "luecke": 3.62,
+      "dehnung": 1.0,
+      "gesprochen": "Das Ziel ist eine Auskunft, keine Buchung."
+    },
+    {
+      "szene": "fall",
+      "ab": 21.7,
+      "dauer": 3.28,
+      "luecke": 6.62,
+      "dehnung": 1.0,
+      "gesprochen": "Und der Raumplan, in dem die Antwort stehen müsste, fehlt."
+    },
+    {
+      "szene": "denkpause",
+      "ab": 28.5,
+      "dauer": 1.52,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Halte hier für einen Moment an."
+    },
+    {
+      "szene": "denkpause",
+      "ab": 32.0,
+      "dauer": 3.55,
+      "luecke": 6.32,
+      "dehnung": 1.0,
+      "gesprochen": "Lege Ziel, erlaubte Nachschlagewerke und eine Abbruchregel fest."
+    },
+    {
+      "szene": "antwort-agent",
+      "ab": 38.5,
+      "dauer": 3.99,
+      "luecke": 5.82,
+      "dehnung": 1.0,
+      "gesprochen": "Eine einfache Antwort ist ein einziger Schritt: Frage hinein, Text heraus."
+    },
+    {
+      "szene": "antwort-agent",
+      "ab": 44.5,
+      "dauer": 4.46,
+      "luecke": 6.62,
+      "dehnung": 1.0,
+      "gesprochen": "Ohne Raumplan kann das Modell nur raten , oder sagen, dass es die Antwort nicht kennt."
+    },
+    {
+      "szene": "antwort-agent",
+      "ab": 51.3,
+      "dauer": 5.64,
+      "luecke": 10.02,
+      "dehnung": 1.0,
+      "gesprochen": "Ein Agent arbeitet in mehreren Schritten: Er wählt ein Werkzeug, prüft das Ergebnis und entscheidet dann neu."
+    },
+    {
+      "szene": "schleife",
+      "ab": 61.5,
+      "dauer": 1.58,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Dafür braucht ein Agent vier Dinge."
+    },
+    {
+      "szene": "schleife",
+      "ab": 65.0,
+      "dauer": 2.17,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Ein Ziel: was am Ende feststehen soll."
+    },
+    {
+      "szene": "schleife",
+      "ab": 68.5,
+      "dauer": 2.01,
+      "luecke": 3.62,
+      "dehnung": 1.0,
+      "gesprochen": "Werkzeuge, zwischen denen er selbst wählt."
+    },
+    {
+      "szene": "schleife",
+      "ab": 72.3,
+      "dauer": 2.87,
+      "luecke": 4.62,
+      "dehnung": 1.0,
+      "gesprochen": "Eine Prüfung nach jedem Schritt: Reicht das für das Ziel?"
+    },
+    {
+      "szene": "schleife",
+      "ab": 77.1,
+      "dauer": 2.37,
+      "luecke": 5.22,
+      "dehnung": 1.0,
+      "gesprochen": "Und eine Abbruchregel: wann er aufhört."
+    },
+    {
+      "szene": "zustand",
+      "ab": 82.5,
+      "dauer": 3.46,
+      "luecke": 5.42,
+      "dehnung": 1.0,
+      "gesprochen": "Dazwischen führt der Agent Buch: Was weiß ich schon, was fehlt noch?"
+    },
+    {
+      "szene": "zustand",
+      "ab": 88.1,
+      "dauer": 2.3,
+      "luecke": 6.22,
+      "dehnung": 1.0,
+      "gesprochen": "Dieser Zustand entscheidet über den nächsten Schritt."
+    },
+    {
+      "szene": "lauf",
+      "ab": 94.5,
+      "dauer": 1.73,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Im Praxisfall sieht das so aus."
+    },
+    {
+      "szene": "lauf",
+      "ab": 98.0,
+      "dauer": 4.24,
+      "luecke": 6.32,
+      "dehnung": 1.0,
+      "gesprochen": "Der Agent wählt selbst die Raumliste. Raum Nord steht darin, die Kapazität nicht."
+    },
+    {
+      "szene": "lauf",
+      "ab": 104.5,
+      "dauer": 3.12,
+      "luecke": 4.92,
+      "dehnung": 1.0,
+      "gesprochen": "Also wechselt er zum Gebäudeplan. Auch dort fehlt die Angabe."
+    },
+    {
+      "szene": "lauf",
+      "ab": 109.6,
+      "dauer": 3.44,
+      "luecke": 6.72,
+      "dehnung": 1.0,
+      "gesprochen": "Jetzt greift die Abbruchregel: Er meldet die Lücke, statt zu raten."
+    },
+    {
+      "szene": "festlegen",
+      "ab": 116.5,
+      "dauer": 5.16,
+      "luecke": 7.12,
+      "dehnung": 1.0,
+      "gesprochen": "Ein Agent kann selbst die Raumliste wählen und bei fehlender Angabe zum Gebäudeplan wechseln."
+    },
+    {
+      "szene": "festlegen",
+      "ab": 123.8,
+      "dauer": 2.49,
+      "luecke": 4.22,
+      "dehnung": 1.0,
+      "gesprochen": "Fehlt auch dort die Kapazität, meldet er die Lücke."
+    },
+    {
+      "szene": "festlegen",
+      "ab": 128.2,
+      "dauer": 1.82,
+      "luecke": 5.12,
+      "dehnung": 1.0,
+      "gesprochen": "Eine Buchung gehört nicht zum Auftrag."
+    },
+    {
+      "szene": "gegenprobe",
+      "ab": 133.5,
+      "dauer": 2.29,
+      "luecke": 3.62,
+      "dehnung": 1.0,
+      "gesprochen": "Die Gegenprobe: Lass die Abbruchregel weg."
+    },
+    {
+      "szene": "gegenprobe",
+      "ab": 137.3,
+      "dauer": 4.54,
+      "luecke": 6.72,
+      "dehnung": 1.0,
+      "gesprochen": "Dann sagt dem Agenten nichts, wann es genug ist. Er sucht weiter oder beginnt zu raten."
+    },
+    {
+      "szene": "gegenprobe",
+      "ab": 144.2,
+      "dauer": 3.51,
+      "luecke": 7.12,
+      "dehnung": 1.0,
+      "gesprochen": "Je mehr ein System selbst entscheidet, desto wichtiger sind seine Grenzen."
+    },
+    {
+      "szene": "fazit",
+      "ab": 151.5,
+      "dauer": 4.14,
+      "luecke": 6.42,
+      "dehnung": 1.0,
+      "gesprochen": "Eine einfache Antwort ist ein Schritt. Ein Agent bestimmt mehrere Schritte selbst."
+    },
+    {
+      "szene": "fazit",
+      "ab": 158.1,
+      "dauer": 4.06,
+      "luecke": 5.92,
+      "dehnung": 1.0,
+      "gesprochen": "Er braucht ein Ziel, erlaubte Werkzeuge, eine Prüfung und eine Abbruchregel."
+    },
+    {
+      "szene": "fazit",
+      "ab": 164.2,
+      "dauer": 3.48,
+      "luecke": 5.72,
+      "dehnung": 1.0,
+      "gesprochen": "Sein Zustand , was er schon weiß , entscheidet über den nächsten Schritt."
+    },
+    {
+      "szene": "fazit",
+      "ab": 170.1,
+      "dauer": 3.37,
+      "luecke": 7.22,
+      "dehnung": 1.0,
+      "gesprochen": "Und was nicht zum Auftrag gehört, tut er nicht: hier keine Buchung."
+    },
+    {
+      "szene": "transfer",
+      "ab": 177.5,
+      "dauer": 4.14,
+      "luecke": 6.22,
+      "dehnung": 1.0,
+      "gesprochen": "Nimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele."
+    },
+    {
+      "szene": "transfer",
+      "ab": 183.9,
+      "dauer": 4.1,
+      "luecke": 6.92,
+      "dehnung": 1.0,
+      "gesprochen": "Welches Ziel, welche Nachschlagewerke und welche Abbruchregel legst du fest?"
+    }
+  ]
+}

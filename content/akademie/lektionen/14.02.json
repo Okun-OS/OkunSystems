@@ -1,0 +1,329 @@
+{
+  "id": "14.02",
+  "moduleId": "14",
+  "type": "interactive",
+  "template": "matrix",
+  "version": 1,
+  "status": "draft",
+  "locale": "de-DE",
+  "title": "Potenziale und Anwendungsfälle identifizieren",
+  "workingTitle": "Opportunity Matrix",
+  "practiceCase": "Wo entsteht unnötige Arbeit?",
+  "minutes": 10,
+  "learningObjectives": [
+    "Du rechnest aus, wie viele Minuten eine Aufgabe in der Woche bindet — und unterscheidest gebundene Zeit von garantierter Ersparnis.",
+    "Du bewertest Anwendungsfälle nach Nutzen, Aufwand, Risiko und Machbarkeit und kennzeichnest, was Annahme ist.",
+    "Du zeigst, wie Gewichtung und einzelne Noten die Rangfolge verändern, benennst den nächsten Messpunkt und nimmst eine priorisierte Liste mit Begründung mit."
+  ],
+  "sections": [
+    {
+      "type": "intro",
+      "title": "Einstieg",
+      "problem": "Eine Stunde pro Woche entfällt auf Berichte, 20 tägliche Anfragen brauchen jeweils zwei Minuten Sortierung.",
+      "body": "Bei Talvera Teamevents soll KI „irgendwo anfangen“. Auf dem Tisch liegen drei Aufgaben: das tägliche Sortieren der Anfragen, der Wochenbericht — und ein Sonderfall, der 30 Minuten gekostet hat und allen im Gedächtnis geblieben ist.\n\nHalte hier einen Moment an: **Womit würdest du anfangen — und woran machst du das fest?**\n\nTalvera Teamevents und alle Zahlen sind erfunden."
+    },
+    {
+      "type": "explain",
+      "title": "Vier Kriterien, eine offene Gewichtung",
+      "body": "Ein Anwendungsfall lohnt sich nicht, weil er laut ist, sondern weil vier Dinge zusammenkommen:\n\n- **Nutzen:** Wie viel Zeit bindet die Aufgabe heute?\n- **Aufwand:** Was kostet die Umstellung und die Pflege danach?\n- **Risiko:** Was geschieht, wenn das Ergebnis falsch ist?\n- **Machbarkeit:** Wie viele Fälle sind eindeutig, wie viele Ausnahmen?\n\nJede Aufgabe bekommt je Kriterium eine Note von 1 bis 5, jedes Kriterium ein Gewicht. Daraus wird eine Punktzahl von 0 bis 100.\n\nZwei Dinge gehören immer dazu: **der Beleg** — worauf stützt sich die Note? — und **die Gewichtung**. Eine Rangfolge ohne ihre Gewichtung ist eine halbe Auskunft."
+    },
+    {
+      "type": "stage",
+      "title": "Bewertungsmatrix",
+      "instruction": "Vier Schritte. Links stellst du die Gewichte ein oder lädst ein Szenario; rechts steht die Rangfolge mit Begründung und der Probe, wie fest die Spitze steht. Darunter bewertest du jede Aufgabe mit Noten von 1 bis 5 — auch einen eigenen Eintrag. Die Liste kannst du als Textdatei mitnehmen."
+    },
+    {
+      "type": "transfer",
+      "title": "Übertragung",
+      "question": "Nimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele. Was würdest du genauso machen, und an welcher Stelle brauchst du eine andere Entscheidung?",
+      "hint": "Nimm drei Aufgaben aus deiner Woche und zähle zuerst die Minuten. Für welche Note hättest du heute einen Beleg — und was wäre dein Messpunkt, bevor du eine Ersparnis behauptest?"
+    }
+  ],
+  "assets": [],
+  "runtimeAi": false,
+  "completionPolicy": "self_mark",
+  "featureFlags": [
+    "interaktive_lektionen"
+  ],
+  "sources": [
+    {
+      "title": "Produktionsmappe 14.02 · Arbeitsfassung 01",
+      "note": "Praxisfall „Wo entsteht unnötige Arbeit?“, Auftrag und Musterlösung."
+    },
+    {
+      "title": "Praxisfall R20 zu 14.02",
+      "note": "Sonderfall mit 30 Minuten; Sortieren nach Fehlerfolgen und Ausnahmeanteil; kleiner Pilot mit zehn typischen Anfragen und Abbruchkriterium."
+    }
+  ],
+  "review": {
+    "editorial": false,
+    "technical": false,
+    "legal": false
+  },
+  "alternative": "# Potenziale und Anwendungsfälle identifizieren\n\n## Der Praxisfall: Wo entsteht unnötige Arbeit?\n\n**„Eine Stunde pro Woche entfällt auf Berichte, 20 tägliche Anfragen brauchen jeweils zwei Minuten Sortierung.“**\n\nDazu kommt ein Sonderfall, der 30 Minuten benötigt. Die Frage: Womit anfangen?\n\n## Schritt 1 · Minuten zählen\n\nBei fünf Arbeitstagen:\n\n| Aufgabe | Rechnung | Minuten je Woche |\n| --- | --- | --- |\n| Anfragen sortieren | 20 Anfragen × 2 Minuten × 5 Tage | 200 |\n| Wochenbericht schreiben | 1 Bericht × 60 Minuten | 60 |\n| Sonderfall bearbeiten | 1 Sonderfall × 30 Minuten | 30 |\n\n**Sortierung belegt 200 Minuten, Berichte 60. Das ist Aufwand, keine garantierte Ersparnis. Miss zuerst den Anteil eindeutig sortierbarer Anfragen.**\n\nDie Minuten zeigen, wo die Zeit liegt — nicht, wie viel davon sich einsparen lässt.\n\n## Schritt 2 · Vier Kriterien\n\nJede Aufgabe bekommt je Kriterium eine Note von 1 bis 5:\n\n- **Nutzen** (hoch ist gut): Wie viele Minuten bindet die Aufgabe heute in der Woche? 1 = bis 30, 2 = bis 60, 3 = bis 120, 4 = bis 180, 5 = über 180 Minuten.\n- **Aufwand** (niedrig ist gut): Wie viel Arbeit kostet es, die Aufgabe umzustellen und zu pflegen?\n- **Risiko** (niedrig ist gut): Was geschieht, wenn das Ergebnis falsch ist — und wer merkt es?\n- **Machbarkeit** (hoch ist gut): Wie groß ist der Anteil eindeutiger Fälle?\n\n| Aufgabe | Nutzen | Aufwand | Risiko | Machbarkeit |\n| --- | --- | --- | --- | --- |\n| Anfragen sortieren | 5 | 3 (Annahme) | 3 (Annahme) | 3 (Annahme — nicht gemessen) |\n| Wochenbericht schreiben | 2 | 2 (Annahme) | 2 (Annahme) | 4 (Annahme) |\n| Sonderfall bearbeiten | 1 | 4 (Annahme) | 4 (Annahme) | 1 |\n\nBelegt sind die drei Noten für den Nutzen — sie folgen aus den Minuten —, und dass ein Sonderfall die Ausnahme ist. Acht der zwölf Noten sind Annahmen.\n\nDie Punktzahl: Jede Note wird auf 0 bis 1 gebracht (bei Aufwand und Risiko umgekehrt), mit dem Gewicht ihres Kriteriums multipliziert, und die Summe durch die Summe der Gewichte geteilt — das ergibt 0 bis 100 Punkte.\n\n| Gewichtung | Anfragen sortieren | Wochenbericht | Sonderfall |\n| --- | --- | --- | --- |\n| nur der Nutzen | 100 | 25 | 0 |\n| vier Kriterien, gleich gewichtet | 63 | 63 | 13 |\n\nMit vier gleich gewichteten Kriterien liegen Sortierung und Wochenbericht gleichauf. Die Sortierung holt ihre Punkte beim Nutzen, der Bericht bei Aufwand, Risiko und Machbarkeit.\n\n## Schritt 3 · Gewichtung\n\n| Gewichtung | Anfragen sortieren | Wochenbericht | Vorn |\n| --- | --- | --- | --- |\n| Nutzen zählt doppelt | 70 | 55 | Sortierung |\n| Risiko zählt doppelt | 60 | 65 | Wochenbericht |\n\nBeide Rechnungen stimmen. Die Rangfolge ist keine Eigenschaft der Aufgaben, sie entsteht aus der Gewichtung — deshalb gehört die Gewichtung zu jeder Rangfolge dazu.\n\n## Schritt 4 · Erst messen\n\nDie Machbarkeit der Sortierung ist geraten: Niemand hat gezählt, welcher Anteil der Anfragen sich eindeutig sortieren lässt.\n\n| Annahme zur Sortierung | Anfragen sortieren | Wochenbericht | Vorn |\n| --- | --- | --- | --- |\n| fast immer eindeutig (Note 5) | 75 | 63 | Sortierung |\n| fast nur Ausnahmen (Note 1) | 50 | 63 | Wochenbericht |\n\nEine einzige ungemessene Note entscheidet. Wähle einen kleinen Pilot statt einer Komplettumstellung: Prüfe zehn typische Anfragen. Stoppe, wenn eine fachlich kritische Anfrage falsch zugeordnet wird.\n\n## Was diese Bewertung nicht kann\n\n- Die Minuten sind gebundene Arbeitszeit — Aufwand, keine garantierte Ersparnis. Wie viel davon wegfällt, zeigt erst ein Test.\n- Noten von 1 bis 5 sind Einschätzungen. Wo „Annahme“ steht, gibt es noch keinen Beleg.\n- Die Punktzahl hängt an der Gewichtung. Zwei Personen mit verschiedenen Gewichten kommen zu verschiedenen Rangfolgen — und beide rechnen richtig.\n- Die Matrix reiht Möglichkeiten. Ob eine davon umgesetzt wird, entscheidet sie nicht.\n\n## Übertragung\n\nNimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele. Was würdest du genauso machen, und an welcher Stelle brauchst du eine andere Entscheidung?\n",
+  "next": "14.03",
+  "content": {
+    "hinweis": "Eine Bewertung nach offenen Regeln — keine Prognose und keine Entscheidung. Die Zahlen des Falls sind erfunden; die Noten für Aufwand, Risiko und Machbarkeit sind Annahmen, bis jemand misst.",
+    "kriterien": [
+      {
+        "key": "nutzen",
+        "label": "Nutzen",
+        "richtung": "hoch",
+        "gewicht": 1,
+        "frage": "Wie viele Minuten bindet die Aufgabe heute in der Woche?",
+        "stufen": [
+          "bis 30 Minuten je Woche",
+          "bis 60 Minuten je Woche",
+          "bis 120 Minuten je Woche",
+          "bis 180 Minuten je Woche",
+          "über 180 Minuten je Woche"
+        ]
+      },
+      {
+        "key": "aufwand",
+        "label": "Aufwand",
+        "richtung": "niedrig",
+        "gewicht": 0,
+        "frage": "Wie viel Arbeit kostet es, die Aufgabe umzustellen und danach zu pflegen?",
+        "stufen": [
+          "eine Vorlage genügt",
+          "wenige Stunden Einrichtung",
+          "Regeln festlegen und testen",
+          "mehrere Systeme anbinden",
+          "ein eigenes Projekt"
+        ]
+      },
+      {
+        "key": "risiko",
+        "label": "Risiko",
+        "richtung": "niedrig",
+        "gewicht": 0,
+        "frage": "Was geschieht, wenn das Ergebnis falsch ist — und wer merkt es?",
+        "stufen": [
+          "fällt sofort auf, ohne Folgen",
+          "wird vor der Weitergabe geprüft",
+          "einzelne Vorgänge bleiben liegen",
+          "ein falsches Ergebnis geht raus",
+          "fachlich kritischer Schaden"
+        ]
+      },
+      {
+        "key": "machbarkeit",
+        "label": "Machbarkeit",
+        "richtung": "hoch",
+        "gewicht": 0,
+        "frage": "Wie groß ist der Anteil eindeutiger Fälle — und wie klein der der Ausnahmen?",
+        "stufen": [
+          "fast nur Ausnahmen",
+          "viele Ausnahmen",
+          "unbekannt oder gemischt",
+          "meist gleicher Aufbau",
+          "fast immer eindeutig"
+        ]
+      }
+    ],
+    "kandidaten": [
+      {
+        "id": "sortierung",
+        "titel": "Anfragen sortieren",
+        "beschreibung": "20 Anfragen am Tag, je zwei Minuten Sortierung, fünf Arbeitstage.",
+        "werte": {
+          "nutzen": 5,
+          "aufwand": 3,
+          "risiko": 3,
+          "machbarkeit": 3
+        },
+        "belege": {
+          "nutzen": "20 Anfragen × 2 Minuten × 5 Tage = 200 Minuten je Woche.",
+          "aufwand": "Sortieren heißt: Regeln festlegen und an Beispielen testen.",
+          "risiko": "Eine falsch einsortierte Anfrage bleibt liegen.",
+          "machbarkeit": "Nicht gemessen: Niemand weiß, welcher Anteil der Anfragen sich eindeutig sortieren lässt."
+        },
+        "annahmen": [
+          "aufwand",
+          "risiko",
+          "machbarkeit"
+        ]
+      },
+      {
+        "id": "bericht",
+        "titel": "Wochenbericht schreiben",
+        "beschreibung": "Ein Bericht je Woche, 60 Minuten.",
+        "werte": {
+          "nutzen": 2,
+          "aufwand": 2,
+          "risiko": 2,
+          "machbarkeit": 4
+        },
+        "belege": {
+          "nutzen": "1 Bericht × 60 Minuten = 60 Minuten je Woche.",
+          "aufwand": "Gleicher Aufbau jede Woche: eine Vorlage und die Zahlen der Woche.",
+          "risiko": "Der Bericht wird gelesen, bevor er rausgeht.",
+          "machbarkeit": "Der Aufbau wiederholt sich, nur die Zahlen wechseln."
+        },
+        "annahmen": [
+          "aufwand",
+          "risiko",
+          "machbarkeit"
+        ]
+      },
+      {
+        "id": "sonderfall",
+        "titel": "Sonderfall bearbeiten",
+        "beschreibung": "Ein Sonderfall, 30 Minuten.",
+        "werte": {
+          "nutzen": 1,
+          "aufwand": 4,
+          "risiko": 4,
+          "machbarkeit": 1
+        },
+        "belege": {
+          "nutzen": "1 Sonderfall × 30 Minuten = 30 Minuten.",
+          "aufwand": "Kein Fall gleicht dem anderen — jede Regel wäre eine Einzelanfertigung.",
+          "risiko": "Bei Sonderfällen kostet eine falsche Auskunft am meisten.",
+          "machbarkeit": "Ein Sonderfall ist die Ausnahme, nicht die Regel."
+        },
+        "annahmen": [
+          "aufwand",
+          "risiko"
+        ]
+      }
+    ],
+    "eigene": 2,
+    "bild": {
+      "titel": "Nutzen gegen Aufwand",
+      "x": "aufwand",
+      "y": "nutzen"
+    },
+    "szenarien": [
+      {
+        "id": "nur-minuten",
+        "titel": "Nur die Minuten",
+        "beschreibung": "Allein der Nutzen zählt: Wer bindet heute die meisten Minuten?",
+        "gewichte": {},
+        "werte": {}
+      },
+      {
+        "id": "vier-kriterien",
+        "titel": "Vier Kriterien",
+        "beschreibung": "Nutzen, Aufwand, Risiko und Machbarkeit zählen gleich viel.",
+        "gewichte": {
+          "aufwand": 1,
+          "risiko": 1,
+          "machbarkeit": 1
+        },
+        "werte": {}
+      },
+      {
+        "id": "nutzen-doppelt",
+        "titel": "Nutzen doppelt",
+        "beschreibung": "Vier Kriterien, der Nutzen zählt doppelt.",
+        "gewichte": {
+          "aufwand": 1,
+          "risiko": 1,
+          "machbarkeit": 1,
+          "nutzen": 2
+        },
+        "werte": {}
+      },
+      {
+        "id": "risiko-doppelt",
+        "titel": "Risiko doppelt",
+        "beschreibung": "Vier Kriterien, das Risiko zählt doppelt.",
+        "gewichte": {
+          "aufwand": 1,
+          "risiko": 2,
+          "machbarkeit": 1
+        },
+        "werte": {}
+      },
+      {
+        "id": "eindeutig",
+        "titel": "Sortierung meist eindeutig",
+        "beschreibung": "Angenommen, die Messung ergibt: Fast jede Anfrage lässt sich eindeutig sortieren.",
+        "gewichte": {
+          "aufwand": 1,
+          "risiko": 1,
+          "machbarkeit": 1
+        },
+        "werte": {
+          "sortierung": {
+            "machbarkeit": 5
+          }
+        }
+      },
+      {
+        "id": "unklar",
+        "titel": "Sortierung oft unklar",
+        "beschreibung": "Angenommen, die Messung ergibt: Die meisten Anfragen sind Ausnahmen.",
+        "gewichte": {
+          "aufwand": 1,
+          "risiko": 1,
+          "machbarkeit": 1
+        },
+        "werte": {
+          "sortierung": {
+            "machbarkeit": 1
+          }
+        }
+      }
+    ],
+    "grenzen": [
+      "Die Minuten sind gebundene Arbeitszeit — Aufwand, keine garantierte Ersparnis. Wie viel davon wegfällt, zeigt erst ein Test.",
+      "Noten von 1 bis 5 sind Einschätzungen. Wo „Annahme“ steht, gibt es noch keinen Beleg.",
+      "Die Punktzahl hängt an der Gewichtung. Zwei Personen mit verschiedenen Gewichten kommen zu verschiedenen Rangfolgen — und beide rechnen richtig.",
+      "Die Matrix reiht Möglichkeiten. Ob eine davon umgesetzt wird, entscheidet sie nicht."
+    ],
+    "schritte": [
+      {
+        "id": "minuten",
+        "titel": "Minuten zählen",
+        "kurz": "Wo liegt die Zeit?",
+        "einfuehrung": "Bevor irgendetwas bewertet wird, wird gezählt. Die Fallkarte nennt 20 Anfragen am Tag zu je zwei Minuten Sortierung und einen Wochenbericht von einer Stunde; dazu kommt ein Sonderfall mit 30 Minuten. Am Anfang zählt in der Matrix nur ein Kriterium: der Nutzen — die Minuten, die eine Aufgabe heute in der Woche bindet.",
+        "auftrag": "Vergleiche bei fünf Arbeitstagen die Wochenminuten der drei Aufgaben. Lies in den Karten unter „Nutzen“ nach, wie jede Note zustande kommt, und sieh dir die Rangfolge an. Was sagt sie — und was sagt sie nicht?",
+        "aufloesung": "Sortierung belegt 200 Minuten, Berichte 60. Der Sonderfall kommt auf 30. Nach Minuten allein liegt die Sortierung mit 100 Punkten weit vorn, der Bericht hat 25, der Sonderfall 0. Aber: Das ist Aufwand, keine garantierte Ersparnis. Die Zahl sagt, wo die Zeit liegt — nicht, wie viel davon sich einsparen lässt.",
+        "tipp": "20 × 2 × 5.",
+        "fokus": [
+          "nutzen"
+        ]
+      },
+      {
+        "id": "kriterien",
+        "titel": "Vier Kriterien",
+        "kurz": "Nutzen ist nicht alles",
+        "einfuehrung": "Minuten allein übersehen drei Fragen: Was kostet die Umstellung (Aufwand)? Was geschieht bei einem Fehler (Risiko)? Und wie viele Fälle sind überhaupt eindeutig (Machbarkeit)? Bei Aufwand und Risiko ist eine niedrige Note gut, bei Nutzen und Machbarkeit eine hohe.",
+        "auftrag": "Lade „Vier Kriterien“. Wer liegt jetzt vorn? Lies bei beiden Spitzenreitern nach, womit sie ihre Punkte holen — und achte in den Karten darauf, welche Noten als Annahme gekennzeichnet sind.",
+        "aufloesung": "Mit vier gleich gewichteten Kriterien liegen Sortierung und Wochenbericht gleichauf: 63 zu 63 Punkten. Die Sortierung holt ihre Punkte beim Nutzen, der Bericht bei Aufwand, Risiko und Machbarkeit. Der Sonderfall bleibt mit 13 Punkten hinten: wenig Minuten, viel Aufwand, hohes Risiko, kaum ein Muster. Und: Acht der zwölf Noten sind Annahmen. Belegt sind die drei für den Nutzen — sie folgen aus den Minuten —, und dass ein Sonderfall die Ausnahme ist.",
+        "fokus": [
+          "aufwand",
+          "risiko",
+          "machbarkeit"
+        ]
+      },
+      {
+        "id": "gewichtung",
+        "titel": "Gewichtung",
+        "kurz": "Was kippt die Spitze?",
+        "einfuehrung": "Ein Gleichstand zeigt, was sonst leicht untergeht: Die Rangfolge ist keine Eigenschaft der Aufgaben. Sie entsteht aus der Gewichtung. Unter der Rangfolge steht deshalb eine Probe — sie nimmt jedes Kriterium einmal weg und zählt es einmal doppelt.",
+        "auftrag": "Lade nacheinander „Nutzen doppelt“ und „Risiko doppelt“. Wer liegt jeweils vorn, und mit wie vielen Punkten? Stell danach mit den Reglern eine Gewichtung ein, die du in deinem Team vertreten würdest.",
+        "aufloesung": "Zählt der Nutzen doppelt, liegt die Sortierung vorn: 70 zu 55 Punkten. Zählt das Risiko doppelt, der Wochenbericht: 65 zu 60. Beide Rechnungen stimmen. Deshalb gehört die Gewichtung zu jeder Rangfolge dazu — wer nur das Ergebnis zeigt, verschweigt die halbe Entscheidung.",
+        "fokus": [
+          "nutzen",
+          "risiko"
+        ]
+      },
+      {
+        "id": "messen",
+        "titel": "Erst messen",
+        "kurz": "Was nicht belegt ist",
+        "einfuehrung": "Die wichtigste Note der Matrix ist geraten: die Machbarkeit der Sortierung. Niemand hat gezählt, welcher Anteil der Anfragen sich eindeutig sortieren lässt. In der Karte steht sie deshalb auf 3 — „unbekannt oder gemischt“.",
+        "auftrag": "Lade „Sortierung meist eindeutig“ und danach „Sortierung oft unklar“. Wie verändert die eine Note die Rangfolge? Benenne den nächsten Messpunkt. Bewerte danach einen eigenen Anwendungsfall und lade deine Liste herunter.",
+        "aufloesung": "Lässt sich fast jede Anfrage eindeutig sortieren, führt die Sortierung mit 75 zu 63 Punkten. Sind die meisten Anfragen Ausnahmen, führt der Wochenbericht mit 63 zu 50. Eine einzige ungemessene Note entscheidet. Miss zuerst den Anteil eindeutig sortierbarer Anfragen. Wähle einen kleinen Pilot statt einer Komplettumstellung: Prüfe zehn typische Anfragen. Stoppe, wenn eine fachlich kritische Anfrage falsch zugeordnet wird.",
+        "fokus": [
+          "machbarkeit",
+          "sortierung"
+        ]
+      }
+    ]
+  }
+}

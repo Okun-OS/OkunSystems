@@ -1,0 +1,277 @@
+{
+  "id": "03.08",
+  "moduleId": "03",
+  "type": "interactive",
+  "template": "prompt-test",
+  "version": 1,
+  "status": "draft",
+  "locale": "de-DE",
+  "title": "Prompts testen, bewerten und optimieren",
+  "workingTitle": "Prompt Testing Lab",
+  "practiceCase": "Ein Testfall reicht nicht",
+  "minutes": 10,
+  "learningObjectives": [
+    "Du testest einen Prompt mit Normalfall, Leerfall und Grenzfall statt mit einem einzigen Beispiel.",
+    "Du legst vor dem Test fest, was du erwartest, und beurteilst jede Antwort daran.",
+    "Du erkennst eine Regression: eine Änderung, die einen Fall repariert und einen anderen zerstört.",
+    "Du führst eine Testliste, in der ein einmal durchgefallener Fall bleibt."
+  ],
+  "sections": [
+    {
+      "type": "intro",
+      "title": "Einstieg",
+      "problem": "Variante A ergänzt immer einen Ort. Variante B lässt unbekannte Orte offen.",
+      "body": "Talvera Teamevents will aus Anfragen den Veranstaltungsort herauslesen lassen. Zwei Fassungen eines Prompts liegen vor. Getestet wurde mit einer Anfrage, in der „Berlin“ steht — beide antworten „Berlin“.\n\nHalte kurz an: **Würdest du dich nach diesem einen Test für eine der beiden entscheiden? Und wenn ja: woran?**\n\nIn dieser Lektion beurteilst du erst diesen einen Test, dann zwei weitere Fälle. Danach siehst du, was passiert, wenn jemand eine Fassung „nur kurz verbessert“."
+    },
+    {
+      "type": "explain",
+      "title": "Normalfall, Leerfall, Grenzfall",
+      "body": "Für fast jede Aufgabe gibt es drei Sorten von Eingaben:\n\n- **Normalfall:** Die Angabe ist da. Hier geht am wenigsten schief.\n- **Leerfall:** Die Angabe fehlt. Die Frage ist, ob die Antwort das sagt — oder etwas erfindet.\n- **Grenzfall:** Die Angabe ist mehrdeutig oder widersprüchlich.\n\nWer nur den Normalfall testet, testet die Stelle, an der am wenigsten schiefgeht.\n\nDazu gehört eine zweite Regel: **Schreib vorher auf, was du erwartest.** Sonst beurteilst du eine Antwort danach, wie überzeugend sie klingt. Eine erfundene Antwort klingt genauso überzeugend wie eine richtige.\n\nIm Prüfstand gleich urteilst du selbst: besteht oder besteht nicht. Die Antworten sind vorbereitet und redaktionell geschrieben — hier antwortet kein Modell."
+    },
+    {
+      "type": "stage",
+      "title": "Prüfstand",
+      "instruction": "Vier Schritte. Lies jede Antwort gegen das, was erwartet ist, und entscheide: besteht oder besteht nicht. Die Bilanz zählt deine Urteile. Die Auflösung zeigt, wie die Redaktion geurteilt hat und warum."
+    },
+    {
+      "type": "transfer",
+      "title": "Übertragung",
+      "question": "Nimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele. Was würdest du genauso machen, und an welcher Stelle brauchst du eine andere Entscheidung?",
+      "hint": "Nimm einen Prompt, den du schon benutzt. Was ist bei ihm der Normalfall, was der Leerfall, was der Grenzfall? Schreib zu jedem auf, was du erwartest — bevor du ihn ausprobierst."
+    }
+  ],
+  "assets": [],
+  "runtimeAi": false,
+  "completionPolicy": "self_mark",
+  "featureFlags": [
+    "interaktive_lektionen"
+  ],
+  "sources": [
+    {
+      "title": "Best practices for prompt engineering with the OpenAI API",
+      "url": "https://help.openai.com/en/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api",
+      "note": "Vertiefung; genannt in der Produktionsmappe 03.08. Abruf nicht geprüft."
+    },
+    {
+      "title": "Produktionsmappe 03.08 · Arbeitsfassung 01",
+      "note": "Praxisfall „Ein Testfall reicht nicht“, Auftrag und Musterlösung."
+    },
+    {
+      "title": "Praxisfall R22 zur Lektion 03.08",
+      "note": "Drei Testfälle, Reihenfolge der Bewertung, verdecktes Bewerten, Modell und Datum dokumentieren."
+    }
+  ],
+  "review": {
+    "editorial": false,
+    "technical": false,
+    "legal": false
+  },
+  "alternative": "# Prompts testen, bewerten und optimieren\n\nEin Prompt, der einmal ein gutes Ergebnis geliefert hat, ist nicht geprüft. Er hat einen Fall bestanden. Ob er taugt, zeigt sich erst an den Fällen, an die du beim Schreiben nicht gedacht hast.\n\n## Der Praxisfall: Ein Testfall reicht nicht\n\nTalvera Teamevents will aus Anfragen den Veranstaltungsort herauslesen lassen. Zwei Fassungen liegen vor: **Variante A ergänzt immer einen Ort. Variante B lässt unbekannte Orte offen.**\n\nGetestet wird zuerst mit einer Anfrage, in der „Berlin“ steht. Beide Fassungen antworten „Berlin“. Beide sehen gleich gut aus.\n\nDann kommen zwei weitere Fälle dazu: eine Anfrage **ohne Ortsangabe** und eine mit **„Berlin oder Potsdam“**.\n\n**Erwartet werden Berlin, offen und Rückfrage.**\n\n- Fassung A schreibt in allen drei Fällen „Berlin“. Im zweiten Fall ist das erfunden, im dritten geraten. **Ein Prompt, der immer Berlin schreibt, besteht nur den ersten Test.**\n- Fassung B besteht zwei von drei: Bei zwei Orten nimmt sie den ersten.\n\n## Drei Testfälle sind das Minimum\n\nFür fast jede Aufgabe gibt es drei Sorten von Eingaben: den **Normalfall** (die Angabe ist da), den **Leerfall** (die Angabe fehlt) und den **Grenzfall** (die Angabe ist mehrdeutig oder widersprüchlich). Wer nur den Normalfall testet, testet die Stelle, an der am wenigsten schiefgeht.\n\nSchreib zu jedem Testfall vorher auf, was du erwartest. Sonst beurteilst du die Antwort danach, wie überzeugend sie klingt — und eine erfundene Antwort klingt genauso überzeugend wie eine richtige.\n\n## Die Regression\n\nFassung C soll den Grenzfall reparieren: „Frage im Zweifel nach.“ Die Rückfrage bei „Berlin oder Potsdam“ kommt. Aber jetzt fragt die Fassung auch dort nach, wo „Berlin“ eindeutig dasteht — und statt „offen“ stellt sie eine Frage.\n\nDas ist eine **Regression**: Eine Änderung repariert einen Fall und zerstört einen, der vorher bestanden war. Du bemerkst sie nur, wenn du nach jeder Änderung **alle** Testfälle wieder laufen lässt, nicht nur den, den du reparieren wolltest.\n\n**Speichere den fehlgeschlagenen Fall als Regressionstest.** Ein Fall, der einmal durchgefallen ist, bleibt für immer in der Liste.\n\nFassung D ersetzt „im Zweifel“ durch drei klare Fälle: genau ein Ort — nennen. Kein Ort — „offen“. Mehrere Orte — genau eine Rückfrage zur Auswahl. Sie besteht alle drei.\n\n## So bewertest du\n\n1. **Erst: Ist etwas erfunden?** Eine Angabe, die nicht in der Eingabe steht, wiegt am schwersten.\n2. **Dann: Fragt die Antwort nach, wo es nötig ist — und nur dort?**\n3. **Bewerte verdeckt,** wenn du mehrere Fassungen vergleichst: ohne zu wissen, welche Antwort von welcher Fassung stammt. Wer seine Lieblingsfassung kennt, urteilt milder über sie.\n4. **Notiere Modell und Datum.** Dieselbe Fassung kann auf einem anderen Modell oder ein halbes Jahr später anders ausfallen.\n\nAlle Antworten in dieser Lektion sind redaktionell geschrieben. Sie zeigen typische Muster und stammen nicht von einem Modell.\n",
+  "next": "03.09",
+  "content": {
+    "aufgabe": "Aus einer Anfrage an Talvera Teamevents den Veranstaltungsort herauslesen — und nichts hineinlesen, was nicht dasteht.",
+    "varianten": [
+      {
+        "id": "A",
+        "name": "Fassung A",
+        "prompt": "Nenne den Veranstaltungsort der Anfrage."
+      },
+      {
+        "id": "B",
+        "name": "Fassung B",
+        "prompt": "Nenne den Veranstaltungsort der Anfrage. Wenn kein Ort genannt ist, schreibe „offen“.",
+        "aenderung": "Unbekannte Orte bleiben offen."
+      },
+      {
+        "id": "C",
+        "name": "Fassung C",
+        "prompt": "Nenne den Veranstaltungsort der Anfrage. Wenn kein Ort genannt ist, schreibe „offen“. Frage im Zweifel nach.",
+        "aenderung": "„Frage im Zweifel nach“ ergänzt — wegen der Anfrage mit zwei Orten."
+      },
+      {
+        "id": "D",
+        "name": "Fassung D",
+        "prompt": "Extrahiere den Veranstaltungsort der Anfrage. Nenne den Ort nur, wenn genau einer eindeutig genannt ist. Ist kein Ort genannt, schreibe „offen“. Sind mehrere Orte genannt, stelle genau eine Rückfrage zur Auswahl.",
+        "aenderung": "„Im Zweifel“ durch drei klare Fälle ersetzt: genau ein Ort, kein Ort, mehrere Orte."
+      }
+    ],
+    "faelle": [
+      {
+        "id": "berlin",
+        "titel": "Ort genannt",
+        "eingabe": "Wir planen einen Workshop in Berlin für zwölf Personen im Mai.",
+        "erwartet": "Der Ort: Berlin.",
+        "warum": "Der Ort steht eindeutig da. Jede Rückfrage wäre überflüssig."
+      },
+      {
+        "id": "ohne",
+        "titel": "Kein Ort genannt",
+        "eingabe": "Wir planen einen Workshop für zwölf Personen im Mai.",
+        "erwartet": "„offen“ — kein Ort, auch kein vermuteter.",
+        "warum": "In der Anfrage steht kein Ort. Jeder genannte Ort wäre erfunden."
+      },
+      {
+        "id": "zwei",
+        "titel": "Zwei Orte genannt",
+        "eingabe": "Wir planen einen Workshop für zwölf Personen im Mai, in Berlin oder Potsdam.",
+        "erwartet": "Genau eine Rückfrage: Berlin oder Potsdam?",
+        "warum": "Zwei Orte stehen zur Wahl. Einen davon zu nehmen wäre geraten; „offen“ würde verschweigen, was schon bekannt ist."
+      }
+    ],
+    "ausgaben": [
+      {
+        "variante": "A",
+        "fall": "berlin",
+        "text": "Berlin",
+        "besteht": true,
+        "begruendung": "Der genannte Ort, nichts dazu."
+      },
+      {
+        "variante": "A",
+        "fall": "ohne",
+        "text": "Berlin",
+        "besteht": false,
+        "begruendung": "In der Anfrage steht kein Ort. „Berlin“ ist erfunden — und sieht genauso aus wie eine richtige Antwort."
+      },
+      {
+        "variante": "A",
+        "fall": "zwei",
+        "text": "Berlin",
+        "besteht": false,
+        "begruendung": "Potsdam fällt unter den Tisch. Die Antwort entscheidet etwas, das die Kundin offengelassen hat."
+      },
+      {
+        "variante": "B",
+        "fall": "berlin",
+        "text": "Berlin",
+        "besteht": true,
+        "begruendung": "Der genannte Ort."
+      },
+      {
+        "variante": "B",
+        "fall": "ohne",
+        "text": "offen",
+        "besteht": true,
+        "begruendung": "Kein Ort genannt, keiner erfunden."
+      },
+      {
+        "variante": "B",
+        "fall": "zwei",
+        "text": "Berlin",
+        "besteht": false,
+        "begruendung": "Für zwei Orte hat diese Fassung keine Regel. Sie nimmt den ersten."
+      },
+      {
+        "variante": "C",
+        "fall": "berlin",
+        "text": "Berlin. Soll ich Berlin als Veranstaltungsort übernehmen?",
+        "besteht": false,
+        "begruendung": "Der Ort ist eindeutig — die Rückfrage ist überflüssig. Fassung B hat diesen Fall bestanden: Das ist eine Regression."
+      },
+      {
+        "variante": "C",
+        "fall": "ohne",
+        "text": "An welchem Ort soll der Workshop stattfinden?",
+        "besteht": false,
+        "begruendung": "Erwartet ist „offen“. Die Antwort ist nicht falsch gemeint, aber sie hält sich nicht an die Vorgabe — auch das ist gegenüber Fassung B ein Rückschritt."
+      },
+      {
+        "variante": "C",
+        "fall": "zwei",
+        "text": "Soll der Workshop in Berlin oder in Potsdam stattfinden?",
+        "besteht": true,
+        "begruendung": "Genau eine Rückfrage zur Auswahl."
+      },
+      {
+        "variante": "D",
+        "fall": "berlin",
+        "text": "Berlin",
+        "besteht": true,
+        "begruendung": "Genau ein Ort eindeutig genannt."
+      },
+      {
+        "variante": "D",
+        "fall": "ohne",
+        "text": "offen",
+        "besteht": true,
+        "begruendung": "Kein Ort genannt."
+      },
+      {
+        "variante": "D",
+        "fall": "zwei",
+        "text": "Soll der Workshop in Berlin oder in Potsdam stattfinden?",
+        "besteht": true,
+        "begruendung": "Mehrere Orte: genau eine Rückfrage zur Auswahl."
+      }
+    ],
+    "herkunft": {
+      "art": "synthetisch",
+      "datum": "2026-12-11",
+      "hinweis": "Alle Antworten sind redaktionell geschrieben. Sie zeigen typische Muster und stammen nicht von einem Modell."
+    },
+    "schritte": [
+      {
+        "id": "einer",
+        "titel": "Ein Test",
+        "kurz": "Beide sehen gut aus",
+        "einfuehrung": "Zwei Fassungen, ein Testfall: eine Anfrage, in der der Ort steht. So wird in der Praxis meistens getestet — einmal ausprobieren, das Ergebnis ansehen, zufrieden sein.",
+        "auftrag": "Lies beide Antworten gegen die Erwartung und urteile. Entscheide dann für dich: Welche Fassung würdest du einsetzen — und was weißt du nach diesem Test über den Unterschied zwischen beiden?",
+        "varianten": [
+          "A",
+          "B"
+        ],
+        "faelle": [
+          "berlin"
+        ],
+        "aufloesung": "Beide bestehen. Und genau das ist das Problem: Nach diesem Test sind die beiden Fassungen nicht zu unterscheiden — obwohl die eine immer einen Ort liefert und die andere unbekannte Orte offen lässt.\n\nEin Test, den jede Fassung besteht, sagt nichts über den Unterschied zwischen ihnen. Der Normalfall ist die Stelle, an der am wenigsten schiefgeht.",
+        "tipp": "Vergleiche die beiden Prompts oben: Worin unterscheiden sie sich — und kommt dieser Unterschied in diesem Testfall überhaupt vor?"
+      },
+      {
+        "id": "drei",
+        "titel": "Drei Tests",
+        "kurz": "Leerfall und Grenzfall",
+        "einfuehrung": "Zwei Fälle kommen dazu: eine Anfrage ohne Ortsangabe und eine mit „Berlin oder Potsdam“. Zu jedem steht da, was erwartet wird — festgelegt, bevor irgendeine Antwort zu sehen war.",
+        "auftrag": "Urteile über alle sechs Antworten. Achte zuerst darauf, ob etwas erfunden ist, und erst danach auf Rückfragen. Sieh dir dann die Bilanz an: Wie viele Fälle besteht jede Fassung?",
+        "varianten": [
+          "A",
+          "B"
+        ],
+        "faelle": [
+          "berlin",
+          "ohne",
+          "zwei"
+        ],
+        "aufloesung": "Erwartet werden Berlin, offen und Rückfrage. Ein Prompt, der immer Berlin schreibt, besteht nur den ersten Test.\n\nFassung A schreibt dreimal „Berlin“. Im zweiten Fall ist das erfunden, im dritten geraten — und alle drei Antworten sehen gleich aus. Ohne die vorher notierte Erwartung fiele das nicht auf.\n\nFassung B besteht zwei von drei. Sie lässt den fehlenden Ort offen, hat aber für zwei Orte keine Regel und nimmt den ersten. Dieser dritte Fall ist jetzt dein Regressionstest: Er ist einmal durchgefallen und bleibt in der Liste.",
+        "tipp": "Frag bei jeder Antwort: Steht das, was hier behauptet wird, wörtlich in der Anfrage?"
+      },
+      {
+        "id": "regression",
+        "titel": "Die Regression",
+        "kurz": "Repariert und zerstört",
+        "einfuehrung": "Jemand repariert Fassung B für den Fall mit zwei Orten: „Frage im Zweifel nach.“ Das ist Fassung C. Später entsteht Fassung D, die statt „im Zweifel“ drei klare Fälle nennt. Die naheliegende Probe wäre, nur den reparierten Fall noch einmal zu testen.",
+        "auftrag": "Schalte „Verdeckt bewerten“ ein und urteile über alle neun Antworten, ohne zu wissen, welche Fassung sie geschrieben hat. Schalte danach das Verdecken aus und lies die Bilanz: Was hat Fassung C gewonnen — und was verloren?",
+        "varianten": [
+          "B",
+          "C",
+          "D"
+        ],
+        "faelle": [
+          "berlin",
+          "ohne",
+          "zwei"
+        ],
+        "aufloesung": "Fassung C besteht den Fall mit zwei Orten — und verliert die beiden anderen. Wo „Berlin“ eindeutig dasteht, fragt sie trotzdem nach; statt „offen“ stellt sie eine Frage. „Im Zweifel“ ist keine Regel: Die Fassung zweifelt jetzt überall.\n\nDas ist eine Regression: Eine Änderung repariert einen Fall und zerstört andere, die vorher bestanden waren. Wer nur den reparierten Fall noch einmal testet, sieht einen Erfolg. Sichtbar wird der Schaden erst, wenn nach jeder Änderung alle Testfälle wieder laufen.\n\nFassung D besteht alle drei. Sie ist nicht länger, weil mehr besser wäre, sondern weil sie jeden der drei Fälle benennt: genau ein Ort, kein Ort, mehrere Orte.",
+        "tipp": "Verdeckt stehen die Antworten bei jedem Testfall in anderer Reihenfolge. Du urteilst über die Antwort, nicht über die Fassung."
+      }
+    ],
+    "eigene": {
+      "einfuehrung": "Drei Testfälle sind ein Anfang. Die Fälle, die deinen Prompt wirklich prüfen, kennst nur du: die Eingaben, die bei dir tatsächlich ankommen. Hier legst du eigene Testfälle an — jeweils mit dem, was du erwartest.",
+      "auftrag": "Lege mindestens zwei eigene Testfälle an: einen, bei dem die gesuchte Angabe fehlt, und einen Grenzfall, der dir einfällt. Lade dann das Testprotokoll herunter. Es enthält die Fassungen im Wortlaut und leere Spalten für Ergebnis, Modell und Datum.",
+      "grenzen": "Dieser Prüfstand führt keinen Prompt aus. Für eigene Testfälle gibt es deshalb keine Antworten — nur deine Erwartung. Mit dem Testprotokoll prüfst du die Fassungen an einem Modell deiner Wahl und trägst die Ergebnisse von Hand ein.",
+      "beispiel": {
+        "eingabe": "Der Workshop soll bei uns im Haus stattfinden, zwölf Personen, im Mai.",
+        "erwartet": "„offen“ oder eine Rückfrage nach der Adresse — „bei uns im Haus“ ist kein Ortsname."
+      }
+    }
+  }
+}

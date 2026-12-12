@@ -1,10 +1,13 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 
 import { auth } from "@/auth";
 import { db } from "@/lib/db";
 import { istArt } from "@/lib/akademie/aufgaben";
+import { leseAusFormular } from "@/lib/akademie/felder";
+import { istSpielart, leseSpiel, spielFehlt, spielFelder } from "@/lib/akademie/spiele";
 
 /**
  * Der Ablauf einer „Wo klemmt's?"-Übung, wie man ihn hinschreibt.
@@ -73,10 +76,12 @@ export async function legeUebungAn(formData: FormData) {
   const titel = String(formData.get("titel") ?? "").trim();
   const auftrag = String(formData.get("auftrag") ?? "").trim();
   const lektionId = String(formData.get("lektionId") ?? "");
+  const produktId = String(formData.get("produktId") ?? "");
   const art = String(formData.get("art") ?? "zwei_prompts");
-  if (!titel || !auftrag || !lektionId || !istArt(art)) return;
+  // Eine Übung hängt an einer Lektion oder, als freie Challenge, am Produkt.
+  if (!titel || !auftrag || (!lektionId && !produktId) || !(istArt(art) || istSpielart(art))) return;
 
-  let schluessel = schluesselAus(titel, lektionId);
+  let schluessel = schluesselAus(titel, lektionId || produktId);
   if (await db.akademieAufgabe.findUnique({ where: { schluessel } })) {
     schluessel = `${schluessel}-${Date.now().toString(36).slice(-4)}`;
   }
@@ -84,21 +89,62 @@ export async function legeUebungAn(formData: FormData) {
   const xp = Number(String(formData.get("xp") ?? "")) || 10;
   const schwelle = Number(String(formData.get("schwelle") ?? "")) || 70;
 
-  await db.akademieAufgabe.create({
+  const neu = await db.akademieAufgabe.create({
     data: {
       schluessel,
-      lektionId,
+      lektionId: lektionId || null,
+      produktId: lektionId ? null : produktId,
       art,
       titel,
       auftrag,
       kriterien: JSON.stringify(zeilen(String(formData.get("kriterien") ?? ""))),
       konfig: art === "engpass" ? engpassKonfig(formData) : "{}",
+      musterloesung: String(formData.get("musterloesung") ?? "").trim() || null,
       xp: Math.max(1, Math.min(200, xp)),
       schwelle: Math.max(1, Math.min(100, schwelle)),
-      position: await db.akademieAufgabe.count({ where: { lektionId } }),
+      // Ein Spiel ist erst spielbar, wenn seine Bausteine stehen — bis dahin
+      // bleibt es abgeschaltet.
+      aktiv: !istSpielart(art),
+      position: await db.akademieAufgabe.count({ where: lektionId ? { lektionId } : { produktId } }),
     },
   });
   revalidatePath("/admin/akademie/uebungen");
+  if (istSpielart(art)) redirect(`/admin/akademie/uebungen/${neu.id}`);
+}
+
+/**
+ * Ein Spiel speichern.
+ *
+ * Eingeschaltet wird nur, was sich spielen lässt: Ein Spiel ohne Karten
+ * oder ohne Lösung stünde sonst unter der Lektion und führte ins Leere.
+ */
+export async function speichereSpiel(formData: FormData) {
+  await nurAdmin();
+  const id = String(formData.get("id") ?? "");
+  const aufgabe = await db.akademieAufgabe.findUnique({ where: { id } });
+  if (!aufgabe || !istSpielart(aufgabe.art)) return;
+
+  const daten = leseSpiel(aufgabe.art, leseAusFormular(spielFelder(aufgabe.art), formData));
+  const fehlt = spielFehlt(aufgabe.art, daten);
+  const sollAktiv = formData.get("aktiv") === "on";
+  const xp = Number(String(formData.get("xp") ?? ""));
+  const schwelle = Number(String(formData.get("schwelle") ?? ""));
+
+  await db.akademieAufgabe.update({
+    where: { id },
+    data: {
+      titel: String(formData.get("titel") ?? "").trim() || aufgabe.titel,
+      auftrag: String(formData.get("auftrag") ?? "").trim() || aufgabe.auftrag,
+      konfig: JSON.stringify(daten),
+      musterloesung: String(formData.get("musterloesung") ?? "").trim() || null,
+      ...(Number.isFinite(xp) && xp > 0 ? { xp: Math.min(200, Math.round(xp)) } : {}),
+      ...(Number.isFinite(schwelle) && schwelle > 0 ? { schwelle: Math.min(100, Math.round(schwelle)) } : {}),
+      aktiv: sollAktiv && fehlt.length === 0,
+    },
+  });
+  revalidatePath("/admin/akademie/uebungen");
+  const hinweis = fehlt.length > 0 ? `&fehlt=${encodeURIComponent(fehlt.join(", "))}` : "";
+  redirect(`/admin/akademie/uebungen/${id}?gespeichert=1${hinweis}`);
 }
 
 export async function speichereUebung(formData: FormData) {
@@ -114,6 +160,7 @@ export async function speichereUebung(formData: FormData) {
       titel: String(formData.get("titel") ?? "").trim() || undefined,
       auftrag: String(formData.get("auftrag") ?? "").trim() || undefined,
       kriterien: JSON.stringify(zeilen(String(formData.get("kriterien") ?? ""))),
+      musterloesung: String(formData.get("musterloesung") ?? "").trim() || null,
       ...(String(formData.get("art") ?? "") === "engpass"
         ? { konfig: engpassKonfig(formData) }
         : {}),
@@ -145,4 +192,5 @@ export async function loescheUebung(formData: FormData) {
     await db.akademieAufgabe.delete({ where: { id } });
   }
   revalidatePath("/admin/akademie/uebungen");
+  redirect("/admin/akademie/uebungen");
 }

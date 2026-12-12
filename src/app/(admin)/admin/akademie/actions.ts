@@ -72,6 +72,7 @@ export async function speichereProdukt(formData: FormData) {
       kategorieId: String(formData.get("kategorieId") ?? "") || null,
       sichtbar: formData.get("sichtbar") === "on",
       kaufbar: formData.get("kaufbar") === "on",
+      istTest: formData.get("istTest") === "on",
     },
   });
   revalidatePath("/admin/akademie");

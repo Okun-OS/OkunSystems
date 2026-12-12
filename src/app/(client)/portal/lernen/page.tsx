@@ -1,3 +1,4 @@
+import { OHNE_ACADEMY } from "@/lib/akademie/abgrenzung";
 import { auth } from "@/auth";
 import { db } from "@/lib/db";
 import { redirect } from "next/navigation";
@@ -52,6 +53,9 @@ export default async function PortalLearningPage() {
           where: {
             status: "PUBLISHED",
             isActive: true,
+            // Academy-Kurse sind kein Teil eines Pakets — sie tauchen hier
+            // auch nicht als „gäbe es mit einem größeren Paket" auf.
+            category: OHNE_ACADEMY,
             minPackage: { not: null },
             id: { notIn: assignments.length > 0 ? [...freigeschaltet] : undefined },
           },

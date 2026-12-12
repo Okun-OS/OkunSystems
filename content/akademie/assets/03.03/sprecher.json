@@ -1,0 +1,282 @@
+{
+  "kennung": "03.03",
+  "dateiversion": 1,
+  "stimme": "de_DE-thorsten-high",
+  "grundtempo": 1.0,
+  "sekunden": 187.0,
+  "woerterJeSekunde": 2.96,
+  "zeilen": [
+    {
+      "szene": "titel",
+      "ab": 0.5,
+      "dauer": 4.38,
+      "luecke": 7.02,
+      "dehnung": 1.0,
+      "gesprochen": "Viele Prompts beginnen mit einer Rolle: Du bist Expertin für dies, du bist Berater für das."
+    },
+    {
+      "szene": "titel",
+      "ab": 7.7,
+      "dauer": 2.2,
+      "luecke": 4.62,
+      "dehnung": 1.0,
+      "gesprochen": "Was leistet so eine Rolle , und was nicht?"
+    },
+    {
+      "szene": "fall",
+      "ab": 12.5,
+      "dauer": 2.67,
+      "luecke": 4.12,
+      "dehnung": 1.0,
+      "gesprochen": "Bei einem Softwareanbieter meldet das Technikteam:"
+    },
+    {
+      "szene": "fall",
+      "ab": 16.8,
+      "dauer": 1.99,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Export verzögert, Ursache offen."
+    },
+    {
+      "szene": "fall",
+      "ab": 20.3,
+      "dauer": 1.46,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Die Kunden brauchen ein Update."
+    },
+    {
+      "szene": "fall",
+      "ab": 23.8,
+      "dauer": 2.59,
+      "luecke": 5.52,
+      "dehnung": 1.0,
+      "gesprochen": "Achte auf ein kleines Detail: Die Ursache ist offen."
+    },
+    {
+      "szene": "denkpause",
+      "ab": 29.5,
+      "dauer": 1.47,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Halte hier für einen Moment an."
+    },
+    {
+      "szene": "denkpause",
+      "ab": 33.0,
+      "dauer": 4.5,
+      "luecke": 7.32,
+      "dehnung": 1.0,
+      "gesprochen": "Übersetze als Serviceleitung die Meldung in zwei Sätze ohne Ursachenvermutung."
+    },
+    {
+      "szene": "nur-rolle",
+      "ab": 40.5,
+      "dauer": 4.65,
+      "luecke": 6.72,
+      "dehnung": 1.0,
+      "gesprochen": "Erster Versuch: nur die Rolle. Du bist Serviceleitung, schreibe ein Update zur Meldung."
+    },
+    {
+      "szene": "nur-rolle",
+      "ab": 47.4,
+      "dauer": 4.45,
+      "luecke": 6.42,
+      "dehnung": 1.0,
+      "gesprochen": "Aufgrund eines Serverproblems verzögert sich der Export. Wir beheben das in Kürze."
+    },
+    {
+      "szene": "nur-rolle",
+      "ab": 54.0,
+      "dauer": 3.54,
+      "luecke": 6.32,
+      "dehnung": 1.0,
+      "gesprochen": "Der Ton stimmt. Aber das Serverproblem hat das Modell erfunden."
+    },
+    {
+      "szene": "praezisieren",
+      "ab": 60.5,
+      "dauer": 2.82,
+      "luecke": 4.42,
+      "dehnung": 1.0,
+      "gesprochen": "Also präzisieren wir den Auftrag, Schritt für Schritt."
+    },
+    {
+      "szene": "praezisieren",
+      "ab": 65.1,
+      "dauer": 5.07,
+      "luecke": 7.32,
+      "dehnung": 1.0,
+      "gesprochen": "Die Rolle bleibt: Serviceleitung. Sie legt fest, aus welcher Sicht und für wen geschrieben wird."
+    },
+    {
+      "szene": "praezisieren",
+      "ab": 72.6,
+      "dauer": 2.04,
+      "luecke": 3.52,
+      "dehnung": 1.0,
+      "gesprochen": "Der Kontext ist die Meldung im Wortlaut."
+    },
+    {
+      "szene": "praezisieren",
+      "ab": 76.3,
+      "dauer": 2.47,
+      "luecke": 3.72,
+      "dehnung": 1.0,
+      "gesprochen": "Das Ziel: Die Kunden wissen, woran sie sind."
+    },
+    {
+      "szene": "praezisieren",
+      "ab": 80.2,
+      "dauer": 3.33,
+      "luecke": 6.12,
+      "dehnung": 1.0,
+      "gesprochen": "Und die Anforderungen: zwei Sätze, keine Vermutung zur Ursache."
+    },
+    {
+      "szene": "praezise",
+      "ab": 86.5,
+      "dauer": 2.86,
+      "luecke": 4.52,
+      "dehnung": 1.0,
+      "gesprochen": "Mit dem präzisierten Auftrag sieht das Ergebnis so aus."
+    },
+    {
+      "szene": "praezise",
+      "ab": 91.2,
+      "dauer": 4.66,
+      "luecke": 6.32,
+      "dehnung": 1.0,
+      "gesprochen": "Der Export verzögert sich. Wir prüfen die Ursache und melden uns mit einem Update."
+    },
+    {
+      "szene": "praezise",
+      "ab": 97.7,
+      "dauer": 2.43,
+      "luecke": 5.62,
+      "dehnung": 1.0,
+      "gesprochen": "Zwei Sätze. Keine Ursache, die niemand kennt."
+    },
+    {
+      "szene": "leistet",
+      "ab": 103.5,
+      "dauer": 4.12,
+      "luecke": 6.12,
+      "dehnung": 1.0,
+      "gesprochen": "Die Rolle bestimmt die Perspektive. Status und Grenzen kommen aus der Meldung."
+    },
+    {
+      "szene": "leistet",
+      "ab": 109.8,
+      "dauer": 4.62,
+      "luecke": 5.62,
+      "dehnung": 1.0,
+      "gesprochen": "Eine Rolle ändert, wie etwas gesagt wird: Ton, Blickwinkel, Adressaten."
+    },
+    {
+      "szene": "leistet",
+      "ab": 115.6,
+      "dauer": 2.14,
+      "luecke": 4.72,
+      "dehnung": 1.0,
+      "gesprochen": "Sie ändert nicht, was das Modell weiß."
+    },
+    {
+      "szene": "rolle",
+      "ab": 120.5,
+      "dauer": 2.11,
+      "luecke": 3.72,
+      "dehnung": 1.0,
+      "gesprochen": "Deshalb ist eine Rolle keine Qualifikation."
+    },
+    {
+      "szene": "rolle",
+      "ab": 124.4,
+      "dauer": 4.83,
+      "luecke": 6.92,
+      "dehnung": 1.0,
+      "gesprochen": "Du bist Fachanwältin, schreibt jemand in den Prompt. Das Ergebnis klingt nach Fachanwältin."
+    },
+    {
+      "szene": "rolle",
+      "ab": 131.5,
+      "dauer": 1.62,
+      "luecke": 4.82,
+      "dehnung": 1.0,
+      "gesprochen": "Geprüft hat es trotzdem niemand."
+    },
+    {
+      "szene": "gegenprobe",
+      "ab": 136.5,
+      "dauer": 3.27,
+      "luecke": 5.02,
+      "dehnung": 1.0,
+      "gesprochen": "Die Gegenprobe: Lass die Meldung weg und behalte nur die Rolle."
+    },
+    {
+      "szene": "gegenprobe",
+      "ab": 141.7,
+      "dauer": 3.65,
+      "luecke": 5.42,
+      "dehnung": 1.0,
+      "gesprochen": "Dann fehlt dem Modell der Status. Es kann nur raten oder nachfragen."
+    },
+    {
+      "szene": "gegenprobe",
+      "ab": 147.3,
+      "dauer": 1.68,
+      "luecke": 5.02,
+      "dehnung": 1.0,
+      "gesprochen": "Die Rolle ersetzt den Kontext nicht."
+    },
+    {
+      "szene": "fazit",
+      "ab": 152.5,
+      "dauer": 2.13,
+      "luecke": 3.42,
+      "dehnung": 1.0,
+      "gesprochen": "Die Rolle bestimmt Perspektive und Ton."
+    },
+    {
+      "szene": "fazit",
+      "ab": 156.1,
+      "dauer": 3.42,
+      "luecke": 5.02,
+      "dehnung": 1.0,
+      "gesprochen": "Fakten und Grenzen kommen aus dem Kontext, nicht aus der Rolle."
+    },
+    {
+      "szene": "fazit",
+      "ab": 161.3,
+      "dauer": 3.44,
+      "luecke": 5.12,
+      "dehnung": 1.0,
+      "gesprochen": "Ziel und Anforderungen sagen, woran das Ergebnis gemessen wird."
+    },
+    {
+      "szene": "fazit",
+      "ab": 166.6,
+      "dauer": 3.75,
+      "luecke": 6.72,
+      "dehnung": 1.0,
+      "gesprochen": "Und eine Rolle ist keine Qualifikation: Prüfen muss ein Mensch."
+    },
+    {
+      "szene": "transfer",
+      "ab": 173.5,
+      "dauer": 4.1,
+      "luecke": 6.22,
+      "dehnung": 1.0,
+      "gesprochen": "Nimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele."
+    },
+    {
+      "szene": "transfer",
+      "ab": 179.9,
+      "dauer": 3.71,
+      "luecke": 6.92,
+      "dehnung": 1.0,
+      "gesprochen": "Welche Rolle gibst du vor , und welche Fakten muss der Kontext liefern?"
+    }
+  ]
+}

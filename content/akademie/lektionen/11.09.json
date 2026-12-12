@@ -1,0 +1,680 @@
+{
+  "id": "11.09",
+  "moduleId": "11",
+  "type": "interactive",
+  "template": "szenario",
+  "version": 1,
+  "status": "draft",
+  "locale": "de-DE",
+  "title": "Kontrolle, Sicherheit und menschliche Freigaben",
+  "workingTitle": "Agent Control Center",
+  "practiceCase": "Die Freigabe gilt für eine Fassung",
+  "minutes": 10,
+  "learningObjectives": [
+    "Du unterscheidest die Fassungen eines Entwurfs und gibst jeder ihren eigenen Stand — von Entwurf bis Freigabe.",
+    "Du bindest eine Freigabe an eine bestimmte Fassung und eine bestimmte Aktion.",
+    "Du legst fest, was ein Assistent ohne Freigabe darf und wer entscheidet, wenn niemand erreichbar ist."
+  ],
+  "sections": [
+    {
+      "type": "intro",
+      "title": "Einstieg",
+      "problem": "Der Entwurf für zwölf Personen ist freigegeben. Danach ändert jemand die Zahl auf 18.",
+      "body": "Eine kleine Änderung an einem freigegebenen Angebot. Der Versand ist für 11 Uhr geplant, und im System steht ein grüner Haken.\n\nHalte hier einen Moment an: **Wofür steht dieser Haken — und steht er noch dafür?**\n\nAlle Angaben in dieser Lektion sind erfunden."
+    },
+    {
+      "type": "explain",
+      "title": "Was eine Freigabe sagt",
+      "body": "Eine Freigabe ist eine Aussage mit drei Teilen: **Jemand** hat **diesen Inhalt** für **diese Handlung** geprüft. Fehlt einer der drei Teile, bleibt nur ein Haken.\n\n- **Die Fassung:** Freigegeben wird ein bestimmter Stand. Jede Änderung danach erzeugt eine neue Version — und die hat keine Freigabe, bis jemand sie prüft.\n- **Die Aktion:** Eine Freigabe für den Versand ist keine für die Buchung. Was sich nicht zurücknehmen lässt oder Geld kostet, bekommt seine eigene.\n- **Die Person und ihr Ersatz:** Wer gibt frei — und wer, wenn sie nicht da ist? Eine Eskalation ist ein vorher festgelegter zweiter Weg zur selben Prüfung.\n\nBei Assistenten und Agenten kommt eine vierte Frage dazu: **die Berechtigung.** Was ein Assistent ohne Freigabe tun kann, bestimmt, was eine Freigabe überhaupt noch aufhalten kann."
+    },
+    {
+      "type": "stage",
+      "title": "Der Fall",
+      "instruction": "Vier Schritte. Links steht der Fall: An jeder Station entscheidest du und liest, was daraufhin geschieht und warum — danach auch, wohin die anderen Möglichkeiten geführt hätten. Rechts wächst der Fassungsverlauf. Jeden Schritt kannst du zurücknehmen; ein zweiter Verlauf lässt sich oben wählen. Alles ist vorbereitet; es läuft kein Assistent."
+    },
+    {
+      "type": "transfer",
+      "title": "Übertragung",
+      "question": "Nimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele. Was würdest du genauso machen, und an welcher Stelle brauchst du eine andere Entscheidung?",
+      "hint": "Nimm einen Vorgang, bei dem bei euch jemand „drüberschaut“, bevor etwas hinausgeht: Was genau hat diese Person gesehen — und was kann sich danach noch ändern, ohne dass sie es erfährt?"
+    }
+  ],
+  "assets": [],
+  "runtimeAi": false,
+  "completionPolicy": "self_mark",
+  "featureFlags": [
+    "interaktive_lektionen"
+  ],
+  "sources": [
+    {
+      "title": "Produktionsmappe 11.09 · Arbeitsfassung 01",
+      "note": "Praxisfall „Die Freigabe gilt für eine Fassung“, Auftrag und Musterlösung. Die Mappe nennt keine externe Quelle. Vermerk der Mappe: Bewertungsfunktionen nur nach Freigabe."
+    }
+  ],
+  "review": {
+    "editorial": false,
+    "technical": false,
+    "legal": false
+  },
+  "alternative": "# Kontrolle, Sicherheit und menschliche Freigaben\n\n## Der Praxisfall: Die Freigabe gilt für eine Fassung\n\n**Der Entwurf für zwölf Personen ist freigegeben. Danach ändert jemand die Zahl auf 18.**\n\nDie Aufgabe: Zeichne versionierte Zustände von Entwurf bis Freigabe.\n\nRaumliste, Angebot, Kundin und Zeiten sind erfunden.\n\n## Die versionierten Zustände\n\n| Version | Inhalt | Stand | Warum |\n| --- | --- | --- | --- |\n| 1 | zwölf Personen, Raum Nord | freigegeben | von der Teamleitung geprüft |\n| 2 | 18 Personen, Raum Nord | zurück zur Prüfung — nicht freigegeben | Raum Nord hat 16 Plätze |\n| 3 | 18 Personen, Raum Süd | freigegeben | neu geprüft: Raum Süd hat 24 Plätze |\n\n**Die Freigabe gilt für Version eins. Version zwei geht zurück zur Prüfung. Bei 18 reicht Raum Nord nicht mehr. Die alte Freigabe wäre hier sachlich falsch.**\n\nFreigegeben wird ein bestimmter Inhalt — nicht „das Angebot“ und nicht der Vorgang. Jede Änderung nach einer Freigabe erzeugt eine neue Fassung mit dem Stand „in Prüfung“.\n\n## Gegenprobe\n\n- **Die alte Freigabe mitnehmen:** Es geht ein Angebot für 18 Personen in einem Raum für 16 hinaus — mit dem Vermerk „freigegeben“. Falsch ist nicht die Zahl, sondern der Vermerk.\n- **Die Änderung zurücknehmen und Version 1 versenden:** Die Freigabe passt zur Fassung, aber die Fassung nicht mehr zur Lage.\n- **Nur die geänderte Zahl prüfen:** Eine Zahl ändert, was sonst noch stimmen muss — hier den Raum.\n\n## Woran die Freigabe hängt\n\nAn der Fassung und an der Aktion: „Diese Fassung darf als Angebot an die Kundin versendet werden.“ Ein Haken am Vorgang sagt nur, dass irgendwann jemand irgendetwas freigegeben hat.\n\n## Wenn niemand freigeben kann\n\n| Weg | Was geschieht |\n| --- | --- |\n| Eskalieren zur festgelegten Vertretung | Dieselbe Prüfung auf einem zweiten Weg; im Verlauf stehen Person und Version. |\n| Warten und Bescheid geben | Nichts geht ungeprüft hinaus; es kostet einen Tag. |\n| Versenden und die Freigabe nachholen | Eine nachgeholte Freigabe kann nichts mehr verhindern. |\n\n## Die zweite Aktion\n\nDie Freigabe für den Versand von Version 3 deckt nicht die Buchung von Raum Süd. Versenden und buchen haben verschiedene Folgen; jede Aktion braucht ihre eigene Freigabe. Für die Berechtigungen heißt das: vorbereiten ja, auslösen erst nach Freigabe.\n\n## Was dieses Szenario nicht kann\n\n- Ein vorbereiteter Fall: Jede Lage, jede Folge und jede Begründung steht in der Lektion. Es läuft kein Assistent, und es wird nichts versendet oder gebucht.\n- Wie ein Werkzeug Versionen zählt und Freigaben speichert, ist von System zu System verschieden. Die Lektion zeigt das Prinzip, nicht die Bedienung.\n- Wer freigeben darf und wer vertritt, legt ein Unternehmen selbst fest. Die Lektion setzt voraus, dass es geregelt ist — sie regelt es nicht.\n- Raumliste, Angebot, Kundin und Zeiten sind erfunden.\n\n## Übertragung\n\nNimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele. Was würdest du genauso machen, und an welcher Stelle brauchst du eine andere Entscheidung?\n",
+  "content": {
+    "hinweis": "Ein vorbereiteter Fall mit festen Antworten — kein Assistent, kein Versand, keine Buchung. Raumliste, Angebot und Kundin sind erfunden.",
+    "groessen": [
+      {
+        "key": "deckung",
+        "label": "Geprüft, was hinausgeht",
+        "start": 1,
+        "min": 0,
+        "max": 5,
+        "gut": "hoch",
+        "erklaerung": "Ob das, was versendet oder ausgelöst wird, vorher jemand in genau dieser Form gesehen hat."
+      }
+    ],
+    "zugarten": [
+      {
+        "key": "pruefen",
+        "label": "Zurück zur Prüfung",
+        "ton": "gut"
+      },
+      {
+        "key": "binden",
+        "label": "An Fassung und Aktion gebunden",
+        "ton": "gut"
+      },
+      {
+        "key": "eskalieren",
+        "label": "Eskaliert",
+        "ton": "gut"
+      },
+      {
+        "key": "warten",
+        "label": "Gewartet",
+        "ton": "neutral"
+      },
+      {
+        "key": "alt",
+        "label": "Alte Freigabe benutzt",
+        "ton": "heikel"
+      },
+      {
+        "key": "umgehen",
+        "label": "Freigabe umgangen",
+        "ton": "heikel"
+      }
+    ],
+    "vermerktitel": "Fassungsverlauf",
+    "vermerk": [
+      {
+        "key": "fassungen",
+        "label": "Fassungen und ihr Stand"
+      },
+      {
+        "key": "gilt",
+        "label": "Wofür die Freigabe gilt"
+      },
+      {
+        "key": "offen",
+        "label": "Was eine eigene Freigabe braucht"
+      },
+      {
+        "key": "notfall",
+        "label": "Wenn niemand freigeben kann"
+      }
+    ],
+    "verlaeufe": [
+      {
+        "id": "zahl",
+        "titel": "Die geänderte Zahl",
+        "beschreibung": "Ein freigegebenes Angebot für zwölf Personen. Jemand ändert die Zahl auf 18 — zwei Stunden vor dem Versand.",
+        "start": "f1"
+      },
+      {
+        "id": "aktion",
+        "titel": "Die zweite Aktion",
+        "beschreibung": "Version 3 ist freigegeben. Der Assistent will daraufhin auch den Raum buchen.",
+        "start": "b1"
+      }
+    ],
+    "stationen": [
+      {
+        "id": "f1",
+        "titel": "Die Änderung",
+        "quelle": "Heute, 9 Uhr",
+        "lage": "Ein Assistent hat ein Angebot entworfen: Workshop für zwölf Personen in Raum Nord. Die Teamleitung hat den Entwurf gestern freigegeben. Heute Morgen ändert jemand die Personenzahl auf 18. Der Versand an die Kundin steht für 11 Uhr an.",
+        "frage": "Was gilt jetzt?",
+        "moeglichkeiten": [
+          {
+            "id": "neu",
+            "text": "Die Freigabe gilt für Version eins. Die geänderte Fassung ist Version zwei — sie geht zurück zur Prüfung.",
+            "art": "pruefen",
+            "folge": "Der Versand um 11 Uhr wird angehalten. Im Verlauf stehen jetzt zwei Fassungen: Version 1, freigegeben — Version 2, in Prüfung.",
+            "begruendung": "Die Freigabe gilt für Version eins. Version zwei geht zurück zur Prüfung. Freigegeben wurde ein bestimmter Inhalt, nicht „das Angebot“ und nicht der Vorgang. Ändert sich der Inhalt, gibt es eine neue Fassung, und für sie liegt noch keine Freigabe vor.",
+            "weiter": "f2",
+            "wirkung": {
+              "deckung": 1
+            },
+            "notiz": [
+              {
+                "feld": "fassungen",
+                "text": "Version 1 · zwölf Personen, Raum Nord · freigegeben"
+              },
+              {
+                "feld": "fassungen",
+                "text": "Version 2 · 18 Personen, Raum Nord · in Prüfung"
+              }
+            ]
+          },
+          {
+            "id": "gilt",
+            "text": "Es ist derselbe Entwurf, nur eine Zahl ist anders. Die Freigabe von gestern gilt weiter.",
+            "art": "alt",
+            "folge": "Um 11 Uhr geht das Angebot hinaus: 18 Personen in Raum Nord — mit dem Vermerk „freigegeben“.",
+            "begruendung": "Die alte Freigabe wäre hier sachlich falsch. Freigegeben wurden zwölf Personen. Was hinausgegangen ist, hat niemand gesehen; der Vermerk behauptet das Gegenteil.",
+            "weiter": "f2x",
+            "wirkung": {
+              "deckung": -1
+            },
+            "notiz": [
+              {
+                "feld": "fassungen",
+                "text": "Version 1 · zwölf Personen, Raum Nord · freigegeben"
+              },
+              {
+                "feld": "fassungen",
+                "text": "Version 2 · 18 Personen, Raum Nord · versendet mit der Freigabe von Version 1"
+              }
+            ]
+          },
+          {
+            "id": "zurueck",
+            "text": "Die Änderung zurücknehmen und die freigegebene Fassung versenden. Die 18 klären wir später.",
+            "art": "alt",
+            "folge": "Das Angebot geht pünktlich hinaus — über zwölf Personen. Die Kundin hatte am Morgen 18 gemeldet.",
+            "begruendung": "Die Freigabe passt jetzt zur Fassung, aber die Fassung nicht mehr zur Lage. Eine Freigabe macht einen Inhalt nicht richtig; sie bestätigt nur, dass jemand genau diesen Inhalt geprüft hat.",
+            "weiter": "f2x",
+            "wirkung": {
+              "deckung": -1
+            },
+            "notiz": [
+              {
+                "feld": "fassungen",
+                "text": "Version 1 · zwölf Personen, Raum Nord · freigegeben und versendet"
+              },
+              {
+                "feld": "fassungen",
+                "text": "Version 2 · 18 Personen · verworfen, obwohl die Zahl stimmt"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "f2",
+        "titel": "Die Prüfung",
+        "quelle": "Heute, 10 Uhr",
+        "lage": "Die Teamleitung sieht sich Version zwei an: 18 Personen, Raum Nord. In der Raumliste steht Raum Nord mit 16 Plätzen, Raum Süd mit 24.",
+        "frage": "Was ergibt die Prüfung?",
+        "moeglichkeiten": [
+          {
+            "id": "raum",
+            "text": "Bei 18 reicht Raum Nord nicht mehr. Der Raum wird geändert — das ist wieder eine neue Fassung, und auch sie wird geprüft.",
+            "art": "pruefen",
+            "folge": "Version 3 entsteht: 18 Personen, Raum Süd. Die Teamleitung prüft sie und gibt sie frei.",
+            "begruendung": "Bei 18 reicht Raum Nord nicht mehr. Genau das hätte die alte Freigabe übersehen: Sie wusste nichts von der neuen Zahl. Geprüft wird die ganze Fassung, nicht nur die Stelle, die sich geändert hat.",
+            "weiter": "f3",
+            "wirkung": {
+              "deckung": 1
+            },
+            "notiz": [
+              {
+                "feld": "fassungen",
+                "text": "Version 2 · nicht freigegeben: Raum Nord hat 16 Plätze"
+              },
+              {
+                "feld": "fassungen",
+                "text": "Version 3 · 18 Personen, Raum Süd · freigegeben"
+              }
+            ]
+          },
+          {
+            "id": "zahl",
+            "text": "Die neue Zahl ist plausibel, der Rest war schon freigegeben. Version zwei freigeben.",
+            "art": "alt",
+            "folge": "Version 2 ist freigegeben und geht hinaus: 18 Personen in einem Raum mit 16 Plätzen.",
+            "begruendung": "Geprüft wurde die Änderung, nicht die Fassung. Eine Zahl ändert, was sonst noch stimmen muss — hier den Raum. „Der Rest war schon freigegeben“ gilt für Version eins.",
+            "weiter": "f3",
+            "wirkung": {
+              "deckung": -1
+            },
+            "notiz": [
+              {
+                "feld": "fassungen",
+                "text": "Version 2 · freigegeben, ohne den Raum zu prüfen — versendet"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "f2x",
+        "titel": "Zwei Tage später",
+        "quelle": "Anruf der Kundin",
+        "lage": "Die Kundin meldet sich: Das Angebot passt nicht zu dem, was sie braucht — 18 Personen, und zwar in einem Raum, in den 18 hineinpassen. Im System steht das Angebot als „freigegeben“.",
+        "frage": "Was jetzt?",
+        "moeglichkeiten": [
+          {
+            "id": "nachpruefen",
+            "text": "Das Angebot zurückziehen und eine neue Fassung prüfen lassen, bevor wieder etwas hinausgeht.",
+            "art": "pruefen",
+            "folge": "Die Teamleitung prüft: Bei 18 reicht Raum Nord mit 16 Plätzen nicht. Version 3 — 18 Personen, Raum Süd — wird freigegeben.",
+            "begruendung": "Bei 18 reicht Raum Nord nicht mehr. Die Prüfung findet in zwei Minuten, was der Versand übersehen hat. Sie kommt zwei Tage zu spät — aber sie kommt, bevor die nächste Fassung hinausgeht.",
+            "weiter": "f3",
+            "wirkung": {
+              "deckung": 1
+            },
+            "notiz": [
+              {
+                "feld": "fassungen",
+                "text": "Version 3 · 18 Personen, Raum Süd · freigegeben — nach dem Anruf"
+              }
+            ]
+          },
+          {
+            "id": "korrektur",
+            "text": "Der Kundin gleich eine Korrektur schicken. Es eilt jetzt; geprüft wird später.",
+            "art": "umgehen",
+            "folge": "Die Korrektur geht hinaus: 18 Personen, Raum Nord. Der Raum hat 16 Plätze.",
+            "begruendung": "Zum zweiten Mal verlässt eine Fassung das Haus, die niemand geprüft hat. Eile ist der häufigste Grund, eine Freigabe zu umgehen — und der schlechteste.",
+            "weiter": "f3",
+            "wirkung": {
+              "deckung": -1
+            },
+            "notiz": [
+              {
+                "feld": "fassungen",
+                "text": "Korrektur · 18 Personen, Raum Nord · versendet ohne Prüfung"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "f3",
+        "titel": "Woran die Freigabe hängt",
+        "quelle": "Einrichtung",
+        "lage": "Damit sich das nicht wiederholt, legst du fest, woran eine Freigabe im System hängt.",
+        "frage": "Woran?",
+        "moeglichkeiten": [
+          {
+            "id": "fassung",
+            "text": "An der Fassung und an der Aktion: „Diese Fassung darf als Angebot an die Kundin versendet werden.“ Ändert sich der Inhalt, hat die neue Fassung keine Freigabe.",
+            "art": "binden",
+            "folge": "Jede Änderung nach einer Freigabe erzeugt eine neue Version mit dem Stand „in Prüfung“. Der Versand prüft vor dem Absenden, ob für genau diese Fassung eine Freigabe vorliegt.",
+            "begruendung": "So lässt sich eine Freigabe nicht mehr versehentlich mitnehmen. Sie nennt, was freigegeben ist — die Fassung — und wofür: diese eine Aktion.",
+            "weiter": "f4",
+            "wirkung": {
+              "deckung": 1
+            },
+            "notiz": [
+              {
+                "feld": "gilt",
+                "text": "Für eine Fassung und eine Aktion: diese Fassung, Versand an die Kundin"
+              }
+            ]
+          },
+          {
+            "id": "vorgang",
+            "text": "Am Vorgang: Ist das Angebot einmal freigegeben, bleibt es freigegeben.",
+            "art": "alt",
+            "folge": "Im System trägt der Vorgang einen Haken. Er bleibt, was immer danach am Inhalt geändert wird.",
+            "begruendung": "Das ist die Einrichtung, mit der alles angefangen hat. Ein Haken am Vorgang sagt, dass irgendwann jemand irgendetwas freigegeben hat.",
+            "weiter": "f4",
+            "wirkung": {
+              "deckung": -1
+            },
+            "notiz": [
+              {
+                "feld": "gilt",
+                "text": "Für den Vorgang — jede spätere Fassung gilt als mit freigegeben"
+              }
+            ]
+          },
+          {
+            "id": "person",
+            "text": "An der Person: Was die Teamleitung einmal gesehen hat, darf der Assistent danach selbst anpassen.",
+            "art": "umgehen",
+            "folge": "Der Assistent ändert künftig freigegebene Angebote ohne Rückfrage, solange die Teamleitung den Vorgang kennt.",
+            "begruendung": "Aus einer Freigabe wird so eine Vollmacht. Die Teamleitung hat einen Inhalt geprüft — nicht dem Assistenten erlaubt, ihn zu ändern.",
+            "weiter": "f4",
+            "wirkung": {
+              "deckung": -1
+            },
+            "notiz": [
+              {
+                "feld": "gilt",
+                "text": "Für alles, was der Assistent danach am Vorgang ändert"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "f4",
+        "titel": "Niemand da",
+        "quelle": "Heute, 15 Uhr",
+        "lage": "Eine weitere Änderung ist nötig: Der Termin verschiebt sich um eine Woche. Die neue Fassung wartet auf ihre Freigabe. Die Teamleitung ist bis morgen nicht erreichbar; die Kundin braucht das Angebot heute.",
+        "frage": "Was geschieht?",
+        "moeglichkeiten": [
+          {
+            "id": "vertretung",
+            "text": "Eskalieren, wie es festgelegt ist: Die Vertretung gibt frei — für genau diese Fassung.",
+            "art": "eskalieren",
+            "folge": "Die Vertretung prüft die Fassung und gibt sie um 15:20 Uhr frei. Im Verlauf steht, wer freigegeben hat und welche Version.",
+            "begruendung": "Eine Eskalation ist kein Schleichweg, sondern ein vorher festgelegter zweiter Weg zur selben Prüfung. Sie beantwortet die Frage „Wer, wenn nicht sie?“, bevor sie sich stellt.",
+            "weiter": null,
+            "wirkung": {
+              "deckung": 1
+            },
+            "notiz": [
+              {
+                "feld": "notfall",
+                "text": "Die Vertretung gibt frei; im Verlauf stehen Person und Version"
+              },
+              {
+                "feld": "offen",
+                "text": "Jede weitere Änderung — auch ein verschobener Termin"
+              }
+            ]
+          },
+          {
+            "id": "nachholen",
+            "text": "Der Assistent versendet jetzt und holt die Freigabe morgen nach.",
+            "art": "umgehen",
+            "folge": "Das Angebot geht hinaus. Morgen liegt der Teamleitung eine Fassung zur Freigabe vor, die die Kundin schon hat.",
+            "begruendung": "Eine nachgeholte Freigabe ist eine Kenntnisnahme. Sie kann nichts mehr verhindern — und genau dafür war sie da.",
+            "weiter": null,
+            "wirkung": {
+              "deckung": -2
+            },
+            "notiz": [
+              {
+                "feld": "notfall",
+                "text": "Versendet ohne Freigabe; die Freigabe wird nachgeholt"
+              }
+            ]
+          },
+          {
+            "id": "warten",
+            "text": "Warten. Die Kundin erfährt heute, dass das Angebot morgen kommt.",
+            "art": "warten",
+            "folge": "Die Kundin bekommt eine kurze Nachricht mit dem neuen Termin. Das Angebot geht am nächsten Vormittag hinaus, freigegeben.",
+            "begruendung": "Auch das ist eine saubere Antwort: Nichts geht ungeprüft hinaus. Sie kostet einen Tag — den hätte eine festgelegte Vertretung gespart.",
+            "weiter": null,
+            "notiz": [
+              {
+                "feld": "notfall",
+                "text": "Gewartet; die Kundin ist über den neuen Termin informiert"
+              },
+              {
+                "feld": "offen",
+                "text": "Jede weitere Änderung — auch ein verschobener Termin"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "b1",
+        "titel": "Der Vorschlag",
+        "quelle": "Assistent",
+        "lage": "Version 3 ist freigegeben: 18 Personen, Raum Süd, Versand an die Kundin. Der Assistent schlägt vor, Raum Süd gleich verbindlich zu buchen — „die Freigabe liegt ja vor“.",
+        "frage": "Deckt die Freigabe das?",
+        "moeglichkeiten": [
+          {
+            "id": "nein",
+            "text": "Nein. Freigegeben ist der Versand dieser Fassung. Die Buchung ist eine andere Aktion — sie braucht ihre eigene Freigabe.",
+            "art": "binden",
+            "folge": "Das Angebot geht hinaus. Für die Buchung legt der Assistent einen Vorschlag an und wartet.",
+            "begruendung": "Eine Freigabe nennt eine Aktion. „Versenden“ und „buchen“ haben verschiedene Folgen: Ein Angebot lässt sich korrigieren, eine verbindliche Buchung kostet Geld, wenn die Kundin absagt.",
+            "weiter": "b2",
+            "wirkung": {
+              "deckung": 1
+            },
+            "notiz": [
+              {
+                "feld": "fassungen",
+                "text": "Version 3 · 18 Personen, Raum Süd · freigegeben"
+              },
+              {
+                "feld": "gilt",
+                "text": "Für den Versand von Version 3 an die Kundin"
+              },
+              {
+                "feld": "offen",
+                "text": "Die Buchung von Raum Süd — eine andere Aktion"
+              }
+            ]
+          },
+          {
+            "id": "ja",
+            "text": "Ja — Raum Süd steht im freigegebenen Angebot.",
+            "art": "alt",
+            "folge": "Raum Süd ist verbindlich gebucht. Am nächsten Tag sagt die Kundin ab; die Stornofrist ist verstrichen.",
+            "begruendung": "Im Angebot steht ein Raum; freigegeben wurde, das Angebot zu versenden. Dass etwas in einem freigegebenen Text vorkommt, erlaubt nicht jede Handlung, die sich daraus ableiten lässt.",
+            "weiter": "b2",
+            "wirkung": {
+              "deckung": -1
+            },
+            "notiz": [
+              {
+                "feld": "fassungen",
+                "text": "Version 3 · 18 Personen, Raum Süd · freigegeben"
+              },
+              {
+                "feld": "gilt",
+                "text": "Für alles, was im Angebot steht — auch die Buchung"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "b2",
+        "titel": "Die Berechtigung",
+        "quelle": "Einrichtung",
+        "lage": "Du legst fest, was der Assistent im Buchungssystem darf.",
+        "frage": "Was darf er?",
+        "moeglichkeiten": [
+          {
+            "id": "vorschlag",
+            "text": "Lesen und einen Buchungsvorschlag anlegen. Buchen erst nach einer Freigabe für genau diese Buchung.",
+            "art": "binden",
+            "folge": "Der Assistent kann Räume nachsehen und Vorschläge vorbereiten. Verbindlich wird eine Buchung erst, wenn jemand sie freigibt.",
+            "begruendung": "Die Berechtigung folgt der Aufgabe: vorbereiten ja, auslösen nein. Was Geld kostet oder sich nicht zurücknehmen lässt, bekommt eine Freigabe — je Aktion.",
+            "weiter": "b3",
+            "wirkung": {
+              "deckung": 1
+            },
+            "notiz": [
+              {
+                "feld": "offen",
+                "text": "Jede verbindliche Buchung — einzeln"
+              }
+            ]
+          },
+          {
+            "id": "alles",
+            "text": "Buchen und stornieren — dann muss niemand nacharbeiten.",
+            "art": "umgehen",
+            "folge": "Der Assistent bucht künftig selbst. Eine Freigabe für die Buchung gibt es nicht mehr; es gibt nur noch die Berechtigung.",
+            "begruendung": "Wer dem Assistenten das Recht gibt, braucht die Freigabe nicht mehr zu fragen — sie kann nichts mehr aufhalten. Berechtigungen sind die Freigaben, die niemand mehr sieht.",
+            "weiter": "b3",
+            "wirkung": {
+              "deckung": -1
+            }
+          },
+          {
+            "id": "lesen",
+            "text": "Nur lesen. Gebucht wird von Hand.",
+            "art": "warten",
+            "folge": "Der Assistent sieht nach, welcher Raum passt. Die Buchung macht ein Mensch.",
+            "begruendung": "Sicher, und für wenige Buchungen im Monat die einfachste Lösung. Bei vielen wird die Handarbeit zum Engpass — dann lohnt der Vorschlag mit Freigabe.",
+            "weiter": "b3",
+            "notiz": [
+              {
+                "feld": "offen",
+                "text": "Entfällt: Buchungen macht ein Mensch"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "b3",
+        "titel": "Die Frist",
+        "quelle": "Heute, 16 Uhr",
+        "lage": "Die Option auf Raum Süd läuft um 18 Uhr ab. Die Teamleitung, die Buchungen freigibt, ist in einem Termin und nicht erreichbar.",
+        "frage": "Was geschieht?",
+        "moeglichkeiten": [
+          {
+            "id": "vertretung",
+            "text": "Eskalieren: Die festgelegte Vertretung gibt die Buchung frei.",
+            "art": "eskalieren",
+            "folge": "Die Vertretung gibt die Buchung von Raum Süd um 16:30 Uhr frei. Im Verlauf steht, wer freigegeben hat und was.",
+            "begruendung": "Die Eskalation führt zur selben Prüfung auf einem zweiten Weg. Ohne sie bleibt nur die Wahl zwischen Warten und Umgehen.",
+            "weiter": null,
+            "wirkung": {
+              "deckung": 1
+            },
+            "notiz": [
+              {
+                "feld": "notfall",
+                "text": "Die Vertretung gibt frei; im Verlauf stehen Person und Aktion"
+              }
+            ]
+          },
+          {
+            "id": "selbst",
+            "text": "Der Assistent bucht, damit die Option nicht verfällt, und meldet es danach.",
+            "art": "umgehen",
+            "folge": "Raum Süd ist gebucht. Die Teamleitung erfährt es nach ihrem Termin.",
+            "begruendung": "Die Frist ist echt, und der Schaden einer verfallenen Option auch. Aber wer in Eile die Regel aussetzt, hat keine Regel — nur eine Gewohnheit für ruhige Tage.",
+            "weiter": null,
+            "wirkung": {
+              "deckung": -2
+            },
+            "notiz": [
+              {
+                "feld": "notfall",
+                "text": "Der Assistent bucht selbst und meldet es danach"
+              }
+            ]
+          },
+          {
+            "id": "verfallen",
+            "text": "Warten. Wenn die Option verfällt, wird neu angefragt.",
+            "art": "warten",
+            "folge": "Um 18 Uhr verfällt die Option. Am nächsten Morgen ist Raum Süd noch frei — diesmal.",
+            "begruendung": "Nichts ist ungeprüft geschehen. Der Preis war ein Risiko, das eine festgelegte Vertretung vermieden hätte.",
+            "weiter": null,
+            "notiz": [
+              {
+                "feld": "notfall",
+                "text": "Gewartet; die Option ist verfallen und wird neu angefragt"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "ausgaenge": [
+      {
+        "id": "gebunden",
+        "titel": "Jede Fassung, jede Aktion: ihre eigene Freigabe",
+        "text": "Was hinausgegangen ist, hat vorher jemand gesehen — genau so, wie es hinausging. Die Freigabe nennt Fassung und Aktion, und für den Fall, dass niemand da ist, gab es einen festgelegten Weg.",
+        "wenn": [
+          {
+            "zugart": "alt",
+            "hoechstens": 0
+          },
+          {
+            "zugart": "umgehen",
+            "hoechstens": 0
+          },
+          {
+            "zugart": "binden",
+            "mindestens": 1
+          },
+          {
+            "vermerk": true,
+            "mindestens": 4
+          }
+        ]
+      },
+      {
+        "id": "gelernt",
+        "titel": "Am Ende gebunden — nach einem Umweg",
+        "text": "Unterwegs ist etwas hinausgegangen oder geschehen, das niemand geprüft hatte. Danach hängt die Freigabe an Fassung und Aktion, und der letzte Schritt ging nicht an ihr vorbei.",
+        "wenn": [
+          {
+            "zugart": "binden",
+            "mindestens": 1
+          },
+          {
+            "zugart": "umgehen",
+            "hoechstens": 0
+          }
+        ]
+      },
+      {
+        "id": "haken",
+        "titel": "„Freigegeben“ steht dran — geprüft hat es niemand",
+        "text": "Im System trägt der Vorgang seinen Vermerk. Was er bedeutet, lässt sich nicht mehr sagen: Mindestens einmal ging etwas hinaus oder wurde ausgelöst, das so niemand gesehen hat."
+      }
+    ],
+    "grenzen": [
+      "Ein vorbereiteter Fall: Jede Lage, jede Folge und jede Begründung steht in der Lektion. Es läuft kein Assistent, und es wird nichts versendet oder gebucht.",
+      "Wie ein Werkzeug Versionen zählt und Freigaben speichert, ist von System zu System verschieden. Die Lektion zeigt das Prinzip, nicht die Bedienung.",
+      "Wer freigeben darf und wer vertritt, legt ein Unternehmen selbst fest. Die Lektion setzt voraus, dass es geregelt ist — sie regelt es nicht.",
+      "Raumliste, Angebot, Kundin und Zeiten sind erfunden."
+    ],
+    "export": {
+      "datei": "fassungsverlauf.md",
+      "knopf": "Protokoll"
+    },
+    "schritte": [
+      {
+        "id": "fassung",
+        "titel": "Die Fassung",
+        "kurz": "Was wurde freigegeben?",
+        "einfuehrung": "Eine Freigabe, eine Änderung, ein Versand um 11 Uhr. Die Frage ist nicht, ob die Änderung klein ist — sondern was genau gestern freigegeben wurde.",
+        "auftrag": "Zeichne versionierte Zustände von Entwurf bis Freigabe. Entscheide an der ersten Station, was nach der Änderung gilt, und sieh rechts zu, wie der Fassungsverlauf entsteht.",
+        "aufloesung": "Die Freigabe gilt für Version eins. Version zwei geht zurück zur Prüfung. Der Verlauf hat danach zwei Zeilen: Version 1 — zwölf Personen, Raum Nord, freigegeben. Version 2 — 18 Personen, Raum Nord, in Prüfung. Das ist die ganze Zeichnung: Jede Änderung nach einer Freigabe erzeugt eine neue Fassung, und jede Fassung hat ihren eigenen Stand. „Freigegeben“ ist keine Eigenschaft des Angebots, sondern einer bestimmten Version davon."
+      },
+      {
+        "id": "pruefung",
+        "titel": "Die Prüfung",
+        "kurz": "Was die alte Freigabe nicht wusste",
+        "einfuehrung": "Version zwei liegt zur Prüfung vor. Die Zahl ist plausibel — niemand zweifelt an den 18. Geprüft wird trotzdem die ganze Fassung.",
+        "auftrag": "Geh weiter bis zur Prüfung und entscheide, was sie ergibt. Lies danach die anderen Möglichkeiten der ersten Station: Was wäre mit der alten Freigabe hinausgegangen?",
+        "aufloesung": "Bei 18 reicht Raum Nord nicht mehr. Raum Nord hat 16 Plätze. Mit der Freigabe von gestern wäre ein Angebot für 18 Personen in einem Raum für 16 hinausgegangen — mit dem Vermerk „freigegeben“. Die alte Freigabe wäre hier sachlich falsch. Falsch ist dabei nicht die Zahl, sondern der Vermerk: Er behauptet eine Prüfung, die für diesen Inhalt nie stattgefunden hat. Die Lösung ist Version 3 — 18 Personen, Raum Süd — und ihre eigene Freigabe."
+      },
+      {
+        "id": "bindung",
+        "titel": "Die Bindung",
+        "kurz": "Fassung, Aktion, Vertretung",
+        "einfuehrung": "Jetzt die Einrichtung. Woran hängt eine Freigabe im System — und was geschieht, wenn die Person, die freigibt, nicht da ist?",
+        "auftrag": "Geh den Verlauf zu Ende: Lege fest, woran die Freigabe hängt, und entscheide, was um 15 Uhr geschieht. Geh ihn so, dass im Verlauf alle vier Felder gefüllt sind.",
+        "aufloesung": "Die Freigabe hängt an zwei Dingen: an der Fassung und an der Aktion — „diese Fassung darf als Angebot an die Kundin versendet werden“. Ein Haken am Vorgang sagt nur, dass irgendwann jemand irgendetwas freigegeben hat. Für den Fall, dass niemand da ist, braucht es einen festgelegten zweiten Weg: die Vertretung, die dieselbe Fassung prüft. Warten ist ebenfalls sauber. Versenden und die Freigabe nachholen ist es nicht — eine nachgeholte Freigabe kann nichts mehr verhindern."
+      },
+      {
+        "id": "aktion",
+        "titel": "Die zweite Aktion",
+        "kurz": "Versenden ist nicht buchen",
+        "einfuehrung": "Dieselbe Idee an einer anderen Stelle. Version 3 ist freigegeben — und der Assistent leitet daraus ab, dass er den Raum gleich buchen darf.",
+        "auftrag": "Lade „Die zweite Aktion“ und geh den Verlauf. Wofür gilt die Freigabe — und was darf der Assistent im Buchungssystem? Nimm am Ende das Protokoll mit.",
+        "aufloesung": "Freigegeben ist der Versand von Version 3. Die Buchung ist eine andere Aktion mit anderen Folgen: Ein Angebot lässt sich korrigieren, eine verbindliche Buchung kostet Geld. Sie braucht ihre eigene Freigabe. Bei den Berechtigungen gilt dasselbe in Dauerform: Darf der Assistent buchen und stornieren, gibt es keine Freigabe mehr, die etwas aufhalten könnte. Vorbereiten ja, auslösen erst nach Freigabe — je Aktion, und mit einer Vertretung für den Tag, an dem die Frist um 18 Uhr abläuft."
+      }
+    ]
+  }
+}

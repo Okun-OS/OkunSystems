@@ -1,0 +1,330 @@
+{
+  "kennung": "01.02",
+  "dateiversion": 1,
+  "stimme": "de_DE-thorsten-high",
+  "grundtempo": 1.0,
+  "sekunden": 228.0,
+  "woerterJeSekunde": 2.99,
+  "zeilen": [
+    {
+      "szene": "titel",
+      "ab": 0.5,
+      "dauer": 2.57,
+      "luecke": 4.22,
+      "dehnung": 1.0,
+      "gesprochen": "Jede große Technik hat verändert, wie wir arbeiten."
+    },
+    {
+      "szene": "titel",
+      "ab": 4.9,
+      "dauer": 3.27,
+      "luecke": 6.42,
+      "dehnung": 1.0,
+      "gesprochen": "Die Frage war jedes Mal dieselbe: Was genau nimmt sie uns ab?"
+    },
+    {
+      "szene": "wellen",
+      "ab": 11.5,
+      "dauer": 3.68,
+      "luecke": 5.12,
+      "dehnung": 1.0,
+      "gesprochen": "Die Maschine hat uns Kraft abgenommen: heben, ziehen, antreiben."
+    },
+    {
+      "szene": "wellen",
+      "ab": 16.8,
+      "dauer": 2.03,
+      "luecke": 3.52,
+      "dehnung": 1.0,
+      "gesprochen": "Der Computer das Rechnen und das Ablegen."
+    },
+    {
+      "szene": "wellen",
+      "ab": 20.5,
+      "dauer": 3.88,
+      "luecke": 6.32,
+      "dehnung": 1.0,
+      "gesprochen": "Das Internet das Verbreiten: Eine Nachricht erreicht in Sekunden die ganze Welt."
+    },
+    {
+      "szene": "wellen",
+      "ab": 27.0,
+      "dauer": 5.77,
+      "luecke": 9.32,
+      "dehnung": 1.0,
+      "gesprochen": "Und generative K I nimmt uns etwas ab, das bisher Menschen vorbehalten war: formulieren und deuten."
+    },
+    {
+      "szene": "geschaeft",
+      "ab": 36.5,
+      "dauer": 2.05,
+      "luecke": 3.62,
+      "dehnung": 1.0,
+      "gesprochen": "Mit jeder Welle entstanden neue Geschäfte."
+    },
+    {
+      "szene": "geschaeft",
+      "ab": 40.3,
+      "dauer": 2.78,
+      "luecke": 5.02,
+      "dehnung": 1.0,
+      "gesprochen": "Aus der Maschine die Fabrik, die viele gleiche Stücke fertigt."
+    },
+    {
+      "szene": "geschaeft",
+      "ab": 45.5,
+      "dauer": 3.78,
+      "luecke": 5.52,
+      "dehnung": 1.0,
+      "gesprochen": "Aus dem Computer die Verwaltung in Software: Buchhaltung, Lager, Lohn."
+    },
+    {
+      "szene": "geschaeft",
+      "ab": 51.2,
+      "dauer": 2.75,
+      "luecke": 4.12,
+      "dehnung": 1.0,
+      "gesprochen": "Aus dem Internet Handel und Dienste ohne Ladentür."
+    },
+    {
+      "szene": "geschaeft",
+      "ab": 55.5,
+      "dauer": 5.2,
+      "luecke": 7.82,
+      "dehnung": 1.0,
+      "gesprochen": "Und mit K I entstehen Entwürfe in Sekunden: Texte, Zusammenfassungen, erste Auswertungen."
+    },
+    {
+      "szene": "unterschied",
+      "ab": 63.5,
+      "dauer": 2.64,
+      "luecke": 4.52,
+      "dehnung": 1.0,
+      "gesprochen": "Wichtig ist eine Unterscheidung, die oft verloren geht."
+    },
+    {
+      "szene": "unterschied",
+      "ab": 68.2,
+      "dauer": 4.67,
+      "luecke": 6.12,
+      "dehnung": 1.0,
+      "gesprochen": "Automatisierung führt aus, was jemand vorher festgelegt hat , jedes Mal gleich."
+    },
+    {
+      "szene": "unterschied",
+      "ab": 74.5,
+      "dauer": 4.74,
+      "luecke": 6.82,
+      "dehnung": 1.0,
+      "gesprochen": "Generative K I erzeugt einen Vorschlag für einen Fall, den niemand vorab beschrieben hat."
+    },
+    {
+      "szene": "unterschied",
+      "ab": 81.5,
+      "dauer": 3.21,
+      "luecke": 5.82,
+      "dehnung": 1.0,
+      "gesprochen": "Der Vorschlag klingt plausibel. Geprüft ist er damit nicht."
+    },
+    {
+      "szene": "fall",
+      "ab": 87.5,
+      "dauer": 3.62,
+      "luecke": 4.82,
+      "dehnung": 1.0,
+      "gesprochen": "Ein Beispiel. Bei Talwera Tiem-Iwents kommt diese Anfrage an."
+    },
+    {
+      "szene": "fall",
+      "ab": 92.5,
+      "dauer": 3.84,
+      "luecke": 6.02,
+      "dehnung": 1.0,
+      "gesprochen": "Wir möchten im Mai mit zwölf Personen ein Tiem-Iwent machen. Ist das möglich?"
+    },
+    {
+      "szene": "fall",
+      "ab": 98.7,
+      "dauer": 2.5,
+      "luecke": 3.62,
+      "dehnung": 1.0,
+      "gesprochen": "Zwölf Personen stehen da. Der Mai steht da."
+    },
+    {
+      "szene": "fall",
+      "ab": 102.5,
+      "dauer": 1.61,
+      "luecke": 4.82,
+      "dehnung": 1.0,
+      "gesprochen": "Ein bestimmter Tag steht nicht da."
+    },
+    {
+      "szene": "frei",
+      "ab": 107.5,
+      "dauer": 3.17,
+      "luecke": 4.72,
+      "dehnung": 1.0,
+      "gesprochen": "Ein Sprachmodell entwirft darauf in Sekunden eine Antwort."
+    },
+    {
+      "szene": "frei",
+      "ab": 112.4,
+      "dauer": 4.27,
+      "luecke": 5.92,
+      "dehnung": 1.0,
+      "gesprochen": "Vielen Dank für Ihre Anfrage! Für zwölf Personen ist der achte Mai reserviert."
+    },
+    {
+      "szene": "frei",
+      "ab": 118.5,
+      "dauer": 2.66,
+      "luecke": 5.82,
+      "dehnung": 1.0,
+      "gesprochen": "Das liest sich gut. Aber woher kommt der achte Mai?"
+    },
+    {
+      "szene": "denkpause",
+      "ab": 124.5,
+      "dauer": 1.5,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Halte hier für einen Moment an."
+    },
+    {
+      "szene": "denkpause",
+      "ab": 128.0,
+      "dauer": 4.66,
+      "luecke": 8.32,
+      "dehnung": 1.0,
+      "gesprochen": "Vergleiche eine freie Antwort mit einer Antwort, die nur belegte Details enthalten darf."
+    },
+    {
+      "szene": "belegt",
+      "ab": 136.5,
+      "dauer": 2.44,
+      "luecke": 3.72,
+      "dehnung": 1.0,
+      "gesprochen": "Belegt heißt: Du kannst zeigen, wo es steht."
+    },
+    {
+      "szene": "belegt",
+      "ab": 140.4,
+      "dauer": 2.5,
+      "luecke": 3.52,
+      "dehnung": 1.0,
+      "gesprochen": "In der Anfrage, im Kalender, im Vertrag."
+    },
+    {
+      "szene": "belegt",
+      "ab": 144.1,
+      "dauer": 2.67,
+      "luecke": 6.22,
+      "dehnung": 1.0,
+      "gesprochen": "Alles andere ist eine Annahme , auch wenn es gut klingt."
+    },
+    {
+      "szene": "vergleich",
+      "ab": 150.5,
+      "dauer": 5.12,
+      "luecke": 6.72,
+      "dehnung": 1.0,
+      "gesprochen": "Für zwölf Personen ist der achte Mai reserviert. Tatsächlich steht nur Mai in der Anfrage."
+    },
+    {
+      "szene": "vergleich",
+      "ab": 157.4,
+      "dauer": 4.3,
+      "luecke": 6.22,
+      "dehnung": 1.0,
+      "gesprochen": "Den Tag hat das Modell ergänzt, weil eine Zusage mit Datum vollständiger klingt."
+    },
+    {
+      "szene": "vergleich",
+      "ab": 163.8,
+      "dauer": 4.74,
+      "luecke": 7.52,
+      "dehnung": 1.0,
+      "gesprochen": "Die zweite Antwort enthält nur, was belegt ist , und fragt nach dem, was fehlt."
+    },
+    {
+      "szene": "buchen",
+      "ab": 171.5,
+      "dauer": 3.11,
+      "luecke": 4.42,
+      "dehnung": 1.0,
+      "gesprochen": "Die K I kann in Sekunden eine höfliche Mail entwerfen."
+    },
+    {
+      "szene": "buchen",
+      "ab": 176.1,
+      "dauer": 2.55,
+      "luecke": 4.02,
+      "dehnung": 1.0,
+      "gesprochen": "Ob ein Termin frei ist, muss der Kalender zeigen."
+    },
+    {
+      "szene": "buchen",
+      "ab": 180.3,
+      "dauer": 2.63,
+      "luecke": 4.62,
+      "dehnung": 1.0,
+      "gesprochen": "Das ist der Unterschied zwischen Formulieren und Buchen."
+    },
+    {
+      "szene": "buchen",
+      "ab": 185.1,
+      "dauer": 2.73,
+      "luecke": 6.22,
+      "dehnung": 1.0,
+      "gesprochen": "Und die Zusage gibt ein Mensch, der beides gesehen hat."
+    },
+    {
+      "szene": "fazit",
+      "ab": 191.5,
+      "dauer": 2.88,
+      "luecke": 4.72,
+      "dehnung": 1.0,
+      "gesprochen": "Jede technische Welle nimmt eine andere Art von Arbeit ab."
+    },
+    {
+      "szene": "fazit",
+      "ab": 196.4,
+      "dauer": 4.38,
+      "luecke": 5.62,
+      "dehnung": 1.0,
+      "gesprochen": "Automatisierung führt Festgelegtes aus, generative K I macht Vorschläge."
+    },
+    {
+      "szene": "fazit",
+      "ab": 202.2,
+      "dauer": 1.72,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Ein flüssiger Text ist kein Beleg."
+    },
+    {
+      "szene": "fazit",
+      "ab": 205.7,
+      "dauer": 3.98,
+      "luecke": 7.62,
+      "dehnung": 1.0,
+      "gesprochen": "Formulieren kann das Modell. Buchen muss der Kalender, zusagen ein Mensch."
+    },
+    {
+      "szene": "transfer",
+      "ab": 213.5,
+      "dauer": 4.1,
+      "luecke": 6.22,
+      "dehnung": 1.0,
+      "gesprochen": "Nimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele."
+    },
+    {
+      "szene": "transfer",
+      "ab": 219.9,
+      "dauer": 3.92,
+      "luecke": 7.92,
+      "dehnung": 1.0,
+      "gesprochen": "Wo in deiner Arbeit entsteht ein Entwurf , und wer oder was trifft die Entscheidung?"
+    }
+  ]
+}

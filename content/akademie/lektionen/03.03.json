@@ -1,0 +1,399 @@
+{
+  "id": "03.03",
+  "moduleId": "03",
+  "type": "animated_video",
+  "template": "motion",
+  "version": 1,
+  "status": "draft",
+  "locale": "de-DE",
+  "title": "Rollen, Kontext, Ziele und Anforderungen",
+  "workingTitle": "Inside the Prompt",
+  "practiceCase": "Rolle mit Grenzen",
+  "minutes": 5,
+  "learningObjectives": [
+    "Du erklärst, was eine Rolle im Prompt bestimmt — Perspektive, Ton, Adressaten — und was sie nicht liefert.",
+    "Du präzisierst einen Auftrag mit Rolle, Kontext, Ziel und Anforderungen.",
+    "Du verwechselst eine Rolle nicht mit tatsächlicher Expertise."
+  ],
+  "sections": [
+    {
+      "type": "intro",
+      "title": "Einstieg",
+      "problem": "Ein Technikteam meldet „Export verzögert, Ursache offen“. Kunden brauchen ein Update.",
+      "body": "Eine kurze Statusmeldung, ein Auftrag an ein Sprachmodell — und eine Ursache, die plötzlich im Text steht, obwohl sie niemand kennt.\n\nDie Animation dauert gut vier Minuten. An einer Stelle hält sie an und fragt dich etwas — nimm dir die Zeit. Der Fall ist erfunden; die gezeigten Ausgaben sind vorbereitet und keine Ausgaben eines echten Modells."
+    },
+    {
+      "type": "stage",
+      "title": "Animation",
+      "instruction": "Leertaste startet und hält an, die Pfeiltasten springen fünf Sekunden, M schaltet den Ton. Unter der Animation stehen Kapitel und Transkript. Die Stimme ist synthetisch erzeugt; der Sprechertext läuft als Untertitel mit."
+    },
+    {
+      "type": "transfer",
+      "title": "Übertragung",
+      "question": "Welche Rolle gibst du in deinem nächsten Prompt vor — und welche Fakten muss der Kontext liefern, damit nichts erfunden wird?",
+      "hint": "Nimm einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele. Was würdest du genauso machen, und an welcher Stelle brauchst du eine andere Entscheidung?"
+    }
+  ],
+  "assets": [
+    {
+      "id": "sprecher",
+      "kind": "audio",
+      "path": "03.03/sprecher.mp3"
+    }
+  ],
+  "runtimeAi": false,
+  "completionPolicy": "self_mark",
+  "featureFlags": [
+    "interaktive_lektionen"
+  ],
+  "sources": [
+    {
+      "title": "Produktionsmappe 03.03 · Arbeitsfassung 01",
+      "note": "Praxisfall „Rolle mit Grenzen“, Auftrag und Musterlösung."
+    },
+    {
+      "title": "OpenAI Help Center: Best practices for prompt engineering with the OpenAI API",
+      "url": "https://help.openai.com/en/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api",
+      "note": "Vertiefung; genannt in der Produktionsmappe 03.03. Abruf nicht geprüft."
+    }
+  ],
+  "review": {
+    "editorial": false,
+    "technical": false,
+    "legal": false
+  },
+  "alternative": "# Rollen, Kontext, Ziele und Anforderungen\n\nViele Prompts beginnen mit einer Rolle: „Du bist Expertin für …“. Was leistet so eine Rolle — und was nicht?\n\n## Der Praxisfall: Rolle mit Grenzen\n\n**Ein Technikteam meldet „Export verzögert, Ursache offen“. Kunden brauchen ein Update.**\n\nDie Aufgabe: Übersetze als Serviceleitung die Meldung in zwei Sätze ohne Ursachenvermutung. Achte auf ein kleines Detail: Die Ursache ist offen.\n\n## Erster Versuch: nur die Rolle\n\nAuftrag: „Du bist Serviceleitung. Schreibe ein Update zur Meldung.“\n\nEin mögliches Ergebnis (schematisch, keine Ausgabe eines echten Modells): „Aufgrund eines Serverproblems verzögert sich der Export. Wir beheben das in Kürze.“\n\nDer Ton stimmt. Aber das Serverproblem hat das Modell erfunden — die Meldung sagt: Ursache offen.\n\n## Den Auftrag präzisieren\n\n| Baustein | Im Fall |\n| --- | --- |\n| Rolle | Serviceleitung — legt fest, aus welcher Sicht und für wen geschrieben wird |\n| Kontext | die Meldung im Wortlaut: „Export verzögert, Ursache offen“ |\n| Ziel | Die Kunden wissen, woran sie sind |\n| Anforderungen | zwei Sätze, keine Vermutung zur Ursache |\n\nErgebnis mit dem präzisierten Auftrag (schematisch): **„Der Export verzögert sich. Wir prüfen die Ursache und melden uns mit einem Update.“**\n\n**Die Rolle bestimmt die Perspektive. Status und Grenzen kommen aus der Meldung.**\n\n## Was eine Rolle leistet — und was nicht\n\n- **Sie bestimmt** Perspektive, Ton und Adressaten: Die Serviceleitung schreibt für Kunden, nicht für die Technik.\n- **Sie liefert nicht** die Fakten und das Fachwissen, die im Auftrag fehlen. Die Ursache bleibt offen — auch für eine „Serviceleitung“.\n\nEine Rolle im Prompt ist eine Regieanweisung. Zur Fachkraft macht sie das Modell nicht: „Du bist Fachanwältin“ erzeugt den Ton einer Fachanwältin — keine geprüfte Auskunft. Geprüft hat es trotzdem niemand.\n\n## Die Gegenprobe\n\nLass die Meldung weg und behalte nur die Rolle. Dann fehlt dem Modell der Status. Es kann nur raten oder nachfragen. Die Rolle ersetzt den Kontext nicht.\n\n## Das nimmst du mit\n\n- Die Rolle bestimmt Perspektive und Ton.\n- Fakten und Grenzen kommen aus dem Kontext, nicht aus der Rolle.\n- Ziel und Anforderungen sagen, woran das Ergebnis gemessen wird.\n- Eine Rolle ist keine Qualifikation — prüfen muss ein Mensch.\n\n## Übertragung\n\nWelche Rolle gibst du in deinem nächsten Prompt vor — und welche Fakten muss der Kontext liefern, damit nichts erfunden wird?\n",
+  "next": "03.04",
+  "content": {
+    "fps": 30,
+    "ton": "sprecher",
+    "szenen": [
+      {
+        "id": "titel",
+        "art": "titel",
+        "dauer": 12,
+        "kapitel": "Einstieg",
+        "kennung": "03.03",
+        "titel": "Rollen, Kontext, Ziele und Anforderungen",
+        "untertitel": "Was eine Rolle im Prompt leistet — und was nicht",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Viele Prompts beginnen mit einer Rolle: Du bist Expertin für dies, du bist Berater für das."
+          },
+          {
+            "at": 7.7,
+            "text": "Was leistet so eine Rolle — und was nicht?"
+          }
+        ]
+      },
+      {
+        "id": "fall",
+        "art": "fallstudie",
+        "dauer": 17,
+        "kapitel": "Der Praxisfall",
+        "ueberschrift": "Eine Meldung aus der Technik",
+        "absender": "Technikteam · Statusmeldung",
+        "nachricht": "Export verzögert, Ursache offen",
+        "markierung": "Ursache offen",
+        "notizen": [
+          {
+            "at": 4.8,
+            "text": "Status: verzögert"
+          },
+          {
+            "at": 8.3,
+            "text": "Kunden brauchen ein Update"
+          },
+          {
+            "at": 11.8,
+            "text": "Ursache: nicht bekannt"
+          }
+        ],
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Bei einem Softwareanbieter meldet das Technikteam:"
+          },
+          {
+            "at": 4.8,
+            "text": "Export verzögert, Ursache offen."
+          },
+          {
+            "at": 8.3,
+            "text": "Die Kunden brauchen ein Update."
+          },
+          {
+            "at": 11.8,
+            "text": "Achte auf ein kleines Detail: Die Ursache ist offen."
+          }
+        ]
+      },
+      {
+        "id": "denkpause",
+        "art": "frage",
+        "dauer": 11,
+        "ueberschrift": "Denkpause",
+        "haltepunkt": true,
+        "frage": "Wie lautet das Update an die Kunden — in zwei Sätzen, ohne Ursachenvermutung?",
+        "hinweis": "Schreib deine Fassung auf, bevor es weitergeht.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Halte hier für einen Moment an."
+          },
+          {
+            "at": 4.0,
+            "text": "Übersetze als Serviceleitung die Meldung in zwei Sätze ohne Ursachenvermutung."
+          }
+        ]
+      },
+      {
+        "id": "nur-rolle",
+        "art": "demo_generator",
+        "dauer": 20,
+        "kapitel": "Schritt für Schritt",
+        "ueberschrift": "Erster Versuch: nur die Rolle",
+        "eingabe": "Du bist Serviceleitung. Schreibe ein Update zur Meldung.",
+        "ausgabe": "Aufgrund eines Serverproblems verzögert sich der Export. Wir beheben das in Kürze.",
+        "fazit": "Klingt nach Serviceleitung — und nennt eine Ursache, die niemand kennt.",
+        "hinweis": "Schematische Darstellung — keine Ausgabe eines echten Modells.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Erster Versuch: nur die Rolle. Du bist Serviceleitung, schreibe ein Update zur Meldung."
+          },
+          {
+            "at": 7.4,
+            "text": "Aufgrund eines Serverproblems verzögert sich der Export. Wir beheben das in Kürze."
+          },
+          {
+            "at": 14.0,
+            "text": "Der Ton stimmt. Aber das Serverproblem hat das Modell erfunden."
+          }
+        ]
+      },
+      {
+        "id": "praezisieren",
+        "art": "prozess",
+        "dauer": 26,
+        "ueberschrift": "Den Auftrag präzisieren",
+        "schritte": [
+          {
+            "titel": "Rolle",
+            "text": "Serviceleitung: schreibt für Kunden.",
+            "ton": "tief"
+          },
+          {
+            "titel": "Kontext",
+            "text": "Die Meldung im Wortlaut.",
+            "ton": "regel"
+          },
+          {
+            "titel": "Ziel",
+            "text": "Kunden wissen, woran sie sind.",
+            "ton": "lernen"
+          },
+          {
+            "titel": "Anforderungen",
+            "text": "Zwei Sätze, keine Ursachenvermutung.",
+            "ton": "generativ"
+          }
+        ],
+        "fazit": "Die Rolle gibt die Perspektive. Die Fakten kommen aus dem Kontext.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Also präzisieren wir den Auftrag, Schritt für Schritt."
+          },
+          {
+            "at": 5.1,
+            "text": "Die Rolle bleibt: Serviceleitung. Sie legt fest, aus welcher Sicht und für wen geschrieben wird."
+          },
+          {
+            "at": 12.6,
+            "text": "Der Kontext ist die Meldung im Wortlaut."
+          },
+          {
+            "at": 16.3,
+            "text": "Das Ziel: Die Kunden wissen, woran sie sind."
+          },
+          {
+            "at": 20.2,
+            "text": "Und die Anforderungen: zwei Sätze, keine Vermutung zur Ursache."
+          }
+        ]
+      },
+      {
+        "id": "praezise",
+        "art": "demo_generator",
+        "dauer": 17,
+        "ueberschrift": "Zweiter Versuch: der präzisierte Auftrag",
+        "eingabe": "Rolle: Serviceleitung. Meldung im Wortlaut. Zwei Sätze, keine Ursachenvermutung.",
+        "ausgabe": "Der Export verzögert sich. Wir prüfen die Ursache und melden uns mit einem Update.",
+        "fazit": "Status und Grenzen kommen aus der Meldung.",
+        "hinweis": "Schematische Darstellung — keine Ausgabe eines echten Modells.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Mit dem präzisierten Auftrag sieht das Ergebnis so aus."
+          },
+          {
+            "at": 5.2,
+            "text": "Der Export verzögert sich. Wir prüfen die Ursache und melden uns mit einem Update."
+          },
+          {
+            "at": 11.7,
+            "text": "Zwei Sätze. Keine Ursache, die niemand kennt."
+          }
+        ]
+      },
+      {
+        "id": "leistet",
+        "art": "vergleich",
+        "dauer": 17,
+        "kapitel": "Auflösung",
+        "ueberschrift": "Was eine Rolle leistet — und was nicht",
+        "etikett": "Im Fall",
+        "spalten": [
+          {
+            "titel": "Die Rolle bestimmt",
+            "kern": "Perspektive, Ton, Adressaten: Wer spricht zu wem?",
+            "urteil": "Die Serviceleitung schreibt für Kunden, nicht für die Technik.",
+            "ton": "tief"
+          },
+          {
+            "titel": "Die Rolle liefert nicht",
+            "kern": "Fakten und Fachwissen, die im Auftrag fehlen.",
+            "urteil": "Die Ursache bleibt offen — auch für eine Serviceleitung.",
+            "ton": "generativ"
+          }
+        ],
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Die Rolle bestimmt die Perspektive. Status und Grenzen kommen aus der Meldung."
+          },
+          {
+            "at": 6.8,
+            "text": "Eine Rolle ändert, wie etwas gesagt wird: Ton, Blickwinkel, Adressaten."
+          },
+          {
+            "at": 12.6,
+            "text": "Sie ändert nicht, was das Modell weiß."
+          }
+        ]
+      },
+      {
+        "id": "rolle",
+        "art": "definition",
+        "dauer": 16,
+        "begriff": "Rolle",
+        "erklaerung": "Eine Rolle im Prompt ist eine Regieanweisung: Sie legt Perspektive und Ton fest. Zur Fachkraft macht sie das Modell nicht.",
+        "beispiel": "„Du bist Fachanwältin“ erzeugt den Ton einer Fachanwältin — keine geprüfte Auskunft.",
+        "ton": "generativ",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Deshalb ist eine Rolle keine Qualifikation."
+          },
+          {
+            "at": 4.4,
+            "text": "Du bist Fachanwältin, schreibt jemand in den Prompt. Das Ergebnis klingt nach Fachanwältin."
+          },
+          {
+            "at": 11.5,
+            "text": "Geprüft hat es trotzdem niemand."
+          }
+        ]
+      },
+      {
+        "id": "gegenprobe",
+        "art": "vergleich",
+        "dauer": 16,
+        "ueberschrift": "Gegenprobe: ohne die Meldung",
+        "etikett": "Ergebnis",
+        "spalten": [
+          {
+            "titel": "Mit Meldung",
+            "kern": "Rolle, Meldung im Wortlaut, Anforderungen.",
+            "urteil": "Zwei Sätze, die stimmen.",
+            "ton": "lernen"
+          },
+          {
+            "titel": "Ohne Meldung",
+            "kern": "Nur Rolle und Anforderungen.",
+            "urteil": "Das Modell muss den Status erfinden — oder nachfragen.",
+            "ton": "generativ"
+          }
+        ],
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Die Gegenprobe: Lass die Meldung weg und behalte nur die Rolle."
+          },
+          {
+            "at": 5.7,
+            "text": "Dann fehlt dem Modell der Status. Es kann nur raten oder nachfragen."
+          },
+          {
+            "at": 11.3,
+            "text": "Die Rolle ersetzt den Kontext nicht."
+          }
+        ]
+      },
+      {
+        "id": "fazit",
+        "art": "zusammenfassung",
+        "dauer": 21,
+        "kapitel": "Zusammenfassung",
+        "ueberschrift": "Das nimmst du mit",
+        "punkte": [
+          "Die Rolle bestimmt Perspektive und Ton.",
+          "Fakten und Grenzen kommen aus dem Kontext, nicht aus der Rolle.",
+          "Ziel und Anforderungen sagen, woran das Ergebnis gemessen wird.",
+          "Eine Rolle ist keine Qualifikation — prüfen muss ein Mensch."
+        ],
+        "ausblick": "Weiter mit 03.04 · Strukturierte Ausgabeformate",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Die Rolle bestimmt Perspektive und Ton."
+          },
+          {
+            "at": 4.1,
+            "text": "Fakten und Grenzen kommen aus dem Kontext, nicht aus der Rolle."
+          },
+          {
+            "at": 9.3,
+            "text": "Ziel und Anforderungen sagen, woran das Ergebnis gemessen wird."
+          },
+          {
+            "at": 14.6,
+            "text": "Und eine Rolle ist keine Qualifikation: Prüfen muss ein Mensch."
+          }
+        ]
+      },
+      {
+        "id": "transfer",
+        "art": "frage",
+        "dauer": 14,
+        "kapitel": "Übertragung",
+        "ueberschrift": "Jetzt dein Fall",
+        "haltepunkt": false,
+        "frage": "Welche Rolle gibst du in deinem nächsten Prompt vor — und welche Fakten muss der Kontext liefern, damit nichts erfunden wird?",
+        "hinweis": "Nimm einen eigenen Fall und ersetze die Angaben durch erfundene.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Nimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele."
+          },
+          {
+            "at": 6.9,
+            "text": "Welche Rolle gibst du vor — und welche Fakten muss der Kontext liefern?"
+          }
+        ]
+      }
+    ]
+  }
+}

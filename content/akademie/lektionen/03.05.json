@@ -1,0 +1,463 @@
+{
+  "id": "03.05",
+  "moduleId": "03",
+  "type": "animated_video",
+  "template": "motion",
+  "version": 1,
+  "status": "draft",
+  "locale": "de-DE",
+  "title": "Zero-Shot und Few-Shot Prompting",
+  "workingTitle": "Learning by Example",
+  "practiceCase": "Wann Beispiele helfen",
+  "minutes": 5,
+  "learningObjectives": [
+    "Du unterscheidest Zero-Shot und Few-Shot und erklärst, was Beispiele einem Modell zeigen.",
+    "Du wählst geeignete Beispiele aus: typisch, grenznah, im selben Format.",
+    "Du prüfst die Wirkung an neuen Fällen und versprichst dir von Beispielen keine Garantie."
+  ],
+  "sections": [
+    {
+      "type": "intro",
+      "title": "Einstieg",
+      "problem": "„Was kostet das?“ gehört zu Preis. „Wann startet ihr?“ gehört zu Termin. Neu ist „Was zahle ich im Mai?“",
+      "body": "Zwei Anfragen sind schon einsortiert, eine dritte ist neu — und sie passt auf den ersten Blick in beide Kategorien.\n\nDie Animation dauert gut vier Minuten. An einer Stelle hält sie an und fragt dich etwas — nimm dir die Zeit. Talvera Teamevents und die Anfragen sind erfunden; die gezeigten Einschätzungen sind schematisch und keine Messung an einem echten Modell."
+    },
+    {
+      "type": "stage",
+      "title": "Animation",
+      "instruction": "Leertaste startet und hält an, die Pfeiltasten springen fünf Sekunden, M schaltet den Ton. Unter der Animation stehen Kapitel und Transkript. Die Stimme ist synthetisch erzeugt; der Sprechertext läuft als Untertitel mit."
+    },
+    {
+      "type": "transfer",
+      "title": "Übertragung",
+      "question": "Welche zwei Beispiele und welches Gegenbeispiel würdest du für deine eigene Sortieraufgabe wählen?",
+      "hint": "Nimm einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele. Was würdest du genauso machen, und an welcher Stelle brauchst du eine andere Entscheidung?"
+    }
+  ],
+  "assets": [
+    {
+      "id": "sprecher",
+      "kind": "audio",
+      "path": "03.05/sprecher.mp3"
+    }
+  ],
+  "runtimeAi": false,
+  "completionPolicy": "self_mark",
+  "featureFlags": [
+    "interaktive_lektionen"
+  ],
+  "sources": [
+    {
+      "title": "Produktionsmappe 03.05 · Arbeitsfassung 01",
+      "note": "Praxisfall „Wann Beispiele helfen“, Auftrag und Musterlösung."
+    },
+    {
+      "title": "OpenAI Help Center: Best practices for prompt engineering with the OpenAI API",
+      "url": "https://help.openai.com/en/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api",
+      "note": "Vertiefung; genannt in der Produktionsmappe 03.05. Abruf nicht geprüft."
+    }
+  ],
+  "review": {
+    "editorial": false,
+    "technical": false,
+    "legal": false
+  },
+  "alternative": "# Zero-Shot und Few-Shot Prompting\n\nManchmal genügt eine Anweisung. Manchmal versteht ein Modell erst an Beispielen, was gemeint ist.\n\n- **Zero-Shot:** nur die Anweisung, kein Beispiel.\n- **Few-Shot:** die Anweisung und wenige Beispiele, die zeigen, wie entschieden und in welcher Form geantwortet werden soll.\n\n## Der Praxisfall: Wann Beispiele helfen\n\nBei Talvera Teamevents werden Anfragen nach Kategorien sortiert, zum Beispiel Preis und Termin.\n\n**„Was kostet das?“ gehört zu Preis. „Wann startet ihr?“ gehört zu Termin. Neu ist „Was zahle ich im Mai?“**\n\nDie Aufgabe: Klassifiziere zuerst ohne Beispiele und dann mit den beiden Zuordnungen.\n\n## Ohne Beispiele\n\nAnweisung: „Ordne die Anfrage einer Kategorie zu: Preis oder Termin.“ — Anfrage: „Was zahle ich im Mai?“\n\nDie Anfrage enthält beides: eine Frage nach Geld und einen Monat. Was bei solchen gemischten Anfragen den Ausschlag geben soll, sagt die Anweisung nicht. Ein Modell kann richtig liegen — verlassen kannst du dich darauf nicht.\n\n## Mit den beiden Zuordnungen\n\n| Beispiel | Kategorie |\n| --- | --- |\n| „Was kostet das?“ | Preis |\n| „Wann startet ihr?“ | Termin |\n\nDie Beispiele zeigen, worauf es ankommt: auf das, wonach gefragt wird. Gefragt wird, was zu zahlen ist. Also Preis.\n\n**Die Hauptfrage betrifft den Preis. Mai ist nur ein Zusatz. Ein Gegenbeispiel wie „Ist im Mai noch Platz?“ macht die Grenze zur Terminanfrage sichtbar.**\n\n## Das Gegenbeispiel\n\n„Ist im Mai noch Platz?“ — Termin. Derselbe Monat, aber eine andere Frage. Erst dieses dritte Beispiel zeigt, dass nicht der Monat entscheidet, sondern die Frage.\n\n## Geeignete Beispiele auswählen\n\n1. **Typisch:** je Kategorie ein klarer Fall.\n2. **Grenznah:** ein Fall, der fast in die andere Kategorie gehört.\n3. **Einheitlich:** jedes Beispiel im selben Format.\n\nWenige passende Beispiele helfen mehr als viele ähnliche.\n\n## Beispiele prägen auch die Form\n\n| | Mögliche Antwort | |\n| --- | --- | --- |\n| Ohne Beispiele | „Diese Anfrage betrifft vermutlich den Preis, weil …“ | ein ganzer Satz — schwer weiterzuverarbeiten |\n| Mit Beispielen | „Preis“ | ein Wort — wie in den Beispielen |\n\n## Keine Garantie\n\nBeispiele machen das gewünschte Ergebnis wahrscheinlicher, nicht sicher. Ob sie wirken, zeigt sich nur an neuen Fällen — nicht an den Beispielen selbst. Die Balken in der Animation sind schematisch und keine Messung an einem echten Modell.\n\n## Das nimmst du mit\n\n- Zero-Shot: nur die Anweisung. Few-Shot: Anweisung plus wenige Beispiele.\n- Beispiele zeigen, was den Ausschlag gibt — und in welcher Form geantwortet wird.\n- Die besten Beispiele liegen nah an der Grenze zwischen zwei Kategorien.\n- Beispiele erhöhen die Trefferquote. Eine Garantie sind sie nicht.\n\n## Übertragung\n\nWelche zwei Beispiele und welches Gegenbeispiel würdest du für deine eigene Sortieraufgabe wählen?\n",
+  "next": "03.06",
+  "content": {
+    "fps": 30,
+    "ton": "sprecher",
+    "szenen": [
+      {
+        "id": "titel",
+        "art": "titel",
+        "dauer": 15,
+        "kapitel": "Einstieg",
+        "kennung": "03.05",
+        "titel": "Zero-Shot und Few-Shot Prompting",
+        "untertitel": "Wann Beispiele helfen",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Manchmal genügt eine Anweisung. Manchmal versteht ein Modell erst an Beispielen, was gemeint ist."
+          },
+          {
+            "at": 8.1,
+            "text": "Ohne Beispiele heißt das Zero-Shot, mit wenigen Beispielen Few-Shot."
+          }
+        ]
+      },
+      {
+        "id": "fall",
+        "art": "fallstudie",
+        "dauer": 17,
+        "kapitel": "Der Praxisfall",
+        "ueberschrift": "Eine neue Anfrage",
+        "absender": "Talvera Teamevents · Postfach",
+        "nachricht": "Was zahle ich im Mai?",
+        "markierung": "im Mai",
+        "notizen": [
+          {
+            "at": 11.5,
+            "text": "„zahle“ — Kategorie Preis?"
+          },
+          {
+            "at": 13.1,
+            "text": "„Mai“ — Kategorie Termin?"
+          }
+        ],
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Bei Talvera Teamevents werden Anfragen nach Kategorien sortiert, zum Beispiel Preis und Termin."
+          },
+          {
+            "at": 8.0,
+            "text": "Neu im Postfach: Was zahle ich im Mai?"
+          },
+          {
+            "at": 11.5,
+            "text": "Zahlen klingt nach Preis. Mai klingt nach Termin."
+          }
+        ]
+      },
+      {
+        "id": "denkpause",
+        "art": "frage",
+        "dauer": 11,
+        "ueberschrift": "Denkpause",
+        "haltepunkt": true,
+        "frage": "Preis oder Termin — und woran machst du es fest?",
+        "hinweis": "„Was kostet das?“ gehört zu Preis. „Wann startet ihr?“ gehört zu Termin.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Halte hier für einen Moment an."
+          },
+          {
+            "at": 4.0,
+            "text": "Klassifiziere zuerst ohne Beispiele und dann mit den beiden Zuordnungen."
+          }
+        ]
+      },
+      {
+        "id": "ohne",
+        "art": "demo_klassifikator",
+        "dauer": 17,
+        "kapitel": "Ohne Beispiele",
+        "ueberschrift": "Zero-Shot: nur die Anweisung",
+        "anweisung": "Ordne die Anfrage einer Kategorie zu: Preis oder Termin.",
+        "beispiele": [],
+        "eingabe": "Was zahle ich im Mai?",
+        "verteilung": [
+          {
+            "label": "Preis",
+            "anteil": 0.6
+          },
+          {
+            "label": "Termin",
+            "anteil": 0.4
+          }
+        ],
+        "fazit": "Ohne Beispiele bleibt offen, was bei gemischten Anfragen den Ausschlag gibt.",
+        "hinweis": "Schematische Darstellung — keine Messung an einem echten Modell.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Zuerst ohne Beispiele: nur die Anweisung und die beiden Kategorien."
+          },
+          {
+            "at": 6.0,
+            "text": "Die Anfrage enthält beides — eine Frage nach Geld und einen Monat."
+          },
+          {
+            "at": 11.5,
+            "text": "Was hier den Ausschlag geben soll, sagt die Anweisung nicht."
+          }
+        ]
+      },
+      {
+        "id": "mit",
+        "art": "demo_klassifikator",
+        "dauer": 20,
+        "kapitel": "Mit Beispielen",
+        "ueberschrift": "Few-Shot: zwei Zuordnungen",
+        "anweisung": "Ordne die Anfrage einer Kategorie zu: Preis oder Termin.",
+        "beispiele": [
+          {
+            "text": "Was kostet das?",
+            "label": "Preis"
+          },
+          {
+            "text": "Wann startet ihr?",
+            "label": "Termin"
+          }
+        ],
+        "eingabe": "Was zahle ich im Mai?",
+        "verteilung": [
+          {
+            "label": "Preis",
+            "anteil": 0.8
+          },
+          {
+            "label": "Termin",
+            "anteil": 0.2
+          }
+        ],
+        "fazit": "Die Beispiele zeigen: Es zählt, wonach gefragt wird.",
+        "hinweis": "Schematische Darstellung — keine Messung an einem echten Modell.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Jetzt mit den beiden Zuordnungen."
+          },
+          {
+            "at": 4.0,
+            "text": "Was kostet das? gehört zu Preis. Wann startet ihr? gehört zu Termin."
+          },
+          {
+            "at": 9.6,
+            "text": "Die Beispiele zeigen, worauf es ankommt: auf das, wonach gefragt wird."
+          },
+          {
+            "at": 15.3,
+            "text": "Gefragt wird, was zu zahlen ist. Also Preis."
+          }
+        ]
+      },
+      {
+        "id": "hauptfrage",
+        "art": "vergleich",
+        "dauer": 12,
+        "kapitel": "Auflösung",
+        "ueberschrift": "Hauptfrage und Zusatz",
+        "etikett": "Befund",
+        "spalten": [
+          {
+            "titel": "Hauptfrage",
+            "kern": "„Was zahle ich …“",
+            "urteil": "Betrifft den Preis.",
+            "ton": "lernen"
+          },
+          {
+            "titel": "Zusatz",
+            "kern": "„… im Mai?“",
+            "urteil": "Mai ist nur ein Zusatz.",
+            "ton": "tief"
+          }
+        ],
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Die Hauptfrage betrifft den Preis. Mai ist nur ein Zusatz."
+          },
+          {
+            "at": 5.4,
+            "text": "Genau diese Unterscheidung haben die beiden Beispiele noch nicht gezeigt."
+          }
+        ]
+      },
+      {
+        "id": "gegenbeispiel",
+        "art": "demo_klassifikator",
+        "dauer": 17,
+        "ueberschrift": "Das Gegenbeispiel",
+        "anweisung": "Ordne die Anfrage einer Kategorie zu: Preis oder Termin.",
+        "beispiele": [
+          {
+            "text": "Was kostet das?",
+            "label": "Preis"
+          },
+          {
+            "text": "Wann startet ihr?",
+            "label": "Termin"
+          },
+          {
+            "text": "Ist im Mai noch Platz?",
+            "label": "Termin"
+          }
+        ],
+        "eingabe": "Was zahle ich im Mai?",
+        "verteilung": [
+          {
+            "label": "Preis",
+            "anteil": 0.9
+          },
+          {
+            "label": "Termin",
+            "anteil": 0.1
+          }
+        ],
+        "fazit": "Derselbe Monat, eine andere Frage: Das Gegenbeispiel zeigt die Grenze.",
+        "hinweis": "Schematische Darstellung — keine Messung an einem echten Modell.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Ein Gegenbeispiel wie: Ist im Mai noch Platz? macht die Grenze zur Terminanfrage sichtbar."
+          },
+          {
+            "at": 7.6,
+            "text": "Derselbe Monat, aber eine andere Frage."
+          },
+          {
+            "at": 11.2,
+            "text": "Gute Beispiele liegen nah an der Grenze, nicht weit weg von ihr."
+          }
+        ]
+      },
+      {
+        "id": "auswahl",
+        "art": "prozess",
+        "dauer": 16,
+        "kapitel": "Beispiele auswählen",
+        "ueberschrift": "Geeignete Beispiele auswählen",
+        "schritte": [
+          {
+            "titel": "Typisch",
+            "text": "Je Kategorie ein klarer Fall.",
+            "ton": "lernen"
+          },
+          {
+            "titel": "Grenznah",
+            "text": "Ein Fall, der fast in die andere Kategorie gehört.",
+            "ton": "tief"
+          },
+          {
+            "titel": "Einheitlich",
+            "text": "Jedes Beispiel im selben Format.",
+            "ton": "regel"
+          }
+        ],
+        "fazit": "Wenige passende Beispiele helfen mehr als viele ähnliche.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Woran erkennst du geeignete Beispiele?"
+          },
+          {
+            "at": 4.0,
+            "text": "Erstens: je Kategorie ein typischer, klarer Fall."
+          },
+          {
+            "at": 8.3,
+            "text": "Zweitens: ein Fall nah an der Grenze."
+          },
+          {
+            "at": 11.8,
+            "text": "Drittens: alle im selben Format."
+          }
+        ]
+      },
+      {
+        "id": "form",
+        "art": "vergleich",
+        "dauer": 18,
+        "ueberschrift": "Beispiele prägen auch die Form",
+        "etikett": "Form",
+        "spalten": [
+          {
+            "titel": "Ohne Beispiele",
+            "kern": "„Diese Anfrage betrifft vermutlich den Preis, weil …“",
+            "urteil": "Ein ganzer Satz — schwer weiterzuverarbeiten.",
+            "ton": "generativ"
+          },
+          {
+            "titel": "Mit Beispielen",
+            "kern": "„Preis“",
+            "urteil": "Ein Wort — wie in den Beispielen.",
+            "ton": "lernen"
+          }
+        ],
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Beispiele prägen nicht nur die Entscheidung, sondern auch die Form."
+          },
+          {
+            "at": 6.0,
+            "text": "Ohne Beispiele antwortet ein Modell oft in ganzen Sätzen."
+          },
+          {
+            "at": 10.9,
+            "text": "Mit Beispielen übernimmt es meist deren Format: ein Wort, eine Kategorie."
+          }
+        ]
+      },
+      {
+        "id": "garantie",
+        "art": "definition",
+        "dauer": 17,
+        "begriff": "Few-Shot",
+        "erklaerung": "Wenige Beispiele im Prompt zeigen dem Modell Entscheidung und Format. Sie machen ein Ergebnis wahrscheinlicher — sicher machen sie es nicht.",
+        "beispiel": "Prüfen an neuen Fällen, nicht an den Beispielen selbst.",
+        "ton": "lernen",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Eine Garantie sind Beispiele nicht."
+          },
+          {
+            "at": 4.0,
+            "text": "Sie machen das gewünschte Ergebnis wahrscheinlicher, nicht sicher."
+          },
+          {
+            "at": 9.5,
+            "text": "Ob sie wirken, zeigt sich nur an neuen Fällen — nicht an den Beispielen selbst."
+          }
+        ]
+      },
+      {
+        "id": "fazit",
+        "art": "zusammenfassung",
+        "dauer": 26,
+        "kapitel": "Zusammenfassung",
+        "ueberschrift": "Das nimmst du mit",
+        "punkte": [
+          "Zero-Shot: nur die Anweisung. Few-Shot: Anweisung plus wenige Beispiele.",
+          "Beispiele zeigen, was den Ausschlag gibt — und in welcher Form geantwortet wird.",
+          "Die besten Beispiele liegen nah an der Grenze zwischen zwei Kategorien.",
+          "Beispiele erhöhen die Trefferquote. Eine Garantie sind sie nicht."
+        ],
+        "ausblick": "Weiter mit 03.06 · Komplexe Aufgaben systematisch zerlegen",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Zero-Shot ist nur die Anweisung. Few-Shot ist die Anweisung plus wenige Beispiele."
+          },
+          {
+            "at": 7.1,
+            "text": "Beispiele zeigen, was den Ausschlag gibt — und in welcher Form geantwortet wird."
+          },
+          {
+            "at": 13.5,
+            "text": "Die besten Beispiele liegen nah an der Grenze zwischen zwei Kategorien."
+          },
+          {
+            "at": 19.3,
+            "text": "Beispiele erhöhen die Trefferquote. Eine Garantie sind sie nicht."
+          }
+        ]
+      },
+      {
+        "id": "transfer",
+        "art": "frage",
+        "dauer": 13,
+        "kapitel": "Übertragung",
+        "ueberschrift": "Jetzt dein Fall",
+        "haltepunkt": false,
+        "frage": "Welche zwei Beispiele und welches Gegenbeispiel würdest du für deine eigene Sortieraufgabe wählen?",
+        "hinweis": "Nimm einen eigenen Fall und ersetze die Angaben durch erfundene.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Nimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele."
+          },
+          {
+            "at": 6.9,
+            "text": "Welche zwei Beispiele und welches Gegenbeispiel würdest du wählen?"
+          }
+        ]
+      }
+    ]
+  }
+}

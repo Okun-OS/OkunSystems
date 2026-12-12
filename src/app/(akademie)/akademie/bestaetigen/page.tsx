@@ -67,7 +67,7 @@ export default async function BestaetigenSeite({
       </form>
 
       <form action={sendeCodeNeu}>
-        <button type="submit" className="text-xs text-[#5b6b7f] hover:text-[#c9d4e4]">
+        <button type="submit" className="text-xs text-[#7b8da5] hover:text-[#c9d4e4]">
           Neuen Code schicken
         </button>
       </form>

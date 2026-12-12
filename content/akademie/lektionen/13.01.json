@@ -1,0 +1,472 @@
+{
+  "id": "13.01",
+  "moduleId": "13",
+  "type": "interactive",
+  "template": "datenlabor",
+  "version": 1,
+  "status": "draft",
+  "locale": "de-DE",
+  "title": "Datenschutz beim Einsatz künstlicher Intelligenz",
+  "workingTitle": "Privacy Lab",
+  "practiceCase": "Welche Felder brauchen wir?",
+  "minutes": 10,
+  "learningObjectives": [
+    "Du bestimmst aus der Frage, welche Spalten eine Auswertung braucht — und streichst die übrigen, bevor Daten in ein KI-Werkzeug gehen.",
+    "Du erkennst Angaben zu Personen, die ein Zweck nicht braucht.",
+    "Du prüfst, ob die Frage nach dem Streichen noch richtig aufgeht."
+  ],
+  "sections": [
+    {
+      "type": "intro",
+      "title": "Einstieg",
+      "problem": "Eine Beispielbestellung enthält Name, Telefon, Adresse, Produktgruppe und Monat. Gesucht sind Verkäufe je Monat.",
+      "body": "Du willst eine Bestellliste von einem KI-Assistenten auswerten lassen. Die Liste liegt vor dir, vollständig — und der schnellste Weg wäre, sie so hineinzukopieren, wie sie ist.\n\nHalte hier einen Moment an: **Welche der fünf Angaben braucht die Frage wirklich?**\n\nAlle Daten in dieser Lektion sind erfunden."
+    },
+    {
+      "type": "explain",
+      "title": "Erst die Frage, dann die Spalten",
+      "body": "Was du nicht weitergibst, kann nicht verloren gehen, nicht falsch verwendet und nicht versehentlich gespeichert werden. Deshalb beginnt Datenschutz beim Einsatz von KI nicht mit dem Werkzeug, sondern mit einer Frage: **Was will ich wissen — und welche Angaben braucht genau das?**\n\nDie Datenschutz-Grundverordnung nennt das Datenminimierung: Personenbezogene Daten sollen auf das für den Zweck notwendige Maß beschränkt sein (Art. 5 Abs. 1 Buchst. c DSGVO). In der Praxis sind das drei Handgriffe:\n\n- **Den Zweck aufschreiben** — als Frage, die sich beantworten lässt.\n- **Streichen**, was die Frage nicht braucht — bevor die Daten irgendwohin gehen.\n- **Prüfen**, ob die Frage danach noch aufgeht. Zu viel gestrichen ist auch ein Fehler: Dann stimmt das Ergebnis nicht.\n\nDiese Lektion ist keine Rechtsberatung. Sie zeigt den Handgriff, nicht die Rechtslage deines Falls."
+    },
+    {
+      "type": "stage",
+      "title": "Das Labor",
+      "instruction": "Vier Schritte an zwei erfundenen Tabellen. Links entscheidest du: welche Fragen gestellt sind und welche Spalten hinausgehen. Rechts steht, was daraus folgt — die Tabelle, wie sie hinausginge, die Auswertung und die Prüfung. Vorbereitete Stände lassen sich oben laden. Gerechnet wird mit festen Regeln; es läuft kein Modell."
+    },
+    {
+      "type": "transfer",
+      "title": "Übertragung",
+      "question": "Nimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele. Was würdest du genauso machen, und an welcher Stelle brauchst du eine andere Entscheidung?",
+      "hint": "Nimm eine Liste, die du zuletzt in ein KI-Werkzeug kopiert hast oder kopieren wolltest: Welche Frage sollte sie beantworten — und welche Spalten hätte genau diese Frage gebraucht?"
+    }
+  ],
+  "assets": [],
+  "runtimeAi": false,
+  "completionPolicy": "self_mark",
+  "featureFlags": [
+    "interaktive_lektionen"
+  ],
+  "sources": [
+    {
+      "title": "Produktionsmappe 13.01 · Arbeitsfassung 01",
+      "note": "Praxisfall „Welche Felder brauchen wir?“, Auftrag und Musterlösung. Vermerk der Mappe: Fachprüfung vor Dreh und Veröffentlichung erforderlich. Keine Einzelfallberatung."
+    },
+    {
+      "title": "Praxisfall R08 zu 13.01 · Rechnungen in eine Kostenübersicht bringen",
+      "note": "Musterbelege R11, R12, zweite Kopie von R11, R13; Name, Anschrift und Bankdaten entfernen; Duplikate über Lieferant und Nummer; Musterlösung 180 €. Die Lektion kommt ohne die dort genannten Werkzeuge aus."
+    },
+    {
+      "title": "Verordnung (EU) 2016/679 (Datenschutz-Grundverordnung), Art. 5 Abs. 1 Buchst. c",
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/deu",
+      "note": "Von der Mappe genannte Quelle. Die Seite wurde beim Bau der Lektion nicht abgerufen; der Wortlaut zur Datenminimierung ist über eine Websuche an Wiedergaben des Verordnungstexts bestätigt (12. Dezember 2026). Vor Veröffentlichung am amtlichen Text abgleichen."
+    }
+  ],
+  "review": {
+    "editorial": false,
+    "technical": false,
+    "legal": false
+  },
+  "alternative": "# Datenschutz beim Einsatz künstlicher Intelligenz\n\n## Der Praxisfall: Welche Felder brauchen wir?\n\n**Eine Beispielbestellung enthält Name, Telefon, Adresse, Produktgruppe und Monat. Gesucht sind Verkäufe je Monat.**\n\nDie Aufgabe: Streiche vor der Auswertung alle nicht benötigten Spalten und bilde Monatswerte.\n\nAlle Daten in dieser Lektion sind erfunden.\n\n## Die Bestellliste\n\n| Spalte | Beispiel | Angabe zu einer Person | Für „Verkäufe je Monat“ gebraucht |\n| --- | --- | --- | --- |\n| Name | Mira Beispiel | ja | nein |\n| Telefon | 0000 100 01 | ja | nein |\n| Adresse | Musterweg 1, 00001 Beispielstadt | ja | nein |\n| Produktgruppe | Vorlagen | nein | nein — erst für den Vergleich nach Produkt |\n| Monat | März | nein | ja |\n\n**Für die reine Anzahl reicht eine Zeile je Verkauf mit Monat. Für einen Vergleich nach Produkt kommt die Gruppe dazu. Die Kontaktdaten erfüllen diesen Zweck nicht.**\n\nWas hinausgeht, ist eine Spalte: März, März, März, April, April, Mai. Daraus werden die Monatswerte:\n\n| Monat | Verkäufe |\n| --- | ---: |\n| März | 3 |\n| April | 2 |\n| Mai | 1 |\n\n## Gegenprobe: Die Frage bestimmt die Spalten\n\n- **Auch den Monat gestrichen:** Die Verkäufe je Monat lassen sich nicht mehr beantworten. Zu viel gestrichen ist auch ein Fehler.\n- **Vergleich nach Produktgruppe:** Jetzt wird die Produktgruppe gebraucht. März: zwei Vorlagen, ein Kurs; April: je eins; Mai: ein Kurs. Die Kontaktdaten braucht auch diese Frage nicht.\n- **„Wer hat wie oft bestellt?“:** Diese Frage geht nicht ohne den Namen. Sie fragt nicht mehr „wie viele“, sondern „wer“ — das ist ein anderer Zweck, und er braucht seine eigene Begründung.\n\n## Dasselbe am Beleg\n\nZeige am Musterbeleg, welche Angaben für die Auswertung gebraucht werden. Entferne Name, Anschrift und Bankdaten, bevor die Kopie in den Chat gelangt.\n\n| Angabe | Wofür | Geht in den Chat |\n| --- | --- | --- |\n| Lieferant und Belegnummer | doppelte Belege erkennen | ja |\n| Typ | Gutschriften abziehen | ja |\n| Kostenart | gruppieren | ja |\n| Betrag brutto | rechnen | ja |\n| Name | — | nein |\n| Anschrift | — | nein |\n| Bankverbindung | — | nein |\n\nDie Musterbelege: R11 Büro 120 €, R12 Software 80 €, eine zweite Kopie von R11, R13 Gutschrift Software 20 €. **Nach Sichtprüfung zählt R11 einmal. Büro 120 €, Software 60 €, zusammen 180 €.**\n\n## Zu sparsam\n\n- **Ohne Belegnummer** lässt sich die zweite Kopie von R11 nicht erkennen: Büro 240 €, zusammen 300 € statt 180 €.\n- **Ohne Typ** wird die Gutschrift addiert statt abgezogen: Software 100 € statt 60 €, zusammen 220 €.\n\nGestrichen wird, was die Frage nicht braucht — nicht, was sich streichen lässt.\n\n## Was dieses Labor nicht kann\n\n- Das Labor rechnet, ob eine Spalte für eine gestellte Frage gebraucht wird. Ob die Frage selbst gestellt werden darf — auf welcher Grundlage, für wen —, entscheidet es nicht.\n- Gestrichene Spalten machen Daten sparsamer, nicht anonym. Auch wenige Angaben können auf eine Person führen — etwa, wenn in einem Monat nur eine einzige Bestellung liegt.\n- Welche Spalte zu einer Person gehört oder vertraulich ist, gibt die Lektion vor. In echten Daten ist das die erste Frage, und sie ist nicht immer leicht.\n- Wohin Daten gehen dürfen, regeln Verträge und Vorgaben deines Unternehmens. Das Labor kennt sie nicht.\n- Keine Rechtsberatung und keine Datenschutzprüfung. Vor einem echten Einsatz gehört die Frage an die Stelle, die bei euch für Datenschutz zuständig ist.\n- Namen, Nummern, Adressen, Belege und die Bankverbindung sind erfunden.\n\n## Übertragung\n\nNimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele. Was würdest du genauso machen, und an welcher Stelle brauchst du eine andere Entscheidung?\n",
+  "content": {
+    "hinweis": "Ein Übungslabor mit erfundenen Daten — keine Rechtsberatung und keine Datenschutzprüfung. Es rechnet, welche Spalten eine Frage braucht; ob eine Verarbeitung erlaubt ist, entscheidet es nicht.",
+    "tabellen": [
+      {
+        "id": "bestellungen",
+        "titel": "Die Bestellliste",
+        "beschreibung": "Sechs erfundene Bestellungen eines kleinen Shops für Vorlagen und Kurse — so, wie sie aus dem Shop kommen.",
+        "ziel": "ein KI-Assistent, der die Auswertung schreiben soll",
+        "zeile": {
+          "eins": "Bestellung",
+          "viele": "Bestellungen"
+        },
+        "spalten": [
+          {
+            "key": "name",
+            "label": "Name",
+            "art": "text",
+            "merkmal": "person"
+          },
+          {
+            "key": "telefon",
+            "label": "Telefon",
+            "art": "text",
+            "merkmal": "person"
+          },
+          {
+            "key": "adresse",
+            "label": "Adresse",
+            "art": "text",
+            "merkmal": "person"
+          },
+          {
+            "key": "produktgruppe",
+            "label": "Produktgruppe",
+            "art": "text"
+          },
+          {
+            "key": "monat",
+            "label": "Monat",
+            "art": "text"
+          }
+        ],
+        "zeilen": [
+          [
+            "Mira Beispiel",
+            "0000 100 01",
+            "Musterweg 1, 00001 Beispielstadt",
+            "Vorlagen",
+            "März"
+          ],
+          [
+            "Jonas Muster",
+            "0000 100 02",
+            "Probeplatz 2, 00002 Musterdorf",
+            "Vorlagen",
+            "März"
+          ],
+          [
+            "Ada Probe",
+            "0000 100 03",
+            "Testgasse 3, 00003 Probehausen",
+            "Kurse",
+            "März"
+          ],
+          [
+            "Mira Beispiel",
+            "0000 100 01",
+            "Musterweg 1, 00001 Beispielstadt",
+            "Kurse",
+            "April"
+          ],
+          [
+            "Tom Vorlage",
+            "0000 100 04",
+            "Beispielallee 4, 00004 Musterstadt",
+            "Vorlagen",
+            "April"
+          ],
+          [
+            "Lea Entwurf",
+            "0000 100 05",
+            "Skizzenweg 5, 00005 Probestadt",
+            "Kurse",
+            "Mai"
+          ]
+        ],
+        "auswertungen": [
+          {
+            "id": "monat",
+            "kurz": "Verkäufe je Monat",
+            "frage": "Wie viele Verkäufe gab es in jedem Monat?",
+            "gruppe": [
+              "monat"
+            ],
+            "mass": "anzahl"
+          },
+          {
+            "id": "produkt",
+            "kurz": "Vergleich nach Produktgruppe",
+            "frage": "Wie verteilen sich die Verkäufe je Monat auf die Produktgruppen?",
+            "gruppe": [
+              "monat",
+              "produktgruppe"
+            ],
+            "mass": "anzahl"
+          },
+          {
+            "id": "mehrfach",
+            "kurz": "Wer mehrfach bestellt hat",
+            "frage": "Wer hat wie oft bestellt?",
+            "gruppe": [
+              "name"
+            ],
+            "mass": "anzahl",
+            "hinweis": "Diese Frage geht nicht ohne den Namen. Sie fragt nicht mehr „wie viele“, sondern „wer“ — das ist ein anderer Zweck, und er braucht seine eigene Begründung."
+          }
+        ]
+      },
+      {
+        "id": "belege",
+        "titel": "Die Musterbelege",
+        "beschreibung": "Vier erfundene Belege eines Lieferanten, abgetippt mit allem, was auf dem Papier steht. Einer liegt doppelt vor.",
+        "ziel": "ein KI-Chat, der die Kostenübersicht vorbereiten soll",
+        "zeile": {
+          "eins": "Beleg",
+          "viele": "Belege"
+        },
+        "spalten": [
+          {
+            "key": "lieferant",
+            "label": "Lieferant",
+            "art": "text"
+          },
+          {
+            "key": "nummer",
+            "label": "Belegnummer",
+            "art": "text"
+          },
+          {
+            "key": "typ",
+            "label": "Typ",
+            "art": "text",
+            "erklaerung": "Rechnung oder Gutschrift"
+          },
+          {
+            "key": "kostenart",
+            "label": "Kostenart",
+            "art": "text"
+          },
+          {
+            "key": "betrag",
+            "label": "Betrag brutto",
+            "art": "zahl",
+            "einheit": "€"
+          },
+          {
+            "key": "name",
+            "label": "Name",
+            "art": "text",
+            "merkmal": "person",
+            "erklaerung": "Ansprechperson beim Lieferanten"
+          },
+          {
+            "key": "anschrift",
+            "label": "Anschrift",
+            "art": "text",
+            "erklaerung": "Geschäftsanschrift des Lieferanten"
+          },
+          {
+            "key": "bank",
+            "label": "Bankverbindung",
+            "art": "text",
+            "merkmal": "vertraulich"
+          }
+        ],
+        "zeilen": [
+          [
+            "Muster & Probe GmbH",
+            "R11",
+            "Rechnung",
+            "Büro",
+            120,
+            "Kim Beispiel",
+            "Musterweg 7, 00007 Beispielstadt",
+            "DE00 0000 0000 0000 0000 00"
+          ],
+          [
+            "Muster & Probe GmbH",
+            "R12",
+            "Rechnung",
+            "Software",
+            80,
+            "Kim Beispiel",
+            "Musterweg 7, 00007 Beispielstadt",
+            "DE00 0000 0000 0000 0000 00"
+          ],
+          [
+            "Muster & Probe GmbH",
+            "R11",
+            "Rechnung",
+            "Büro",
+            120,
+            "Kim Beispiel",
+            "Musterweg 7, 00007 Beispielstadt",
+            "DE00 0000 0000 0000 0000 00"
+          ],
+          [
+            "Muster & Probe GmbH",
+            "R13",
+            "Gutschrift",
+            "Software",
+            20,
+            "Kim Beispiel",
+            "Musterweg 7, 00007 Beispielstadt",
+            "DE00 0000 0000 0000 0000 00"
+          ]
+        ],
+        "auswertungen": [
+          {
+            "id": "kosten",
+            "kurz": "Kosten je Kostenart",
+            "frage": "Wie hoch sind die Kosten je Kostenart — jeder Beleg einmal, Gutschriften abgezogen?",
+            "gruppe": [
+              "kostenart"
+            ],
+            "mass": "summe",
+            "feld": "betrag",
+            "einheit": "€",
+            "eindeutig": [
+              "lieferant",
+              "nummer"
+            ],
+            "vorzeichen": {
+              "spalte": "typ",
+              "negativ": [
+                "Gutschrift"
+              ]
+            },
+            "ohneSchluessel": "„Kosten je Kostenart“: Doppelte Belege erkennt man an Lieferant und Belegnummer zusammen. Fehlt eines davon, zählt die zweite Kopie von R11 mit.",
+            "ohneVorzeichen": "„Kosten je Kostenart“: Ohne den Typ lässt sich eine Gutschrift nicht von einer Rechnung unterscheiden — R13 wird addiert statt abgezogen."
+          },
+          {
+            "id": "anzahl",
+            "kurz": "Anzahl der Belege",
+            "frage": "Wie viele verschiedene Belege liegen vor?",
+            "gruppe": [],
+            "mass": "anzahl",
+            "eindeutig": [
+              "lieferant",
+              "nummer"
+            ],
+            "ohneSchluessel": "„Anzahl der Belege“: Ohne Lieferant und Belegnummer zählt die zweite Kopie von R11 als eigener Beleg."
+          }
+        ]
+      }
+    ],
+    "szenarien": [
+      {
+        "id": "alles",
+        "titel": "Die ganze Liste",
+        "beschreibung": "Die Bestellliste, wie sie aus dem Shop kommt: alle fünf Spalten. Gefragt sind die Verkäufe je Monat.",
+        "tabelle": "bestellungen",
+        "gestrichen": [],
+        "gefragt": [
+          "monat"
+        ]
+      },
+      {
+        "id": "monat",
+        "titel": "Nur der Monat",
+        "beschreibung": "Eine Zeile je Verkauf, eine Spalte: der Monat. Mehr braucht die Anzahl je Monat nicht.",
+        "tabelle": "bestellungen",
+        "gestrichen": [
+          "name",
+          "telefon",
+          "adresse",
+          "produktgruppe"
+        ],
+        "gefragt": [
+          "monat"
+        ]
+      },
+      {
+        "id": "ohne-monat",
+        "titel": "Zu viel gestrichen",
+        "beschreibung": "Die Kontaktdaten sind gestrichen — und der Monat auch. Gefragt sind weiter die Verkäufe je Monat.",
+        "tabelle": "bestellungen",
+        "gestrichen": [
+          "name",
+          "telefon",
+          "adresse",
+          "monat"
+        ],
+        "gefragt": [
+          "monat"
+        ]
+      },
+      {
+        "id": "produkt",
+        "titel": "Vergleich nach Produkt",
+        "beschreibung": "Eine zweite Frage ist dazugekommen: der Vergleich nach Produktgruppe. Mit ihr kommt eine Spalte zurück.",
+        "tabelle": "bestellungen",
+        "gestrichen": [
+          "name",
+          "telefon",
+          "adresse"
+        ],
+        "gefragt": [
+          "monat",
+          "produkt"
+        ]
+      },
+      {
+        "id": "belege",
+        "titel": "Belege, wie abgetippt",
+        "beschreibung": "Die vier Musterbelege mit allem, was auf dem Papier steht. Gefragt sind die Kosten je Kostenart.",
+        "tabelle": "belege",
+        "gestrichen": [],
+        "gefragt": [
+          "kosten"
+        ]
+      },
+      {
+        "id": "belege-sparsam",
+        "titel": "Belege, sparsam",
+        "beschreibung": "Name, Anschrift und Bankverbindung sind gestrichen. Fünf Angaben bleiben — jede wird gebraucht.",
+        "tabelle": "belege",
+        "gestrichen": [
+          "name",
+          "anschrift",
+          "bank"
+        ],
+        "gefragt": [
+          "kosten"
+        ]
+      },
+      {
+        "id": "belege-ohne-nummer",
+        "titel": "Belege ohne Nummer",
+        "beschreibung": "Auch die Belegnummer ist gestrichen — sie steht in keiner Rechnung. Sieh auf die Summe.",
+        "tabelle": "belege",
+        "gestrichen": [
+          "nummer",
+          "name",
+          "anschrift",
+          "bank"
+        ],
+        "gefragt": [
+          "kosten"
+        ]
+      }
+    ],
+    "grenzen": [
+      "Das Labor rechnet, ob eine Spalte für eine gestellte Frage gebraucht wird. Ob die Frage selbst gestellt werden darf — auf welcher Grundlage, für wen —, entscheidet es nicht.",
+      "Gestrichene Spalten machen Daten sparsamer, nicht anonym. Auch wenige Angaben können auf eine Person führen — etwa, wenn in einem Monat nur eine einzige Bestellung liegt.",
+      "Welche Spalte zu einer Person gehört oder vertraulich ist, gibt die Lektion vor. In echten Daten ist das die erste Frage, und sie ist nicht immer leicht.",
+      "Wohin Daten gehen dürfen, regeln Verträge und Vorgaben deines Unternehmens. Das Labor kennt sie nicht.",
+      "Keine Rechtsberatung und keine Datenschutzprüfung. Vor einem echten Einsatz gehört die Frage an die Stelle, die bei euch für Datenschutz zuständig ist.",
+      "Namen, Nummern, Adressen, Belege und die Bankverbindung sind erfunden."
+    ],
+    "export": {
+      "datei": "datenweitergabe.md",
+      "knopf": "Als Datei"
+    },
+    "schritte": [
+      {
+        "id": "spalten",
+        "titel": "Die Spalten",
+        "kurz": "Was braucht die Frage?",
+        "tabelle": "bestellungen",
+        "einfuehrung": "Fünf Spalten, eine Frage. Rechts siehst du, was hinausginge, wenn du die Liste so weitergibst, wie sie ist — und was die Prüfung dazu sagt.",
+        "auftrag": "Streiche vor der Auswertung alle nicht benötigten Spalten und bilde Monatswerte. Nimm links die Haken weg, bis die Prüfung meldet, dass nichts unnötig hinausgeht. Die Monatswerte stehen dann unter „Was sich damit beantworten lässt“.",
+        "aufloesung": "Für die reine Anzahl reicht eine Zeile je Verkauf mit Monat. Übrig bleibt eine Spalte: März, März, März, April, April, Mai — daraus werden die Monatswerte 3, 2 und 1. Die Kontaktdaten erfüllen diesen Zweck nicht. Name, Telefon und Adresse sagen nichts darüber, wie viele Verkäufe es im März gab. Auch die Produktgruppe braucht diese Frage nicht; sie gehört zu keiner Person, aber unnötig ist sie trotzdem, und das Labor sagt es als Hinweis. Aus sechs Zeilen mit je fünf Angaben sind sechs Wörter geworden — und die Antwort ist dieselbe."
+      },
+      {
+        "id": "gegenprobe",
+        "titel": "Die Gegenprobe",
+        "kurz": "Die Frage bestimmt die Spalten",
+        "tabelle": "bestellungen",
+        "einfuehrung": "Sparsam heißt nicht: so wenig wie möglich. Es heißt: so wenig, wie die Frage braucht. Das merkst du, wenn du eine Spalte zu viel streichst — oder wenn sich die Frage ändert.",
+        "auftrag": "Streiche auch den Monat — und sag vorher, welche Aussage dann nicht mehr möglich ist. Nimm ihn wieder dazu und stelle die zweite Frage, den Vergleich nach Produktgruppe. Was muss zurück in die Tabelle? Probiere zuletzt die dritte Frage.",
+        "aufloesung": "Ohne Monat gibt es keine Monatswerte: Das Labor meldet, dass die Frage sich nicht beantworten lässt, und nennt die fehlende Spalte. Für einen Vergleich nach Produkt kommt die Gruppe dazu. März: zwei Vorlagen, ein Kurs; April: je eins; Mai: ein Kurs. Die Kontaktdaten erfüllen diesen Zweck nicht. Anders die dritte Frage: „Wer hat wie oft bestellt?“ geht nicht ohne den Namen. Das Labor beanstandet ihn dann nicht mehr — die Frage braucht ihn. Ob diese Frage gestellt werden darf, ist damit nicht entschieden: Sie fragt nicht mehr „wie viele“, sondern „wer“, und das braucht eine eigene Begründung."
+      },
+      {
+        "id": "beleg",
+        "titel": "Der Musterbeleg",
+        "kurz": "Bevor die Kopie in den Chat geht",
+        "tabelle": "belege",
+        "einfuehrung": "Dasselbe an einem Beleg. Vier Musterbelege eines Lieferanten sollen zu einer Kostenübersicht werden. Auf einem Beleg steht viel mehr, als die Übersicht braucht.",
+        "auftrag": "Zeige am Musterbeleg, welche Angaben für die Auswertung gebraucht werden. Entferne Name, Anschrift und Bankdaten, bevor die Kopie in den Chat gelangt.",
+        "aufloesung": "Gebraucht werden fünf Angaben: Lieferant und Belegnummer, um den doppelten Beleg zu erkennen; der Typ, damit die Gutschrift abgezogen wird; die Kostenart zum Gruppieren und der Betrag zum Rechnen. Name, Anschrift und Bankverbindung braucht die Kostenübersicht nicht — sie bleiben draußen, bevor irgendetwas in den Chat geht. Nach Sichtprüfung zählt R11 einmal. Büro 120 €, Software 60 €, zusammen 180 €."
+      },
+      {
+        "id": "knapp",
+        "titel": "Zu sparsam",
+        "kurz": "Wenn die Summe nicht mehr stimmt",
+        "tabelle": "belege",
+        "einfuehrung": "Zwei Spalten sehen entbehrlich aus: die Belegnummer und der Typ. In der Summe je Kostenart kommen sie nicht vor — und doch hängt das Ergebnis an ihnen.",
+        "auftrag": "Streiche bei den Belegen die Belegnummer und sieh auf die Summe. Nimm sie wieder dazu und streiche stattdessen den Typ. Was ist jeweils passiert?",
+        "aufloesung": "Ohne Belegnummer lässt sich die zweite Kopie von R11 nicht erkennen: Büro steht mit 240 € da, zusammen 300 € statt 180 €. Ohne Typ wird die Gutschrift addiert statt abgezogen: Software 100 € statt 60 €, zusammen 220 €. Beide Male ist weniger hinausgegangen, und das Ergebnis ist falsch. Belegnummer und Typ gehören zu keiner Person; sie zu streichen, schützt niemanden. Gestrichen wird, was die Frage nicht braucht — nicht, was sich streichen lässt."
+      }
+    ]
+  }
+}

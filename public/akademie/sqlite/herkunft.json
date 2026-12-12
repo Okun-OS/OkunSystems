@@ -1,0 +1,8 @@
+{
+  "paket": "sql.js",
+  "version": "1.17.0",
+  "lizenz": "MIT",
+  "quelle": "https://www.npmjs.com/package/sql.js",
+  "dateien": ["sql-wasm.js", "sql-wasm.wasm"],
+  "hinweis": "SQLite als WebAssembly für das Datenbank-Labor der Academy. Unverändert aus dem Paket kopiert (dist/); ein Test vergleicht die Dateien mit dem installierten Paket. SQLite selbst ist gemeinfrei."
+}

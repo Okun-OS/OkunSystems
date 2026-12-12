@@ -1,0 +1,258 @@
+{
+  "kennung": "12.08",
+  "dateiversion": 1,
+  "stimme": "de_DE-thorsten-high",
+  "grundtempo": 1.0,
+  "sekunden": 172.0,
+  "woerterJeSekunde": 2.93,
+  "zeilen": [
+    {
+      "szene": "titel",
+      "ab": 0.5,
+      "dauer": 2.49,
+      "luecke": 3.72,
+      "dehnung": 1.0,
+      "gesprochen": "Wer sich anmeldet, hat bewiesen, wer er ist."
+    },
+    {
+      "szene": "titel",
+      "ab": 4.4,
+      "dauer": 2.74,
+      "luecke": 5.92,
+      "dehnung": 1.0,
+      "gesprochen": "Was er sehen und tun darf, ist eine zweite Frage."
+    },
+    {
+      "szene": "fall",
+      "ab": 10.5,
+      "dauer": 1.59,
+      "luecke": 3.42,
+      "dehnung": 1.0,
+      "gesprochen": "Ein Fall aus einer Testumgebung."
+    },
+    {
+      "szene": "fall",
+      "ab": 14.1,
+      "dauer": 4.08,
+      "luecke": 5.62,
+      "dehnung": 1.0,
+      "gesprochen": "Testkonto A gehört zu Firma Nord, Anfrage B achtzehn zu Firma Süd."
+    },
+    {
+      "szene": "fall",
+      "ab": 19.9,
+      "dauer": 3.4,
+      "luecke": 6.42,
+      "dehnung": 1.0,
+      "gesprochen": "Konto A ist angemeldet. Darf es die Anfrage B achtzehn lesen?"
+    },
+    {
+      "szene": "denkpause",
+      "ab": 26.5,
+      "dauer": 1.5,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Halte hier für einen Moment an."
+    },
+    {
+      "szene": "denkpause",
+      "ab": 30.0,
+      "dauer": 5.16,
+      "luecke": 8.32,
+      "dehnung": 1.0,
+      "gesprochen": "Erstelle eine Testmatrix für eigenes Objekt, fremdes Objekt und abgemeldeten Zugriff."
+    },
+    {
+      "szene": "zwei-fragen",
+      "ab": 38.5,
+      "dauer": 3.34,
+      "luecke": 5.32,
+      "dehnung": 1.0,
+      "gesprochen": "Authentifizierung fragt: Wer bist du? Das klärt der Loggin."
+    },
+    {
+      "szene": "zwei-fragen",
+      "ab": 44.0,
+      "dauer": 4.66,
+      "luecke": 7.82,
+      "dehnung": 1.0,
+      "gesprochen": "Autorisierung fragt: Was darfst du? Das muss bei jeder einzelnen Anfrage geklärt werden."
+    },
+    {
+      "szene": "zwei-fragen",
+      "ab": 52.0,
+      "dauer": 3.82,
+      "luecke": 7.32,
+      "dehnung": 1.0,
+      "gesprochen": "Konto A ist bestätigt. Erlaubt ist ihm B achtzehn damit noch nicht."
+    },
+    {
+      "szene": "weg",
+      "ab": 59.5,
+      "dauer": 1.96,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Der Weg dorthin hat vier Stationen."
+    },
+    {
+      "szene": "weg",
+      "ab": 63.0,
+      "dauer": 2.63,
+      "luecke": 3.72,
+      "dehnung": 1.0,
+      "gesprochen": "Beim Loggin werden Name und Passwort geprüft."
+    },
+    {
+      "szene": "weg",
+      "ab": 66.9,
+      "dauer": 4.42,
+      "luecke": 6.22,
+      "dehnung": 1.0,
+      "gesprochen": "Danach gibt es eine Sitzung: Der Sörwer merkt sich, dass hier Konto A arbeitet."
+    },
+    {
+      "szene": "weg",
+      "ab": 73.3,
+      "dauer": 3.25,
+      "luecke": 4.92,
+      "dehnung": 1.0,
+      "gesprochen": "Zum Konto gehören eine Rolle und eine Firma: hier Firma Nord."
+    },
+    {
+      "szene": "weg",
+      "ab": 78.4,
+      "dauer": 3.14,
+      "luecke": 5.92,
+      "dehnung": 1.0,
+      "gesprochen": "Und die Sitzung läuft ab , nach einer Zeit oder beim Abmelden."
+    },
+    {
+      "szene": "pruefung",
+      "ab": 84.5,
+      "dauer": 3.57,
+      "luecke": 4.82,
+      "dehnung": 1.0,
+      "gesprochen": "Der Sörwer prüft Nutzer, Firma und Objekt bei jeder Anfrage."
+    },
+    {
+      "szene": "pruefung",
+      "ab": 89.5,
+      "dauer": 1.46,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Gibt es eine gültige Sitzung?"
+    },
+    {
+      "szene": "pruefung",
+      "ab": 93.0,
+      "dauer": 2.05,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Zu welcher Firma gehört das Konto?"
+    },
+    {
+      "szene": "pruefung",
+      "ab": 96.5,
+      "dauer": 2.38,
+      "luecke": 5.82,
+      "dehnung": 1.0,
+      "gesprochen": "Und gehört das angefragte Objekt zu dieser Firma?"
+    },
+    {
+      "szene": "matrix",
+      "ab": 102.5,
+      "dauer": 1.77,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Daraus ergibt sich die Testmatrix."
+    },
+    {
+      "szene": "matrix",
+      "ab": 106.0,
+      "dauer": 2.44,
+      "luecke": 3.92,
+      "dehnung": 1.0,
+      "gesprochen": "Nur das eigene Objekt ist im Lesetest erlaubt."
+    },
+    {
+      "szene": "matrix",
+      "ab": 110.1,
+      "dauer": 3.67,
+      "luecke": 6.22,
+      "dehnung": 1.0,
+      "gesprochen": "Das fremde Objekt wird abgelehnt, der abgemeldete Zugriff ebenso."
+    },
+    {
+      "szene": "gegenprobe",
+      "ab": 116.5,
+      "dauer": 3.78,
+      "luecke": 5.72,
+      "dehnung": 1.0,
+      "gesprochen": "Die Gegenprobe: Die Zeile B achtzehn wird im Brauser nur ausgeblendet."
+    },
+    {
+      "szene": "gegenprobe",
+      "ab": 122.4,
+      "dauer": 2.44,
+      "luecke": 4.82,
+      "dehnung": 1.0,
+      "gesprochen": "Das Verstecken einer Zeile im Brauser genügt nicht."
+    },
+    {
+      "szene": "gegenprobe",
+      "ab": 127.4,
+      "dauer": 4.59,
+      "luecke": 9.92,
+      "dehnung": 1.0,
+      "gesprochen": "Wer die Adresse der Anfrage kennt, kann sie direkt abrufen , wenn der Sörwer nicht selbst prüft."
+    },
+    {
+      "szene": "fazit",
+      "ab": 137.5,
+      "dauer": 4.45,
+      "luecke": 5.72,
+      "dehnung": 1.0,
+      "gesprochen": "Authentifizierung klärt, wer du bist. Autorisierung klärt, was du darfst."
+    },
+    {
+      "szene": "fazit",
+      "ab": 143.4,
+      "dauer": 3.56,
+      "luecke": 4.92,
+      "dehnung": 1.0,
+      "gesprochen": "Der Sörwer prüft Nutzer, Firma und Objekt bei jeder Anfrage."
+    },
+    {
+      "szene": "fazit",
+      "ab": 148.5,
+      "dauer": 4.08,
+      "luecke": 5.32,
+      "dehnung": 1.0,
+      "gesprochen": "Getestet wird dreifach: eigenes Objekt, fremdes Objekt, abgemeldet."
+    },
+    {
+      "szene": "fazit",
+      "ab": 154.0,
+      "dauer": 2.08,
+      "luecke": 4.32,
+      "dehnung": 1.0,
+      "gesprochen": "Ausblenden im Brauser ist kein Schutz."
+    },
+    {
+      "szene": "transfer",
+      "ab": 158.5,
+      "dauer": 4.1,
+      "luecke": 6.22,
+      "dehnung": 1.0,
+      "gesprochen": "Nimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele."
+    },
+    {
+      "szene": "transfer",
+      "ab": 164.9,
+      "dauer": 3.6,
+      "luecke": 6.92,
+      "dehnung": 1.0,
+      "gesprochen": "Welche drei Testfälle würdest du für eine Anwendung aus deinem Umfeld aufschreiben?"
+    }
+  ]
+}

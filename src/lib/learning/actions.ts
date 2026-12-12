@@ -11,6 +11,7 @@ import { logActivity } from "@/lib/activity/log";
 import { sendLearningAssignmentEmail } from "@/lib/email";
 import { SIGNAL_TAG_MAP } from "./constants";
 import { isAbovePackage } from "@/lib/packages";
+import { OHNE_ACADEMY } from "@/lib/akademie/abgrenzung";
 
 // ─── Categories ──────────────────────────────────────────────────────────────
 
@@ -466,7 +467,9 @@ export async function getSuggestedChaptersForSession(
   });
 
   const chapterTags = await db.learningChapterTag.findMany({
-    where: { tagId: { in: tags.map((t) => t.id) } },
+    // Auch ein Schlagwort macht aus einem verkauften Kurs keinen Vorschlag
+    // für das Portal.
+    where: { tagId: { in: tags.map((t) => t.id) }, chapter: { category: OHNE_ACADEMY } },
     select: { chapterId: true },
     distinct: ["chapterId"],
   });
@@ -509,7 +512,11 @@ export async function releasePackageChapters(params: {
 
   const [chapters, existing] = await Promise.all([
     db.learningChapter.findMany({
-      where: { status: "PUBLISHED", isActive: true },
+      // Kapitel, die zu einem Academy-Produkt gehören, sind verkaufte Ware:
+      // Den Zugang gibt die Berechtigung nach dem Kauf, nicht das Paket des
+      // Betriebskunden. Ohne diese Ausnahme bekäme jeder Portalkunde den
+      // Kurs geschenkt, sobald ein Kapitel veröffentlicht ist.
+      where: { status: "PUBLISHED", isActive: true, category: OHNE_ACADEMY },
       select: { id: true, minPackage: true },
       orderBy: { order: "asc" },
     }),

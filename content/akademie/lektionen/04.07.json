@@ -1,0 +1,782 @@
+{
+  "id": "04.07",
+  "moduleId": "04",
+  "type": "interactive",
+  "template": "workspace",
+  "version": 1,
+  "status": "draft",
+  "locale": "de-DE",
+  "title": "Dein persönliches KI-Produktivitätssystem",
+  "workingTitle": "Personal Workflow Designer",
+  "practiceCase": "Der Wochenabschluss",
+  "minutes": 12,
+  "learningObjectives": [
+    "Du baust einen wiederkehrenden Ablauf aus Eingang, täglicher Auswahl und Freitagsrückblick — jeder Schritt mit Auslöser, Werkzeug, Prüfschritt und Verantwortung.",
+    "Du reservierst zuerst Fristen und entscheidest am Freitag für jeden Restpunkt zwischen Termin, Delegation und Streichen.",
+    "Du legst fest, was du eine Woche lang zählst, und nimmst dein System als Dokument mit."
+  ],
+  "sections": [
+    {
+      "type": "intro",
+      "title": "Einstieg",
+      "problem": "Fünf Notizen, zwei feste Fristen und mehrere lose Ideen landen in derselben Liste.",
+      "body": "Montagmorgen. In der Notiz-App steht eine einzige Liste, und sie wächst: der Rückruf, das Angebot mit Abgabe am Mittwoch, eine Idee für den Newsletter, die Reisekosten, ein Podcast, den jemand empfohlen hat.\n\nHalte hier einen Moment an: **Was davon ist am Freitag erledigt, was ist entschieden — und was liegt einfach noch da?**\n\nAlle Punkte, Namen und Fristen sind erfunden."
+    },
+    {
+      "type": "explain",
+      "title": "Ein System ist, was von allein wiederkommt",
+      "body": "Eine Liste ist noch kein System. Ein System hat Schritte, die stattfinden, ohne dass du daran denken musst — weil jeder einen **Auslöser** hat.\n\nDrei Schritte reichen:\n\n- **Eingang:** ein einziger Ort, an dem alles landet. Unterschieden wird später.\n- **Tägliche Auswahl:** jeden Morgen, wenige Minuten, feste Reihenfolge — zuerst die Fristen.\n- **Freitagsrückblick:** Für jeden Rest gibt es drei Antworten: Termin, Delegation, Streichen.\n\nZu jedem Schritt gehören ein **Werkzeug**, ein **Prüfschritt** — woran merkst du, dass er stattgefunden hat? — und wer ihn hält. Und zum Ganzen gehört eine **Zahl**, an der du nach einer Woche siehst, ob es trägt."
+    },
+    {
+      "type": "stage",
+      "title": "Dein System",
+      "instruction": "Vier Schritte. Links stehen die Eingangsliste, dein Ablauf und der Test; rechts die Kennzahlen und die Prüfung. Sie meldet, wenn ein Punkt ohne Entscheidung bleibt, eine Frist keinen Tag hat oder einem Schritt des Ablaufs Prüfschritt oder Verantwortung fehlen. Vorbereitete Stände lassen sich oben laden. Dein System kannst du als Textdatei mitnehmen."
+    },
+    {
+      "type": "transfer",
+      "title": "Übertragung",
+      "question": "Nimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele. Was würdest du genauso machen, und an welcher Stelle brauchst du eine andere Entscheidung?",
+      "hint": "Schau in deine eigene Liste: Wie viele Punkte stehen dort seit mehr als zwei Wochen — und welcher Auslöser fehlt, damit jemand über sie entscheidet?"
+    }
+  ],
+  "assets": [],
+  "runtimeAi": false,
+  "completionPolicy": "self_mark",
+  "featureFlags": [
+    "interaktive_lektionen"
+  ],
+  "sources": [
+    {
+      "title": "Produktionsmappe 04.07 · Arbeitsfassung 01",
+      "note": "Praxisfall „Der Wochenabschluss“, Auftrag und Musterlösung. Die Mappe nennt keine externe Quelle."
+    }
+  ],
+  "review": {
+    "editorial": false,
+    "technical": false,
+    "legal": false
+  },
+  "alternative": "# Dein persönliches KI-Produktivitätssystem\n\n## Der Praxisfall: Der Wochenabschluss\n\n**„Fünf Notizen, zwei feste Fristen und mehrere lose Ideen landen in derselben Liste.“**\n\nIm Beispiel sind es zehn Punkte: fünf Notizen, zwei feste Fristen (das Angebot bis Mittwoch, die Reisekosten bis Freitag) und drei lose Ideen.\n\nDie Aufgabe: Baue einen Ablauf aus Eingang, täglicher Auswahl und Freitagsrückblick.\n\n## Der Ablauf\n\n| Schritt | Auslöser | Werkzeug | Dauer | Prüfschritt |\n| --- | --- | --- | --- | --- |\n| Eingang | sobald etwas auftaucht | eine Liste in der Notiz-App | 1 Min. | Steht es in der einen Liste — und nur dort? |\n| Tägliche Auswahl | werktags um 08:30 | Liste und Kalender | 10 Min. | Hat jede Frist dieser Woche einen Termin im Kalender? |\n| Freitagsrückblick | freitags um 15:00 | Liste und Kalender | 20 Min. | Steht hinter jedem Restpunkt Termin, Delegation oder Streichen? |\n\n**Eine Eingangsliste sammelt alles. Morgens reserviere ich zuerst Fristen. Freitags entscheide ich für jeden Restpunkt zwischen Termin, Delegation und Streichen. Teste eine Woche lang, wie viele Aufgaben ohne Entscheidung bleiben.**\n\n## Die Liste am Freitag\n\n| Punkt | Art | Entscheidung |\n| --- | --- | --- |\n| Rückruf Lieferant | Notiz | heute |\n| Angebot Nordlicht abgeben | Frist, fällig Mi | Termin: Di 09:00 |\n| Newsletter-Format ausprobieren | Idee | Termin: nächste Woche, Di 14:00 |\n| Rechnung prüfen | Notiz | Delegation: an Mira |\n| Unterlagen für Donnerstag | Notiz | Termin: Mi 15:00 |\n| Reisekosten einreichen | Frist, fällig Fr | Termin: Do 14:00 |\n| Vorlagen aufräumen | Idee | Streichen |\n| Feedback an Dana | Notiz | Termin: Fr 10:00 |\n| Podcast zu Automatisierung hören | Idee | Streichen |\n| Notiz aus dem Teamgespräch festhalten | Notiz | heute |\n\n## Die Gegenprobe: ohne Freitag\n\nOhne den Rückblick bleiben drei Punkte ohne Entscheidung — genau die drei losen Ideen. Fristen und Dringendes versorgt die tägliche Auswahl; Ideen haben keinen Auslöser und bleiben liegen, bis jemand sie ausdrücklich einplant oder streicht.\n\n## Eine Woche testen\n\nDie Zahl, die zählt: Punkte ohne Entscheidung. Am Montag zehn, mit Wochenabschluss null, ohne Freitag drei. Sie misst nicht den Fleiß, sondern ob das System Entscheidungen erzwingt.\n\n## Was diese Mappe nicht kann\n\n- Die Mappe prüft, ob etwas eingetragen und entschieden ist. Ob die Entscheidung klug war, beurteilt sie nicht.\n- Sie erinnert an nichts und ist mit keinem Kalender verbunden — den Auslöser musst du dir selbst setzen.\n- „Streichen“ ist eine Entscheidung wie jede andere. Die Mappe zählt sie nicht als Versäumnis.\n- Ein System auf dem Papier ist noch keine Gewohnheit: Ob es trägt, zeigt die Testwoche.\n\n## Übertragung\n\nNimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele. Was würdest du genauso machen, und an welcher Stelle brauchst du eine andere Entscheidung?\n",
+  "content": {
+    "hinweis": "Ein Planungswerkzeug mit festen Regeln — keine Aufgaben-App, keine Erinnerung, mit keinem Kalender verbunden. Alle Punkte und Namen sind erfunden; trag hier nichts Vertrauliches ein.",
+    "bereiche": [
+      {
+        "id": "eingang",
+        "titel": "Die Eingangsliste",
+        "beschreibung": "Alles, was auftaucht, landet hier. Entschieden wird später: heute, Termin, Delegation oder Streichen.",
+        "art": "liste",
+        "eintrag": "Punkt",
+        "hoechstens": 14,
+        "felder": [
+          {
+            "key": "titel",
+            "label": "Was",
+            "art": "text",
+            "pflicht": true,
+            "platzhalter": "z. B. Rückruf Lieferant"
+          },
+          {
+            "key": "art",
+            "label": "Art",
+            "art": "wahl",
+            "optionen": [
+              "Notiz",
+              "Frist",
+              "Idee"
+            ],
+            "pflicht": true
+          },
+          {
+            "key": "faellig",
+            "label": "Fällig am",
+            "art": "wahl",
+            "optionen": [
+              "Mo",
+              "Di",
+              "Mi",
+              "Do",
+              "Fr"
+            ]
+          },
+          {
+            "key": "entscheidung",
+            "label": "Entscheidung",
+            "art": "wahl",
+            "optionen": [
+              "heute",
+              "Termin",
+              "Delegation",
+              "Streichen"
+            ]
+          },
+          {
+            "key": "wann_wer",
+            "label": "Wann oder an wen?",
+            "art": "text",
+            "platzhalter": "z. B. Di 09:00 oder an Mira"
+          }
+        ]
+      },
+      {
+        "id": "ablauf",
+        "titel": "Dein Ablauf",
+        "beschreibung": "Die Schritte, die von allein wiederkommen — jeder mit Auslöser, Werkzeug, Prüfschritt und Verantwortung.",
+        "art": "liste",
+        "eintrag": "Schritt",
+        "hoechstens": 6,
+        "felder": [
+          {
+            "key": "titel",
+            "label": "Schritt",
+            "art": "text",
+            "pflicht": true,
+            "platzhalter": "z. B. Tägliche Auswahl"
+          },
+          {
+            "key": "ausloeser",
+            "label": "Auslöser",
+            "art": "text",
+            "pflicht": true,
+            "platzhalter": "Wann findet er statt?"
+          },
+          {
+            "key": "werkzeug",
+            "label": "Werkzeug",
+            "art": "text",
+            "platzhalter": "Womit?"
+          },
+          {
+            "key": "dauer",
+            "label": "Dauer",
+            "art": "zahl",
+            "einheit": "Min.",
+            "min": 1,
+            "max": 120,
+            "schritt": 1
+          },
+          {
+            "key": "pruefschritt",
+            "label": "Prüfschritt",
+            "art": "text",
+            "platzhalter": "Woran merkst du, dass er stattgefunden hat?"
+          },
+          {
+            "key": "wer",
+            "label": "Verantwortlich",
+            "art": "text",
+            "platzhalter": "Wer hält ihn ein?"
+          }
+        ]
+      },
+      {
+        "id": "test",
+        "titel": "Eine Woche testen",
+        "art": "karte",
+        "felder": [
+          {
+            "key": "zaehlen",
+            "label": "Was zählst du?",
+            "art": "text",
+            "pflicht": true,
+            "platzhalter": "z. B. Punkte ohne Entscheidung am Freitag"
+          },
+          {
+            "key": "wann",
+            "label": "Wann schaust du nach?",
+            "art": "text",
+            "platzhalter": "z. B. freitags im Rückblick"
+          }
+        ]
+      }
+    ],
+    "anfang": {
+      "eingang": [
+        {
+          "titel": "Rückruf Lieferant",
+          "art": "Notiz",
+          "faellig": null,
+          "entscheidung": null,
+          "wann_wer": ""
+        },
+        {
+          "titel": "Angebot Nordlicht abgeben",
+          "art": "Frist",
+          "faellig": "Mi",
+          "entscheidung": null,
+          "wann_wer": ""
+        },
+        {
+          "titel": "Newsletter-Format ausprobieren",
+          "art": "Idee",
+          "faellig": null,
+          "entscheidung": null,
+          "wann_wer": ""
+        },
+        {
+          "titel": "Rechnung prüfen",
+          "art": "Notiz",
+          "faellig": null,
+          "entscheidung": null,
+          "wann_wer": ""
+        },
+        {
+          "titel": "Unterlagen für Donnerstag",
+          "art": "Notiz",
+          "faellig": null,
+          "entscheidung": null,
+          "wann_wer": ""
+        },
+        {
+          "titel": "Reisekosten einreichen",
+          "art": "Frist",
+          "faellig": "Fr",
+          "entscheidung": null,
+          "wann_wer": ""
+        },
+        {
+          "titel": "Vorlagen aufräumen",
+          "art": "Idee",
+          "faellig": null,
+          "entscheidung": null,
+          "wann_wer": ""
+        },
+        {
+          "titel": "Feedback an Dana",
+          "art": "Notiz",
+          "faellig": null,
+          "entscheidung": null,
+          "wann_wer": ""
+        },
+        {
+          "titel": "Podcast zu Automatisierung hören",
+          "art": "Idee",
+          "faellig": null,
+          "entscheidung": null,
+          "wann_wer": ""
+        },
+        {
+          "titel": "Notiz aus dem Teamgespräch festhalten",
+          "art": "Notiz",
+          "faellig": null,
+          "entscheidung": null,
+          "wann_wer": ""
+        }
+      ],
+      "ablauf": [],
+      "test": [
+        {
+          "zaehlen": "",
+          "wann": ""
+        }
+      ]
+    },
+    "regeln": [
+      {
+        "id": "frist-tag",
+        "bereich": "eingang",
+        "art": "braucht",
+        "feld": "faellig",
+        "wenn": {
+          "feld": "art",
+          "ist": "Frist"
+        },
+        "meldung": "Eine Frist ohne Tag ist keine — trag ein, wann sie fällig ist."
+      },
+      {
+        "id": "entscheidung",
+        "bereich": "eingang",
+        "art": "braucht",
+        "feld": "entscheidung",
+        "meldung": "Es bleiben Punkte ohne Entscheidung. Für jeden gibt es eine: heute, Termin, Delegation oder Streichen."
+      },
+      {
+        "id": "termin-wann",
+        "bereich": "eingang",
+        "art": "braucht",
+        "feld": "wann_wer",
+        "wenn": {
+          "feld": "entscheidung",
+          "ist": "Termin"
+        },
+        "meldung": "Ein Termin braucht einen Zeitpunkt."
+      },
+      {
+        "id": "delegation-wer",
+        "bereich": "eingang",
+        "art": "braucht",
+        "feld": "wann_wer",
+        "wenn": {
+          "feld": "entscheidung",
+          "ist": "Delegation"
+        },
+        "meldung": "Eine Delegation braucht eine Person."
+      },
+      {
+        "id": "drei-schritte",
+        "bereich": "ablauf",
+        "art": "anzahl",
+        "mindestens": 3,
+        "meldung": "Dem Ablauf fehlen Schritte: Eingang, tägliche Auswahl und Freitagsrückblick gehören dazu."
+      },
+      {
+        "id": "pruefschritt",
+        "bereich": "ablauf",
+        "art": "braucht",
+        "feld": "pruefschritt",
+        "meldung": "Jeder Schritt braucht einen Prüfschritt — woran merkst du, dass er stattgefunden hat?"
+      },
+      {
+        "id": "verantwortlich",
+        "bereich": "ablauf",
+        "art": "braucht",
+        "feld": "wer",
+        "meldung": "Jeder Schritt braucht jemanden, der ihn hält."
+      },
+      {
+        "id": "doppelt",
+        "bereich": "ablauf",
+        "art": "eindeutig",
+        "feld": "titel",
+        "meldung": "Ein Schritt steht zweimal im Ablauf."
+      }
+    ],
+    "groessen": [
+      {
+        "key": "punkte",
+        "bereich": "eingang",
+        "art": "anzahl"
+      },
+      {
+        "key": "offen",
+        "bereich": "eingang",
+        "art": "anzahl",
+        "wenn": {
+          "feld": "entscheidung",
+          "gefuellt": false
+        }
+      },
+      {
+        "key": "n_fristen",
+        "bereich": "eingang",
+        "art": "anzahl",
+        "wenn": {
+          "feld": "art",
+          "ist": "Frist"
+        }
+      },
+      {
+        "key": "n_gestrichen",
+        "bereich": "eingang",
+        "art": "anzahl",
+        "wenn": {
+          "feld": "entscheidung",
+          "ist": "Streichen"
+        }
+      },
+      {
+        "key": "minuten",
+        "bereich": "ablauf",
+        "art": "summe",
+        "feld": "dauer"
+      }
+    ],
+    "fest": {},
+    "kennzahlen": [
+      {
+        "key": "ohne",
+        "label": "Ohne Entscheidung",
+        "einheit": "",
+        "formel": "offen",
+        "nachkomma": 0,
+        "erklaerung": "Die Zahl für die Testwoche: Punkte, hinter denen nichts steht.",
+        "betont": true
+      },
+      {
+        "key": "alle",
+        "label": "Punkte in der Liste",
+        "einheit": "",
+        "formel": "punkte",
+        "nachkomma": 0,
+        "erklaerung": "Alles, was im Eingang liegt."
+      },
+      {
+        "key": "fristen",
+        "label": "Davon Fristen",
+        "einheit": "",
+        "formel": "n_fristen",
+        "nachkomma": 0,
+        "erklaerung": "Sie bekommen morgens zuerst einen Termin."
+      },
+      {
+        "key": "gestrichen",
+        "label": "Gestrichen",
+        "einheit": "",
+        "formel": "n_gestrichen",
+        "nachkomma": 0,
+        "erklaerung": "Auch das ist eine Entscheidung."
+      }
+    ],
+    "szenarien": [
+      {
+        "id": "liste",
+        "titel": "Eine Liste",
+        "beschreibung": "Montagmorgen: zehn Punkte, alles durcheinander, kein Ablauf.",
+        "zustand": {
+          "eingang": [
+            {
+              "titel": "Rückruf Lieferant",
+              "art": "Notiz",
+              "faellig": null,
+              "entscheidung": null,
+              "wann_wer": ""
+            },
+            {
+              "titel": "Angebot Nordlicht abgeben",
+              "art": "Frist",
+              "faellig": "Mi",
+              "entscheidung": null,
+              "wann_wer": ""
+            },
+            {
+              "titel": "Newsletter-Format ausprobieren",
+              "art": "Idee",
+              "faellig": null,
+              "entscheidung": null,
+              "wann_wer": ""
+            },
+            {
+              "titel": "Rechnung prüfen",
+              "art": "Notiz",
+              "faellig": null,
+              "entscheidung": null,
+              "wann_wer": ""
+            },
+            {
+              "titel": "Unterlagen für Donnerstag",
+              "art": "Notiz",
+              "faellig": null,
+              "entscheidung": null,
+              "wann_wer": ""
+            },
+            {
+              "titel": "Reisekosten einreichen",
+              "art": "Frist",
+              "faellig": "Fr",
+              "entscheidung": null,
+              "wann_wer": ""
+            },
+            {
+              "titel": "Vorlagen aufräumen",
+              "art": "Idee",
+              "faellig": null,
+              "entscheidung": null,
+              "wann_wer": ""
+            },
+            {
+              "titel": "Feedback an Dana",
+              "art": "Notiz",
+              "faellig": null,
+              "entscheidung": null,
+              "wann_wer": ""
+            },
+            {
+              "titel": "Podcast zu Automatisierung hören",
+              "art": "Idee",
+              "faellig": null,
+              "entscheidung": null,
+              "wann_wer": ""
+            },
+            {
+              "titel": "Notiz aus dem Teamgespräch festhalten",
+              "art": "Notiz",
+              "faellig": null,
+              "entscheidung": null,
+              "wann_wer": ""
+            }
+          ],
+          "ablauf": [],
+          "test": [
+            {
+              "zaehlen": "",
+              "wann": ""
+            }
+          ]
+        }
+      },
+      {
+        "id": "ohne-freitag",
+        "titel": "Ohne Freitag",
+        "beschreibung": "Eingang und tägliche Auswahl stehen — der Rückblick fehlt. So sieht die Liste am Freitag aus.",
+        "zustand": {
+          "eingang": [
+            {
+              "titel": "Rückruf Lieferant",
+              "art": "Notiz",
+              "faellig": null,
+              "entscheidung": "heute",
+              "wann_wer": ""
+            },
+            {
+              "titel": "Angebot Nordlicht abgeben",
+              "art": "Frist",
+              "faellig": "Mi",
+              "entscheidung": "Termin",
+              "wann_wer": "Di 09:00"
+            },
+            {
+              "titel": "Newsletter-Format ausprobieren",
+              "art": "Idee",
+              "faellig": null,
+              "entscheidung": null,
+              "wann_wer": ""
+            },
+            {
+              "titel": "Rechnung prüfen",
+              "art": "Notiz",
+              "faellig": null,
+              "entscheidung": "Delegation",
+              "wann_wer": "an Mira"
+            },
+            {
+              "titel": "Unterlagen für Donnerstag",
+              "art": "Notiz",
+              "faellig": null,
+              "entscheidung": "Termin",
+              "wann_wer": "Mi 15:00"
+            },
+            {
+              "titel": "Reisekosten einreichen",
+              "art": "Frist",
+              "faellig": "Fr",
+              "entscheidung": "Termin",
+              "wann_wer": "Do 14:00"
+            },
+            {
+              "titel": "Vorlagen aufräumen",
+              "art": "Idee",
+              "faellig": null,
+              "entscheidung": null,
+              "wann_wer": ""
+            },
+            {
+              "titel": "Feedback an Dana",
+              "art": "Notiz",
+              "faellig": null,
+              "entscheidung": "Termin",
+              "wann_wer": "Fr 10:00"
+            },
+            {
+              "titel": "Podcast zu Automatisierung hören",
+              "art": "Idee",
+              "faellig": null,
+              "entscheidung": null,
+              "wann_wer": ""
+            },
+            {
+              "titel": "Notiz aus dem Teamgespräch festhalten",
+              "art": "Notiz",
+              "faellig": null,
+              "entscheidung": "heute",
+              "wann_wer": ""
+            }
+          ],
+          "ablauf": [
+            {
+              "titel": "Eingang",
+              "ausloeser": "sobald etwas auftaucht",
+              "werkzeug": "eine Liste in der Notiz-App",
+              "dauer": 1,
+              "pruefschritt": "Steht es in der einen Liste — und nur dort?",
+              "wer": "ich selbst"
+            },
+            {
+              "titel": "Tägliche Auswahl",
+              "ausloeser": "werktags um 08:30",
+              "werkzeug": "Liste und Kalender",
+              "dauer": 10,
+              "pruefschritt": "Hat jede Frist dieser Woche einen Termin im Kalender?",
+              "wer": "ich selbst"
+            }
+          ],
+          "test": [
+            {
+              "zaehlen": "Punkte ohne Entscheidung am Freitag",
+              "wann": "freitags im Rückblick, eine Woche lang"
+            }
+          ]
+        }
+      },
+      {
+        "id": "system",
+        "titel": "Mit Wochenabschluss",
+        "beschreibung": "Drei Schritte, jeder mit Auslöser und Prüfschritt. Am Freitag ist jeder Punkt entschieden.",
+        "zustand": {
+          "eingang": [
+            {
+              "titel": "Rückruf Lieferant",
+              "art": "Notiz",
+              "faellig": null,
+              "entscheidung": "heute",
+              "wann_wer": ""
+            },
+            {
+              "titel": "Angebot Nordlicht abgeben",
+              "art": "Frist",
+              "faellig": "Mi",
+              "entscheidung": "Termin",
+              "wann_wer": "Di 09:00"
+            },
+            {
+              "titel": "Newsletter-Format ausprobieren",
+              "art": "Idee",
+              "faellig": null,
+              "entscheidung": "Termin",
+              "wann_wer": "nächste Woche, Di 14:00"
+            },
+            {
+              "titel": "Rechnung prüfen",
+              "art": "Notiz",
+              "faellig": null,
+              "entscheidung": "Delegation",
+              "wann_wer": "an Mira"
+            },
+            {
+              "titel": "Unterlagen für Donnerstag",
+              "art": "Notiz",
+              "faellig": null,
+              "entscheidung": "Termin",
+              "wann_wer": "Mi 15:00"
+            },
+            {
+              "titel": "Reisekosten einreichen",
+              "art": "Frist",
+              "faellig": "Fr",
+              "entscheidung": "Termin",
+              "wann_wer": "Do 14:00"
+            },
+            {
+              "titel": "Vorlagen aufräumen",
+              "art": "Idee",
+              "faellig": null,
+              "entscheidung": "Streichen",
+              "wann_wer": ""
+            },
+            {
+              "titel": "Feedback an Dana",
+              "art": "Notiz",
+              "faellig": null,
+              "entscheidung": "Termin",
+              "wann_wer": "Fr 10:00"
+            },
+            {
+              "titel": "Podcast zu Automatisierung hören",
+              "art": "Idee",
+              "faellig": null,
+              "entscheidung": "Streichen",
+              "wann_wer": ""
+            },
+            {
+              "titel": "Notiz aus dem Teamgespräch festhalten",
+              "art": "Notiz",
+              "faellig": null,
+              "entscheidung": "heute",
+              "wann_wer": ""
+            }
+          ],
+          "ablauf": [
+            {
+              "titel": "Eingang",
+              "ausloeser": "sobald etwas auftaucht",
+              "werkzeug": "eine Liste in der Notiz-App",
+              "dauer": 1,
+              "pruefschritt": "Steht es in der einen Liste — und nur dort?",
+              "wer": "ich selbst"
+            },
+            {
+              "titel": "Tägliche Auswahl",
+              "ausloeser": "werktags um 08:30",
+              "werkzeug": "Liste und Kalender",
+              "dauer": 10,
+              "pruefschritt": "Hat jede Frist dieser Woche einen Termin im Kalender?",
+              "wer": "ich selbst"
+            },
+            {
+              "titel": "Freitagsrückblick",
+              "ausloeser": "freitags um 15:00",
+              "werkzeug": "Liste und Kalender",
+              "dauer": 20,
+              "pruefschritt": "Steht hinter jedem Restpunkt Termin, Delegation oder Streichen?",
+              "wer": "ich selbst"
+            }
+          ],
+          "test": [
+            {
+              "zaehlen": "Punkte ohne Entscheidung am Freitag",
+              "wann": "freitags im Rückblick, eine Woche lang"
+            }
+          ]
+        }
+      }
+    ],
+    "grenzen": [
+      "Die Mappe prüft, ob etwas eingetragen und entschieden ist. Ob die Entscheidung klug war, beurteilt sie nicht.",
+      "Sie erinnert an nichts und ist mit keinem Kalender verbunden — den Auslöser musst du dir selbst setzen.",
+      "„Streichen“ ist eine Entscheidung wie jede andere. Die Mappe zählt sie nicht als Versäumnis.",
+      "Ein System auf dem Papier ist noch keine Gewohnheit: Ob es trägt, zeigt die Testwoche."
+    ],
+    "export": {
+      "datei": "mein-system.md",
+      "knopf": "Mein System"
+    },
+    "schritte": [
+      {
+        "id": "eingang",
+        "titel": "Eingang",
+        "kurz": "Alles an einen Ort",
+        "einfuehrung": "Zehn Punkte in einer Liste — das ist kein Fehler, das ist der Anfang. Schwierig wird es erst, wenn die Liste zugleich Kalender, Ideensammlung und Gedächtnis sein soll. Der erste Schritt trennt nichts: Er sorgt nur dafür, dass es genau einen Eingang gibt.",
+        "auftrag": "Sieh dir die Liste an: Was davon hat eine Frist, was ist eine Notiz, was eine lose Idee? Lege als ersten Schritt deines Ablaufs den Eingang an — mit Auslöser, Werkzeug und Prüfschritt.",
+        "aufloesung": "Eine Eingangsliste sammelt alles. In der Liste stehen fünf Notizen, zwei feste Fristen und drei lose Ideen; unterschieden werden sie erst danach. Der Eingang hat einen Auslöser („sobald etwas auftaucht“), ein Werkzeug (eine einzige Liste) und einen Prüfschritt: Steht es in der einen Liste — und nur dort? Zwei Eingänge sind der häufigste Grund, warum ein System nach zwei Wochen einschläft.",
+        "fokus": [
+          "eingang",
+          "ablauf"
+        ]
+      },
+      {
+        "id": "auswahl",
+        "titel": "Tägliche Auswahl",
+        "kurz": "Zuerst die Fristen",
+        "einfuehrung": "Der zweite Schritt findet jeden Morgen statt und dauert zehn Minuten. Er hat eine feste Reihenfolge: erst, was einen Termin hat; dann, was heute geht; alles andere bleibt in der Liste — bis Freitag.",
+        "auftrag": "Lege die tägliche Auswahl an. Gib dann in der Liste jeder Frist einen Termin im Kalender, bevor du irgendetwas anderes entscheidest. Was erledigst du heute?",
+        "aufloesung": "Morgens reserviere ich zuerst Fristen. Das Angebot ist am Mittwoch fällig, also steht es am Dienstag um neun im Kalender; die Reisekosten sind am Freitag fällig und bekommen den Donnerstag. Erst danach kommt, was heute geht — der Rückruf und die Notiz aus dem Teamgespräch. Der Prüfschritt der täglichen Auswahl fragt genau das: Hat jede Frist dieser Woche einen Termin im Kalender?",
+        "fokus": [
+          "eingang",
+          "ablauf"
+        ]
+      },
+      {
+        "id": "freitag",
+        "titel": "Freitagsrückblick",
+        "kurz": "Termin, Delegation, Streichen",
+        "einfuehrung": "Am Freitag liegt in der Liste, was die Woche über niemand angefasst hat. Für diesen Rest gibt es genau drei Antworten — und „bleibt erst mal drin“ ist keine davon.",
+        "auftrag": "Baue einen Ablauf aus Eingang, täglicher Auswahl und Freitagsrückblick. Lade „Ohne Freitag“: Was ist in der Liste liegen geblieben? Entscheide für jeden Restpunkt und lies die Kennzahl „Ohne Entscheidung“.",
+        "aufloesung": "Freitags entscheide ich für jeden Restpunkt zwischen Termin, Delegation und Streichen. Ohne den Rückblick bleiben in der Liste drei Punkte ohne Entscheidung — genau die drei losen Ideen. Fristen und Dringendes versorgt die tägliche Auswahl; Ideen haben keinen Auslöser und bleiben liegen, bis jemand sie ausdrücklich einplant oder streicht. Im Beispiel bekommt eine einen Termin in der nächsten Woche, zwei werden gestrichen.",
+        "fokus": [
+          "eingang",
+          "ablauf"
+        ]
+      },
+      {
+        "id": "testen",
+        "titel": "Eine Woche testen",
+        "kurz": "Was zählst du?",
+        "einfuehrung": "Ob das System trägt, weiß man nicht vom Aufschreiben. Es braucht eine Zahl, die am Freitag ohne Mühe zu haben ist, und eine Woche Zeit.",
+        "auftrag": "Trag ein, was du eine Woche lang zählst und wann du nachschaust. Prüfe, ob jeder Schritt deines Ablaufs einen Prüfschritt und eine verantwortliche Person hat, und nimm dein System als Datei mit.",
+        "aufloesung": "Teste eine Woche lang, wie viele Aufgaben ohne Entscheidung bleiben. Die Zahl steht in der Mappe als Kennzahl: am Montag zehn, mit Wochenabschluss null, ohne Freitag drei. Sie misst nicht, wie fleißig du warst, sondern ob das System Entscheidungen erzwingt. Bleibt sie über null, fehlt meist nicht Disziplin, sondern ein Auslöser.",
+        "fokus": [
+          "test",
+          "ablauf"
+        ]
+      }
+    ]
+  }
+}

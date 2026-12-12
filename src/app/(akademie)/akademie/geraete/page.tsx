@@ -56,14 +56,14 @@ export default async function GeraeteSeite({
               className="flex items-center justify-between gap-4 border-b border-[#12203a] pb-3 last:border-0 last:pb-0"
             >
               <div className="flex items-center gap-3 min-w-0">
-                <Laptop size={15} className={g.dieses ? "text-[#00b8ff]" : "text-[#5b6b7f]"} />
+                <Laptop size={15} className={g.dieses ? "text-[#00b8ff]" : "text-[#7b8da5]"} />
                 <div className="min-w-0">
                   <p className="text-sm text-[#c9d4e4] truncate">
                     {g.bezeichnung ?? "Unbenanntes Gerät"}
                     {g.dieses && <span className="text-[#00b8ff] text-xs"> · dieses Gerät</span>}
                     {!g.bestaetigt && <span className="text-[#f59e0b] text-xs"> · unbestätigt</span>}
                   </p>
-                  <p className="text-[11px] text-[#5b6b7f]">
+                  <p className="text-[11px] text-[#7b8da5]">
                     zuletzt {g.zuletztGesehen.toLocaleString("de-DE")}
                   </p>
                 </div>
@@ -94,7 +94,7 @@ export default async function GeraeteSeite({
         )}
       </div>
 
-      <div className="flex items-start gap-2.5 text-[11px] text-[#5b6b7f] leading-relaxed">
+      <div className="flex items-start gap-2.5 text-[11px] text-[#7b8da5] leading-relaxed">
         <ShieldCheck size={13} className="shrink-0 mt-0.5" />
         <p>
           Die Begrenzung hält den Zugang bei Ihnen. Ein neues Gerät bestätigen Sie mit einem Code

@@ -1,0 +1,327 @@
+{
+  "id": "12.11",
+  "moduleId": "12",
+  "type": "interactive",
+  "template": "testlabor",
+  "version": 1,
+  "status": "draft",
+  "locale": "de-DE",
+  "title": "Testing, Debugging und Qualitätskontrolle",
+  "workingTitle": "Software Testing Lab",
+  "practiceCase": "Warum Leerzeichen den Test bestehen",
+  "minutes": 12,
+  "learningObjectives": [
+    "Du reproduzierst einen Fehler als Testfall: eine Eingabe, eine Erwartung, ein Test, der vorher fehlte und jetzt rot wird.",
+    "Du prüfst eine Korrektur mit denselben Fällen vorher und nachher — und mit der Eingabe, bei der der Fehler aufgetreten ist.",
+    "Du sicherst mit einem Regressionstest ab, dass eine Korrektur nichts ablehnt, was vorher zu Recht ging."
+  ],
+  "sections": [
+    {
+      "type": "intro",
+      "title": "Einstieg",
+      "problem": "„Das Ortsfeld enthält drei Leerzeichen. Die Oberfläche zeigt trotzdem prüfbereit.“",
+      "body": "Eine Anfrage ohne Ort soll nicht als „prüfbereit“ gelten. Dafür gibt es eine Prüfung, und für die Prüfung gibt es einen Test. Er ist grün.\n\nHalte hier einen Moment an: **Was sieht ein Programm, wenn im Feld drei Leerzeichen stehen — und was siehst du?**\n\nAnfrage, Team und Ort sind erfunden."
+    },
+    {
+      "type": "explain",
+      "title": "Ein Test ist eine Eingabe und eine Erwartung",
+      "body": "Ein Testfall sagt zwei Dinge: **was hineingeht** und **was herauskommen soll**. Mehr ist es nicht — und genau deshalb lässt er sich beliebig oft wiederholen.\n\nDrei Handgriffe machen daraus Qualitätskontrolle:\n\n- **Reproduzieren:** Der Fehler wird zu einem Testfall, der fehlschlägt. Erst dann ist klar, was „behoben“ heißen soll.\n- **Korrigieren:** Dieselben Fälle laufen vorher und nachher. Die Korrektur ist fertig, wenn der neue Fall besteht — mit der Eingabe, bei der der Fehler aufgetreten ist.\n- **Absichern:** Ein Fall für das, was vorher richtig lief. Er schlägt an, wenn eine Korrektur mehr verändert, als sie sollte. Das nennt man Regressionstest.\n\nBei Text lohnt ein zweiter Blick auf das, was unsichtbar ist: Für ein Programm sind drei Leerzeichen drei Zeichen."
+    },
+    {
+      "type": "stage",
+      "title": "Das Testlabor",
+      "instruction": "Vier Schritte. Links die Beispielanwendung mit ihrem Ortsfeld und die Prüfung als Code, in vier vorbereiteten Fassungen; darunter die Spur deiner Eingabe, Zeile für Zeile. Rechts deine Testfälle, ihre Läufe nebeneinander und die Prüfung der Fälle. Der Code läuft so, wie er dasteht, in deinem Browser; es wird nichts erzeugt, und es läuft kein Modell."
+    },
+    {
+      "type": "transfer",
+      "title": "Übertragung",
+      "question": "Nimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele. Was würdest du genauso machen, und an welcher Stelle brauchst du eine andere Entscheidung?",
+      "hint": "Ein zweiter Fall zum Üben: In einem Tabellenblatt steht A1 = 30, B1 = 0 und C1 = A1/B1 — Kosten je Kauf, solange es keinen Kauf gibt. Was ist beobachtet, was vermutet? Welche einzelne Änderung bestätigt die Ursache — und was soll fachlich dastehen, wenn kein Kauf vorliegt?"
+    }
+  ],
+  "assets": [],
+  "runtimeAi": false,
+  "completionPolicy": "self_mark",
+  "featureFlags": [
+    "interaktive_lektionen"
+  ],
+  "sources": [
+    {
+      "title": "Produktionsmappe 12.11 · Arbeitsfassung 01",
+      "note": "Praxisfall „Warum Leerzeichen den Test bestehen“, Auftrag und Musterlösung. Vermerk der Mappe: Bewertungsfunktionen nur nach Freigabe."
+    },
+    {
+      "title": "Praxisergänzung 12.11 · Entwurf 02",
+      "note": "R05 „Der eigene Anfrage-Tracker“ (Anfrage A17, Ortsvalidierung) und R11 „Fehler am Screenshot eingrenzen“ — daraus die Übertragungsaufgabe."
+    },
+    {
+      "title": "MDN Web Docs: Learn web development",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development",
+      "note": "Von der Mappe genannte Quelle zur Vertiefung."
+    },
+    {
+      "title": "MDN Web Docs: String.prototype.trim()",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/trim",
+      "note": "trim entfernt Leerraum an beiden Enden und gibt eine neue Zeichenfolge zurück, ohne die ursprüngliche zu ändern; als Leerraum gelten Leerraumzeichen und Zeilenenden. Abgerufen am 12. Dezember 2026."
+    }
+  ],
+  "review": {
+    "editorial": false,
+    "technical": false,
+    "legal": false
+  },
+  "alternative": "# Testing, Debugging und Qualitätskontrolle\n\n## Der Praxisfall: Warum Leerzeichen den Test bestehen\n\n**„Das Ortsfeld enthält drei Leerzeichen. Die Oberfläche zeigt trotzdem prüfbereit.“**\n\nDie Aufgabe: Reproduziere den Fehler und prüfe leere Zeichenfolge, drei Leerzeichen und Bonn vor und nach der Korrektur.\n\n**Die Länge vor der Bereinigung beträgt drei. Nach trim bleibt nichts übrig. Erst die bereinigte Eingabe prüfen. Bonn muss weiterhin akzeptiert werden.**\n\nAnfrage, Team und Ort sind erfunden.\n\n## Die Anforderung und vier Fassungen\n\nEine Anfrage ist prüfbereit, wenn im Ortsfeld nach dem Entfernen von Leerraum am Rand mindestens ein Zeichen steht.\n\n- **Ausgangsfassung** — der Fehler: `return ort.length > 0;` Drei Leerzeichen haben die Länge drei, also gilt der Ort als angegeben.\n- **Schnelle Korrektur** — `if (ort === \" \") return false;` und danach dieselbe Prüfung. Sie fängt genau ein Leerzeichen ab; drei gehen weiter durch.\n- **Erst bereinigen** — `const bereinigt = ort.trim();` und dann `return bereinigt.length > 0;` Das entspricht der Anforderung.\n- **Überkorrigiert** — bereinigt und verlangt dann `bereinigt.length >= 5`. Bonn hat vier Zeichen und wird abgelehnt.\n\n## Drei Fälle, vorher und nachher\n\n| Eingabe | Erwartet | Ausgangsfassung | Schnelle Korrektur | Erst bereinigen | Überkorrigiert |\n| --- | --- | --- | --- | --- | --- |\n| leere Zeichenfolge | Ort fehlt | bestanden | bestanden | bestanden | bestanden |\n| drei Leerzeichen | Ort fehlt | fehlgeschlagen | fehlgeschlagen | bestanden | bestanden |\n| Bonn | prüfbereit | bestanden | bestanden | bestanden | fehlgeschlagen |\n\n- **Reproduzieren:** Der Fall „drei Leerzeichen, erwartet: Ort fehlt“ schlägt an der Ausgangsfassung fehl. Damit steht der Fehler als Test da.\n- **Korrigieren:** „Erst bereinigen“ besteht alle drei Fälle. Die schnelle Korrektur bestünde einen Fall mit einem einzelnen Leerzeichen — deshalb gehört in den Test die Eingabe, mit der der Fehler aufgetreten ist.\n- **Gegenprobe:** Ohne den Fall Bonn wäre „Überkorrigiert“ grün. Ein Regressionstest ist ein Fall für das, was vorher richtig lief.\n\nGute Testfälle erkennt man nicht an ihrer Zahl, sondern daran, welche falschen Fassungen sie von der richtigen unterscheiden.\n\n## Was dieses Labor nicht kann\n\n- Der Prüfling besteht aus wenigen festen Bausteinen: bereinigen, einen Sonderfall abfangen, die Länge prüfen. Der Code, den du siehst, wird aus diesen Bausteinen erzeugt und läuft genau so — eigenen Code kannst du hier nicht schreiben.\n- Geprüft wird ein einziges Feld. Die Teamprüfung, das Speichern und das Neuladen aus dem Praxisfall kommen hier nicht vor; sie brauchen eigene Tests.\n- Das Labor misst die Testfälle an vier vorbereiteten Fassungen. In einer echten Anwendung kennt niemand alle falschen Fassungen im Voraus — Testfälle bleiben Stichproben.\n- Was als Leerraum gilt, legt die Programmiersprache fest; hier ist es das, was trim in JavaScript am Anfang und Ende entfernt. Nicht jedes unsichtbare Zeichen gehört dazu.\n- Anfrage, Team und Ort sind erfunden. Es läuft kein KI-Modell, und nichts verlässt deinen Browser außer deinem Stand in dieser Lektion.\n\n## Übertragung\n\nNimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele. Was würdest du genauso machen, und an welcher Stelle brauchst du eine andere Entscheidung?\n",
+  "content": {
+    "hinweis": "Eine Übungsanwendung mit einem einzigen Feld und vier vorbereiteten Fassungen einer Prüfung — kein echtes Projekt, keine Datenbank, keine Auswertung durch ein KI-Modell. Was im Code steht, läuft genau so in deinem Browser.",
+    "pruefling": {
+      "funktion": "istPruefbereit",
+      "parameter": "ort",
+      "ja": "prüfbereit",
+      "nein": "Ort fehlt",
+      "anforderung": "Eine Anfrage ist prüfbereit, wenn im Ortsfeld nach dem Entfernen von Leerraum am Rand mindestens ein Zeichen steht."
+    },
+    "anwendung": {
+      "titel": "Anfrage A17",
+      "beschreibung": "Eine Karte aus dem Anfrage-Tracker, nachgebaut mit einem einzigen Feld. Der Status folgt der gewählten Fassung.",
+      "zeilen": [
+        {
+          "label": "Gäste",
+          "wert": "zwölf"
+        },
+        {
+          "label": "Team",
+          "wert": "A"
+        }
+      ],
+      "feld": "Ort",
+      "platzhalter": "noch kein Ort"
+    },
+    "fassungen": [
+      {
+        "id": "ausgang",
+        "titel": "Ausgangsfassung",
+        "beschreibung": "So ist die Prüfung ausgeliefert: Steht etwas im Feld, gilt der Ort als angegeben.",
+        "rolle": "fehler",
+        "schritte": [
+          {
+            "op": "laenge",
+            "vergleich": "groesser",
+            "wert": 0
+          }
+        ],
+        "luecke": "Es fehlt ein Fall, der nur aus Leerzeichen besteht und „Ort fehlt“ erwartet."
+      },
+      {
+        "id": "sonderfall",
+        "titel": "Schnelle Korrektur",
+        "beschreibung": "Ein einzelnes Leerzeichen wird abgefangen. Alles andere bleibt, wie es war.",
+        "rolle": "falsch",
+        "schritte": [
+          {
+            "op": "ungleich",
+            "wert": " "
+          },
+          {
+            "op": "laenge",
+            "vergleich": "groesser",
+            "wert": 0
+          }
+        ],
+        "luecke": "Sie fängt genau ein Leerzeichen ab — in der Fallkarte stehen drei. Es fehlt der Fall mit der Eingabe, bei der der Fehler aufgetreten ist."
+      },
+      {
+        "id": "trim",
+        "titel": "Erst bereinigen",
+        "beschreibung": "Leerraum am Rand wird entfernt. Geprüft wird, was dann übrig ist.",
+        "rolle": "soll",
+        "schritte": [
+          {
+            "op": "trim"
+          },
+          {
+            "op": "laenge",
+            "vergleich": "groesser",
+            "wert": 0
+          }
+        ]
+      },
+      {
+        "id": "streng",
+        "titel": "Überkorrigiert",
+        "beschreibung": "Bereinigt — und verlangt dann mindestens fünf Zeichen, „damit sicher kein Unsinn durchgeht“.",
+        "rolle": "falsch",
+        "schritte": [
+          {
+            "op": "trim"
+          },
+          {
+            "op": "laenge",
+            "vergleich": "mindestens",
+            "wert": 5
+          }
+        ],
+        "luecke": "Es fehlt ein Fall für das, was vorher richtig lief und weiter richtig laufen muss: ein kurzer, gültiger Ort wie Bonn."
+      }
+    ],
+    "faelleMax": 6,
+    "szenarien": [
+      {
+        "id": "gruen",
+        "titel": "Alles grün",
+        "beschreibung": "Ein Testfall, und er besteht. Im Ortsfeld stehen drei Leerzeichen — der Status lautet trotzdem „prüfbereit“.",
+        "fassung": "ausgang",
+        "eingabe": "   ",
+        "faelle": [
+          {
+            "eingabe": "Bonn",
+            "erwartet": true
+          }
+        ],
+        "gelaufen": [
+          "ausgang"
+        ]
+      },
+      {
+        "id": "reproduziert",
+        "titel": "Fehler reproduziert",
+        "beschreibung": "Drei Fälle an der Ausgangsfassung: Die drei Leerzeichen schlagen fehl. Der Fehler steht jetzt als Test da.",
+        "fassung": "ausgang",
+        "eingabe": "   ",
+        "faelle": [
+          {
+            "eingabe": "",
+            "erwartet": false
+          },
+          {
+            "eingabe": "   ",
+            "erwartet": false
+          },
+          {
+            "eingabe": "Bonn",
+            "erwartet": true
+          }
+        ],
+        "gelaufen": [
+          "ausgang"
+        ]
+      },
+      {
+        "id": "schnell",
+        "titel": "Die schnelle Korrektur",
+        "beschreibung": "Getestet mit einem einzelnen Leerzeichen: vorher rot, nachher grün. Im Ortsfeld stehen weiter drei.",
+        "fassung": "sonderfall",
+        "eingabe": "   ",
+        "faelle": [
+          {
+            "eingabe": "",
+            "erwartet": false
+          },
+          {
+            "eingabe": " ",
+            "erwartet": false
+          },
+          {
+            "eingabe": "Bonn",
+            "erwartet": true
+          }
+        ],
+        "gelaufen": [
+          "ausgang",
+          "sonderfall"
+        ]
+      },
+      {
+        "id": "ueber",
+        "titel": "Überkorrigiert",
+        "beschreibung": "Zwei Fälle zum Leerraum, beide grün. Im Ortsfeld steht Bonn.",
+        "fassung": "streng",
+        "eingabe": "Bonn",
+        "faelle": [
+          {
+            "eingabe": "",
+            "erwartet": false
+          },
+          {
+            "eingabe": "   ",
+            "erwartet": false
+          }
+        ],
+        "gelaufen": [
+          "ausgang",
+          "streng"
+        ]
+      },
+      {
+        "id": "abgesichert",
+        "titel": "Vorher und nachher",
+        "beschreibung": "Die drei Fälle der Mappe, gelaufen an der Ausgangsfassung und an „Erst bereinigen“.",
+        "fassung": "trim",
+        "eingabe": "   ",
+        "faelle": [
+          {
+            "eingabe": "",
+            "erwartet": false
+          },
+          {
+            "eingabe": "   ",
+            "erwartet": false
+          },
+          {
+            "eingabe": "Bonn",
+            "erwartet": true
+          }
+        ],
+        "gelaufen": [
+          "ausgang",
+          "trim"
+        ]
+      }
+    ],
+    "grenzen": [
+      "Der Prüfling besteht aus wenigen festen Bausteinen: bereinigen, einen Sonderfall abfangen, die Länge prüfen. Der Code, den du siehst, wird aus diesen Bausteinen erzeugt und läuft genau so — eigenen Code kannst du hier nicht schreiben.",
+      "Geprüft wird ein einziges Feld. Die Teamprüfung, das Speichern und das Neuladen aus dem Praxisfall kommen hier nicht vor; sie brauchen eigene Tests.",
+      "Das Labor misst die Testfälle an vier vorbereiteten Fassungen. In einer echten Anwendung kennt niemand alle falschen Fassungen im Voraus — Testfälle bleiben Stichproben.",
+      "Was als Leerraum gilt, legt die Programmiersprache fest; hier ist es das, was trim in JavaScript am Anfang und Ende entfernt. Nicht jedes unsichtbare Zeichen gehört dazu.",
+      "Anfrage, Team und Ort sind erfunden. Es läuft kein KI-Modell, und nichts verlässt deinen Browser außer deinem Stand in dieser Lektion."
+    ],
+    "export": {
+      "datei": "testprotokoll.md",
+      "knopf": "Protokoll"
+    },
+    "schritte": [
+      {
+        "id": "reproduzieren",
+        "titel": "Reproduzieren",
+        "kurz": "Den Fehler als Fall festhalten",
+        "einfuehrung": "Die Tests sind grün, und trotzdem stimmt etwas nicht: Im Ortsfeld der Anfrage A17 stehen drei Leerzeichen, und der Status lautet „prüfbereit“. Der einzige Testfall prüft Bonn — den Fall, an den beim Schreiben jeder gedacht hat.",
+        "auftrag": "Reproduziere den Fehler und prüfe leere Zeichenfolge, drei Leerzeichen und Bonn vor und nach der Korrektur. Fang mit dem Vorher an: Lies in der Spur, was die Prüfung mit den drei Leerzeichen tut. Übernimm die Eingabe als Testfall, erwarte „Ort fehlt“, ergänze die leere Zeichenfolge und lass alles an der Ausgangsfassung laufen.",
+        "tipp": "Die leere Zeichenfolge legst du mit „Testfall hinzufügen“ an — das Eingabefeld bleibt einfach leer.",
+        "aufloesung": "Die Länge vor der Bereinigung beträgt drei. Die Ausgangsfassung fragt nur, ob die Länge größer als null ist — und drei Leerzeichen sind drei Zeichen. Der Fall „drei Leerzeichen, erwartet: Ort fehlt“ schlägt deshalb fehl, und genau das ist der Fortschritt: Der Fehler steht jetzt als Test da und lässt sich jederzeit wieder auslösen. Die leere Zeichenfolge besteht schon; sie hat die Prüfung von Anfang an abgefangen. Bonn besteht auch. Reproduziert ist ein Fehler nicht, wenn ihn jemand einmal gesehen hat, sondern wenn ein Test rot wird, der vorher gefehlt hat."
+      },
+      {
+        "id": "korrigieren",
+        "titel": "Korrigieren",
+        "kurz": "Vorher und nachher",
+        "einfuehrung": "Jetzt die Korrektur. Zwei liegen bereit: eine schnelle, die das Leerzeichen als Sonderfall abfängt, und eine, die die Eingabe erst bereinigt und dann prüft.",
+        "auftrag": "Lade „Fehler reproduziert“. Lass dieselben drei Fälle erst an „Schnelle Korrektur“ laufen, dann an „Erst bereinigen“, und vergleiche die Spalten. Lade danach „Die schnelle Korrektur“: Warum ist dort alles grün?",
+        "aufloesung": "Nach trim bleibt nichts übrig. Erst die bereinigte Eingabe prüfen. „Erst bereinigen“ besteht alle drei Fälle: Aus drei Leerzeichen wird eine leere Zeichenfolge, und deren Länge ist null. Die schnelle Korrektur besteht nur zwei — sie fängt genau ein Leerzeichen ab, und in der Fallkarte stehen drei. Im Stand „Die schnelle Korrektur“ ist trotzdem alles grün, weil der Testfall ein einzelnes Leerzeichen enthält: Er prüft, was die Korrektur kann, nicht, was der Fehler war. In den Test gehört die Eingabe, mit der der Fehler aufgetreten ist — nicht eine ähnliche."
+      },
+      {
+        "id": "gegenprobe",
+        "titel": "Gegenprobe",
+        "kurz": "Was vorher ging, geht weiter",
+        "einfuehrung": "Eine Korrektur kann zu weit gehen. „Überkorrigiert“ bereinigt die Eingabe und verlangt dann mindestens fünf Zeichen — sicher ist sicher.",
+        "auftrag": "Lade „Überkorrigiert“. Beide Tests sind grün. Lies den Status der Anfrage: Im Ortsfeld steht Bonn. Welcher Fall fehlt — und was sagt die Prüfung der Fälle dazu? Ergänze ihn und lass die Tests neu laufen.",
+        "aufloesung": "Bonn muss weiterhin akzeptiert werden. Bonn hat vier Zeichen; die überkorrigierte Fassung meldet „Ort fehlt“. Die beiden Fälle zum Leerraum merken davon nichts — sie prüfen nur, was abgelehnt werden soll. Ein Regressionstest ist ein Fall für das, was vorher richtig lief: Er sagt nichts über den Fehler, aber er schlägt an, sobald eine Korrektur mehr verändert, als sie sollte. Zu einem Test, der etwas verbietet, gehört einer, der etwas erlaubt."
+      },
+      {
+        "id": "absichern",
+        "titel": "Absichern",
+        "kurz": "Drei Fälle, vier Fassungen",
+        "einfuehrung": "Drei Fälle — leere Zeichenfolge, drei Leerzeichen, Bonn — und vier Fassungen. Die Prüfung rechts lässt die Fälle an jeder Fassung laufen und sagt, welche sie auseinanderhalten.",
+        "auftrag": "Lade „Alles grün“ und baue die Fälle aus, bis die Prüfung „Die Fälle sichern die Korrektur ab“ meldet. Probier danach einen vierten Fall deiner Wahl — etwa Bonn mit Leerzeichen davor und dahinter. Nimm das Protokoll als Datei mit.",
+        "aufloesung": "Mit den drei Fällen der Mappe fällt jede falsche Fassung auf: An der Ausgangsfassung und an der schnellen Korrektur scheitern die drei Leerzeichen, an der überkorrigierten scheitert Bonn. Nur „Erst bereinigen“ besteht alle. Das ist das Maß für Testfälle — nicht, wie viele es sind, sondern welche falschen Fassungen sie von der richtigen unterscheiden. Bonn mit Leerzeichen am Rand ist ein guter vierter Fall: Er zeigt, dass die Bereinigung nur den Rand trifft. In dieser Übung unterscheidet er keine weitere Fassung; in einer Anwendung, die den Ort auch speichert, wäre er der Test dafür, was gespeichert wird."
+      }
+    ]
+  }
+}

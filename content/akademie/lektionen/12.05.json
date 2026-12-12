@@ -1,0 +1,994 @@
+{
+  "id": "12.05",
+  "moduleId": "12",
+  "type": "interactive",
+  "template": "workspace",
+  "version": 1,
+  "status": "draft",
+  "locale": "de-DE",
+  "title": "Von der Idee zum professionellen Softwarekonzept",
+  "workingTitle": "Product Blueprint Studio",
+  "practiceCase": "Eine Anforderung, die sich testen lässt",
+  "minutes": 12,
+  "learningObjectives": [
+    "Du begrenzt eine Idee auf zwei Aktionen und beschreibst zu jeder die Eingabe und das sichtbare Ergebnis.",
+    "Du legst fest, wer was sehen darf, und nimmst nur die Felder ins Datenmodell, die deine Aktionen brauchen.",
+    "Du schreibst Akzeptanzkriterien mit Ausgangslage, Aktion und sichtbarem Ergebnis — auch für die leere Liste — und nimmst das Entwicklungsbriefing mit."
+  ],
+  "sections": [
+    {
+      "type": "intro",
+      "title": "Einstieg",
+      "problem": "Die App soll offene Anfragen übersichtlich zeigen.",
+      "body": "So klingt eine Idee am Ende eines Gesprächs. Alle nicken — und jede Person am Tisch hat ein anderes Bild im Kopf.\n\nHalte hier einen Moment an: **Woran würdest du in drei Wochen erkennen, dass die Anwendung fertig ist?**\n\nAlle Kennungen, Teams und Orte in dieser Lektion sind erfunden."
+    },
+    {
+      "type": "explain",
+      "title": "Vom Wunsch zur Anforderung",
+      "body": "Ein Softwarekonzept beantwortet fünf Fragen — egal, ob danach ein Mensch baut oder ein KI-Werkzeug:\n\n- **Umfang:** Was kann Version 1, und was ausdrücklich nicht?\n- **Nutzergruppen:** Für wen ist sie, und wer darf was sehen?\n- **Anforderungen:** Welche Aktionen gibt es — mit Eingabe und sichtbarem Ergebnis?\n- **Datenmodell:** Welche Angaben werden gespeichert, und wozu?\n- **Akzeptanzkriterien:** Woran erkennt eine andere Person, dass es fertig ist?\n\nDas letzte ist das wichtigste. Ein **Akzeptanzkriterium** nennt eine Ausgangslage, eine Aktion und das, was danach zu sehen ist. „Übersichtlich“ lässt sich nicht prüfen. „Ohne Einträge steht ‚Keine offenen Anfragen‘“ schon."
+    },
+    {
+      "type": "stage",
+      "title": "Dein Konzept",
+      "instruction": "Vier Schritte. Links stehen Umfang, Nutzergruppen, Aktionen, Datenmodell und Akzeptanzkriterien; rechts die Kennzahlen und die Prüfung. Sie meldet, wenn Version 1 mehr als zwei Aktionen hat, ein Feld keinen Zweck nennt oder einer der drei Pflichtfälle kein Kriterium hat. Vorbereitete Stände lassen sich oben laden. Das Entwicklungsbriefing kannst du als Textdatei mitnehmen."
+    },
+    {
+      "type": "transfer",
+      "title": "Übertragung",
+      "question": "Nimm eine eigene Idee für ein kleines Werkzeug und ersetze alle Angaben durch erfundene Beispiele. Welche zwei Aktionen gehören in Version 1 — und an welchem Kriterium würde eine andere Person erkennen, dass sie fertig ist?",
+      "hint": "Probiere es an der leeren Liste: Was sieht eine Person, die dein Werkzeug zum ersten Mal öffnet, bevor irgendetwas eingetragen ist?"
+    }
+  ],
+  "assets": [],
+  "runtimeAi": false,
+  "completionPolicy": "self_mark",
+  "featureFlags": [
+    "interaktive_lektionen"
+  ],
+  "sources": [
+    {
+      "title": "Produktionsmappe 12.05 · Arbeitsfassung 01",
+      "note": "Praxisfall „Eine Anforderung, die sich testen lässt“, Auftrag und Musterlösung."
+    },
+    {
+      "title": "Praxisfall R05 zu 12.05 · Der eigene Anfrage-Tracker",
+      "note": "Beispieldaten A17 und A18, zwei erfundene Teams, private Vorschau; Begrenzung auf zwei Aktionen; Tests für offenen Ort, gespeicherten Ort und unberechtigten Zugriff."
+    },
+    {
+      "title": "MDN Web Docs: Learn web development",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development",
+      "note": "Die von der Mappe genannte Quelle, ein Einstieg in die Webentwicklung. Am 12. Dezember 2026 erreichbar. Die Lektion stützt keine einzelne Aussage auf diese Seite."
+    }
+  ],
+  "review": {
+    "editorial": false,
+    "technical": false,
+    "legal": false
+  },
+  "alternative": "# Von der Idee zum professionellen Softwarekonzept\n\n## Der Praxisfall: Eine Anforderung, die sich testen lässt\n\n**„Die App soll offene Anfragen übersichtlich zeigen.“**\n\nDie Aufgabe: Schreibe je ein Akzeptanzkriterium für fehlenden Ort, vollständige Daten und leere Liste.\n\nAlle Angaben sind erfunden: A17, zwölf Gäste, kein Ort. A18, acht Gäste, Berlin. Zwei Teams im Testprojekt. Ziel ist eine private Vorschau.\n\n## Umfang\n\n**Ziel:** Ein Teammitglied sieht die offenen Anfragen des eigenen Teams und kann bei einer Anfrage den fehlenden Ort nachtragen.\n\n**Gehört ausdrücklich nicht dazu:** Kein Anlegen oder Löschen von Anfragen, kein Export, keine Benachrichtigungen, keine Auswertung.\n\n| Aktion | Eingabe | Sichtbares Ergebnis | Wann |\n| --- | --- | --- | --- |\n| Offene Anfragen ansehen | keine — die Liste zeigt die Anfragen des eigenen Teams | Je Anfrage: Kennung, Gäste, Ort und „Rückfrage“ oder „prüfbereit“ | Version 1 |\n| Ort nachtragen | ein Ort als Text, bei einer Anfrage ohne Ort | Die Anfrage wechselt von „Rückfrage“ zu „prüfbereit“ | Version 1 |\n| Als Tabelle exportieren | | | später |\n| An offene Rückfragen erinnern | | | später |\n\nVersion 1 hat zwei Aktionen. Alles Weitere geht nicht verloren, es steht unter „später“.\n\n## Nutzergruppe und Daten\n\nEine Nutzergruppe: das Teammitglied. Es will sehen, welche Anfragen noch eine Rückfrage brauchen, und den Ort nachtragen. Es sieht nur die Einträge des eigenen Teams.\n\n| Feld | Art | Pflicht | Wozu |\n| --- | --- | --- | --- |\n| id | Kennung | ja | Damit A17 und A18 unterscheidbar sind |\n| team_id | Verweis | ja | Damit jedes Team nur die eigenen Anfragen sieht |\n| gaeste | Zahl | ja | Steht in der Liste |\n| ort | Text | nein | Fehlt er, steht „Rückfrage“; die zweite Aktion trägt ihn nach |\n\nOb „Rückfrage“ oder „prüfbereit“ dasteht, ergibt sich aus dem Ort. Ein eigenes Feld dafür könnte dem Ort nur widersprechen.\n\n## Akzeptanzkriterien\n\n| Fall | Ausgangslage | Aktion | Sichtbares Ergebnis |\n| --- | --- | --- | --- |\n| Ort fehlt | A17: zwölf Gäste, kein Ort | Liste öffnen | Bei A17 steht „Rückfrage“. |\n| Daten vollständig | A18: acht Gäste, Berlin | Liste öffnen | Bei A18 steht „prüfbereit“. |\n| Liste leer | Ein Team ohne offene Anfragen | Liste öffnen | Es steht „Keine offenen Anfragen“. |\n| Nach Neuladen | A17 ohne Ort, A18 mit Berlin | Bei A17 „Bonn“ speichern, Seite neu laden | A17 steht auf „prüfbereit“ und bleibt es. A18 ist unverändert. |\n| Fremdes Team | A17 und A18 gehören Team A | Als Team B anmelden, Liste öffnen | Kein Eintrag von Team A ist sichtbar. |\n\n**Ohne Ort erscheint Rückfrage. Mit Ort erscheint prüfbereit. Ohne Einträge steht „Keine offenen Anfragen“. Damit kann eine andere Person den Prototyp abnehmen.**\n\n## Die Gegenprobe: alles in Version 1\n\nFünf Aktionen, drei Nutzergruppen, neun Felder — und zwei Kriterien: „Die Liste ist übersichtlich.“ und „Alles funktioniert schnell.“ Keines nennt Daten, eine Aktion oder ein Ergebnis, das man lesen kann. Niemand kann damit sagen, ob die Anwendung fertig ist.\n\n## Was diese Mappe nicht kann\n\n- Die Mappe prüft, ob etwas eingetragen ist und ob die drei Pflichtfälle vorkommen. Ob ein Kriterium klug formuliert ist, liest sie nicht.\n- Sie baut nichts und führt keinen Test aus. Ob der Prototyp die Kriterien erfüllt, prüft am Ende ein Mensch.\n- Die Felder sind eine Liste für das Gespräch mit der Entwicklung — kein fertiges Datenbankschema.\n- Wer was sehen darf, steht hier als Absicht. Durchgesetzt wird es erst in der Anwendung, und dort gehört es geprüft.\n- Zugangsdaten gehören nicht in ein Briefing und nicht in den Code, sondern ausschließlich in die dafür vorgesehene Umgebung.\n\n## Übertragung\n\nNimm eine eigene Idee für ein kleines Werkzeug und ersetze alle Angaben durch erfundene Beispiele. Welche zwei Aktionen gehören in Version 1 — und an welchem Kriterium würde eine andere Person erkennen, dass sie fertig ist?\n",
+  "content": {
+    "hinweis": "Ein Planungswerkzeug mit festen Regeln — es baut keine Anwendung und führt keinen Test aus. Alle Kennungen, Teams und Orte sind erfunden; trag hier nichts Vertrauliches und keine Zugangsdaten ein.",
+    "bereiche": [
+      {
+        "id": "umfang",
+        "titel": "Umfang",
+        "beschreibung": "Was Version 1 kann — und was ausdrücklich nicht.",
+        "art": "karte",
+        "felder": [
+          {
+            "key": "idee",
+            "label": "Die Idee, wie sie ankam",
+            "art": "lang",
+            "platzhalter": "Der Satz, so wie er gesagt wurde"
+          },
+          {
+            "key": "ziel",
+            "label": "Wozu? In einem Satz",
+            "art": "lang",
+            "platzhalter": "Wer soll danach was können?"
+          },
+          {
+            "key": "nicht",
+            "label": "Gehört ausdrücklich nicht dazu",
+            "art": "lang",
+            "platzhalter": "Was kann Version 1 nicht?"
+          },
+          {
+            "key": "vorschau",
+            "label": "Wo läuft Version 1?",
+            "art": "wahl",
+            "optionen": [
+              "private Vorschau",
+              "intern im Team",
+              "öffentlich"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "nutzer",
+        "titel": "Nutzergruppen",
+        "beschreibung": "Für wen ist die Anwendung, und wer darf was sehen?",
+        "art": "liste",
+        "eintrag": "Nutzergruppe",
+        "hoechstens": 5,
+        "felder": [
+          {
+            "key": "name",
+            "label": "Nutzergruppe",
+            "art": "text",
+            "pflicht": true,
+            "platzhalter": "z. B. Teammitglied"
+          },
+          {
+            "key": "will",
+            "label": "Was will sie erreichen?",
+            "art": "text",
+            "platzhalter": "Ein Ziel, keine Funktion"
+          },
+          {
+            "key": "sieht",
+            "label": "Was darf sie sehen?",
+            "art": "wahl",
+            "optionen": [
+              "nur Einträge des eigenen Teams",
+              "Einträge aller Teams"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "aktionen",
+        "titel": "Aktionen",
+        "beschreibung": "Was eine Person tun kann — mit Eingabe und sichtbarem Ergebnis. Version 1 hat höchstens zwei.",
+        "art": "liste",
+        "eintrag": "Aktion",
+        "hoechstens": 8,
+        "felder": [
+          {
+            "key": "titel",
+            "label": "Aktion",
+            "art": "text",
+            "pflicht": true,
+            "platzhalter": "z. B. Ort nachtragen"
+          },
+          {
+            "key": "eingabe",
+            "label": "Eingabe",
+            "art": "text",
+            "platzhalter": "Was gibt die Person ein?"
+          },
+          {
+            "key": "ergebnis",
+            "label": "Sichtbares Ergebnis",
+            "art": "text",
+            "platzhalter": "Was sieht sie danach?"
+          },
+          {
+            "key": "version",
+            "label": "Wann?",
+            "art": "wahl",
+            "optionen": [
+              "Version 1",
+              "später"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "daten",
+        "titel": "Datenmodell",
+        "beschreibung": "Die Felder der Tabelle „anfragen“. Nur, was eine Aktion braucht.",
+        "art": "liste",
+        "eintrag": "Feld",
+        "hoechstens": 12,
+        "felder": [
+          {
+            "key": "name",
+            "label": "Feld",
+            "art": "text",
+            "pflicht": true,
+            "platzhalter": "z. B. ort"
+          },
+          {
+            "key": "typ",
+            "label": "Art",
+            "art": "wahl",
+            "optionen": [
+              "Kennung",
+              "Text",
+              "Zahl",
+              "Ja/Nein",
+              "Datum",
+              "Verweis"
+            ]
+          },
+          {
+            "key": "muss",
+            "label": "Pflichtfeld",
+            "art": "haken"
+          },
+          {
+            "key": "wozu",
+            "label": "Wozu?",
+            "art": "text",
+            "platzhalter": "Welche Aktion braucht es?"
+          }
+        ]
+      },
+      {
+        "id": "kriterien",
+        "titel": "Akzeptanzkriterien",
+        "beschreibung": "Ausgangslage, Aktion, sichtbares Ergebnis — so, dass eine andere Person es prüfen kann.",
+        "art": "liste",
+        "eintrag": "Kriterium",
+        "hoechstens": 10,
+        "felder": [
+          {
+            "key": "fall",
+            "label": "Fall",
+            "art": "wahl",
+            "optionen": [
+              "Ort fehlt",
+              "Daten vollständig",
+              "Liste leer",
+              "Nach Neuladen",
+              "Fremdes Team",
+              "Anderer Fall"
+            ],
+            "pflicht": true
+          },
+          {
+            "key": "gegeben",
+            "label": "Ausgangslage",
+            "art": "text",
+            "platzhalter": "Mit welchen Daten wird geprüft?"
+          },
+          {
+            "key": "tut",
+            "label": "Aktion",
+            "art": "text",
+            "platzhalter": "Was tut die prüfende Person?"
+          },
+          {
+            "key": "dann",
+            "label": "Sichtbares Ergebnis",
+            "art": "text",
+            "platzhalter": "Was steht danach da?"
+          }
+        ]
+      }
+    ],
+    "anfang": {
+      "umfang": [
+        {
+          "idee": "„Die App soll offene Anfragen übersichtlich zeigen.“",
+          "ziel": "",
+          "nicht": "",
+          "vorschau": null
+        }
+      ],
+      "nutzer": [],
+      "aktionen": [
+        {
+          "titel": "Offene Anfragen übersichtlich zeigen",
+          "eingabe": "",
+          "ergebnis": "",
+          "version": null
+        }
+      ],
+      "daten": [],
+      "kriterien": []
+    },
+    "regeln": [
+      {
+        "id": "ziel",
+        "bereich": "umfang",
+        "art": "braucht",
+        "feld": "ziel",
+        "meldung": "Ohne Ziel lässt sich nicht entscheiden, was dazugehört — schreib in einem Satz auf, wer danach was können soll."
+      },
+      {
+        "id": "grenze",
+        "bereich": "umfang",
+        "art": "braucht",
+        "feld": "nicht",
+        "meldung": "Schreib auf, was Version 1 ausdrücklich nicht kann. Sonst wächst der Umfang von allein."
+      },
+      {
+        "id": "vorschau",
+        "bereich": "umfang",
+        "art": "braucht",
+        "feld": "vorschau",
+        "meldung": "Leg fest, wo Version 1 läuft."
+      },
+      {
+        "id": "oeffentlich",
+        "bereich": "umfang",
+        "art": "anzahl",
+        "wenn": {
+          "feld": "vorschau",
+          "ist": "öffentlich"
+        },
+        "hoechstens": 0,
+        "stufe": "hinweis",
+        "meldung": "Öffentlich heißt: Zugriffsschutz, Datenschutz und Betrieb gehören in den Umfang. Für einen ersten Test reicht eine private Vorschau."
+      },
+      {
+        "id": "nutzer-da",
+        "bereich": "nutzer",
+        "art": "anzahl",
+        "mindestens": 1,
+        "meldung": "Für wen ist die Anwendung? Nenne mindestens eine Nutzergruppe."
+      },
+      {
+        "id": "nutzer-sicht",
+        "bereich": "nutzer",
+        "art": "braucht",
+        "feld": "sieht",
+        "meldung": "Leg für jede Nutzergruppe fest, was sie sehen darf."
+      },
+      {
+        "id": "aktion-wann",
+        "bereich": "aktionen",
+        "art": "braucht",
+        "feld": "version",
+        "meldung": "Entscheide für jede Aktion: Version 1 oder später."
+      },
+      {
+        "id": "eine-aktion",
+        "bereich": "aktionen",
+        "art": "anzahl",
+        "wenn": {
+          "feld": "version",
+          "ist": "Version 1"
+        },
+        "mindestens": 1,
+        "meldung": "Version 1 braucht mindestens eine Aktion."
+      },
+      {
+        "id": "zwei-aktionen",
+        "bereich": "aktionen",
+        "art": "anzahl",
+        "wenn": {
+          "feld": "version",
+          "ist": "Version 1"
+        },
+        "hoechstens": 2,
+        "meldung": "Version 1 hat höchstens zwei Aktionen. Alles Weitere bekommt „später“."
+      },
+      {
+        "id": "aktion-eingabe",
+        "bereich": "aktionen",
+        "art": "braucht",
+        "feld": "eingabe",
+        "wenn": {
+          "feld": "version",
+          "ist": "Version 1"
+        },
+        "meldung": "Beschreibe, was die Person eingibt — auch „keine“ ist eine Antwort."
+      },
+      {
+        "id": "aktion-ergebnis",
+        "bereich": "aktionen",
+        "art": "braucht",
+        "feld": "ergebnis",
+        "wenn": {
+          "feld": "version",
+          "ist": "Version 1"
+        },
+        "meldung": "Eine Aktion ohne sichtbares Ergebnis lässt sich nicht abnehmen."
+      },
+      {
+        "id": "daten-da",
+        "bereich": "daten",
+        "art": "anzahl",
+        "mindestens": 1,
+        "meldung": "Welche Angaben speichert die Anwendung? Lege die Felder an, die deine Aktionen brauchen."
+      },
+      {
+        "id": "daten-art",
+        "bereich": "daten",
+        "art": "braucht",
+        "feld": "typ",
+        "meldung": "Jedes Feld braucht eine Art."
+      },
+      {
+        "id": "daten-wozu",
+        "bereich": "daten",
+        "art": "braucht",
+        "feld": "wozu",
+        "meldung": "Ein Feld, das keine Aktion braucht, gehört nicht in Version 1 — schreib dazu, wozu es da ist, oder nimm es heraus."
+      },
+      {
+        "id": "daten-doppelt",
+        "bereich": "daten",
+        "art": "eindeutig",
+        "feld": "name",
+        "meldung": "Ein Feld steht zweimal im Datenmodell."
+      },
+      {
+        "id": "k-ort",
+        "bereich": "kriterien",
+        "art": "anzahl",
+        "wenn": {
+          "feld": "fall",
+          "ist": "Ort fehlt"
+        },
+        "mindestens": 1,
+        "meldung": "Es fehlt ein Akzeptanzkriterium für den Fall, dass der Ort fehlt."
+      },
+      {
+        "id": "k-voll",
+        "bereich": "kriterien",
+        "art": "anzahl",
+        "wenn": {
+          "feld": "fall",
+          "ist": "Daten vollständig"
+        },
+        "mindestens": 1,
+        "meldung": "Es fehlt ein Akzeptanzkriterium für vollständige Daten."
+      },
+      {
+        "id": "k-leer",
+        "bereich": "kriterien",
+        "art": "anzahl",
+        "wenn": {
+          "feld": "fall",
+          "ist": "Liste leer"
+        },
+        "mindestens": 1,
+        "meldung": "Es fehlt ein Akzeptanzkriterium für die leere Liste — das Erste, was ein neues Team sieht."
+      },
+      {
+        "id": "k-gegeben",
+        "bereich": "kriterien",
+        "art": "braucht",
+        "feld": "gegeben",
+        "meldung": "Ein Kriterium braucht eine Ausgangslage: Mit welchen Daten wird geprüft?"
+      },
+      {
+        "id": "k-dann",
+        "bereich": "kriterien",
+        "art": "braucht",
+        "feld": "dann",
+        "meldung": "Ein Kriterium braucht ein sichtbares Ergebnis. Ohne das kann es niemand abnehmen."
+      },
+      {
+        "id": "k-neu",
+        "bereich": "kriterien",
+        "art": "anzahl",
+        "wenn": {
+          "feld": "fall",
+          "ist": "Nach Neuladen"
+        },
+        "mindestens": 1,
+        "stufe": "hinweis",
+        "meldung": "Bleibt eine Änderung nach dem Neuladen? Auch das lässt sich als Kriterium aufschreiben."
+      },
+      {
+        "id": "k-fremd",
+        "bereich": "kriterien",
+        "art": "anzahl",
+        "wenn": {
+          "feld": "fall",
+          "ist": "Fremdes Team"
+        },
+        "mindestens": 1,
+        "stufe": "hinweis",
+        "meldung": "Zwei Teams, eine Tabelle: Ein Kriterium für den Zugriff eines fremden Teams fehlt noch."
+      }
+    ],
+    "groessen": [
+      {
+        "key": "a_v1",
+        "bereich": "aktionen",
+        "art": "anzahl",
+        "wenn": {
+          "feld": "version",
+          "ist": "Version 1"
+        }
+      },
+      {
+        "key": "a_spaeter",
+        "bereich": "aktionen",
+        "art": "anzahl",
+        "wenn": {
+          "feld": "version",
+          "ist": "später"
+        }
+      },
+      {
+        "key": "d_alle",
+        "bereich": "daten",
+        "art": "anzahl"
+      },
+      {
+        "key": "k_alle",
+        "bereich": "kriterien",
+        "art": "anzahl"
+      },
+      {
+        "key": "k_ort",
+        "bereich": "kriterien",
+        "art": "anzahl",
+        "wenn": {
+          "feld": "fall",
+          "ist": "Ort fehlt"
+        }
+      },
+      {
+        "key": "k_voll",
+        "bereich": "kriterien",
+        "art": "anzahl",
+        "wenn": {
+          "feld": "fall",
+          "ist": "Daten vollständig"
+        }
+      },
+      {
+        "key": "k_leer",
+        "bereich": "kriterien",
+        "art": "anzahl",
+        "wenn": {
+          "feld": "fall",
+          "ist": "Liste leer"
+        }
+      }
+    ],
+    "fest": {},
+    "kennzahlen": [
+      {
+        "key": "abgedeckt",
+        "label": "Pflichtfälle mit Kriterium",
+        "einheit": "von 3",
+        "formel": "min(k_ort, 1) + min(k_voll, 1) + min(k_leer, 1)",
+        "nachkomma": 0,
+        "erklaerung": "Ort fehlt, Daten vollständig, Liste leer — jeder Fall braucht mindestens ein Kriterium.",
+        "betont": true
+      },
+      {
+        "key": "version1",
+        "label": "Aktionen in Version 1",
+        "einheit": "",
+        "formel": "a_v1",
+        "nachkomma": 0,
+        "erklaerung": "Höchstens zwei. Jede weitere verdoppelt nicht den Nutzen, aber die Zahl der Fälle, die zu prüfen sind."
+      },
+      {
+        "key": "spaeter",
+        "label": "Für später notiert",
+        "einheit": "",
+        "formel": "a_spaeter",
+        "nachkomma": 0,
+        "erklaerung": "Aufgeschoben ist nicht verloren: Es steht da, nur nicht in Version 1."
+      },
+      {
+        "key": "felder",
+        "label": "Felder im Datenmodell",
+        "einheit": "",
+        "formel": "d_alle",
+        "nachkomma": 0,
+        "erklaerung": "Jedes Feld will befüllt, geprüft und geschützt werden."
+      },
+      {
+        "key": "kriterien",
+        "label": "Akzeptanzkriterien",
+        "einheit": "",
+        "formel": "k_alle",
+        "nachkomma": 0,
+        "erklaerung": "So viele Sätze hat die Person in der Hand, die Version 1 abnimmt."
+      }
+    ],
+    "szenarien": [
+      {
+        "id": "idee",
+        "titel": "Nur die Idee",
+        "beschreibung": "Ein Satz, so wie er im Gespräch gefallen ist. Mehr gibt es noch nicht.",
+        "zustand": {
+          "umfang": [
+            {
+              "idee": "„Die App soll offene Anfragen übersichtlich zeigen.“",
+              "ziel": "",
+              "nicht": "",
+              "vorschau": null
+            }
+          ],
+          "nutzer": [],
+          "aktionen": [
+            {
+              "titel": "Offene Anfragen übersichtlich zeigen",
+              "eingabe": "",
+              "ergebnis": "",
+              "version": null
+            }
+          ],
+          "daten": [],
+          "kriterien": []
+        }
+      },
+      {
+        "id": "ueberladen",
+        "titel": "Alles in Version 1",
+        "beschreibung": "Jeder Wunsch aus dem Gespräch steht drin — fünf Aktionen, drei Nutzergruppen, neun Felder. Abnehmen kann das niemand.",
+        "zustand": {
+          "umfang": [
+            {
+              "idee": "„Die App soll offene Anfragen übersichtlich zeigen.“",
+              "ziel": "Ein Werkzeug für alles rund um Anfragen.",
+              "nicht": "",
+              "vorschau": "öffentlich"
+            }
+          ],
+          "nutzer": [
+            {
+              "name": "Teammitglied",
+              "will": "Anfragen bearbeiten",
+              "sieht": null
+            },
+            {
+              "name": "Teamleitung",
+              "will": "eine Auswertung je Monat sehen",
+              "sieht": "Einträge aller Teams"
+            },
+            {
+              "name": "Anfragende Person",
+              "will": "den Stand der eigenen Anfrage verfolgen",
+              "sieht": null
+            }
+          ],
+          "aktionen": [
+            {
+              "titel": "Offene Anfragen ansehen",
+              "eingabe": "",
+              "ergebnis": "eine übersichtliche Liste",
+              "version": "Version 1"
+            },
+            {
+              "titel": "Ort nachtragen",
+              "eingabe": "ein Ort als Text",
+              "ergebnis": "",
+              "version": "Version 1"
+            },
+            {
+              "titel": "Als Tabelle exportieren",
+              "eingabe": "",
+              "ergebnis": "",
+              "version": "Version 1"
+            },
+            {
+              "titel": "An offene Rückfragen erinnern",
+              "eingabe": "",
+              "ergebnis": "",
+              "version": "Version 1"
+            },
+            {
+              "titel": "Auswertung je Monat",
+              "eingabe": "",
+              "ergebnis": "",
+              "version": "Version 1"
+            }
+          ],
+          "daten": [
+            {
+              "name": "id",
+              "typ": "Kennung",
+              "muss": true,
+              "wozu": "Damit Anfragen unterscheidbar sind"
+            },
+            {
+              "name": "team_id",
+              "typ": "Verweis",
+              "muss": true,
+              "wozu": ""
+            },
+            {
+              "name": "gaeste",
+              "typ": "Zahl",
+              "muss": true,
+              "wozu": ""
+            },
+            {
+              "name": "ort",
+              "typ": "Text",
+              "muss": false,
+              "wozu": ""
+            },
+            {
+              "name": "budget",
+              "typ": "Zahl",
+              "muss": false,
+              "wozu": ""
+            },
+            {
+              "name": "ansprechperson",
+              "typ": "Text",
+              "muss": false,
+              "wozu": ""
+            },
+            {
+              "name": "telefon",
+              "typ": "Text",
+              "muss": false,
+              "wozu": ""
+            },
+            {
+              "name": "notizen",
+              "typ": "Text",
+              "muss": false,
+              "wozu": ""
+            },
+            {
+              "name": "farbe",
+              "typ": null,
+              "muss": false,
+              "wozu": ""
+            }
+          ],
+          "kriterien": [
+            {
+              "fall": "Anderer Fall",
+              "gegeben": "",
+              "tut": "",
+              "dann": "Die Liste ist übersichtlich."
+            },
+            {
+              "fall": "Anderer Fall",
+              "gegeben": "",
+              "tut": "",
+              "dann": "Alles funktioniert schnell."
+            }
+          ]
+        }
+      },
+      {
+        "id": "zwei-von-drei",
+        "titel": "Zwei von drei",
+        "beschreibung": "Umfang, Nutzergruppe und Daten stehen. Zwei Kriterien sind geschrieben — die leere Liste hat niemand bedacht.",
+        "zustand": {
+          "umfang": [
+            {
+              "idee": "„Die App soll offene Anfragen übersichtlich zeigen.“",
+              "ziel": "Ein Teammitglied sieht die offenen Anfragen des eigenen Teams und kann bei einer Anfrage den fehlenden Ort nachtragen.",
+              "nicht": "Kein Anlegen oder Löschen von Anfragen, kein Export, keine Benachrichtigungen, keine Auswertung.",
+              "vorschau": "private Vorschau"
+            }
+          ],
+          "nutzer": [
+            {
+              "name": "Teammitglied",
+              "will": "sehen, welche Anfragen noch eine Rückfrage brauchen, und den Ort nachtragen",
+              "sieht": "nur Einträge des eigenen Teams"
+            }
+          ],
+          "aktionen": [
+            {
+              "titel": "Offene Anfragen ansehen",
+              "eingabe": "keine — die Liste zeigt die Anfragen des eigenen Teams",
+              "ergebnis": "Je Anfrage: Kennung, Gäste, Ort und „Rückfrage“ oder „prüfbereit“",
+              "version": "Version 1"
+            },
+            {
+              "titel": "Ort nachtragen",
+              "eingabe": "ein Ort als Text, bei einer Anfrage ohne Ort",
+              "ergebnis": "Die Anfrage wechselt von „Rückfrage“ zu „prüfbereit“",
+              "version": "Version 1"
+            },
+            {
+              "titel": "Als Tabelle exportieren",
+              "eingabe": "",
+              "ergebnis": "",
+              "version": "später"
+            }
+          ],
+          "daten": [
+            {
+              "name": "id",
+              "typ": "Kennung",
+              "muss": true,
+              "wozu": "Damit A17 und A18 unterscheidbar sind"
+            },
+            {
+              "name": "team_id",
+              "typ": "Verweis",
+              "muss": true,
+              "wozu": "Damit jedes Team nur die eigenen Anfragen sieht"
+            },
+            {
+              "name": "gaeste",
+              "typ": "Zahl",
+              "muss": true,
+              "wozu": "Steht in der Liste"
+            },
+            {
+              "name": "ort",
+              "typ": "Text",
+              "muss": false,
+              "wozu": "Fehlt er, steht „Rückfrage“; die zweite Aktion trägt ihn nach"
+            }
+          ],
+          "kriterien": [
+            {
+              "fall": "Ort fehlt",
+              "gegeben": "A17: zwölf Gäste, kein Ort",
+              "tut": "Liste öffnen",
+              "dann": "Bei A17 steht „Rückfrage“."
+            },
+            {
+              "fall": "Daten vollständig",
+              "gegeben": "A18: acht Gäste, Berlin",
+              "tut": "Liste öffnen",
+              "dann": "Bei A18 steht „prüfbereit“."
+            }
+          ]
+        }
+      },
+      {
+        "id": "muster",
+        "titel": "Abnahmefähig",
+        "beschreibung": "Zwei Aktionen, vier Felder, fünf Kriterien. Eine andere Person kann damit prüfen, ob Version 1 fertig ist.",
+        "zustand": {
+          "umfang": [
+            {
+              "idee": "„Die App soll offene Anfragen übersichtlich zeigen.“",
+              "ziel": "Ein Teammitglied sieht die offenen Anfragen des eigenen Teams und kann bei einer Anfrage den fehlenden Ort nachtragen.",
+              "nicht": "Kein Anlegen oder Löschen von Anfragen, kein Export, keine Benachrichtigungen, keine Auswertung.",
+              "vorschau": "private Vorschau"
+            }
+          ],
+          "nutzer": [
+            {
+              "name": "Teammitglied",
+              "will": "sehen, welche Anfragen noch eine Rückfrage brauchen, und den Ort nachtragen",
+              "sieht": "nur Einträge des eigenen Teams"
+            }
+          ],
+          "aktionen": [
+            {
+              "titel": "Offene Anfragen ansehen",
+              "eingabe": "keine — die Liste zeigt die Anfragen des eigenen Teams",
+              "ergebnis": "Je Anfrage: Kennung, Gäste, Ort und „Rückfrage“ oder „prüfbereit“",
+              "version": "Version 1"
+            },
+            {
+              "titel": "Ort nachtragen",
+              "eingabe": "ein Ort als Text, bei einer Anfrage ohne Ort",
+              "ergebnis": "Die Anfrage wechselt von „Rückfrage“ zu „prüfbereit“",
+              "version": "Version 1"
+            },
+            {
+              "titel": "Als Tabelle exportieren",
+              "eingabe": "",
+              "ergebnis": "",
+              "version": "später"
+            },
+            {
+              "titel": "An offene Rückfragen erinnern",
+              "eingabe": "",
+              "ergebnis": "",
+              "version": "später"
+            }
+          ],
+          "daten": [
+            {
+              "name": "id",
+              "typ": "Kennung",
+              "muss": true,
+              "wozu": "Damit A17 und A18 unterscheidbar sind"
+            },
+            {
+              "name": "team_id",
+              "typ": "Verweis",
+              "muss": true,
+              "wozu": "Damit jedes Team nur die eigenen Anfragen sieht"
+            },
+            {
+              "name": "gaeste",
+              "typ": "Zahl",
+              "muss": true,
+              "wozu": "Steht in der Liste"
+            },
+            {
+              "name": "ort",
+              "typ": "Text",
+              "muss": false,
+              "wozu": "Fehlt er, steht „Rückfrage“; die zweite Aktion trägt ihn nach"
+            }
+          ],
+          "kriterien": [
+            {
+              "fall": "Ort fehlt",
+              "gegeben": "A17: zwölf Gäste, kein Ort",
+              "tut": "Liste öffnen",
+              "dann": "Bei A17 steht „Rückfrage“."
+            },
+            {
+              "fall": "Daten vollständig",
+              "gegeben": "A18: acht Gäste, Berlin",
+              "tut": "Liste öffnen",
+              "dann": "Bei A18 steht „prüfbereit“."
+            },
+            {
+              "fall": "Liste leer",
+              "gegeben": "Ein Team ohne offene Anfragen",
+              "tut": "Liste öffnen",
+              "dann": "Es steht „Keine offenen Anfragen“."
+            },
+            {
+              "fall": "Nach Neuladen",
+              "gegeben": "A17 ohne Ort, A18 mit Berlin",
+              "tut": "Bei A17 „Bonn“ speichern, Seite neu laden",
+              "dann": "A17 steht auf „prüfbereit“ und bleibt es. A18 ist unverändert."
+            },
+            {
+              "fall": "Fremdes Team",
+              "gegeben": "A17 und A18 gehören Team A",
+              "tut": "Als Team B anmelden, Liste öffnen",
+              "dann": "Kein Eintrag von Team A ist sichtbar."
+            }
+          ]
+        }
+      }
+    ],
+    "grenzen": [
+      "Die Mappe prüft, ob etwas eingetragen ist und ob die drei Pflichtfälle vorkommen. Ob ein Kriterium klug formuliert ist, liest sie nicht.",
+      "Sie baut nichts und führt keinen Test aus. Ob der Prototyp die Kriterien erfüllt, prüft am Ende ein Mensch.",
+      "Die Felder sind eine Liste für das Gespräch mit der Entwicklung — kein fertiges Datenbankschema.",
+      "Wer was sehen darf, steht hier als Absicht. Durchgesetzt wird es erst in der Anwendung, und dort gehört es geprüft.",
+      "Zugangsdaten gehören nicht in ein Briefing und nicht in den Code, sondern ausschließlich in die dafür vorgesehene Umgebung."
+    ],
+    "export": {
+      "datei": "entwicklungsbriefing.md",
+      "knopf": "Entwicklungsbriefing"
+    },
+    "schritte": [
+      {
+        "id": "umfang",
+        "titel": "Umfang",
+        "kurz": "Zwei Aktionen, mehr nicht",
+        "einfuehrung": "„Übersichtlich zeigen“ ist ein Wunsch, noch keine Anforderung. Bevor irgendetwas gebaut wird, braucht die Idee eine Grenze: Was kann Version 1 — und was ausdrücklich nicht?",
+        "auftrag": "Reduziere den Tracker auf genau zwei Aktionen. Beschreibe zu jeder die Eingabe und das sichtbare Ergebnis. Schreib dann das Ziel in einem Satz auf und was nicht dazugehört. Zum Vergleich: Lade „Alles in Version 1“.",
+        "aufloesung": "Version 1 hat zwei Aktionen: die offenen Anfragen ansehen und bei einer Anfrage den Ort nachtragen. Zu jeder gehört, was die Person eingibt und was sie danach sieht — ohne sichtbares Ergebnis lässt sich nichts abnehmen. Export, Erinnerungen und Auswertung gehen nicht verloren: Sie stehen unter „später“. Und die Zeile „Gehört nicht dazu“ ist kein Formalismus. Sie ist der Satz, auf den du zeigst, wenn mitten im Bau jemand „nur noch schnell“ sagt.",
+        "fokus": [
+          "umfang",
+          "aktionen"
+        ]
+      },
+      {
+        "id": "daten",
+        "titel": "Nutzer und Daten",
+        "kurz": "Wer sieht was?",
+        "einfuehrung": "Im Testprojekt gibt es zwei erfundene Teams und eine gemeinsame Tabelle. Damit stellen sich zwei Fragen, die in der Idee nicht vorkamen: Für wen ist die Liste — und welche Angaben braucht sie wirklich?",
+        "auftrag": "Trag die Nutzergruppe ein und leg fest, was sie sehen darf. Lege dann nur die Felder an, die deine zwei Aktionen brauchen, und schreib zu jedem, wozu.",
+        "aufloesung": "Eine Nutzergruppe reicht: das Teammitglied, das nur die Einträge des eigenen Teams sieht. Vier Felder genügen — id, team_id, gaeste und ort. Das Feld team_id steht nicht wegen einer Aktion da, sondern wegen der Frage „Wer sieht was?“. Ob bei einer Anfrage „Rückfrage“ oder „prüfbereit“ steht, ergibt sich aus dem Ort; ein eigenes Feld dafür könnte dem Ort nur widersprechen. Budget, Telefon und Notizen aus der überladenen Fassung braucht keine der beiden Aktionen.",
+        "fokus": [
+          "nutzer",
+          "daten"
+        ]
+      },
+      {
+        "id": "kriterien",
+        "titel": "Akzeptanzkriterien",
+        "kurz": "Drei Fälle, drei Sätze",
+        "einfuehrung": "Jetzt wird aus der Anforderung etwas, das sich prüfen lässt. Ein Akzeptanzkriterium nennt eine Ausgangslage, eine Aktion und das, was danach sichtbar ist — mit erfundenen Beispieldaten: A17, zwölf Gäste, kein Ort. A18, acht Gäste, Berlin.",
+        "auftrag": "Schreibe je ein Akzeptanzkriterium für fehlenden Ort, vollständige Daten und leere Liste. Lade danach „Zwei von drei“: Welcher Fall fehlt dort — und was sähe eine Person, die die Liste zum ersten Mal öffnet?",
+        "aufloesung": "Ohne Ort erscheint Rückfrage. Mit Ort erscheint prüfbereit. Ohne Einträge steht „Keine offenen Anfragen“. Der dritte Fall wird am häufigsten vergessen, weil beim Ausdenken immer Daten da sind — dabei ist die leere Liste das Erste, was ein neues Team sieht. Jedes der drei Kriterien nennt Daten, eine Aktion und ein Ergebnis, das man lesen kann. „Die Liste ist übersichtlich“ nennt nichts davon.",
+        "fokus": [
+          "kriterien"
+        ]
+      },
+      {
+        "id": "abnahme",
+        "titel": "Abnahme",
+        "kurz": "Kann es jemand anderes prüfen?",
+        "einfuehrung": "Die Probe für ein Konzept ist einfach: Gib es einer Person, die beim Gespräch nicht dabei war. Kann sie mit den Kriterien in der Hand sagen, ob Version 1 fertig ist?",
+        "auftrag": "Ergänze je einen Test für den gespeicherten Ort und für den Zugriff eines fremden Teams. Lies die Prüfung, bis nichts mehr offen ist, und nimm das Entwicklungsbriefing als Datei mit.",
+        "aufloesung": "Damit kann eine andere Person den Prototyp abnehmen. A17 wechselt nach Bonn zu prüfbereit und bleibt es nach Neuladen; A18 bleibt unverändert. Team B sieht keine Einträge von Team A. Das sind zwei Fälle, an die beim Vorführen niemand denkt: Beim Vorführen lädt niemand neu, und niemand meldet sich als das andere Team an. Das Briefing ist die Grundlage für das Gespräch mit der Entwicklung — oder für den Auftrag an ein KI-Werkzeug. Zugangsdaten stehen nicht darin.",
+        "fokus": [
+          "kriterien",
+          "umfang"
+        ]
+      }
+    ]
+  }
+}

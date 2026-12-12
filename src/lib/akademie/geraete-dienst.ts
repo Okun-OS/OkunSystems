@@ -3,6 +3,7 @@ import { randomBytes } from "node:crypto";
 import { db } from "@/lib/db";
 import { emailMoeglich, sendAkademieGeraetCode } from "@/lib/email";
 
+import { auffaelligGeladen, tagVon } from "./medien";
 import {
   CODE_GUELTIG_MINUTEN,
   SLOTS,
@@ -382,6 +383,11 @@ export async function verdachtsliste(tage = 14) {
       const abgewiesen = await db.akademieWiedergabe.count({
         where: { userId: b.userId, begonnenAm: { gte: seit }, abgewiesen: true },
       });
+      const geladen = await db.akademieMedienabruf.findMany({
+        where: { userId: b.userId, tag: { gte: tagVon(seit) } },
+        select: { bytes: true, groesse: true },
+      });
+      const vielGeladen = geladen.filter((g) => auffaelligGeladen(g.bytes, g.groesse)).length;
       return {
         userId: b.userId,
         email: b.user.email,
@@ -389,11 +395,13 @@ export async function verdachtsliste(tage = 14) {
         geraeteGesehen: geraete.length,
         orte: new Set(praefixe).size,
         wechsel,
+        vielGeladen,
         wert: teilungsverdacht({
           ipPraefixe: praefixe,
           geraeteGesehen: geraete.length,
           wechsel,
           abgewieseneWiedergaben: abgewiesen,
+          vielGeladen,
         }),
       };
     })

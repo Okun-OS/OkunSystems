@@ -1,0 +1,342 @@
+{
+  "id": "14.03",
+  "moduleId": "14",
+  "type": "interactive",
+  "template": "rechner",
+  "version": 1,
+  "status": "draft",
+  "locale": "de-DE",
+  "title": "Wirtschaftlichkeit und KI-ROI berechnen",
+  "workingTitle": "Business Case Builder",
+  "practiceCase": "Was bleibt nach der Kontrolle?",
+  "minutes": 12,
+  "learningObjectives": [
+    "Du berechnest Zeitgewinn, monatlichen Gegenwert nach Betrieb und rechnerische Amortisation eines Ablaufs.",
+    "Du rechnest die Zeit für die Kontrolle ein und zeigst, wie empfindlich das Ergebnis auf sie reagiert.",
+    "Du unterscheidest gewonnene Kapazität von tatsächlich sinkenden Ausgaben."
+  ],
+  "sections": [
+    {
+      "type": "intro",
+      "title": "Einstieg",
+      "problem": "100 Fälle pro Monat, bisher acht Minuten, künftig drei plus zwei Minuten Prüfung. Interner Satz 30 Euro je Stunde, Betrieb 60 Euro, Start 270 Euro.",
+      "body": "Bei Talvera Teamevents sollen eingehende Anfragen vorsortiert und mit einem Antwortentwurf versehen werden. Jeden Entwurf prüft ein Mensch, bevor er hinausgeht. Die Zahlen oben stehen auf der Fallkarte.\n\nHalte hier einen Moment an: **Lohnt sich das? Und was genau meinst du mit „lohnt sich“?**\n\nAchte beim Rechnen auf ein kleines Detail in der Fallkarte: „drei plus zwei Minuten Prüfung“."
+    },
+    {
+      "type": "explain",
+      "title": "Drei Fragen an die Rechnung",
+      "body": "Eine Wirtschaftlichkeitsrechnung für einen KI-gestützten Ablauf ist schnell aufgestellt — und ebenso schnell schöngerechnet. Drei Fragen halten sie ehrlich:\n\n- **Ist die Kontrolle eingerechnet?** Wenn ein Mensch jedes Ergebnis prüft, spart der Ablauf nicht die ganze alte Zeit, sondern alte Zeit minus neue Zeit minus Prüfung.\n- **Wird die frei werdende Zeit genutzt?** Fünf freie Stunden sind nur dann etwas wert, wenn in ihnen etwas geschieht, das sonst liegen bliebe.\n- **Fällt eine Ausgabe weg — oder entsteht Kapazität?** Ein interner Stundensatz bewertet Zeit. Er überweist nichts.\n\nIm Rechner gleich trägst du die Werte der Fallkarte ein, drehst an der Prüfzeit und trennst am Ende Kapazität von Geld. Talvera Teamevents und alle Zahlen sind erfunden."
+    },
+    {
+      "type": "stage",
+      "title": "Rechner",
+      "instruction": "Drei Schritte. Links trägst du Werte ein oder lädst ein Szenario; rechts steht jede Kennzahl mit ihrem Rechenweg. Hervorgehoben ist, worum es im jeweiligen Schritt geht. Über „Rechnung“ sicherst du Eingaben, Ergebnisse und Annahmen als Textdatei."
+    },
+    {
+      "type": "transfer",
+      "title": "Übertragung",
+      "question": "Nimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele. Was würdest du genauso machen, und an welcher Stelle brauchst du eine andere Entscheidung?",
+      "hint": "Welche der sieben Größen kennst du für deinen Fall aus einer Messung — und welche würdest du schätzen? Welche eine würdest du zuerst messen?"
+    }
+  ],
+  "assets": [],
+  "runtimeAi": false,
+  "completionPolicy": "self_mark",
+  "featureFlags": [
+    "interaktive_lektionen"
+  ],
+  "sources": [
+    {
+      "title": "Produktionsmappe 14.03 · Arbeitsfassung 01",
+      "note": "Praxisfall „Was bleibt nach der Kontrolle?“, Auftrag und Musterlösung."
+    },
+    {
+      "title": "Praxisfall R25 zur Lektion 14.03",
+      "note": "Formel der Rechnung, Gegenprobe mit vier Minuten Kontrolle."
+    }
+  ],
+  "review": {
+    "editorial": false,
+    "technical": false,
+    "legal": false
+  },
+  "alternative": "# Wirtschaftlichkeit und KI-ROI berechnen\n\nOb sich ein KI-gestützter Ablauf lohnt, lässt sich ausrechnen — wenn man drei Dinge nicht vergisst: die Zeit für die Kontrolle, die Frage, ob frei werdende Zeit wirklich genutzt wird, und den Unterschied zwischen gewonnener Kapazität und gespartem Geld.\n\n## Der Praxisfall: Was bleibt nach der Kontrolle?\n\nBei Talvera Teamevents sollen eingehende Anfragen vorsortiert und mit einem Antwortentwurf versehen werden. Auf der Fallkarte steht:\n\n**„100 Fälle pro Monat, bisher acht Minuten, künftig drei plus zwei Minuten Prüfung. Interner Satz 30 Euro je Stunde, Betrieb 60 Euro, Start 270 Euro.“**\n\nBerechne Zeitgewinn, monatlichen Gegenwert nach Betrieb und rechnerische Amortisation.\n\n## Die Rechnung\n\n1. **Zeitgewinn je Fall:** 8 − 3 − 2 = 3 Minuten. Die Prüfung gehört in die Rechnung. Sie ist Arbeit.\n2. **Frei werdende Zeit:** 3 Minuten × 100 Fälle = 300 Minuten = **5 Stunden** im Monat.\n3. **Zeitwert:** 5 Stunden × 30 Euro = **150 Euro**.\n4. **Gegenwert nach Betrieb:** 150 − 60 = **90 Euro** im Monat.\n5. **Rechnerische Amortisation:** 270 ÷ 90 = **3 Monate**.\n\n**Drei Minuten mal 100 ergeben fünf Stunden. 150 Euro Zeitwert abzüglich 60 ergibt 90 Euro. Nach drei Monaten ist der Start rechnerisch gedeckt, sofern die Zeit nutzbar wird. Das ist kein automatischer Geldzufluss.**\n\n## Die Gegenprobe: vier Minuten Prüfung\n\nDauert die Prüfung vier statt zwei Minuten, bleibt je Fall eine Minute. Das sind 100 Minuten im Monat, 50 Euro Zeitwert — und nach 60 Euro Betrieb **ein Minus von 10 Euro monatlich**. Der Start amortisiert sich dann rechnerisch nie.\n\nZwei Minuten mehr Prüfung drehen die Rechnung von plus 90 auf minus 10. Die Prüfzeit ist hier die empfindlichste Größe — und zugleich die, die vorab am schlechtesten bekannt ist. **Eine erneute Messung der Prüfzeit entscheidet über die Fortsetzung.**\n\n## Kapazität ist nicht Geld\n\nDie 90 Euro sind ein **Gegenwert**, kein Geldzufluss. Fünf Stunden werden frei. Geld wird daraus nur auf zwei Wegen:\n\n- **Die Zeit wird genutzt** — für Arbeit, die sonst liegen bliebe oder eingekauft werden müsste. Wird nur die Hälfte genutzt, bleiben 75 Euro Zeitwert, nach Betrieb 15 Euro, und die Amortisation dauert 18 Monate statt drei.\n- **Eine Ausgabe fällt tatsächlich weg** — ein externer Auftrag, eine Lizenz, Überstunden. Fällt nichts weg, steht auf dem Konto am Monatsende nur eine neue Zeile: 60 Euro Betrieb.\n\nBeides ist legitim. Aber es sind zwei verschiedene Aussagen, und in einer Entscheidungsvorlage gehören sie getrennt.\n\n## Drei Fragen an jede solche Rechnung\n\n1. **Ist die Kontrolle eingerechnet?** Ein Ablauf, der einen Menschen prüfen lässt, spart nicht die ganze alte Zeit.\n2. **Wird die frei werdende Zeit genutzt — und wofür?**\n3. **Fällt eine Ausgabe weg, oder entsteht Kapazität?**\n\nUnd zu jeder Zahl: Ist sie gemessen oder angenommen? Die Werte der Fallkarte sind angenommen. Vor einer Entscheidung gehören die wichtigsten — hier die Prüfzeit — gemessen.\n",
+  "next": "14.04",
+  "content": {
+    "hinweis": "Eine Rechnung mit Annahmen — keine Prognose und keine Zusage. Die Zahlen stammen aus einer erfundenen Fallkarte. Für eine Entscheidung brauchst du eigene, gemessene Werte.",
+    "eingaben": [
+      {
+        "key": "faelle",
+        "label": "Fälle je Monat",
+        "einheit": "",
+        "min": 0,
+        "max": 2000,
+        "schritt": 10,
+        "wert": 0
+      },
+      {
+        "key": "vorher",
+        "label": "Bisher je Fall",
+        "einheit": "Min.",
+        "min": 0,
+        "max": 60,
+        "schritt": 0.5,
+        "wert": 0
+      },
+      {
+        "key": "nachher",
+        "label": "Künftig je Fall",
+        "einheit": "Min.",
+        "min": 0,
+        "max": 60,
+        "schritt": 0.5,
+        "wert": 0,
+        "hilfe": "Die Bearbeitung mit dem neuen Ablauf — ohne die Prüfung."
+      },
+      {
+        "key": "kontrolle",
+        "label": "Prüfung je Fall",
+        "einheit": "Min.",
+        "min": 0,
+        "max": 30,
+        "schritt": 0.5,
+        "wert": 0,
+        "hilfe": "Die Zeit, in der ein Mensch das Ergebnis prüft, bevor es hinausgeht."
+      },
+      {
+        "key": "satz",
+        "label": "Interner Satz",
+        "einheit": "€ je Std.",
+        "min": 0,
+        "max": 200,
+        "schritt": 1,
+        "wert": 0
+      },
+      {
+        "key": "betrieb",
+        "label": "Betrieb",
+        "einheit": "€ je Monat",
+        "min": 0,
+        "max": 2000,
+        "schritt": 5,
+        "wert": 0
+      },
+      {
+        "key": "start",
+        "label": "Einrichtung, einmalig",
+        "einheit": "€",
+        "min": 0,
+        "max": 20000,
+        "schritt": 10,
+        "wert": 0
+      },
+      {
+        "key": "quote",
+        "label": "Anteil der frei werdenden Zeit, der genutzt wird",
+        "einheit": "%",
+        "min": 0,
+        "max": 100,
+        "schritt": 5,
+        "wert": 100,
+        "hilfe": "100 % heißt: Jede frei werdende Minute wird für andere Arbeit verwendet."
+      },
+      {
+        "key": "ausgaben",
+        "label": "Ausgaben, die tatsächlich wegfallen",
+        "einheit": "€ je Monat",
+        "min": 0,
+        "max": 5000,
+        "schritt": 5,
+        "wert": 0,
+        "hilfe": "Zum Beispiel ein externer Auftrag, der nicht mehr vergeben wird. Frei werdende Zeit gehört nicht hierher."
+      }
+    ],
+    "kennzahlen": [
+      {
+        "key": "gewinn_je_fall",
+        "label": "Zeitgewinn je Fall",
+        "einheit": "Min.",
+        "formel": "vorher - nachher - kontrolle",
+        "nachkomma": 1,
+        "erklaerung": "Bisherige Zeit minus neue Zeit minus Prüfung. Die Prüfung gehört in die Rechnung — sie ist Arbeit."
+      },
+      {
+        "key": "stunden",
+        "label": "Frei werdende Zeit",
+        "einheit": "Std. je Monat",
+        "formel": "faelle * gewinn_je_fall / 60",
+        "nachkomma": 1,
+        "erklaerung": "Zeitgewinn je Fall mal Fälle, umgerechnet in Stunden."
+      },
+      {
+        "key": "zeitwert",
+        "label": "Zeitwert",
+        "einheit": "€ je Monat",
+        "formel": "faelle * gewinn_je_fall / 60 * satz",
+        "nachkomma": 2,
+        "erklaerung": "Frei werdende Stunden mal internem Satz. Ein Rechenwert für Zeit — kein Geld auf dem Konto."
+      },
+      {
+        "key": "nutzbar",
+        "label": "Davon nutzbar",
+        "einheit": "€ je Monat",
+        "formel": "zeitwert * quote / 100",
+        "nachkomma": 2,
+        "erklaerung": "Der Teil des Zeitwerts, für den die freie Zeit tatsächlich verwendet wird."
+      },
+      {
+        "key": "netto",
+        "label": "Gegenwert nach Betrieb",
+        "einheit": "€ je Monat",
+        "formel": "nutzbar - betrieb",
+        "nachkomma": 2,
+        "betont": true,
+        "erklaerung": "Nutzbarer Zeitwert minus laufende Kosten."
+      },
+      {
+        "key": "amortisation",
+        "label": "Rechnerische Amortisation",
+        "einheit": "Monate",
+        "formel": "wenn(netto > 0, start / netto, leer)",
+        "nachkomma": 1,
+        "betont": true,
+        "ohneWert": "Der Start amortisiert sich rechnerisch nicht: Nach dem Betrieb bleibt nichts übrig.",
+        "erklaerung": "Einmalige Einrichtung geteilt durch den monatlichen Gegenwert — nur, wenn der über null liegt."
+      },
+      {
+        "key": "zahlung",
+        "label": "Zahlungswirksam",
+        "einheit": "€ je Monat",
+        "formel": "ausgaben - betrieb",
+        "nachkomma": 2,
+        "erklaerung": "Was am Monatsende auf dem Konto anders ist: wegfallende Ausgaben minus Betrieb. Frei werdende Zeit zählt hier nicht."
+      }
+    ],
+    "annahmen": [
+      "Die Zeiten je Fall sind Annahmen der Fallkarte, keine Messung.",
+      "Der interne Satz bewertet Arbeitszeit rechnerisch. Er ist kein Erlös.",
+      "Jeder Monat hat gleich viele Fälle. Anlaufzeit, Schulung und Pflege des Ablaufs sind nicht eingerechnet.",
+      "Die Einrichtung fällt einmal an, der Betrieb jeden Monat in gleicher Höhe."
+    ],
+    "szenarien": [
+      {
+        "id": "fallkarte",
+        "titel": "Fallkarte",
+        "beschreibung": "Die Werte der Fallkarte: zwei Minuten Prüfung, die frei werdende Zeit wird ganz genutzt.",
+        "werte": {
+          "faelle": 100,
+          "vorher": 8,
+          "nachher": 3,
+          "kontrolle": 2,
+          "satz": 30,
+          "betrieb": 60,
+          "start": 270,
+          "quote": 100,
+          "ausgaben": 0
+        }
+      },
+      {
+        "id": "vier",
+        "titel": "Vier Minuten Prüfung",
+        "beschreibung": "Wie die Fallkarte — aber die Prüfung dauert vier statt zwei Minuten.",
+        "werte": {
+          "faelle": 100,
+          "vorher": 8,
+          "nachher": 3,
+          "kontrolle": 4,
+          "satz": 30,
+          "betrieb": 60,
+          "start": 270,
+          "quote": 100,
+          "ausgaben": 0
+        }
+      },
+      {
+        "id": "haelfte",
+        "titel": "Halbe Zeit genutzt",
+        "beschreibung": "Wie die Fallkarte — aber nur die Hälfte der frei werdenden Zeit wird für andere Arbeit verwendet.",
+        "werte": {
+          "faelle": 100,
+          "vorher": 8,
+          "nachher": 3,
+          "kontrolle": 2,
+          "satz": 30,
+          "betrieb": 60,
+          "start": 270,
+          "quote": 50,
+          "ausgaben": 0
+        }
+      },
+      {
+        "id": "ausgabe",
+        "titel": "Eine Ausgabe entfällt",
+        "beschreibung": "Wie die Fallkarte — und ein externer Auftrag über 120 Euro im Monat wird nicht mehr vergeben.",
+        "werte": {
+          "faelle": 100,
+          "vorher": 8,
+          "nachher": 3,
+          "kontrolle": 2,
+          "satz": 30,
+          "betrieb": 60,
+          "start": 270,
+          "quote": 100,
+          "ausgaben": 120
+        }
+      }
+    ],
+    "vergleiche": [
+      {
+        "kennzahl": "netto",
+        "titel": "Gegenwert nach Betrieb — die Szenarien nebeneinander"
+      }
+    ],
+    "schritte": [
+      {
+        "id": "rechnung",
+        "titel": "Die Rechnung",
+        "kurz": "Sieben Werte eintragen",
+        "einfuehrung": "Auf der Fallkarte steht: „100 Fälle pro Monat, bisher acht Minuten, künftig drei plus zwei Minuten Prüfung. Interner Satz 30 Euro je Stunde, Betrieb 60 Euro, Start 270 Euro.“\n\nSieben Werte, drei Ergebnisse. Die Felder links sind noch leer.",
+        "auftrag": "Rechne erst selbst, auf Papier: Zeitgewinn im Monat, Gegenwert nach Betrieb, rechnerische Amortisation. Trage dann die sieben Werte der Fallkarte ein und vergleiche — Wert für Wert, mit dem Rechenweg rechts.",
+        "aufloesung": "Drei Minuten mal 100 ergeben fünf Stunden. 150 Euro Zeitwert abzüglich 60 ergibt 90 Euro. Nach drei Monaten ist der Start rechnerisch gedeckt, sofern die Zeit nutzbar wird. Das ist kein automatischer Geldzufluss.\n\nDas kleine Detail: „drei plus zwei Minuten Prüfung“. Wer nur „bisher acht, künftig drei“ liest, rechnet mit fünf Minuten Gewinn je Fall und kommt auf 190 Euro im Monat — mehr als das Doppelte. Die Prüfung ist Arbeit und gehört in die Rechnung.",
+        "tipp": "Die sieben Werte stehen in der Reihenfolge der Fallkarte in den Feldern links. Der Knopf „Fallkarte“ trägt sie für dich ein.",
+        "fokus": [
+          "faelle",
+          "vorher",
+          "nachher",
+          "kontrolle",
+          "satz",
+          "betrieb",
+          "start"
+        ]
+      },
+      {
+        "id": "gegenprobe",
+        "titel": "Die Gegenprobe",
+        "kurz": "Vier Minuten Prüfung",
+        "einfuehrung": "Zwei Minuten Prüfung sind eine Annahme. In der ersten Woche stellt das Team fest: Es sind eher vier — die Entwürfe sind gut, aber man liest sie eben doch ganz.",
+        "auftrag": "Lade die Fallkarte und erhöhe die Prüfung von zwei auf vier Minuten. Was wird aus dem Gegenwert, was aus der Amortisation? Suche danach die längste Prüfzeit, bei der noch etwas übrig bleibt.",
+        "aufloesung": "Bei vier Minuten bleibt je Fall eine Minute: 100 Minuten im Monat, 50 Euro Zeitwert — und nach 60 Euro Betrieb ein Minus von 10 Euro monatlich. Der Start amortisiert sich dann rechnerisch nie.\n\nDie Grenze liegt bei 3,8 Minuten Prüfung; im Rechner bleibt bei dreieinhalb noch etwas übrig, bei vier nicht mehr. Zwei Minuten mehr drehen die Rechnung von plus 90 auf minus 10.\n\nDie Prüfzeit ist hier die empfindlichste Größe — und zugleich die, die vorab am schlechtesten bekannt ist. Eine erneute Messung der Prüfzeit entscheidet über die Fortsetzung.",
+        "tipp": "Unter den Ergebnissen stehen die Szenarien als Balken. Dein eigener Stand erscheint dort, sobald er von allen Szenarien abweicht.",
+        "fokus": [
+          "kontrolle",
+          "netto",
+          "amortisation"
+        ]
+      },
+      {
+        "id": "kapazitaet",
+        "titel": "Kapazität oder Geld?",
+        "kurz": "Was auf dem Konto ankommt",
+        "einfuehrung": "Die Geschäftsführung fragt: „Sparen wir damit 90 Euro im Monat?“ Die ehrliche Antwort hängt an zwei Größen, die in der Fallkarte gar nicht stehen.",
+        "auftrag": "Lade die Fallkarte. Stelle den genutzten Anteil der frei werdenden Zeit auf 50 Prozent und lies Gegenwert und Amortisation. Lies dann die letzte Kennzahl, „Zahlungswirksam“ — und probiere das Szenario, in dem eine Ausgabe tatsächlich entfällt.",
+        "aufloesung": "Wird nur die Hälfte der Zeit genutzt, bleiben 75 Euro Zeitwert, nach Betrieb 15 Euro — und die Amortisation dauert 18 Monate statt drei.\n\nZahlungswirksam sind auf der Fallkarte minus 60 Euro: Keine Ausgabe fällt weg, der Betrieb kommt dazu. Entfällt dagegen ein externer Auftrag über 120 Euro, sind es plus 60 Euro — bei unverändertem Gegenwert. Die 90 Euro sind ein Gegenwert für frei werdende Zeit — Kapazität. Geld wird daraus erst, wenn die Zeit etwas ersetzt, das sonst bezahlt würde, oder wenn eine Ausgabe wirklich entfällt.\n\nBeides ist eine legitime Begründung für einen Ablauf. Aber es sind zwei verschiedene Aussagen, und in einer Entscheidungsvorlage gehören sie getrennt: Wie viele Stunden werden frei, wofür werden sie verwendet — und was ändert sich auf dem Konto?",
+        "fokus": [
+          "quote",
+          "ausgaben",
+          "nutzbar",
+          "zahlung"
+        ]
+      }
+    ]
+  }
+}

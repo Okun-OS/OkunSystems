@@ -1,0 +1,282 @@
+{
+  "kennung": "09.03",
+  "dateiversion": 1,
+  "stimme": "de_DE-thorsten-high",
+  "grundtempo": 1.0,
+  "sekunden": 190.0,
+  "woerterJeSekunde": 2.72,
+  "zeilen": [
+    {
+      "szene": "titel",
+      "ab": 0.5,
+      "dauer": 3.81,
+      "luecke": 6.02,
+      "dehnung": 1.0,
+      "gesprochen": "Ein Bewerbungsgespräch ist nur dann fair, wenn alle dieselbe Chance bekommen."
+    },
+    {
+      "szene": "titel",
+      "ab": 6.7,
+      "dauer": 2.79,
+      "luecke": 5.62,
+      "dehnung": 1.0,
+      "gesprochen": "Das beginnt bei der Frage: Bekommen alle dieselbe?"
+    },
+    {
+      "szene": "fall",
+      "ab": 12.5,
+      "dauer": 3.57,
+      "luecke": 5.02,
+      "dehnung": 1.0,
+      "gesprochen": "Für eine Servicestelle wird jemand gesucht. Die Vorgabe lautet:"
+    },
+    {
+      "szene": "fall",
+      "ab": 17.7,
+      "dauer": 4.26,
+      "luecke": 5.92,
+      "dehnung": 1.0,
+      "gesprochen": "Für eine Servicestelle sollen alle dieselbe fiktive Reklamation bearbeiten."
+    },
+    {
+      "szene": "fall",
+      "ab": 23.8,
+      "dauer": 2.62,
+      "luecke": 5.52,
+      "dehnung": 1.0,
+      "gesprochen": "Achte auf zwei Wörter: dieselbe und fiktive."
+    },
+    {
+      "szene": "denkpause",
+      "ab": 29.5,
+      "dauer": 1.57,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Halte hier für einen Moment an."
+    },
+    {
+      "szene": "denkpause",
+      "ab": 33.0,
+      "dauer": 4.5,
+      "luecke": 7.32,
+      "dehnung": 1.0,
+      "gesprochen": "Formuliere eine arbeitsbezogene Interviewfrage und zwei beobachtbare Kriterien."
+    },
+    {
+      "szene": "arten",
+      "ab": 40.5,
+      "dauer": 4.56,
+      "luecke": 6.52,
+      "dehnung": 1.0,
+      "gesprochen": "Im freien Gespräch entstehen die Fragen aus dem Moment. Jedes Gespräch läuft anders."
+    },
+    {
+      "szene": "arten",
+      "ab": 47.2,
+      "dauer": 2.44,
+      "luecke": 4.12,
+      "dehnung": 1.0,
+      "gesprochen": "Danach lassen sich die Antworten kaum vergleichen."
+    },
+    {
+      "szene": "arten",
+      "ab": 51.5,
+      "dauer": 4.92,
+      "luecke": 7.82,
+      "dehnung": 1.0,
+      "gesprochen": "Im strukturierten Gespräch bekommen alle dieselbe Ausgangsfrage und dieselbe Aufgabe."
+    },
+    {
+      "szene": "ablauf",
+      "ab": 59.5,
+      "dauer": 1.49,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Der Ablauf hat vier Teile."
+    },
+    {
+      "szene": "ablauf",
+      "ab": 63.0,
+      "dauer": 2.01,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Eine Aufgabe, die für alle gleich ist."
+    },
+    {
+      "szene": "ablauf",
+      "ab": 66.5,
+      "dauer": 2.05,
+      "luecke": 3.82,
+      "dehnung": 1.0,
+      "gesprochen": "Eine Frage, die sich auf die Arbeit bezieht."
+    },
+    {
+      "szene": "ablauf",
+      "ab": 70.5,
+      "dauer": 3.43,
+      "luecke": 4.92,
+      "dehnung": 1.0,
+      "gesprochen": "Kriterien, die vorher feststehen und die man beobachten kann."
+    },
+    {
+      "szene": "ablauf",
+      "ab": 75.6,
+      "dauer": 2.8,
+      "luecke": 5.72,
+      "dehnung": 1.0,
+      "gesprochen": "Und eine Auswertung durch Menschen, die dafür geschult sind."
+    },
+    {
+      "szene": "beobachtbar",
+      "ab": 81.5,
+      "dauer": 5.22,
+      "luecke": 7.22,
+      "dehnung": 1.0,
+      "gesprochen": "Beobachtbar heißt: Zwei Personen können unabhängig voneinander feststellen, ob es erfüllt ist."
+    },
+    {
+      "szene": "beobachtbar",
+      "ab": 88.9,
+      "dauer": 3.58,
+      "luecke": 5.92,
+      "dehnung": 1.0,
+      "gesprochen": "Fragt nach der Bestellnummer , das lässt sich mit Ja oder Nein beantworten."
+    },
+    {
+      "szene": "beobachtbar",
+      "ab": 95.0,
+      "dauer": 1.5,
+      "luecke": 4.32,
+      "dehnung": 1.0,
+      "gesprochen": "Wirkt kompetent , das nicht."
+    },
+    {
+      "szene": "loesung",
+      "ab": 99.5,
+      "dauer": 2.37,
+      "luecke": 4.42,
+      "dehnung": 1.0,
+      "gesprochen": "Wie würdest du bei einer unklaren Bestellung vorgehen?"
+    },
+    {
+      "szene": "loesung",
+      "ab": 104.1,
+      "dauer": 3.68,
+      "luecke": 5.92,
+      "dehnung": 1.0,
+      "gesprochen": "Achte auf Klärung der Bestellnummer und eine verständliche Zusammenfassung."
+    },
+    {
+      "szene": "loesung",
+      "ab": 110.2,
+      "dauer": 2.12,
+      "luecke": 5.12,
+      "dehnung": 1.0,
+      "gesprochen": "Die Auswertung bleibt beim geschulten Team."
+    },
+    {
+      "szene": "ki",
+      "ab": 115.5,
+      "dauer": 1.73,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Wo hilft dabei ein Sprachmodell?"
+    },
+    {
+      "szene": "ki",
+      "ab": 119.0,
+      "dauer": 4.05,
+      "luecke": 5.72,
+      "dehnung": 1.0,
+      "gesprochen": "Beim Vorbereiten: Es kann Fragen und Kriterien entwerfen , als Vorschlag."
+    },
+    {
+      "szene": "ki",
+      "ab": 124.9,
+      "dauer": 2.24,
+      "luecke": 4.02,
+      "dehnung": 1.0,
+      "gesprochen": "Ein Mensch prüft beides vor dem ersten Gespräch."
+    },
+    {
+      "szene": "ki",
+      "ab": 129.1,
+      "dauer": 5.21,
+      "luecke": 8.22,
+      "dehnung": 1.0,
+      "gesprochen": "Auswertung und Auswahl treffen Menschen. Ein Modell wählt keine Bewerberinnen und Bewerber aus."
+    },
+    {
+      "szene": "gegenprobe",
+      "ab": 137.5,
+      "dauer": 4.28,
+      "luecke": 5.52,
+      "dehnung": 1.0,
+      "gesprochen": "Die Gegenprobe: dieselbe Frage, aber ohne vorab festgelegte Kriterien."
+    },
+    {
+      "szene": "gegenprobe",
+      "ab": 143.2,
+      "dauer": 3.95,
+      "luecke": 6.02,
+      "dehnung": 1.0,
+      "gesprochen": "Dann weiß niemand, worauf es ankommt , und am Ende entscheidet der Eindruck."
+    },
+    {
+      "szene": "gegenprobe",
+      "ab": 149.4,
+      "dauer": 3.04,
+      "luecke": 6.92,
+      "dehnung": 1.0,
+      "gesprochen": "Die gleiche Frage allein macht ein Gespräch noch nicht vergleichbar."
+    },
+    {
+      "szene": "fazit",
+      "ab": 156.5,
+      "dauer": 2.91,
+      "luecke": 4.42,
+      "dehnung": 1.0,
+      "gesprochen": "Alle bekommen dieselbe arbeitsbezogene Ausgangsfrage."
+    },
+    {
+      "szene": "fazit",
+      "ab": 161.1,
+      "dauer": 3.23,
+      "luecke": 4.42,
+      "dehnung": 1.0,
+      "gesprochen": "Die Kriterien stehen vorher fest und sind beobachtbar."
+    },
+    {
+      "szene": "fazit",
+      "ab": 165.7,
+      "dauer": 2.51,
+      "luecke": 4.12,
+      "dehnung": 1.0,
+      "gesprochen": "Ein Modell kann Fragen und Kriterien vorschlagen."
+    },
+    {
+      "szene": "fazit",
+      "ab": 170.0,
+      "dauer": 2.75,
+      "luecke": 6.32,
+      "dehnung": 1.0,
+      "gesprochen": "Auswertung und Auswahl bleiben bei geschulten Menschen."
+    },
+    {
+      "szene": "transfer",
+      "ab": 176.5,
+      "dauer": 3.92,
+      "luecke": 6.22,
+      "dehnung": 1.0,
+      "gesprochen": "Nimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele."
+    },
+    {
+      "szene": "transfer",
+      "ab": 182.9,
+      "dauer": 4.1,
+      "luecke": 6.92,
+      "dehnung": 1.0,
+      "gesprochen": "Welche arbeitsbezogene Frage und welche zwei Kriterien würdest du wählen?"
+    }
+  ]
+}

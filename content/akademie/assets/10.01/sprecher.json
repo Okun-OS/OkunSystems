@@ -1,0 +1,322 @@
+{
+  "kennung": "10.01",
+  "dateiversion": 1,
+  "stimme": "de_DE-thorsten-high",
+  "grundtempo": 1.0,
+  "sekunden": 222.0,
+  "woerterJeSekunde": 2.99,
+  "zeilen": [
+    {
+      "szene": "titel",
+      "ab": 0.6,
+      "dauer": 3.25,
+      "luecke": 4.62,
+      "dehnung": 1.0,
+      "gesprochen": "Automatisierung heißt nicht, dass ein Computer alles übernimmt."
+    },
+    {
+      "szene": "titel",
+      "ab": 5.4,
+      "dauer": 3.23,
+      "luecke": 5.92,
+      "dehnung": 1.0,
+      "gesprochen": "Es heißt: Jeder Schritt bekommt das Werkzeug, das zu ihm passt."
+    },
+    {
+      "szene": "fall",
+      "ab": 11.5,
+      "dauer": 3.23,
+      "luecke": 4.12,
+      "dehnung": 1.0,
+      "gesprochen": "Bei Talwera Tiem-Iwents sagt jemand in der Wochenbesprechung:"
+    },
+    {
+      "szene": "fall",
+      "ab": 15.8,
+      "dauer": 5.11,
+      "luecke": 6.22,
+      "dehnung": 1.0,
+      "gesprochen": "Bei jeder neuen Anfrage wird ein Ordner angelegt und eine individuelle Antwort verfasst."
+    },
+    {
+      "szene": "fall",
+      "ab": 22.2,
+      "dauer": 1.97,
+      "luecke": 2.82,
+      "dehnung": 1.0,
+      "gesprochen": "Das soll künftig automatisch laufen."
+    },
+    {
+      "szene": "fall",
+      "ab": 25.2,
+      "dauer": 3.33,
+      "luecke": 8.12,
+      "dehnung": 1.0,
+      "gesprochen": "Aber in diesem einen Satz stecken zwei sehr verschiedene Tätigkeiten."
+    },
+    {
+      "szene": "hand-auto",
+      "ab": 33.5,
+      "dauer": 4.72,
+      "luecke": 6.12,
+      "dehnung": 1.0,
+      "gesprochen": "Heute macht das jemand von Hand: Ordner anlegen, Anfrage lesen, Antwort schreiben."
+    },
+    {
+      "szene": "hand-auto",
+      "ab": 39.8,
+      "dauer": 3.97,
+      "luecke": 5.22,
+      "dehnung": 1.0,
+      "gesprochen": "Automatisiert entsteht der Ordner sofort, und ein Entwurf liegt bereit."
+    },
+    {
+      "szene": "hand-auto",
+      "ab": 45.2,
+      "dauer": 2.98,
+      "luecke": 6.12,
+      "dehnung": 1.0,
+      "gesprochen": "Die Frage ist nur: Wer oder was erledigt welchen Schritt?"
+    },
+    {
+      "szene": "denkpause",
+      "ab": 51.5,
+      "dauer": 4.37,
+      "luecke": 6.32,
+      "dehnung": 1.0,
+      "gesprochen": "Halte hier für einen Moment an. Trenne feste Regeln von sprachlicher Interpretation."
+    },
+    {
+      "szene": "denkpause",
+      "ab": 58.0,
+      "dauer": 1.54,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Schreib deine Lösung ruhig auf."
+    },
+    {
+      "szene": "regel-begriff",
+      "ab": 61.5,
+      "dauer": 3.81,
+      "luecke": 5.12,
+      "dehnung": 1.0,
+      "gesprochen": "Eine feste Regel liefert für dieselbe Eingabe immer dasselbe Ergebnis."
+    },
+    {
+      "szene": "regel-begriff",
+      "ab": 66.8,
+      "dauer": 3.25,
+      "luecke": 5.02,
+      "dehnung": 1.0,
+      "gesprochen": "Du kannst sie vollständig aufschreiben, bevor der erste Fall kommt."
+    },
+    {
+      "szene": "regel-begriff",
+      "ab": 72.0,
+      "dauer": 1.68,
+      "luecke": 4.32,
+      "dehnung": 1.0,
+      "gesprochen": "Dafür braucht es kein Sprachmodell."
+    },
+    {
+      "szene": "regel-demo",
+      "ab": 76.5,
+      "dauer": 1.3,
+      "luecke": 2.92,
+      "dehnung": 1.0,
+      "gesprochen": "Der Ordner ist so ein Fall."
+    },
+    {
+      "szene": "regel-demo",
+      "ab": 79.6,
+      "dauer": 4.56,
+      "luecke": 7.02,
+      "dehnung": 1.0,
+      "gesprochen": "Die Regel lautet: Kommt eine neue Anfrage, lege einen Ordner mit ihrer Nummer an."
+    },
+    {
+      "szene": "regel-demo",
+      "ab": 86.8,
+      "dauer": 4.84,
+      "luecke": 7.22,
+      "dehnung": 1.0,
+      "gesprochen": "Aus A siebzehn wird der Ordner A siebzehn , heute, morgen und beim tausendsten Mal."
+    },
+    {
+      "szene": "regel-demo",
+      "ab": 94.2,
+      "dauer": 3.06,
+      "luecke": 5.12,
+      "dehnung": 1.0,
+      "gesprochen": "Den Ordner erzeugt eine Regel aus der Anfrage I D."
+    },
+    {
+      "szene": "sprache-begriff",
+      "ab": 99.5,
+      "dauer": 1.52,
+      "luecke": 2.72,
+      "dehnung": 1.0,
+      "gesprochen": "Die Antwort ist etwas anderes."
+    },
+    {
+      "szene": "sprache-begriff",
+      "ab": 102.4,
+      "dauer": 4.79,
+      "luecke": 7.42,
+      "dehnung": 1.0,
+      "gesprochen": "Jede Anfrage ist freier Text, und was richtig ist, hängt davon ab, was gemeint ist."
+    },
+    {
+      "szene": "sprache-begriff",
+      "ab": 110.0,
+      "dauer": 2.25,
+      "luecke": 5.32,
+      "dehnung": 1.0,
+      "gesprochen": "Das lässt sich nicht vorab vollständig aufschreiben."
+    },
+    {
+      "szene": "modell-demo",
+      "ab": 115.5,
+      "dauer": 1.39,
+      "luecke": 2.52,
+      "dehnung": 1.0,
+      "gesprochen": "Hier hilft ein Sprachmodell."
+    },
+    {
+      "szene": "modell-demo",
+      "ab": 118.2,
+      "dauer": 4.16,
+      "luecke": 7.02,
+      "dehnung": 1.0,
+      "gesprochen": "Es liest die Anfrage und entwirft eine Antwort, die zu genau diesem Fall passt."
+    },
+    {
+      "szene": "modell-demo",
+      "ab": 125.4,
+      "dauer": 3.61,
+      "luecke": 6.42,
+      "dehnung": 1.0,
+      "gesprochen": "Zum Beispiel mit einer Rückfrage nach dem Ort, der in der Anfrage fehlt."
+    },
+    {
+      "szene": "modell-demo",
+      "ab": 132.0,
+      "dauer": 3.92,
+      "luecke": 8.32,
+      "dehnung": 1.0,
+      "gesprochen": "Wichtig ist das Wort Entwurf: Das Modell schlägt vor, es verschickt nichts."
+    },
+    {
+      "szene": "drei-sorten",
+      "ab": 140.5,
+      "dauer": 2.19,
+      "luecke": 4.12,
+      "dehnung": 1.0,
+      "gesprochen": "Damit hat der Ablauf drei Sorten von Schritten."
+    },
+    {
+      "szene": "drei-sorten",
+      "ab": 144.8,
+      "dauer": 3.7,
+      "luecke": 5.82,
+      "dehnung": 1.0,
+      "gesprochen": "Eine Regel legt den Ordner an. Ein Modell entwirft den Antworttext."
+    },
+    {
+      "szene": "drei-sorten",
+      "ab": 150.8,
+      "dauer": 3.03,
+      "luecke": 5.22,
+      "dehnung": 1.0,
+      "gesprochen": "Und ein Mensch gibt die Antwort frei, bevor sie hinausgeht."
+    },
+    {
+      "szene": "drei-sorten",
+      "ab": 156.2,
+      "dauer": 1.54,
+      "luecke": 5.12,
+      "dehnung": 1.0,
+      "gesprochen": "Die Freigabe bleibt beim Team."
+    },
+    {
+      "szene": "gegenprobe",
+      "ab": 161.5,
+      "dauer": 3.27,
+      "luecke": 5.72,
+      "dehnung": 1.0,
+      "gesprochen": "Und wenn man einfach alles dem Sprachmodell gibt , auch den Ordner?"
+    },
+    {
+      "szene": "gegenprobe",
+      "ab": 167.4,
+      "dauer": 5.43,
+      "luecke": 8.82,
+      "dehnung": 1.0,
+      "gesprochen": "Das ginge. Aber es wäre langsamer und teurer, und das Ergebnis wäre nicht verlässlich jedes Mal gleich."
+    },
+    {
+      "szene": "gegenprobe",
+      "ab": 176.4,
+      "dauer": 3.29,
+      "luecke": 4.82,
+      "dehnung": 1.0,
+      "gesprochen": "Ein Sprachmodell fürs Anlegen eines Ordners wäre unnötig."
+    },
+    {
+      "szene": "gegenprobe",
+      "ab": 181.4,
+      "dauer": 2.65,
+      "luecke": 5.92,
+      "dehnung": 1.0,
+      "gesprochen": "Nimm das einfachste Werkzeug, das den Schritt sicher erledigt."
+    },
+    {
+      "szene": "fazit",
+      "ab": 187.5,
+      "dauer": 3.52,
+      "luecke": 4.72,
+      "dehnung": 1.0,
+      "gesprochen": "Automatisieren heißt: jedem Schritt das passende Werkzeug geben."
+    },
+    {
+      "szene": "fazit",
+      "ab": 192.4,
+      "dauer": 3.19,
+      "luecke": 4.82,
+      "dehnung": 1.0,
+      "gesprochen": "Feste Regeln für alles, was sich vollständig aufschreiben lässt."
+    },
+    {
+      "szene": "fazit",
+      "ab": 197.4,
+      "dauer": 2.79,
+      "luecke": 5.02,
+      "dehnung": 1.0,
+      "gesprochen": "Ein Modell dort, wo Sprache gedeutet oder formuliert wird."
+    },
+    {
+      "szene": "fazit",
+      "ab": 202.6,
+      "dauer": 2.28,
+      "luecke": 5.72,
+      "dehnung": 1.0,
+      "gesprochen": "Und ein Mensch dort, wo etwas hinausgeht."
+    },
+    {
+      "szene": "transfer",
+      "ab": 208.5,
+      "dauer": 4.14,
+      "luecke": 6.32,
+      "dehnung": 1.0,
+      "gesprochen": "Nimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele."
+    },
+    {
+      "szene": "transfer",
+      "ab": 215.0,
+      "dauer": 3.22,
+      "luecke": 6.82,
+      "dehnung": 1.0,
+      "gesprochen": "Welcher Schritt ist eine feste Regel , und wo wird Sprache gedeutet?"
+    }
+  ]
+}

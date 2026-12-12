@@ -215,6 +215,8 @@ export type Nutzungsspur = {
   geraeteGesehen: number;
   wechsel: number;
   abgewieseneWiedergaben: number;
+  /** Tage, an denen ein Video auffällig oft geladen wurde. */
+  vielGeladen?: number;
 };
 
 /**
@@ -232,5 +234,7 @@ export function teilungsverdacht(spur: Nutzungsspur): number {
   if (spur.wechsel > 1) punkte += Math.min(20, (spur.wechsel - 1) * 10);
   // Der deutlichste Hinweis: Es wollten wirklich zwei gleichzeitig schauen.
   punkte += Math.min(30, spur.abgewieseneWiedergaben * 6);
+  // Wer ein Video mehrfach am Tag ganz lädt, sieht es nicht — er zieht es.
+  punkte += Math.min(30, (spur.vielGeladen ?? 0) * 15);
   return Math.min(100, punkte);
 }

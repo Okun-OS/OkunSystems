@@ -1,0 +1,431 @@
+{
+  "id": "13.04",
+  "moduleId": "13",
+  "type": "animated_video",
+  "template": "motion",
+  "version": 1,
+  "status": "draft",
+  "locale": "de-DE",
+  "title": "Deepfakes, Manipulation und Desinformation",
+  "workingTitle": "Media Verification",
+  "practiceCase": "Eine vertraute Stimme reicht nicht",
+  "minutes": 5,
+  "learningObjectives": [
+    "Du entwirfst einen Ablauf zur unabhängigen Bestätigung: stoppen, bekannter Weg, zweite Person, festhalten.",
+    "Du beurteilst eine Nachricht nach ihrer Herkunft — nicht danach, wie echt sie klingt.",
+    "Du verifizierst, statt einzelnen Erkennungsmerkmalen oder Erkennungswerkzeugen zu vertrauen."
+  ],
+  "sections": [
+    {
+      "type": "intro",
+      "title": "Einstieg",
+      "problem": "Eine angebliche Führungskraft verlangt per Sprachnachricht eine sofortige Änderung der Bankdaten.",
+      "body": "Eine Sprachnachricht, eine bekannte Stimme, eine eilige Bitte. Die Frage ist nicht, ob die Stimme echt klingt.\n\nDie Animation dauert gut drei Minuten. An einer Stelle hält sie an und fragt dich etwas — nimm dir die Zeit.\n\nDer Fall ist erfunden; die Animation enthält keine nachgebildete Stimme und kein gefälschtes Bild. Die Lektion ist keine Beratung im Einzelfall: Welche Abläufe in deinem Unternehmen gelten, legen die dort Verantwortlichen fest."
+    },
+    {
+      "type": "stage",
+      "title": "Animation",
+      "instruction": "Leertaste startet und hält an, die Pfeiltasten springen fünf Sekunden, M schaltet den Ton. Unter der Animation stehen Kapitel und Transkript. Die Stimme ist synthetisch erzeugt; der Sprechertext läuft als Untertitel mit."
+    },
+    {
+      "type": "transfer",
+      "title": "Übertragung",
+      "question": "Für welche Vorgänge in deinem Umfeld — Zahlungen, Zugänge, Stammdaten — gibt es einen bekannten zweiten Kontaktweg?",
+      "hint": "Nimm einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele. Was würdest du genauso machen, und an welcher Stelle brauchst du eine andere Entscheidung?"
+    }
+  ],
+  "assets": [
+    {
+      "id": "sprecher",
+      "kind": "audio",
+      "path": "13.04/sprecher.mp3"
+    }
+  ],
+  "runtimeAi": false,
+  "completionPolicy": "self_mark",
+  "featureFlags": [
+    "interaktive_lektionen"
+  ],
+  "sources": [
+    {
+      "title": "Produktionsmappe 13.04 · Arbeitsfassung 01",
+      "note": "Praxisfall „Eine vertraute Stimme reicht nicht“, Auftrag und Musterlösung. Vermerk der Mappe: Fachprüfung vor Dreh und Veröffentlichung erforderlich. Keine Einzelfallberatung."
+    }
+  ],
+  "review": {
+    "editorial": false,
+    "technical": false,
+    "legal": false
+  },
+  "alternative": "# Deepfakes, Manipulation und Desinformation\n\nStimmen, Gesichter und Texte lassen sich heute täuschend echt nachbilden. Was schützt, ist kein geschultes Ohr — sondern ein Ablauf.\n\n*Diese Lektion ist keine Beratung im Einzelfall. Welche Abläufe in deinem Unternehmen gelten, legen die dort Verantwortlichen fest.*\n\n## Der Praxisfall: Eine vertraute Stimme reicht nicht\n\n**„Eine angebliche Führungskraft verlangt per Sprachnachricht eine sofortige Änderung der Bankdaten.“**\n\nDrei Merkmale fallen auf: eine vertraute Stimme, Zeitdruck — und es geht um Geld.\n\nDie Aufgabe: Entwirf den Ablauf zur unabhängigen Bestätigung ohne der Nachricht zu folgen.\n\n## Erkennen oder bestätigen\n\n| Weg | Was man tut | Verlässlich? |\n| --- | --- | --- |\n| Erkennen | hinhören: Klingt die Stimme künstlich? Gibt es Aussetzer? | Nein — gute Fälschungen fallen nicht auf, und echte Aufnahmen klingen manchmal seltsam. |\n| Bestätigen | auf einem anderen, bereits bekannten Weg nachfragen | Ja — gleich, wie echt es klingt. |\n\n## Unabhängige Bestätigung\n\n1. **Stoppen:** Die Änderung wird nicht ausgeführt.\n2. **Bekannter Weg:** Rückruf unter der hinterlegten Nummer — nicht unter der aus der Nachricht.\n3. **Zweite Person:** Eine zweite zuständige Person prüft den Vorgang.\n4. **Festhalten:** Vorgang und Ergebnis werden notiert.\n\nDer Nachricht nicht folgen — auch nicht für die Rückfrage.\n\n## Herkunft\n\nWoher eine Nachricht kommt, zeigt nicht ihr Inhalt, sondern ihr Weg: Kanal, Absender, bisheriger Kontakt. Eine Sprachnachricht von unbekannter Nummer hat keine belegte Herkunft — gleich, wessen Stimme zu hören ist.\n\n## Was den Fall entscheidet\n\n**Stoppe die Änderung und nutze einen bereits bekannten Kontaktweg. Eine zweite zuständige Person prüft den Vorgang. Ob die Stimme künstlich klingt, entscheidet den Fall nicht.**\n\n## Die Gegenprobe\n\nAngenommen, die Nachricht war echt: Dann kostet der Ablauf ein paar Minuten. War sie gefälscht, verhindert er den Schaden. Deshalb gilt er immer — nicht nur bei Verdacht.\n\n## Dasselbe Prinzip bei Bildern und Meldungen\n\n- **Quelle:** Wer hat es zuerst veröffentlicht?\n- **Bestätigung:** Berichtet eine unabhängige Stelle dasselbe?\n- **Grenze:** Werkzeuge zur Erkennung können helfen, irren aber in beide Richtungen.\n\nVerifizieren statt einem einzelnen Merkmal vertrauen.\n\n## Das nimmst du mit\n\n- Eine vertraute Stimme belegt keine Herkunft.\n- Stoppen, auf bekanntem Weg nachfragen, zweite Person, festhalten.\n- Der Ablauf gilt immer — nicht erst bei Verdacht.\n- Verifizieren statt einzelnen Erkennungsmerkmalen vertrauen.\n\n## Übertragung\n\nFür welche Vorgänge in deinem Umfeld — Zahlungen, Zugänge, Stammdaten — gibt es einen bekannten zweiten Kontaktweg?\n",
+  "next": "13.05",
+  "content": {
+    "fps": 30,
+    "ton": "sprecher",
+    "szenen": [
+      {
+        "id": "titel",
+        "art": "titel",
+        "dauer": 12,
+        "kapitel": "Einstieg",
+        "kennung": "13.04",
+        "titel": "Deepfakes, Manipulation und Desinformation",
+        "untertitel": "Eine vertraute Stimme reicht nicht",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Stimmen, Gesichter und Texte lassen sich heute täuschend echt nachbilden."
+          },
+          {
+            "at": 6.4,
+            "text": "Was schützt, ist kein geschultes Ohr — sondern ein Ablauf."
+          }
+        ]
+      },
+      {
+        "id": "fall",
+        "art": "fallstudie",
+        "dauer": 19,
+        "kapitel": "Der Praxisfall",
+        "ueberschrift": "Eine Sprachnachricht",
+        "absender": "Sprachnachricht · unbekannte Nummer",
+        "nachricht": "Eine angebliche Führungskraft verlangt per Sprachnachricht eine sofortige Änderung der Bankdaten.",
+        "markierung": "sofortige Änderung der Bankdaten",
+        "notizen": [
+          {
+            "at": 11.6,
+            "text": "Vertraute Stimme"
+          },
+          {
+            "at": 13.4,
+            "text": "Zeitdruck"
+          },
+          {
+            "at": 15.0,
+            "text": "Es geht um Geld"
+          }
+        ],
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Der Fall aus einer Buchhaltung."
+          },
+          {
+            "at": 4.0,
+            "text": "Eine angebliche Führungskraft verlangt per Sprachnachricht eine sofortige Änderung der Bankdaten."
+          },
+          {
+            "at": 11.6,
+            "text": "Drei Merkmale fallen auf: eine vertraute Stimme, Zeitdruck — und es geht um Geld."
+          }
+        ]
+      },
+      {
+        "id": "denkpause",
+        "art": "frage",
+        "dauer": 11,
+        "ueberschrift": "Denkpause",
+        "haltepunkt": true,
+        "frage": "Was tust du als Erstes — und was tust du ausdrücklich nicht?",
+        "hinweis": "Ein Ablauf zur unabhängigen Bestätigung.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Halte hier für einen Moment an."
+          },
+          {
+            "at": 4.0,
+            "text": "Entwirf den Ablauf zur unabhängigen Bestätigung ohne der Nachricht zu folgen."
+          }
+        ]
+      },
+      {
+        "id": "wege",
+        "art": "vergleich",
+        "dauer": 23,
+        "kapitel": "Erkennen oder bestätigen",
+        "ueberschrift": "Zwei Wege, damit umzugehen",
+        "etikett": "Verlässlich?",
+        "spalten": [
+          {
+            "titel": "Erkennen",
+            "kern": "Hinhören: Klingt die Stimme künstlich? Gibt es Aussetzer?",
+            "urteil": "Nein — gute Fälschungen fallen nicht auf.",
+            "ton": "generativ"
+          },
+          {
+            "titel": "Bestätigen",
+            "kern": "Auf einem anderen, bekannten Weg nachfragen.",
+            "urteil": "Ja — gleich, wie echt es klingt.",
+            "ton": "lernen"
+          }
+        ],
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Es gibt zwei Wege, damit umzugehen."
+          },
+          {
+            "at": 4.0,
+            "text": "Erkennen: genau hinhören, ob die Stimme künstlich klingt."
+          },
+          {
+            "at": 8.8,
+            "text": "Darauf ist kein Verlass. Gute Fälschungen fallen nicht auf, und echte Aufnahmen klingen manchmal seltsam."
+          },
+          {
+            "at": 17.0,
+            "text": "Bestätigen: auf einem anderen, bereits bekannten Weg nachfragen."
+          }
+        ]
+      },
+      {
+        "id": "ablauf",
+        "art": "prozess",
+        "dauer": 25,
+        "kapitel": "Der Ablauf",
+        "ueberschrift": "Unabhängige Bestätigung",
+        "schritte": [
+          {
+            "titel": "Stoppen",
+            "text": "Die Änderung nicht ausführen.",
+            "ton": "regel"
+          },
+          {
+            "titel": "Bekannter Weg",
+            "text": "Rückruf unter der hinterlegten Nummer.",
+            "ton": "lernen"
+          },
+          {
+            "titel": "Zweite Person",
+            "text": "Eine zweite zuständige Person prüft.",
+            "ton": "lernen"
+          },
+          {
+            "titel": "Festhalten",
+            "text": "Vorgang und Ergebnis notieren.",
+            "ton": "tief"
+          }
+        ],
+        "fazit": "Der Nachricht nicht folgen — auch nicht für die Rückfrage.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Der Ablauf hat vier Schritte."
+          },
+          {
+            "at": 4.0,
+            "text": "Stoppen: Die Änderung wird nicht ausgeführt."
+          },
+          {
+            "at": 7.9,
+            "text": "Nachfragen auf einem bekannten Weg: Rückruf unter der hinterlegten Nummer, nicht unter der aus der Nachricht."
+          },
+          {
+            "at": 16.4,
+            "text": "Eine zweite zuständige Person prüft den Vorgang."
+          },
+          {
+            "at": 20.6,
+            "text": "Und das Ergebnis wird festgehalten."
+          }
+        ]
+      },
+      {
+        "id": "herkunft",
+        "art": "definition",
+        "dauer": 16,
+        "begriff": "Herkunft",
+        "erklaerung": "Woher eine Nachricht kommt, zeigt nicht ihr Inhalt, sondern ihr Weg: Kanal, Absender, bisheriger Kontakt.",
+        "beispiel": "Eine Sprachnachricht von unbekannter Nummer hat keine belegte Herkunft — gleich, wessen Stimme zu hören ist.",
+        "ton": "regel",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Entscheidend ist die Herkunft, nicht der Klang."
+          },
+          {
+            "at": 4.6,
+            "text": "Woher eine Nachricht kommt, zeigt ihr Weg: der Kanal, der Absender, der bisherige Kontakt."
+          },
+          {
+            "at": 11.7,
+            "text": "Eine Stimme allein belegt keine Herkunft."
+          }
+        ]
+      },
+      {
+        "id": "entscheidet",
+        "art": "vergleich",
+        "dauer": 16,
+        "kapitel": "Auflösung",
+        "ueberschrift": "Was den Fall entscheidet",
+        "etikett": "Entscheidet den Fall?",
+        "spalten": [
+          {
+            "titel": "Klang der Stimme",
+            "kern": "Klingt echt — oder künstlich.",
+            "urteil": "Nein.",
+            "ton": "generativ"
+          },
+          {
+            "titel": "Bekannter Kontaktweg",
+            "kern": "Rückruf unter der hinterlegten Nummer.",
+            "urteil": "Ja.",
+            "ton": "lernen"
+          },
+          {
+            "titel": "Zweite Person",
+            "kern": "Prüft, bevor Bankdaten geändert werden.",
+            "urteil": "Ja.",
+            "ton": "lernen"
+          }
+        ],
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Stoppe die Änderung und nutze einen bereits bekannten Kontaktweg."
+          },
+          {
+            "at": 5.9,
+            "text": "Eine zweite zuständige Person prüft den Vorgang."
+          },
+          {
+            "at": 10.1,
+            "text": "Ob die Stimme künstlich klingt, entscheidet den Fall nicht."
+          }
+        ]
+      },
+      {
+        "id": "gegenprobe",
+        "art": "vergleich",
+        "dauer": 17,
+        "ueberschrift": "Gegenprobe: Die Nachricht war echt",
+        "etikett": "Ergebnis",
+        "spalten": [
+          {
+            "titel": "Nachricht gefälscht",
+            "kern": "Der Rückruf ergibt: Niemand hat das verlangt.",
+            "urteil": "Schaden verhindert.",
+            "ton": "lernen"
+          },
+          {
+            "titel": "Nachricht echt",
+            "kern": "Der Rückruf bestätigt den Wunsch.",
+            "urteil": "Wenige Minuten Verzögerung.",
+            "ton": "tief"
+          }
+        ],
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Die Gegenprobe: Angenommen, die Nachricht war echt."
+          },
+          {
+            "at": 4.9,
+            "text": "Dann kostet der Ablauf ein paar Minuten."
+          },
+          {
+            "at": 8.6,
+            "text": "War sie gefälscht, verhindert er den Schaden. Deshalb gilt er immer — nicht nur bei Verdacht."
+          }
+        ]
+      },
+      {
+        "id": "meldungen",
+        "art": "prozess",
+        "dauer": 19,
+        "kapitel": "Bilder und Meldungen",
+        "ueberschrift": "Dasselbe Prinzip bei Bildern und Meldungen",
+        "schritte": [
+          {
+            "titel": "Quelle",
+            "text": "Wer hat es zuerst veröffentlicht?",
+            "ton": "regel"
+          },
+          {
+            "titel": "Bestätigung",
+            "text": "Berichtet eine unabhängige Stelle dasselbe?",
+            "ton": "lernen"
+          },
+          {
+            "titel": "Grenze",
+            "text": "Erkennungswerkzeuge irren in beide Richtungen.",
+            "ton": "generativ"
+          }
+        ],
+        "fazit": "Verifizieren statt einem einzelnen Merkmal vertrauen.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Dasselbe Prinzip gilt für Bilder, Videos und Meldungen."
+          },
+          {
+            "at": 5.2,
+            "text": "Wer hat es zuerst veröffentlicht?"
+          },
+          {
+            "at": 8.7,
+            "text": "Bestätigt eine unabhängige Stelle dasselbe?"
+          },
+          {
+            "at": 12.6,
+            "text": "Werkzeuge zur Erkennung können helfen, irren aber in beide Richtungen."
+          }
+        ]
+      },
+      {
+        "id": "fazit",
+        "art": "zusammenfassung",
+        "dauer": 20,
+        "kapitel": "Zusammenfassung",
+        "ueberschrift": "Das nimmst du mit",
+        "punkte": [
+          "Eine vertraute Stimme belegt keine Herkunft.",
+          "Stoppen, auf bekanntem Weg nachfragen, zweite Person, festhalten.",
+          "Der Ablauf gilt immer — nicht erst bei Verdacht.",
+          "Verifizieren statt einzelnen Erkennungsmerkmalen vertrauen."
+        ],
+        "ausblick": "Weiter mit 13.05 · Prompt Injection und KI-Sicherheitsrisiken",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Eine vertraute Stimme belegt keine Herkunft."
+          },
+          {
+            "at": 4.4,
+            "text": "Stoppen, auf bekanntem Weg nachfragen, zweite Person, festhalten."
+          },
+          {
+            "at": 9.8,
+            "text": "Der Ablauf gilt immer — nicht erst bei Verdacht."
+          },
+          {
+            "at": 14.0,
+            "text": "Verifizieren statt einzelnen Erkennungsmerkmalen vertrauen."
+          }
+        ]
+      },
+      {
+        "id": "transfer",
+        "art": "frage",
+        "dauer": 14,
+        "kapitel": "Übertragung",
+        "ueberschrift": "Jetzt dein Fall",
+        "haltepunkt": false,
+        "frage": "Für welche Vorgänge in deinem Umfeld — Zahlungen, Zugänge, Stammdaten — gibt es einen bekannten zweiten Kontaktweg?",
+        "hinweis": "Nimm einen eigenen Fall und ersetze die Angaben durch erfundene.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Nimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele."
+          },
+          {
+            "at": 6.9,
+            "text": "Für welche Vorgänge in deinem Umfeld gibt es einen bekannten zweiten Kontaktweg?"
+          }
+        ]
+      }
+    ]
+  }
+}

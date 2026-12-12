@@ -1,0 +1,460 @@
+{
+  "id": "01.02",
+  "moduleId": "01",
+  "type": "animated_video",
+  "template": "motion",
+  "version": 1,
+  "status": "draft",
+  "locale": "de-DE",
+  "title": "Eine neue technologische Ära",
+  "workingTitle": "Technologischer Wandel",
+  "practiceCase": "Entwurf oder Entscheidung?",
+  "minutes": 6,
+  "learningObjectives": [
+    "Du erklärst, welche Art von Arbeit Maschine, Computer, Internet und generative KI jeweils abnehmen.",
+    "Du unterscheidest Automatisierung von generativer KI.",
+    "Du trennst in einer Antwort belegte Angaben von ergänzten — und Formulieren von Entscheiden."
+  ],
+  "sections": [
+    {
+      "type": "intro",
+      "title": "Einstieg",
+      "problem": "Für zwölf Personen ist der 8. Mai reserviert. Tatsächlich steht nur Mai in der Anfrage.",
+      "body": "Eine Anfrage bei Talvera Teamevents, eine Antwort aus einem Sprachmodell — und ein Datum, das niemand genannt hat.\n\nAn diesem kleinen Fall lässt sich zeigen, was an der neuen Technik neu ist: Sie formuliert. Und was sie nicht tut: nachsehen, prüfen, entscheiden.\n\nDie Animation dauert knapp vier Minuten. An einer Stelle hält sie an und fragt dich etwas — nimm dir die Zeit. Talvera Teamevents und der Fall sind erfunden."
+    },
+    {
+      "type": "stage",
+      "title": "Animation",
+      "instruction": "Leertaste startet und hält an, die Pfeiltasten springen fünf Sekunden, M schaltet den Ton. Unter der Animation stehen Kapitel und Transkript. Die Stimme ist synthetisch erzeugt; der Sprechertext läuft als Untertitel mit."
+    },
+    {
+      "type": "transfer",
+      "title": "Übertragung",
+      "question": "Wo in deiner Arbeit entsteht ein Entwurf — und wer oder was trifft die Entscheidung?",
+      "hint": "Nimm einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele. Was würdest du genauso machen, und an welcher Stelle brauchst du eine andere Entscheidung?"
+    }
+  ],
+  "assets": [
+    {
+      "id": "sprecher",
+      "kind": "audio",
+      "path": "01.02/sprecher.mp3"
+    }
+  ],
+  "runtimeAi": false,
+  "completionPolicy": "self_mark",
+  "featureFlags": [
+    "interaktive_lektionen"
+  ],
+  "sources": [
+    {
+      "title": "Produktionsmappe 01.02 · Arbeitsfassung 01",
+      "note": "Praxisfall „Entwurf oder Entscheidung?“, Auftrag und Musterlösung."
+    }
+  ],
+  "review": {
+    "editorial": false,
+    "technical": false,
+    "legal": false
+  },
+  "alternative": "# Eine neue technologische Ära\n\nJede große Technik hat verändert, wie wir arbeiten. Die Frage war jedes Mal dieselbe: Was genau nimmt sie uns ab?\n\n## Vier Wellen\n\n| Welle | Was sie übernimmt | Was daraus wurde |\n| --- | --- | --- |\n| Maschine | Kraft: heben, ziehen, antreiben | die Fabrik, die viele gleiche Stücke fertigt |\n| Computer | Rechnen und Ablegen | Verwaltung in Software: Buchhaltung, Lager, Lohn |\n| Internet | Verbreiten und Verbinden | Handel und Dienste ohne Ladentür |\n| Generative KI | Formulieren und Deuten | Entwürfe in Sekunden: Texte, Zusammenfassungen, erste Auswertungen |\n\nNeu war jedes Mal auch das Geschäft, nicht nur das Werkzeug.\n\n## Automatisierung ist nicht KI\n\n- **Automatisierung** führt aus, was jemand vorher festgelegt hat — jedes Mal gleich, für Fälle, die jemand vorab beschrieben hat.\n- **Generative KI** erzeugt einen Vorschlag für einen Fall, den niemand vorab beschrieben hat. Der Vorschlag klingt plausibel. Geprüft ist er damit nicht.\n\n## Der Praxisfall: Entwurf oder Entscheidung?\n\nBei Talvera Teamevents kommt diese Anfrage an: **„Wir möchten im Mai mit zwölf Personen ein Teamevent machen. Ist das möglich?“**\n\nZwölf Personen stehen da. Der Mai steht da. Ein bestimmter Tag steht nicht da.\n\nEin Sprachmodell entwirft darauf in Sekunden eine Antwort: „Vielen Dank für Ihre Anfrage! Für zwölf Personen ist der 8. Mai reserviert. Wir freuen uns auf Sie.“ Das liest sich gut. Aber woher kommt der 8. Mai?\n\n**Für zwölf Personen ist der 8. Mai reserviert. Tatsächlich steht nur Mai in der Anfrage.**\n\nDie Aufgabe: Vergleiche eine freie Antwort mit einer Antwort, die nur belegte Details enthalten darf.\n\n## Belegt\n\nEine Angabe ist belegt, wenn du zeigen kannst, wo sie steht: in der Anfrage, im Kalender, im Vertrag. Alles andere ist eine Annahme — auch wenn es gut klingt.\n\n| | Wortlaut | Urteil |\n| --- | --- | --- |\n| Freie Antwort | „Für zwölf Personen ist der 8. Mai reserviert.“ | Der Tag ist ergänzt. Reserviert ist nichts. |\n| Nur Belegtes | „Gern für zwölf Personen im Mai. Welcher Tag passt Ihnen? Wir prüfen dann unseren Kalender.“ | Enthält nur, was in der Anfrage steht — und fragt nach dem Rest. |\n\nDen Tag hat das Modell ergänzt, weil eine Zusage mit Datum vollständiger klingt.\n\n## Formulieren und Buchen\n\n**Die KI kann in Sekunden eine höfliche Mail entwerfen. Ob ein Termin frei ist, muss der Kalender zeigen. Das ist der Unterschied zwischen Formulieren und Buchen.**\n\n- **Modell:** entwirft die Mail.\n- **Kalender:** zeigt, ob ein Termin frei ist.\n- **Mensch:** entscheidet und sagt zu — nachdem er beides gesehen hat.\n\nEin Entwurf ist keine Entscheidung.\n\n## Das nimmst du mit\n\n- Jede technische Welle nimmt eine andere Art von Arbeit ab.\n- Automatisierung führt Festgelegtes aus, generative KI macht Vorschläge.\n- Ein flüssiger Text ist kein Beleg.\n- Formulieren kann das Modell. Buchen muss der Kalender, zusagen ein Mensch.\n\n## Übertragung\n\nWo in deiner Arbeit entsteht ein Entwurf — und wer oder was trifft die Entscheidung?\n",
+  "next": "01.03",
+  "content": {
+    "fps": 30,
+    "ton": "sprecher",
+    "szenen": [
+      {
+        "id": "titel",
+        "art": "titel",
+        "dauer": 11,
+        "kapitel": "Einstieg",
+        "kennung": "01.02",
+        "titel": "Eine neue technologische Ära",
+        "untertitel": "Was KI uns abnimmt — und was nicht",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Jede große Technik hat verändert, wie wir arbeiten."
+          },
+          {
+            "at": 4.9,
+            "text": "Die Frage war jedes Mal dieselbe: Was genau nimmt sie uns ab?"
+          }
+        ]
+      },
+      {
+        "id": "wellen",
+        "art": "prozess",
+        "dauer": 25,
+        "kapitel": "Vier Wellen",
+        "ueberschrift": "Vier Wellen — und was jede übernimmt",
+        "schritte": [
+          {
+            "titel": "Maschine",
+            "text": "Übernimmt Kraft: heben, ziehen, antreiben.",
+            "ton": "regel"
+          },
+          {
+            "titel": "Computer",
+            "text": "Übernimmt Rechnen und Ablegen.",
+            "ton": "lernen"
+          },
+          {
+            "titel": "Internet",
+            "text": "Übernimmt Verbreiten und Verbinden.",
+            "ton": "tief"
+          },
+          {
+            "titel": "KI",
+            "text": "Übernimmt Formulieren und Deuten.",
+            "ton": "generativ"
+          }
+        ],
+        "fazit": "Jede Welle nimmt eine andere Art von Arbeit ab.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Die Maschine hat uns Kraft abgenommen: heben, ziehen, antreiben."
+          },
+          {
+            "at": 5.8,
+            "text": "Der Computer das Rechnen und das Ablegen."
+          },
+          {
+            "at": 9.5,
+            "text": "Das Internet das Verbreiten: Eine Nachricht erreicht in Sekunden die ganze Welt."
+          },
+          {
+            "at": 16.0,
+            "text": "Und generative KI nimmt uns etwas ab, das bisher Menschen vorbehalten war: formulieren und deuten."
+          }
+        ]
+      },
+      {
+        "id": "geschaeft",
+        "art": "prozess",
+        "dauer": 27,
+        "ueberschrift": "Was daraus wurde",
+        "schritte": [
+          {
+            "titel": "Fabrik",
+            "text": "Viele gleiche Stücke statt Einzelanfertigung.",
+            "ton": "regel"
+          },
+          {
+            "titel": "Software",
+            "text": "Buchhaltung, Lager und Lohn im Rechner.",
+            "ton": "lernen"
+          },
+          {
+            "titel": "Onlinehandel",
+            "text": "Verkaufen und beraten ohne Ladentür.",
+            "ton": "tief"
+          },
+          {
+            "titel": "Entwürfe",
+            "text": "Texte und erste Auswertungen in Sekunden.",
+            "ton": "generativ"
+          }
+        ],
+        "fazit": "Neu war jedes Mal auch das Geschäft, nicht nur das Werkzeug.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Mit jeder Welle entstanden neue Geschäfte."
+          },
+          {
+            "at": 4.3,
+            "text": "Aus der Maschine die Fabrik, die viele gleiche Stücke fertigt."
+          },
+          {
+            "at": 9.5,
+            "text": "Aus dem Computer die Verwaltung in Software: Buchhaltung, Lager, Lohn."
+          },
+          {
+            "at": 15.2,
+            "text": "Aus dem Internet Handel und Dienste ohne Ladentür."
+          },
+          {
+            "at": 19.5,
+            "text": "Und mit KI entstehen Entwürfe in Sekunden: Texte, Zusammenfassungen, erste Auswertungen."
+          }
+        ]
+      },
+      {
+        "id": "unterschied",
+        "art": "vergleich",
+        "dauer": 24,
+        "kapitel": "Automatisierung und KI",
+        "ueberschrift": "Automatisierung ist nicht KI",
+        "etikett": "Ergebnis",
+        "spalten": [
+          {
+            "titel": "Automatisierung",
+            "kern": "Führt aus, was vorher festgelegt wurde.",
+            "urteil": "Jedes Mal gleich — für Fälle, die jemand vorab beschrieben hat.",
+            "ton": "regel"
+          },
+          {
+            "titel": "Generative KI",
+            "kern": "Erzeugt einen Vorschlag für einen Fall, den niemand vorab beschrieben hat.",
+            "urteil": "Plausibel formuliert — aber nicht geprüft.",
+            "ton": "generativ"
+          }
+        ],
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Wichtig ist eine Unterscheidung, die oft verloren geht."
+          },
+          {
+            "at": 5.2,
+            "text": "Automatisierung führt aus, was jemand vorher festgelegt hat — jedes Mal gleich."
+          },
+          {
+            "at": 11.5,
+            "text": "Generative KI erzeugt einen Vorschlag für einen Fall, den niemand vorab beschrieben hat."
+          },
+          {
+            "at": 18.5,
+            "text": "Der Vorschlag klingt plausibel. Geprüft ist er damit nicht."
+          }
+        ]
+      },
+      {
+        "id": "fall",
+        "art": "fallstudie",
+        "dauer": 20,
+        "kapitel": "Der Praxisfall",
+        "ueberschrift": "Eine Anfrage bei Talvera Teamevents",
+        "absender": "Anfrage per E-Mail",
+        "nachricht": "Wir möchten im Mai mit zwölf Personen ein Teamevent machen. Ist das möglich?",
+        "markierung": "im Mai mit zwölf Personen",
+        "notizen": [
+          {
+            "at": 11.7,
+            "text": "Zwölf Personen, Mai — steht da"
+          },
+          {
+            "at": 15.5,
+            "text": "Ein Tag — steht nicht da"
+          }
+        ],
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Ein Beispiel. Bei Talvera Teamevents kommt diese Anfrage an."
+          },
+          {
+            "at": 5.5,
+            "text": "Wir möchten im Mai mit zwölf Personen ein Teamevent machen. Ist das möglich?"
+          },
+          {
+            "at": 11.7,
+            "text": "Zwölf Personen stehen da. Der Mai steht da."
+          },
+          {
+            "at": 15.5,
+            "text": "Ein bestimmter Tag steht nicht da."
+          }
+        ]
+      },
+      {
+        "id": "frei",
+        "art": "demo_generator",
+        "dauer": 17,
+        "ueberschrift": "Die freie Antwort",
+        "eingabe": "Wir möchten im Mai mit zwölf Personen ein Teamevent machen. Ist das möglich?",
+        "ausgabe": "Vielen Dank für Ihre Anfrage! Für zwölf Personen ist der 8. Mai reserviert. Wir freuen uns auf Sie.",
+        "fazit": "Höflich, flüssig — und der 8. Mai steht nirgends.",
+        "hinweis": "Schematische Darstellung — keine Ausgabe eines echten Modells.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Ein Sprachmodell entwirft darauf in Sekunden eine Antwort."
+          },
+          {
+            "at": 5.4,
+            "text": "Vielen Dank für Ihre Anfrage! Für zwölf Personen ist der 8. Mai reserviert."
+          },
+          {
+            "at": 11.5,
+            "text": "Das liest sich gut. Aber woher kommt der 8. Mai?"
+          }
+        ]
+      },
+      {
+        "id": "denkpause",
+        "art": "frage",
+        "dauer": 12,
+        "ueberschrift": "Denkpause",
+        "haltepunkt": true,
+        "frage": "Welche Angaben in dieser Antwort sind belegt — und welche nicht?",
+        "hinweis": "Vergleiche die Antwort Wort für Wort mit der Anfrage.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Halte hier für einen Moment an."
+          },
+          {
+            "at": 4.0,
+            "text": "Vergleiche eine freie Antwort mit einer Antwort, die nur belegte Details enthalten darf."
+          }
+        ]
+      },
+      {
+        "id": "belegt",
+        "art": "definition",
+        "dauer": 14,
+        "kapitel": "Auflösung",
+        "begriff": "Belegt",
+        "erklaerung": "Eine Angabe ist belegt, wenn du zeigen kannst, wo sie steht: in der Anfrage, im Kalender, im Vertrag.",
+        "beispiel": "„Zwölf Personen“ — steht in der Anfrage.",
+        "ton": "lernen",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Belegt heißt: Du kannst zeigen, wo es steht."
+          },
+          {
+            "at": 4.4,
+            "text": "In der Anfrage, im Kalender, im Vertrag."
+          },
+          {
+            "at": 8.1,
+            "text": "Alles andere ist eine Annahme — auch wenn es gut klingt."
+          }
+        ]
+      },
+      {
+        "id": "vergleich",
+        "art": "vergleich",
+        "dauer": 21,
+        "ueberschrift": "Frei oder belegt",
+        "etikett": "Befund",
+        "spalten": [
+          {
+            "titel": "Freie Antwort",
+            "kern": "„Für zwölf Personen ist der 8. Mai reserviert.“",
+            "urteil": "Der Tag ist ergänzt. Reserviert ist nichts.",
+            "ton": "generativ"
+          },
+          {
+            "titel": "Nur Belegtes",
+            "kern": "„Gern für zwölf Personen im Mai. Welcher Tag passt Ihnen? Wir prüfen dann unseren Kalender.“",
+            "urteil": "Enthält nur, was in der Anfrage steht — und fragt nach dem Rest.",
+            "ton": "lernen"
+          }
+        ],
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Für zwölf Personen ist der 8. Mai reserviert. Tatsächlich steht nur Mai in der Anfrage."
+          },
+          {
+            "at": 7.4,
+            "text": "Den Tag hat das Modell ergänzt, weil eine Zusage mit Datum vollständiger klingt."
+          },
+          {
+            "at": 13.8,
+            "text": "Die zweite Antwort enthält nur, was belegt ist — und fragt nach dem, was fehlt."
+          }
+        ]
+      },
+      {
+        "id": "buchen",
+        "art": "prozess",
+        "dauer": 20,
+        "ueberschrift": "Formulieren und Buchen",
+        "schritte": [
+          {
+            "titel": "Modell",
+            "text": "Entwirft in Sekunden eine höfliche Mail.",
+            "ton": "generativ"
+          },
+          {
+            "titel": "Kalender",
+            "text": "Zeigt, ob ein Termin frei ist.",
+            "ton": "regel"
+          },
+          {
+            "titel": "Mensch",
+            "text": "Entscheidet und sagt zu.",
+            "ton": "lernen"
+          }
+        ],
+        "fazit": "Ein Entwurf ist keine Entscheidung.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Die KI kann in Sekunden eine höfliche Mail entwerfen."
+          },
+          {
+            "at": 5.1,
+            "text": "Ob ein Termin frei ist, muss der Kalender zeigen."
+          },
+          {
+            "at": 9.3,
+            "text": "Das ist der Unterschied zwischen Formulieren und Buchen."
+          },
+          {
+            "at": 14.1,
+            "text": "Und die Zusage gibt ein Mensch, der beides gesehen hat."
+          }
+        ]
+      },
+      {
+        "id": "fazit",
+        "art": "zusammenfassung",
+        "dauer": 22,
+        "kapitel": "Zusammenfassung",
+        "ueberschrift": "Das nimmst du mit",
+        "punkte": [
+          "Jede technische Welle nimmt eine andere Art von Arbeit ab.",
+          "Automatisierung führt Festgelegtes aus, generative KI macht Vorschläge.",
+          "Ein flüssiger Text ist kein Beleg.",
+          "Formulieren kann das Modell. Buchen muss der Kalender, zusagen ein Mensch."
+        ],
+        "ausblick": "Weiter mit 01.03 · Was künstliche Intelligenz wirklich ist",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Jede technische Welle nimmt eine andere Art von Arbeit ab."
+          },
+          {
+            "at": 5.4,
+            "text": "Automatisierung führt Festgelegtes aus, generative KI macht Vorschläge."
+          },
+          {
+            "at": 11.2,
+            "text": "Ein flüssiger Text ist kein Beleg."
+          },
+          {
+            "at": 14.7,
+            "text": "Formulieren kann das Modell. Buchen muss der Kalender, zusagen ein Mensch."
+          }
+        ]
+      },
+      {
+        "id": "transfer",
+        "art": "frage",
+        "dauer": 15,
+        "kapitel": "Übertragung",
+        "ueberschrift": "Jetzt dein Fall",
+        "haltepunkt": false,
+        "frage": "Wo in deiner Arbeit entsteht ein Entwurf — und wer oder was trifft die Entscheidung?",
+        "hinweis": "Nimm einen eigenen Fall und ersetze die Angaben durch erfundene.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Nimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele."
+          },
+          {
+            "at": 6.9,
+            "text": "Wo in deiner Arbeit entsteht ein Entwurf — und wer oder was trifft die Entscheidung?"
+          }
+        ]
+      }
+    ]
+  }
+}

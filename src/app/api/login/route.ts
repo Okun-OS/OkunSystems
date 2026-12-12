@@ -1,9 +1,13 @@
+import { randomInt } from "node:crypto";
+
 import { db } from "@/lib/db";
 import bcryptjs from "bcryptjs";
 import { encode } from "@auth/core/jwt";
 import { Resend } from "resend";
 import { homeFor } from "@/lib/closing/role-access";
 import { hatAkademie } from "@/lib/akademie/zugriff";
+import { kontoSchluessel, netzSchluessel, wartezeit } from "@/lib/anmeldung";
+import { anmeldesperre, findeKonto, vergissFehlversuche, vermerkeFehlversuch } from "@/lib/anmeldung-dienst";
 
 const SECRET =
   process.env.AUTH_SECRET ||
@@ -13,8 +17,19 @@ const SECRET =
 const RATE_LIMIT_SECONDS = 60;
 const CODE_TTL_SECONDS = 600;
 
+/**
+ * Ein Vergleichswert für Adressen, zu denen es kein Konto gibt.
+ *
+ * Ohne ihn antwortet die Anmeldung bei einer unbekannten Adresse spürbar
+ * schneller als bei einer bekannten — und verrät damit, welche Adressen
+ * Konten haben.
+ */
+const LEERES_PASSWORT = bcryptjs.hashSync("kein-konto-unter-dieser-adresse", 10);
+
 function generate2FACode(): string {
-  return Math.floor(100000 + Math.random() * 900000).toString();
+  // Aus dem Zufall des Betriebssystems, nicht aus Math.random: Ein Code, der
+  // eine Anmeldung bestätigt, darf sich nicht vorhersagen lassen.
+  return String(randomInt(100000, 1000000));
 }
 
 async function send2FACode(user: { id: string; email: string; name: string | null }) {
@@ -55,14 +70,33 @@ export async function POST(req: Request) {
       );
     }
 
-    const user = await db.user.findUnique({ where: { email } });
+    if (typeof email !== "string" || typeof password !== "string") {
+      return Response.json({ error: "E-Mail und Passwort erforderlich" }, { status: 400 });
+    }
 
-    if (!user) {
+    // Erst die Sperre, dann das Passwort: Wer gesperrt ist, erfährt auch
+    // nicht, ob sein letzter Versuch gestimmt hätte.
+    const konto = kontoSchluessel(email);
+    const netz = netzSchluessel(req.headers);
+    const gesperrt = await anmeldesperre(konto, netz);
+    if (gesperrt) {
+      return Response.json(
+        { error: `Zu viele Fehlversuche. Bitte versuchen Sie es ${wartezeit(gesperrt)} erneut.` },
+        { status: 429 }
+      );
+    }
+
+    const user = await findeKonto(email);
+
+    const isValid = await bcryptjs.compare(password, user?.password ?? LEERES_PASSWORT);
+    if (!user || !isValid) {
+      await vermerkeFehlversuch(konto, netz);
       return Response.json({ error: "Ungültige Zugangsdaten" }, { status: 401 });
     }
 
-    const isValid = await bcryptjs.compare(password, user.password);
-    if (!isValid) {
+    // Ein deaktiviertes Konto meldet sich nicht an — auch nicht mit dem
+    // richtigen Passwort. Die Antwort ist dieselbe wie bei einem falschen.
+    if (user.deactivatedAt) {
       return Response.json({ error: "Ungültige Zugangsdaten" }, { status: 401 });
     }
 
@@ -119,6 +153,8 @@ export async function POST(req: Request) {
       Portal saß: „Einrichtung offen" in der Benutzerliste und der erste
       Schritt der Onboarding-Checkliste blieben für immer stehen.
     */
+    await vergissFehlversuche(konto, netz);
+
     if (user.firstLogin) {
       await db.user
         .update({ where: { id: user.id }, data: { firstLogin: false } })

@@ -1,0 +1,258 @@
+{
+  "kennung": "11.02",
+  "dateiversion": 1,
+  "stimme": "de_DE-thorsten-high",
+  "grundtempo": 1.0,
+  "sekunden": 182.0,
+  "woerterJeSekunde": 2.94,
+  "zeilen": [
+    {
+      "szene": "titel",
+      "ab": 0.5,
+      "dauer": 4.06,
+      "luecke": 5.32,
+      "dehnung": 1.0,
+      "gesprochen": "Tschättbott, Wörkfloh, Agent: drei Wörter, die oft durcheinandergehen."
+    },
+    {
+      "szene": "titel",
+      "ab": 6.0,
+      "dauer": 4.57,
+      "luecke": 8.32,
+      "dehnung": 1.0,
+      "gesprochen": "Der Unterschied liegt darin, wer die Schritte festlegt , und wie viel Kontrolle du behältst."
+    },
+    {
+      "szene": "fall",
+      "ab": 14.5,
+      "dauer": 2.44,
+      "luecke": 3.72,
+      "dehnung": 1.0,
+      "gesprochen": "Bei Talwera Tiem-Iwents gibt es einen Wunsch."
+    },
+    {
+      "szene": "fall",
+      "ab": 18.4,
+      "dauer": 2.8,
+      "luecke": 4.52,
+      "dehnung": 1.0,
+      "gesprochen": "Jeden Morgen soll eine Liste offener Räume erscheinen."
+    },
+    {
+      "szene": "fall",
+      "ab": 23.1,
+      "dauer": 4.51,
+      "luecke": 7.22,
+      "dehnung": 1.0,
+      "gesprochen": "Jeden Morgen , also regelmäßig. Eine Liste , also immer in derselben Form."
+    },
+    {
+      "szene": "denkpause",
+      "ab": 30.5,
+      "dauer": 1.48,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Halte hier für einen Moment an."
+    },
+    {
+      "szene": "denkpause",
+      "ab": 34.0,
+      "dauer": 4.06,
+      "luecke": 7.32,
+      "dehnung": 1.0,
+      "gesprochen": "Vergleiche eine Tschätt-Antwort, eine geplante Abfrage und eine freie Recherche."
+    },
+    {
+      "szene": "drei",
+      "ab": 41.5,
+      "dauer": 2.09,
+      "luecke": 3.42,
+      "dehnung": 1.0,
+      "gesprochen": "Drei Systeme könnten die Liste liefern."
+    },
+    {
+      "szene": "drei",
+      "ab": 45.1,
+      "dauer": 2.4,
+      "luecke": 3.82,
+      "dehnung": 1.0,
+      "gesprochen": "Ein Tschättbott antwortet, wenn ihn jemand fragt."
+    },
+    {
+      "szene": "drei",
+      "ab": 49.1,
+      "dauer": 3.06,
+      "luecke": 5.02,
+      "dehnung": 1.0,
+      "gesprochen": "Ein Wörkfloh läuft nach Plan: jeden Morgen dieselben Schritte."
+    },
+    {
+      "szene": "drei",
+      "ab": 54.3,
+      "dauer": 3.07,
+      "luecke": 6.02,
+      "dehnung": 1.0,
+      "gesprochen": "Ein Agent bekommt ein Ziel und sucht sich seinen Weg selbst."
+    },
+    {
+      "szene": "workflow",
+      "ab": 60.5,
+      "dauer": 1.5,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Für den Wörkfloh sieht das so aus."
+    },
+    {
+      "szene": "workflow",
+      "ab": 64.0,
+      "dauer": 1.94,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Um sieben Uhr startet er von selbst."
+    },
+    {
+      "szene": "workflow",
+      "ab": 67.5,
+      "dauer": 3.83,
+      "luecke": 6.02,
+      "dehnung": 1.0,
+      "gesprochen": "Er liest die Raumtabelle, filtert die offenen Räume und verschickt die Liste."
+    },
+    {
+      "szene": "workflow",
+      "ab": 73.7,
+      "dauer": 2.69,
+      "luecke": 5.62,
+      "dehnung": 1.0,
+      "gesprochen": "Jeden Tag gleich. Du weißt vorher, was passiert."
+    },
+    {
+      "szene": "kontrolle",
+      "ab": 79.5,
+      "dauer": 2.38,
+      "luecke": 3.72,
+      "dehnung": 1.0,
+      "gesprochen": "Vergleichen wir Kontrolle und Flexibilität."
+    },
+    {
+      "szene": "kontrolle",
+      "ab": 83.4,
+      "dauer": 3.9,
+      "luecke": 6.02,
+      "dehnung": 1.0,
+      "gesprochen": "Beim Wörkfloh steht jeder Schritt fest. Dafür kann er nur, was vorgesehen ist."
+    },
+    {
+      "szene": "kontrolle",
+      "ab": 89.6,
+      "dauer": 4.9,
+      "luecke": 7.42,
+      "dehnung": 1.0,
+      "gesprochen": "Der Agent kommt mit Unvorhergesehenem zurecht. Dafür weißt du nicht vorher, welchen Weg er nimmt."
+    },
+    {
+      "szene": "kontrolle",
+      "ab": 97.2,
+      "dauer": 3.37,
+      "luecke": 7.12,
+      "dehnung": 1.0,
+      "gesprochen": "Der Tschättbott wartet auf deine Frage , von selbst erscheint nichts."
+    },
+    {
+      "szene": "aufloesung",
+      "ab": 104.5,
+      "dauer": 3.32,
+      "luecke": 5.32,
+      "dehnung": 1.0,
+      "gesprochen": "Bei einer vollständigen Raumtabelle reicht ein geplanter Wörkfloh."
+    },
+    {
+      "szene": "aufloesung",
+      "ab": 110.0,
+      "dauer": 1.95,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Ein Tschätt hilft bei einer Einzelfrage."
+    },
+    {
+      "szene": "aufloesung",
+      "ab": 113.5,
+      "dauer": 4.6,
+      "luecke": 8.82,
+      "dehnung": 1.0,
+      "gesprochen": "Erst wechselnde Informationsquellen machen eine Auswahl des nächsten Werkzeugs interessant."
+    },
+    {
+      "szene": "gegenprobe",
+      "ab": 122.5,
+      "dauer": 3.62,
+      "luecke": 5.32,
+      "dehnung": 1.0,
+      "gesprochen": "Die Gegenprobe: Angenommen, die Raumtabelle ist nicht vollständig."
+    },
+    {
+      "szene": "gegenprobe",
+      "ab": 128.0,
+      "dauer": 3.53,
+      "luecke": 5.12,
+      "dehnung": 1.0,
+      "gesprochen": "Manche Räume stehen nur im Gebäudeplan, andere muss man erfragen."
+    },
+    {
+      "szene": "gegenprobe",
+      "ab": 133.3,
+      "dauer": 5.44,
+      "luecke": 10.02,
+      "dehnung": 1.0,
+      "gesprochen": "Dann reicht der feste Ablauf nicht mehr , und die Auswahl des nächsten Werkzeugs wird zur eigentlichen Aufgabe."
+    },
+    {
+      "szene": "fazit",
+      "ab": 143.5,
+      "dauer": 5.25,
+      "luecke": 7.52,
+      "dehnung": 1.0,
+      "gesprochen": "Ein Tschättbott antwortet auf Zuruf. Ein Wörkfloh läuft nach Plan. Ein Agent sucht seinen Weg zum Ziel."
+    },
+    {
+      "szene": "fazit",
+      "ab": 151.2,
+      "dauer": 3.85,
+      "luecke": 6.22,
+      "dehnung": 1.0,
+      "gesprochen": "Je mehr das System selbst entscheidet, desto weniger steht der Weg vorher fest."
+    },
+    {
+      "szene": "fazit",
+      "ab": 157.6,
+      "dauer": 2.94,
+      "luecke": 4.52,
+      "dehnung": 1.0,
+      "gesprochen": "Für feste, wiederkehrende Aufgaben reicht ein Wörkfloh."
+    },
+    {
+      "szene": "fazit",
+      "ab": 162.3,
+      "dauer": 2.65,
+      "luecke": 6.02,
+      "dehnung": 1.0,
+      "gesprochen": "Ein Agent lohnt sich erst, wenn die Quellen wechseln."
+    },
+    {
+      "szene": "transfer",
+      "ab": 168.5,
+      "dauer": 3.94,
+      "luecke": 6.22,
+      "dehnung": 1.0,
+      "gesprochen": "Nimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele."
+    },
+    {
+      "szene": "transfer",
+      "ab": 174.9,
+      "dauer": 3.87,
+      "luecke": 6.92,
+      "dehnung": 1.0,
+      "gesprochen": "Welche deiner Aufgaben ist eine Einzelfrage, welche ein fester Ablauf?"
+    }
+  ]
+}

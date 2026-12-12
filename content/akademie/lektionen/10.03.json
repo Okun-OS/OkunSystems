@@ -1,0 +1,452 @@
+{
+  "id": "10.03",
+  "moduleId": "10",
+  "type": "animated_video",
+  "template": "motion",
+  "version": 1,
+  "status": "draft",
+  "locale": "de-DE",
+  "title": "APIs, Webhooks und Schnittstellen verstehen",
+  "workingTitle": "Connected Systems",
+  "practiceCase": "Abrufen oder benachrichtigen?",
+  "minutes": 5,
+  "learningObjectives": [
+    "Du beschreibst, was über eine Schnittstelle hin- und zurückgeht: Anfrage, Statuscode, Inhalt.",
+    "Du unterscheidest regelmäßigen Abruf von ereignisbasierter Benachrichtigung und zeichnest beide als Zeitachse.",
+    "Du liest an der ersten Ziffer eines Statuscodes ab, wo ein Fehler liegt — und trennst „gemeldet“ von „verarbeitet“."
+  ],
+  "sections": [
+    {
+      "type": "intro",
+      "title": "Einstieg",
+      "problem": "Ein Formular empfängt A17 um 09:01. Das Zielsystem fragt jeweils zur vollen Viertelstunde ab.",
+      "body": "Eine Anfrage trifft um 09:01 ein — und das Zielsystem fragt nur jede Viertelstunde nach. Wann erfährt es davon?\n\nDie Animation dauert gut drei Minuten. An einer Stelle hält sie an und fragt dich etwas — nimm dir die Zeit. Formular, Zielsystem und die Anfrage A17 sind erfunden."
+    },
+    {
+      "type": "stage",
+      "title": "Animation",
+      "instruction": "Leertaste startet und hält an, die Pfeiltasten springen fünf Sekunden, M schaltet den Ton. Unter der Animation stehen Kapitel und Transkript. Die Stimme ist synthetisch erzeugt; der Sprechertext läuft als Untertitel mit."
+    },
+    {
+      "type": "transfer",
+      "title": "Übertragung",
+      "question": "Wo in deinem Umfeld wartet ein System auf den nächsten Abruf — und woran würdest du erkennen, dass eine gemeldete Anfrage auch verarbeitet wurde?",
+      "hint": "Nimm einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele. Was würdest du genauso machen, und an welcher Stelle brauchst du eine andere Entscheidung?"
+    }
+  ],
+  "assets": [
+    {
+      "id": "sprecher",
+      "kind": "audio",
+      "path": "10.03/sprecher.mp3"
+    }
+  ],
+  "runtimeAi": false,
+  "completionPolicy": "self_mark",
+  "featureFlags": [
+    "interaktive_lektionen"
+  ],
+  "sources": [
+    {
+      "title": "Produktionsmappe 10.03 · Arbeitsfassung 01",
+      "note": "Praxisfall „Abrufen oder benachrichtigen?“, Auftrag und Musterlösung."
+    },
+    {
+      "title": "MDN Web Docs: HTTP response status codes",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status",
+      "note": "Die Gruppen der Statuscodes (2xx Erfolg, 4xx Fehler des Anfragenden, 5xx Fehler des Servers) und die Bedeutung von 200, 404 und 500; festgelegt in RFC 9110. Abgerufen am 12. Dezember 2026."
+    },
+    {
+      "title": "n8n Docs",
+      "url": "https://docs.n8n.io/",
+      "note": "Vertiefung; genannt in der Produktionsmappe 10.03. Die Lektion beschreibt kein bestimmtes Werkzeug."
+    }
+  ],
+  "review": {
+    "editorial": false,
+    "technical": false,
+    "legal": false
+  },
+  "alternative": "# APIs, Webhooks und Schnittstellen verstehen\n\nZwei Systeme sollen zusammenarbeiten: ein Formular und ein Zielsystem. Die Frage ist: Wie erfährt das eine, dass im anderen etwas passiert ist?\n\n## Der Praxisfall: Abrufen oder benachrichtigen?\n\n**„Ein Formular empfängt A17 um 09:01. Das Zielsystem fragt jeweils zur vollen Viertelstunde ab.“**\n\nWann erfährt das Zielsystem von A17?\n\nDie Aufgabe: Zeichne zwei Zeitachsen für regelmäßigen Abruf und ereignisbasierte Benachrichtigung.\n\n## Anfrage und Antwort\n\nDie Verbindung zwischen zwei Programmen heißt Schnittstelle — kurz **API**. Über sie stellt ein System eine Anfrage (Request) und bekommt eine Antwort (Response).\n\n1. **Anfrage:** Sie sagt, was gewünscht ist — „Gib mir die neuen Einträge.“\n2. **Statuscode:** Die Antwort beginnt mit einer Zahl, die sagt, wie es ausgegangen ist.\n3. **Inhalt:** Danach folgen die Daten — oder eine Fehlermeldung.\n\n## Dieselbe Anfrage, zwei Wege\n\n| Zeit | Abruf: Das Zielsystem fragt jede Viertelstunde nach | Webhook: Das Formular meldet sich bei Eingang |\n| --- | --- | --- |\n| 09:00 | Abruf — A17 gibt es noch nicht | — |\n| 09:01 | A17 trifft ein; niemand fragt | A17 trifft ein und wird gemeldet |\n| 09:15 | Abruf — A17 gefunden, nach 14 Minuten Wartezeit | — |\n| 09:30 | nächster Abruf | — |\n\n**Beim Abruf erscheint A17 frühestens um 09:15. Ein Webhook kann die Anfrage direkt nach Eingang melden. Ob sie verarbeitet wurde, muss der Empfänger gesondert nachvollziehen.**\n\n## Abruf oder Webhook\n\n| | Wie es geht | Folge |\n| --- | --- | --- |\n| **Abruf (Polling)** | Der Empfänger fragt in festen Abständen nach — auch dann, wenn es nichts Neues gibt. | Einfach — mit Wartezeit und leeren Anfragen. |\n| **Webhook** | Der Absender meldet das Ereignis, sobald es eintritt. | Schnell — der Empfänger muss erreichbar sein. |\n\n## Statuscodes: drei Gruppen\n\nDie erste Ziffer sagt, wo du suchen musst.\n\n| Gruppe | Bedeutung | Beispiel |\n| --- | --- | --- |\n| **2xx** | Die Anfrage war erfolgreich. | 200 OK |\n| **4xx** | Der Fehler liegt in der Anfrage. | 404 Not Found — nicht gefunden |\n| **5xx** | Der Fehler liegt beim Server. | 500 Internal Server Error |\n\n## Die Gegenprobe: gemeldet, aber Fehler\n\nDer Webhook meldet A17 um 09:01 — und das Zielsystem antwortet mit einem Fehler. Gemeldet ist die Anfrage damit. Angekommen ist sie nicht. „Gemeldet“ sagt nur, dass gesendet wurde; „verarbeitet“ heißt, dass das Zielsystem A17 angenommen und gespeichert hat — und das braucht einen eigenen Nachweis.\n\n## Das nimmst du mit\n\n- Eine API ist eine Schnittstelle: Anfrage hin, Antwort mit Statuscode zurück.\n- Beim Abruf fragt der Empfänger nach — mit Wartezeit bis zum nächsten Abruf.\n- Ein Webhook meldet ein Ereignis, sobald es eintritt.\n- Gemeldet heißt nicht verarbeitet: Das braucht einen eigenen Nachweis.\n\n## Übertragung\n\nWo in deinem Umfeld wartet ein System auf den nächsten Abruf — und woran würdest du erkennen, dass eine gemeldete Anfrage auch verarbeitet wurde?\n",
+  "next": "10.04",
+  "content": {
+    "fps": 30,
+    "ton": "sprecher",
+    "szenen": [
+      {
+        "id": "titel",
+        "art": "titel",
+        "dauer": 13,
+        "kapitel": "Einstieg",
+        "kennung": "10.03",
+        "titel": "APIs, Webhooks und Schnittstellen verstehen",
+        "untertitel": "Abrufen oder benachrichtigen?",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Zwei Systeme sollen zusammenarbeiten: ein Formular und ein Zielsystem."
+          },
+          {
+            "at": 6.2,
+            "text": "Die Frage ist: Wie erfährt das eine, dass im anderen etwas passiert ist?"
+          }
+        ]
+      },
+      {
+        "id": "fall",
+        "art": "fallstudie",
+        "dauer": 19,
+        "kapitel": "Der Praxisfall",
+        "ueberschrift": "Der Fall",
+        "absender": "Ablaufbeschreibung",
+        "nachricht": "Ein Formular empfängt A17 um 09:01. Das Zielsystem fragt jeweils zur vollen Viertelstunde ab.",
+        "markierung": "zur vollen Viertelstunde",
+        "notizen": [
+          {
+            "at": 4.0,
+            "text": "Eingang: 09:01"
+          },
+          {
+            "at": 7.4,
+            "text": "Abruf: 09:00 · 09:15 · 09:30"
+          }
+        ],
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Der Fall."
+          },
+          {
+            "at": 4.0,
+            "text": "Ein Formular empfängt A17 um 09:01. Das Zielsystem fragt jeweils zur vollen Viertelstunde ab."
+          },
+          {
+            "at": 13.8,
+            "text": "Wann erfährt das Zielsystem von A17?"
+          }
+        ]
+      },
+      {
+        "id": "denkpause",
+        "art": "frage",
+        "dauer": 12,
+        "ueberschrift": "Denkpause",
+        "haltepunkt": true,
+        "frage": "Wann erfährt das Zielsystem von A17 — wenn es selbst nachfragt, und wenn das Formular sich meldet?",
+        "hinweis": "Zwei Achsen über derselben Zeit: 09:00 bis 09:30.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Halte hier für einen Moment an."
+          },
+          {
+            "at": 4.0,
+            "text": "Zeichne zwei Zeitachsen für regelmäßigen Abruf und ereignisbasierte Benachrichtigung."
+          }
+        ]
+      },
+      {
+        "id": "api",
+        "art": "definition",
+        "dauer": 16,
+        "kapitel": "Anfrage und Antwort",
+        "begriff": "API",
+        "ton": "tief",
+        "erklaerung": "Eine Schnittstelle zwischen Programmen: Ein System stellt eine Anfrage (Request), das andere antwortet (Response).",
+        "beispiel": "Anfrage: „Gibt es neue Einträge?“ — Antwort: „Ja: A17.“",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Die Verbindung zwischen zwei Programmen heißt Schnittstelle — kurz API."
+          },
+          {
+            "at": 7.1,
+            "text": "Über sie stellt ein System eine Anfrage, den Request, und bekommt eine Antwort, die Response."
+          }
+        ]
+      },
+      {
+        "id": "antwort",
+        "art": "prozess",
+        "dauer": 22,
+        "ueberschrift": "Was hin- und zurückgeht",
+        "schritte": [
+          {
+            "titel": "Anfrage",
+            "text": "Gib mir die neuen Einträge.",
+            "ton": "tief"
+          },
+          {
+            "titel": "Statuscode",
+            "text": "Eine Zahl: Wie ist es ausgegangen?",
+            "ton": "regel"
+          },
+          {
+            "titel": "Inhalt",
+            "text": "Die Daten — oder eine Fehlermeldung.",
+            "ton": "lernen"
+          }
+        ],
+        "fazit": "Erst der Status, dann der Inhalt.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Eine Anfrage und ihre Antwort haben feste Teile."
+          },
+          {
+            "at": 4.7,
+            "text": "Die Anfrage sagt, was gewünscht ist: Gib mir die neuen Einträge."
+          },
+          {
+            "at": 10.0,
+            "text": "Die Antwort beginnt mit einem Statuscode — einer Zahl, die sagt, wie es ausgegangen ist."
+          },
+          {
+            "at": 17.0,
+            "text": "Danach folgen die Daten. Oder eine Fehlermeldung."
+          }
+        ]
+      },
+      {
+        "id": "achsen",
+        "art": "zeitachsen",
+        "dauer": 33,
+        "kapitel": "Auflösung",
+        "ueberschrift": "Dieselbe Anfrage, zwei Wege",
+        "lauf": 11,
+        "marken": [
+          "09:00",
+          "09:15",
+          "09:30"
+        ],
+        "ereignis": {
+          "text": "A17 trifft ein · 09:01",
+          "x": 0.0333
+        },
+        "achsen": [
+          {
+            "titel": "Abruf",
+            "notiz": "Das Zielsystem fragt jede Viertelstunde nach.",
+            "ton": "regel",
+            "ab": 4.5,
+            "punkte": [
+              0,
+              0.5,
+              1
+            ],
+            "bemerkt": {
+              "x": 0.5,
+              "text": "09:15 · A17 gefunden"
+            },
+            "warten": "14 Minuten Wartezeit"
+          },
+          {
+            "titel": "Webhook",
+            "notiz": "Das Formular meldet sich bei Eingang.",
+            "ton": "lernen",
+            "ab": 17.6,
+            "punkte": [],
+            "bemerkt": {
+              "x": 0.0453,
+              "text": "09:01 · A17 gemeldet"
+            },
+            "warten": "direkt nach Eingang"
+          }
+        ],
+        "fazit": "Abruf: frühestens 09:15. Webhook: direkt nach Eingang.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Jetzt die beiden Zeitachsen."
+          },
+          {
+            "at": 4.1,
+            "text": "Oben der Abruf. Das Zielsystem fragt um 09:00 — da gibt es A17 noch nicht."
+          },
+          {
+            "at": 12.0,
+            "text": "Beim Abruf erscheint A17 frühestens um 09:15."
+          },
+          {
+            "at": 17.2,
+            "text": "Unten der Webhook. Hier fragt niemand nach — das Formular meldet sich selbst."
+          },
+          {
+            "at": 25.4,
+            "text": "Ein Webhook kann die Anfrage direkt nach Eingang melden."
+          }
+        ]
+      },
+      {
+        "id": "wege",
+        "art": "vergleich",
+        "dauer": 17,
+        "kapitel": "Abruf oder Webhook",
+        "ueberschrift": "Abruf oder Webhook",
+        "etikett": "Folge",
+        "spalten": [
+          {
+            "titel": "Abruf (Polling)",
+            "kern": "Der Empfänger fragt in festen Abständen nach.",
+            "urteil": "Einfach — mit Wartezeit und leeren Anfragen.",
+            "ton": "regel"
+          },
+          {
+            "titel": "Webhook",
+            "kern": "Der Absender meldet das Ereignis, sobald es eintritt.",
+            "urteil": "Schnell — der Empfänger muss erreichbar sein.",
+            "ton": "lernen"
+          }
+        ],
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Beide Wege haben ihren Platz."
+          },
+          {
+            "at": 4.0,
+            "text": "Beim Abruf fragt der Empfänger nach — auch dann, wenn es nichts Neues gibt."
+          },
+          {
+            "at": 10.1,
+            "text": "Beim Webhook meldet sich der Absender. Dafür muss der Empfänger erreichbar sein."
+          }
+        ]
+      },
+      {
+        "id": "status",
+        "art": "vergleich",
+        "dauer": 31,
+        "kapitel": "Statuscodes und Fehler",
+        "ueberschrift": "Statuscodes: drei Gruppen",
+        "etikett": "Beispiel",
+        "spalten": [
+          {
+            "titel": "2xx",
+            "kern": "Die Anfrage war erfolgreich.",
+            "urteil": "200 OK",
+            "ton": "lernen"
+          },
+          {
+            "titel": "4xx",
+            "kern": "Der Fehler liegt in der Anfrage.",
+            "urteil": "404 Not Found",
+            "ton": "regel"
+          },
+          {
+            "titel": "5xx",
+            "kern": "Der Fehler liegt beim Server.",
+            "urteil": "500 Internal Server Error",
+            "ton": "generativ"
+          }
+        ],
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Zurück zum Statuscode. Die erste Ziffer sagt, wo du suchen musst."
+          },
+          {
+            "at": 7.6,
+            "text": "Beginnt der Code mit 2, hat es geklappt — zum Beispiel 200."
+          },
+          {
+            "at": 14.1,
+            "text": "Beginnt er mit 4, liegt der Fehler in der Anfrage — zum Beispiel 404: nicht gefunden."
+          },
+          {
+            "at": 23.1,
+            "text": "Beginnt er mit 5, liegt der Fehler beim Server — zum Beispiel 500."
+          }
+        ]
+      },
+      {
+        "id": "gegenprobe",
+        "art": "vergleich",
+        "dauer": 23,
+        "kapitel": "Gegenprobe",
+        "ueberschrift": "Gegenprobe: gemeldet, aber Fehler",
+        "etikett": "Heißt",
+        "spalten": [
+          {
+            "titel": "Gemeldet",
+            "kern": "Der Webhook hat A17 um 09:01 abgeschickt.",
+            "urteil": "Es wurde gesendet — mehr nicht.",
+            "ton": "generativ"
+          },
+          {
+            "titel": "Verarbeitet",
+            "kern": "Das Zielsystem hat A17 angenommen und gespeichert.",
+            "urteil": "Braucht einen eigenen Nachweis.",
+            "ton": "lernen"
+          }
+        ],
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Die Gegenprobe: Der Webhook meldet A17 um 09:01 — und das Zielsystem antwortet mit einem Fehler."
+          },
+          {
+            "at": 9.7,
+            "text": "Gemeldet ist die Anfrage damit. Angekommen ist sie nicht."
+          },
+          {
+            "at": 15.6,
+            "text": "Ob sie verarbeitet wurde, muss der Empfänger gesondert nachvollziehen."
+          }
+        ]
+      },
+      {
+        "id": "fazit",
+        "art": "zusammenfassung",
+        "dauer": 24,
+        "kapitel": "Zusammenfassung",
+        "ueberschrift": "Das nimmst du mit",
+        "punkte": [
+          "Eine API ist eine Schnittstelle: Anfrage hin, Antwort mit Statuscode zurück.",
+          "Beim Abruf fragt der Empfänger nach — mit Wartezeit bis zum nächsten Abruf.",
+          "Ein Webhook meldet ein Ereignis, sobald es eintritt.",
+          "Gemeldet heißt nicht verarbeitet: Das braucht einen eigenen Nachweis."
+        ],
+        "ausblick": "Weiter mit 10.04 · Trigger, Aktionen, Bedingungen und Datenflüsse",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Eine API ist eine Schnittstelle: Anfrage hin, Antwort mit Statuscode zurück."
+          },
+          {
+            "at": 6.6,
+            "text": "Beim Abruf fragt der Empfänger nach — mit Wartezeit bis zum nächsten Abruf."
+          },
+          {
+            "at": 12.7,
+            "text": "Ein Webhook meldet ein Ereignis, sobald es eintritt."
+          },
+          {
+            "at": 17.2,
+            "text": "Und gemeldet heißt nicht verarbeitet: Das braucht einen eigenen Nachweis."
+          }
+        ]
+      },
+      {
+        "id": "transfer",
+        "art": "frage",
+        "dauer": 12,
+        "kapitel": "Übertragung",
+        "ueberschrift": "Jetzt dein Fall",
+        "haltepunkt": false,
+        "frage": "Wo in deinem Umfeld wartet ein System auf den nächsten Abruf — und woran würdest du erkennen, dass eine gemeldete Anfrage auch verarbeitet wurde?",
+        "hinweis": "Nimm einen eigenen Fall und ersetze die Angaben durch erfundene.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Nimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele."
+          },
+          {
+            "at": 6.9,
+            "text": "Wo wartet bei dir ein System auf den nächsten Abruf?"
+          }
+        ]
+      }
+    ]
+  }
+}

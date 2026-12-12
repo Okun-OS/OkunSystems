@@ -1,0 +1,909 @@
+{
+  "id": "05.06",
+  "moduleId": "05",
+  "type": "interactive",
+  "template": "workspace",
+  "version": 1,
+  "status": "draft",
+  "locale": "de-DE",
+  "title": "Wissensmanagement und interne Dokumentation",
+  "workingTitle": "Knowledge Management Lab",
+  "practiceCase": "Eine Antwort mit Ablaufdatum",
+  "minutes": 10,
+  "learningObjectives": [
+    "Du legst zwei widersprüchliche Fassungen mit Gültigkeit, Status und Eigentümer an und erkennst, welche zu einem Zeitpunkt gilt.",
+    "Du erkennst eine veraltete Auskunft daran, dass sie über ihr Ablaufdatum hinaus verwendet wird.",
+    "Du schreibst einen Wissenseintrag mit Beleg, Gültigkeit und Verantwortlichkeit — und lässt stehen, was ungeklärt ist."
+  ],
+  "sections": [
+    {
+      "type": "intro",
+      "title": "Einstieg",
+      "problem": "Eine FAQ nennt Büro 2. Der freigegebene Umzugsplan nennt ab Juni Büro 4.",
+      "body": "Eine neue Kollegin fragt im Juli, in welchem Büro das Team sitzt. Im Intranet findet sie beide Dokumente.\n\nHalte hier einen Moment an: **Welches Büro nennst du ihr — und woher weißt du, dass es stimmt?**\n\nAlle Räume, Pläne und Namen in dieser Lektion sind erfunden."
+    },
+    {
+      "type": "explain",
+      "title": "Wissen hat ein Ablaufdatum",
+      "body": "Die meisten veralteten Auskünfte waren einmal richtig. Falsch werden sie später — und niemand merkt es, weil am Dokument nicht steht, wie lange es gilt.\n\nEin verlässlicher **Wissenseintrag** hat deshalb mehr als eine Antwort:\n\n- **Beleg:** Auf welche Quelle und welche Fassung stützt er sich?\n- **Gültigkeit:** Ab wann gilt er, und bis wann?\n- **Status:** Ist die Quelle freigegeben?\n- **Verantwortung:** Wer ändert ihn, wenn er nicht mehr stimmt?\n- **Prüftermin:** Wann schaut wieder jemand hin?\n\nUnd er darf eine Lücke haben. **„Ungeklärt“** ist eine Antwort — eine bessere als eine, die nur plausibel klingt.\n\nDas gilt genauso, wenn später ein KI-Assistent in diesen Dokumenten nachschlägt: Er findet beide Büros. Welches gilt, kann er nur sagen, wenn es dabeisteht."
+    },
+    {
+      "type": "stage",
+      "title": "Dein Wissenseintrag",
+      "instruction": "Vier Schritte. Links stehen die Frage, die Quellen und der Wissenseintrag; rechts zeigt das Bild, was im gefragten Monat gilt, darunter die Kennzahlen und die Prüfung. Sie meldet, wenn sich die Antwort auf eine Quelle stützt, die in diesem Monat nicht gilt oder nicht freigegeben ist, und wenn dem Eintrag Beleg oder Gültigkeit fehlen. Vorbereitete Stände lassen sich oben laden. Den Wissenseintrag kannst du als Textdatei mitnehmen."
+    },
+    {
+      "type": "transfer",
+      "title": "Übertragung",
+      "question": "Nimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele. Was würdest du genauso machen, und an welcher Stelle brauchst du eine andere Entscheidung?",
+      "hint": "Such dir eine Auskunft, die in deinem Team oft weitergegeben wird: Steht irgendwo, seit wann sie gilt — und wer sie ändern würde?"
+    }
+  ],
+  "assets": [],
+  "runtimeAi": false,
+  "completionPolicy": "self_mark",
+  "featureFlags": [
+    "interaktive_lektionen"
+  ],
+  "sources": [
+    {
+      "title": "Produktionsmappe 05.06 · Arbeitsfassung 01",
+      "note": "Praxisfall „Eine Antwort mit Ablaufdatum“, Auftrag und Musterlösung. Die Mappe nennt keine externe Quelle."
+    },
+    {
+      "title": "Praxisfall R10 zu 05.06 · Ein internes Nachschlagewerk",
+      "note": "Beide Quellen mit Gültigkeit anlegen; Fragen nach Mai, Juli und Parkplatz; „Mai Büro 2, Juli Büro 4. Parken bleibt ungeklärt.“ Der Praxisfall nennt die alte Quelle „Hausplan“, die Mappe „FAQ“ — die Lektion folgt der Mappe und kommt ohne das dort vorgesehene Werkzeug aus."
+    }
+  ],
+  "review": {
+    "editorial": false,
+    "technical": false,
+    "legal": false
+  },
+  "alternative": "# Wissensmanagement und interne Dokumentation\n\n## Der Praxisfall: Eine Antwort mit Ablaufdatum\n\n**„Eine FAQ nennt Büro 2. Der freigegebene Umzugsplan nennt ab Juni Büro 4.“**\n\nDie Aufgabe: Erstelle für Juli einen Wissenseintrag mit Gültigkeit und Verantwortlichkeit.\n\nAlle Räume, Pläne und Namen sind erfunden.\n\n## Zwei Quellen, zwei Zeiten\n\n| Quelle | Aussage | Gilt ab | Gilt bis | Status |\n| --- | --- | --- | --- | --- |\n| FAQ im Intranet | Das Team sitzt in Büro 2. | — | Mai | unklar |\n| Umzugsplan | Ab Juni sitzt das Team in Büro 4. | Juni | — | freigegeben |\n\nKeine der beiden Aussagen ist falsch. Sie stammen aus verschiedenen Zeiten. Der Widerspruch verschwindet, sobald an der FAQ steht, bis wann sie gilt.\n\n## Die Frage braucht einen Zeitpunkt\n\n| Gefragt für | Antwort | Stützt sich auf |\n| --- | --- | --- |\n| Mai | Büro 2 | FAQ im Intranet (gilt bis Mai) |\n| Juli | Büro 4 | Umzugsplan (gilt ab Juni, freigegeben) |\n| Juli, Parkplatz | ungeklärt | keine der beiden Quellen |\n\nWer im Juli aus der FAQ antwortet, verwendet eine richtige Auskunft über ihr Ablaufdatum hinaus. So entsteht veraltetes Wissen.\n\n## Der Wissenseintrag für Juli\n\n- **Antwort:** Ab Juni gilt Büro 4 laut Umzugsplan. Der alte Eintrag gilt bis Ende Mai.\n- **Gilt ab:** Juni\n- **Belegstelle:** Umzugsplan, freigegebene Fassung\n- **Noch offen:** Eine zuständige Person für spätere Änderungen ist noch zu benennen.\n\n**Ab Juni gilt Büro 4 laut Umzugsplan. Der alte Eintrag gilt bis Ende Mai. Eine zuständige Person für spätere Änderungen ist noch zu benennen.**\n\nDie alte Auskunft wird nicht gelöscht, sie bekommt ein Ende. Der offene Punkt steht im Eintrag selbst.\n\n## Die Lücke: Parken\n\nMai Büro 2, Juli Büro 4. Parken bleibt ungeklärt. In keiner der beiden Quellen steht eine Regel. „Ungeklärt“ ist eine vollständige Antwort, wenn dabeisteht, was fehlt und wer es entscheiden muss. Eine erfundene Auskunft wäre schlimmer als die Lücke.\n\n## Mit Verantwortung\n\nIst eine Person benannt und ein Monat für die nächste Prüfung eingetragen, bleibt der Eintrag nicht stehen, bis er falsch ist. Prüfe, ob jede Belegstelle auf die Fassung zeigt, die im gefragten Monat gilt.\n\n## Was diese Mappe nicht kann\n\n- Die Mappe vergleicht Monate. Ob eine Quelle inhaltlich stimmt, kann sie nicht wissen — sie liest keine Dokumente.\n- „Freigegeben“ ist hier ein Feld, das du ausfüllst. Wer wirklich freigibt, regelt dein Unternehmen, nicht diese Lektion.\n- Die Skala kennt nur die Monate eines Jahres. Für tagesgenaue Fristen oder mehrere Jahre brauchst du ein Datum.\n- Ein Wissenseintrag mit Gültigkeit veraltet trotzdem — nur merkt es dann jemand, weil ein Prüftermin und ein Name dabeistehen.\n- Auch ein KI-Assistent, der beide Dokumente bekommt, findet beide Aussagen. Welche gilt, kann er nur sagen, wenn es dabeisteht.\n\n## Übertragung\n\nNimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele. Was würdest du genauso machen, und an welcher Stelle brauchst du eine andere Entscheidung?\n",
+  "content": {
+    "hinweis": "Ein Planungswerkzeug mit festen Regeln — kein Wissensspeicher, keine Suche, mit keinem Dokument verbunden. Alle Räume, Pläne und Namen sind erfunden; trag hier nichts Vertrauliches ein.",
+    "bereiche": [
+      {
+        "id": "frage",
+        "titel": "Die Frage",
+        "beschreibung": "Eine Auskunft gilt immer für einen Zeitpunkt.",
+        "art": "karte",
+        "felder": [
+          {
+            "key": "frage",
+            "label": "Wonach wird gefragt?",
+            "art": "text",
+            "pflicht": true,
+            "platzhalter": "z. B. In welchem Büro sitzt das Team?"
+          },
+          {
+            "key": "monat",
+            "label": "Für welchen Monat?",
+            "art": "wahl",
+            "optionen": [
+              "Januar",
+              "Februar",
+              "März",
+              "April",
+              "Mai",
+              "Juni",
+              "Juli",
+              "August",
+              "September",
+              "Oktober",
+              "November",
+              "Dezember"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "quellen",
+        "titel": "Quellen",
+        "beschreibung": "Jede Fassung mit Gültigkeit, Status und Eigentümer. Setz den Haken bei der Quelle, auf die sich die Antwort stützt.",
+        "art": "liste",
+        "eintrag": "Quelle",
+        "hoechstens": 6,
+        "felder": [
+          {
+            "key": "titel",
+            "label": "Quelle",
+            "art": "text",
+            "pflicht": true,
+            "platzhalter": "z. B. Umzugsplan"
+          },
+          {
+            "key": "aussage",
+            "label": "Was steht drin?",
+            "art": "text",
+            "platzhalter": "Die Aussage, um die es geht"
+          },
+          {
+            "key": "von",
+            "label": "Gilt ab",
+            "art": "wahl",
+            "optionen": [
+              "Januar",
+              "Februar",
+              "März",
+              "April",
+              "Mai",
+              "Juni",
+              "Juli",
+              "August",
+              "September",
+              "Oktober",
+              "November",
+              "Dezember"
+            ]
+          },
+          {
+            "key": "bis",
+            "label": "Gilt bis",
+            "art": "wahl",
+            "optionen": [
+              "Januar",
+              "Februar",
+              "März",
+              "April",
+              "Mai",
+              "Juni",
+              "Juli",
+              "August",
+              "September",
+              "Oktober",
+              "November",
+              "Dezember"
+            ]
+          },
+          {
+            "key": "status",
+            "label": "Status",
+            "art": "wahl",
+            "optionen": [
+              "freigegeben",
+              "nicht freigegeben",
+              "unklar"
+            ]
+          },
+          {
+            "key": "pflegt",
+            "label": "Wer pflegt sie?",
+            "art": "text",
+            "platzhalter": "Eine Person, keine Abteilung"
+          },
+          {
+            "key": "nutzen",
+            "label": "Stützt die Antwort",
+            "art": "haken"
+          }
+        ]
+      },
+      {
+        "id": "eintrag",
+        "titel": "Der Wissenseintrag",
+        "beschreibung": "So, wie er im Nachschlagewerk stehen soll — mit Beleg, Gültigkeit und Verantwortung.",
+        "art": "karte",
+        "felder": [
+          {
+            "key": "art",
+            "label": "Art der Antwort",
+            "art": "wahl",
+            "optionen": [
+              "belegte Antwort",
+              "ungeklärt"
+            ]
+          },
+          {
+            "key": "antwort",
+            "label": "Antwort",
+            "art": "lang",
+            "platzhalter": "So, wie sie im Nachschlagewerk stehen soll"
+          },
+          {
+            "key": "gilt_ab",
+            "label": "Gilt ab",
+            "art": "wahl",
+            "optionen": [
+              "Januar",
+              "Februar",
+              "März",
+              "April",
+              "Mai",
+              "Juni",
+              "Juli",
+              "August",
+              "September",
+              "Oktober",
+              "November",
+              "Dezember"
+            ]
+          },
+          {
+            "key": "gilt_bis",
+            "label": "Gilt bis",
+            "art": "wahl",
+            "optionen": [
+              "Januar",
+              "Februar",
+              "März",
+              "April",
+              "Mai",
+              "Juni",
+              "Juli",
+              "August",
+              "September",
+              "Oktober",
+              "November",
+              "Dezember"
+            ]
+          },
+          {
+            "key": "beleg",
+            "label": "Belegstelle",
+            "art": "text",
+            "platzhalter": "Welche Quelle, welche Fassung?"
+          },
+          {
+            "key": "zustaendig",
+            "label": "Zuständig für Änderungen",
+            "art": "text",
+            "platzhalter": "Wer ändert den Eintrag, wenn er nicht mehr stimmt?"
+          },
+          {
+            "key": "pruefen",
+            "label": "Wieder prüfen im",
+            "art": "wahl",
+            "optionen": [
+              "Januar",
+              "Februar",
+              "März",
+              "April",
+              "Mai",
+              "Juni",
+              "Juli",
+              "August",
+              "September",
+              "Oktober",
+              "November",
+              "Dezember"
+            ]
+          },
+          {
+            "key": "offen",
+            "label": "Noch offen",
+            "art": "lang",
+            "platzhalter": "Was lässt sich aus den Quellen nicht beantworten?"
+          }
+        ]
+      }
+    ],
+    "anfang": {
+      "frage": [
+        {
+          "frage": "In welchem Büro sitzt das Team?",
+          "monat": "Juli"
+        }
+      ],
+      "quellen": [
+        {
+          "titel": "FAQ im Intranet",
+          "aussage": "Das Team sitzt in Büro 2.",
+          "von": null,
+          "bis": null,
+          "status": null,
+          "pflegt": "",
+          "nutzen": false
+        },
+        {
+          "titel": "Umzugsplan",
+          "aussage": "Ab Juni sitzt das Team in Büro 4.",
+          "von": "Juni",
+          "bis": null,
+          "status": "freigegeben",
+          "pflegt": "",
+          "nutzen": false
+        }
+      ],
+      "eintrag": [
+        {
+          "art": null,
+          "antwort": "",
+          "gilt_ab": null,
+          "gilt_bis": null,
+          "beleg": "",
+          "zustaendig": "",
+          "pruefen": null,
+          "offen": ""
+        }
+      ]
+    },
+    "regeln": [
+      {
+        "id": "monat",
+        "bereich": "frage",
+        "art": "braucht",
+        "feld": "monat",
+        "meldung": "Für welchen Monat soll die Antwort gelten? Ohne Zeitpunkt gibt es keine richtige Antwort."
+      },
+      {
+        "id": "q-da",
+        "bereich": "quellen",
+        "art": "anzahl",
+        "mindestens": 1,
+        "meldung": "Ohne Quelle ist jede Antwort eine Vermutung — leg an, was vorliegt."
+      },
+      {
+        "id": "q-gueltig",
+        "bereich": "quellen",
+        "art": "braucht",
+        "feld": "von",
+        "oder": "bis",
+        "meldung": "Eine Quelle ohne Gültigkeit kann niemand einordnen — trag ein, ab wann oder bis wann sie gilt."
+      },
+      {
+        "id": "q-status",
+        "bereich": "quellen",
+        "art": "braucht",
+        "feld": "status",
+        "meldung": "Ist die Quelle freigegeben? Auch „unklar“ ist eine Auskunft."
+      },
+      {
+        "id": "q-abgelaufen",
+        "bereich": "quellen",
+        "art": "gilt",
+        "von": "von",
+        "bis": "bis",
+        "name": "titel",
+        "stich": {
+          "bereich": "frage",
+          "feld": "monat"
+        },
+        "wenn": {
+          "feld": "nutzen",
+          "ist": true
+        },
+        "meldung": "Darauf kann sich die Antwort für diesen Monat nicht stützen."
+      },
+      {
+        "id": "q-freigabe",
+        "bereich": "quellen",
+        "art": "anzahl",
+        "wenn": {
+          "feld": "nutzen",
+          "ist": true,
+          "und": {
+            "feld": "status",
+            "ist": "nicht freigegeben"
+          }
+        },
+        "hoechstens": 0,
+        "meldung": "Die Antwort stützt sich auf eine Quelle, die nicht freigegeben ist."
+      },
+      {
+        "id": "q-stuetzt",
+        "bereich": "quellen",
+        "art": "anzahl",
+        "wenn": {
+          "feld": "nutzen",
+          "ist": true
+        },
+        "mindestens": 1,
+        "stufe": "hinweis",
+        "meldung": "Keine Quelle stützt die Antwort. Dann bleibt die Frage ungeklärt, bis es eine gibt."
+      },
+      {
+        "id": "q-pflegt",
+        "bereich": "quellen",
+        "art": "braucht",
+        "feld": "pflegt",
+        "stufe": "hinweis",
+        "meldung": "Niemand ist als Eigentümer eingetragen. Wer ändert diese Quelle, wenn sie nicht mehr stimmt?"
+      },
+      {
+        "id": "e-art",
+        "bereich": "eintrag",
+        "art": "braucht",
+        "feld": "art",
+        "meldung": "Entscheide: Ist die Antwort belegt, oder bleibt die Frage ungeklärt?"
+      },
+      {
+        "id": "e-antwort",
+        "bereich": "eintrag",
+        "art": "braucht",
+        "feld": "antwort",
+        "meldung": "Der Wissenseintrag hat noch keine Antwort."
+      },
+      {
+        "id": "e-gueltig",
+        "bereich": "eintrag",
+        "art": "braucht",
+        "feld": "gilt_ab",
+        "oder": "gilt_bis",
+        "wenn": {
+          "feld": "art",
+          "ist": "belegte Antwort"
+        },
+        "meldung": "Ein Wissenseintrag ohne Gültigkeit veraltet unbemerkt — trag ein, ab wann oder bis wann er gilt."
+      },
+      {
+        "id": "e-monat",
+        "bereich": "eintrag",
+        "art": "gilt",
+        "von": "gilt_ab",
+        "bis": "gilt_bis",
+        "stich": {
+          "bereich": "frage",
+          "feld": "monat"
+        },
+        "wenn": {
+          "feld": "art",
+          "ist": "belegte Antwort"
+        },
+        "meldung": "Der Eintrag beantwortet die Frage für den gefragten Monat nicht."
+      },
+      {
+        "id": "e-beleg",
+        "bereich": "eintrag",
+        "art": "braucht",
+        "feld": "beleg",
+        "wenn": {
+          "feld": "art",
+          "ist": "belegte Antwort"
+        },
+        "meldung": "Worauf stützt sich die Antwort? Nenne die Quelle und die Fassung."
+      },
+      {
+        "id": "e-offen",
+        "bereich": "eintrag",
+        "art": "braucht",
+        "feld": "offen",
+        "wenn": {
+          "feld": "art",
+          "ist": "ungeklärt"
+        },
+        "meldung": "Schreib auf, was fehlt — damit jemand es klären kann."
+      },
+      {
+        "id": "e-zustaendig",
+        "bereich": "eintrag",
+        "art": "braucht",
+        "feld": "zustaendig",
+        "stufe": "hinweis",
+        "meldung": "Eine zuständige Person für spätere Änderungen ist noch zu benennen."
+      },
+      {
+        "id": "e-pruefen",
+        "bereich": "eintrag",
+        "art": "braucht",
+        "feld": "pruefen",
+        "stufe": "hinweis",
+        "meldung": "Wann wird der Eintrag wieder geprüft? Ohne Termin bleibt er stehen, bis er falsch ist."
+      }
+    ],
+    "groessen": [
+      {
+        "key": "n_quellen",
+        "bereich": "quellen",
+        "art": "anzahl"
+      },
+      {
+        "key": "n_stuetzt",
+        "bereich": "quellen",
+        "art": "anzahl",
+        "wenn": {
+          "feld": "nutzen",
+          "ist": true
+        }
+      },
+      {
+        "key": "n_frei",
+        "bereich": "quellen",
+        "art": "anzahl",
+        "wenn": {
+          "feld": "status",
+          "ist": "freigegeben"
+        }
+      },
+      {
+        "key": "n_ohne",
+        "bereich": "quellen",
+        "art": "anzahl",
+        "wenn": {
+          "feld": "pflegt",
+          "gefuellt": false
+        }
+      }
+    ],
+    "fest": {},
+    "kennzahlen": [
+      {
+        "key": "stuetzen",
+        "label": "Quellen, die die Antwort stützen",
+        "einheit": "",
+        "formel": "n_stuetzt",
+        "nachkomma": 0,
+        "erklaerung": "Null heißt: Die Antwort ist nicht belegt.",
+        "betont": true
+      },
+      {
+        "key": "quellen",
+        "label": "Quellen angelegt",
+        "einheit": "",
+        "formel": "n_quellen",
+        "nachkomma": 0,
+        "erklaerung": "Jede Fassung, die jemand finden könnte."
+      },
+      {
+        "key": "frei",
+        "label": "Davon freigegeben",
+        "einheit": "",
+        "formel": "n_frei",
+        "nachkomma": 0,
+        "erklaerung": "Nur darauf darf sich eine verbindliche Auskunft stützen."
+      },
+      {
+        "key": "herrenlos",
+        "label": "Ohne Eigentümer",
+        "einheit": "",
+        "formel": "n_ohne",
+        "nachkomma": 0,
+        "erklaerung": "Quellen, die niemand ändert, wenn sie nicht mehr stimmen."
+      }
+    ],
+    "gueltigkeit": {
+      "titel": "Was gilt wann?",
+      "stich": {
+        "bereich": "frage",
+        "feld": "monat"
+      },
+      "reihen": [
+        {
+          "bereich": "quellen",
+          "von": "von",
+          "bis": "bis",
+          "name": "titel",
+          "stuetzt": "nutzen"
+        },
+        {
+          "bereich": "eintrag",
+          "von": "gilt_ab",
+          "bis": "gilt_bis"
+        }
+      ]
+    },
+    "szenarien": [
+      {
+        "id": "fallkarte",
+        "titel": "Zwei Fassungen",
+        "beschreibung": "Die FAQ und der Umzugsplan, so wie sie vorliegen. Die FAQ hat kein Datum; einen Wissenseintrag gibt es noch nicht.",
+        "zustand": {
+          "frage": [
+            {
+              "frage": "In welchem Büro sitzt das Team?",
+              "monat": "Juli"
+            }
+          ],
+          "quellen": [
+            {
+              "titel": "FAQ im Intranet",
+              "aussage": "Das Team sitzt in Büro 2.",
+              "von": null,
+              "bis": null,
+              "status": null,
+              "pflegt": "",
+              "nutzen": false
+            },
+            {
+              "titel": "Umzugsplan",
+              "aussage": "Ab Juni sitzt das Team in Büro 4.",
+              "von": "Juni",
+              "bis": null,
+              "status": "freigegeben",
+              "pflegt": "",
+              "nutzen": false
+            }
+          ],
+          "eintrag": [
+            {
+              "art": null,
+              "antwort": "",
+              "gilt_ab": null,
+              "gilt_bis": null,
+              "beleg": "",
+              "zustaendig": "",
+              "pruefen": null,
+              "offen": ""
+            }
+          ]
+        }
+      },
+      {
+        "id": "alte-faq",
+        "titel": "Antwort aus der FAQ",
+        "beschreibung": "Jemand hat für Juli geantwortet — mit dem, was in der FAQ steht. Sieh dir das Bild an.",
+        "zustand": {
+          "frage": [
+            {
+              "frage": "In welchem Büro sitzt das Team?",
+              "monat": "Juli"
+            }
+          ],
+          "quellen": [
+            {
+              "titel": "FAQ im Intranet",
+              "aussage": "Das Team sitzt in Büro 2.",
+              "von": null,
+              "bis": "Mai",
+              "status": "unklar",
+              "pflegt": "",
+              "nutzen": true
+            },
+            {
+              "titel": "Umzugsplan",
+              "aussage": "Ab Juni sitzt das Team in Büro 4.",
+              "von": "Juni",
+              "bis": null,
+              "status": "freigegeben",
+              "pflegt": "",
+              "nutzen": false
+            }
+          ],
+          "eintrag": [
+            {
+              "art": "belegte Antwort",
+              "antwort": "Das Team sitzt in Büro 2.",
+              "gilt_ab": null,
+              "gilt_bis": null,
+              "beleg": "FAQ im Intranet",
+              "zustaendig": "",
+              "pruefen": null,
+              "offen": ""
+            }
+          ]
+        }
+      },
+      {
+        "id": "mai",
+        "titel": "Frage für Mai",
+        "beschreibung": "Dieselbe Frage, ein anderer Monat. Im Mai ist die alte Auskunft die richtige.",
+        "zustand": {
+          "frage": [
+            {
+              "frage": "In welchem Büro sitzt das Team?",
+              "monat": "Mai"
+            }
+          ],
+          "quellen": [
+            {
+              "titel": "FAQ im Intranet",
+              "aussage": "Das Team sitzt in Büro 2.",
+              "von": null,
+              "bis": "Mai",
+              "status": "unklar",
+              "pflegt": "",
+              "nutzen": true
+            },
+            {
+              "titel": "Umzugsplan",
+              "aussage": "Ab Juni sitzt das Team in Büro 4.",
+              "von": "Juni",
+              "bis": null,
+              "status": "freigegeben",
+              "pflegt": "",
+              "nutzen": false
+            }
+          ],
+          "eintrag": [
+            {
+              "art": "belegte Antwort",
+              "antwort": "Bis Ende Mai sitzt das Team in Büro 2.",
+              "gilt_ab": null,
+              "gilt_bis": "Mai",
+              "beleg": "FAQ im Intranet, Stand vor dem Umzug",
+              "zustaendig": "",
+              "pruefen": null,
+              "offen": "Die FAQ ist nicht als freigegeben gekennzeichnet. Eine zuständige Person für spätere Änderungen ist noch zu benennen."
+            }
+          ]
+        }
+      },
+      {
+        "id": "juli",
+        "titel": "Frage für Juli",
+        "beschreibung": "Der Wissenseintrag für Juli: belegt, mit Gültigkeit — und mit einem offenen Punkt, der ehrlich dasteht.",
+        "zustand": {
+          "frage": [
+            {
+              "frage": "In welchem Büro sitzt das Team?",
+              "monat": "Juli"
+            }
+          ],
+          "quellen": [
+            {
+              "titel": "FAQ im Intranet",
+              "aussage": "Das Team sitzt in Büro 2.",
+              "von": null,
+              "bis": "Mai",
+              "status": "unklar",
+              "pflegt": "",
+              "nutzen": false
+            },
+            {
+              "titel": "Umzugsplan",
+              "aussage": "Ab Juni sitzt das Team in Büro 4.",
+              "von": "Juni",
+              "bis": null,
+              "status": "freigegeben",
+              "pflegt": "",
+              "nutzen": true
+            }
+          ],
+          "eintrag": [
+            {
+              "art": "belegte Antwort",
+              "antwort": "Ab Juni gilt Büro 4 laut Umzugsplan. Der alte Eintrag gilt bis Ende Mai.",
+              "gilt_ab": "Juni",
+              "gilt_bis": null,
+              "beleg": "Umzugsplan, freigegebene Fassung",
+              "zustaendig": "",
+              "pruefen": null,
+              "offen": "Eine zuständige Person für spätere Änderungen ist noch zu benennen."
+            }
+          ]
+        }
+      },
+      {
+        "id": "parkplatz",
+        "titel": "Frage nach dem Parkplatz",
+        "beschreibung": "Danach fragt im Juli garantiert jemand. In keiner der beiden Quellen steht etwas dazu.",
+        "zustand": {
+          "frage": [
+            {
+              "frage": "Wo kann das Team parken?",
+              "monat": "Juli"
+            }
+          ],
+          "quellen": [
+            {
+              "titel": "FAQ im Intranet",
+              "aussage": "Das Team sitzt in Büro 2.",
+              "von": null,
+              "bis": "Mai",
+              "status": "unklar",
+              "pflegt": "",
+              "nutzen": false
+            },
+            {
+              "titel": "Umzugsplan",
+              "aussage": "Ab Juni sitzt das Team in Büro 4.",
+              "von": "Juni",
+              "bis": null,
+              "status": "freigegeben",
+              "pflegt": "",
+              "nutzen": false
+            }
+          ],
+          "eintrag": [
+            {
+              "art": "ungeklärt",
+              "antwort": "Ungeklärt. Keine der beiden Quellen regelt das Parken.",
+              "gilt_ab": null,
+              "gilt_bis": null,
+              "beleg": "",
+              "zustaendig": "",
+              "pruefen": null,
+              "offen": "Es gibt keine Regel zum Parken. Wer legt sie fest, und bis wann?"
+            }
+          ]
+        }
+      },
+      {
+        "id": "gepflegt",
+        "titel": "Mit Verantwortung",
+        "beschreibung": "Der Juli-Eintrag, nachdem jemand benannt wurde: mit Eigentümern für die Quellen und einem Termin für die nächste Prüfung.",
+        "zustand": {
+          "frage": [
+            {
+              "frage": "In welchem Büro sitzt das Team?",
+              "monat": "Juli"
+            }
+          ],
+          "quellen": [
+            {
+              "titel": "FAQ im Intranet",
+              "aussage": "Das Team sitzt in Büro 2.",
+              "von": null,
+              "bis": "Mai",
+              "status": "nicht freigegeben",
+              "pflegt": "Jonas Albrecht, Büroorganisation (erfunden)",
+              "nutzen": false
+            },
+            {
+              "titel": "Umzugsplan",
+              "aussage": "Ab Juni sitzt das Team in Büro 4.",
+              "von": "Juni",
+              "bis": null,
+              "status": "freigegeben",
+              "pflegt": "Jonas Albrecht, Büroorganisation (erfunden)",
+              "nutzen": true
+            }
+          ],
+          "eintrag": [
+            {
+              "art": "belegte Antwort",
+              "antwort": "Ab Juni gilt Büro 4 laut Umzugsplan. Der alte Eintrag gilt bis Ende Mai.",
+              "gilt_ab": "Juni",
+              "gilt_bis": null,
+              "beleg": "Umzugsplan, freigegebene Fassung",
+              "zustaendig": "Jonas Albrecht, Büroorganisation (erfunden)",
+              "pruefen": "September",
+              "offen": ""
+            }
+          ]
+        }
+      }
+    ],
+    "grenzen": [
+      "Die Mappe vergleicht Monate. Ob eine Quelle inhaltlich stimmt, kann sie nicht wissen — sie liest keine Dokumente.",
+      "„Freigegeben“ ist hier ein Feld, das du ausfüllst. Wer wirklich freigibt, regelt dein Unternehmen, nicht diese Lektion.",
+      "Die Skala kennt nur die Monate eines Jahres. Für tagesgenaue Fristen oder mehrere Jahre brauchst du ein Datum.",
+      "Ein Wissenseintrag mit Gültigkeit veraltet trotzdem — nur merkt es dann jemand, weil ein Prüftermin und ein Name dabeistehen.",
+      "Auch ein KI-Assistent, der beide Dokumente bekommt, findet beide Aussagen. Welche gilt, kann er nur sagen, wenn es dabeisteht."
+    ],
+    "export": {
+      "datei": "wissenseintrag.md",
+      "knopf": "Wissenseintrag"
+    },
+    "schritte": [
+      {
+        "id": "quellen",
+        "titel": "Quellen",
+        "kurz": "Zwei Fassungen, ein Datum",
+        "einfuehrung": "Zwei Dokumente, zwei Büros. Falsch ist keines von beiden — sie stammen nur aus verschiedenen Zeiten. Solange das nirgends steht, sieht es aus wie ein Widerspruch.",
+        "auftrag": "Lege beide Quellen mit Gültigkeit an: Ab wann oder bis wann gilt jede? Trag auch ein, ob sie freigegeben ist und wer sie pflegt — und sieh, was das Bild rechts daraus macht.",
+        "aufloesung": "Der Umzugsplan gilt ab Juni und ist freigegeben. Die FAQ bekommt das Datum, das ihr fehlt: Sie gilt bis Mai. Damit verschwindet der Widerspruch, ohne dass ein Wort gelöscht wird — aus zwei Aussagen, die sich ausschließen, werden zwei, die nacheinander gelten. Offen bleibt, wer die beiden Quellen pflegt. Das meldet die Prüfung als Hinweis, nicht als Fehler: Die Antwort stimmt auch ohne Namen. Sie bleibt nur nicht lange richtig.",
+        "fokus": [
+          "quellen"
+        ]
+      },
+      {
+        "id": "stichtag",
+        "titel": "Der Zeitpunkt",
+        "kurz": "Mai oder Juli?",
+        "einfuehrung": "„In welchem Büro sitzt das Team?“ hat keine Antwort, solange niemand sagt, für wann. Erst der Monat entscheidet, auf welche Quelle sich die Antwort stützen darf.",
+        "auftrag": "Stell die Frage einmal für Mai und einmal für Juli. Lade dann „Antwort aus der FAQ“: Was meldet die Prüfung, und woran siehst du es im Bild?",
+        "aufloesung": "Mai Büro 2, Juli Büro 4. Für den Mai stützt sich die Antwort auf die FAQ, für den Juli auf den Umzugsplan. Wer im Juli noch aus der FAQ antwortet, bekommt die Meldung: Die Quelle gilt nur bis Mai. Im Bild ist es der rote Balken, der vor der Marke endet. So entsteht veraltetes Wissen im Alltag — nicht durch einen Fehler beim Schreiben, sondern weil eine richtige Auskunft über ihr Ablaufdatum hinaus weiterverwendet wird.",
+        "fokus": [
+          "frage",
+          "quellen"
+        ]
+      },
+      {
+        "id": "eintrag",
+        "titel": "Der Wissenseintrag",
+        "kurz": "Antwort, Beleg, Gültigkeit",
+        "einfuehrung": "Jetzt schreibst du die Auskunft so auf, dass sie in drei Monaten noch jemand einordnen kann: mit Beleg, mit Gültigkeit und mit einem Namen.",
+        "auftrag": "Erstelle für Juli einen Wissenseintrag mit Gültigkeit und Verantwortlichkeit. Worauf stützt er sich, ab wann gilt er — und was machst du mit der alten Auskunft?",
+        "aufloesung": "Ab Juni gilt Büro 4 laut Umzugsplan. Der alte Eintrag gilt bis Ende Mai. Eine zuständige Person für spätere Änderungen ist noch zu benennen. Der Eintrag nennt seine Quelle, seinen Anfang und, ehrlich, was fehlt. Die alte Auskunft wird nicht gelöscht, sondern bekommt ein Ende: Wer im Herbst wissen will, wo das Team im Frühjahr saß, findet es noch. Und der offene Punkt steht im Eintrag selbst — nicht in einem Kopf.",
+        "fokus": [
+          "eintrag",
+          "quellen"
+        ]
+      },
+      {
+        "id": "luecken",
+        "titel": "Lücken",
+        "kurz": "Was nirgends steht",
+        "einfuehrung": "Die dritte Frage kommt bestimmt: Wo kann das Team parken? In keinem der beiden Dokumente steht dazu ein Wort. Die Versuchung ist groß, trotzdem etwas Plausibles hinzuschreiben.",
+        "auftrag": "Lade „Frage nach dem Parkplatz“. Welche Aussage ist aus den beiden Quellen möglich? Benenne danach im Juli-Eintrag eine zuständige Person und einen Monat für die nächste Prüfung, und nimm den Wissenseintrag als Datei mit.",
+        "aufloesung": "Parken bleibt ungeklärt. Das ist eine vollständige Antwort: Sie sagt, dass keine der beiden Quellen etwas regelt, und nennt die Frage, die jemand entscheiden muss. Eine erfundene Auskunft wäre schlimmer als die Lücke, weil sie aussieht wie Wissen. Mit einer benannten Person und einem Prüftermin geht der Juli-Eintrag ohne Hinweis auf. Prüfe zum Schluss, ob jede Belegstelle auf die Fassung zeigt, die im gefragten Monat gilt.",
+        "fokus": [
+          "eintrag",
+          "frage"
+        ]
+      }
+    ]
+  }
+}

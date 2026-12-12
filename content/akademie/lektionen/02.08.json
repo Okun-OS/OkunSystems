@@ -1,0 +1,336 @@
+{
+  "id": "02.08",
+  "moduleId": "02",
+  "type": "interactive",
+  "template": "rechner",
+  "version": 1,
+  "status": "draft",
+  "locale": "de-DE",
+  "title": "Abonnements, APIs und KI-Kosten verstehen",
+  "workingTitle": "API Cost Lab",
+  "practiceCase": "Was kostet ein Durchlauf?",
+  "minutes": 8,
+  "learningObjectives": [
+    "Du berechnest die Kosten eines Durchlaufs getrennt nach Eingabe und Ausgabe.",
+    "Du zeigst, wie eine einzelne Annahme — Länge, Preis, Nutzerzahl — die Monatskosten verändert.",
+    "Du unterscheidest ein App-Abo von der Abrechnung nach Verbrauch."
+  ],
+  "sections": [
+    {
+      "type": "intro",
+      "title": "Einstieg",
+      "problem": "Rechenbeispiel mit 200 Aufrufen, je 1000 Eingabe- und 500 Ausgabetokens. Fiktiv 2 und 8 Euro pro Million.",
+      "body": "Ein kleines Programm soll eingehende Anfragen zusammenfassen. Es spricht ein Sprachmodell über dessen Schnittstelle an — und jede Zusammenfassung kostet.\n\nHalte hier einen Moment an: **Was schätzt du — kosten die 200 Aufrufe eher Cent, Euro oder zweistellige Euro?**\n\nDie Preise auf der Fallkarte sind erfunden."
+    },
+    {
+      "type": "explain",
+      "title": "Abo oder Verbrauch",
+      "body": "KI-Dienste werden auf zwei Arten bezahlt:\n\n- Ein **App-Abo** ist ein fester Monatspreis für die Arbeit in einer Anwendung, meist je Person. Wie viel du schreibst, ändert den Preis nicht — bis zu den Grenzen, die der Anbieter setzt.\n- Über eine **API** — die Schnittstelle, über die Programme ein Modell ansprechen — wird nach **Verbrauch** abgerechnet: je Token, getrennt nach **Eingabe** (was hineingeht: Anweisung, Dokumente, Verlauf) und **Ausgabe** (was das Modell schreibt). Genannt wird der Preis üblicherweise **je Million Tokens**.\n\nBeides sind meist getrennte Angebote mit getrennten Rechnungen. Im Rechner gleich arbeitest du mit dem Verbrauch — mit Preisen, die du frei einstellen kannst."
+    },
+    {
+      "type": "stage",
+      "title": "Rechner",
+      "instruction": "Drei Schritte. Links trägst du Mengen und Preise ein oder lädst ein Szenario; rechts steht jede Kennzahl mit ihrem Rechenweg. Über „Rechnung“ sicherst du Eingaben, Ergebnisse und Annahmen als Textdatei."
+    },
+    {
+      "type": "transfer",
+      "title": "Übertragung",
+      "question": "Nimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele. Was würdest du genauso machen, und an welcher Stelle brauchst du eine andere Entscheidung?",
+      "hint": "Welche der fünf Größen könntest du für deinen Fall messen, welche müsstest du schätzen — und wo stünde der echte Preis?"
+    }
+  ],
+  "assets": [],
+  "runtimeAi": false,
+  "completionPolicy": "self_mark",
+  "featureFlags": [
+    "interaktive_lektionen"
+  ],
+  "sources": [
+    {
+      "title": "Produktionsmappe 02.08 · Arbeitsfassung 01",
+      "note": "Praxisfall „Was kostet ein Durchlauf?“, Auftrag und Musterlösung."
+    }
+  ],
+  "review": {
+    "editorial": false,
+    "technical": false,
+    "legal": false
+  },
+  "alternative": "# Abonnements, APIs und KI-Kosten verstehen\n\nKI-Dienste werden auf zwei Arten bezahlt: als Abo mit festem Monatspreis — oder nach Verbrauch, gemessen in Tokens. Wer den Verbrauch ausrechnen kann, kann Kosten abschätzen, bevor sie entstehen.\n\n## Abo oder Verbrauch\n\n- Ein **App-Abo** ist ein fester Monatspreis für die Arbeit in einer Anwendung, meist je Person.\n- Über eine **API** — die Schnittstelle, über die Programme ein Modell ansprechen — wird nach Verbrauch abgerechnet: je Token, getrennt nach **Eingabe** (was hineingeht) und **Ausgabe** (was das Modell schreibt). Der Preis wird üblicherweise **je Million Tokens** genannt.\n\nBeides sind meist getrennte Angebote. Ob ein App-Abo API-Nutzung enthält, steht im jeweiligen Vertrag.\n\n## Der Praxisfall: Was kostet ein Durchlauf?\n\n**„Rechenbeispiel mit 200 Aufrufen, je 1000 Eingabe- und 500 Ausgabetokens. Fiktiv 2 und 8 Euro pro Million.“**\n\nBerechne Eingabe, Ausgabe und Gesamtkosten getrennt. Die Preise sind erfunden.\n\n## Die Rechnung\n\n1. **Eingabe:** 200 Aufrufe × 1.000 Tokens = 200.000 Tokens. Geteilt durch 1.000.000, mal 2 Euro = **0,40 Euro**.\n2. **Ausgabe:** 200 Aufrufe × 500 Tokens = 100.000 Tokens. Geteilt durch 1.000.000, mal 8 Euro = **0,80 Euro**.\n3. **Zusammen:** **1,20 Euro** — 0,6 Cent je Aufruf.\n\n**200000 Eingabetokens kosten 40 Cent, 100000 Ausgabetokens 80 Cent. Zusammen 1,20 Euro. Ob ein App-Abo API-Nutzung enthält, steht im jeweiligen Vertrag.**\n\nDie Ausgabe ist halb so lang wie die Eingabe und kostet doppelt so viel: Zwei Drittel der Rechnung entstehen durch ein Drittel der Tokens, weil ein Ausgabetoken hier viermal so viel kostet wie ein Eingabetoken. Deshalb rechnet man beide getrennt.\n\n## Eine Annahme ändern\n\n| Variante | Eingabe | Ausgabe | Gesamt | je Aufruf |\n| --- | --- | --- | --- | --- |\n| Fallkarte | 0,40 € | 0,80 € | 1,20 € | 0,6 Cent |\n| Viermal so lange Antworten (2.000 Tokens) | 0,40 € | 3,20 € | 3,60 € | 1,8 Cent |\n| Viermal so viel Eingabe (4.000 Tokens) | 1,60 € | 0,80 € | 2,40 € | 1,2 Cent |\n\nBeides vervierfacht eine Menge, aber die Ausgabe schlägt doppelt so stark durch. In der Praxis wächst allerdings oft die Eingabe schneller: Ein angehängtes Dokument, ein langer Gesprächsverlauf, eine ausführliche Anweisung — das wird in der Regel bei jedem Aufruf erneut mitgeschickt und berechnet.\n\nZu jeder Kostenangabe gehört deshalb, welche Annahme dahintersteht.\n\n## Vom Durchlauf zum Monat\n\n20 Personen mit je 200 Aufrufen sind 4.000 Aufrufe: 8 Euro Eingabe, 16 Euro Ausgabe, zusammen **24 Euro**. Bei einem Budget von 20 Euro sind das 4 Euro zu viel; das Budget reicht für 3.333 Aufrufe.\n\nWege ins Budget: weniger Aufrufe je Person (160 statt 200 ergeben 19,20 Euro), kürzere Antworten (300 statt 500 Tokens ergeben 17,60 Euro), ein günstigeres Modell — oder ein höheres Budget. Welcher Weg vertretbar ist, entscheidet die Aufgabe, nicht die Rechnung.\n\n## Was diese Rechnung nicht ist\n\nKeine Preisauskunft. Echte Preise stehen auf der Preisseite des jeweiligen Anbieters, unterscheiden sich je Modell und ändern sich. Für eine echte Kalkulation setzt du die aktuellen Preise ein — die Rechnung bleibt dieselbe.\n",
+  "next": "02.09",
+  "content": {
+    "hinweis": "Eine Rechnung mit erfundenen Preisen — keine Preisauskunft. Die Preise sind frei einstellbar und stehen für keinen Anbieter. Für eine echte Kalkulation trägst du die aktuellen Preise aus der Preisliste deines Anbieters ein.",
+    "eingaben": [
+      {
+        "key": "aufrufe",
+        "label": "Aufrufe je Person im Monat",
+        "einheit": "",
+        "min": 0,
+        "max": 5000,
+        "schritt": 10,
+        "wert": 0
+      },
+      {
+        "key": "tokens_ein",
+        "label": "Eingabe je Aufruf",
+        "einheit": "Tokens",
+        "min": 0,
+        "max": 50000,
+        "schritt": 100,
+        "wert": 0,
+        "hilfe": "Alles, was hineingeht: Anweisung, angehängte Texte, bisheriger Verlauf."
+      },
+      {
+        "key": "tokens_aus",
+        "label": "Ausgabe je Aufruf",
+        "einheit": "Tokens",
+        "min": 0,
+        "max": 10000,
+        "schritt": 100,
+        "wert": 0,
+        "hilfe": "Was das Modell schreibt."
+      },
+      {
+        "key": "preis_ein",
+        "label": "Preis Eingabe",
+        "einheit": "€ je Million",
+        "min": 0,
+        "max": 100,
+        "schritt": 0.5,
+        "wert": 0,
+        "hilfe": "Erfundener Preis. Frei einstellbar."
+      },
+      {
+        "key": "preis_aus",
+        "label": "Preis Ausgabe",
+        "einheit": "€ je Million",
+        "min": 0,
+        "max": 200,
+        "schritt": 0.5,
+        "wert": 0,
+        "hilfe": "Erfundener Preis. Frei einstellbar."
+      },
+      {
+        "key": "nutzer",
+        "label": "Personen",
+        "einheit": "",
+        "min": 1,
+        "max": 500,
+        "schritt": 1,
+        "wert": 1
+      },
+      {
+        "key": "budget",
+        "label": "Monatsbudget",
+        "einheit": "€",
+        "min": 0,
+        "max": 2000,
+        "schritt": 5,
+        "wert": 0,
+        "hilfe": "0 heißt: kein Budget festgelegt."
+      }
+    ],
+    "kennzahlen": [
+      {
+        "key": "menge_ein",
+        "label": "Eingabetokens im Monat",
+        "einheit": "Tokens",
+        "formel": "nutzer * aufrufe * tokens_ein",
+        "nachkomma": 0,
+        "erklaerung": "Personen mal Aufrufe mal Eingabe je Aufruf."
+      },
+      {
+        "key": "menge_aus",
+        "label": "Ausgabetokens im Monat",
+        "einheit": "Tokens",
+        "formel": "nutzer * aufrufe * tokens_aus",
+        "nachkomma": 0,
+        "erklaerung": "Personen mal Aufrufe mal Ausgabe je Aufruf."
+      },
+      {
+        "key": "kosten_ein",
+        "label": "Kosten Eingabe",
+        "einheit": "€",
+        "formel": "menge_ein / 1000000 * preis_ein",
+        "nachkomma": 2,
+        "erklaerung": "Eingabetokens geteilt durch eine Million, mal Preis je Million."
+      },
+      {
+        "key": "kosten_aus",
+        "label": "Kosten Ausgabe",
+        "einheit": "€",
+        "formel": "menge_aus / 1000000 * preis_aus",
+        "nachkomma": 2,
+        "erklaerung": "Ausgabetokens geteilt durch eine Million, mal Preis je Million."
+      },
+      {
+        "key": "gesamt",
+        "label": "Gesamtkosten im Monat",
+        "einheit": "€",
+        "formel": "kosten_ein + kosten_aus",
+        "nachkomma": 2,
+        "betont": true,
+        "erklaerung": "Eingabe plus Ausgabe."
+      },
+      {
+        "key": "anteil_aus",
+        "label": "Anteil der Ausgabe an den Kosten",
+        "einheit": "%",
+        "formel": "kosten_aus / gesamt * 100",
+        "nachkomma": 0,
+        "ohneWert": "Ohne Kosten gibt es keinen Anteil.",
+        "erklaerung": "Wie viel der Rechnung durch das entsteht, was das Modell schreibt."
+      },
+      {
+        "key": "je_aufruf",
+        "label": "Kosten je Aufruf",
+        "einheit": "Cent",
+        "formel": "gesamt / (nutzer * aufrufe) * 100",
+        "nachkomma": 2,
+        "ohneWert": "Ohne Aufrufe gibt es keinen Preis je Aufruf.",
+        "erklaerung": "Gesamtkosten geteilt durch alle Aufrufe, in Cent."
+      },
+      {
+        "key": "rest",
+        "label": "Budget minus Kosten",
+        "einheit": "€",
+        "formel": "wenn(budget > 0, budget - gesamt, leer)",
+        "nachkomma": 2,
+        "ohneWert": "Kein Monatsbudget eingetragen.",
+        "erklaerung": "Was vom Budget bleibt. Unter null: Die Kosten liegen über dem Budget."
+      },
+      {
+        "key": "reicht_fuer",
+        "label": "Das Budget reicht für",
+        "einheit": "Aufrufe",
+        "formel": "wenn(budget > 0, ab(budget / gesamt * nutzer * aufrufe), leer)",
+        "nachkomma": 0,
+        "ohneWert": "Dafür braucht es ein Budget und Kosten je Aufruf.",
+        "erklaerung": "So viele Aufrufe dieser Länge sind im Budget enthalten — alle Personen zusammen."
+      }
+    ],
+    "annahmen": [
+      "Die Preise sind erfunden. Echte Preise stehen auf der Preisseite des Anbieters, unterscheiden sich je Modell und ändern sich.",
+      "Jeder Aufruf ist gleich lang. In der Praxis schwanken Eingabe und Ausgabe von Aufruf zu Aufruf.",
+      "Gerechnet wird nur der Verbrauch an Tokens. Rabatte, Freikontingente, Steuern und andere Posten einer Rechnung sind nicht enthalten.",
+      "Ein Token ist kein Wort. Wie viele Tokens ein Text hat, hängt vom Modell und von der Sprache ab."
+    ],
+    "szenarien": [
+      {
+        "id": "fallkarte",
+        "titel": "Fallkarte",
+        "beschreibung": "200 Aufrufe, je 1.000 Eingabe- und 500 Ausgabetokens, 2 und 8 Euro je Million. Eine Person, kein Budget.",
+        "werte": {
+          "aufrufe": 200,
+          "tokens_ein": 1000,
+          "tokens_aus": 500,
+          "preis_ein": 2,
+          "preis_aus": 8,
+          "nutzer": 1,
+          "budget": 0
+        }
+      },
+      {
+        "id": "lange-antworten",
+        "titel": "Lange Antworten",
+        "beschreibung": "Wie die Fallkarte — aber jede Antwort ist viermal so lang: 2.000 statt 500 Tokens.",
+        "werte": {
+          "aufrufe": 200,
+          "tokens_ein": 1000,
+          "tokens_aus": 2000,
+          "preis_ein": 2,
+          "preis_aus": 8,
+          "nutzer": 1,
+          "budget": 0
+        }
+      },
+      {
+        "id": "langer-kontext",
+        "titel": "Langer Kontext",
+        "beschreibung": "Wie die Fallkarte — aber jeder Aufruf schickt viermal so viel mit: 4.000 statt 1.000 Tokens.",
+        "werte": {
+          "aufrufe": 200,
+          "tokens_ein": 4000,
+          "tokens_aus": 500,
+          "preis_ein": 2,
+          "preis_aus": 8,
+          "nutzer": 1,
+          "budget": 0
+        }
+      },
+      {
+        "id": "team",
+        "titel": "Team mit 20 Personen",
+        "beschreibung": "Wie die Fallkarte — für 20 Personen und mit einem Monatsbudget von 20 Euro.",
+        "werte": {
+          "aufrufe": 200,
+          "tokens_ein": 1000,
+          "tokens_aus": 500,
+          "preis_ein": 2,
+          "preis_aus": 8,
+          "nutzer": 20,
+          "budget": 20
+        }
+      }
+    ],
+    "vergleiche": [
+      {
+        "kennzahl": "je_aufruf",
+        "titel": "Kosten je Aufruf"
+      },
+      {
+        "kennzahl": "gesamt",
+        "titel": "Gesamtkosten im Monat"
+      }
+    ],
+    "schritte": [
+      {
+        "id": "durchlauf",
+        "titel": "Ein Durchlauf",
+        "kurz": "Eingabe und Ausgabe getrennt",
+        "einfuehrung": "Auf der Fallkarte steht: „Rechenbeispiel mit 200 Aufrufen, je 1000 Eingabe- und 500 Ausgabetokens. Fiktiv 2 und 8 Euro pro Million.“\n\nFünf Zahlen. Die Preise sind erfunden — echte stehen auf der Preisseite des jeweiligen Anbieters und ändern sich.",
+        "auftrag": "Berechne erst selbst, auf Papier: Eingabe, Ausgabe und Gesamtkosten getrennt. Trage dann die fünf Werte ein und vergleiche mit dem Rechenweg rechts. Was fällt dir am Verhältnis von Eingabe und Ausgabe auf?",
+        "aufloesung": "200000 Eingabetokens kosten 40 Cent, 100000 Ausgabetokens 80 Cent. Zusammen 1,20 Euro. Ob ein App-Abo API-Nutzung enthält, steht im jeweiligen Vertrag.\n\nAuffällig: Die Ausgabe ist halb so lang wie die Eingabe und kostet doppelt so viel. Zwei Drittel der Rechnung entstehen durch ein Drittel der Tokens — weil ein Ausgabetoken hier viermal so viel kostet wie ein Eingabetoken. Deshalb rechnet man beide getrennt.",
+        "tipp": "Preis je Million heißt: Tokens geteilt durch 1.000.000, mal Preis. Der Knopf „Fallkarte“ trägt die Werte für dich ein.",
+        "fokus": [
+          "aufrufe",
+          "tokens_ein",
+          "tokens_aus",
+          "preis_ein",
+          "preis_aus",
+          "kosten_ein",
+          "kosten_aus"
+        ]
+      },
+      {
+        "id": "annahme",
+        "titel": "Eine Annahme ändern",
+        "kurz": "Was die Rechnung treibt",
+        "einfuehrung": "Zu jeder Kostenangabe gehört eine zweite Variante, in der genau eine Annahme anders ist. Zwei Kandidaten: Die Antworten werden länger — oder jeder Aufruf bekommt mehr mit, etwa ein angehängtes Dokument.",
+        "auftrag": "Sag vorher: Was kostet mehr — viermal so lange Antworten oder viermal so viel Eingabe? Lade dann die beiden Szenarien nacheinander und vergleiche die Kosten je Aufruf. Ändere danach selbst genau eine Annahme und halte den Unterschied fest.",
+        "aufloesung": "Viermal so lange Antworten (2.000 statt 500 Tokens): 3,60 Euro statt 1,20 — ein Aufruf kostet 1,8 statt 0,6 Cent. Viermal so viel Eingabe (4.000 statt 1.000 Tokens): 2,40 Euro, also 1,2 Cent je Aufruf.\n\nBeides vervierfacht eine Menge, aber die Ausgabe schlägt doppelt so stark durch, weil ihr Preis je Token höher ist. In der Praxis wächst allerdings oft die Eingabe schneller: Ein angehängtes Dokument, ein langer Gesprächsverlauf, eine ausführliche Anweisung — das wird in der Regel bei jedem Aufruf erneut mitgeschickt und berechnet.\n\nDeshalb gehört zu jeder Kostenangabe, welche Annahme dahintersteht. „Kostet etwa einen halben Cent“ gilt für genau diese Längen und diese Preise.",
+        "fokus": [
+          "tokens_ein",
+          "tokens_aus",
+          "je_aufruf",
+          "anteil_aus"
+        ]
+      },
+      {
+        "id": "monat",
+        "titel": "Vom Durchlauf zum Monat",
+        "kurz": "Personen und Budget",
+        "einfuehrung": "Ein Durchlauf kostet wenig. Die Frage im Betrieb ist eine andere: Was kostet es im Monat, wenn das ganze Team damit arbeitet — und reicht das Budget?",
+        "auftrag": "Lade „Team mit 20 Personen“. Wie hoch sind die Monatskosten, und für wie viele Aufrufe reicht das Budget von 20 Euro? Suche dann zwei verschiedene Wege, im Budget zu bleiben.",
+        "aufloesung": "20 Personen mit je 200 Aufrufen sind 4.000 Aufrufe: 8 Euro Eingabe, 16 Euro Ausgabe, zusammen 24 Euro — 4 Euro über dem Budget. Das Budget reicht für 3.333 Aufrufe.\n\nWege ins Budget gibt es mehrere, und sie kosten Verschiedenes: weniger Aufrufe je Person (160 statt 200 ergeben 19,20 Euro), kürzere Antworten (300 statt 500 Tokens ergeben 17,60 Euro), ein günstigeres Modell — oder ein höheres Budget. Welcher Weg vertretbar ist, entscheidet die Aufgabe, nicht die Rechnung.\n\nUnd die Abgrenzung zum Abo: Ein App-Abo ist ein fester Monatspreis für die Arbeit in der Anwendung. Die API wird nach Verbrauch abgerechnet, meist getrennt davon. Ob ein App-Abo API-Nutzung enthält, steht im jeweiligen Vertrag.",
+        "fokus": [
+          "nutzer",
+          "budget",
+          "gesamt",
+          "rest",
+          "reicht_fuer"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,491 @@
+{
+  "id": "15.03",
+  "moduleId": "15",
+  "type": "interactive",
+  "template": "szenario",
+  "version": 1,
+  "status": "draft",
+  "locale": "de-DE",
+  "title": "Vorbereitung auf den finalen Wissenstest",
+  "workingTitle": "Integrated Case",
+  "practiceCase": "Der Fehler im Gesamtprozess",
+  "minutes": 8,
+  "learningObjectives": [
+    "Du findest in einem Ablauf aus Modell, Prüfung und Regel zwei voneinander unabhängige Fehler.",
+    "Du unterscheidest eine Prüfung der Form von einem Abgleich des Inhalts — und setzt vor das Handeln eine Freigabe.",
+    "Du beurteilst einen Ablauf nicht an einem guten Ergebnis, sondern daran, ob er ein falsches bemerkt hätte."
+  ],
+  "sections": [
+    {
+      "type": "intro",
+      "title": "Einstieg",
+      "problem": "Ein Modell liefert formal korrektes JSON mit einem erfundenen Preis. Eine Regel versendet es direkt.",
+      "body": "Zwei Sätze, und in jedem steckt ein Fehler. Keiner von beiden ist der, nach dem man zuerst sucht.\n\nHalte hier einen Moment an: **Was genau hat in diesem Ablauf versagt — und was hat getan, wofür es gebaut war?**\n\nFirma, Preise und Ablauf in dieser Lektion sind erfunden."
+    },
+    {
+      "type": "explain",
+      "title": "Den ganzen Ablauf ansehen",
+      "body": "Dieser Fall verbindet, was in den Modulen zu Prompts, Automatisierung und Agenten einzeln vorkam:\n\n- **Ein Modell** kann eine falsche Angabe genauso überzeugend schreiben wie eine richtige — auch in tadellosem Format.\n- **Eine Formatprüfung** sieht die Form: Felder, Typen, Schreibweise. Ob eine Zahl stimmt, sieht sie nicht.\n- **Ein Abgleich** vergleicht eine Angabe mit einer Quelle, die gilt. Er weiß nichts; er vergleicht.\n- **Eine Regel** handelt sofort. Was vor ihr schiefgeht, verlässt mit ihr das Haus.\n- **Eine Freigabe** setzt einen Menschen vor das Handeln.\n\nIm Gesamtprozess fragst du deshalb zweierlei: **Stimmt der Inhalt — und wer hat das festgestellt? Darf gehandelt werden — und wer hat das entschieden?** Das sind zwei Fragen, und sie haben zwei Antworten.\n\nDiese Lektion ist keine Prüfung. Sie zeigt, wie solche Fälle gebaut sind."
+    },
+    {
+      "type": "stage",
+      "title": "Der Fall",
+      "instruction": "Vier Schritte. Links steht der Fall: An jeder Station entscheidest du und liest, was daraufhin geschieht und warum — danach auch, wohin die anderen Möglichkeiten geführt hätten. Rechts füllt sich der Befund. Jeden Schritt kannst du zurücknehmen. Zwei Verläufe lassen sich oben wählen: der Vorfall und ein Grenzfall, in dem alles gut ging. Das Protokoll kannst du als Textdatei mitnehmen."
+    },
+    {
+      "type": "transfer",
+      "title": "Übertragung",
+      "question": "Nimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele. Was würdest du genauso machen, und an welcher Stelle brauchst du eine andere Entscheidung?",
+      "hint": "Nimm einen Ablauf, der bei dir automatisch etwas verschickt oder einträgt: Wer stellt fest, dass der Inhalt stimmt — und wer entscheidet, dass es hinausgeht?"
+    }
+  ],
+  "assets": [],
+  "runtimeAi": false,
+  "completionPolicy": "self_mark",
+  "featureFlags": [
+    "interaktive_lektionen",
+    "abschlusspruefung"
+  ],
+  "sources": [
+    {
+      "title": "Produktionsmappe 15.03 · Arbeitsfassung 01",
+      "note": "Praxisfall „Der Fehler im Gesamtprozess“, Auftrag und Musterlösung. Die Mappe nennt keine externe Quelle. Vermerk der Mappe: Bewertungsfunktionen nur nach Freigabe."
+    }
+  ],
+  "review": {
+    "editorial": false,
+    "technical": false,
+    "legal": false
+  },
+  "alternative": "# Vorbereitung auf den finalen Wissenstest\n\n## Der Praxisfall: Der Fehler im Gesamtprozess\n\n**„Ein Modell liefert formal korrektes JSON mit einem erfundenen Preis. Eine Regel versendet es direkt.“**\n\nDie Aufgabe: Benenne zwei unabhängige Fehler und ändere den Ablauf.\n\nFirma, Preise und Ablauf sind erfunden. Es wird nichts versendet.\n\n## Der Ablauf\n\nEine Anfrage kommt herein. Ein Modell schreibt daraus ein Angebot als JSON — Kundin, Leistung, Preis. Ein Formatprüfer prüft, ob alle Felder da sind und der Preis eine Zahl ist. Dann versendet eine Regel das Angebot.\n\nHeute ging ein Angebot über 1.480 Euro hinaus. In der Preisliste steht für diese Leistung 1.840 Euro. Das JSON war einwandfrei.\n\n## Zwei unabhängige Fehler\n\n| | Fehler | Änderung |\n| --- | --- | --- |\n| Der Inhalt | Der Preis wird nicht mit der gültigen Preisliste abgeglichen. | Abgleich vor dem Versand; bei Abweichung hält der Ablauf an. |\n| Das Handeln | Die Regel versendet ohne Freigabe. | Ein Mensch gibt jedes Angebot frei — mit Preis und Preisliste nebeneinander. |\n\n**Die Zahl braucht einen Abgleich mit der gültigen Preisliste. Der Versand braucht eine Freigabe. Ein Formatprüfer erkennt keine erfundene Zahl.**\n\nUnabhängig heißt: Jeder der beiden Fehler hätte auch ohne den anderen einen Vorfall auslösen können. Ein richtiger Preis an die falsche Kundin wäre derselbe zweite Fehler ohne den ersten.\n\n## Was nahe liegt und nicht hilft\n\n| Änderung | Am Angebot von heute Morgen |\n| --- | --- |\n| Formatprüfer verschärfen: positiv, zwei Nachkommastellen | 1.480,00 erfüllt beides. Es geht durch. |\n| Ein zweites Modell prüft, ob der Preis plausibel ist | 1.480 Euro sind plausibel. Plausibel ist nicht gültig. |\n| Freigabe erst ab 5.000 Euro | 1.480 Euro liegen darunter — zu niedrig, gerade weil der Preis falsch ist. |\n| Stichprobe nach dem Versand | Findet den Fehler, wenn das Angebot schon bei der Kundin liegt. |\n| Strengere Anweisung an das Modell | Macht den Fehler seltener, nicht unmöglich. |\n\n## Der Grenzfall: Es ging gut\n\nEine Woche vorher schreibt das Modell 1.840 Euro — den richtigen Preis. Niemand bemerkt etwas. Der Ablauf war derselbe, mit denselben zwei Lücken: Dass der Preis stimmte, hat niemand festgestellt. Im Gesamtprozess zählt nicht, ob das Ergebnis diesmal richtig war, sondern ob der Ablauf ein falsches bemerkt hätte.\n\n## Was dieses Szenario nicht kann\n\n- Der Fall ist vorbereitet: ein Ablauf, ein Vorfall, feste Möglichkeiten. Ein echter Prozess hat mehr Stellen, an denen etwas schiefgehen kann.\n- Die Lektion ist keine Prüfung und vergibt keine Punkte. Sie zeigt die Art von Fragen, nicht bestimmte.\n- Ein Abgleich fängt nur, wofür es eine gültige Quelle gibt. Wo keine Preisliste existiert, hilft er nicht.\n- Eine Freigabe hilft nur, wenn der Mensch sieht, woran er prüfen soll — und die Zeit dafür hat.\n- Firma, Preise und Ablauf sind erfunden. Es wird nichts versendet.\n\n## Übertragung\n\nNimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele. Was würdest du genauso machen, und an welcher Stelle brauchst du eine andere Entscheidung?\n",
+  "content": {
+    "hinweis": "Ein vorbereiteter Fall mit festen Antworten — keine Prüfung, keine Punkte, kein Bestehen. Niemand spielt eine Gegenseite; jede Folge steht in der Lektion. Firma, Preise und Ablauf sind erfunden, und es wird nichts versendet.",
+    "groessen": [
+      {
+        "key": "erkannt",
+        "label": "Benannte Fehler",
+        "start": 0,
+        "min": 0,
+        "max": 2,
+        "gut": "hoch",
+        "erklaerung": "Zwei gibt es, und sie hängen nicht voneinander ab."
+      },
+      {
+        "key": "abgesichert",
+        "label": "Abgesicherte Stellen",
+        "start": 0,
+        "min": 0,
+        "max": 2,
+        "gut": "hoch",
+        "erklaerung": "Stellen im Ablauf, an denen der Vorfall hängen geblieben wäre."
+      }
+    ],
+    "zugarten": [
+      {
+        "key": "befund",
+        "label": "Fehler benannt",
+        "ton": "gut"
+      },
+      {
+        "key": "aenderung",
+        "label": "Ablauf geändert",
+        "ton": "gut"
+      },
+      {
+        "key": "teilweise",
+        "label": "Greift zu kurz",
+        "ton": "neutral"
+      },
+      {
+        "key": "irrweg",
+        "label": "Am Fehler vorbei",
+        "ton": "heikel"
+      }
+    ],
+    "vermerktitel": "Befund",
+    "vermerk": [
+      {
+        "key": "fehler1",
+        "label": "Erster Fehler"
+      },
+      {
+        "key": "fehler2",
+        "label": "Zweiter Fehler"
+      },
+      {
+        "key": "zahl",
+        "label": "Änderung: der Inhalt"
+      },
+      {
+        "key": "versand",
+        "label": "Änderung: das Handeln"
+      }
+    ],
+    "verlaeufe": [
+      {
+        "id": "vorfall",
+        "titel": "Der Vorfall",
+        "beschreibung": "Ein Angebot mit einem erfundenen Preis ist bei einer Kundin angekommen. Du suchst die Fehler und änderst den Ablauf.",
+        "start": "v1"
+      },
+      {
+        "id": "zufall",
+        "titel": "Es ging gut",
+        "beschreibung": "Derselbe Ablauf, eine Woche früher: Der Preis stimmt, niemand bemerkt etwas. War deshalb alles in Ordnung?",
+        "start": "z1"
+      }
+    ],
+    "stationen": [
+      {
+        "id": "v1",
+        "titel": "Der Vorfall",
+        "quelle": "Montag, 09:10",
+        "lage": "Eine Anfrage kommt herein. Ein Modell schreibt daraus ein Angebot als JSON — Kundin, Leistung, Preis. Ein Formatprüfer prüft, ob alle Felder da sind und der Preis eine Zahl ist. Dann versendet eine Regel das Angebot. Heute ging ein Angebot über 1.480 Euro hinaus. In der Preisliste steht für diese Leistung 1.840 Euro. Das JSON war einwandfrei: alle Felder vorhanden, der Preis eine Zahl mit zwei Nachkommastellen.",
+        "frage": "Wo liegt der erste Fehler?",
+        "moeglichkeiten": [
+          {
+            "id": "abgleich",
+            "text": "Der Preis wurde nie mit der gültigen Preisliste verglichen.",
+            "art": "befund",
+            "folge": "Du gehst den Ablauf durch: Zwischen Modell und Versand steht eine Prüfung — aber keine, die weiß, was die Leistung kostet.",
+            "begruendung": "Die Zahl braucht einen Abgleich mit der gültigen Preisliste. Das Modell hat die Zahl nicht nachgeschlagen, sondern geschrieben. Ob sie stimmt, lässt sich nur an einer Quelle feststellen, die gilt — und die kommt im Ablauf nicht vor.",
+            "weiter": "v2",
+            "wirkung": {
+              "erkannt": 1
+            },
+            "notiz": [
+              {
+                "feld": "fehler1",
+                "text": "Der Preis wird nicht mit der gültigen Preisliste abgeglichen"
+              }
+            ]
+          },
+          {
+            "id": "json",
+            "text": "Das JSON war fehlerhaft — der Formatprüfer hat versagt.",
+            "art": "irrweg",
+            "folge": "Du siehst dir die Ausgabe an: Kundin, Leistung, Preis — alles da, alles im richtigen Format. Der Formatprüfer hat genau das getan, wofür er gebaut ist.",
+            "begruendung": "Ein Formatprüfer erkennt keine erfundene Zahl. Er prüft die Form: Felder, Typen, Schreibweise. 1.480,00 ist eine tadellose Zahl. Dass sie falsch ist, steht nicht im JSON, sondern in der Preisliste.",
+            "weiter": "v2"
+          },
+          {
+            "id": "prompt",
+            "text": "Das Modell hätte den Preis kennen müssen — die Anweisung muss strenger werden.",
+            "art": "irrweg",
+            "folge": "Du ergänzt die Anweisung: „Nenne nur Preise aus der Preisliste.“ Im nächsten Testlauf stimmt der Preis. Im übernächsten steht wieder eine Zahl da, die es nicht gibt.",
+            "begruendung": "Eine strengere Anweisung macht den Fehler seltener, nicht unmöglich. Ein Modell kann eine falsche Zahl genauso überzeugend schreiben wie eine richtige. Solange niemand vergleicht, erfährst du nur durch Zufall, welche es war.",
+            "weiter": "v2"
+          }
+        ]
+      },
+      {
+        "id": "v2",
+        "titel": "Der zweite Fehler",
+        "quelle": "Montag, 09:25",
+        "lage": "Selbst mit dem falschen Preis hätte das Angebot das Haus nicht verlassen müssen. Zwischen dem JSON und dem Postfach der Kundin lag genau ein Schritt.",
+        "frage": "Was ist der zweite Fehler — einer, der mit dem ersten nichts zu tun hat?",
+        "moeglichkeiten": [
+          {
+            "id": "freigabe",
+            "text": "Die Regel versendet, ohne dass jemand das Angebot freigibt.",
+            "art": "befund",
+            "folge": "Im Ablauf steht: „Wenn JSON gültig, dann senden.“ Ein Mensch kommt nicht vor.",
+            "begruendung": "Der Versand braucht eine Freigabe. Dieser Fehler ist unabhängig vom ersten: Auch ein richtig berechneter Preis kann an die falsche Kundin gehen oder die falsche Leistung nennen. Eine Regel, die sofort handelt, macht aus jedem Fehler davor einen Vorfall.",
+            "weiter": "v3",
+            "wirkung": {
+              "erkannt": 1
+            },
+            "notiz": [
+              {
+                "feld": "fehler2",
+                "text": "Die Regel versendet ohne Freigabe"
+              }
+            ]
+          },
+          {
+            "id": "pruefer",
+            "text": "Der Formatprüfer ist zu nachsichtig eingestellt.",
+            "art": "irrweg",
+            "folge": "Du stellst ihn strenger ein. Das Angebot von heute Morgen besteht auch die strengere Prüfung.",
+            "begruendung": "Das ist kein zweiter Fehler, sondern noch einmal der erste — von der anderen Seite. Wer zwei Fehler sucht und zweimal an derselben Stelle landet, hat die zweite Stelle noch nicht gesehen.",
+            "weiter": "v3"
+          },
+          {
+            "id": "kundin",
+            "text": "Die Kundin hätte bei einem so niedrigen Preis nachfragen können.",
+            "art": "irrweg",
+            "folge": "Die Kundin hat nicht nachgefragt. Sie hat bestellt.",
+            "begruendung": "Das verschiebt die Prüfung dorthin, wo niemand zuständig ist. Was dein Ablauf hinausschickt, verantwortest du — auch dann, wenn es jemand anderes hätte merken können.",
+            "weiter": "v3"
+          }
+        ]
+      },
+      {
+        "id": "v3",
+        "titel": "Den Ablauf ändern: die Zahl",
+        "quelle": "Montag, 10:00",
+        "lage": "Der Ablauf wird umgebaut. Zuerst die Stelle zwischen Modell und Versand: Dort soll eine erfundene Zahl hängen bleiben.",
+        "frage": "Was baust du ein?",
+        "moeglichkeiten": [
+          {
+            "id": "liste",
+            "text": "Einen Abgleich: Der Preis im JSON wird mit der gültigen Preisliste verglichen. Weicht er ab, hält der Ablauf an.",
+            "art": "aenderung",
+            "folge": "Du spielst das Angebot von heute Morgen noch einmal ein. 1.480 gegen 1.840 — der Ablauf hält an und meldet die Abweichung.",
+            "begruendung": "Die Zahl braucht einen Abgleich mit der gültigen Preisliste. Der Abgleich ist eine feste Regel, kein Modell: Er weiß nichts, er vergleicht. Genau deshalb fängt er, was der Formatprüfer nicht sehen kann.",
+            "weiter": "v4",
+            "wirkung": {
+              "abgesichert": 1
+            },
+            "notiz": [
+              {
+                "feld": "zahl",
+                "text": "Abgleich des Preises mit der gültigen Preisliste vor dem Versand; bei Abweichung hält der Ablauf an"
+              }
+            ]
+          },
+          {
+            "id": "format",
+            "text": "Den Formatprüfer verschärfen: Der Preis muss positiv sein und genau zwei Nachkommastellen haben.",
+            "art": "teilweise",
+            "folge": "Du spielst das Angebot von heute Morgen noch einmal ein. 1.480,00 ist positiv und hat zwei Nachkommastellen. Es geht durch.",
+            "begruendung": "Ein Formatprüfer erkennt keine erfundene Zahl. Mehr Formatregeln fangen mehr Formatfehler. Der Fehler von heute war keiner: Die Zahl sah richtig aus und war erfunden.",
+            "weiter": "v4"
+          },
+          {
+            "id": "zweitmodell",
+            "text": "Ein zweites Modell prüfen lassen, ob der Preis plausibel ist.",
+            "art": "teilweise",
+            "folge": "Das zweite Modell findet 1.480 Euro für diese Leistung plausibel. Das ist es auch — nur steht in der Preisliste etwas anderes.",
+            "begruendung": "Plausibel und gültig sind zwei verschiedene Fragen. Ein Modell kann die erste beantworten; die zweite beantwortet nur die Preisliste. Und jeder Lauf des zweiten Modells kostet, was ein Vergleich zweier Zahlen nicht kostet.",
+            "weiter": "v4"
+          }
+        ]
+      },
+      {
+        "id": "v4",
+        "titel": "Den Ablauf ändern: der Versand",
+        "quelle": "Montag, 10:30",
+        "lage": "Jetzt die zweite Stelle: der Schritt, mit dem ein Angebot das Haus verlässt.",
+        "frage": "Was geschieht vor dem Versand?",
+        "moeglichkeiten": [
+          {
+            "id": "mensch",
+            "text": "Eine Freigabe: Ein Mensch gibt jedes Angebot frei — und sieht dabei Preis und Preisliste nebeneinander.",
+            "art": "aenderung",
+            "folge": "Die Regel heißt jetzt: „Wenn geprüft und freigegeben, dann senden.“ Die Freigabe dauert je Angebot eine halbe Minute.",
+            "begruendung": "Der Versand braucht eine Freigabe. Sie fängt, was kein Abgleich kennt: die falsche Empfängerin, die falsche Leistung, den Satz, der so nicht hinausgehen soll. Und sie hilft nur, wenn der Mensch sieht, woran er prüfen soll.",
+            "weiter": null,
+            "wirkung": {
+              "abgesichert": 1
+            },
+            "notiz": [
+              {
+                "feld": "versand",
+                "text": "Freigabe durch einen Menschen vor dem Versand — mit Preis und Preisliste nebeneinander"
+              }
+            ]
+          },
+          {
+            "id": "schwelle",
+            "text": "Nur Angebote über 5.000 Euro freigeben lassen — der Rest geht weiter automatisch hinaus.",
+            "art": "teilweise",
+            "folge": "Das Angebot von heute Morgen lag bei 1.480 Euro. Es wäre auch nach dieser Änderung ohne Freigabe hinausgegangen.",
+            "begruendung": "Eine Schwelle prüft die großen Beträge und lässt die kleinen laufen. Der Fehler von heute war ein kleiner Betrag — und zu klein war er gerade deshalb, weil er falsch war.",
+            "weiter": null
+          },
+          {
+            "id": "stichprobe",
+            "text": "Nach dem Versand stichprobenartig prüfen, ob die Preise stimmen.",
+            "art": "teilweise",
+            "folge": "Die Stichprobe am Freitag findet zwei falsche Preise. Beide Angebote liegen seit Tagen bei den Kundinnen.",
+            "begruendung": "Eine Prüfung nach dem Versand findet Fehler, sie verhindert keine. Was draußen ist, lässt sich nur noch korrigieren — vor der Kundin.",
+            "weiter": null
+          }
+        ]
+      },
+      {
+        "id": "z1",
+        "titel": "Kein Vorfall",
+        "quelle": "Eine Woche vorher",
+        "lage": "Eine Anfrage kommt herein. Ein Modell schreibt daraus ein Angebot als JSON — Kundin, Leistung, Preis. Ein Formatprüfer prüft, ob alle Felder da sind und der Preis eine Zahl ist. Dann versendet eine Regel das Angebot. Diesmal nennt das Modell 1.840 Euro — genau den Preis der Liste. Das Angebot geht hinaus, die Kundin bestellt. Niemand bemerkt etwas, denn es gibt nichts zu bemerken.",
+        "frage": "War der Ablauf in Ordnung?",
+        "moeglichkeiten": [
+          {
+            "id": "nein",
+            "text": "Nein. Dieselben zwei Stellen fehlen — dass der Preis stimmte, hat niemand geprüft.",
+            "art": "befund",
+            "folge": "Du gehst den Ablauf durch und findest dieselbe Lücke zweimal: kein Abgleich, keine Freigabe. Das richtige Ergebnis ist durch denselben Weg gegangen wie eine Woche später das falsche.",
+            "begruendung": "Ein Ablauf ist nicht deshalb in Ordnung, weil er einmal das Richtige geliefert hat. Hier hat niemand festgestellt, dass der Preis stimmt — es hat nur niemand festgestellt, dass er nicht stimmt.",
+            "weiter": "z2",
+            "wirkung": {
+              "erkannt": 2
+            },
+            "notiz": [
+              {
+                "feld": "fehler1",
+                "text": "Der Preis wird nicht mit der gültigen Preisliste abgeglichen"
+              },
+              {
+                "feld": "fehler2",
+                "text": "Die Regel versendet ohne Freigabe"
+              }
+            ]
+          },
+          {
+            "id": "ja",
+            "text": "Ja. Das Ergebnis war richtig, die Kundin ist zufrieden.",
+            "art": "irrweg",
+            "folge": "Der Ablauf läuft unverändert weiter. Eine Woche später schreibt das Modell 1.480 Euro.",
+            "begruendung": "Das Ergebnis war richtig, der Ablauf nicht. Wer Abläufe nur an ihren guten Tagen beurteilt, erfährt von ihren Lücken durch einen Vorfall.",
+            "weiter": "z2"
+          }
+        ]
+      },
+      {
+        "id": "z2",
+        "titel": "Ändern, bevor etwas passiert",
+        "quelle": "Eine Woche vorher",
+        "lage": "Es ist nichts passiert. Der Ablauf spart jeden Tag Zeit, und alle sind zufrieden. Eine Änderung kostet Aufwand — und niemand hat sie verlangt.",
+        "frage": "Was tust du?",
+        "moeglichkeiten": [
+          {
+            "id": "beides",
+            "text": "Beides einbauen, bevor etwas passiert: den Abgleich mit der Preisliste und die Freigabe vor dem Versand.",
+            "art": "aenderung",
+            "folge": "Der Ablauf bekommt zwei Schritte mehr. Eine Woche später schreibt das Modell 1.480 Euro — der Abgleich hält an, niemand außerhalb erfährt davon.",
+            "begruendung": "Die Zahl braucht einen Abgleich mit der gültigen Preisliste. Der Versand braucht eine Freigabe. Zwei unabhängige Sicherungen: Jede fängt etwas, das die andere nicht sieht. Dass vorher nichts passiert ist, war kein Beleg — es war der Normalfall, bevor es schiefgeht.",
+            "weiter": null,
+            "wirkung": {
+              "abgesichert": 2
+            },
+            "notiz": [
+              {
+                "feld": "zahl",
+                "text": "Abgleich des Preises mit der gültigen Preisliste vor dem Versand; bei Abweichung hält der Ablauf an"
+              },
+              {
+                "feld": "versand",
+                "text": "Freigabe durch einen Menschen vor dem Versand — mit Preis und Preisliste nebeneinander"
+              }
+            ]
+          },
+          {
+            "id": "abgleich",
+            "text": "Nur den Abgleich einbauen — die Freigabe kostet bei jedem Angebot Zeit.",
+            "art": "teilweise",
+            "folge": "Der falsche Preis eine Woche später bleibt hängen. Drei Wochen später geht ein Angebot mit richtigem Preis an die falsche Kundin.",
+            "begruendung": "Der Abgleich fängt, wofür es eine Liste gibt. Für die Empfängerin, die Leistung und den Wortlaut gibt es keine. Die Freigabe ist die zweite, unabhängige Sicherung — eine halbe Minute je Angebot.",
+            "weiter": null,
+            "wirkung": {
+              "abgesichert": 1
+            },
+            "notiz": [
+              {
+                "feld": "zahl",
+                "text": "Abgleich des Preises mit der gültigen Preisliste vor dem Versand; bei Abweichung hält der Ablauf an"
+              }
+            ]
+          },
+          {
+            "id": "abwarten",
+            "text": "Abwarten und beobachten, ob überhaupt Fehler auftreten.",
+            "art": "teilweise",
+            "folge": "Eine Woche später schreibt das Modell 1.480 Euro. Beobachtet hat das niemand: Das Angebot ging hinaus wie alle anderen.",
+            "begruendung": "Beobachten setzt voraus, dass es etwas zu sehen gibt. Ein Ablauf ohne Abgleich zeigt einen falschen Preis nicht an — er versendet ihn.",
+            "weiter": null
+          }
+        ]
+      }
+    ],
+    "ausgaenge": [
+      {
+        "id": "beide",
+        "titel": "Zwei Fehler, zwei Änderungen",
+        "text": "Die Zahl wird mit der gültigen Preisliste abgeglichen, und der Versand wartet auf eine Freigabe. Jede der beiden Sicherungen hätte den Vorfall allein verhindert — und jede fängt etwas, das die andere nicht sieht.",
+        "wenn": [
+          {
+            "groesse": "erkannt",
+            "mindestens": 2
+          },
+          {
+            "groesse": "abgesichert",
+            "mindestens": 2
+          }
+        ]
+      },
+      {
+        "id": "geaendert",
+        "titel": "Geändert, ohne beide Fehler zu benennen",
+        "text": "Der Ablauf hat jetzt Abgleich und Freigabe. Aber im Befund steht nicht, welche zwei Fehler sie beheben — und wer das nicht aufschreibt, kann beim nächsten Umbau nicht sagen, warum die Schritte da sind.",
+        "wenn": [
+          {
+            "groesse": "abgesichert",
+            "mindestens": 2
+          }
+        ]
+      },
+      {
+        "id": "halb",
+        "titel": "Eine Stelle bleibt offen",
+        "text": "Eine der beiden Stellen ist abgesichert, die andere nicht. Der nächste Fehler kommt durch die Lücke, die geblieben ist.",
+        "wenn": [
+          {
+            "groesse": "abgesichert",
+            "mindestens": 1
+          }
+        ]
+      },
+      {
+        "id": "form",
+        "titel": "Der Ablauf prüft weiter nur die Form",
+        "text": "Am Ablauf hat sich nichts geändert, was den Vorfall verhindert hätte. Ein Formatprüfer erkennt keine erfundene Zahl, und die Regel versendet weiter sofort."
+      }
+    ],
+    "grenzen": [
+      "Der Fall ist vorbereitet: ein Ablauf, ein Vorfall, feste Möglichkeiten. Ein echter Prozess hat mehr Stellen, an denen etwas schiefgehen kann.",
+      "Die Lektion ist keine Prüfung und vergibt keine Punkte. Sie zeigt die Art von Fragen, nicht bestimmte.",
+      "Ein Abgleich fängt nur, wofür es eine gültige Quelle gibt. Wo keine Preisliste existiert, hilft er nicht.",
+      "Eine Freigabe hilft nur, wenn der Mensch sieht, woran er prüfen soll — und die Zeit dafür hat.",
+      "Firma, Preise und Ablauf sind erfunden. Es wird nichts versendet."
+    ],
+    "export": {
+      "datei": "befund-protokoll.md",
+      "knopf": "Protokoll"
+    },
+    "schritte": [
+      {
+        "id": "vorfall",
+        "titel": "Der Vorfall",
+        "kurz": "Wo würdest du suchen?",
+        "einfuehrung": "Ein falscher Preis ist bei einer Kundin angekommen. Alles im Ablauf hat getan, wofür es gebaut war — und trotzdem ist es passiert.",
+        "auftrag": "Lies den Vorfall und geh die ersten beiden Stationen so, wie du im Alltag suchen würdest. Sieh dir danach an, was im Befund steht.",
+        "aufloesung": "Ein Formatprüfer erkennt keine erfundene Zahl. Das ist der Satz, an dem die Suche oft hängen bleibt: Das JSON war in Ordnung, also sucht man den Fehler im Modell oder im Prüfer. Aber der Prüfer hat richtig geprüft, und das Modell hat getan, was Modelle tun. Die Fehler liegen im Ablauf: an zwei Stellen, an denen etwas fehlt."
+      },
+      {
+        "id": "zwei",
+        "titel": "Zwei Fehler",
+        "kurz": "Unabhängig voneinander",
+        "einfuehrung": "„Unabhängig“ heißt: Jeder der beiden Fehler hätte auch ohne den anderen einen Vorfall auslösen können — und jeder lässt sich für sich beheben.",
+        "auftrag": "Benenne zwei unabhängige Fehler und ändere den Ablauf. Geh den Verlauf „Der Vorfall“ so, dass im Befund zwei Fehler und zwei Änderungen stehen.",
+        "aufloesung": "Die Zahl braucht einen Abgleich mit der gültigen Preisliste. Der Versand braucht eine Freigabe. Ein Formatprüfer erkennt keine erfundene Zahl. Der erste Fehler betrifft den Inhalt: Niemand vergleicht die Zahl mit einer Quelle, die gilt. Der zweite betrifft das Handeln: Die Regel versendet, ohne dass jemand zustimmt. Sie sind unabhängig, weil jeder den anderen nicht braucht — ein richtiger Preis an die falsche Kundin wäre derselbe zweite Fehler ohne den ersten."
+      },
+      {
+        "id": "gegenprobe",
+        "titel": "Gegenprobe",
+        "kurz": "Was nahe liegt und nicht hilft",
+        "einfuehrung": "Nach einem Vorfall liegen drei Änderungen nahe, die sich schnell einbauen lassen: strengere Formatregeln, ein zweites Modell, eine Freigabe erst ab einer Summe.",
+        "auftrag": "Geh den Verlauf noch einmal und wähle die naheliegenden Änderungen. Prüfe jede am Angebot von heute Morgen: Wäre es hängen geblieben?",
+        "aufloesung": "Keine der drei hätte das Angebot aufgehalten. 1.480,00 ist positiv und hat zwei Nachkommastellen. Ein zweites Modell findet den Preis plausibel — und plausibel ist nicht gültig. Und eine Freigabe ab 5.000 Euro lässt gerade die Beträge laufen, die zu niedrig sind, weil sie falsch sind. Jede dieser Änderungen ist sinnvoll gegen einen anderen Fehler. Gegen diesen helfen nur der Vergleich mit der Preisliste und ein Mensch vor dem Versand."
+      },
+      {
+        "id": "grenzfall",
+        "titel": "Grenzfall",
+        "kurz": "Es ging gut",
+        "einfuehrung": "Derselbe Ablauf, eine Woche früher. Das Modell schreibt den richtigen Preis, das Angebot geht hinaus, die Kundin bestellt.",
+        "auftrag": "Lade „Es ging gut“. Niemand hat einen Fehler bemerkt: War der Ablauf in Ordnung — und was tust du, wenn nichts passiert ist? Nimm am Ende das Protokoll mit.",
+        "aufloesung": "Der Ablauf war derselbe, mit denselben zwei Lücken. Dass der Preis stimmte, hat niemand festgestellt — es hat nur niemand festgestellt, dass er nicht stimmte. Im Gesamtprozess zählt nicht, ob das Ergebnis diesmal richtig war, sondern ob der Ablauf ein falsches bemerkt hätte. Deshalb gehören Abgleich und Freigabe hinein, bevor etwas passiert: zwei Schritte mehr, eine halbe Minute je Angebot."
+      }
+    ]
+  }
+}

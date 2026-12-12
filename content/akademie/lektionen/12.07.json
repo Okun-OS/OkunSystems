@@ -1,0 +1,455 @@
+{
+  "id": "12.07",
+  "moduleId": "12",
+  "type": "interactive",
+  "template": "datenbank",
+  "version": 1,
+  "status": "draft",
+  "locale": "de-DE",
+  "title": "Datenbanken, Backend und Schnittstellen",
+  "workingTitle": "Database Lab",
+  "practiceCase": "Zwei Tabellen für den Verlauf",
+  "minutes": 15,
+  "learningObjectives": [
+    "Du liest ein Schema: Tabellen, Spalten, Schlüssel — und den Verweis, der zwei Tabellen verbindet.",
+    "Du schreibst Abfragen mit SELECT, WHERE, ORDER BY und JOIN und liest ihr Ergebnis.",
+    "Du entscheidest, wann ein Wert überschrieben werden darf und wann er als Ereignis mit Zeitpunkt festgehalten wird."
+  ],
+  "sections": [
+    {
+      "type": "intro",
+      "title": "Einstieg",
+      "problem": "„A17 wird zweimal bearbeitet. Der alte Status soll nachvollziehbar bleiben.“",
+      "body": "Eine Anfrage, zwei Bearbeitungen. Die zweite ändert den Status — und mit ihm verschwindet, was vorher dastand, wenn niemand es anders vorgesehen hat.\n\nHalte hier einen Moment an: **Wo müsste der alte Status stehen, damit man ihn später noch fragen kann?**\n\nAnfragen, Teams und Zeiten sind erfunden."
+    },
+    {
+      "type": "explain",
+      "title": "Tabellen, Schlüssel, Verweise",
+      "body": "Eine **Tabelle** hat Spalten mit festen Namen und beliebig viele Zeilen. Eine Spalte ist der **Schlüssel**: An ihr ist jede Zeile eindeutig zu erkennen — die Anfrage an ihrer `id`.\n\nEin **Verweis** verbindet zwei Tabellen: In einer Zeile steht der Schlüssel einer Zeile aus einer anderen Tabelle. So gehört ein Ereignis zu seiner Anfrage, ohne dass deren Angaben wiederholt werden.\n\nGefragt wird mit **SELECT**:\n\n- `SELECT` nennt die Spalten, `FROM` die Tabelle.\n- `WHERE` wählt Zeilen aus, `ORDER BY` bringt sie in eine Reihenfolge.\n- `JOIN … ON` verbindet zwei Tabellen über eine Bedingung — meist: Verweis gleich Schlüssel.\n\nEine Datenbank beantwortet nur, was in ihr steht. Die Entscheidung, was festgehalten wird, fällt beim Entwurf der Tabellen."
+    },
+    {
+      "type": "stage",
+      "title": "Das Datenbank-Labor",
+      "instruction": "Vier Schritte, zwei Entwürfe. Links das Schema, die Tabellen mit ihrem Inhalt und die vorbereiteten Änderungen; rechts das Abfragefeld, das Ergebnis und die Aufgabe. Die Datenbank ist ein echtes SQLite, das in deinem Browser läuft — sie wird aus dieser Lektion aufgebaut, nichts davon liegt auf einem Server, und es läuft kein Modell. Im Abfragefeld wird nur gelesen."
+    },
+    {
+      "type": "transfer",
+      "title": "Übertragung",
+      "question": "Nimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele. Was würdest du genauso machen, und an welcher Stelle brauchst du eine andere Entscheidung?",
+      "hint": "Nimm eine Liste, die du heute führst — Aufträge, Bewerbungen, Tickets: Welche Spalte wird dort überschrieben, obwohl du manchmal wissen willst, was vorher darin stand? Was wäre die zweite Tabelle?"
+    }
+  ],
+  "assets": [],
+  "runtimeAi": false,
+  "completionPolicy": "self_mark",
+  "featureFlags": [
+    "interaktive_lektionen"
+  ],
+  "sources": [
+    {
+      "title": "Produktionsmappe 12.07 · Arbeitsfassung 01",
+      "note": "Praxisfall „Zwei Tabellen für den Verlauf“, Auftrag und Musterlösung. Vermerk der Mappe: Bewertungsfunktionen nur nach Freigabe."
+    },
+    {
+      "title": "Praxisergänzung 12.07 · Entwurf 02",
+      "note": "R05 „Der eigene Anfrage-Tracker“: Tabelle anfragen mit id, team_id und ort; A17 mit zwölf Gästen ohne Ort, A18 mit acht Gästen in Berlin, zwei erfundene Teams. Die Lektion kommt ohne die dort genannten Dienste aus."
+    },
+    {
+      "title": "MDN Web Docs: Learn web development",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development",
+      "note": "Von der Mappe genannte Quelle zur Vertiefung."
+    }
+  ],
+  "review": {
+    "editorial": false,
+    "technical": false,
+    "legal": false
+  },
+  "alternative": "# Datenbanken, Backend und Schnittstellen\n\n## Der Praxisfall: Zwei Tabellen für den Verlauf\n\n**„A17 wird zweimal bearbeitet. Der alte Status soll nachvollziehbar bleiben.“**\n\nDie Aufgabe: Lege Anfragen und Ereignisse als getrennte Beispieltabelle an und verbinde sie über die ID.\n\n**Eine Anfrage A17 hat zwei Ereignisse mit Zeitpunkt und neuem Status. Der Verlauf bleibt erhalten. Der aktuelle Stand kommt aus dem jüngsten gültigen Ereignis.**\n\nAnfragen, Teams und Zeiten sind erfunden.\n\n## Der erste Entwurf: eine Tabelle\n\n| id | team_id | gaeste | ort | status |\n| --- | --- | --- | --- | --- |\n| A17 | T1 | 12 | ∅ | neu |\n| A18 | T2 | 8 | Berlin | prüfbereit |\n\nBearbeiten heißt hier überschreiben:\n\n```sql\nUPDATE anfragen SET status = 'Ort fehlt' WHERE id = 'A17';\nUPDATE anfragen SET ort = 'Bonn', status = 'prüfbereit' WHERE id = 'A17';\n```\n\nDanach steht bei A17 „prüfbereit“. Dass der Status dazwischen „Ort fehlt“ hieß, weiß die Tabelle nicht mehr. Keine Abfrage holt ihn zurück.\n\n## Der zweite Entwurf: Anfragen und Ereignisse\n\n```sql\nCREATE TABLE anfragen (\n  id TEXT PRIMARY KEY,\n  team_id TEXT NOT NULL,\n  gaeste INTEGER NOT NULL,\n  ort TEXT\n);\n\nCREATE TABLE ereignisse (\n  nr INTEGER PRIMARY KEY,\n  anfrage_id TEXT NOT NULL REFERENCES anfragen(id),\n  zeitpunkt TEXT NOT NULL,\n  status TEXT NOT NULL,\n  gueltig INTEGER NOT NULL\n);\n```\n\nDie Anfrage behält ihre Zeile. Jede Bearbeitung ist eine Zeile in `ereignisse`; `anfrage_id` verweist auf die `id` der Anfrage. Die Datenbank lässt kein Ereignis zu, das auf eine Anfrage zeigt, die es nicht gibt.\n\nNach beiden Bearbeitungen von A17:\n\n| nr | anfrage_id | zeitpunkt | status | gueltig |\n| --- | --- | --- | --- | --- |\n| 1 | A18 | 2026-05-04 10:30 | prüfbereit | 1 |\n| 2 | A17 | 2026-05-05 14:00 | Ort fehlt | 1 |\n| 3 | A17 | 2026-05-06 11:20 | prüfbereit | 1 |\n\n## Drei Abfragen\n\n**Verbinden über die ID** — zu jedem Ereignis die Anfrage:\n\n```sql\nSELECT a.id, a.gaeste, e.zeitpunkt, e.status FROM anfragen a JOIN ereignisse e ON e.anfrage_id = a.id;\n```\n\n**Der Verlauf von A17**, das älteste Ereignis zuerst:\n\n```sql\nSELECT zeitpunkt, status FROM ereignisse WHERE anfrage_id = 'A17' ORDER BY zeitpunkt;\n```\n\n| zeitpunkt | status |\n| --- | --- |\n| 2026-05-05 14:00 | Ort fehlt |\n| 2026-05-06 11:20 | prüfbereit |\n\n**Der aktuelle Stand** — je Anfrage das jüngste gültige Ereignis:\n\n```sql\nSELECT e.anfrage_id, e.status FROM ereignisse e WHERE e.gueltig = 1 AND e.zeitpunkt = (SELECT max(zeitpunkt) FROM ereignisse WHERE anfrage_id = e.anfrage_id AND gueltig = 1);\n```\n\nWird A18 versehentlich abgelehnt und das Ereignis danach für ungültig erklärt (`gueltig = 0`), bleibt es im Verlauf stehen, zählt aber nicht mehr: Der aktuelle Stand von A18 ist weiter „prüfbereit“.\n\n| anfrage_id | status |\n| --- | --- |\n| A18 | prüfbereit |\n| A17 | prüfbereit |\n\nDer Preis des zweiten Entwurfs: Der Verlauf ist da, der Stand muss berechnet werden.\n\n## Was dieses Labor nicht kann\n\n- Die Datenbank ist echt (SQLite), aber winzig, und sie lebt nur im Arbeitsspeicher deines Browsers: zwei Tabellen, eine Handvoll erfundener Zeilen. Sie wird bei jedem Laden neu aufgebaut; auf einem Server liegt davon nichts.\n- Im Abfragefeld wird nur gelesen. Änderungen gibt es als vorbereitete Schritte, und auch die Tabellen legt das Labor an — aus den Anweisungen, die unter „Schema“ stehen. In einer echten Anwendung schreibt das Backend, und wer was lesen und ändern darf, regeln Zugriffsregeln.\n- Ob eine Abfrage die Aufgabe löst, entscheidet der Vergleich ihres Ergebnisses mit dem einer Musterabfrage. Eine Abfrage kann in einem Stand zufällig dasselbe liefern und trotzdem etwas anderes fragen.\n- SQLite ist nicht die Datenbank aus dem Praxisfall; dort ist es Postgres. SELECT, WHERE, ORDER BY und JOIN schreibt man dort im Kern genauso; Datentypen, Zeitstempel und Zugriffsregeln unterscheiden sich.\n- Zeitpunkte stehen hier als Text. Echte Systeme haben dafür einen eigenen Datentyp, der auch Zeitzonen kennt.\n- Anfragen, Teams und Zeiten sind erfunden. Es läuft kein KI-Modell.\n\n## Übertragung\n\nNimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele. Was würdest du genauso machen, und an welcher Stelle brauchst du eine andere Entscheidung?\n",
+  "content": {
+    "hinweis": "Eine Übungsdatenbank mit erfundenen Zeilen — kein Zugriff auf eine echte Datenbank, kein Server, keine Auswertung durch ein KI-Modell. SQLite läuft in deinem Browser; im Abfragefeld wird nur gelesen.",
+    "entwuerfe": [
+      {
+        "id": "eine",
+        "titel": "Eine Tabelle",
+        "beschreibung": "Jede Anfrage ist eine Zeile, der Status eine Spalte. Wer bearbeitet, überschreibt.",
+        "tabellen": [
+          {
+            "name": "anfragen",
+            "titel": "Anfragen",
+            "beschreibung": "Eine Zeile je Anfrage.",
+            "spalten": [
+              {
+                "name": "id",
+                "typ": "text",
+                "schluessel": true,
+                "erklaerung": "Der Schlüssel: Daran ist die Anfrage eindeutig zu erkennen."
+              },
+              {
+                "name": "team_id",
+                "typ": "text",
+                "erklaerung": "Zu welchem Team die Anfrage gehört."
+              },
+              {
+                "name": "gaeste",
+                "typ": "zahl"
+              },
+              {
+                "name": "ort",
+                "typ": "text",
+                "leer": true,
+                "erklaerung": "Darf leer sein — der Ort steht nicht immer fest."
+              },
+              {
+                "name": "status",
+                "typ": "text"
+              }
+            ],
+            "zeilen": [
+              [
+                "A17",
+                "T1",
+                12,
+                null,
+                "neu"
+              ],
+              [
+                "A18",
+                "T2",
+                8,
+                "Berlin",
+                "prüfbereit"
+              ]
+            ]
+          }
+        ],
+        "aenderungen": [
+          {
+            "id": "e1",
+            "titel": "A17 zum ersten Mal bearbeiten",
+            "beschreibung": "Bei der Prüfung fällt auf: Der Ort fehlt.",
+            "sql": [
+              "UPDATE anfragen SET status = 'Ort fehlt' WHERE id = 'A17';"
+            ]
+          },
+          {
+            "id": "e2",
+            "titel": "A17 zum zweiten Mal bearbeiten",
+            "beschreibung": "Der Ort ist geklärt: Bonn. Die Anfrage ist prüfbereit.",
+            "sql": [
+              "UPDATE anfragen SET ort = 'Bonn', status = 'prüfbereit' WHERE id = 'A17';"
+            ]
+          }
+        ],
+        "abfragen": [
+          {
+            "id": "alle",
+            "titel": "Alle Anfragen",
+            "sql": "SELECT * FROM anfragen;"
+          },
+          {
+            "id": "a17",
+            "titel": "Nur A17",
+            "sql": "SELECT id, ort, status FROM anfragen WHERE id = 'A17';"
+          }
+        ]
+      },
+      {
+        "id": "zwei",
+        "titel": "Zwei Tabellen",
+        "beschreibung": "Die Anfrage bleibt, wie sie ist. Was mit ihr geschieht, steht als Ereignis in einer zweiten Tabelle — verbunden über die ID.",
+        "tabellen": [
+          {
+            "name": "anfragen",
+            "titel": "Anfragen",
+            "beschreibung": "Eine Zeile je Anfrage — ohne Status.",
+            "spalten": [
+              {
+                "name": "id",
+                "typ": "text",
+                "schluessel": true,
+                "erklaerung": "Der Schlüssel der Anfrage."
+              },
+              {
+                "name": "team_id",
+                "typ": "text"
+              },
+              {
+                "name": "gaeste",
+                "typ": "zahl"
+              },
+              {
+                "name": "ort",
+                "typ": "text",
+                "leer": true
+              }
+            ],
+            "zeilen": [
+              [
+                "A17",
+                "T1",
+                12,
+                null
+              ],
+              [
+                "A18",
+                "T2",
+                8,
+                "Berlin"
+              ]
+            ]
+          },
+          {
+            "name": "ereignisse",
+            "titel": "Ereignisse",
+            "beschreibung": "Eine Zeile je Bearbeitung: wann, welche Anfrage, welcher neue Status.",
+            "spalten": [
+              {
+                "name": "nr",
+                "typ": "zahl",
+                "schluessel": true,
+                "erklaerung": "Der Schlüssel des Ereignisses."
+              },
+              {
+                "name": "anfrage_id",
+                "typ": "text",
+                "verweis": {
+                  "tabelle": "anfragen",
+                  "spalte": "id"
+                },
+                "erklaerung": "Die Beziehung: Hier steht die ID einer Anfrage, die es geben muss."
+              },
+              {
+                "name": "zeitpunkt",
+                "typ": "text",
+                "erklaerung": "Jahr-Monat-Tag Stunde:Minute. So geschrieben, ergibt das Sortieren die zeitliche Reihenfolge."
+              },
+              {
+                "name": "status",
+                "typ": "text",
+                "erklaerung": "Der neue Status nach diesem Ereignis."
+              },
+              {
+                "name": "gueltig",
+                "typ": "zahl",
+                "erklaerung": "1 heißt gültig, 0 heißt: für ungültig erklärt. Gelöscht wird nichts."
+              }
+            ],
+            "zeilen": [
+              [
+                1,
+                "A18",
+                "2026-05-04 10:30",
+                "prüfbereit",
+                1
+              ]
+            ]
+          }
+        ],
+        "aenderungen": [
+          {
+            "id": "z1",
+            "titel": "A17 zum ersten Mal bearbeiten",
+            "beschreibung": "Bei der Prüfung fällt auf: Der Ort fehlt. Das wird ein Ereignis.",
+            "sql": [
+              "INSERT INTO ereignisse (nr, anfrage_id, zeitpunkt, status, gueltig) VALUES (2, 'A17', '2026-05-05 14:00', 'Ort fehlt', 1);"
+            ]
+          },
+          {
+            "id": "z2",
+            "titel": "A17 zum zweiten Mal bearbeiten",
+            "beschreibung": "Der Ort ist geklärt: Bonn. Die Anfrage bekommt ihren Ort, und ein zweites Ereignis hält den neuen Status fest.",
+            "sql": [
+              "UPDATE anfragen SET ort = 'Bonn' WHERE id = 'A17';",
+              "INSERT INTO ereignisse (nr, anfrage_id, zeitpunkt, status, gueltig) VALUES (3, 'A17', '2026-05-06 11:20', 'prüfbereit', 1);"
+            ]
+          },
+          {
+            "id": "z3",
+            "titel": "Ein Irrtum: A18 abgelehnt",
+            "beschreibung": "Jemand lehnt versehentlich die falsche Anfrage ab.",
+            "sql": [
+              "INSERT INTO ereignisse (nr, anfrage_id, zeitpunkt, status, gueltig) VALUES (4, 'A18', '2026-05-06 15:45', 'abgelehnt', 1);"
+            ]
+          },
+          {
+            "id": "z4",
+            "titel": "Den Irrtum für ungültig erklären",
+            "beschreibung": "Das Ereignis bleibt stehen — es zählt nur nicht mehr.",
+            "sql": [
+              "UPDATE ereignisse SET gueltig = 0 WHERE nr = 4;"
+            ]
+          },
+          {
+            "id": "z5",
+            "titel": "Ein Ereignis für A99",
+            "beschreibung": "Eine Anfrage A99 gibt es nicht. Was sagt die Datenbank?",
+            "sql": [
+              "INSERT INTO ereignisse (nr, anfrage_id, zeitpunkt, status, gueltig) VALUES (5, 'A99', '2026-05-07 08:00', 'neu', 1);"
+            ],
+            "scheitert": true
+          }
+        ],
+        "abfragen": [
+          {
+            "id": "anfragen",
+            "titel": "Alle Anfragen",
+            "sql": "SELECT * FROM anfragen;"
+          },
+          {
+            "id": "ereignisse",
+            "titel": "Alle Ereignisse",
+            "sql": "SELECT * FROM ereignisse ORDER BY zeitpunkt;"
+          },
+          {
+            "id": "zahl",
+            "titel": "Ereignisse je Anfrage",
+            "sql": "SELECT anfrage_id, count(*) AS ereignisse FROM ereignisse GROUP BY anfrage_id;"
+          }
+        ]
+      }
+    ],
+    "szenarien": [
+      {
+        "id": "eine",
+        "titel": "Eine Tabelle",
+        "beschreibung": "Zwei Anfragen, der Status als Spalte. Noch ist nichts bearbeitet.",
+        "entwurf": "eine",
+        "angewandt": [],
+        "abfrage": "SELECT * FROM anfragen;",
+        "gelaufen": "SELECT * FROM anfragen;"
+      },
+      {
+        "id": "ueberschrieben",
+        "titel": "Zweimal bearbeitet — überschrieben",
+        "beschreibung": "A17 ist zweimal bearbeitet. In der Tabelle steht der letzte Status; der davor ist weg.",
+        "entwurf": "eine",
+        "angewandt": [
+          "e1",
+          "e2"
+        ],
+        "abfrage": "SELECT id, ort, status FROM anfragen WHERE id = 'A17';",
+        "gelaufen": "SELECT id, ort, status FROM anfragen WHERE id = 'A17';"
+      },
+      {
+        "id": "zwei",
+        "titel": "Zwei Tabellen",
+        "beschreibung": "Anfragen ohne Status, daneben die Ereignisse. A17 ist noch nicht bearbeitet.",
+        "entwurf": "zwei",
+        "angewandt": [],
+        "abfrage": "SELECT * FROM ereignisse ORDER BY zeitpunkt;",
+        "gelaufen": "SELECT * FROM ereignisse ORDER BY zeitpunkt;"
+      },
+      {
+        "id": "verlauf",
+        "titel": "Zweimal bearbeitet — mit Verlauf",
+        "beschreibung": "A17 hat zwei Ereignisse. Beide stehen da, jedes mit Zeitpunkt und neuem Status.",
+        "entwurf": "zwei",
+        "angewandt": [
+          "z1",
+          "z2"
+        ],
+        "abfrage": "SELECT zeitpunkt, status FROM ereignisse WHERE anfrage_id = 'A17' ORDER BY zeitpunkt;",
+        "gelaufen": "SELECT zeitpunkt, status FROM ereignisse WHERE anfrage_id = 'A17' ORDER BY zeitpunkt;"
+      },
+      {
+        "id": "irrtum",
+        "titel": "Ein Irrtum, für ungültig erklärt",
+        "beschreibung": "A18 wurde versehentlich abgelehnt. Das Ereignis steht noch da, zählt aber nicht mehr.",
+        "entwurf": "zwei",
+        "angewandt": [
+          "z1",
+          "z2",
+          "z3",
+          "z4"
+        ],
+        "abfrage": "SELECT e.anfrage_id, e.status FROM ereignisse e WHERE e.gueltig = 1 AND e.zeitpunkt = (SELECT max(zeitpunkt) FROM ereignisse WHERE anfrage_id = e.anfrage_id AND gueltig = 1);",
+        "gelaufen": "SELECT e.anfrage_id, e.status FROM ereignisse e WHERE e.gueltig = 1 AND e.zeitpunkt = (SELECT max(zeitpunkt) FROM ereignisse WHERE anfrage_id = e.anfrage_id AND gueltig = 1);"
+      },
+      {
+        "id": "verweis",
+        "titel": "Ein Ereignis ohne Anfrage",
+        "beschreibung": "Für A99 soll ein Ereignis entstehen. Die Datenbank lehnt es ab.",
+        "entwurf": "zwei",
+        "angewandt": [
+          "z5"
+        ],
+        "abfrage": "SELECT * FROM ereignisse ORDER BY zeitpunkt;",
+        "gelaufen": "SELECT * FROM ereignisse ORDER BY zeitpunkt;"
+      }
+    ],
+    "grenzen": [
+      "Die Datenbank ist echt (SQLite), aber winzig, und sie lebt nur im Arbeitsspeicher deines Browsers: zwei Tabellen, eine Handvoll erfundener Zeilen. Sie wird bei jedem Laden neu aufgebaut; auf einem Server liegt davon nichts.",
+      "Im Abfragefeld wird nur gelesen. Änderungen gibt es als vorbereitete Schritte, und auch die Tabellen legt das Labor an — aus den Anweisungen, die unter „Schema“ stehen. In einer echten Anwendung schreibt das Backend, und wer was lesen und ändern darf, regeln Zugriffsregeln.",
+      "Ob eine Abfrage die Aufgabe löst, entscheidet der Vergleich ihres Ergebnisses mit dem einer Musterabfrage. Eine Abfrage kann in einem Stand zufällig dasselbe liefern und trotzdem etwas anderes fragen.",
+      "SQLite ist nicht die Datenbank aus dem Praxisfall; dort ist es Postgres. SELECT, WHERE, ORDER BY und JOIN schreibt man dort im Kern genauso; Datentypen, Zeitstempel und Zugriffsregeln unterscheiden sich.",
+      "Zeitpunkte stehen hier als Text. Echte Systeme haben dafür einen eigenen Datentyp, der auch Zeitzonen kennt.",
+      "Anfragen, Teams und Zeiten sind erfunden. Es läuft kein KI-Modell."
+    ],
+    "export": {
+      "datei": "datenbank-protokoll.md",
+      "knopf": "Protokoll"
+    },
+    "schritte": [
+      {
+        "id": "eine",
+        "titel": "Eine Tabelle",
+        "kurz": "Der Status als Spalte",
+        "entwurf": "eine",
+        "einfuehrung": "Der naheliegende Entwurf: eine Tabelle, eine Zeile je Anfrage, eine Spalte für den Status. Bearbeiten heißt dann: den Status überschreiben.",
+        "auftrag": "Führ die beiden Bearbeitungen von A17 nacheinander aus und sieh nach jeder in die Tabelle. Dann beantworte mit einer Abfrage: Welchen Status hatte A17 nach der ersten Bearbeitung?",
+        "aufgabe": {
+          "frage": "Zeig id, ort und status aller Anfragen.",
+          "muster": "SELECT id, ort, status FROM anfragen;",
+          "reihenfolge": false
+        },
+        "aufloesung": "Nach der zweiten Bearbeitung steht bei A17 „prüfbereit“ und als Ort Bonn. Dass der Status dazwischen „Ort fehlt“ hieß, weiß die Tabelle nicht mehr — die zweite Anweisung hat ihn überschrieben. Keine Abfrage holt ihn zurück: Was nicht gespeichert ist, lässt sich nicht fragen. Die Aufgabe selbst löst SELECT id, ort, status FROM anfragen; — drei Spalten, alle Zeilen. Der Entwurf ist nicht falsch; er beantwortet nur eine Frage nicht, die hier gestellt ist: Was war vorher?"
+      },
+      {
+        "id": "zwei",
+        "titel": "Zwei Tabellen",
+        "kurz": "Verbunden über die ID",
+        "entwurf": "zwei",
+        "einfuehrung": "Der zweite Entwurf trennt, was eine Anfrage ist, von dem, was mit ihr geschieht. Die Anfrage behält ihre Zeile; jede Bearbeitung wird eine eigene Zeile in der Tabelle der Ereignisse — mit der ID der Anfrage.",
+        "auftrag": "Lege Anfragen und Ereignisse als getrennte Beispieltabelle an und verbinde sie über die ID. Die beiden Tabellen stehen bereit; wie sie angelegt sind, zeigt das Schema. Führ die beiden Bearbeitungen von A17 aus und verbinde die Tabellen in einer Abfrage.",
+        "tipp": "Eine Verbindung schreibt man mit JOIN … ON: FROM anfragen a JOIN ereignisse e ON e.anfrage_id = a.id. Die Buchstaben a und e sind Kurznamen für die Tabellen.",
+        "aufgabe": {
+          "frage": "Zeig zu jedem Ereignis die Anfrage, ihre Gästezahl, den Zeitpunkt und den Status.",
+          "muster": "SELECT a.id, a.gaeste, e.zeitpunkt, e.status FROM anfragen a JOIN ereignisse e ON e.anfrage_id = a.id;",
+          "reihenfolge": false
+        },
+        "aufloesung": "Eine Anfrage A17 hat zwei Ereignisse mit Zeitpunkt und neuem Status. Die erste Bearbeitung fügt ein Ereignis ein, die zweite ein weiteres; an der Anfrage selbst ändert sich nur der Ort. Verbunden werden die Tabellen über die ID: SELECT a.id, a.gaeste, e.zeitpunkt, e.status FROM anfragen a JOIN ereignisse e ON e.anfrage_id = a.id; Die Bedingung nach ON sagt, welche Zeilen zusammengehören — das Ereignis, dessen anfrage_id die id der Anfrage ist. Im Schema steht dieselbe Beziehung als REFERENCES anfragen(id): Die Datenbank lässt kein Ereignis zu, das auf eine Anfrage zeigt, die es nicht gibt. Probier es mit dem Ereignis für A99."
+      },
+      {
+        "id": "verlauf",
+        "titel": "Der Verlauf",
+        "kurz": "Was war vorher?",
+        "entwurf": "zwei",
+        "einfuehrung": "Jetzt die Frage, an der die eine Tabelle gescheitert ist: Was ist mit A17 geschehen, in welcher Reihenfolge?",
+        "auftrag": "Lade „Zweimal bearbeitet — mit Verlauf“ oder führ die beiden Bearbeitungen selbst aus. Schreib die Abfrage, die den Verlauf von A17 zeigt, das älteste Ereignis zuerst.",
+        "tipp": "WHERE wählt die Zeilen einer Anfrage aus, ORDER BY bringt sie in eine Reihenfolge.",
+        "aufgabe": {
+          "frage": "Zeig den Verlauf von A17: Zeitpunkt und Status, das älteste Ereignis zuerst.",
+          "muster": "SELECT zeitpunkt, status FROM ereignisse WHERE anfrage_id = 'A17' ORDER BY zeitpunkt;",
+          "reihenfolge": true
+        },
+        "aufloesung": "Der Verlauf bleibt erhalten. SELECT zeitpunkt, status FROM ereignisse WHERE anfrage_id = 'A17' ORDER BY zeitpunkt; liefert zwei Zeilen: am 5. Mai „Ort fehlt“, am 6. Mai „prüfbereit“. Nichts wurde überschrieben; die zweite Bearbeitung hat eine Zeile hinzugefügt. ORDER BY zeitpunkt sortiert hier richtig, weil der Zeitpunkt als Jahr-Monat-Tag Stunde:Minute geschrieben ist. Ohne ORDER BY ist die Reihenfolge der Zeilen nicht zugesagt — auch wenn sie in einer so kleinen Tabelle meist stimmt."
+      },
+      {
+        "id": "stand",
+        "titel": "Der aktuelle Stand",
+        "kurz": "Das jüngste gültige Ereignis",
+        "entwurf": "zwei",
+        "einfuehrung": "Einen Status hat die Anfrage in diesem Entwurf nicht mehr als Spalte. Er ergibt sich: aus dem jüngsten Ereignis — genauer, aus dem jüngsten, das noch gilt.",
+        "auftrag": "Lade „Ein Irrtum, für ungültig erklärt“ und sieh dir die Ereignisse an. Schreib die Abfrage, die für jede Anfrage den aktuellen Status zeigt. Nimm das Protokoll als Datei mit.",
+        "tipp": "Das jüngste Ereignis einer Anfrage ist das mit dem größten Zeitpunkt: (SELECT max(zeitpunkt) FROM ereignisse WHERE anfrage_id = … AND gueltig = 1).",
+        "aufgabe": {
+          "frage": "Zeig für jede Anfrage mit Ereignissen den aktuellen Status: die Anfrage und den Status ihres jüngsten gültigen Ereignisses.",
+          "muster": "SELECT e.anfrage_id, e.status FROM ereignisse e WHERE e.gueltig = 1 AND e.zeitpunkt = (SELECT max(zeitpunkt) FROM ereignisse WHERE anfrage_id = e.anfrage_id AND gueltig = 1);",
+          "reihenfolge": false
+        },
+        "aufloesung": "Der aktuelle Stand kommt aus dem jüngsten gültigen Ereignis. A17 steht auf „prüfbereit“, A18 auch: Die irrtümliche Ablehnung ist das jüngste Ereignis von A18, aber sie gilt nicht mehr — gueltig steht auf 0. Gelöscht wurde sie nicht; im Verlauf ist weiter zu sehen, dass es sie gab. Die Abfrage: SELECT e.anfrage_id, e.status FROM ereignisse e WHERE e.gueltig = 1 AND e.zeitpunkt = (SELECT max(zeitpunkt) FROM ereignisse WHERE anfrage_id = e.anfrage_id AND gueltig = 1); Die innere Abfrage sucht je Anfrage den größten Zeitpunkt unter den gültigen Ereignissen, die äußere nimmt das Ereignis, das ihn trägt. Das ist der Preis des zweiten Entwurfs: Der Verlauf ist da, der Stand muss berechnet werden."
+      }
+    ]
+  }
+}

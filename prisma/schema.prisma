@@ -54,6 +54,20 @@ model User {
   akademieGeraetcodes   AkademieGeraetcode[]
   akademieWiedergaben   AkademieWiedergabe[]
   akademieVersuche      AkademieVersuch[]
+  akademieKiNutzung     AkademieKiNutzung[]
+  akademieNotizen       AkademieNotiz[]
+  akademieMerker        AkademieMerker[]
+  akademieEigenePrompts AkademieEigenerPrompt[]
+  akademieArbeitsbuecher AkademieArbeitsbuchStand[]
+  akademieProjekte      AkademieProjekt[]
+  akademieEinstufungen  AkademieEinstufung[]
+  akademieTutorfragen   AkademieTutorFrage[]
+  akademieKarten        AkademieKarte[]
+  akademieMedienabrufe  AkademieMedienabruf[]
+  akademieDownloads     AkademieDownload[]
+  akademieLektionsstaende AkademieLektionsstand[]
+  akademieAbrufe        AkademieAbruf[]
+  akademieEinstellung   AkademieEinstellung?
   akademiePruefungslaeufe AkademiePruefungslauf[]
   akademieZertifikate   AkademieZertifikat[]
   // Sales & Closing
@@ -869,6 +883,12 @@ model LearningLesson {
   progress  LessonProgress[]
   akademieWiedergaben AkademieWiedergabe[]
   akademieAufgaben    AkademieAufgabe[]
+  akademieZusatz      AkademieLektionZusatz?
+  akademieMaterial    AkademieMaterial[]
+  akademieNotizen     AkademieNotiz[]
+  akademieEintraege   AkademieEintrag[]
+  akademieInhalte     AkademieLektionsinhalt[]
+  akademieStaende     AkademieLektionsstand[]
 }
 
 model LearningTag {
@@ -2455,6 +2475,12 @@ model AkademieProdukt {
   /// Wie lange es Inhaltsaktualisierungen gibt. Null heisst: unbegrenzt.
   updatesMonate Int? @default(12)
 
+  /// Zum Ausprobieren angelegt, nicht zum Verkauf.
+  ///
+  /// Alles, was daran haengt, traegt sichtbar „Testinhalt" — damit niemand
+  /// einen Platzhalter fuer die endgueltige Lektion haelt.
+  istTest Boolean @default(false)
+
   /// Preis je zusaetzlichem Sitz. Null heisst: keine Team-Sitze.
   ///
   /// Der wirksamste Hebel gegen Weitergabe ist nicht die Sperre, sondern ein
@@ -2466,6 +2492,7 @@ model AkademieProdukt {
 
   kaeufe         AkademieKauf[]
   berechtigungen AkademieBerechtigung[]
+  kompetenzen    AkademieKompetenz[]
   aufgaben       AkademieAufgabe[]
   pruefungen     AkademiePruefung[]
   zertifikate    AkademieZertifikat[]
@@ -2670,6 +2697,13 @@ model AkademieAufgabe {
   kriterien String @default("[]")
   /// Weitere Angaben je Art — JSON.
   konfig    String @default("{}")
+  /// Eine gute Antwort zum Vergleich. Gezeigt wird sie erst, wenn der
+  /// Lernende selbst bestanden hat — vorher waere sie die Abkuerzung.
+  musterloesung String?
+
+  /// Welche Kompetenz diese Uebung belegt.
+  kompetenzId String?
+  kompetenz   AkademieKompetenz? @relation(fields: [kompetenzId], references: [id], onDelete: SetNull)
 
   xp       Int     @default(10)
   /// Ab wie vielen Punkten von hundert sie bestanden ist.
@@ -2792,4 +2826,544 @@ model AkademieZertifikat {
   widerrufenGrund String?
 
   @@index([userId])
+}
+
+/// Was ein KI-Aufruf gekostet hat.
+///
+/// Jeder Aufruf, den ein Lernender ausloest, steht hier — mit Zweck und
+/// Verbrauch. Daran haengen die Tagesgrenzen, und daraus liest der Betrieb,
+/// was die Academy im Monat an Modellkosten verursacht. Ohne diese Zeilen
+/// waere jede KI-Funktion ein offener Scheck.
+model AkademieKiNutzung {
+  id     String @id @default(cuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  /// uebung | tutor | playground
+  zweck   String
+  eingabe Int    @default(0)
+  ausgabe Int    @default(0)
+
+  createdAt DateTime @default(now())
+
+  @@index([userId, zweck, createdAt])
+  @@index([createdAt])
+}
+
+/// Persoenliche Einstellungen in der Academy.
+model AkademieEinstellung {
+  userId String @id
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  /// Bewegung beim Levelaufstieg, Modulabschluss und im Kompetenzbaum.
+  animationen  Boolean @default(true)
+  /// Erinnerung per Mail, wenn laenger nichts gelernt wurde. Nur auf Wunsch.
+  erinnerungen Boolean @default(false)
+  /// Wann die Neuigkeiten zuletzt angesehen wurden — fuer „neu seit".
+  neuigkeitenGesehenAm DateTime?
+  /// Wann die letzte Lernerinnerung hinausging — damit es bei einer je Woche bleibt.
+  erinnertAm DateTime?
+  /// Darf, wer den Sitz gekauft hat, den Lernfortschritt sehen? Nur mit
+  /// ausdruecklicher Zustimmung dessen, der lernt.
+  fortschrittTeilen Boolean @default(false)
+  /// Was schon gewuerdigt wurde — Stufen, Module, Auszeichnungen — als
+  /// JSON-Liste von Schluesseln. Null heisst: noch nie abgeglichen.
+  gefeiert String?
+
+  updatedAt DateTime @updatedAt
+}
+
+/// Was eine Lektion ueber das Video hinaus traegt.
+///
+/// Eigene Tabelle statt weiterer Spalten an der Lektion: Die Lektion gehoert
+/// auch der Lernbibliothek des Kundenportals, und was nur die Academy
+/// braucht, soll dort nicht mitwandern.
+model AkademieLektionZusatz {
+  lektionId String         @id
+  lektion   LearningLesson @relation(fields: [lektionId], references: [id], onDelete: Cascade)
+
+  /// Der Inhalt einer Textlektion, in schlichtem Markdown.
+  text       String?
+  /// Videokapitel — JSON-Liste aus Sekunde und Titel.
+  kapitel    String  @default("[]")
+  /// Untertitel im WebVTT-Format, wie hochgeladen.
+  ///
+  /// Eine Quelle fuer drei Dinge: Untertitel im Bild, das Transkript zum
+  /// Nachlesen und die Volltextsuche ueber das Gesprochene.
+  untertitel String?
+
+  updatedAt DateTime @updatedAt
+}
+
+/// Etwas, das zu einer Lektion gehoert: Folien, ein Arbeitsblatt, ein Link.
+model AkademieMaterial {
+  id        String         @id @default(cuid())
+  lektionId String
+  lektion   LearningLesson @relation(fields: [lektionId], references: [id], onDelete: Cascade)
+
+  /// folien | arbeitsblatt | checkliste | download | link | werkzeug | prompt
+  art          String
+  titel        String
+  beschreibung String?
+
+  /// Eine Datei im Speicher — oder eine Adresse — oder ein Text (Prompt).
+  r2Key     String?
+  dateiname String?
+  mimeTyp   String?
+  groesse   Int?
+  url       String?
+  inhalt    String?
+
+  /// Darf die Datei heruntergeladen werden, oder nur angesehen?
+  herunterladbar Boolean @default(true)
+  sichtbar       Boolean @default(true)
+  position       Int     @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([lektionId, position])
+}
+
+/// Eine eigene Notiz zu einer Lektion — wahlweise an einer Stelle im Video.
+model AkademieNotiz {
+  id        String         @id @default(cuid())
+  userId    String
+  user      User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lektionId String
+  lektion   LearningLesson @relation(fields: [lektionId], references: [id], onDelete: Cascade)
+
+  /// Die Stelle im Video, an der sie entstand. Leer bei Text und PDF.
+  sekunde Int?
+  text    String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId, lektionId])
+}
+
+/// Etwas, das sich jemand gemerkt hat: eine Lektion, eine Stelle, ein Eintrag
+/// der Bibliothek.
+model AkademieMerker {
+  id     String @id @default(cuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  /// lektion | stelle | eintrag
+  art     String
+  zielId  String
+  /// Bei "stelle": die Sekunde im Video.
+  sekunde Int?
+  /// Was in der Liste steht — beim Merken festgehalten, damit die Liste auch
+  /// dann lesbar bleibt, wenn das Ziel umbenannt wird.
+  titel   String
+
+  createdAt DateTime @default(now())
+
+  @@index([userId, art])
+  @@index([userId, zielId])
+}
+
+/// Ein Eintrag der Bibliothek.
+///
+/// Prompts, Prompt-Rahmen, Werkzeuge, Ablaeufe, Begriffe, Neuigkeiten und
+/// Mitgliedervorteile sind dieselbe Sache in verschiedenen Formen: etwas mit
+/// Titel, Kategorie und Schlagworten, das man sucht, filtert, sich merkt.
+/// Darum eine Tabelle — die Suche, die Merker und die Verwaltung gibt es
+/// dann einmal und nicht siebenmal. Was eine Art darueber hinaus braucht,
+/// steht in `daten`; welche Felder das sind, legt der Code je Art fest.
+model AkademieEintrag {
+  id  String @id @default(cuid())
+  /// prompt | rahmen | werkzeug | ablauf | begriff | neuigkeit | vorteil
+  art String
+
+  titel     String
+  /// Ein Satz fuer die Liste.
+  kurz      String?
+  kategorie String?
+  /// Schlagworte, durch Komma getrennt.
+  tags      String  @default("")
+  /// Laengerer Text in derselben Schreibweise wie Textlektionen.
+  inhalt    String?
+  /// Was die Art zusaetzlich braucht, als JSON.
+  daten     String  @default("{}")
+
+  /// Bei Neuigkeiten: wann es geschah. Sonst leer.
+  datum DateTime?
+
+  sichtbar Boolean @default(false)
+  /// Zum Ausprobieren angelegt. Sehen nur Konten mit einem Testprodukt.
+  istTest  Boolean @default(false)
+  position Int     @default(0)
+
+  /// Nur fuer Kaeufer dieses Produkts. Null heisst: fuer alle Mitglieder.
+  produktId String?
+  /// Gehoert zu dieser Lektion und erscheint darunter.
+  lektionId String?
+  lektion   LearningLesson? @relation(fields: [lektionId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  abrufe          AkademieAbruf[]
+  arbeitsbuchstand AkademieArbeitsbuchStand[]
+  karten           AkademieKarte[]
+
+  @@index([art, sichtbar, position])
+  @@index([lektionId])
+}
+
+/// Wer welchen Eintrag geoeffnet hat.
+///
+/// Zwei Zwecke: Die Verwaltung sieht, was gebraucht wird. Und wer an einem
+/// Tag die halbe Bibliothek oeffnet, liest nicht, sondern raeumt aus — das
+/// laesst sich nur bremsen, wenn es gezaehlt wird.
+model AkademieAbruf {
+  id        String          @id @default(cuid())
+  userId    String
+  user      User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  eintragId String
+  eintrag   AkademieEintrag @relation(fields: [eintragId], references: [id], onDelete: Cascade)
+  createdAt DateTime        @default(now())
+
+  @@index([userId, createdAt])
+  @@index([eintragId, createdAt])
+}
+
+/// Ein Prompt, den jemand selbst geschrieben oder fuer sich angepasst hat.
+model AkademieEigenerPrompt {
+  id     String @id @default(cuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  titel     String
+  kategorie String?
+  /// Aus welchem Eintrag der Bibliothek er entstanden ist, falls aus einem.
+  vorlageId String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  versionen AkademiePromptVersion[]
+
+  @@index([userId, updatedAt])
+}
+
+/// Ein Stand eines eigenen Prompts.
+///
+/// Gespeichert wird nie ueber den alten Stand hinweg: Wer einen Prompt
+/// verschlimmbessert hat, will zurueck koennen.
+model AkademiePromptVersion {
+  id        String                @id @default(cuid())
+  promptId  String
+  prompt    AkademieEigenerPrompt @relation(fields: [promptId], references: [id], onDelete: Cascade)
+  nummer    Int
+  text      String
+  /// Was sich geaendert hat — freiwillig.
+  notiz     String?
+  createdAt DateTime              @default(now())
+
+  @@unique([promptId, nummer])
+}
+
+/// Eine Kompetenz im Kompetenzbaum.
+///
+/// Ein Knoten: etwas, das man nach dem Kurs kann. Belegt wird er durch
+/// Uebungen — wer sie bestanden hat, hat die Kompetenz. Voraussetzungen
+/// machen aus den Knoten einen Baum: was zuerst sitzen soll, bevor das
+/// Naechste drankommt.
+model AkademieKompetenz {
+  id        String          @id @default(cuid())
+  produktId String
+  produkt   AkademieProdukt @relation(fields: [produktId], references: [id], onDelete: Cascade)
+
+  titel        String
+  beschreibung String?
+  /// Kennungen der Kompetenzen, die vorher sitzen sollen — JSON-Liste.
+  voraussetzungen String @default("[]")
+  position        Int    @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  aufgaben AkademieAufgabe[]
+
+  @@index([produktId, position])
+}
+
+/// Was jemand in ein Arbeitsbuch geschrieben hat.
+///
+/// Das Arbeitsbuch selbst ist ein Eintrag der Bibliothek; hier stehen nur
+/// die Antworten einer Person. Eine Zeile je Person und Arbeitsbuch — wer
+/// weiterschreibt, schreibt in dieselbe.
+model AkademieArbeitsbuchStand {
+  id        String          @id @default(cuid())
+  userId    String
+  user      User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  eintragId String
+  eintrag   AkademieEintrag @relation(fields: [eintragId], references: [id], onDelete: Cascade)
+
+  /// Antworten je Frage, als JSON: Kennung der Frage → Antwort.
+  antworten String    @default("{}")
+  fertigAm  DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, eintragId])
+}
+
+/// Ein Projekt im Portfolio.
+///
+/// Was jemand mit dem Gelernten im eigenen Betrieb gemacht hat. Es gehoert
+/// der Person: Solange sie es nicht einreicht, zeigt es keine Seite der
+/// Verwaltung.
+model AkademieProjekt {
+  id     String @id @default(cuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  titel        String
+  ausgangslage String  @default("")
+  vorgehen     String  @default("")
+  ergebnis     String  @default("")
+  /// Werkzeuge, durch Komma getrennt.
+  werkzeuge    String  @default("")
+  link         String?
+
+  /// entwurf | eingereicht | zurueck | angenommen
+  status        String    @default("entwurf")
+  eingereichtAm DateTime?
+
+  /// Die Rueckmeldung eines Menschen — nur nach Einreichung.
+  rueckmeldung  String?
+  bewertetVonId String?
+  bewertetAm    DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId, updatedAt])
+  @@index([status, eingereichtAm])
+}
+
+/// Eine Selbsteinschaetzung.
+///
+/// Jede Einstufung bleibt stehen; eine neue ersetzt die alte nicht. So laesst
+/// sich zeigen, wie jemand sich am Anfang gesehen hat und wie jetzt — das
+/// ist der Vergleich, um den es geht.
+model AkademieEinstufung {
+  id        String @id @default(cuid())
+  userId    String
+  user      User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  produktId String
+
+  /// Rolle, Ziel, Zeit je Woche und die Einschaetzung je Kompetenz — JSON.
+  antworten String
+
+  createdAt DateTime @default(now())
+
+  @@index([userId, produktId, createdAt])
+}
+
+/// Eine Frage an den Tutor und seine Antwort.
+///
+/// Fuer die Person selbst: damit sie nachlesen kann, was sie gefragt hat,
+/// und damit eine Rueckfrage an die vorige Antwort anschliessen kann. Die
+/// Verwaltung sieht Zahl und Kosten, nicht den Wortlaut.
+model AkademieTutorFrage {
+  id     String @id @default(cuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  /// Aus welcher Lektion heraus gefragt wurde, falls aus einer.
+  lektionId String?
+  frage     String
+  antwort   String
+  /// Worauf sich die Antwort stuetzt — JSON-Liste mit Titel, Adresse, Marke.
+  quellen   String  @default("[]")
+  /// Hat ein Modell geantwortet, oder stand dazu nichts im Kurs?
+  mitModell Boolean @default(true)
+
+  createdAt DateTime @default(now())
+
+  @@index([userId, createdAt])
+}
+
+/// Der Stand einer Lernkarte bei einer Person.
+///
+/// Die Karte selbst ist ein Eintrag der Bibliothek — ein Begriff des Lexikons
+/// oder eine eigens geschriebene Lernkarte. Hier steht nur, in welchem Fach
+/// sie bei dieser Person liegt und wann sie wieder dran ist.
+model AkademieKarte {
+  id        String          @id @default(cuid())
+  userId    String
+  user      User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  eintragId String
+  eintrag   AkademieEintrag @relation(fields: [eintragId], references: [id], onDelete: Cascade)
+
+  /// Das Fach, 1 bis 5. Je hoeher, desto laenger die Pause bis zur naechsten Wiederholung.
+  fach      Int      @default(1)
+  faelligAm DateTime
+  gewusst   Int      @default(0)
+  verfehlt  Int      @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, eintragId])
+  @@index([userId, faelligAm])
+}
+
+/// Fehlgeschlagene Anmeldungen, fuer die Drosselung.
+///
+/// Weder die Adresse noch die IP stehen hier im Klartext — nur Pruefsummen,
+/// die sich vergleichen, aber nicht zuruecklesen lassen. Zeilen leben einen
+/// Tag und verschwinden nach einer gelungenen Anmeldung.
+model Anmeldeversuch {
+  id        String   @id @default(cuid())
+  kontoHash String
+  netzHash  String
+  createdAt DateTime @default(now())
+
+  @@index([kontoHash, netzHash, createdAt])
+  @@index([createdAt])
+}
+
+/// Wie viel von einem Video an einem Tag an ein Konto ausgeliefert wurde.
+///
+/// Dient zwei Dingen: einer Obergrenze je Tag, damit niemand ein Video
+/// beliebig oft durch den Server zieht, und einem Hinweis fuer die
+/// Verwaltung, wenn jemand auffaellig viel laedt.
+model AkademieMedienabruf {
+  id        String @id @default(cuid())
+  userId    String
+  user      User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lektionId String
+  /// Der Tag als Text, JJJJ-MM-TT.
+  tag       String
+
+  abrufe  Int    @default(0)
+  /// Ausgelieferte Bytes. Nur gezaehlt, wenn das Video ueber den Server laeuft.
+  bytes   BigInt @default(0)
+  /// Die Groesse der Datei, wie der Speicher sie nennt.
+  groesse BigInt?
+
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, lektionId, tag])
+  @@index([tag])
+}
+
+/// Wer wann welches Material heruntergeladen hat.
+///
+/// Fuer die Tagesgrenze — und damit sich nachvollziehen laesst, wessen
+/// Exemplar es war, wenn eine Unterlage an anderer Stelle auftaucht.
+model AkademieDownload {
+  id         String @id @default(cuid())
+  userId     String
+  user       User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  materialId String
+  /// Traegt das Exemplar den Namen dessen, der es geladen hat?
+  personalisiert Boolean  @default(false)
+  createdAt      DateTime @default(now())
+
+  @@index([userId, createdAt])
+  @@index([materialId, createdAt])
+}
+
+/// Der programmierte Inhalt einer Lektion — eine Fassung.
+///
+/// Eine Lektion kann viele Fassungen haben, veroeffentlicht ist hoechstens
+/// eine. Ein Rueckweg ist das Veroeffentlichen einer aelteren Fassung;
+/// geloescht wird nichts.
+model AkademieLektionsinhalt {
+  id        String         @id @default(cuid())
+  lektionId String
+  lektion   LearningLesson @relation(fields: [lektionId], references: [id], onDelete: Cascade)
+
+  /// Die redaktionelle Kennung, etwa "10.04".
+  kennung String
+  /// motion | prompt-studio | workflow-lab
+  vorlage String
+  /// Fortlaufend je Lektion.
+  fassung Int
+  /// entwurf | veroeffentlicht | abgeloest
+  zustand String @default("entwurf")
+  /// Die gepruefte Lektionsdatei.
+  daten   Json
+  /// Die drei Pruefungen — Redaktion, Technik, Recht — je mit Wer und Wann.
+  pruefung Json?
+  notiz    String?
+
+  erstelltVonId     String?
+  createdAt         DateTime  @default(now())
+  veroeffentlichtAm DateTime?
+
+  @@unique([lektionId, fassung])
+  @@index([lektionId, zustand])
+  @@index([kennung])
+}
+
+/// Was jemand in einer interaktiven Lektion gebaut hat.
+///
+/// Gehoert dem Konto und nur ihm. Passt der Stand nicht mehr zur Engine,
+/// wird er nicht geladen — die Lektion beginnt dann im Ausgangszustand.
+model AkademieLektionsstand {
+  id        String         @id @default(cuid())
+  userId    String
+  user      User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lektionId String
+  lektion   LearningLesson @relation(fields: [lektionId], references: [id], onDelete: Cascade)
+
+  vorlage       String
+  engineVersion Int
+  inhaltFassung Int
+  daten         Json
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, lektionId])
+}
+
+/// Eine eigene Sprecheraufnahme zu einer animierten Lektion — im Studio der
+/// Verwaltung eingesprochen.
+///
+/// Sie gehoert zum Inhalt (der Kennung), nicht zu einem Platz im Kurs: Jede
+/// Lektion, die diese Animation zeigt, spielt sie — solange sie eingeschaltet
+/// ist und zum Sprechertext passt (`textstand`). Sonst laeuft die Tondatei der
+/// Lektion. Die Tonspur (MP3) und die verlustfreie Arbeitskopie (WAV) liegen
+/// im Speicher.
+model AkademieSprecheraufnahme {
+  id String @id @default(cuid())
+
+  /// Die redaktionelle Kennung der Animation, etwa "03.03".
+  kennung String
+  /// Welche Datei der Lektion sie ersetzt — die Kennung aus `assets`, etwa "sprecher".
+  asset   String
+  /// Kennung des Sprechertexts (Zeilen und Zeiten), zu dem gesprochen wurde.
+  textstand String
+  /// Die Version der Lektionsdatei, an der aufgenommen wurde — zur Orientierung.
+  dateiversion Int
+
+  r2Key    String
+  groesse  Int
+  sekunden Float
+  /// Die Arbeitskopie zum Weiterarbeiten; fehlt sie, laesst sich nur neu aufnehmen.
+  rohKey     String?
+  rohGroesse Int?
+  /// Klangstufe, Lautheit, Rauschen, Befund je Zeile.
+  angaben Json
+
+  /// Hoeren Lernende diese Aufnahme? Je Kennung und Asset hoechstens eine.
+  aktiv Boolean @default(false)
+
+  erstelltVonId String?
+  erstelltVon   String?
+  createdAt     DateTime  @default(now())
+  aktiviertAm   DateTime?
+
+  @@index([kennung, asset, aktiv])
 }

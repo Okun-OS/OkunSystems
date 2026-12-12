@@ -1,0 +1,422 @@
+{
+  "id": "09.03",
+  "moduleId": "09",
+  "type": "animated_video",
+  "template": "motion",
+  "version": 1,
+  "status": "draft",
+  "locale": "de-DE",
+  "title": "Bewerbungsprozesse und Interviewvorbereitung",
+  "workingTitle": "Structured Hiring",
+  "practiceCase": "Gleiche Ausgangsfrage",
+  "minutes": 5,
+  "learningObjectives": [
+    "Du bereitest vergleichbare Interviews vor: dieselbe Aufgabe und dieselbe arbeitsbezogene Ausgangsfrage für alle.",
+    "Du formulierst Kriterien, die vorab feststehen und beobachtbar sind.",
+    "Du benennst, wo ein Sprachmodell vorbereiten darf — und dass Auswertung und Auswahl bei Menschen bleiben."
+  ],
+  "sections": [
+    {
+      "type": "intro",
+      "title": "Einstieg",
+      "problem": "Für eine Servicestelle sollen alle dieselbe fiktive Reklamation bearbeiten.",
+      "body": "Eine Stelle, mehrere Gespräche — und die Frage, wie man sie vergleichbar macht.\n\nDie Animation dauert gut drei Minuten. An einer Stelle hält sie an und fragt dich etwas — nimm dir die Zeit.\n\nDer Fall ist erfunden. Die Lektion ist keine Rechtsberatung und keine Beratung im Einzelfall: Was in einem Auswahlverfahren zulässig ist, klärt die Personalabteilung oder eine Fachberatung."
+    },
+    {
+      "type": "stage",
+      "title": "Animation",
+      "instruction": "Leertaste startet und hält an, die Pfeiltasten springen fünf Sekunden, M schaltet den Ton. Unter der Animation stehen Kapitel und Transkript. Die Stimme ist synthetisch erzeugt; der Sprechertext läuft als Untertitel mit."
+    },
+    {
+      "type": "transfer",
+      "title": "Übertragung",
+      "question": "Welche arbeitsbezogene Frage und welche zwei beobachtbaren Kriterien würdest du für eine Stelle in deinem Umfeld wählen?",
+      "hint": "Nimm einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele. Was würdest du genauso machen, und an welcher Stelle brauchst du eine andere Entscheidung?"
+    }
+  ],
+  "assets": [
+    {
+      "id": "sprecher",
+      "kind": "audio",
+      "path": "09.03/sprecher.mp3"
+    }
+  ],
+  "runtimeAi": false,
+  "completionPolicy": "self_mark",
+  "featureFlags": [
+    "interaktive_lektionen"
+  ],
+  "sources": [
+    {
+      "title": "Produktionsmappe 09.03 · Arbeitsfassung 01",
+      "note": "Praxisfall „Gleiche Ausgangsfrage“, Auftrag und Musterlösung. Vermerk der Mappe: Fachprüfung vor Dreh und Veröffentlichung erforderlich. Keine Einzelfallberatung."
+    }
+  ],
+  "review": {
+    "editorial": false,
+    "technical": false,
+    "legal": false
+  },
+  "alternative": "# Bewerbungsprozesse und Interviewvorbereitung\n\nEin Bewerbungsgespräch ist nur dann fair, wenn alle dieselbe Chance bekommen. Das beginnt bei der Frage: Bekommen alle dieselbe?\n\n*Diese Lektion ist keine Rechtsberatung und keine Beratung im Einzelfall. Was in einem Auswahlverfahren zulässig ist, klärt die Personalabteilung oder eine Fachberatung.*\n\n## Der Praxisfall: Gleiche Ausgangsfrage\n\n**„Für eine Servicestelle sollen alle dieselbe fiktive Reklamation bearbeiten.“**\n\nAchte auf zwei Wörter: *dieselbe* — die Aufgabe ist für alle gleich — und *fiktive* — es ist kein echter Kundenfall.\n\nDie Aufgabe: Formuliere eine arbeitsbezogene Interviewfrage und zwei beobachtbare Kriterien.\n\n## Zwei Arten zu fragen\n\n| | Wie es läuft | Folge |\n| --- | --- | --- |\n| Frei | Jedes Gespräch läuft anders. Fragen entstehen aus dem Moment. | Antworten lassen sich kaum vergleichen. |\n| Strukturiert | Alle bekommen dieselbe Ausgangsfrage und dieselbe Aufgabe. | Antworten lassen sich nebeneinanderlegen. |\n\n## Der strukturierte Ablauf\n\n1. **Aufgabe:** dieselbe fiktive Reklamation für alle.\n2. **Frage:** arbeitsbezogen — wie gehst du vor?\n3. **Kriterien:** vorab festgelegt und beobachtbar.\n4. **Auswertung:** durch das geschulte Team.\n\nErst die Kriterien, dann die Gespräche.\n\n## Beobachtbar\n\nEin Kriterium ist beobachtbar, wenn zwei Personen unabhängig voneinander feststellen können, ob es erfüllt ist. „Fragt nach der Bestellnummer“ lässt sich mit Ja oder Nein beantworten. „Wirkt kompetent“ nicht.\n\n## Eine Frage, zwei Kriterien\n\n**„Wie würdest du bei einer unklaren Bestellung vorgehen?“ Achte auf Klärung der Bestellnummer und eine verständliche Zusammenfassung. Die Auswertung bleibt beim geschulten Team.**\n\n- Die Frage bezieht sich auf die Arbeit, nicht auf die Person.\n- Kriterium 1 — klärt die Bestellnummer: beobachtbar, ja oder nein.\n- Kriterium 2 — fasst verständlich zusammen: beobachtbar am Wortlaut.\n\n## Wo KI hilft — und wo nicht\n\n- **Vorbereiten:** Ein Sprachmodell kann Fragen und Kriterien entwerfen — als Vorschlag.\n- **Prüfen:** Ein Mensch prüft beides vor dem ersten Gespräch.\n- **Entscheiden:** Auswertung und Auswahl treffen Menschen. Ein Modell wählt keine Bewerberinnen und Bewerber aus.\n\n## Die Gegenprobe\n\nDieselbe Frage, aber ohne vorab festgelegte Kriterien: Dann weiß niemand, worauf es ankommt — und am Ende entscheidet der Eindruck. Die gleiche Frage allein macht ein Gespräch noch nicht vergleichbar.\n\n## Das nimmst du mit\n\n- Alle bekommen dieselbe arbeitsbezogene Ausgangsfrage.\n- Die Kriterien stehen vorher fest und sind beobachtbar.\n- Ein Modell kann Fragen und Kriterien vorschlagen.\n- Auswertung und Auswahl bleiben bei geschulten Menschen.\n\n## Übertragung\n\nWelche arbeitsbezogene Frage und welche zwei beobachtbaren Kriterien würdest du für eine Stelle in deinem Umfeld wählen?\n",
+  "next": "09.04",
+  "content": {
+    "fps": 30,
+    "ton": "sprecher",
+    "szenen": [
+      {
+        "id": "titel",
+        "art": "titel",
+        "dauer": 12,
+        "kapitel": "Einstieg",
+        "kennung": "09.03",
+        "titel": "Bewerbungsprozesse und Interviewvorbereitung",
+        "untertitel": "Gleiche Ausgangsfrage — für alle",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Ein Bewerbungsgespräch ist nur dann fair, wenn alle dieselbe Chance bekommen."
+          },
+          {
+            "at": 6.7,
+            "text": "Das beginnt bei der Frage: Bekommen alle dieselbe?"
+          }
+        ]
+      },
+      {
+        "id": "fall",
+        "art": "fallstudie",
+        "dauer": 17,
+        "kapitel": "Der Praxisfall",
+        "ueberschrift": "Eine Vorgabe für das Auswahlverfahren",
+        "absender": "Servicestelle · Auswahlverfahren",
+        "nachricht": "Für eine Servicestelle sollen alle dieselbe fiktive Reklamation bearbeiten.",
+        "markierung": "dieselbe fiktive Reklamation",
+        "notizen": [
+          {
+            "at": 11.8,
+            "text": "Dieselbe Aufgabe für alle"
+          },
+          {
+            "at": 13.600000000000001,
+            "text": "Fiktiv — kein echter Kundenfall"
+          }
+        ],
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Für eine Servicestelle wird jemand gesucht. Die Vorgabe lautet:"
+          },
+          {
+            "at": 5.7,
+            "text": "Für eine Servicestelle sollen alle dieselbe fiktive Reklamation bearbeiten."
+          },
+          {
+            "at": 11.8,
+            "text": "Achte auf zwei Wörter: dieselbe und fiktive."
+          }
+        ]
+      },
+      {
+        "id": "denkpause",
+        "art": "frage",
+        "dauer": 11,
+        "ueberschrift": "Denkpause",
+        "haltepunkt": true,
+        "frage": "Welche Frage stellst du allen — und woran erkennst du eine gute Antwort?",
+        "hinweis": "Eine arbeitsbezogene Frage, zwei beobachtbare Kriterien.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Halte hier für einen Moment an."
+          },
+          {
+            "at": 4.0,
+            "text": "Formuliere eine arbeitsbezogene Interviewfrage und zwei beobachtbare Kriterien."
+          }
+        ]
+      },
+      {
+        "id": "arten",
+        "art": "vergleich",
+        "dauer": 19,
+        "kapitel": "Strukturiert fragen",
+        "ueberschrift": "Zwei Arten zu fragen",
+        "etikett": "Folge",
+        "spalten": [
+          {
+            "titel": "Frei",
+            "kern": "Jedes Gespräch läuft anders. Fragen entstehen aus dem Moment.",
+            "urteil": "Antworten lassen sich kaum vergleichen.",
+            "ton": "generativ"
+          },
+          {
+            "titel": "Strukturiert",
+            "kern": "Alle bekommen dieselbe Ausgangsfrage und dieselbe Aufgabe.",
+            "urteil": "Antworten lassen sich nebeneinanderlegen.",
+            "ton": "lernen"
+          }
+        ],
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Im freien Gespräch entstehen die Fragen aus dem Moment. Jedes Gespräch läuft anders."
+          },
+          {
+            "at": 7.2,
+            "text": "Danach lassen sich die Antworten kaum vergleichen."
+          },
+          {
+            "at": 11.5,
+            "text": "Im strukturierten Gespräch bekommen alle dieselbe Ausgangsfrage und dieselbe Aufgabe."
+          }
+        ]
+      },
+      {
+        "id": "ablauf",
+        "art": "prozess",
+        "dauer": 22,
+        "ueberschrift": "Der strukturierte Ablauf",
+        "schritte": [
+          {
+            "titel": "Aufgabe",
+            "text": "Dieselbe fiktive Reklamation für alle.",
+            "ton": "regel"
+          },
+          {
+            "titel": "Frage",
+            "text": "Arbeitsbezogen: Wie gehst du vor?",
+            "ton": "tief"
+          },
+          {
+            "titel": "Kriterien",
+            "text": "Vorab festgelegt, beobachtbar.",
+            "ton": "lernen"
+          },
+          {
+            "titel": "Auswertung",
+            "text": "Durch das geschulte Team.",
+            "ton": "lernen"
+          }
+        ],
+        "fazit": "Erst die Kriterien, dann die Gespräche.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Der Ablauf hat vier Teile."
+          },
+          {
+            "at": 4.0,
+            "text": "Eine Aufgabe, die für alle gleich ist."
+          },
+          {
+            "at": 7.5,
+            "text": "Eine Frage, die sich auf die Arbeit bezieht."
+          },
+          {
+            "at": 11.5,
+            "text": "Kriterien, die vorher feststehen und die man beobachten kann."
+          },
+          {
+            "at": 16.6,
+            "text": "Und eine Auswertung durch Menschen, die dafür geschult sind."
+          }
+        ]
+      },
+      {
+        "id": "beobachtbar",
+        "art": "definition",
+        "dauer": 18,
+        "begriff": "Beobachtbar",
+        "erklaerung": "Ein Kriterium ist beobachtbar, wenn zwei Personen unabhängig voneinander feststellen können, ob es erfüllt ist.",
+        "beispiel": "„Fragt nach der Bestellnummer“ — ja oder nein. Nicht: „wirkt kompetent“.",
+        "ton": "lernen",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Beobachtbar heißt: Zwei Personen können unabhängig voneinander feststellen, ob es erfüllt ist."
+          },
+          {
+            "at": 7.9,
+            "text": "Fragt nach der Bestellnummer — das lässt sich mit Ja oder Nein beantworten."
+          },
+          {
+            "at": 14.0,
+            "text": "Wirkt kompetent — das nicht."
+          }
+        ]
+      },
+      {
+        "id": "loesung",
+        "art": "vergleich",
+        "dauer": 16,
+        "kapitel": "Auflösung",
+        "ueberschrift": "Eine Frage, zwei Kriterien",
+        "etikett": "Warum",
+        "spalten": [
+          {
+            "titel": "Die Frage",
+            "kern": "„Wie würdest du bei einer unklaren Bestellung vorgehen?“",
+            "urteil": "Bezieht sich auf die Arbeit, nicht auf die Person.",
+            "ton": "tief"
+          },
+          {
+            "titel": "Kriterium 1",
+            "kern": "Klärt die Bestellnummer.",
+            "urteil": "Beobachtbar: ja oder nein.",
+            "ton": "lernen"
+          },
+          {
+            "titel": "Kriterium 2",
+            "kern": "Fasst verständlich zusammen.",
+            "urteil": "Beobachtbar am Wortlaut.",
+            "ton": "lernen"
+          }
+        ],
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Wie würdest du bei einer unklaren Bestellung vorgehen?"
+          },
+          {
+            "at": 5.1,
+            "text": "Achte auf Klärung der Bestellnummer und eine verständliche Zusammenfassung."
+          },
+          {
+            "at": 11.2,
+            "text": "Die Auswertung bleibt beim geschulten Team."
+          }
+        ]
+      },
+      {
+        "id": "ki",
+        "art": "prozess",
+        "dauer": 22,
+        "kapitel": "KI im Verfahren",
+        "ueberschrift": "Wo KI hilft — und wo nicht",
+        "schritte": [
+          {
+            "titel": "Vorbereiten",
+            "text": "Fragen und Kriterien entwerfen — als Vorschlag.",
+            "ton": "generativ"
+          },
+          {
+            "titel": "Prüfen",
+            "text": "Ein Mensch prüft beides vor dem ersten Gespräch.",
+            "ton": "lernen"
+          },
+          {
+            "titel": "Entscheiden",
+            "text": "Auswertung und Auswahl treffen Menschen.",
+            "ton": "regel"
+          }
+        ],
+        "fazit": "Keine automatische Auswahl von Bewerberinnen und Bewerbern.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Wo hilft dabei ein Sprachmodell?"
+          },
+          {
+            "at": 4.0,
+            "text": "Beim Vorbereiten: Es kann Fragen und Kriterien entwerfen — als Vorschlag."
+          },
+          {
+            "at": 9.9,
+            "text": "Ein Mensch prüft beides vor dem ersten Gespräch."
+          },
+          {
+            "at": 14.1,
+            "text": "Auswertung und Auswahl treffen Menschen. Ein Modell wählt keine Bewerberinnen und Bewerber aus."
+          }
+        ]
+      },
+      {
+        "id": "gegenprobe",
+        "art": "vergleich",
+        "dauer": 19,
+        "ueberschrift": "Gegenprobe: ohne Kriterien",
+        "etikett": "Folge",
+        "spalten": [
+          {
+            "titel": "Mit Kriterien",
+            "kern": "Vorab festgelegt, für alle gleich.",
+            "urteil": "Die Auswertung stützt sich auf Beobachtungen.",
+            "ton": "lernen"
+          },
+          {
+            "titel": "Ohne Kriterien",
+            "kern": "Dieselbe Frage — aber niemand weiß, worauf es ankommt.",
+            "urteil": "Am Ende entscheidet der Eindruck.",
+            "ton": "generativ"
+          }
+        ],
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Die Gegenprobe: dieselbe Frage, aber ohne vorab festgelegte Kriterien."
+          },
+          {
+            "at": 6.2,
+            "text": "Dann weiß niemand, worauf es ankommt — und am Ende entscheidet der Eindruck."
+          },
+          {
+            "at": 12.4,
+            "text": "Die gleiche Frage allein macht ein Gespräch noch nicht vergleichbar."
+          }
+        ]
+      },
+      {
+        "id": "fazit",
+        "art": "zusammenfassung",
+        "dauer": 20,
+        "kapitel": "Zusammenfassung",
+        "ueberschrift": "Das nimmst du mit",
+        "punkte": [
+          "Alle bekommen dieselbe arbeitsbezogene Ausgangsfrage.",
+          "Die Kriterien stehen vorher fest und sind beobachtbar.",
+          "Ein Modell kann Fragen und Kriterien vorschlagen.",
+          "Auswertung und Auswahl bleiben bei geschulten Menschen."
+        ],
+        "ausblick": "Weiter mit 09.04 · Onboarding und Mitarbeiterentwicklung",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Alle bekommen dieselbe arbeitsbezogene Ausgangsfrage."
+          },
+          {
+            "at": 5.1,
+            "text": "Die Kriterien stehen vorher fest und sind beobachtbar."
+          },
+          {
+            "at": 9.7,
+            "text": "Ein Modell kann Fragen und Kriterien vorschlagen."
+          },
+          {
+            "at": 14.0,
+            "text": "Auswertung und Auswahl bleiben bei geschulten Menschen."
+          }
+        ]
+      },
+      {
+        "id": "transfer",
+        "art": "frage",
+        "dauer": 14,
+        "kapitel": "Übertragung",
+        "ueberschrift": "Jetzt dein Fall",
+        "haltepunkt": false,
+        "frage": "Welche arbeitsbezogene Frage und welche zwei beobachtbaren Kriterien würdest du für eine Stelle in deinem Umfeld wählen?",
+        "hinweis": "Nimm einen eigenen Fall und ersetze die Angaben durch erfundene.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Nimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele."
+          },
+          {
+            "at": 6.9,
+            "text": "Welche arbeitsbezogene Frage und welche zwei Kriterien würdest du wählen?"
+          }
+        ]
+      }
+    ]
+  }
+}

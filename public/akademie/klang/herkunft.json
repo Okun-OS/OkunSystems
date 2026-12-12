@@ -1,0 +1,9 @@
+{
+  "paket": "wasm-media-encoders",
+  "version": "0.7.0",
+  "lizenz": "MIT (siehe LICENSE) für das Paket; die Datei mp3.wasm enthält den MP3-Encoder LAME, der unter der GNU LGPL steht",
+  "quelle": "https://github.com/arseneyr/wasm-media-encoders",
+  "lame": "https://lame.sourceforge.io",
+  "dateien": ["mp3.wasm"],
+  "zweck": "Kodiert im Sprecherstudio der Verwaltung eine Aufnahme zu MP3 — im Browser, ohne dass der Ton einen fremden Dienst erreicht. Die Datei wird unverändert aus dem Paket übernommen und lässt sich durch eine andere Fassung desselben Pakets ersetzen. Lernende laden sie nicht."
+}

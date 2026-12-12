@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
@@ -14,17 +14,40 @@ const NAV = [
   { href: "/ueber-uns", label: "Über uns" },
   { href: "/kontakt", label: "Kontakt" },
 ];
+/** Steht nur da, wenn in der Verwaltung ein Academy-Produkt auf „sichtbar“ steht. */
+const ACADEMY = { href: "/academy", label: "Academy" };
 
 /**
  * Die Kopfzeile der Website.
  *
  * Neben der Navigation steht ein Zugang zum Kundenportal. Er führt auf die
  * Anmeldung; wer bereits angemeldet ist, landet von dort automatisch in
- * seinem Bereich — Kunde im Portal, Berater im Adminbereich.
+ * seinem Bereich — Kunde im Portal, Berater im Adminbereich, Academy-Käufer
+ * in der Academy.
+ *
+ * Der Punkt „Academy“ hängt an der Verwaltung: Er erscheint, sobald dort ein
+ * Produkt sichtbar geschaltet ist, und verschwindet mit ihm. Gefragt wird
+ * einmal beim Laden — die Seiten der Website selbst bleiben, was sie sind.
  */
 export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [academy, setAcademy] = useState(false);
+
+  useEffect(() => {
+    let da = true;
+    fetch("/api/akademie/angebot")
+      .then((antwort) => (antwort.ok ? antwort.json() : null))
+      .then((daten: { produkte?: number } | null) => {
+        if (da && daten && typeof daten.produkte === "number") setAcademy(daten.produkte > 0);
+      })
+      .catch(() => undefined);
+    return () => {
+      da = false;
+    };
+  }, []);
+
+  const nav = academy ? [...NAV.slice(0, 2), ACADEMY, ...NAV.slice(2)] : NAV;
 
   return (
     <header className="sticky top-0 z-40 border-b border-[#102138] bg-[#070c15]/92 backdrop-blur">
@@ -34,7 +57,7 @@ export function SiteHeader() {
         </Link>
 
         <nav className="hidden lg:flex items-center gap-8">
-          {NAV.map((item) => {
+          {nav.map((item) => {
             const active = pathname === item.href;
             return (
               <Link
@@ -79,7 +102,7 @@ export function SiteHeader() {
       {open && (
         <div className="lg:hidden border-t border-[#102138] bg-[#070c15]">
           <Container className="py-4 flex flex-col gap-1">
-            {NAV.map((item) => (
+            {nav.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}

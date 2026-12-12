@@ -1,0 +1,266 @@
+{
+  "kennung": "11.04",
+  "dateiversion": 1,
+  "stimme": "de_DE-thorsten-high",
+  "grundtempo": 1.0,
+  "sekunden": 193.0,
+  "woerterJeSekunde": 2.98,
+  "zeilen": [
+    {
+      "szene": "titel",
+      "ab": 0.5,
+      "dauer": 2.35,
+      "luecke": 3.92,
+      "dehnung": 1.0,
+      "gesprochen": "Ein Sprachmodell kennt deine Hausordnung nicht."
+    },
+    {
+      "szene": "titel",
+      "ab": 4.6,
+      "dauer": 5.23,
+      "luecke": 9.72,
+      "dehnung": 1.0,
+      "gesprochen": "Damit es trotzdem daraus antworten kann, bekommt es die passende Stelle mitgeliefert. Das nennt man Räg."
+    },
+    {
+      "szene": "fall",
+      "ab": 14.5,
+      "dauer": 2.55,
+      "luecke": 4.72,
+      "dehnung": 1.0,
+      "gesprochen": "Bei Talwera Tiem-Iwents gibt es zwei Dokumente."
+    },
+    {
+      "szene": "fall",
+      "ab": 19.4,
+      "dauer": 2.99,
+      "luecke": 4.82,
+      "dehnung": 1.0,
+      "gesprochen": "In der Hausordnung steht: Nord bis 12 Personen."
+    },
+    {
+      "szene": "fall",
+      "ab": 24.4,
+      "dauer": 2.95,
+      "luecke": 4.52,
+      "dehnung": 1.0,
+      "gesprochen": "Im Preisblatt steht: Nord 15 Euro je Stunde."
+    },
+    {
+      "szene": "fall",
+      "ab": 29.1,
+      "dauer": 3.45,
+      "luecke": 7.22,
+      "dehnung": 1.0,
+      "gesprochen": "Zwei Quellen, zwei Zahlen , und beide nennen den Raum Nord."
+    },
+    {
+      "szene": "denkpause",
+      "ab": 36.5,
+      "dauer": 1.57,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Halte hier für einen Moment an."
+    },
+    {
+      "szene": "denkpause",
+      "ab": 40.0,
+      "dauer": 4.73,
+      "luecke": 8.32,
+      "dehnung": 1.0,
+      "gesprochen": "Zerlege die Texte nach Quelle und wähle für eine Kapazitätsfrage die passende Passage aus."
+    },
+    {
+      "szene": "wege",
+      "ab": 48.5,
+      "dauer": 2.99,
+      "luecke": 3.92,
+      "dehnung": 1.0,
+      "gesprochen": "Woher weiß ein Modell etwas? Es gibt zwei Wege."
+    },
+    {
+      "szene": "wege",
+      "ab": 52.6,
+      "dauer": 5.22,
+      "luecke": 7.62,
+      "dehnung": 1.0,
+      "gesprochen": "Training: was es beim Lernen gesehen hat, bis zu einem Stichtag. Deine Hausordnung war nicht dabei."
+    },
+    {
+      "szene": "wege",
+      "ab": 60.4,
+      "dauer": 3.96,
+      "luecke": 6.92,
+      "dehnung": 1.0,
+      "gesprochen": "Und Ritriewel: was zur Frage herausgesucht und der Anfrage beigelegt wird."
+    },
+    {
+      "szene": "basis",
+      "ab": 67.5,
+      "dauer": 1.29,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Vorbereitet wird einmal."
+    },
+    {
+      "szene": "basis",
+      "ab": 71.0,
+      "dauer": 3.94,
+      "luecke": 6.52,
+      "dehnung": 1.0,
+      "gesprochen": "Die Dokumente werden in Abschnitte zerlegt, und jeder Abschnitt behält seine Quelle."
+    },
+    {
+      "szene": "basis",
+      "ab": 77.7,
+      "dauer": 4.96,
+      "luecke": 8.62,
+      "dehnung": 1.0,
+      "gesprochen": "Dann kommen sie in einen Index: ein Verzeichnis, in dem sich passende Passagen finden lassen."
+    },
+    {
+      "szene": "frage-lauf",
+      "ab": 86.5,
+      "dauer": 2.05,
+      "luecke": 3.82,
+      "dehnung": 1.0,
+      "gesprochen": "Bei jeder Frage laufen dann vier Schritte ab."
+    },
+    {
+      "szene": "frage-lauf",
+      "ab": 90.5,
+      "dauer": 1.14,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Die Frage kommt herein."
+    },
+    {
+      "szene": "frage-lauf",
+      "ab": 94.0,
+      "dauer": 2.14,
+      "luecke": 3.52,
+      "dehnung": 1.0,
+      "gesprochen": "Das Ritriewel sucht die passende Passage."
+    },
+    {
+      "szene": "frage-lauf",
+      "ab": 97.7,
+      "dauer": 2.58,
+      "luecke": 4.02,
+      "dehnung": 1.0,
+      "gesprochen": "Passage und Frage gehen zusammen an das Modell."
+    },
+    {
+      "szene": "frage-lauf",
+      "ab": 101.9,
+      "dauer": 3.11,
+      "luecke": 6.42,
+      "dehnung": 1.0,
+      "gesprochen": "Und das Modell formuliert die Antwort , mit Angabe der Quelle."
+    },
+    {
+      "szene": "passage",
+      "ab": 108.5,
+      "dauer": 3.26,
+      "luecke": 4.92,
+      "dehnung": 1.0,
+      "gesprochen": "Die Hausordnung liefert zwölf. Die 15 ist ein Preis."
+    },
+    {
+      "szene": "passage",
+      "ab": 113.6,
+      "dauer": 4.04,
+      "luecke": 8.72,
+      "dehnung": 1.0,
+      "gesprochen": "Ritriewel sucht eine Passage, anschließend formuliert das Modell die Antwort."
+    },
+    {
+      "szene": "antwort",
+      "ab": 122.5,
+      "dauer": 5.37,
+      "luecke": 8.22,
+      "dehnung": 1.0,
+      "gesprochen": "Die Antwort lautet dann: Raum Nord ist für bis zu 12 Personen vorgesehen. Quelle: Hausordnung."
+    },
+    {
+      "szene": "antwort",
+      "ab": 130.9,
+      "dauer": 1.84,
+      "luecke": 5.42,
+      "dehnung": 1.0,
+      "gesprochen": "Wer die Quelle sieht, kann nachprüfen."
+    },
+    {
+      "szene": "gegenprobe",
+      "ab": 136.5,
+      "dauer": 3.72,
+      "luecke": 5.82,
+      "dehnung": 1.0,
+      "gesprochen": "Die Gegenprobe: Die Hausordnung wurde nie in die Wissensbasis aufgenommen."
+    },
+    {
+      "szene": "gegenprobe",
+      "ab": 142.5,
+      "dauer": 2.57,
+      "luecke": 4.12,
+      "dehnung": 1.0,
+      "gesprochen": "Fehlt die Passage, muss die Antwort offenbleiben."
+    },
+    {
+      "szene": "gegenprobe",
+      "ab": 146.8,
+      "dauer": 4.82,
+      "luecke": 8.52,
+      "dehnung": 1.0,
+      "gesprochen": "Ein System, das dann trotzdem eine Zahl nennt, hat sie nicht nachgeschlagen, sondern geraten."
+    },
+    {
+      "szene": "fazit",
+      "ab": 155.5,
+      "dauer": 4.78,
+      "luecke": 6.92,
+      "dehnung": 1.0,
+      "gesprochen": "Training ist, was ein Modell gelernt hat. Ritriewel ist, was ihm zur Frage beigelegt wird."
+    },
+    {
+      "szene": "fazit",
+      "ab": 162.6,
+      "dauer": 3.45,
+      "luecke": 5.32,
+      "dehnung": 1.0,
+      "gesprochen": "Dokumente werden in Passagen zerlegt, und jede behält ihre Quelle."
+    },
+    {
+      "szene": "fazit",
+      "ab": 168.1,
+      "dauer": 3.3,
+      "luecke": 5.62,
+      "dehnung": 1.0,
+      "gesprochen": "Erst wird gesucht, dann formuliert , und die Antwort nennt ihre Quelle."
+    },
+    {
+      "szene": "fazit",
+      "ab": 173.9,
+      "dauer": 2.37,
+      "luecke": 5.42,
+      "dehnung": 1.0,
+      "gesprochen": "Fehlt die Passage, bleibt die Antwort offen."
+    },
+    {
+      "szene": "transfer",
+      "ab": 179.5,
+      "dauer": 3.93,
+      "luecke": 6.22,
+      "dehnung": 1.0,
+      "gesprochen": "Nimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele."
+    },
+    {
+      "szene": "transfer",
+      "ab": 185.9,
+      "dauer": 3.8,
+      "luecke": 6.92,
+      "dehnung": 1.0,
+      "gesprochen": "Welche zwei Dokumente nennen bei dir dieselbe Sache mit verschiedenen Zahlen?"
+    }
+  ]
+}

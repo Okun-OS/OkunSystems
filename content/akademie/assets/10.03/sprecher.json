@@ -1,0 +1,282 @@
+{
+  "kennung": "10.03",
+  "dateiversion": 1,
+  "stimme": "de_DE-thorsten-high",
+  "grundtempo": 1.0,
+  "sekunden": 222.0,
+  "woerterJeSekunde": 2.85,
+  "zeilen": [
+    {
+      "szene": "titel",
+      "ab": 0.5,
+      "dauer": 4.09,
+      "luecke": 5.52,
+      "dehnung": 1.0,
+      "gesprochen": "Zwei Systeme sollen zusammenarbeiten: ein Formular und ein Zielsystem."
+    },
+    {
+      "szene": "titel",
+      "ab": 6.2,
+      "dauer": 3.71,
+      "luecke": 7.12,
+      "dehnung": 1.0,
+      "gesprochen": "Die Frage ist: Wie erfährt das eine, dass im anderen etwas passiert ist?"
+    },
+    {
+      "szene": "fall",
+      "ab": 13.5,
+      "dauer": 0.53,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Der Fall."
+    },
+    {
+      "szene": "fall",
+      "ab": 17.0,
+      "dauer": 6.14,
+      "luecke": 9.62,
+      "dehnung": 1.0,
+      "gesprochen": "Ein Formular empfängt A siebzehn um neun Uhr eins. Das Zielsystem fragt jeweils zur vollen Viertelstunde ab."
+    },
+    {
+      "szene": "fall",
+      "ab": 26.8,
+      "dauer": 2.31,
+      "luecke": 5.52,
+      "dehnung": 1.0,
+      "gesprochen": "Wann erfährt das Zielsystem von A siebzehn?"
+    },
+    {
+      "szene": "denkpause",
+      "ab": 32.5,
+      "dauer": 1.49,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Halte hier für einen Moment an."
+    },
+    {
+      "szene": "denkpause",
+      "ab": 36.0,
+      "dauer": 5.03,
+      "luecke": 8.32,
+      "dehnung": 1.0,
+      "gesprochen": "Zeichne zwei Zeitachsen für regelmäßigen Abruf und ereignisbasierte Benachrichtigung."
+    },
+    {
+      "szene": "api",
+      "ab": 44.5,
+      "dauer": 3.87,
+      "luecke": 6.42,
+      "dehnung": 1.0,
+      "gesprochen": "Die Verbindung zwischen zwei Programmen heißt Schnittstelle , kurz A P I."
+    },
+    {
+      "szene": "api",
+      "ab": 51.1,
+      "dauer": 5.14,
+      "luecke": 9.22,
+      "dehnung": 1.0,
+      "gesprochen": "Über sie stellt ein System eine Anfrage, den Rikwest, und bekommt eine Antwort, die Risponns."
+    },
+    {
+      "szene": "antwort",
+      "ab": 60.5,
+      "dauer": 2.5,
+      "luecke": 4.02,
+      "dehnung": 1.0,
+      "gesprochen": "Eine Anfrage und ihre Antwort haben feste Teile."
+    },
+    {
+      "szene": "antwort",
+      "ab": 64.7,
+      "dauer": 3.43,
+      "luecke": 5.12,
+      "dehnung": 1.0,
+      "gesprochen": "Die Anfrage sagt, was gewünscht ist: Gib mir die neuen Einträge."
+    },
+    {
+      "szene": "antwort",
+      "ab": 70.0,
+      "dauer": 4.81,
+      "luecke": 6.82,
+      "dehnung": 1.0,
+      "gesprochen": "Die Antwort beginnt mit einem Status-Kohd , einer Zahl, die sagt, wie es ausgegangen ist."
+    },
+    {
+      "szene": "antwort",
+      "ab": 77.0,
+      "dauer": 2.91,
+      "luecke": 5.32,
+      "dehnung": 1.0,
+      "gesprochen": "Danach folgen die Daten. Oder eine Fehlermeldung."
+    },
+    {
+      "szene": "achsen",
+      "ab": 82.5,
+      "dauer": 1.29,
+      "luecke": 3.42,
+      "dehnung": 1.0,
+      "gesprochen": "Jetzt die beiden Zeitachsen."
+    },
+    {
+      "szene": "achsen",
+      "ab": 86.1,
+      "dauer": 5.04,
+      "luecke": 7.72,
+      "dehnung": 1.0,
+      "gesprochen": "Oben der Abruf. Das Zielsystem fragt um neun Uhr , da gibt es A siebzehn noch nicht."
+    },
+    {
+      "szene": "achsen",
+      "ab": 94.0,
+      "dauer": 3.58,
+      "luecke": 5.02,
+      "dehnung": 1.0,
+      "gesprochen": "Beim Abruf erscheint A siebzehn frühestens um neun Uhr fünfzehn."
+    },
+    {
+      "szene": "achsen",
+      "ab": 99.2,
+      "dauer": 4.39,
+      "luecke": 8.02,
+      "dehnung": 1.0,
+      "gesprochen": "Unten der Webb-Huck. Hier fragt niemand nach , das Formular meldet sich selbst."
+    },
+    {
+      "szene": "achsen",
+      "ab": 107.4,
+      "dauer": 2.98,
+      "luecke": 7.92,
+      "dehnung": 1.0,
+      "gesprochen": "Ein Webb-Huck kann die Anfrage direkt nach Eingang melden."
+    },
+    {
+      "szene": "wege",
+      "ab": 115.5,
+      "dauer": 1.58,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Beide Wege haben ihren Platz."
+    },
+    {
+      "szene": "wege",
+      "ab": 119.0,
+      "dauer": 3.84,
+      "luecke": 5.92,
+      "dehnung": 1.0,
+      "gesprochen": "Beim Abruf fragt der Empfänger nach , auch dann, wenn es nichts Neues gibt."
+    },
+    {
+      "szene": "wege",
+      "ab": 125.1,
+      "dauer": 3.8,
+      "luecke": 7.22,
+      "dehnung": 1.0,
+      "gesprochen": "Beim Webb-Huck meldet sich der Absender. Dafür muss der Empfänger erreichbar sein."
+    },
+    {
+      "szene": "status",
+      "ab": 132.5,
+      "dauer": 3.78,
+      "luecke": 6.92,
+      "dehnung": 1.0,
+      "gesprochen": "Zurück zum Status-Kohd. Die erste Ziffer sagt, wo du suchen musst."
+    },
+    {
+      "szene": "status",
+      "ab": 139.6,
+      "dauer": 3.73,
+      "luecke": 6.32,
+      "dehnung": 1.0,
+      "gesprochen": "Beginnt der Kohd mit 2, hat es geklappt , zum Beispiel 200."
+    },
+    {
+      "szene": "status",
+      "ab": 146.1,
+      "dauer": 5.35,
+      "luecke": 8.82,
+      "dehnung": 1.0,
+      "gesprochen": "Beginnt er mit 4, liegt der Fehler in der Anfrage , zum Beispiel 404: nicht gefunden."
+    },
+    {
+      "szene": "status",
+      "ab": 155.1,
+      "dauer": 4.16,
+      "luecke": 8.22,
+      "dehnung": 1.0,
+      "gesprochen": "Beginnt er mit 5, liegt der Fehler beim Sörwer , zum Beispiel 500."
+    },
+    {
+      "szene": "gegenprobe",
+      "ab": 163.5,
+      "dauer": 6.21,
+      "luecke": 9.02,
+      "dehnung": 1.0,
+      "gesprochen": "Die Gegenprobe: Der Webb-Huck meldet A siebzehn um neun Uhr eins , und das Zielsystem antwortet mit einem Fehler."
+    },
+    {
+      "szene": "gegenprobe",
+      "ab": 172.7,
+      "dauer": 2.94,
+      "luecke": 5.72,
+      "dehnung": 1.0,
+      "gesprochen": "Gemeldet ist die Anfrage damit. Angekommen ist sie nicht."
+    },
+    {
+      "szene": "gegenprobe",
+      "ab": 178.6,
+      "dauer": 3.55,
+      "luecke": 7.72,
+      "dehnung": 1.0,
+      "gesprochen": "Ob sie verarbeitet wurde, muss der Empfänger gesondert nachvollziehen."
+    },
+    {
+      "szene": "fazit",
+      "ab": 186.5,
+      "dauer": 4.58,
+      "luecke": 5.92,
+      "dehnung": 1.0,
+      "gesprochen": "Eine A P I ist eine Schnittstelle: Anfrage hin, Antwort mit Status-Kohd zurück."
+    },
+    {
+      "szene": "fazit",
+      "ab": 192.6,
+      "dauer": 4.2,
+      "luecke": 5.92,
+      "dehnung": 1.0,
+      "gesprochen": "Beim Abruf fragt der Empfänger nach , mit Wartezeit bis zum nächsten Abruf."
+    },
+    {
+      "szene": "fazit",
+      "ab": 198.7,
+      "dauer": 3.03,
+      "luecke": 4.32,
+      "dehnung": 1.0,
+      "gesprochen": "Ein Webb-Huck meldet ein Ereignis, sobald es eintritt."
+    },
+    {
+      "szene": "fazit",
+      "ab": 203.2,
+      "dauer": 3.84,
+      "luecke": 7.12,
+      "dehnung": 1.0,
+      "gesprochen": "Und gemeldet heißt nicht verarbeitet: Das braucht einen eigenen Nachweis."
+    },
+    {
+      "szene": "transfer",
+      "ab": 210.5,
+      "dauer": 3.87,
+      "luecke": 6.22,
+      "dehnung": 1.0,
+      "gesprochen": "Nimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele."
+    },
+    {
+      "szene": "transfer",
+      "ab": 216.9,
+      "dauer": 2.53,
+      "luecke": 4.92,
+      "dehnung": 1.0,
+      "gesprochen": "Wo wartet bei dir ein System auf den nächsten Abruf?"
+    }
+  ]
+}

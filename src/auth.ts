@@ -15,13 +15,23 @@ export const { auth, signIn, signOut, handlers } = NextAuth({
         email: { label: "Email", type: "email" },
         password: { label: "Password", type: "password" },
       },
-      async authorize(credentials) {
+      async authorize(credentials, request) {
         if (!credentials?.email || !credentials?.password) {
           return null;
         }
 
         try {
           const { db } = await import("@/lib/db");
+          const { kontoSchluessel, netzSchluessel } = await import("@/lib/anmeldung");
+          const { anmeldesperre, vermerkeFehlversuch, vergissFehlversuche } = await import("@/lib/anmeldung-dienst");
+
+          // Dieselbe Drosselung wie auf dem Anmeldeformular: Dieser Weg ist
+          // von außen erreichbar und wäre sonst die Tür daneben.
+          const konto = kontoSchluessel(credentials.email as string);
+          const netz = netzSchluessel(request.headers);
+          if (await anmeldesperre(konto, netz)) {
+            return null;
+          }
 
           // Groß- und Kleinschreibung darf über die Anmeldung nicht
           // entscheiden: Konten entstehen jetzt auch automatisch nach einem
@@ -38,6 +48,7 @@ export const { auth, signIn, signOut, handlers } = NextAuth({
             }));
 
           if (!user) {
+            await vermerkeFehlversuch(konto, netz);
             return null;
           }
 
@@ -53,8 +64,19 @@ export const { auth, signIn, signOut, handlers } = NextAuth({
           );
 
           if (!isValid) {
+            await vermerkeFehlversuch(konto, netz);
             return null;
           }
+
+          // Wer die Bestätigung per Code eingeschaltet hat, meldet sich nur
+          // über das Anmeldeformular an: Dort wird der Code verlangt, hier
+          // nicht. Ohne diese Zeile ließe sich der Code umgehen, indem man
+          // diese Adresse statt des Formulars anspricht.
+          if (user.twoFactorEnabled) {
+            return null;
+          }
+
+          await vergissFehlversuche(konto, netz);
 
           /*
             Nach der ersten erfolgreichen Anmeldung ist der Zugang eingerichtet.

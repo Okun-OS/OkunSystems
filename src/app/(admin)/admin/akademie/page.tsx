@@ -1,7 +1,8 @@
 import { redirect } from "next/navigation";
 import Link from "next/link";
-import { GraduationCap, Euro, ShieldAlert, ToggleLeft, ToggleRight, Gift, Monitor } from "lucide-react";
+import { Cpu, GraduationCap, Euro, ShieldAlert, ToggleLeft, ToggleRight, Gift, Monitor } from "lucide-react";
 
+import { wartendeProjekte } from "@/lib/akademie/projekte-dienst";
 import { auth } from "@/auth";
 import { db } from "@/lib/db";
 import { formatCents } from "@/lib/money";
@@ -9,6 +10,8 @@ import { freigabestand } from "@/lib/akademie/zugriff";
 import { emailMoeglich } from "@/lib/email";
 import { verdachtsliste } from "@/lib/akademie/geraete-dienst";
 import { SLOTS, WECHSEL_SPERRE_TAGE } from "@/lib/akademie/zugang";
+import { TAGESGRENZE, kiKosten } from "@/lib/akademie/ki-budget";
+import { offeneVertonungen } from "@/lib/akademie/lernen/sprecherdienst";
 
 import {
   erstatteKauf,
@@ -18,6 +21,8 @@ import {
   schenkeZugang,
   speichereProdukt,
 } from "./actions";
+
+import { Reiter } from "./Reiter";
 
 export const dynamic = "force-dynamic";
 
@@ -36,7 +41,7 @@ export default async function AkademieVerwaltung() {
   const user = session?.user as { id?: string; role?: string } | undefined;
   if (!user?.id || user.role !== "ADMIN") redirect("/login");
 
-  const [produkte, kategorien, freigaben, kaeufe, verdacht] = await Promise.all([
+  const [produkte, kategorien, freigaben, kaeufe, verdacht, kosten, wartend, offeneAufgaben] = await Promise.all([
     db.akademieProdukt.findMany({
       orderBy: { createdAt: "asc" },
       include: { _count: { select: { kaeufe: true, berechtigungen: true } } },
@@ -49,6 +54,10 @@ export default async function AkademieVerwaltung() {
       include: { produkt: { select: { name: true } } },
     }),
     verdachtsliste(),
+    kiKosten(30),
+    wartendeProjekte(),
+    // Die Zahl am Reiter „Offene Aufgaben“. Scheitert das Lesen, steht dort null — die Übersicht bleibt bedienbar.
+    offeneVertonungen().catch(() => 0),
   ]);
 
   const gruppen = [...new Set(freigaben.map((f) => f.gruppe))];
@@ -56,27 +65,53 @@ export default async function AkademieVerwaltung() {
 
   return (
     <div className="max-w-[900px] mx-auto">
-      <div className="mb-8 flex items-start justify-between gap-4">
+      <div className="mb-6 flex items-start justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-[#f0f0f0]">OKUN Academy</h1>
           <p className="text-[#888] text-sm mt-1">
-            Produkte, Preise, Zugänge. Inhalte liegen in der{" "}
+            Produkte, Preise, Zugänge. Videos liegen in der{" "}
             <Link href="/admin/lernen" className="text-[#00b8ff] hover:underline">
               Learning Library
+            </Link>
+            , Kapitel und Materialien unter{" "}
+            <Link href="/admin/akademie/inhalte" className="text-[#00b8ff] hover:underline">
+              Inhalte
+            </Link>
+            , Prompts, Werkzeuge und Lexikon in der{" "}
+            <Link href="/admin/akademie/bibliothek" className="text-[#00b8ff] hover:underline">
+              Bibliothek
             </Link>
             , Übungen unter{" "}
             <Link href="/admin/akademie/uebungen" className="text-[#00b8ff] hover:underline">
               Übungen
-            </Link>{" "}
-            und{" "}
+            </Link>
+            , der{" "}
+            <Link href="/admin/akademie/kompetenzen" className="text-[#00b8ff] hover:underline">
+              Kompetenzbaum
+            </Link>
+            , eingereichte{" "}
+            <Link href="/admin/akademie/projekte" className="text-[#00b8ff] hover:underline">
+              Projekte{wartend > 0 ? ` (${wartend} offen)` : ""}
+            </Link>
+            ,{" "}
             <Link href="/admin/akademie/pruefungen" className="text-[#00b8ff] hover:underline">
               Prüfungen
+            </Link>{" "}
+            ,{" "}
+            <Link href="/admin/akademie/erinnerungen" className="text-[#00b8ff] hover:underline">
+              Lernerinnerungen
+            </Link>{" "}
+            und{" "}
+            <Link href="/admin/akademie/lektionsinhalte" className="text-[#00b8ff] hover:underline">
+              programmierte Lektionen
             </Link>
             .
           </p>
         </div>
         <GraduationCap size={22} className="text-[#00b8ff] shrink-0 mt-1" />
       </div>
+
+      <Reiter aktiv="uebersicht" offen={offeneAufgaben} />
 
       {!postGeht && (
         <div className="bg-[#1f0e0e] border border-[#4a1a1a] rounded-xl p-5 mb-6">
@@ -162,6 +197,10 @@ export default async function AkademieVerwaltung() {
                     <input type="checkbox" name="kaufbar" defaultChecked={p.kaufbar} className="accent-[#00b8ff]" />
                     kaufbar
                   </label>
+                  <label className="flex items-center gap-2 text-xs text-[#f59e0b]">
+                    <input type="checkbox" name="istTest" defaultChecked={p.istTest} className="accent-[#f59e0b]" />
+                    Testinhalt
+                  </label>
                 </div>
                 <button type="submit" className={knopf}>
                   Speichern
@@ -204,7 +243,8 @@ export default async function AkademieVerwaltung() {
           <h2 className="text-[#f0f0f0] font-semibold text-sm">Freigaben</h2>
         </div>
         <p className="text-[#888] text-xs mb-5">
-          Alles läuft, solange du es nicht abschaltest. Grau heißt: läuft nicht — entweder abgeschaltet
+          Das meiste läuft, solange du es nicht abschaltest. Was laufend Geld kostet oder Daten
+          Dritter berührt, ist aus, bis du es einschaltest. Grau heißt: läuft nicht — abgeschaltet
           oder weil eine Voraussetzung fehlt.
         </p>
 
@@ -233,11 +273,65 @@ export default async function AkademieVerwaltung() {
                         wartet auf: {f.fehlt.join(", ")}
                       </span>
                     )}
+                    {!f.standard && !f.eigenerSchalter && (
+                      <span className="text-[11px] text-[#5b6b7f]">aus, bis du es einschaltest</span>
+                    )}
                   </form>
                 ))}
             </div>
           </div>
         ))}
+      </div>
+
+      {/* ——— KI-Kosten ——— */}
+      <div className={karte}>
+        <div className="flex items-center gap-2 mb-2">
+          <Cpu size={16} className="text-[#00b8ff]" />
+          <h2 className="text-[#f0f0f0] font-semibold text-sm">KI-Kosten, letzte 30 Tage</h2>
+        </div>
+        <p className="text-[#888] text-xs mb-5">
+          Jeder Aufruf eines Modells steht hier. Grenzen je Person und Tag: {TAGESGRENZE.uebung}{" "}
+          bewertete Übungen, {TAGESGRENZE.tutor} Tutor-Fragen, {TAGESGRENZE.playground}{" "}
+          Playground-Läufe.
+        </p>
+        {kosten.aufrufe === 0 ? (
+          <p className="text-[#888] text-xs">Noch keine Aufrufe.</p>
+        ) : (
+          <>
+            <div className="flex gap-8 mb-5">
+              <div>
+                <p className="text-xl font-bold text-[#f0f0f0]">
+                  {kosten.euro.toFixed(2).replace(".", ",")} €
+                </p>
+                <p className="text-[10px] uppercase tracking-wide text-[#5b6b7f]">gesamt</p>
+              </div>
+              <div>
+                <p className="text-xl font-bold text-[#f0f0f0]">{kosten.aufrufe}</p>
+                <p className="text-[10px] uppercase tracking-wide text-[#5b6b7f]">Aufrufe</p>
+              </div>
+              {kosten.jeZweck.map((z) => (
+                <div key={z.zweck}>
+                  <p className="text-xl font-bold text-[#c9d4e4]">
+                    {z.euro.toFixed(2).replace(".", ",")} €
+                  </p>
+                  <p className="text-[10px] uppercase tracking-wide text-[#5b6b7f]">
+                    {z.zweck} · {z.aufrufe}
+                  </p>
+                </div>
+              ))}
+            </div>
+            <div className="space-y-1">
+              {kosten.jePerson.map((p) => (
+                <div key={p.userId} className="flex items-center justify-between gap-4 text-[11px]">
+                  <span className="text-[#c9d4e4] truncate">{p.name ?? p.email}</span>
+                  <span className="text-[#5b6b7f] shrink-0">
+                    {p.aufrufe} Aufrufe · {p.euro.toFixed(2).replace(".", ",")} €
+                  </span>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
       </div>
 
       {/* ——— Käufe ——— */}
@@ -322,6 +416,7 @@ export default async function AkademieVerwaltung() {
                   <p className="text-xs text-[#c9d4e4] truncate">{v.name ?? v.email}</p>
                   <p className="text-[11px] text-[#5b6b7f]">
                     {v.geraeteGesehen} Geräte · {v.orte} Netze · {v.wechsel} Wechsel
+                    {v.vielGeladen > 0 ? ` · an ${v.vielGeladen} ${v.vielGeladen === 1 ? "Tag" : "Tagen"} ein Video auffällig oft geladen` : ""}
                   </p>
                 </div>
                 <div className="flex items-center gap-3 shrink-0">

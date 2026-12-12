@@ -1,0 +1,1103 @@
+{
+  "id": "06.06",
+  "moduleId": "06",
+  "type": "interactive",
+  "template": "workspace",
+  "version": 1,
+  "status": "draft",
+  "locale": "de-DE",
+  "title": "Markenidentität und konsistente Inhalte",
+  "workingTitle": "Brand Studio",
+  "practiceCase": "Eine Marke in drei Sätzen",
+  "minutes": 10,
+  "learningObjectives": [
+    "Du hältst fest, woran man eine Marke wiedererkennt: Zielgruppe, Anrede, Farben, Schrift und eine Gestaltungsregel.",
+    "Du schreibst drei Stilregeln so, dass sie sich an einem Satz prüfen lassen, und kontrollierst vorbereitete Texte daran.",
+    "Du überträgst aus Beispielen den Stil, nicht die Angaben, und nimmst das Brandbook als Druckfassung mit."
+  ],
+  "sections": [
+    {
+      "type": "intro",
+      "title": "Einstieg",
+      "problem": "Die Marke duzt, nennt konkrete Handlungen und vermeidet Superlative.",
+      "body": "Drei Regeln in einem Satz — so steht es im Briefing. Und auf der Startseite steht: „Erleben Sie die beste Lösung aller Zeiten“.\n\nHalte hier einen Moment an: **Gegen wie viele der drei Regeln verstößt dieser Satz — und woran machst du es fest?**\n\nMarke, Namen und Sätze in dieser Lektion sind erfunden."
+    },
+    {
+      "type": "explain",
+      "title": "Eine Marke ist, was sich wiederholen lässt",
+      "body": "Konsistent wird eine Marke nicht durch Talent, sondern durch Regeln, die jede Person im Team gleich anwendet — und jedes KI-Werkzeug, dem man sie mitgibt. Ein **Brandbook** hält sie fest:\n\n- **Zielgruppe und Anrede:** Für wen spricht die Marke, und wie spricht sie ihn an?\n- **Stilregeln:** Wie klingt sie? Jede Regel braucht eine **Probe**, die man an einem Satz anwenden kann.\n- **Farben:** Hintergrund, Text und eine Akzentfarbe — mit genug Kontrast, dass man den Text lesen und die Schaltfläche finden kann.\n- **Schrift und Gestaltungsregel:** Was auf jeder Seite gleich bleibt.\n\nFür den Kontrast gibt es Zahlen: Fließtext braucht zum Hintergrund ein Verhältnis von mindestens **4,5 zu 1**, Bedienelemente wie Schaltflächen mindestens **3 zu 1**. So steht es in den Richtlinien für barrierefreie Webinhalte (WCAG 2.2, Stufe AA).\n\nUnd für den Ton gilt: „Modern und nahbar“ kann niemand prüfen. „Wir duzen“ schon."
+    },
+    {
+      "type": "stage",
+      "title": "Dein Brandbook",
+      "instruction": "Vier Schritte. Links stehen Marke, Farben und Schrift, die Stilregeln, die Wortliste und die Texte; rechts zeigt die Markenkarte, wie das zusammen aussieht, und markiert Wörter aus der Liste. Die Prüfung meldet zu wenig Kontrast, Wörter, die die Marke nicht verwendet, Angaben aus Beispielsätzen und Aufforderungen ohne Handlung. Vorbereitete Stände lassen sich oben laden. Das Brandbook kannst du als Textdatei und als Druckfassung mitnehmen."
+    },
+    {
+      "type": "transfer",
+      "title": "Übertragung",
+      "question": "Nimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele. Was würdest du genauso machen, und an welcher Stelle brauchst du eine andere Entscheidung?",
+      "hint": "Nimm einen Satz, der gerade auf deiner eigenen Seite steht: Welche Regel müsstest du aufschreiben, damit eine andere Person ihn genauso beurteilt wie du?"
+    }
+  ],
+  "assets": [],
+  "runtimeAi": false,
+  "completionPolicy": "self_mark",
+  "featureFlags": [
+    "interaktive_lektionen"
+  ],
+  "sources": [
+    {
+      "title": "Produktionsmappe 06.06 · Arbeitsfassung 01",
+      "note": "Praxisfall „Eine Marke in drei Sätzen“, Auftrag und Musterlösung. Die Mappe nennt keine externe Quelle. Vermerk der Mappe: Bewertungsfunktionen nur nach Freigabe."
+    },
+    {
+      "title": "Praxisfall R12 zu 06.06 · Den eigenen Schreibstil wiederverwenden",
+      "note": "Die zwei Beispielsätze; drei testbare Stilregeln; „Bitte Termin für die Demo vorschlagen“; Musterlösung „Wann passt dir die Demo?“ — eine Freitagsfrist wäre frei hinzugefügt."
+    },
+    {
+      "title": "W3C: Web Content Accessibility Guidelines (WCAG) 2.2",
+      "url": "https://www.w3.org/TR/WCAG22/",
+      "note": "Erfolgskriterien 1.4.3 (Text mindestens 4,5:1) und 1.4.11 (Bedienelemente mindestens 3:1), Formel für Kontrast und relative Helligkeit. W3C Recommendation vom 12. Dezember 2024, abgerufen am 12. Dezember 2026."
+    }
+  ],
+  "review": {
+    "editorial": false,
+    "technical": false,
+    "legal": false
+  },
+  "alternative": "# Markenidentität und konsistente Inhalte\n\n## Der Praxisfall: Eine Marke in drei Sätzen\n\n**„Die Marke duzt, nennt konkrete Handlungen und vermeidet Superlative.“**\n\nDie Aufgabe: Überarbeite „Erleben Sie die beste Lösung aller Zeiten“ für einen Kurs mit praktischen Vorlagen.\n\nMarke, Namen und Sätze sind erfunden.\n\n## Das Brandbook\n\n- **Name:** Vorlagenwerk\n- **Für wen:** Berufstätige, die einen Kurs mit praktischen Vorlagen suchen\n- **Anrede:** Du\n- **Zwei Sätze, an denen man den Ton hört:** „Kannst du mir die Datei bis Freitag schicken?“ und „Ich prüfe den Entwurf heute und melde mich morgen.“\n- **Farben:** Hintergrund #fbfaf7, Text #1f2933, Akzent #0b5cad\n- **Schrift:** Überschriften in einer Serifenschrift, Text serifenlos\n- **Gestaltungsregel:** Viel Weißraum. Die Akzentfarbe steht nur für das, was man anklicken kann — höchstens einmal je Abschnitt.\n\nText und Hintergrund müssen im Verhältnis von mindestens 4,5 zu 1 stehen, damit Fließtext lesbar ist; eine Schaltfläche braucht mindestens 3 zu 1 zu ihrer Umgebung. Hellgrauer Text auf Weiß oder ein gelber Knopf auf Weiß erreichen das nicht.\n\n## Drei Stilregeln, jede mit einer Probe\n\n| Stilregel | Woran sieht man es am Satz? |\n| --- | --- |\n| Wir duzen. | Im Satz steht du, dir oder dein — nie Sie, Ihnen oder Ihre. |\n| Wir nennen konkrete Handlungen. | Eine Aufforderung nennt ein Verb aus der Liste: öffne, ergänze, prüfe. |\n| Wir vermeiden Superlative. | Kein „beste“, kein „aller Zeiten“, kein „einzigartig“. |\n\n„Wir klingen modern“ ist keine Regel: Zwei Personen kämen am selben Satz nicht zum selben Urteil.\n\n## Der Satz\n\n| | Satz | Was die Regeln dazu sagen |\n| --- | --- | --- |\n| Vorher | Erleben Sie die beste Lösung aller Zeiten | siezt; „beste“ und „aller Zeiten“ sind Superlative; nennt keine Handlung |\n| Nachher | Öffne die Vorlage, ergänze deine Anfrage und prüfe den Entwurf. | duzt; kein Superlativ; drei Verben, die man ausführen kann |\n\n**„Öffne die Vorlage, ergänze deine Anfrage und prüfe den Entwurf.“ Jede der drei Stilregeln lässt sich am Satz kontrollieren.**\n\n## Stil übertragen, nicht Inhalt\n\nAus „Bitte Termin für die Demo vorschlagen“ wird nach den Regeln: „Wann passt dir die Demo?“ Das passt. Eine Freitagsfrist wäre frei hinzugefügt — der Freitag steht im ersten Beispielsatz, nicht im Auftrag. Wer nach Beispielen schreibt, übernimmt den Stil, nicht die Angaben.\n\n## Was diese Mappe nicht kann\n\n- Die Mappe sucht Wörter, sie versteht keine Sätze. Ein großgeschriebenes „Sie“ meldet sie auch am Satzanfang, wo eine dritte Person gemeint sein kann.\n- Ein Satz ohne Treffer ist nicht automatisch gut. Ob er klar, freundlich und richtig ist, liest nur ein Mensch.\n- Der Kontrast wird nach der Formel der WCAG 2 gerechnet. Ob Farben zueinander und zur Marke passen, sagt die Zahl nicht.\n- Die drei Schriften sind Stellvertreter, die jedes Gerät mitbringt. Eine Hausschrift gehört mit ihrer Lizenz ins echte Brandbook.\n- Die Druckfassung ist eine Arbeitsvorlage, kein fertiges Erscheinungsbild.\n\n## Übertragung\n\nNimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele. Was würdest du genauso machen, und an welcher Stelle brauchst du eine andere Entscheidung?\n",
+  "content": {
+    "hinweis": "Ein Planungswerkzeug mit festen Regeln — kein Gestaltungsprogramm und kein Textprüfer, der Sätze versteht: Es rechnet Kontraste und sucht Wörter. Marke, Namen und Sätze sind erfunden; trag hier nichts Vertrauliches ein.",
+    "bereiche": [
+      {
+        "id": "marke",
+        "titel": "Marke",
+        "beschreibung": "Für wen sie spricht und wie sie ihn anspricht.",
+        "art": "karte",
+        "felder": [
+          {
+            "key": "name",
+            "label": "Name der Marke",
+            "art": "text",
+            "pflicht": true,
+            "platzhalter": "Ein erfundener Name"
+          },
+          {
+            "key": "zielgruppe",
+            "label": "Für wen?",
+            "art": "text",
+            "platzhalter": "Wer soll sich angesprochen fühlen?"
+          },
+          {
+            "key": "anrede",
+            "label": "Anrede",
+            "art": "wahl",
+            "optionen": [
+              "Du",
+              "Sie"
+            ]
+          },
+          {
+            "key": "beispiele",
+            "label": "Zwei Sätze, an denen man den Ton hört",
+            "art": "lang",
+            "platzhalter": "Sätze, die schon so klingen, wie die Marke klingen soll"
+          }
+        ]
+      },
+      {
+        "id": "gestaltung",
+        "titel": "Farben und Schrift",
+        "beschreibung": "Drei Farben, zwei Schriften, eine Regel. Die Markenkarte rechts zeigt sie zusammen.",
+        "art": "karte",
+        "felder": [
+          {
+            "key": "hintergrund",
+            "label": "Hintergrund",
+            "art": "farbe",
+            "pflicht": true
+          },
+          {
+            "key": "text",
+            "label": "Text",
+            "art": "farbe",
+            "pflicht": true
+          },
+          {
+            "key": "akzent",
+            "label": "Akzent",
+            "art": "farbe",
+            "pflicht": true
+          },
+          {
+            "key": "kopfschrift",
+            "label": "Schrift für Überschriften",
+            "art": "wahl",
+            "optionen": [
+              "Serifenlos",
+              "Serife",
+              "Schreibmaschine"
+            ]
+          },
+          {
+            "key": "textschrift",
+            "label": "Schrift für Text",
+            "art": "wahl",
+            "optionen": [
+              "Serifenlos",
+              "Serife",
+              "Schreibmaschine"
+            ]
+          },
+          {
+            "key": "regel",
+            "label": "Gestaltungsregel",
+            "art": "lang",
+            "platzhalter": "Eine Regel, an die sich jede Seite hält"
+          }
+        ]
+      },
+      {
+        "id": "stil",
+        "titel": "Stilregeln",
+        "beschreibung": "Wie die Marke klingt — jede Regel mit einer Probe, die man am Satz anwenden kann.",
+        "art": "liste",
+        "eintrag": "Stilregel",
+        "hoechstens": 6,
+        "felder": [
+          {
+            "key": "regel",
+            "label": "Stilregel",
+            "art": "text",
+            "pflicht": true,
+            "platzhalter": "z. B. Wir duzen."
+          },
+          {
+            "key": "probe",
+            "label": "Woran sieht man es am Satz?",
+            "art": "text",
+            "platzhalter": "Eine Probe, die jede Person anwenden kann"
+          }
+        ]
+      },
+      {
+        "id": "woerter",
+        "titel": "Wortliste",
+        "beschreibung": "Was die Marke nicht verwendet, welche Verben eine Handlung nennen und welche Angaben nur aus Beispielen stammen.",
+        "art": "liste",
+        "eintrag": "Wort",
+        "hoechstens": 20,
+        "felder": [
+          {
+            "key": "wort",
+            "label": "Wort oder Wendung",
+            "art": "text",
+            "pflicht": true,
+            "platzhalter": "z. B. aller Zeiten"
+          },
+          {
+            "key": "art",
+            "label": "Art",
+            "art": "wahl",
+            "optionen": [
+              "nicht verwenden",
+              "Handlungsverb",
+              "Fakt aus einem Beispiel"
+            ]
+          },
+          {
+            "key": "genau",
+            "label": "Großschreibung zählt",
+            "art": "haken"
+          },
+          {
+            "key": "wegen",
+            "label": "Zu welcher Regel?",
+            "art": "text",
+            "platzhalter": "z. B. Wir duzen."
+          }
+        ]
+      },
+      {
+        "id": "inhalte",
+        "titel": "Texte",
+        "beschreibung": "Vorbereitete Inhalte, die an den Regeln geprüft werden. Überarbeite sie hier.",
+        "art": "liste",
+        "eintrag": "Text",
+        "hoechstens": 6,
+        "felder": [
+          {
+            "key": "titel",
+            "label": "Wo steht der Text?",
+            "art": "text",
+            "pflicht": true,
+            "platzhalter": "z. B. Startseite, erste Zeile"
+          },
+          {
+            "key": "art",
+            "label": "Art",
+            "art": "wahl",
+            "optionen": [
+              "Aufforderung",
+              "Frage",
+              "Hinweis"
+            ]
+          },
+          {
+            "key": "text",
+            "label": "Text",
+            "art": "text",
+            "pflicht": true,
+            "platzhalter": "Der Satz, so wie er erscheinen soll"
+          }
+        ]
+      }
+    ],
+    "anfang": {
+      "marke": [
+        {
+          "name": "Vorlagenwerk",
+          "zielgruppe": "Berufstätige, die einen Kurs mit praktischen Vorlagen suchen",
+          "anrede": "Du",
+          "beispiele": "„Kannst du mir die Datei bis Freitag schicken?“\n„Ich prüfe den Entwurf heute und melde mich morgen.“"
+        }
+      ],
+      "gestaltung": [
+        {
+          "hintergrund": "#fbfaf7",
+          "text": "#1f2933",
+          "akzent": "#0b5cad",
+          "kopfschrift": "Serife",
+          "textschrift": "Serifenlos",
+          "regel": "Viel Weißraum. Die Akzentfarbe steht nur für das, was man anklicken kann — höchstens einmal je Abschnitt."
+        }
+      ],
+      "stil": [
+        {
+          "regel": "Wir duzen.",
+          "probe": "Im Satz steht du, dir oder dein — nie Sie, Ihnen oder Ihre."
+        },
+        {
+          "regel": "Wir nennen konkrete Handlungen.",
+          "probe": "Eine Aufforderung nennt ein Verb aus der Liste: öffne, ergänze, prüfe."
+        },
+        {
+          "regel": "Wir vermeiden Superlative.",
+          "probe": "Kein „beste“, kein „aller Zeiten“, kein „einzigartig“."
+        }
+      ],
+      "woerter": [
+        {
+          "wort": "Sie",
+          "art": "nicht verwenden",
+          "genau": true,
+          "wegen": "Wir duzen."
+        },
+        {
+          "wort": "Ihnen",
+          "art": "nicht verwenden",
+          "genau": true,
+          "wegen": "Wir duzen."
+        },
+        {
+          "wort": "Ihre",
+          "art": "nicht verwenden",
+          "genau": true,
+          "wegen": "Wir duzen."
+        },
+        {
+          "wort": "beste",
+          "art": "nicht verwenden",
+          "genau": false,
+          "wegen": "Wir vermeiden Superlative."
+        },
+        {
+          "wort": "aller Zeiten",
+          "art": "nicht verwenden",
+          "genau": false,
+          "wegen": "Wir vermeiden Superlative."
+        },
+        {
+          "wort": "einzigartig",
+          "art": "nicht verwenden",
+          "genau": false,
+          "wegen": "Wir vermeiden Superlative."
+        },
+        {
+          "wort": "öffne",
+          "art": "Handlungsverb",
+          "genau": false,
+          "wegen": "Wir nennen konkrete Handlungen."
+        },
+        {
+          "wort": "ergänze",
+          "art": "Handlungsverb",
+          "genau": false,
+          "wegen": "Wir nennen konkrete Handlungen."
+        },
+        {
+          "wort": "prüfe",
+          "art": "Handlungsverb",
+          "genau": false,
+          "wegen": "Wir nennen konkrete Handlungen."
+        },
+        {
+          "wort": "lade",
+          "art": "Handlungsverb",
+          "genau": false,
+          "wegen": "Wir nennen konkrete Handlungen."
+        },
+        {
+          "wort": "wähle",
+          "art": "Handlungsverb",
+          "genau": false,
+          "wegen": "Wir nennen konkrete Handlungen."
+        },
+        {
+          "wort": "Freitag",
+          "art": "Fakt aus einem Beispiel",
+          "genau": false,
+          "wegen": "Steht nur im ersten Beispielsatz"
+        }
+      ],
+      "inhalte": [
+        {
+          "titel": "Startseite, erste Zeile",
+          "art": "Aufforderung",
+          "text": "Erleben Sie die beste Lösung aller Zeiten"
+        }
+      ]
+    },
+    "regeln": [
+      {
+        "id": "zielgruppe",
+        "bereich": "marke",
+        "art": "braucht",
+        "feld": "zielgruppe",
+        "meldung": "Für wen spricht die Marke? Ohne Zielgruppe lässt sich kein Ton begründen."
+      },
+      {
+        "id": "anrede",
+        "bereich": "marke",
+        "art": "braucht",
+        "feld": "anrede",
+        "meldung": "Leg die Anrede fest: Du oder Sie."
+      },
+      {
+        "id": "kontrast-text",
+        "bereich": "gestaltung",
+        "art": "kontrast",
+        "vorder": "text",
+        "hinter": "hintergrund",
+        "mindestens": 4.5,
+        "meldung": "Der Text ist auf diesem Hintergrund für viele nicht lesbar."
+      },
+      {
+        "id": "kontrast-akzent",
+        "bereich": "gestaltung",
+        "art": "kontrast",
+        "vorder": "akzent",
+        "hinter": "hintergrund",
+        "mindestens": 3,
+        "meldung": "Die Akzentfarbe hebt sich zu wenig ab — eine Schaltfläche in dieser Farbe übersieht man."
+      },
+      {
+        "id": "schrift",
+        "bereich": "gestaltung",
+        "art": "braucht",
+        "feld": "textschrift",
+        "stufe": "hinweis",
+        "meldung": "Für den Text ist noch keine Schrift gewählt."
+      },
+      {
+        "id": "drei-regeln",
+        "bereich": "stil",
+        "art": "anzahl",
+        "mindestens": 3,
+        "meldung": "Die Marke braucht drei Stilregeln."
+      },
+      {
+        "id": "probe",
+        "bereich": "stil",
+        "art": "braucht",
+        "feld": "probe",
+        "meldung": "Woran sieht man die Regel am Satz? Ohne Probe ist sie Geschmack, keine Regel."
+      },
+      {
+        "id": "liste-da",
+        "bereich": "woerter",
+        "art": "anzahl",
+        "wenn": {
+          "feld": "art",
+          "ist": "nicht verwenden"
+        },
+        "mindestens": 1,
+        "meldung": "Keine Stilregel ist als Wortliste hinterlegt. Die Texte unten prüft dann niemand — auch diese Mappe nicht."
+      },
+      {
+        "id": "wort-art",
+        "bereich": "woerter",
+        "art": "braucht",
+        "feld": "art",
+        "meldung": "Leg für jedes Wort fest, wozu es in der Liste steht."
+      },
+      {
+        "id": "tabu",
+        "bereich": "inhalte",
+        "art": "woerter",
+        "feld": "text",
+        "name": "titel",
+        "modus": "verboten",
+        "liste": {
+          "bereich": "woerter",
+          "feld": "wort",
+          "genau": "genau",
+          "nur": {
+            "feld": "art",
+            "ist": "nicht verwenden"
+          }
+        },
+        "meldung": "Das widerspricht einer Stilregel der Marke."
+      },
+      {
+        "id": "fakt",
+        "bereich": "inhalte",
+        "art": "woerter",
+        "feld": "text",
+        "name": "titel",
+        "modus": "verboten",
+        "liste": {
+          "bereich": "woerter",
+          "feld": "wort",
+          "genau": "genau",
+          "nur": {
+            "feld": "art",
+            "ist": "Fakt aus einem Beispiel"
+          }
+        },
+        "meldung": "Das ist eine Angabe aus einem Beispielsatz. Übertragen wird der Stil, nicht der Inhalt."
+      },
+      {
+        "id": "handlung",
+        "bereich": "inhalte",
+        "art": "woerter",
+        "feld": "text",
+        "name": "titel",
+        "modus": "verlangt",
+        "wenn": {
+          "feld": "art",
+          "ist": "Aufforderung"
+        },
+        "liste": {
+          "bereich": "woerter",
+          "feld": "wort",
+          "genau": "genau",
+          "nur": {
+            "feld": "art",
+            "ist": "Handlungsverb"
+          }
+        },
+        "meldung": "Die Aufforderung nennt keine konkrete Handlung aus der Liste der Marke."
+      },
+      {
+        "id": "text-art",
+        "bereich": "inhalte",
+        "art": "braucht",
+        "feld": "art",
+        "meldung": "Ist der Text eine Aufforderung, eine Frage oder ein Hinweis?"
+      }
+    ],
+    "groessen": [
+      {
+        "key": "k_text",
+        "bereich": "gestaltung",
+        "art": "kontrast",
+        "feld": "text",
+        "gegen": "hintergrund"
+      },
+      {
+        "key": "k_akzent",
+        "bereich": "gestaltung",
+        "art": "kontrast",
+        "feld": "akzent",
+        "gegen": "hintergrund"
+      },
+      {
+        "key": "n_regeln",
+        "bereich": "stil",
+        "art": "anzahl",
+        "wenn": {
+          "feld": "probe",
+          "gefuellt": true
+        }
+      },
+      {
+        "key": "n_woerter",
+        "bereich": "woerter",
+        "art": "anzahl"
+      },
+      {
+        "key": "n_texte",
+        "bereich": "inhalte",
+        "art": "anzahl"
+      }
+    ],
+    "fest": {},
+    "kennzahlen": [
+      {
+        "key": "kontrast_text",
+        "label": "Kontrast Text",
+        "einheit": "zu 1",
+        "formel": "wenn(k_text > 0, ab(k_text * 10) / 10, leer)",
+        "nachkomma": 1,
+        "erklaerung": "Fließtext braucht mindestens 4,5 zu 1.",
+        "ohneWert": "Es fehlt eine der beiden Farben.",
+        "betont": true
+      },
+      {
+        "key": "kontrast_akzent",
+        "label": "Kontrast Akzent",
+        "einheit": "zu 1",
+        "formel": "wenn(k_akzent > 0, ab(k_akzent * 10) / 10, leer)",
+        "nachkomma": 1,
+        "erklaerung": "Schaltflächen brauchen mindestens 3 zu 1.",
+        "ohneWert": "Es fehlt eine der beiden Farben."
+      },
+      {
+        "key": "regeln",
+        "label": "Stilregeln mit Probe",
+        "einheit": "",
+        "formel": "n_regeln",
+        "nachkomma": 0,
+        "erklaerung": "Nur sie lassen sich an einem Satz kontrollieren."
+      },
+      {
+        "key": "woerter",
+        "label": "Wörter in der Liste",
+        "einheit": "",
+        "formel": "n_woerter",
+        "nachkomma": 0,
+        "erklaerung": "Was die Prüfung in den Texten sucht."
+      }
+    ],
+    "marke": {
+      "titel": "So sieht die Marke aus",
+      "name": {
+        "bereich": "marke",
+        "feld": "name"
+      },
+      "zeile": {
+        "bereich": "marke",
+        "feld": "zielgruppe"
+      },
+      "farben": {
+        "bereich": "gestaltung",
+        "hinter": "hintergrund",
+        "text": "text",
+        "akzent": "akzent"
+      },
+      "schrift": {
+        "bereich": "gestaltung",
+        "kopf": "kopfschrift",
+        "text": "textschrift"
+      },
+      "proben": {
+        "bereich": "inhalte",
+        "feld": "text",
+        "name": "titel"
+      },
+      "woerter": {
+        "bereich": "woerter",
+        "feld": "wort",
+        "genau": "genau",
+        "nur": {
+          "feld": "art",
+          "nicht": "Handlungsverb"
+        }
+      }
+    },
+    "szenarien": [
+      {
+        "id": "vorher",
+        "titel": "Ein Satz, drei Regeln",
+        "beschreibung": "Die Marke steht, ihre drei Stilregeln sind als Wortlisten hinterlegt — und auf der Startseite steht noch der alte Satz.",
+        "zustand": {
+          "marke": [
+            {
+              "name": "Vorlagenwerk",
+              "zielgruppe": "Berufstätige, die einen Kurs mit praktischen Vorlagen suchen",
+              "anrede": "Du",
+              "beispiele": "„Kannst du mir die Datei bis Freitag schicken?“\n„Ich prüfe den Entwurf heute und melde mich morgen.“"
+            }
+          ],
+          "gestaltung": [
+            {
+              "hintergrund": "#fbfaf7",
+              "text": "#1f2933",
+              "akzent": "#0b5cad",
+              "kopfschrift": "Serife",
+              "textschrift": "Serifenlos",
+              "regel": "Viel Weißraum. Die Akzentfarbe steht nur für das, was man anklicken kann — höchstens einmal je Abschnitt."
+            }
+          ],
+          "stil": [
+            {
+              "regel": "Wir duzen.",
+              "probe": "Im Satz steht du, dir oder dein — nie Sie, Ihnen oder Ihre."
+            },
+            {
+              "regel": "Wir nennen konkrete Handlungen.",
+              "probe": "Eine Aufforderung nennt ein Verb aus der Liste: öffne, ergänze, prüfe."
+            },
+            {
+              "regel": "Wir vermeiden Superlative.",
+              "probe": "Kein „beste“, kein „aller Zeiten“, kein „einzigartig“."
+            }
+          ],
+          "woerter": [
+            {
+              "wort": "Sie",
+              "art": "nicht verwenden",
+              "genau": true,
+              "wegen": "Wir duzen."
+            },
+            {
+              "wort": "Ihnen",
+              "art": "nicht verwenden",
+              "genau": true,
+              "wegen": "Wir duzen."
+            },
+            {
+              "wort": "Ihre",
+              "art": "nicht verwenden",
+              "genau": true,
+              "wegen": "Wir duzen."
+            },
+            {
+              "wort": "beste",
+              "art": "nicht verwenden",
+              "genau": false,
+              "wegen": "Wir vermeiden Superlative."
+            },
+            {
+              "wort": "aller Zeiten",
+              "art": "nicht verwenden",
+              "genau": false,
+              "wegen": "Wir vermeiden Superlative."
+            },
+            {
+              "wort": "einzigartig",
+              "art": "nicht verwenden",
+              "genau": false,
+              "wegen": "Wir vermeiden Superlative."
+            },
+            {
+              "wort": "öffne",
+              "art": "Handlungsverb",
+              "genau": false,
+              "wegen": "Wir nennen konkrete Handlungen."
+            },
+            {
+              "wort": "ergänze",
+              "art": "Handlungsverb",
+              "genau": false,
+              "wegen": "Wir nennen konkrete Handlungen."
+            },
+            {
+              "wort": "prüfe",
+              "art": "Handlungsverb",
+              "genau": false,
+              "wegen": "Wir nennen konkrete Handlungen."
+            },
+            {
+              "wort": "lade",
+              "art": "Handlungsverb",
+              "genau": false,
+              "wegen": "Wir nennen konkrete Handlungen."
+            },
+            {
+              "wort": "wähle",
+              "art": "Handlungsverb",
+              "genau": false,
+              "wegen": "Wir nennen konkrete Handlungen."
+            },
+            {
+              "wort": "Freitag",
+              "art": "Fakt aus einem Beispiel",
+              "genau": false,
+              "wegen": "Steht nur im ersten Beispielsatz"
+            }
+          ],
+          "inhalte": [
+            {
+              "titel": "Startseite, erste Zeile",
+              "art": "Aufforderung",
+              "text": "Erleben Sie die beste Lösung aller Zeiten"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ohne-regeln",
+        "titel": "Marke ohne Prüfung",
+        "beschreibung": "Derselbe Satz. Aber die Stilregeln sind Stimmungen, eine Wortliste gibt es nicht, und die Farben sind zu blass.",
+        "zustand": {
+          "marke": [
+            {
+              "name": "Vorlagenwerk",
+              "zielgruppe": "Berufstätige, die einen Kurs mit praktischen Vorlagen suchen",
+              "anrede": "Du",
+              "beispiele": "„Kannst du mir die Datei bis Freitag schicken?“\n„Ich prüfe den Entwurf heute und melde mich morgen.“"
+            }
+          ],
+          "gestaltung": [
+            {
+              "hintergrund": "#ffffff",
+              "text": "#a9b1ba",
+              "akzent": "#ffd84d",
+              "kopfschrift": "Serife",
+              "textschrift": "Serifenlos",
+              "regel": "Modern und freundlich."
+            }
+          ],
+          "stil": [
+            {
+              "regel": "Wir klingen modern.",
+              "probe": ""
+            },
+            {
+              "regel": "Wir sind nahbar.",
+              "probe": ""
+            },
+            {
+              "regel": "Wir begeistern.",
+              "probe": ""
+            }
+          ],
+          "woerter": [],
+          "inhalte": [
+            {
+              "titel": "Startseite, erste Zeile",
+              "art": "Aufforderung",
+              "text": "Erleben Sie die beste Lösung aller Zeiten"
+            }
+          ]
+        }
+      },
+      {
+        "id": "nachher",
+        "titel": "Überarbeitet",
+        "beschreibung": "Der neue Satz für die Startseite und eine Einladung, die nur den Stil der Beispiele übernimmt.",
+        "zustand": {
+          "marke": [
+            {
+              "name": "Vorlagenwerk",
+              "zielgruppe": "Berufstätige, die einen Kurs mit praktischen Vorlagen suchen",
+              "anrede": "Du",
+              "beispiele": "„Kannst du mir die Datei bis Freitag schicken?“\n„Ich prüfe den Entwurf heute und melde mich morgen.“"
+            }
+          ],
+          "gestaltung": [
+            {
+              "hintergrund": "#fbfaf7",
+              "text": "#1f2933",
+              "akzent": "#0b5cad",
+              "kopfschrift": "Serife",
+              "textschrift": "Serifenlos",
+              "regel": "Viel Weißraum. Die Akzentfarbe steht nur für das, was man anklicken kann — höchstens einmal je Abschnitt."
+            }
+          ],
+          "stil": [
+            {
+              "regel": "Wir duzen.",
+              "probe": "Im Satz steht du, dir oder dein — nie Sie, Ihnen oder Ihre."
+            },
+            {
+              "regel": "Wir nennen konkrete Handlungen.",
+              "probe": "Eine Aufforderung nennt ein Verb aus der Liste: öffne, ergänze, prüfe."
+            },
+            {
+              "regel": "Wir vermeiden Superlative.",
+              "probe": "Kein „beste“, kein „aller Zeiten“, kein „einzigartig“."
+            }
+          ],
+          "woerter": [
+            {
+              "wort": "Sie",
+              "art": "nicht verwenden",
+              "genau": true,
+              "wegen": "Wir duzen."
+            },
+            {
+              "wort": "Ihnen",
+              "art": "nicht verwenden",
+              "genau": true,
+              "wegen": "Wir duzen."
+            },
+            {
+              "wort": "Ihre",
+              "art": "nicht verwenden",
+              "genau": true,
+              "wegen": "Wir duzen."
+            },
+            {
+              "wort": "beste",
+              "art": "nicht verwenden",
+              "genau": false,
+              "wegen": "Wir vermeiden Superlative."
+            },
+            {
+              "wort": "aller Zeiten",
+              "art": "nicht verwenden",
+              "genau": false,
+              "wegen": "Wir vermeiden Superlative."
+            },
+            {
+              "wort": "einzigartig",
+              "art": "nicht verwenden",
+              "genau": false,
+              "wegen": "Wir vermeiden Superlative."
+            },
+            {
+              "wort": "öffne",
+              "art": "Handlungsverb",
+              "genau": false,
+              "wegen": "Wir nennen konkrete Handlungen."
+            },
+            {
+              "wort": "ergänze",
+              "art": "Handlungsverb",
+              "genau": false,
+              "wegen": "Wir nennen konkrete Handlungen."
+            },
+            {
+              "wort": "prüfe",
+              "art": "Handlungsverb",
+              "genau": false,
+              "wegen": "Wir nennen konkrete Handlungen."
+            },
+            {
+              "wort": "lade",
+              "art": "Handlungsverb",
+              "genau": false,
+              "wegen": "Wir nennen konkrete Handlungen."
+            },
+            {
+              "wort": "wähle",
+              "art": "Handlungsverb",
+              "genau": false,
+              "wegen": "Wir nennen konkrete Handlungen."
+            },
+            {
+              "wort": "Freitag",
+              "art": "Fakt aus einem Beispiel",
+              "genau": false,
+              "wegen": "Steht nur im ersten Beispielsatz"
+            }
+          ],
+          "inhalte": [
+            {
+              "titel": "Startseite, erste Zeile",
+              "art": "Aufforderung",
+              "text": "Öffne die Vorlage, ergänze deine Anfrage und prüfe den Entwurf."
+            },
+            {
+              "titel": "Einladung zur Demo",
+              "art": "Frage",
+              "text": "Wann passt dir die Demo?"
+            }
+          ]
+        }
+      },
+      {
+        "id": "freitag",
+        "titel": "Fakt übernommen",
+        "beschreibung": "Die Einladung klingt richtig — aber eine Angabe darin stammt aus einem Beispielsatz und nicht aus dem Auftrag.",
+        "zustand": {
+          "marke": [
+            {
+              "name": "Vorlagenwerk",
+              "zielgruppe": "Berufstätige, die einen Kurs mit praktischen Vorlagen suchen",
+              "anrede": "Du",
+              "beispiele": "„Kannst du mir die Datei bis Freitag schicken?“\n„Ich prüfe den Entwurf heute und melde mich morgen.“"
+            }
+          ],
+          "gestaltung": [
+            {
+              "hintergrund": "#fbfaf7",
+              "text": "#1f2933",
+              "akzent": "#0b5cad",
+              "kopfschrift": "Serife",
+              "textschrift": "Serifenlos",
+              "regel": "Viel Weißraum. Die Akzentfarbe steht nur für das, was man anklicken kann — höchstens einmal je Abschnitt."
+            }
+          ],
+          "stil": [
+            {
+              "regel": "Wir duzen.",
+              "probe": "Im Satz steht du, dir oder dein — nie Sie, Ihnen oder Ihre."
+            },
+            {
+              "regel": "Wir nennen konkrete Handlungen.",
+              "probe": "Eine Aufforderung nennt ein Verb aus der Liste: öffne, ergänze, prüfe."
+            },
+            {
+              "regel": "Wir vermeiden Superlative.",
+              "probe": "Kein „beste“, kein „aller Zeiten“, kein „einzigartig“."
+            }
+          ],
+          "woerter": [
+            {
+              "wort": "Sie",
+              "art": "nicht verwenden",
+              "genau": true,
+              "wegen": "Wir duzen."
+            },
+            {
+              "wort": "Ihnen",
+              "art": "nicht verwenden",
+              "genau": true,
+              "wegen": "Wir duzen."
+            },
+            {
+              "wort": "Ihre",
+              "art": "nicht verwenden",
+              "genau": true,
+              "wegen": "Wir duzen."
+            },
+            {
+              "wort": "beste",
+              "art": "nicht verwenden",
+              "genau": false,
+              "wegen": "Wir vermeiden Superlative."
+            },
+            {
+              "wort": "aller Zeiten",
+              "art": "nicht verwenden",
+              "genau": false,
+              "wegen": "Wir vermeiden Superlative."
+            },
+            {
+              "wort": "einzigartig",
+              "art": "nicht verwenden",
+              "genau": false,
+              "wegen": "Wir vermeiden Superlative."
+            },
+            {
+              "wort": "öffne",
+              "art": "Handlungsverb",
+              "genau": false,
+              "wegen": "Wir nennen konkrete Handlungen."
+            },
+            {
+              "wort": "ergänze",
+              "art": "Handlungsverb",
+              "genau": false,
+              "wegen": "Wir nennen konkrete Handlungen."
+            },
+            {
+              "wort": "prüfe",
+              "art": "Handlungsverb",
+              "genau": false,
+              "wegen": "Wir nennen konkrete Handlungen."
+            },
+            {
+              "wort": "lade",
+              "art": "Handlungsverb",
+              "genau": false,
+              "wegen": "Wir nennen konkrete Handlungen."
+            },
+            {
+              "wort": "wähle",
+              "art": "Handlungsverb",
+              "genau": false,
+              "wegen": "Wir nennen konkrete Handlungen."
+            },
+            {
+              "wort": "Freitag",
+              "art": "Fakt aus einem Beispiel",
+              "genau": false,
+              "wegen": "Steht nur im ersten Beispielsatz"
+            }
+          ],
+          "inhalte": [
+            {
+              "titel": "Startseite, erste Zeile",
+              "art": "Aufforderung",
+              "text": "Öffne die Vorlage, ergänze deine Anfrage und prüfe den Entwurf."
+            },
+            {
+              "titel": "Einladung zur Demo",
+              "art": "Frage",
+              "text": "Wann passt dir die Demo? Gib mir bis Freitag Bescheid."
+            }
+          ]
+        }
+      }
+    ],
+    "grenzen": [
+      "Die Mappe sucht Wörter, sie versteht keine Sätze. Ein großgeschriebenes „Sie“ meldet sie auch am Satzanfang, wo eine dritte Person gemeint sein kann.",
+      "Ein Satz ohne Treffer ist nicht automatisch gut. Ob er klar, freundlich und richtig ist, liest nur ein Mensch.",
+      "Der Kontrast wird nach der Formel der WCAG 2 gerechnet. Ob Farben zueinander und zur Marke passen, sagt die Zahl nicht.",
+      "Die drei Schriften sind Stellvertreter, die jedes Gerät mitbringt. Eine Hausschrift gehört mit ihrer Lizenz ins echte Brandbook.",
+      "Die Druckfassung ist eine Arbeitsvorlage, kein fertiges Erscheinungsbild."
+    ],
+    "export": {
+      "datei": "brandbook.md",
+      "knopf": "Brandbook",
+      "druck": {
+        "datei": "brandbook.html",
+        "knopf": "Druckfassung"
+      }
+    },
+    "schritte": [
+      {
+        "id": "marke",
+        "titel": "Marke",
+        "kurz": "Für wen, in welchen Farben?",
+        "einfuehrung": "Ein Brandbook hält fest, woran man eine Marke wiedererkennt: für wen sie spricht, wie sie klingt und wie sie aussieht. Rechts siehst du die Marke als Karte — in ihren Farben und Schriften, mit dem Satz von der Startseite.",
+        "auftrag": "Sieh dir die Markenkarte an und lies die Kontraste darunter. Lade dann „Marke ohne Prüfung“: Was meldet die Prüfung zu den Farben — und was sagt sie zu dem Satz auf der Startseite?",
+        "aufloesung": "Die Farben der Marke stehen deutlich zueinander: dunkler Text auf hellem Grund, eine Akzentfarbe, die sich abhebt. In „Marke ohne Prüfung“ meldet die Prüfung beide Farben: Hellgrauer Text auf Weiß bleibt unter dem Verhältnis von 4,5 zu 1, das Fließtext braucht, das Gelb unter den 3 zu 1 für Schaltflächen. Zum Satz auf der Startseite sagt sie dort nichts. Er ist derselbe — aber „Wir klingen modern“ ist keine Regel, an der sich ein Satz messen lässt.",
+        "fokus": [
+          "marke",
+          "gestaltung"
+        ]
+      },
+      {
+        "id": "stil",
+        "titel": "Stilregeln",
+        "kurz": "Drei Regeln, drei Proben",
+        "einfuehrung": "Eine Stilregel taugt nur, wenn zwei Personen am selben Satz zum selben Urteil kommen. Dafür braucht jede Regel eine Probe — und, wo es geht, eine Liste von Wörtern, die sie verletzt oder erfüllt.",
+        "auftrag": "Schreibe drei testbare Stilregeln: Zu jeder gehört eine Probe, die man am Satz anwenden kann. Hinterlege dann in der Wortliste, was die Marke nicht verwendet und welche Verben eine konkrete Handlung nennen.",
+        "aufloesung": "Die Marke duzt, nennt konkrete Handlungen und vermeidet Superlative. Als Proben: Im Satz steht nie Sie, Ihnen oder Ihre. Eine Aufforderung nennt ein Verb aus der Liste — öffne, ergänze, prüfe. Kein „beste“, kein „aller Zeiten“. Bei „Sie“ zählt die Großschreibung, sonst träfe die Liste jedes „sie“. Die Liste ist grob und soll es sein: Sie findet, was sich finden lässt, damit beim Lesen Zeit für den Rest bleibt.",
+        "fokus": [
+          "stil",
+          "woerter"
+        ]
+      },
+      {
+        "id": "satz",
+        "titel": "Der Satz",
+        "kurz": "Am Satz kontrollieren",
+        "einfuehrung": "Jetzt die Probe aufs Exempel. Auf der Startseite steht ein Satz, wie er in tausend Anzeigen steht. Die Markenkarte markiert, was die Wortliste darin findet.",
+        "auftrag": "Überarbeite „Erleben Sie die beste Lösung aller Zeiten“ für einen Kurs mit praktischen Vorlagen. Geh die drei Regeln einzeln durch: Was meldet die Prüfung, und was muss im neuen Satz stehen?",
+        "aufloesung": "„Öffne die Vorlage, ergänze deine Anfrage und prüfe den Entwurf.“ Jede der drei Stilregeln lässt sich am Satz kontrollieren. Der alte Satz siezt, verspricht „die beste Lösung aller Zeiten“ und nennt nichts, was man tun kann — „erleben“ ist keine Handlung. Der neue duzt, kommt ohne Superlativ aus und besteht aus drei Verben, die man ausführen kann: öffnen, ergänzen, prüfen. Er verspricht weniger und sagt mehr: Wer ihn liest, weiß, was im Kurs passiert.",
+        "fokus": [
+          "inhalte"
+        ]
+      },
+      {
+        "id": "brandbook",
+        "titel": "Brandbook",
+        "kurz": "Stil übertragen, nicht Inhalt",
+        "einfuehrung": "Im Brandbook stehen zwei Beispielsätze, an denen man den Ton hört. Beispiele sind verführerisch: Wer nach ihnen schreibt — ein Mensch oder ein KI-Werkzeug —, übernimmt leicht auch, was in ihnen steht.",
+        "auftrag": "Schreibe eine neue Einladung nach den Regeln: Aus „Bitte Termin für die Demo vorschlagen“ soll ein Satz der Marke werden. Lade dann „Fakt übernommen“ und markiere, was aus den Beispielen stammt. Nimm das Brandbook als Druckfassung mit.",
+        "aufloesung": "„Wann passt dir die Demo?“ passt. Eine Freitagsfrist wäre frei hinzugefügt: Der Freitag steht im ersten Beispielsatz, im Auftrag steht er nicht. Übertragen wird der Stil — die Anrede, die kurzen Sätze, die Verben —, nicht die Angabe. Deshalb steht „Freitag“ in der Wortliste als Fakt aus einem Beispiel. Das Brandbook kannst du als Textdatei oder als Druckfassung mitnehmen; die Druckfassung trägt die Farben und Schriften der Marke.",
+        "fokus": [
+          "inhalte",
+          "woerter"
+        ]
+      }
+    ]
+  }
+}

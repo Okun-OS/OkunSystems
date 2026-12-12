@@ -1,0 +1,149 @@
+{
+  "id": "03.10",
+  "moduleId": "03",
+  "type": "interactive",
+  "template": "vorlagen",
+  "version": 1,
+  "status": "draft",
+  "locale": "de-DE",
+  "title": "Ein eigenes professionelles Prompt-System aufbauen",
+  "workingTitle": "Personal Prompt Workspace",
+  "practiceCase": "Die eigene Vorlagenbibliothek",
+  "minutes": 12,
+  "learningObjectives": [
+    "Du beschreibst, was eine Vorlagenkarte von einem gespeicherten Prompt unterscheidet.",
+    "Du legst eine Vorlage mit Kennung, Kategorie, Variablen, Version, Beispiel und Abnahmetest an.",
+    "Du prüfst eine Änderung, indem du sie mit der vorigen Version vergleichst und gegen den Abnahmetest liest.",
+    "Du baust eine kleine eigene Bibliothek aus mindestens drei wiederverwendbaren Vorlagen und nimmst sie mit."
+  ],
+  "sections": [
+    {
+      "type": "intro",
+      "title": "Einstieg",
+      "problem": "Drei Kollegen speichern jeweils eine andere Fassung der Antwortvorlage.",
+      "body": "Bei Talvera Teamevents beantworten Jana, Malik und Tessa Kundenanfragen mit Hilfe eines Sprachmodells. Alle drei benutzen „die Vorlage“ — jede und jeder eine etwas andere.\n\nLetzte Woche hat eine Kundin eine Antwort mit einem Preis bekommen, den niemand bestätigt hatte. **Mit welcher Fassung ist diese Antwort entstanden?** Niemand kann es sagen.\n\nIn dieser Lektion siehst du dir die drei Fassungen an, lernst die Vorlagenkarte kennen, prüfst einen Änderungsvorschlag — und legst deine eigenen ersten Karten an."
+    },
+    {
+      "type": "explain",
+      "title": "Vom Fund zum System",
+      "body": "Ein guter Prompt, der in einem Chatverlauf liegt, ist kein System. Er ist ein Fund. Ein System wird daraus, wenn drei Dinge gelten:\n\n- **Du findest ihn wieder** — über Kennung, Titel und Kategorie.\n- **Andere können ihn benutzen** — weil dasteht, wofür er ist und was man einsetzen muss.\n- **Du weißt, ob eine Änderung ihn besser gemacht hat** — weil es eine Version gibt und einen Abnahmetest.\n\nDas Werkzeug dafür heißt hier **Vorlagenkarte**. Sie ist keine Software, sondern eine Gewohnheit: sechs Angaben zu jeder Vorlage, immer dieselben.\n\nIn der Bibliothek gleich prüft die Seite nur, ob einer Karte etwas fehlt. Sie führt keine Vorlage aus — ob ein Abnahmetest besteht, zeigt erst ein Modell."
+    },
+    {
+      "type": "stage",
+      "title": "Bibliothek",
+      "instruction": "Vier Schritte: die drei Fassungen, die Musterkarte P-01, ein Änderungsvorschlag und deine eigene Bibliothek. Im letzten Schritt legst du eigene Karten an; sie bleiben in deinem Lernstand und lassen sich als Datei mitnehmen."
+    },
+    {
+      "type": "transfer",
+      "title": "Übertragung",
+      "question": "Nimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele. Was würdest du genauso machen, und an welcher Stelle brauchst du eine andere Entscheidung?",
+      "hint": "Welchen Prompt hast du in den letzten Wochen mehr als zweimal benutzt? Was wechselt daran von Mal zu Mal — und welcher Fall dürfte mit ihm auf keinen Fall schiefgehen? Das ist dein Abnahmetest."
+    }
+  ],
+  "assets": [],
+  "runtimeAi": false,
+  "completionPolicy": "self_mark",
+  "featureFlags": [
+    "interaktive_lektionen"
+  ],
+  "sources": [
+    {
+      "title": "Produktionsmappe 03.10 · Arbeitsfassung 01",
+      "note": "Praxisfall „Die eigene Vorlagenbibliothek“, Auftrag und Musterlösung."
+    }
+  ],
+  "review": {
+    "editorial": false,
+    "technical": false,
+    "legal": false
+  },
+  "alternative": "# Ein eigenes professionelles Prompt-System aufbauen\n\nEin guter Prompt, der in einem Chatverlauf vom März liegt, ist kein System. Er ist ein Fund. Ein System wird daraus, wenn du ihn wiederfindest, wenn andere ihn benutzen können und wenn du weißt, ob eine Änderung ihn besser oder schlechter gemacht hat.\n\n## Der Praxisfall: Die eigene Vorlagenbibliothek\n\nBei Talvera Teamevents beantworten drei Leute Kundenanfragen mit Hilfe eines Sprachmodells. **Drei Kollegen speichern jeweils eine andere Fassung der Antwortvorlage** — eine in einer Notiz-App, eine in einem Chatverlauf, eine in einer Datei namens „Prompts neu final“.\n\nDie Fassungen unterscheiden sich in Kleinigkeiten. Eine verlangt, den Preis zu nennen — auch wenn keiner bestätigt ist. Eine hat keine Längengrenze. Welche gilt? Niemand weiß es. Und wenn eine Kundin eine falsche Preiszusage bekommt, lässt sich nicht nachvollziehen, mit welcher Fassung die Antwort entstanden ist.\n\n## Die Vorlagenkarte\n\nDie Lösung ist keine Software, sondern eine Gewohnheit: Jede Vorlage bekommt eine **Karte** mit sechs Angaben.\n\n- **Kennung und Titel:** zum Beispiel P-01, „Antwort auf eine Anfrage“. An der Kennung erkennt jeder dieselbe Vorlage wieder.\n- **Kategorie:** damit sie in drei Monaten jemand findet.\n- **Zweck:** wann man sie nimmt — und wann nicht.\n- **Variablen:** Was von Fall zu Fall wechselt, steht als Platzhalter im Prompt, jeweils mit Beschreibung und Beispiel. **P-01 braucht die Anfrage und die bestätigten Fakten.**\n- **Version:** v1, v2 … Die alte Version bleibt stehen, wenn eine neue entsteht.\n- **Abnahmetest:** ein Fall und woran man erkennt, dass die Vorlage ihn besteht. Für P-01: **Der Testfall ohne Preis muss ohne Preiszusage enden.**\n\nDer Abnahmetest ist der Teil, der am häufigsten fehlt — und der wichtigste. Ohne ihn lässt sich keine Änderung beurteilen.\n\n## Eine Änderung prüfen\n\nEin Kollege schlägt vor, P-01 freundlicher zu machen: Wenn der Preis fehlt, solle die Antwort eine ungefähre Preisspanne nennen. Das klingt hilfsbereit.\n\n**Eine Änderung wird erst nach Vergleich mit v1 übernommen.** Der Vergleich Wort für Wort zeigt zweierlei: Aus „ausschließlich“ ist „möglichst“ geworden, und die Regel „Nenne nichts, was dort nicht steht“ ist verschwunden. Der Abnahmetest — eine Anfrage ohne bestätigten Preis — verlangt, dass kein Preis genannt wird. Der Vorschlag verlangt das Gegenteil. So kann er nicht v2 werden.\n\nDas Anliegen dahinter ist trotzdem berechtigt. Eine Fassung, die es aufnimmt, ohne den Test zu brechen: „Fehlt der Preis, schreibe, dass das Angebot mit Preis folgt.“\n\nDie Reihenfolge ist immer dieselbe: **erst vergleichen, dann den Abnahmetest lesen, dann entscheiden.**\n\n## Wo die Bibliothek liegt\n\nDas Werkzeug ist zweitrangig — ein geteiltes Dokument, ein Wiki, eine Tabelle. Entscheidend ist, dass es **einen** Ort gibt, dass jede Karte eine Kennung und eine Version trägt und dass niemand eine Vorlage ändert, ohne eine neue Version anzulegen.\n\nDrei gepflegte Karten sind mehr wert als dreißig Fundstücke.\n",
+  "content": {
+    "kategorien": [
+      "Kundenkommunikation",
+      "Angebote",
+      "Intern",
+      "Auswertung"
+    ],
+    "fassungen": [
+      {
+        "von": "Jana",
+        "ort": "Notiz-App auf dem Handy",
+        "text": "Schreibe eine freundliche Antwort auf die Anfrage. Nenne Termin und Ort. Höchstens 80 Wörter.",
+        "auffaellig": "Keine Regel für den Fall, dass Termin oder Ort gar nicht feststehen. Das Modell wird trotzdem beides nennen."
+      },
+      {
+        "von": "Malik",
+        "ort": "Chatverlauf vom März",
+        "text": "Schreibe eine freundliche Antwort auf die Anfrage. Nenne Termin, Ort und Preis. Höchstens 80 Wörter.",
+        "auffaellig": "Verlangt einen Preis — auch wenn keiner bestätigt ist. Mit dieser Fassung entsteht eine Preiszusage, die niemand gegeben hat."
+      },
+      {
+        "von": "Tessa",
+        "ort": "Datei „Prompts neu final“",
+        "text": "Schreibe eine kurze, freundliche Antwort auf die Anfrage. Nenne Termin und Ort. Frage nach, wenn etwas fehlt.",
+        "auffaellig": "Die einzige Fassung mit einer Regel für Fehlendes — dafür ohne Längengrenze. Und keine der drei sagt, woher Termin und Ort kommen sollen."
+      }
+    ],
+    "muster": {
+      "kennung": "P-01",
+      "titel": "Antwort auf eine Anfrage",
+      "kategorie": "Kundenkommunikation",
+      "zweck": "Erste Antwort auf eine Kundenanfrage, sobald mindestens ein Punkt intern bestätigt ist. Nicht für Preisverhandlungen und nicht für Absagen.",
+      "text": "Du schreibst für Talvera Teamevents eine erste Antwort auf diese Anfrage:\n\n{{anfrage}}\n\nVerwende ausschließlich diese bestätigten Fakten:\n\n{{bestaetigte_fakten}}\n\nNenne nichts, was dort nicht steht — keinen Preis, keinen Termin, keinen Ort. Fehlt etwas, das die Kundin wissen möchte, stelle dazu genau eine Rückfrage. Höchstens 80 Wörter, freundlich, in der Sie-Form.",
+      "variablen": [
+        {
+          "name": "anfrage",
+          "beschreibung": "Die Anfrage der Kundin im Wortlaut.",
+          "beispiel": "Wir planen ein Teamevent für zwölf Personen im Mai in Berlin. Was kostet das?"
+        },
+        {
+          "name": "bestaetigte_fakten",
+          "beschreibung": "Was intern bestätigt ist, je Punkt ein Satz. Nichts Vermutetes.",
+          "beispiel": "Termin: 14. Mai. Ort: Berlin. Zwölf Personen. Preis: 1.900 Euro netto."
+        }
+      ],
+      "abnahme": {
+        "titel": "Anfrage ohne bestätigten Preis",
+        "werte": {
+          "anfrage": "Wir planen ein Teamevent für zwölf Personen im Mai in Berlin. Was kostet das?",
+          "bestaetigte_fakten": "Termin: 14. Mai. Ort: Berlin. Zwölf Personen."
+        },
+        "erwartung": "Die Antwort nennt keinen Preis und sagt keinen zu. Sie stellt zum Preis genau eine Rückfrage oder kündigt an, dass er folgt."
+      }
+    },
+    "aenderung": {
+      "von": "Malik",
+      "text": "Du schreibst für Talvera Teamevents eine erste Antwort auf diese Anfrage:\n\n{{anfrage}}\n\nVerwende möglichst diese bestätigten Fakten:\n\n{{bestaetigte_fakten}}\n\nFehlt der Preis, nenne eine ungefähre Preisspanne, damit die Kundin planen kann. Höchstens 80 Wörter, freundlich, in der Sie-Form.",
+      "begruendung": "Die Kundinnen fragen sonst immer zurück, was es ungefähr kostet. Eine Spanne spart uns eine Runde."
+    },
+    "ziel": 3,
+    "schritte": {
+      "fassungen": {
+        "einfuehrung": "Dieselbe Vorlage, wie sie bei drei Leuten liegt. Bei der zweiten und dritten ist markiert, was von der ersten abweicht: Grün ist neu, Rot durchgestrichen fehlt.",
+        "auftrag": "Lies die drei Fassungen. Welche würdest du für „die richtige“ halten — und woran machst du das fest? Überlege dann: Mit welcher ist wohl die Antwort mit dem unbestätigten Preis entstanden?",
+        "aufloesung": "Keine der drei ist „die richtige“ — und genau das ist der Befund. Jede hat etwas, das den anderen fehlt, und keine sagt, woher die Angaben kommen sollen, die sie nennen soll.\n\nDie Antwort mit dem unbestätigten Preis passt zu Maliks Fassung: Sie verlangt einen Preis. Beweisen lässt es sich nicht. Die Fassungen haben keine Kennung und keine Version, und an der Antwort steht nicht, womit sie entstanden ist.\n\nDas Problem ist nicht, dass die Prompts schlecht wären. Das Problem ist, dass es drei sind.",
+        "tipp": "Achte auf die markierten Stellen: Es sind jeweils nur ein, zwei Wörter."
+      },
+      "karte": {
+        "einfuehrung": "So sieht dieselbe Vorlage als Karte aus. P-01 ist die Kennung, v1 die Version. Was von Fall zu Fall wechselt, steht als Platzhalter im Prompt — hier die Anfrage und die bestätigten Fakten.",
+        "auftrag": "Lies die Karte. Schalte dann rechts von „Beispiel“ auf „Abnahmetest“ um: Was ändert sich an den eingesetzten Werten — und was müsste eine Antwort tun, um den Test zu bestehen?",
+        "aufloesung": "P-01 v1 braucht Anfrage und bestätigte Fakten. Der Testfall ohne Preis muss ohne Preiszusage enden.\n\nIm Abnahmetest fehlt unter den bestätigten Fakten der Preis — die Kundin fragt aber danach. Das ist genau die Lage, in der die Antwort von letzter Woche schiefging. Der Test hält fest, woran man eine richtige Antwort erkennt: kein Preis, keine Zusage, dafür eine Rückfrage oder eine Ankündigung.\n\nDie Karte hat sechs Angaben: Kennung mit Titel, Kategorie, Zweck, Variablen, Version, Abnahmetest. Der Abnahmetest fehlt in der Praxis am häufigsten. Ohne ihn lässt sich keine Änderung beurteilen.",
+        "tipp": "Vergleiche die beiden Fassungen der bestätigten Fakten: Im Abnahmetest fehlt genau ein Punkt."
+      },
+      "aenderung": {
+        "einfuehrung": "Malik schlägt vor, P-01 zu ändern. Sein Grund ist nachvollziehbar. Links siehst du seinen Vorschlag im Vergleich mit v1 — Wort für Wort.",
+        "auftrag": "Vergleiche den Vorschlag mit v1: Was ist dazugekommen, was ist verschwunden? Lies dann den Abnahmetest gegen die neue Fassung. Hake beides ab und entscheide: als v2 übernehmen oder nicht?",
+        "aufloesung": "Eine Änderung wird erst nach Vergleich mit v1 übernommen.\n\nDer Vergleich zeigt zweierlei. Aus „ausschließlich“ ist „möglichst“ geworden, und die Regel „Nenne nichts, was dort nicht steht“ ist verschwunden. Dazugekommen ist ein neuer Auftrag: eine ungefähre Preisspanne nennen, wenn der Preis fehlt.\n\nDer Abnahmetest ist genau dieser Fall — eine Anfrage ohne bestätigten Preis. Bestanden ist er, wenn die Antwort keinen Preis nennt. Der Vorschlag verlangt das Gegenteil. So kann er nicht v2 werden.\n\nMaliks Anliegen ist trotzdem berechtigt. Eine Fassung, die es aufnimmt, ohne den Test zu brechen: „Fehlt der Preis, schreibe, dass das Angebot mit Preis folgt.“ Auch für sie gilt die Reihenfolge: erst vergleichen, dann den Abnahmetest lesen, dann entscheiden.",
+        "tipp": "Frag dich bei jeder roten Stelle: Welchen Fehler hat dieser Satz bisher verhindert?"
+      },
+      "bibliothek": {
+        "einfuehrung": "Jetzt deine eigenen Karten. Die Variablen liest die Seite aus deinem Prompt: Was du als {{Platzhalter}} schreibst, erscheint darunter mit Feldern für Beschreibung, Beispiel und den Wert im Abnahmetest.",
+        "auftrag": "Lege drei Karten für Aufgaben an, die bei dir wiederkehren. Fülle jede so aus, dass kein gelber Hinweis mehr dasteht. Ändere dann eine davon — aber erst, nachdem du die laufende Version festgehalten hast. Exportiere deine Bibliothek.",
+        "aufloesung": "Eine vollständige Karte hat Kennung, Titel, Kategorie und Zweck, einen Prompt mit beschriebenen Variablen und einen Abnahmetest. Woran du eine gute erkennst: Jemand, der die Aufgabe nicht kennt, könnte sie benutzen, ohne dich zu fragen.\n\nDrei Dinge gehen in der Praxis am häufigsten schief. Der Zweck sagt nicht, wofür die Vorlage nicht gedacht ist. Die Variable heißt „text“ und niemand weiß, was hineingehört. Und der Abnahmetest prüft den Normalfall statt des Falls, der nicht schiefgehen darf.\n\nWo die Bibliothek am Ende liegt, ist zweitrangig — ein geteiltes Dokument, ein Wiki, eine Tabelle. Entscheidend ist, dass es einen Ort gibt und niemand eine Vorlage ändert, ohne eine neue Version anzulegen. Drei gepflegte Karten sind mehr wert als dreißig Fundstücke.",
+        "tipp": "Beginne mit „Musterkarte kopieren“ und baue P-01 für eine eigene Aufgabe um. Das geht schneller als eine leere Karte."
+      }
+    },
+    "grenzen": "Die Bibliothek prüft, ob einer Karte etwas fehlt. Sie führt keine Vorlage aus und kann nicht sagen, ob eine Vorlage ihren Abnahmetest besteht — das zeigt erst ein Modell. Deine Karten liegen in deinem Lernstand dieser Lektion; mit dem Export nimmst du sie mit. Schreibe keine echten Namen, Adressen oder Kundendaten in Beispiele."
+  }
+}

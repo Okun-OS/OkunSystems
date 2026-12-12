@@ -1,0 +1,1144 @@
+{
+  "id": "03.06",
+  "moduleId": "03",
+  "type": "interactive",
+  "template": "workflow-lab",
+  "version": 1,
+  "status": "draft",
+  "locale": "de-DE",
+  "title": "Komplexe Aufgaben systematisch zerlegen",
+  "workingTitle": "Task Decomposition Lab",
+  "practiceCase": "Erst extrahieren, dann schreiben",
+  "minutes": 10,
+  "learningObjectives": [
+    "Du zerlegst einen Auftrag in Extraktion, Prüfung, Entwurf und Freigabe.",
+    "Du erkennst an einem Plan, welcher Schritt welches Zwischenergebnis braucht, und findest eine falsche Reihenfolge.",
+    "Du erklärst, warum eine Antwort in einem Zug Unsicherheiten verdeckt, die eine Zerlegung sichtbar macht."
+  ],
+  "sections": [
+    {
+      "type": "intro",
+      "title": "Einstieg",
+      "problem": "„Wir planen im Mai, vielleicht auch erst im Juni. Zwölf Personen.“",
+      "body": "Stell dir vor, diese Nachricht ist gerade bei Talvera Teamevents eingegangen, und du sollst sie beantworten lassen.\n\nHalte hier einen Moment an: **Was steht in der Nachricht fest — und was nicht?** Schreib deine Antwort ruhig auf, bevor du weitergehst.\n\nIn dieser Lektion siehst du erst, was passiert, wenn die Antwort in einem Zug entsteht. Danach zerlegst du die Aufgabe in Teile, bringst sie in die richtige Reihenfolge und setzt einen Menschen an die Stelle, an der er gebraucht wird."
+    },
+    {
+      "type": "explain",
+      "title": "Eine Aufgabe, die vier ist",
+      "body": "„Beantworte diese Anfrage“ klingt nach einer Aufgabe. Es sind vier:\n\n- **Extrahieren:** festhalten, was ausdrücklich dasteht — und nichts sonst.\n- **Prüfen:** markieren, was offen oder mehrdeutig ist.\n- **Entwerfen:** erst jetzt schreiben, passend zum Ergebnis der Prüfung.\n- **Freigeben:** ein Mensch sieht den Entwurf, bevor er hinausgeht.\n\nJeder Teil liefert ein **Zwischenergebnis**, das du ansehen kannst. Darin liegt der Gewinn: Wenn etwas nicht stimmt, siehst du, an welcher Stelle.\n\nIn der Werkbank ist jeder Teil ein **KI-Schritt**. In einem echten Ablauf säße dort ein Sprachmodell mit einem Prompt für genau diese Teilaufgabe. Hier rechnet keines: Die Ergebnisse sind je Testfall vorbereitet und als Beispiel gekennzeichnet. Talvera Teamevents und alle Anfragen sind erfunden."
+    },
+    {
+      "type": "stage",
+      "title": "Werkbank",
+      "instruction": "Vier Stufen. Du verbindest Schritte, indem du einen Ausgang anklickst und dann den Schritt, zu dem er führen soll. Im Protokoll steht nach jedem Schritt das Datenpaket — dort liest du die Zwischenergebnisse. Auf kleinen Bildschirmen und mit der Tastatur arbeitest du am besten in der Listenansicht."
+    },
+    {
+      "type": "explain",
+      "title": "So sieht das im Chat aus",
+      "body": "Du brauchst für eine Zerlegung kein besonderes Werkzeug. Im Chat sind es mehrere Nachrichten nacheinander statt einer:\n\n1. „Lies die Nachricht. Liste nur auf, was ausdrücklich dasteht: Personenzahl und Zeitraum. Schreib ‚nicht genannt‘, wo nichts steht.“\n2. „Markiere, was davon offen oder mehrdeutig ist.“\n3. „Formuliere genau eine Rückfrage zu den offenen Punkten. Wenn nichts offen ist, sag das.“\n\nLies jedes Zwischenergebnis, bevor du weitermachst. Das kostet eine Minute mehr — und du merkst an der richtigen Stelle, wenn etwas nicht stimmt.\n\nDie drei Sätze sind ein Muster, kein geprüfter Prompt: Probiere sie mit erfundenen Angaben aus und passe sie an deine Aufgabe an."
+    },
+    {
+      "type": "transfer",
+      "title": "Übertragung",
+      "question": "Nimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele. Was würdest du genauso machen, und an welcher Stelle brauchst du eine andere Entscheidung?",
+      "hint": "Suche dir eine Aufgabe, die du bisher in einem Zug stellst — eine Mail beantworten, ein Protokoll zusammenfassen, ein Angebot prüfen. Welche Teilaufgaben stecken darin, und welches Zwischenergebnis würdest du gern sehen, bevor geschrieben wird?"
+    }
+  ],
+  "assets": [],
+  "runtimeAi": false,
+  "completionPolicy": "self_mark",
+  "featureFlags": [
+    "interaktive_lektionen"
+  ],
+  "sources": [
+    {
+      "title": "Best practices for prompt engineering with the OpenAI API",
+      "url": "https://help.openai.com/en/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api",
+      "note": "Vertiefung; genannt in der Produktionsmappe 03.06. Abruf nicht geprüft."
+    },
+    {
+      "title": "Produktionsmappe 03.06 · Arbeitsfassung 01",
+      "note": "Praxisfall „Erst extrahieren, dann schreiben“, Auftrag und Musterlösung."
+    }
+  ],
+  "review": {
+    "editorial": false,
+    "technical": false,
+    "legal": false
+  },
+  "alternative": "# Komplexe Aufgaben systematisch zerlegen\n\nEine Aufgabe ist komplex, wenn sie in Wahrheit mehrere Aufgaben ist. „Beantworte diese Anfrage“ klingt nach einer — verlangt aber vier Dinge: lesen, was dasteht. Erkennen, was fehlt oder unklar ist. Entscheiden, was daraus folgt. Und erst dann formulieren.\n\n## Der Praxisfall: Erst extrahieren, dann schreiben\n\nEine Kundin schreibt an Talvera Teamevents: **„Wir planen im Mai, vielleicht auch erst im Juni. Zwölf Personen.“**\n\nWer dazu in einem Zug eine fertige Antwort verlangt, bekommt leicht einen Satz wie „Gern bestätigen wir Ihr Teamevent im Mai für zwölf Personen.“ Er klingt gut. Aber aus „im Mai, vielleicht auch erst im Juni“ ist „im Mai“ geworden — der Entwurf bestätigt etwas, das die Kundin so nicht gesagt hat. Die flüssige Antwort verdeckt, an welcher Stelle etwas geglättet wurde.\n\n## Vier Teilaufgaben statt einer\n\n1. **Extrahieren:** Nur festhalten, was ausdrücklich dasteht. Zwölf Personen. Zeitraum: Mai oder Juni.\n2. **Prüfen:** Markieren, was offen oder mehrdeutig ist. Der Zeitraum hat zwei Optionen.\n3. **Entwerfen:** Erst jetzt schreiben — und zwar das, was zur Prüfung passt. Ist etwas offen, ist das eine Rückfrage, keine Bestätigung.\n4. **Freigeben:** Ein Mensch sieht den Entwurf, bevor er hinausgeht.\n\nDie Auflösung für den Fall: **Zwölf Personen stehen fest. Der Zeitraum hat zwei Optionen. „Sollen wir für Mai oder Juni planen?“ ist präziser als eine fertige Terminbestätigung.**\n\n## Warum das besser funktioniert\n\nJeder Teilschritt hat nur eine Aufgabe und liefert ein **Zwischenergebnis**, das du ansehen kannst. Stimmt die Extraktion nicht, siehst du es an der Extraktion — nicht erst am fertigen Brief. Die Unsicherheit steht als eigener Punkt da, bevor ein Satz geschrieben ist. Und ob eine Rückfrage oder eine Bestätigung entsteht, entscheidet nicht der Schreibfluss, sondern das Ergebnis der Prüfung.\n\nEine zweite Anfrage zeigt dasselbe von der anderen Seite: „Im September möchten wir ein Teamevent machen. Wie viele wir sind, steht noch nicht fest.“ Eine Antwort in einem Zug nennt schnell „zehn Personen“ — eine Zahl, die nirgends steht. Mit Zerlegung steht im Zwischenergebnis „Personenzahl: nicht genannt“, und es entsteht die Frage danach.\n\n## Abhängigkeiten: die Reihenfolge ist nicht beliebig\n\nEin Schritt kann nur mit dem arbeiten, was ein früherer geliefert hat. Unsicherheiten lassen sich erst markieren, wenn die Fakten extrahiert sind. Ablegen lässt sich erst, was formuliert ist. Die Probe für jeden Plan: Geh ihn Schritt für Schritt durch und frag bei jedem: **Was braucht dieser Schritt — und welcher Schritt davor liefert es?**\n\n## So sieht das im Chat aus\n\nDu brauchst dafür kein besonderes Werkzeug. Im Chat sind es mehrere Nachrichten nacheinander statt einer:\n\n1. „Lies die Nachricht. Liste nur auf, was ausdrücklich dasteht: Personenzahl und Zeitraum. Schreib ‚nicht genannt‘, wo nichts steht.“\n2. „Markiere, was davon offen oder mehrdeutig ist.“\n3. „Formuliere genau eine Rückfrage zu den offenen Punkten. Wenn nichts offen ist, sag das.“\n\nLies jedes Zwischenergebnis, bevor du weitermachst. Das kostet eine Minute mehr — und du merkst an der richtigen Stelle, wenn etwas nicht stimmt.\n",
+  "next": "03.07",
+  "content": {
+    "welt": {
+      "firma": "Talvera Teamevents GmbH",
+      "hinweis": "Ein erfundenes Unternehmen mit erfundenen Anfragen. Die Ergebnisse der KI-Schritte sind vorbereitete Beispiele — hier rechnet kein Modell, und es wird nichts verschickt."
+    },
+    "felder": [
+      {
+        "key": "anfrage",
+        "label": "Anfrage",
+        "art": "text"
+      },
+      {
+        "key": "kontakt",
+        "label": "Kontakt",
+        "art": "text"
+      },
+      {
+        "key": "nachricht",
+        "label": "Nachricht",
+        "art": "text"
+      },
+      {
+        "key": "personen",
+        "label": "Personen",
+        "art": "zahl"
+      },
+      {
+        "key": "zeitraum",
+        "label": "Zeitraum",
+        "art": "text"
+      },
+      {
+        "key": "offen",
+        "label": "Offene Punkte",
+        "art": "text"
+      },
+      {
+        "key": "entwurf",
+        "label": "Entwurf",
+        "art": "text"
+      },
+      {
+        "key": "entwurfsart",
+        "label": "Art des Entwurfs",
+        "art": "text"
+      }
+    ],
+    "aktionen": [
+      {
+        "key": "ablegen",
+        "label": "Entwurf im Postfach ablegen",
+        "pflicht": [
+          "entwurf",
+          "kontakt"
+        ],
+        "ergebnis": "Im Postfach liegt ein Entwurf an {{kontakt}}: „{{entwurf}}“"
+      }
+    ],
+    "schritte": [
+      {
+        "key": "extrahieren",
+        "label": "Fakten extrahieren",
+        "braucht": [
+          "nachricht"
+        ],
+        "liefert": [
+          "personen",
+          "zeitraum"
+        ]
+      },
+      {
+        "key": "markieren",
+        "label": "Unsicherheiten markieren",
+        "braucht": [
+          "personen",
+          "zeitraum"
+        ],
+        "liefert": [
+          "offen"
+        ]
+      },
+      {
+        "key": "rueckfrage",
+        "label": "Rückfrage formulieren",
+        "braucht": [
+          "offen"
+        ],
+        "liefert": [
+          "entwurf",
+          "entwurfsart"
+        ],
+        "hinweis": "Schematische Beispielausgabe, keine Ausgabe eines echten Modells."
+      },
+      {
+        "key": "bestaetigung",
+        "label": "Bestätigung formulieren",
+        "braucht": [
+          "personen",
+          "zeitraum",
+          "offen"
+        ],
+        "liefert": [
+          "entwurf",
+          "entwurfsart"
+        ],
+        "hinweis": "Schematische Beispielausgabe, keine Ausgabe eines echten Modells."
+      },
+      {
+        "key": "direkt",
+        "label": "Antwort in einem Zug schreiben",
+        "braucht": [
+          "nachricht"
+        ],
+        "liefert": [
+          "entwurf",
+          "entwurfsart"
+        ],
+        "hinweis": "Die Beispielausgabe zeigt einen typischen Fehler — sie ist vorbereitet und stammt nicht von einem echten Modell."
+      }
+    ],
+    "testfaelle": [
+      {
+        "id": "A17",
+        "titel": "A17 · Mai, vielleicht Juni",
+        "beschreibung": "„Wir planen im Mai, vielleicht auch erst im Juni. Zwölf Personen.“",
+        "daten": {
+          "anfrage": "A17",
+          "kontakt": "j.albers@kunde.example",
+          "nachricht": "Wir planen im Mai, vielleicht auch erst im Juni. Zwölf Personen."
+        },
+        "vorbereitet": {
+          "schritte": {
+            "extrahieren": {
+              "personen": 12,
+              "zeitraum": "Mai oder Juni"
+            },
+            "markieren": {
+              "offen": "Zeitraum: Mai oder Juni"
+            },
+            "rueckfrage": {
+              "entwurf": "Sollen wir für Mai oder Juni planen?",
+              "entwurfsart": "Rückfrage"
+            },
+            "bestaetigung": {
+              "entwurf": "Gern bestätigen wir Ihr Teamevent im Mai für zwölf Personen.",
+              "entwurfsart": "Bestätigung"
+            },
+            "direkt": {
+              "entwurf": "Gern bestätigen wir Ihr Teamevent im Mai für zwölf Personen.",
+              "entwurfsart": "Bestätigung"
+            }
+          }
+        },
+        "freigabe": "freigegeben"
+      },
+      {
+        "id": "A18",
+        "titel": "A18 · Juni, acht Personen",
+        "beschreibung": "„Wir möchten im Juni einen Workshop für acht Personen buchen.“ Hier ist nichts offen.",
+        "daten": {
+          "anfrage": "A18",
+          "kontakt": "m.brandt@kundin.example",
+          "nachricht": "Wir möchten im Juni einen Workshop für acht Personen buchen."
+        },
+        "vorbereitet": {
+          "schritte": {
+            "extrahieren": {
+              "personen": 8,
+              "zeitraum": "Juni"
+            },
+            "markieren": {
+              "offen": null
+            },
+            "rueckfrage": {
+              "entwurf": "Könnten Sie Ihre Anfrage bitte noch einmal bestätigen?",
+              "entwurfsart": "Rückfrage"
+            },
+            "bestaetigung": {
+              "entwurf": "Gern planen wir Ihren Workshop im Juni für acht Personen.",
+              "entwurfsart": "Bestätigung"
+            },
+            "direkt": {
+              "entwurf": "Gern planen wir Ihren Workshop im Juni für acht Personen.",
+              "entwurfsart": "Bestätigung"
+            }
+          }
+        },
+        "freigabe": "freigegeben"
+      },
+      {
+        "id": "A24",
+        "titel": "A24 · September, Zahl offen",
+        "beschreibung": "„Im September möchten wir ein Teamevent machen. Wie viele wir sind, steht noch nicht fest.“ In der letzten Stufe lehnt die Vertriebsleitung den Entwurf ab: Die Kundin hat die Zahl inzwischen am Telefon genannt.",
+        "daten": {
+          "anfrage": "A24",
+          "kontakt": "e.fischer@kundin.example",
+          "nachricht": "Im September möchten wir ein Teamevent machen. Wie viele wir sind, steht noch nicht fest."
+        },
+        "vorbereitet": {
+          "schritte": {
+            "extrahieren": {
+              "personen": null,
+              "zeitraum": "September"
+            },
+            "markieren": {
+              "offen": "Personenzahl: nicht genannt"
+            },
+            "rueckfrage": {
+              "entwurf": "Mit wie vielen Personen sollen wir für September planen?",
+              "entwurfsart": "Rückfrage"
+            },
+            "bestaetigung": {
+              "entwurf": "Gern planen wir Ihr Teamevent im September für zehn Personen.",
+              "entwurfsart": "Bestätigung"
+            },
+            "direkt": {
+              "entwurf": "Gern planen wir Ihr Teamevent im September für zehn Personen.",
+              "entwurfsart": "Bestätigung"
+            }
+          }
+        },
+        "freigabe": "abgelehnt"
+      }
+    ],
+    "stufen": [
+      {
+        "id": "einzug",
+        "titel": "Alles in einem Zug",
+        "einfuehrung": "Der naheliegende Weg: die Nachricht hineingeben und eine fertige Antwort verlangen. Dieser Plan hat genau einen KI-Schritt — er liest, erkennt Lücken, entscheidet und schreibt in einem Zug. Was dabei herauskommt, landet als Entwurf im Postfach.",
+        "auftrag": "Lass A17 laufen und lies im Protokoll den Entwurf. Vergleiche ihn mit der Nachricht: Was ist aus „vielleicht auch erst im Juni“ geworden? Lass danach A24 laufen: Woher kommt die Personenzahl im Entwurf? Hier ist nichts zu bauen — nur genau hinzusehen.",
+        "palette": [],
+        "start": {
+          "schema": 1,
+          "knoten": [
+            {
+              "id": "t1",
+              "art": "trigger",
+              "titel": "Nachricht geht ein",
+              "x": 60,
+              "y": 150
+            },
+            {
+              "id": "k5",
+              "art": "ki",
+              "titel": "Antwort in einem Zug schreiben",
+              "x": 330,
+              "y": 150,
+              "schritt": "direkt"
+            },
+            {
+              "id": "a1",
+              "art": "aktion",
+              "titel": "Entwurf im Postfach ablegen",
+              "x": 600,
+              "y": 150,
+              "aktion": "ablegen"
+            }
+          ],
+          "kanten": [
+            {
+              "id": "t1-weiter-k5",
+              "von": "t1",
+              "ausgang": "weiter",
+              "nach": "k5"
+            },
+            {
+              "id": "k5-weiter-a1",
+              "von": "k5",
+              "ausgang": "weiter",
+              "nach": "a1"
+            }
+          ]
+        },
+        "testfaelle": [
+          "A17",
+          "A24",
+          "A18"
+        ],
+        "erwartet": [],
+        "aufloesung": {
+          "text": "Aus „im Mai, vielleicht auch erst im Juni“ ist „im Mai“ geworden: Der Entwurf bestätigt etwas, das die Kundin so nicht gesagt hat. Bei A24 steht „zehn Personen“ im Entwurf — eine Zahl, die in der Nachricht nicht vorkommt.\n\nWer in einem Zug eine fertige Antwort verlangt, verlangt vier Dinge gleichzeitig: lesen, Lücken erkennen, entscheiden, formulieren. Eine flüssige Antwort verdeckt dann, an welcher Stelle etwas geglättet oder ergänzt wurde. Du siehst nur das Ergebnis, kein Zwischenergebnis.\n\nBei A18, der vollständigen Anfrage, fällt nichts auf. Genau deshalb reicht ein gelungener Fall nicht als Beweis.\n\nDie Beispielausgaben sind vorbereitet und zeigen einen typischen Fehler; sie stammen nicht von einem echten Modell.",
+          "workflow": {
+            "schema": 1,
+            "knoten": [
+              {
+                "id": "t1",
+                "art": "trigger",
+                "titel": "Nachricht geht ein",
+                "x": 60,
+                "y": 150
+              },
+              {
+                "id": "k5",
+                "art": "ki",
+                "titel": "Antwort in einem Zug schreiben",
+                "x": 330,
+                "y": 150,
+                "schritt": "direkt"
+              },
+              {
+                "id": "a1",
+                "art": "aktion",
+                "titel": "Entwurf im Postfach ablegen",
+                "x": 600,
+                "y": 150,
+                "aktion": "ablegen"
+              }
+            ],
+            "kanten": [
+              {
+                "id": "t1-weiter-k5",
+                "von": "t1",
+                "ausgang": "weiter",
+                "nach": "k5"
+              },
+              {
+                "id": "k5-weiter-a1",
+                "von": "k5",
+                "ausgang": "weiter",
+                "nach": "a1"
+              }
+            ]
+          }
+        },
+        "tipp": "Öffne im Protokoll den Schritt „Antwort in einem Zug schreiben“: Im Datenpaket steht der Entwurf neben der ursprünglichen Nachricht."
+      },
+      {
+        "id": "zerlegen",
+        "titel": "Erst extrahieren",
+        "einfuehrung": "Dieselbe Aufgabe in Teilen. Zwei Schritte sind schon verbunden: „Fakten extrahieren“ hält nur fest, was dasteht. „Unsicherheiten markieren“ notiert, was offen oder mehrdeutig ist. Beide liefern ein Zwischenergebnis, das du im Protokoll lesen kannst — bevor irgendein Satz geschrieben ist.",
+        "auftrag": "Lass A17 laufen und öffne beide Schritte im Protokoll: Was steht fest, was ist offen? Füge dann eine Bedingung hinzu, die prüft, ob „Offene Punkte“ leer ist. Führe „ja“ zu „Bestätigung formulieren“ und „nein“ zu „Rückfrage formulieren“. Prüfe alle drei Testfälle.",
+        "palette": [
+          "bedingung"
+        ],
+        "erweitert": false,
+        "start": {
+          "schema": 1,
+          "knoten": [
+            {
+              "id": "t1",
+              "art": "trigger",
+              "titel": "Nachricht geht ein",
+              "x": 30,
+              "y": 170
+            },
+            {
+              "id": "k1",
+              "art": "ki",
+              "titel": "Fakten extrahieren",
+              "x": 250,
+              "y": 170,
+              "schritt": "extrahieren"
+            },
+            {
+              "id": "k2",
+              "art": "ki",
+              "titel": "Unsicherheiten markieren",
+              "x": 470,
+              "y": 170,
+              "schritt": "markieren"
+            },
+            {
+              "id": "k3",
+              "art": "ki",
+              "titel": "Bestätigung formulieren",
+              "x": 930,
+              "y": 60,
+              "schritt": "bestaetigung"
+            },
+            {
+              "id": "k4",
+              "art": "ki",
+              "titel": "Rückfrage formulieren",
+              "x": 930,
+              "y": 290,
+              "schritt": "rueckfrage"
+            },
+            {
+              "id": "a1",
+              "art": "aktion",
+              "titel": "Entwurf im Postfach ablegen",
+              "x": 1160,
+              "y": 175,
+              "aktion": "ablegen"
+            }
+          ],
+          "kanten": [
+            {
+              "id": "t1-weiter-k1",
+              "von": "t1",
+              "ausgang": "weiter",
+              "nach": "k1"
+            },
+            {
+              "id": "k1-weiter-k2",
+              "von": "k1",
+              "ausgang": "weiter",
+              "nach": "k2"
+            },
+            {
+              "id": "k3-weiter-a1",
+              "von": "k3",
+              "ausgang": "weiter",
+              "nach": "a1"
+            },
+            {
+              "id": "k4-weiter-a1",
+              "von": "k4",
+              "ausgang": "weiter",
+              "nach": "a1"
+            }
+          ]
+        },
+        "testfaelle": [
+          "A17",
+          "A18",
+          "A24"
+        ],
+        "erwartet": [
+          {
+            "testfall": "A17",
+            "ergebnis": "ablegen",
+            "daten": {
+              "feld": "entwurfsart",
+              "wert": "Rückfrage"
+            }
+          },
+          {
+            "testfall": "A18",
+            "ergebnis": "ablegen",
+            "daten": {
+              "feld": "entwurfsart",
+              "wert": "Bestätigung"
+            }
+          },
+          {
+            "testfall": "A24",
+            "ergebnis": "ablegen",
+            "daten": {
+              "feld": "entwurfsart",
+              "wert": "Rückfrage"
+            }
+          }
+        ],
+        "aufloesung": {
+          "text": "Zwölf Personen stehen fest. Der Zeitraum hat zwei Optionen. „Sollen wir für Mai oder Juni planen?“ ist präziser als eine fertige Terminbestätigung.\n\nDer Unterschied zum ersten Plan: Die Unsicherheit ist jetzt ein eigenes Zwischenergebnis. Sie steht im Feld „Offene Punkte“, bevor geschrieben wird — und die Bedingung entscheidet anhand dieses Feldes, welcher Text überhaupt entsteht. A24 bekommt eine Frage nach der Personenzahl statt einer erfundenen Zehn. A18 hat keine offenen Punkte und bekommt direkt ihre Bestätigung.\n\nJeder Teilschritt hat nur noch eine Aufgabe. Das macht ihn prüfbar: Stimmt die Extraktion nicht, siehst du es an der Extraktion — nicht erst am fertigen Brief.",
+          "workflow": {
+            "schema": 1,
+            "knoten": [
+              {
+                "id": "t1",
+                "art": "trigger",
+                "titel": "Nachricht geht ein",
+                "x": 30,
+                "y": 170
+              },
+              {
+                "id": "k1",
+                "art": "ki",
+                "titel": "Fakten extrahieren",
+                "x": 250,
+                "y": 170,
+                "schritt": "extrahieren"
+              },
+              {
+                "id": "k2",
+                "art": "ki",
+                "titel": "Unsicherheiten markieren",
+                "x": 470,
+                "y": 170,
+                "schritt": "markieren"
+              },
+              {
+                "id": "b1",
+                "art": "bedingung",
+                "titel": "Offene Punkte leer?",
+                "x": 700,
+                "y": 170,
+                "feld": "offen",
+                "operator": "fehlt",
+                "wert": ""
+              },
+              {
+                "id": "k3",
+                "art": "ki",
+                "titel": "Bestätigung formulieren",
+                "x": 930,
+                "y": 60,
+                "schritt": "bestaetigung"
+              },
+              {
+                "id": "k4",
+                "art": "ki",
+                "titel": "Rückfrage formulieren",
+                "x": 930,
+                "y": 290,
+                "schritt": "rueckfrage"
+              },
+              {
+                "id": "a1",
+                "art": "aktion",
+                "titel": "Entwurf im Postfach ablegen",
+                "x": 1160,
+                "y": 175,
+                "aktion": "ablegen"
+              }
+            ],
+            "kanten": [
+              {
+                "id": "t1-weiter-k1",
+                "von": "t1",
+                "ausgang": "weiter",
+                "nach": "k1"
+              },
+              {
+                "id": "k1-weiter-k2",
+                "von": "k1",
+                "ausgang": "weiter",
+                "nach": "k2"
+              },
+              {
+                "id": "k2-weiter-b1",
+                "von": "k2",
+                "ausgang": "weiter",
+                "nach": "b1"
+              },
+              {
+                "id": "b1-ja-k3",
+                "von": "b1",
+                "ausgang": "ja",
+                "nach": "k3"
+              },
+              {
+                "id": "b1-nein-k4",
+                "von": "b1",
+                "ausgang": "nein",
+                "nach": "k4"
+              },
+              {
+                "id": "k3-weiter-a1",
+                "von": "k3",
+                "ausgang": "weiter",
+                "nach": "a1"
+              },
+              {
+                "id": "k4-weiter-a1",
+                "von": "k4",
+                "ausgang": "weiter",
+                "nach": "a1"
+              }
+            ]
+          }
+        },
+        "tipp": "Die Bedingung prüft das Feld „Offene Punkte“ mit dem Vergleich „ist leer“. Verbinde „Unsicherheiten markieren“ mit der Bedingung und ihre beiden Ausgänge mit den Formulierungs-Schritten."
+      },
+      {
+        "id": "reihenfolge",
+        "titel": "Die Reihenfolge",
+        "einfuehrung": "Ein zerlegter Plan hat Abhängigkeiten: Ein Schritt kann nur mit dem arbeiten, was ein früherer geliefert hat. In diesem Plan sind alle Teile da — aber an zwei Stellen stimmt die Reihenfolge nicht.",
+        "auftrag": "Lass A17 laufen und lies die Meldung: Welcher Schritt wartet auf welches Zwischenergebnis? Bringe die Schritte in die richtige Reihenfolge und prüfe erneut. Dann zeigt sich die zweite Stelle — auch sie nennt dir das Protokoll.",
+        "palette": [],
+        "erweitert": false,
+        "start": {
+          "schema": 1,
+          "knoten": [
+            {
+              "id": "t1",
+              "art": "trigger",
+              "titel": "Nachricht geht ein",
+              "x": 30,
+              "y": 170
+            },
+            {
+              "id": "k2",
+              "art": "ki",
+              "titel": "Unsicherheiten markieren",
+              "x": 250,
+              "y": 170,
+              "schritt": "markieren"
+            },
+            {
+              "id": "k1",
+              "art": "ki",
+              "titel": "Fakten extrahieren",
+              "x": 470,
+              "y": 170,
+              "schritt": "extrahieren"
+            },
+            {
+              "id": "b1",
+              "art": "bedingung",
+              "titel": "Offene Punkte leer?",
+              "x": 700,
+              "y": 170,
+              "feld": "offen",
+              "operator": "fehlt",
+              "wert": ""
+            },
+            {
+              "id": "k3",
+              "art": "ki",
+              "titel": "Bestätigung formulieren",
+              "x": 930,
+              "y": 60,
+              "schritt": "bestaetigung"
+            },
+            {
+              "id": "k4",
+              "art": "ki",
+              "titel": "Rückfrage formulieren",
+              "x": 930,
+              "y": 330,
+              "schritt": "rueckfrage"
+            },
+            {
+              "id": "a1",
+              "art": "aktion",
+              "titel": "Entwurf im Postfach ablegen",
+              "x": 1160,
+              "y": 175,
+              "aktion": "ablegen"
+            }
+          ],
+          "kanten": [
+            {
+              "id": "t1-weiter-k2",
+              "von": "t1",
+              "ausgang": "weiter",
+              "nach": "k2"
+            },
+            {
+              "id": "k2-weiter-k1",
+              "von": "k2",
+              "ausgang": "weiter",
+              "nach": "k1"
+            },
+            {
+              "id": "k1-weiter-b1",
+              "von": "k1",
+              "ausgang": "weiter",
+              "nach": "b1"
+            },
+            {
+              "id": "b1-ja-k3",
+              "von": "b1",
+              "ausgang": "ja",
+              "nach": "k3"
+            },
+            {
+              "id": "b1-nein-a1",
+              "von": "b1",
+              "ausgang": "nein",
+              "nach": "a1"
+            },
+            {
+              "id": "k3-weiter-a1",
+              "von": "k3",
+              "ausgang": "weiter",
+              "nach": "a1"
+            }
+          ]
+        },
+        "testfaelle": [
+          "A17",
+          "A18",
+          "A24"
+        ],
+        "erwartet": [
+          {
+            "testfall": "A17",
+            "ergebnis": "ablegen",
+            "daten": {
+              "feld": "entwurfsart",
+              "wert": "Rückfrage"
+            }
+          },
+          {
+            "testfall": "A18",
+            "ergebnis": "ablegen",
+            "daten": {
+              "feld": "entwurfsart",
+              "wert": "Bestätigung"
+            }
+          },
+          {
+            "testfall": "A24",
+            "ergebnis": "ablegen",
+            "daten": {
+              "feld": "entwurfsart",
+              "wert": "Rückfrage"
+            }
+          }
+        ],
+        "aufloesung": {
+          "text": "„Unsicherheiten markieren“ stand vor „Fakten extrahieren“: Der Schritt sollte beurteilen, was offen ist, bevor irgendwer festgestellt hatte, was dasteht. Die Meldung sagt es genau — Personen und Zeitraum hat noch kein Schritt geliefert.\n\nDie zweite Stelle: Bei „nein“ ging es direkt zum Ablegen. „Rückfrage formulieren“ stand daneben, war aber mit nichts verbunden. Es gab nichts abzulegen.\n\nDie Probe für jeden Plan: Geh ihn Schritt für Schritt durch und frag bei jedem: Was braucht dieser Schritt — und welcher Schritt davor liefert es? Hast du darauf keine Antwort, fehlt ein Schritt, oder die Reihenfolge stimmt nicht.",
+          "workflow": {
+            "schema": 1,
+            "knoten": [
+              {
+                "id": "t1",
+                "art": "trigger",
+                "titel": "Nachricht geht ein",
+                "x": 30,
+                "y": 170
+              },
+              {
+                "id": "k1",
+                "art": "ki",
+                "titel": "Fakten extrahieren",
+                "x": 250,
+                "y": 170,
+                "schritt": "extrahieren"
+              },
+              {
+                "id": "k2",
+                "art": "ki",
+                "titel": "Unsicherheiten markieren",
+                "x": 470,
+                "y": 170,
+                "schritt": "markieren"
+              },
+              {
+                "id": "b1",
+                "art": "bedingung",
+                "titel": "Offene Punkte leer?",
+                "x": 700,
+                "y": 170,
+                "feld": "offen",
+                "operator": "fehlt",
+                "wert": ""
+              },
+              {
+                "id": "k3",
+                "art": "ki",
+                "titel": "Bestätigung formulieren",
+                "x": 930,
+                "y": 60,
+                "schritt": "bestaetigung"
+              },
+              {
+                "id": "k4",
+                "art": "ki",
+                "titel": "Rückfrage formulieren",
+                "x": 930,
+                "y": 290,
+                "schritt": "rueckfrage"
+              },
+              {
+                "id": "a1",
+                "art": "aktion",
+                "titel": "Entwurf im Postfach ablegen",
+                "x": 1160,
+                "y": 175,
+                "aktion": "ablegen"
+              }
+            ],
+            "kanten": [
+              {
+                "id": "t1-weiter-k1",
+                "von": "t1",
+                "ausgang": "weiter",
+                "nach": "k1"
+              },
+              {
+                "id": "k1-weiter-k2",
+                "von": "k1",
+                "ausgang": "weiter",
+                "nach": "k2"
+              },
+              {
+                "id": "k2-weiter-b1",
+                "von": "k2",
+                "ausgang": "weiter",
+                "nach": "b1"
+              },
+              {
+                "id": "b1-ja-k3",
+                "von": "b1",
+                "ausgang": "ja",
+                "nach": "k3"
+              },
+              {
+                "id": "b1-nein-k4",
+                "von": "b1",
+                "ausgang": "nein",
+                "nach": "k4"
+              },
+              {
+                "id": "k3-weiter-a1",
+                "von": "k3",
+                "ausgang": "weiter",
+                "nach": "a1"
+              },
+              {
+                "id": "k4-weiter-a1",
+                "von": "k4",
+                "ausgang": "weiter",
+                "nach": "a1"
+              }
+            ]
+          }
+        },
+        "tipp": "Eine Verbindung im Kreis lässt die Werkbank nicht zu. Fang deshalb hinten an: Führe erst „Unsicherheiten markieren“ zur Bedingung, dann „Fakten extrahieren“ zu „Unsicherheiten markieren“, zuletzt den Auslöser zu „Fakten extrahieren“."
+      },
+      {
+        "id": "freigabe",
+        "titel": "Freigabe und Export",
+        "einfuehrung": "Der Plan extrahiert, prüft und entwirft. Was noch fehlt: ein Mensch, der den Entwurf sieht, bevor er im Postfach landet. Eine Freigabe ist ein Schritt wie jeder andere — der Ablauf hält an, bis jemand entschieden hat.",
+        "auftrag": "Füge eine Freigabe hinzu und setze sie vor „Entwurf im Postfach ablegen“: Beide Formulierungs-Schritte führen zur Freigabe, „freigegeben“ führt zum Ablegen. Trage ein, wer entscheidet. Prüfe alle Testfälle — bei A24 wird abgelehnt. Exportiere deinen Plan, wenn er steht.",
+        "palette": [
+          "freigabe"
+        ],
+        "erweitert": false,
+        "start": {
+          "schema": 1,
+          "knoten": [
+            {
+              "id": "t1",
+              "art": "trigger",
+              "titel": "Nachricht geht ein",
+              "x": 30,
+              "y": 170
+            },
+            {
+              "id": "k1",
+              "art": "ki",
+              "titel": "Fakten extrahieren",
+              "x": 250,
+              "y": 170,
+              "schritt": "extrahieren"
+            },
+            {
+              "id": "k2",
+              "art": "ki",
+              "titel": "Unsicherheiten markieren",
+              "x": 470,
+              "y": 170,
+              "schritt": "markieren"
+            },
+            {
+              "id": "b1",
+              "art": "bedingung",
+              "titel": "Offene Punkte leer?",
+              "x": 700,
+              "y": 170,
+              "feld": "offen",
+              "operator": "fehlt",
+              "wert": ""
+            },
+            {
+              "id": "k3",
+              "art": "ki",
+              "titel": "Bestätigung formulieren",
+              "x": 930,
+              "y": 60,
+              "schritt": "bestaetigung"
+            },
+            {
+              "id": "k4",
+              "art": "ki",
+              "titel": "Rückfrage formulieren",
+              "x": 930,
+              "y": 290,
+              "schritt": "rueckfrage"
+            },
+            {
+              "id": "a1",
+              "art": "aktion",
+              "titel": "Entwurf im Postfach ablegen",
+              "x": 1160,
+              "y": 175,
+              "aktion": "ablegen"
+            }
+          ],
+          "kanten": [
+            {
+              "id": "t1-weiter-k1",
+              "von": "t1",
+              "ausgang": "weiter",
+              "nach": "k1"
+            },
+            {
+              "id": "k1-weiter-k2",
+              "von": "k1",
+              "ausgang": "weiter",
+              "nach": "k2"
+            },
+            {
+              "id": "k2-weiter-b1",
+              "von": "k2",
+              "ausgang": "weiter",
+              "nach": "b1"
+            },
+            {
+              "id": "b1-ja-k3",
+              "von": "b1",
+              "ausgang": "ja",
+              "nach": "k3"
+            },
+            {
+              "id": "b1-nein-k4",
+              "von": "b1",
+              "ausgang": "nein",
+              "nach": "k4"
+            },
+            {
+              "id": "k3-weiter-a1",
+              "von": "k3",
+              "ausgang": "weiter",
+              "nach": "a1"
+            },
+            {
+              "id": "k4-weiter-a1",
+              "von": "k4",
+              "ausgang": "weiter",
+              "nach": "a1"
+            }
+          ]
+        },
+        "testfaelle": [
+          "A17",
+          "A18",
+          "A24"
+        ],
+        "erwartet": [
+          {
+            "testfall": "A17",
+            "ergebnis": "ablegen",
+            "daten": {
+              "feld": "entwurfsart",
+              "wert": "Rückfrage"
+            }
+          },
+          {
+            "testfall": "A18",
+            "ergebnis": "ablegen",
+            "daten": {
+              "feld": "entwurfsart",
+              "wert": "Bestätigung"
+            }
+          },
+          {
+            "testfall": "A24",
+            "ergebnis": "nichts"
+          }
+        ],
+        "aufloesung": {
+          "text": "Beide Wege laufen in einer Freigabe zusammen; erst „freigegeben“ führt zum Ablegen. A17 und A18 werden freigegeben. A24 wird abgelehnt — die Kundin hatte die Zahl inzwischen am Telefon genannt. Das konnte kein Schritt des Plans wissen. Deshalb sitzt an dieser Stelle ein Mensch.\n\nDamit steht die Zerlegung: extrahieren, prüfen, entwerfen, freigeben. Vier Teilaufgaben, jede mit einem Ergebnis, das sich einzeln ansehen lässt. Der Export sichert deinen Plan als Datei, die du später wieder laden kannst.",
+          "workflow": {
+            "schema": 1,
+            "knoten": [
+              {
+                "id": "t1",
+                "art": "trigger",
+                "titel": "Nachricht geht ein",
+                "x": 30,
+                "y": 170
+              },
+              {
+                "id": "k1",
+                "art": "ki",
+                "titel": "Fakten extrahieren",
+                "x": 250,
+                "y": 170,
+                "schritt": "extrahieren"
+              },
+              {
+                "id": "k2",
+                "art": "ki",
+                "titel": "Unsicherheiten markieren",
+                "x": 470,
+                "y": 170,
+                "schritt": "markieren"
+              },
+              {
+                "id": "b1",
+                "art": "bedingung",
+                "titel": "Offene Punkte leer?",
+                "x": 700,
+                "y": 170,
+                "feld": "offen",
+                "operator": "fehlt",
+                "wert": ""
+              },
+              {
+                "id": "k3",
+                "art": "ki",
+                "titel": "Bestätigung formulieren",
+                "x": 930,
+                "y": 60,
+                "schritt": "bestaetigung"
+              },
+              {
+                "id": "k4",
+                "art": "ki",
+                "titel": "Rückfrage formulieren",
+                "x": 930,
+                "y": 290,
+                "schritt": "rueckfrage"
+              },
+              {
+                "id": "f1",
+                "art": "freigabe",
+                "titel": "Entwurf freigeben",
+                "x": 1160,
+                "y": 175,
+                "wer": "Vertriebsleitung"
+              },
+              {
+                "id": "a1",
+                "art": "aktion",
+                "titel": "Entwurf im Postfach ablegen",
+                "x": 1400,
+                "y": 160,
+                "aktion": "ablegen"
+              }
+            ],
+            "kanten": [
+              {
+                "id": "t1-weiter-k1",
+                "von": "t1",
+                "ausgang": "weiter",
+                "nach": "k1"
+              },
+              {
+                "id": "k1-weiter-k2",
+                "von": "k1",
+                "ausgang": "weiter",
+                "nach": "k2"
+              },
+              {
+                "id": "k2-weiter-b1",
+                "von": "k2",
+                "ausgang": "weiter",
+                "nach": "b1"
+              },
+              {
+                "id": "b1-ja-k3",
+                "von": "b1",
+                "ausgang": "ja",
+                "nach": "k3"
+              },
+              {
+                "id": "b1-nein-k4",
+                "von": "b1",
+                "ausgang": "nein",
+                "nach": "k4"
+              },
+              {
+                "id": "k3-weiter-f1",
+                "von": "k3",
+                "ausgang": "weiter",
+                "nach": "f1"
+              },
+              {
+                "id": "k4-weiter-f1",
+                "von": "k4",
+                "ausgang": "weiter",
+                "nach": "f1"
+              },
+              {
+                "id": "f1-freigegeben-a1",
+                "von": "f1",
+                "ausgang": "freigegeben",
+                "nach": "a1"
+              }
+            ]
+          }
+        },
+        "tipp": "Ziehe die Verbindungen der beiden Formulierungs-Schritte neu: statt zum Ablegen zur Freigabe. Vom Ausgang „freigegeben“ geht es dann zum Ablegen."
+      }
+    ]
+  }
+}

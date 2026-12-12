@@ -1,0 +1,693 @@
+{
+  "id": "10.02",
+  "moduleId": "10",
+  "type": "interactive",
+  "template": "workflow-lab",
+  "version": 1,
+  "status": "draft",
+  "locale": "de-DE",
+  "title": "Geschäftsprozesse erkennen und analysieren",
+  "workingTitle": "Business Process Studio",
+  "practiceCase": "Den Ist-Prozess sichtbar machen",
+  "minutes": 10,
+  "learningObjectives": [
+    "Du zeichnest einen Ist-Prozess auf und trennst Wartezeit von Bearbeitungszeit.",
+    "Du berechnest die Durchlaufzeit und erkennst, an welcher Stelle die meiste Zeit vergeht.",
+    "Du entwirfst einen Soll-Prozess, vergleichst ihn mit dem Ist-Prozess und exportierst die Prozesskarte."
+  ],
+  "sections": [
+    {
+      "type": "intro",
+      "title": "Einstieg",
+      "problem": "A17 liegt zwei Stunden im Posteingang, wird drei Minuten gelesen und zwei Minuten übertragen.",
+      "body": "So läuft eine Anfrage heute durch Talvera Teamevents. Das Team möchte automatisieren und ist sich einig, was am meisten nervt: das Abtippen ins Angebotssystem.\n\nHalte kurz an und schätze: **Wie viel schneller wird der Prozess, wenn das Abtippen ganz wegfällt?**\n\nIn dieser Lektion zeichnest du den Prozess auf, trägst die Zeiten ein und siehst, wo die Zeit wirklich bleibt. Danach baust du eine bessere Fassung und vergleichst beide."
+    },
+    {
+      "type": "explain",
+      "title": "Zwei Arten von Zeit",
+      "body": "Jeder Schritt in einem Prozess hat zwei Zeiten:\n\n- **Wartezeit:** Der Vorgang liegt, und niemand arbeitet daran — im Posteingang, in einer Warteschlange, auf dem Tisch einer Kollegin im Urlaub.\n- **Bearbeitungszeit:** Jemand arbeitet tatsächlich daran.\n\nBeides zusammen ist die **Durchlaufzeit**: die Zeit, die aus Sicht der Kundin vergeht, bis etwas passiert ist.\n\nWartezeit entsteht fast immer an **Übergaben** — wenn ein Vorgang von einer Person, einem Team oder einem System zum nächsten wechselt. Ein **Engpass** ist die Stelle, an der sich Vorgänge stauen.\n\nIn der Werkbank trägst du beide Zeiten je Schritt ein; die Durchlaufzeit rechnet sie für dich aus. Die Wartezeit steht immer bei dem Schritt, **vor** dem gewartet wird. Talvera Teamevents ist erfunden, alle Zeiten sind Annahmen der Übung."
+    },
+    {
+      "type": "stage",
+      "title": "Werkbank",
+      "instruction": "Drei Stufen. Wähle einen Schritt aus, um seine Zeiten einzutragen. Unter dem Ablauf siehst du die Durchlaufzeit als Balken: Warten und Bearbeitung getrennt. Über „Prozesskarte“ sicherst du Schritte und Zeiten als Textdatei. Auf kleinen Bildschirmen arbeitest du am besten in der Listenansicht."
+    },
+    {
+      "type": "explain",
+      "title": "Vom Plan zum Piloten",
+      "body": "Die Zeiten deines Soll-Prozesses sind Annahmen. Bevor daraus eine Entscheidung wird, gehören vier Dinge dazu:\n\n- **Rechne über die Woche, nicht über den Einzelfall.** Zwanzig Anfragen am Tag zu je zwei Minuten sind an fünf Arbeitstagen 200 Minuten. Ein Wochenbericht kostet 60 Minuten, ein Sonderfall 30. Das Unscheinbare, das oft passiert, ist meist der größere Posten.\n- **Halte den Ausgangswert fest,** bevor du etwas änderst. Ohne ihn kannst du später nichts belegen.\n- **Teste klein:** eine Woche, ein Team, vorab an zehn typischen Anfragen geprüft.\n- **Lege ein Abbruchkriterium fest** — zum Beispiel: Sobald eine fachlich kritische Anfrage falsch zugeordnet wird, wird gestoppt.\n\nDie exportierte Prozesskarte hat dafür am Ende einen Abschnitt „Verbesserungsplan“ zum Ausfüllen."
+    },
+    {
+      "type": "transfer",
+      "title": "Übertragung",
+      "question": "Nimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele. Was würdest du genauso machen, und an welcher Stelle brauchst du eine andere Entscheidung?",
+      "hint": "Nimm einen Vorgang, der bei dir regelmäßig vorkommt. Wie lange liegt er, bevor jemand anfängt — und wie lange wird wirklich daran gearbeitet? Wenn du die Zeiten nicht kennst: Welche zwei Zeitpunkte müsstest du eine Woche lang notieren?"
+    }
+  ],
+  "assets": [],
+  "runtimeAi": false,
+  "completionPolicy": "self_mark",
+  "featureFlags": [
+    "interaktive_lektionen"
+  ],
+  "sources": [
+    {
+      "title": "n8n Documentation",
+      "url": "https://docs.n8n.io/",
+      "note": "Vertiefung; genannt in der Produktionsmappe 10.02. Abruf nicht geprüft."
+    },
+    {
+      "title": "Produktionsmappe 10.02 · Arbeitsfassung 01",
+      "note": "Praxisfall „Den Ist-Prozess sichtbar machen“, Auftrag und Musterlösung."
+    },
+    {
+      "title": "Praxisfall R20 zur Lektion 10.02",
+      "note": "Wochenrechnung (200, 60 und 30 Minuten), Pilot mit Ausgangswert und Abbruchkriterium."
+    }
+  ],
+  "review": {
+    "editorial": false,
+    "technical": false,
+    "legal": false
+  },
+  "alternative": "# Geschäftsprozesse erkennen und analysieren\n\nBevor du etwas automatisierst, musst du wissen, wie es heute läuft — und wo die Zeit wirklich bleibt. Das Ergebnis überrascht fast immer.\n\n## Der Praxisfall: Den Ist-Prozess sichtbar machen\n\nBei Talvera Teamevents geht die Anfrage A17 ein. **A17 liegt zwei Stunden im Posteingang, wird drei Minuten gelesen und zwei Minuten übertragen.**\n\nZeichne die Schritte auf und trenne zwei Arten von Zeit:\n\n- **Wartezeit:** Die Anfrage liegt, und niemand arbeitet daran. Hier: 120 Minuten im Posteingang.\n- **Bearbeitungszeit:** Jemand arbeitet tatsächlich daran. Hier: drei Minuten lesen, zwei Minuten ins Angebotssystem übertragen.\n\nZusammen ergibt das die **Durchlaufzeit** — die Zeit, die aus Sicht der Kundin vergeht: **125 Minuten, davon fünf Minuten aktive Arbeit.** In 96 Prozent der Zeit passiert nichts.\n\n## Wo lohnt es sich?\n\nDie naheliegende Idee ist, das Abtippen zu automatisieren — das ist der Schritt, der nervt. **Wer nur das Übertragen beseitigt, spart zwei Minuten:** Aus 125 werden 123.\n\n**Eine direkte Zuweisung adressiert die viel größere Wartezeit.** Landet die Anfrage nicht in einem gemeinsamen Posteingang, sondern sofort bei einer zuständigen Person, die benachrichtigt wird, schrumpft das Warten von zwei Stunden auf — angenommen — eine Viertelstunde. Aus 125 Minuten werden 20, ohne dass ein einziger Arbeitsschritt schneller geworden ist.\n\nDie Regel dahinter: **Miss erst, wo die Zeit bleibt. Optimiere dann die größte Zeit, nicht den lästigsten Schritt.**\n\n## Übergaben und Engpässe\n\nWartezeit entsteht fast immer an **Übergaben**: wenn ein Vorgang von einer Person, einem Team oder einem System zum nächsten wechselt. Ein **Engpass** ist die Stelle, an der sich Vorgänge stauen, weil alle durch dieselbe Tür müssen.\n\nBeispiel: Anfragen mit mehr als zehn Plätzen brauchen eine Rücksprache mit dem Veranstaltungsteam, und die liegt im Schnitt vier Stunden. Für A18 mit acht Plätzen dauert der Prozess 20 Minuten, für A17 mit zwölf Plätzen 270. Ein möglicher Umbau: Gruppen bis zwanzig Plätze entscheidet der Vertrieb anhand einer Checkliste selbst; nur größere gehen in die Rücksprache. Für A17 werden aus 270 Minuten 25.\n\nOb das trägt, weiß vorher niemand. Die neuen Zeiten sind Annahmen.\n\n## Vom Plan zum Piloten\n\n- **Rechne über die Woche, nicht über den Einzelfall.** Zwanzig Anfragen am Tag zu je zwei Minuten sind an fünf Arbeitstagen 200 Minuten. Ein Wochenbericht kostet 60 Minuten, ein Sonderfall 30. Das Unscheinbare, das oft passiert, ist meist der größere Posten.\n- **Halte den Ausgangswert fest,** bevor du etwas änderst. Ohne ihn kannst du später nichts belegen.\n- **Teste klein:** eine Woche, ein Team, zehn typische Anfragen vorab geprüft.\n- **Lege ein Abbruchkriterium fest,** zum Beispiel: Sobald eine fachlich kritische Anfrage falsch zugeordnet wird, wird gestoppt.\n\n## Die Prozesskarte\n\nEine Prozesskarte hält je Schritt fest: wer oder was ihn ausführt, wie lange davor gewartet wird und wie lange die Bearbeitung dauert. Darunter stehen Durchlaufzeit, Wartezeit und Bearbeitung als Summen. Sie ist die Grundlage für jede Entscheidung, was sich zu automatisieren lohnt.\n",
+  "next": "10.03",
+  "content": {
+    "welt": {
+      "firma": "Talvera Teamevents GmbH",
+      "hinweis": "Ein erfundenes Unternehmen mit erfundenen Anfragen. Alle Schritte sind simuliert, alle Zeiten sind Annahmen der Übung und keine Messung."
+    },
+    "felder": [
+      {
+        "key": "anfrage",
+        "label": "Anfrage",
+        "art": "text"
+      },
+      {
+        "key": "kontakt",
+        "label": "Kontakt",
+        "art": "text"
+      },
+      {
+        "key": "plaetze",
+        "label": "Plätze",
+        "art": "zahl"
+      },
+      {
+        "key": "ort",
+        "label": "Ort",
+        "art": "text"
+      }
+    ],
+    "aktionen": [
+      {
+        "key": "lesen",
+        "label": "Anfrage lesen",
+        "pflicht": [
+          "anfrage"
+        ],
+        "ergebnis": "{{anfrage}} ist gelesen. (Von Hand — hier nur als Schritt der Prozesskarte.)"
+      },
+      {
+        "key": "uebertragen",
+        "label": "Ins Angebotssystem übertragen",
+        "pflicht": [
+          "anfrage"
+        ],
+        "ergebnis": "{{anfrage}} steht im Angebotssystem."
+      },
+      {
+        "key": "zuweisen",
+        "label": "Zuständige Person direkt zuweisen",
+        "pflicht": [
+          "anfrage"
+        ],
+        "ergebnis": "{{anfrage}} ist einer zuständigen Person zugewiesen, sie ist benachrichtigt."
+      },
+      {
+        "key": "ruecksprache",
+        "label": "Rücksprache mit dem Veranstaltungsteam",
+        "pflicht": [
+          "anfrage",
+          "plaetze"
+        ],
+        "ergebnis": "Das Veranstaltungsteam hat {{anfrage}} mit {{plaetze}} Plätzen bestätigt."
+      },
+      {
+        "key": "checkliste",
+        "label": "Mit Checkliste selbst entscheiden",
+        "pflicht": [
+          "anfrage",
+          "plaetze"
+        ],
+        "ergebnis": "{{anfrage}} mit {{plaetze}} Plätzen ist anhand der Checkliste entschieden."
+      }
+    ],
+    "testfaelle": [
+      {
+        "id": "A17",
+        "titel": "A17 · zwölf Plätze",
+        "beschreibung": "Teamevent im Mai für zwölf Personen.",
+        "daten": {
+          "anfrage": "A17",
+          "kontakt": "j.albers@kunde.example",
+          "plaetze": 12,
+          "ort": "Hannover"
+        }
+      },
+      {
+        "id": "A18",
+        "titel": "A18 · acht Plätze",
+        "beschreibung": "Workshop im Juni für acht Personen in Berlin.",
+        "daten": {
+          "anfrage": "A18",
+          "kontakt": "m.brandt@kundin.example",
+          "plaetze": 8,
+          "ort": "Berlin"
+        }
+      },
+      {
+        "id": "A26",
+        "titel": "A26 · achtundzwanzig Plätze",
+        "beschreibung": "Ein Sommerfest für achtundzwanzig Personen in Dresden.",
+        "daten": {
+          "anfrage": "A26",
+          "kontakt": "c.arslan@kunde.example",
+          "plaetze": 28,
+          "ort": "Dresden"
+        }
+      }
+    ],
+    "stufen": [
+      {
+        "id": "ist",
+        "titel": "Den Ist-Prozess aufzeichnen",
+        "einfuehrung": "Die Schritte stehen schon da: Die Anfrage geht ein, jemand liest sie, jemand überträgt sie ins Angebotssystem. Was fehlt, sind die Zeiten. Erst mit ihnen wird aus einer Zeichnung eine Analyse.",
+        "auftrag": "A17 liegt zwei Stunden im Posteingang, wird drei Minuten gelesen und zwei Minuten übertragen. Trage bei beiden Schritten Wartezeit und Bearbeitung ein — die Wartezeit bei dem Schritt, vor dem gewartet wird. Lies dann unter dem Ablauf die Durchlaufzeit ab.",
+        "palette": [],
+        "erweitert": false,
+        "start": {
+          "schema": 1,
+          "knoten": [
+            {
+              "id": "t1",
+              "art": "trigger",
+              "titel": "Anfrage geht ein",
+              "x": 60,
+              "y": 150
+            },
+            {
+              "id": "a1",
+              "art": "aktion",
+              "titel": "Anfrage lesen",
+              "x": 340,
+              "y": 150,
+              "aktion": "lesen"
+            },
+            {
+              "id": "a2",
+              "art": "aktion",
+              "titel": "Ins Angebotssystem übertragen",
+              "x": 620,
+              "y": 150,
+              "aktion": "uebertragen"
+            }
+          ],
+          "kanten": [
+            {
+              "id": "t1-weiter-a1",
+              "von": "t1",
+              "ausgang": "weiter",
+              "nach": "a1"
+            },
+            {
+              "id": "a1-weiter-a2",
+              "von": "a1",
+              "ausgang": "weiter",
+              "nach": "a2"
+            }
+          ]
+        },
+        "testfaelle": [
+          "A17"
+        ],
+        "erwartet": [
+          {
+            "testfall": "A17",
+            "ergebnis": "uebertragen"
+          }
+        ],
+        "zeiten": true,
+        "zeitziel": {
+          "gesamtAb": 125,
+          "gesamtBis": 125,
+          "aktivAb": 5,
+          "aktivBis": 5
+        },
+        "aufloesung": {
+          "text": "125 Minuten vergehen, davon fünf Minuten aktive Arbeit.\n\nDie zwei Stunden stehen als Wartezeit vor „Anfrage lesen“: 120 Minuten. Lesen sind drei Minuten Bearbeitung, Übertragen zwei. In 96 Prozent der Zeit liegt die Anfrage — und niemand arbeitet daran.\n\nDas ist der Normalfall, nicht die Ausnahme: In den meisten Büroprozessen ist die Bearbeitung ein kleiner Bruchteil der Durchlaufzeit. Wer nur auf die Arbeitsschritte schaut, sieht den größten Teil nicht.",
+          "workflow": {
+            "schema": 1,
+            "knoten": [
+              {
+                "id": "t1",
+                "art": "trigger",
+                "titel": "Anfrage geht ein",
+                "x": 60,
+                "y": 150
+              },
+              {
+                "id": "a1",
+                "art": "aktion",
+                "titel": "Anfrage lesen",
+                "x": 340,
+                "y": 150,
+                "aktion": "lesen",
+                "minutenWarten": 120,
+                "minutenAktiv": 3
+              },
+              {
+                "id": "a2",
+                "art": "aktion",
+                "titel": "Ins Angebotssystem übertragen",
+                "x": 620,
+                "y": 150,
+                "aktion": "uebertragen",
+                "minutenAktiv": 2
+              }
+            ],
+            "kanten": [
+              {
+                "id": "t1-weiter-a1",
+                "von": "t1",
+                "ausgang": "weiter",
+                "nach": "a1"
+              },
+              {
+                "id": "a1-weiter-a2",
+                "von": "a1",
+                "ausgang": "weiter",
+                "nach": "a2"
+              }
+            ]
+          }
+        },
+        "tipp": "Zwei Stunden sind 120 Minuten. Wähle „Anfrage lesen“ aus und trage sie als „Wartezeit davor“ ein."
+      },
+      {
+        "id": "soll",
+        "titel": "Wo lohnt es sich?",
+        "einfuehrung": "Das Team will das Abtippen automatisieren — der Schritt, der am meisten nervt. Probier es aus, bevor jemand etwas baut: Die Balken unter dem Ablauf zeigen deinen Prozess neben dem Ist-Prozess, im selben Maßstab.",
+        "auftrag": "Setze die Bearbeitung von „Ins Angebotssystem übertragen“ auf 0, als wäre das Abtippen automatisiert: Wie viel ist gewonnen? Geh dann die Wartezeit an: Füge direkt hinter dem Auslöser die Aktion „Zuständige Person direkt zuweisen“ ein und setze die Wartezeit vor dem Lesen auf 15 Minuten. Ziel: höchstens 30 Minuten Durchlaufzeit.",
+        "palette": [
+          "aktion"
+        ],
+        "erweitert": false,
+        "start": {
+          "schema": 1,
+          "knoten": [
+            {
+              "id": "t1",
+              "art": "trigger",
+              "titel": "Anfrage geht ein",
+              "x": 60,
+              "y": 150
+            },
+            {
+              "id": "a1",
+              "art": "aktion",
+              "titel": "Anfrage lesen",
+              "x": 340,
+              "y": 150,
+              "aktion": "lesen",
+              "minutenWarten": 120,
+              "minutenAktiv": 3
+            },
+            {
+              "id": "a2",
+              "art": "aktion",
+              "titel": "Ins Angebotssystem übertragen",
+              "x": 620,
+              "y": 150,
+              "aktion": "uebertragen",
+              "minutenAktiv": 2
+            }
+          ],
+          "kanten": [
+            {
+              "id": "t1-weiter-a1",
+              "von": "t1",
+              "ausgang": "weiter",
+              "nach": "a1"
+            },
+            {
+              "id": "a1-weiter-a2",
+              "von": "a1",
+              "ausgang": "weiter",
+              "nach": "a2"
+            }
+          ]
+        },
+        "testfaelle": [
+          "A17"
+        ],
+        "erwartet": [
+          {
+            "testfall": "A17",
+            "ergebnis": "uebertragen"
+          }
+        ],
+        "zeiten": true,
+        "zeitziel": {
+          "gesamtBis": 30
+        },
+        "vergleich": {
+          "titel": "Ist-Prozess",
+          "gesamt": 125,
+          "aktiv": 5
+        },
+        "aufloesung": {
+          "text": "Wer nur das Übertragen beseitigt, spart zwei Minuten: Aus 125 werden 123. Eine direkte Zuweisung adressiert die viel größere Wartezeit.\n\nLandet die Anfrage sofort bei einer zuständigen Person, die benachrichtigt wird, liegt sie nicht mehr zwei Stunden in einem Posteingang, für den sich alle ein bisschen zuständig fühlen. Mit angenommenen 15 Minuten Wartezeit sind es 20 Minuten Durchlaufzeit — ohne dass ein einziger Arbeitsschritt schneller geworden ist.\n\nDie Regel: Miss erst, wo die Zeit bleibt. Optimiere dann die größte Zeit, nicht den lästigsten Schritt. Und: Die 15 Minuten sind eine Annahme. Ob sie stimmt, zeigt erst ein Pilot.",
+          "workflow": {
+            "schema": 1,
+            "knoten": [
+              {
+                "id": "t1",
+                "art": "trigger",
+                "titel": "Anfrage geht ein",
+                "x": 40,
+                "y": 150
+              },
+              {
+                "id": "a3",
+                "art": "aktion",
+                "titel": "Zuständige Person direkt zuweisen",
+                "x": 290,
+                "y": 150,
+                "aktion": "zuweisen"
+              },
+              {
+                "id": "a1",
+                "art": "aktion",
+                "titel": "Anfrage lesen",
+                "x": 540,
+                "y": 150,
+                "aktion": "lesen",
+                "minutenWarten": 15,
+                "minutenAktiv": 3
+              },
+              {
+                "id": "a2",
+                "art": "aktion",
+                "titel": "Ins Angebotssystem übertragen",
+                "x": 790,
+                "y": 150,
+                "aktion": "uebertragen",
+                "minutenAktiv": 2
+              }
+            ],
+            "kanten": [
+              {
+                "id": "t1-weiter-a3",
+                "von": "t1",
+                "ausgang": "weiter",
+                "nach": "a3"
+              },
+              {
+                "id": "a3-weiter-a1",
+                "von": "a3",
+                "ausgang": "weiter",
+                "nach": "a1"
+              },
+              {
+                "id": "a1-weiter-a2",
+                "von": "a1",
+                "ausgang": "weiter",
+                "nach": "a2"
+              }
+            ]
+          }
+        },
+        "tipp": "Füge eine Aktion hinzu und wähle bei „Was soll geschehen?“ die direkte Zuweisung. Verbinde den Auslöser mit ihr und sie mit „Anfrage lesen“."
+      },
+      {
+        "id": "engpass",
+        "titel": "Der Engpass",
+        "einfuehrung": "Nicht jede Anfrage nimmt denselben Weg. Bei mehr als zehn Plätzen fragt der Vertrieb beim Veranstaltungsteam nach — und diese Rücksprache liegt im Schnitt vier Stunden. Eine Übergabe an ein anderes Team: Genau dort entstehen Wartezeiten.",
+        "auftrag": "Lass A18 und A17 laufen und vergleiche die Durchlaufzeiten. Entwirf dann eine Verbesserung für Gruppen und trage ein, wie sich die Zeiten dadurch ändern würden — zum Beispiel: Gruppen bis zwanzig Plätze entscheidet der Vertrieb mit einer Checkliste selbst. Prüfe alle drei Testfälle und exportiere die Prozesskarte.",
+        "palette": [
+          "bedingung",
+          "aktion"
+        ],
+        "erweitert": false,
+        "start": {
+          "schema": 1,
+          "knoten": [
+            {
+              "id": "t1",
+              "art": "trigger",
+              "titel": "Anfrage geht ein",
+              "x": 30,
+              "y": 190
+            },
+            {
+              "id": "a3",
+              "art": "aktion",
+              "titel": "Zuständige Person direkt zuweisen",
+              "x": 250,
+              "y": 190,
+              "aktion": "zuweisen"
+            },
+            {
+              "id": "a1",
+              "art": "aktion",
+              "titel": "Anfrage lesen",
+              "x": 470,
+              "y": 190,
+              "aktion": "lesen",
+              "minutenWarten": 15,
+              "minutenAktiv": 3
+            },
+            {
+              "id": "b1",
+              "art": "bedingung",
+              "titel": "Mehr als zehn Plätze?",
+              "x": 700,
+              "y": 190,
+              "feld": "plaetze",
+              "operator": "groesser",
+              "wert": "10"
+            },
+            {
+              "id": "a4",
+              "art": "aktion",
+              "titel": "Rücksprache mit dem Veranstaltungsteam",
+              "x": 940,
+              "y": 70,
+              "aktion": "ruecksprache",
+              "minutenWarten": 240,
+              "minutenAktiv": 10
+            },
+            {
+              "id": "a2",
+              "art": "aktion",
+              "titel": "Ins Angebotssystem übertragen",
+              "x": 1180,
+              "y": 200,
+              "aktion": "uebertragen",
+              "minutenAktiv": 2
+            }
+          ],
+          "kanten": [
+            {
+              "id": "t1-weiter-a3",
+              "von": "t1",
+              "ausgang": "weiter",
+              "nach": "a3"
+            },
+            {
+              "id": "a3-weiter-a1",
+              "von": "a3",
+              "ausgang": "weiter",
+              "nach": "a1"
+            },
+            {
+              "id": "a1-weiter-b1",
+              "von": "a1",
+              "ausgang": "weiter",
+              "nach": "b1"
+            },
+            {
+              "id": "b1-ja-a4",
+              "von": "b1",
+              "ausgang": "ja",
+              "nach": "a4"
+            },
+            {
+              "id": "b1-nein-a2",
+              "von": "b1",
+              "ausgang": "nein",
+              "nach": "a2"
+            },
+            {
+              "id": "a4-weiter-a2",
+              "von": "a4",
+              "ausgang": "weiter",
+              "nach": "a2"
+            }
+          ]
+        },
+        "testfaelle": [
+          "A17",
+          "A18",
+          "A26"
+        ],
+        "erwartet": [],
+        "zeiten": true,
+        "vergleich": {
+          "titel": "Gruppenanfrage heute",
+          "gesamt": 270,
+          "aktiv": 15
+        },
+        "aufloesung": {
+          "text": "A18 mit acht Plätzen ist nach 20 Minuten durch, A17 mit zwölf Plätzen nach 270: Die Rücksprache ist der Engpass. Vier Stunden Warten für zehn Minuten Arbeit.\n\nEine mögliche Verbesserung: Eine zweite Bedingung trennt große von kleinen Gruppen. Bis zwanzig Plätze entscheidet der Vertrieb anhand einer Checkliste selbst — fünf Minuten Bearbeitung, keine Übergabe. Nur A26 mit achtundzwanzig Plätzen geht weiter in die Rücksprache. Für A17 werden aus 270 Minuten 25.\n\nDas ist eine Lösung von mehreren. Ein fester Rücksprache-Termin zweimal am Tag würde die Wartezeit für alle Gruppen senken, statt sie für einige abzuschaffen. Welche besser ist, hängt davon ab, wie viele Anfragen welcher Größe kommen — und was eine falsche Entscheidung ohne Rücksprache kostet. Das entscheidet kein Diagramm, sondern ein Mensch mit Zahlen aus einem Piloten.",
+          "workflow": {
+            "schema": 1,
+            "knoten": [
+              {
+                "id": "t1",
+                "art": "trigger",
+                "titel": "Anfrage geht ein",
+                "x": 30,
+                "y": 230
+              },
+              {
+                "id": "a3",
+                "art": "aktion",
+                "titel": "Zuständige Person direkt zuweisen",
+                "x": 250,
+                "y": 230,
+                "aktion": "zuweisen"
+              },
+              {
+                "id": "a1",
+                "art": "aktion",
+                "titel": "Anfrage lesen",
+                "x": 470,
+                "y": 230,
+                "aktion": "lesen",
+                "minutenWarten": 15,
+                "minutenAktiv": 3
+              },
+              {
+                "id": "b1",
+                "art": "bedingung",
+                "titel": "Mehr als zehn Plätze?",
+                "x": 700,
+                "y": 230,
+                "feld": "plaetze",
+                "operator": "groesser",
+                "wert": "10"
+              },
+              {
+                "id": "b2",
+                "art": "bedingung",
+                "titel": "Mehr als zwanzig Plätze?",
+                "x": 930,
+                "y": 110,
+                "feld": "plaetze",
+                "operator": "groesser",
+                "wert": "20"
+              },
+              {
+                "id": "a4",
+                "art": "aktion",
+                "titel": "Rücksprache mit dem Veranstaltungsteam",
+                "x": 1170,
+                "y": 30,
+                "aktion": "ruecksprache",
+                "minutenWarten": 240,
+                "minutenAktiv": 10
+              },
+              {
+                "id": "a5",
+                "art": "aktion",
+                "titel": "Mit Checkliste selbst entscheiden",
+                "x": 1170,
+                "y": 170,
+                "aktion": "checkliste",
+                "minutenAktiv": 5
+              },
+              {
+                "id": "a2",
+                "art": "aktion",
+                "titel": "Ins Angebotssystem übertragen",
+                "x": 1420,
+                "y": 240,
+                "aktion": "uebertragen",
+                "minutenAktiv": 2
+              }
+            ],
+            "kanten": [
+              {
+                "id": "t1-weiter-a3",
+                "von": "t1",
+                "ausgang": "weiter",
+                "nach": "a3"
+              },
+              {
+                "id": "a3-weiter-a1",
+                "von": "a3",
+                "ausgang": "weiter",
+                "nach": "a1"
+              },
+              {
+                "id": "a1-weiter-b1",
+                "von": "a1",
+                "ausgang": "weiter",
+                "nach": "b1"
+              },
+              {
+                "id": "b1-nein-a2",
+                "von": "b1",
+                "ausgang": "nein",
+                "nach": "a2"
+              },
+              {
+                "id": "b1-ja-b2",
+                "von": "b1",
+                "ausgang": "ja",
+                "nach": "b2"
+              },
+              {
+                "id": "b2-ja-a4",
+                "von": "b2",
+                "ausgang": "ja",
+                "nach": "a4"
+              },
+              {
+                "id": "b2-nein-a5",
+                "von": "b2",
+                "ausgang": "nein",
+                "nach": "a5"
+              },
+              {
+                "id": "a4-weiter-a2",
+                "von": "a4",
+                "ausgang": "weiter",
+                "nach": "a2"
+              },
+              {
+                "id": "a5-weiter-a2",
+                "von": "a5",
+                "ausgang": "weiter",
+                "nach": "a2"
+              }
+            ]
+          }
+        },
+        "tipp": "Füge eine zweite Bedingung „Plätze ist größer als 20“ hinter „ja“ der ersten ein. Ihr „nein“ führt zu einer neuen Aktion „Mit Checkliste selbst entscheiden“."
+      }
+    ]
+  }
+}

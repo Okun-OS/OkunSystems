@@ -167,3 +167,31 @@ export async function erstatte(kaufId: string, grund?: string | null): Promise<v
     }),
   ]);
 }
+
+/**
+ * Die Zahlung ist nachträglich gescheitert — etwa eine Lastschrift, die die
+ * Bank zurückgibt. Der Zugang endet, der Kauf bleibt als Nachweis stehen.
+ *
+ * Bei einer Lastschrift meldet Stripe den Abschluss der Kasse sofort und das
+ * Geld erst Tage später. Der Zugang entsteht beim Abschluss, damit niemand
+ * warten muss; kommt das Geld nicht, wird er hier zurückgenommen. Ein Kauf,
+ * der schon erstattet oder storniert ist, bleibt, wie er ist.
+ */
+export async function storniereZahlung(stripeSessionId: string): Promise<boolean> {
+  const kauf = await db.akademieKauf.findUnique({ where: { stripeSessionId } });
+  if (!kauf || kauf.zustand !== "bezahlt") return false;
+  const jetzt = new Date();
+  await db.$transaction([
+    db.akademieKauf.update({ where: { id: kauf.id }, data: { zustand: "storniert" } }),
+    ...(kauf.userId
+      ? [
+          db.akademieBerechtigung.updateMany({
+            where: { userId: kauf.userId, produktId: kauf.produktId, widerrufenAm: null },
+            data: { widerrufenAm: jetzt, widerrufenGrund: "Zahlung fehlgeschlagen" },
+          }),
+          db.akademieGeraet.updateMany({ where: { userId: kauf.userId, entferntAm: null }, data: { entferntAm: jetzt, entferntVonMir: false } }),
+        ]
+      : []),
+  ]);
+  return true;
+}

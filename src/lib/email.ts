@@ -957,3 +957,71 @@ export async function sendAkademieZugang({
     `,
   });
 }
+
+/**
+ * Eine Lernerinnerung der Academy.
+ *
+ * Nur an Menschen, die sie in ihren Einstellungen eingeschaltet haben, und
+ * höchstens einmal in der Woche. Kurz, mit dem einen nächsten Schritt — und
+ * mit dem Weg, sie wieder abzustellen.
+ */
+export async function sendAkademieErinnerung({
+  toEmail,
+  toName,
+  schritt,
+  karten,
+  abmelden,
+}: {
+  toEmail: string;
+  toName: string | null;
+  schritt: { titel: string; minuten: number } | null;
+  karten: number;
+  /** Der Link, der die Erinnerungen ohne Anmeldung abstellt. */
+  abmelden: string | null;
+}) {
+  if (!resend) {
+    console.warn("[email] RESEND_API_KEY not set — skipping academy reminder");
+    return;
+  }
+  const esc = (t: string) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const basis = (process.env.NEXTAUTH_URL ?? "https://okun-systems.com").replace(/\/$/, "");
+
+  await resend.emails.send({
+    from: FROM_ADDRESS,
+    to: toEmail,
+    subject: schritt ? `Ihr nächster Schritt: ${schritt.titel}` : "In der Academy warten Karten auf Sie",
+    // Damit das Postfach selbst einen „Abbestellen“-Knopf zeigen kann.
+    ...(abmelden
+      ? { headers: { "List-Unsubscribe": `<${abmelden}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" } }
+      : {}),
+    html: `
+      <div style="font-family:sans-serif;max-width:520px;margin:0 auto;background:#080c14;color:#f0f0f0;padding:32px;border-radius:12px;">
+        <h1 style="font-size:20px;font-weight:700;margin:0 0 8px;">Weiter, wo Sie aufgehört haben</h1>
+        <p style="color:#888;font-size:14px;line-height:1.6;margin:0 0 20px;">
+          ${toName ? `Hallo ${esc(toName)}, ` : ""}Sie waren eine Weile nicht in der Academy.
+        </p>
+        ${
+          schritt
+            ? `<div style="background:#0c1520;border:1px solid #1a2840;border-radius:8px;padding:20px;margin-bottom:16px;">
+          <p style="color:#888;font-size:12px;margin:0 0 4px;">Ihr nächster Schritt · etwa ${schritt.minuten} Minuten</p>
+          <p style="font-size:16px;font-weight:600;margin:0;">${esc(schritt.titel)}</p>
+        </div>`
+            : ""
+        }
+        ${
+          karten > 0
+            ? `<p style="color:#888;font-size:14px;margin:0 0 20px;">${karten === 1 ? "Eine Karte ist" : `${karten} Karten sind`} zum Wiederholen fällig.</p>`
+            : ""
+        }
+        <a href="${basis}/akademie" style="display:inline-block;background:#00b8ff;color:#000;font-weight:600;font-size:14px;text-decoration:none;padding:11px 20px;border-radius:8px;">Zur Academy</a>
+        <p style="color:#555;font-size:12px;line-height:1.6;margin:24px 0 0;">
+          Sie bekommen diese Nachricht, weil Sie Erinnerungen eingeschaltet haben — höchstens eine in der Woche,
+          und nach vier Wochen hören sie von selbst auf.
+          ${abmelden ? `<a href="${abmelden}" style="color:#777;">Erinnerungen abstellen</a>` : `Abstellen: <a href="${basis}/akademie/einstellungen" style="color:#777;">Einstellungen</a>`}.
+        </p>
+        <div style="margin-top:24px;padding-top:16px;border-top:1px solid #111e30;">
+          <p style="color:#444;font-size:11px;margin:0;">OKUN Systems · <a href="https://okun-systems.com" style="color:#444;">okun-systems.com</a></p>
+        </div>
+      </div>`,
+  });
+}

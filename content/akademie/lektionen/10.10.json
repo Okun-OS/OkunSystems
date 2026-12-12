@@ -1,0 +1,1164 @@
+{
+  "id": "10.10",
+  "moduleId": "10",
+  "type": "interactive",
+  "template": "workflow-lab",
+  "version": 1,
+  "status": "draft",
+  "locale": "de-DE",
+  "title": "Fehlerbehandlung, Sicherheit und Monitoring",
+  "workingTitle": "Automation Debugging Lab",
+  "practiceCase": "Der zweite Versuch",
+  "minutes": 12,
+  "learningObjectives": [
+    "Du unterscheidest drei Sorten von Fehlern: fehlende Angabe, keine Antwort, ausgeführt ohne Bestätigung.",
+    "Du baust einen Ablauf, der begrenzt wiederholt und vor jedem neuen Versuch nachsieht, ob das Ergebnis schon existiert.",
+    "Du findest im Protokoll die Ursache eines Fehlers, auch wenn er an anderer Stelle auffällt.",
+    "Du benennst, was in ein Fehlerprotokoll gehört und was aus Sicherheitsgründen nicht."
+  ],
+  "sections": [
+    {
+      "type": "intro",
+      "title": "Einstieg",
+      "problem": "Nach dem Anlegen eines Entwurfs bleibt die Bestätigung aus.",
+      "body": "Der Ablauf von Talvera Teamevents hat zu A17 gerade einen Rückfrage-Entwurf angelegt. Das Postfach hat ihn gespeichert — aber die Antwort „erledigt“ kommt nie beim Ablauf an.\n\nAus Sicht des Ablaufs ist nichts passiert. **Was würdest du tun: noch einmal anlegen?** Halte kurz an und entscheide dich, bevor du weiterliest.\n\nIn dieser Lektion lässt du genau diesen Fall durchlaufen, siehst, was ein blinder zweiter Versuch anrichtet, und baust den Ablauf so um, dass er erst nachsieht."
+    },
+    {
+      "type": "explain",
+      "title": "Drei Sorten von Fehlern",
+      "body": "Wenn ein Schritt scheitert, kommt es darauf an, **warum**:\n\n- **Es fehlt etwas.** Die Aktion braucht eine Angabe, die nicht da ist. Wiederholen hilft nicht — beim zweiten Versuch fehlt sie immer noch. Der Fall gehört zu einem Menschen.\n- **Es antwortet gerade niemand.** Das andere System reagiert nicht: eine Zeitüberschreitung. Oft ist es Sekunden später wieder da. Hier hilft ein neuer Versuch — aber nur eine begrenzte Zahl davon.\n- **Es ist passiert, aber der Ablauf weiß es nicht.** Die Aktion wurde ausgeführt, nur die Bestätigung kam nicht an. Von außen sieht das genauso aus wie „keine Antwort“.\n\nDie dritte Sorte ist die gefährliche: Wer sie wie die zweite behandelt, legt doppelt an.\n\nIn der Werkbank ist alles **simuliert**. Eine Zeitüberschreitung ist eine vorbereitete Eigenschaft des Testfalls, keine echte Wartezeit. Es wird nichts verschickt und nirgendwo etwas angelegt."
+    },
+    {
+      "type": "stage",
+      "title": "Werkbank",
+      "instruction": "Vier Stufen. In jeder steht ein Ablauf bereit, der ein Problem hat. Lass den genannten Testfall laufen, lies das Protokoll und ändere dann die Einstellung, um die es geht. Einen Schritt stellst du ein, indem du ihn auswählst; auf kleinen Bildschirmen arbeitest du am besten in der Listenansicht."
+    },
+    {
+      "type": "explain",
+      "title": "Monitoring und Sicherheit",
+      "body": "Die manuelle Prüfung aus der Werkbank ist nur so gut wie das, was dort ankommt — und wer hinsieht.\n\n**Was ins Fehlerprotokoll gehört:** welcher Vorgang (die Anfrage-Nummer), welcher Schritt, wann, welche Fehlerart und wie viele Versuche. Damit lässt sich ein Fall nachvollziehen, ohne ihn nachzustellen.\n\n**Was dazugehört:** jemand, der zuständig ist, und eine Benachrichtigung, die ankommt. Eine Fehlerliste, in die niemand schaut, ist kein Monitoring.\n\n**Was nicht hineingehört:** der Text der Anfrage, Namen, Adressen. Ins Protokoll gehören Kennungen, keine Inhalte — ein Fehlerprotokoll lesen meist mehr Menschen als die Anfrage selbst.\n\nDazu drei Regeln für die Sicherheit: Ein Ablauf bekommt nur die Rechte, die er braucht — wer Entwürfe anlegt, muss nicht versenden dürfen. Zugangsdaten liegen im Zugangsspeicher des Werkzeugs, nie in einem Textfeld des Ablaufs. Und solange du einem Ablauf noch nicht vertraust, geht nach außen erst etwas nach einer Freigabe."
+    },
+    {
+      "type": "transfer",
+      "title": "Übertragung",
+      "question": "Nimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele. Was würdest du genauso machen, und an welcher Stelle brauchst du eine andere Entscheidung?",
+      "hint": "Suche dir einen Schritt, der etwas anlegt oder verschickt. Woran würde er erkennen, dass er dasselbe schon einmal getan hat — an einer Nummer, einer Adresse, einem Datum? Und wer erfährt davon, wenn er dreimal scheitert?"
+    }
+  ],
+  "assets": [],
+  "runtimeAi": false,
+  "completionPolicy": "self_mark",
+  "featureFlags": [
+    "interaktive_lektionen"
+  ],
+  "sources": [
+    {
+      "title": "n8n Documentation",
+      "url": "https://docs.n8n.io/",
+      "note": "Vertiefung; genannt in der Produktionsmappe 10.10. Abruf nicht geprüft."
+    },
+    {
+      "title": "Produktionsmappe 10.10 · Arbeitsfassung 01",
+      "note": "Praxisfall „Der zweite Versuch“, Auftrag und Musterlösung."
+    },
+    {
+      "title": "Praxisfall R03 zur Lektion 10.10",
+      "note": "A17 zweimal nacheinander ergibt eine Zeile und einen Entwurf."
+    }
+  ],
+  "review": {
+    "editorial": false,
+    "technical": false,
+    "legal": false
+  },
+  "alternative": "# Fehlerbehandlung, Sicherheit und Monitoring\n\nEin Ablauf, der im Normalfall funktioniert, ist erst halb fertig. Die andere Hälfte ist die Frage: Was passiert, wenn ein Schritt scheitert — und wer erfährt davon?\n\n## Drei Sorten von Fehlern\n\n- **Es fehlt etwas.** Eine Aktion braucht eine Angabe, die nicht da ist. Wiederholen hilft nicht: Beim zweiten Versuch fehlt sie immer noch. So ein Fall gehört zu einem Menschen.\n- **Es antwortet gerade niemand.** Das andere System reagiert nicht — eine Zeitüberschreitung. Oft ist es Sekunden später wieder da. Hier hilft ein neuer Versuch, aber nur eine begrenzte Zahl davon.\n- **Es ist passiert, aber du weißt es nicht.** Die Aktion wurde ausgeführt, nur die Bestätigung kam nicht an. Von außen sieht das genauso aus wie „keine Antwort“. Das ist die gefährliche Sorte.\n\n## Der Praxisfall: Der zweite Versuch\n\nDie Anfrage A17 von Talvera Teamevents hat keinen Ort. Der Ablauf legt deshalb einen Rückfrage-Entwurf an. **Nach dem Anlegen des Entwurfs bleibt die Bestätigung aus.**\n\nDer Ablauf wartet, bekommt nichts zurück und tut, was für Zeitüberschreitungen eingestellt ist: Er versucht es noch einmal. Jetzt gibt es zwei Entwürfe zu A17. Würden beide verschickt, bekäme die Kundin dieselbe Rückfrage zweimal.\n\nDie Lösung hat drei Teile:\n\n1. **Erst nachsehen.** Vor dem erneuten Anlegen prüft der Ablauf, ob es zu A17 schon einen Entwurf gibt. Gibt es ihn, wird er verknüpft — nichts wird neu angelegt.\n2. **Sonst begrenzt wiederholen.** Gibt es keinen Entwurf, folgt ein neuer Versuch. Nicht beliebig oft: nach zwei, drei Versuchen ist Schluss.\n3. **Nach dem Limit zu einem Menschen.** Der Fall landet mit Zeitpunkt und Fehlerart in der manuellen Prüfung.\n\nDamit der erste Teil funktioniert, braucht die Aktion einen Schlüssel, an dem sie die Wiederholung erkennt — hier die Anfrage-Nummer. Der Fachbegriff dafür ist **Idempotenz**: Eine Aktion darf mehrfach angestoßen werden und hat trotzdem nur einmal eine Wirkung. Dieselbe Vorkehrung fängt auch das doppelte Ereignis ab, wenn dieselbe Anfrage zweimal eingeht.\n\n## Fehler dürfen passieren — aber nicht unbemerkt\n\nOhne Fehlerweg bricht ein Lauf einfach ab. Die Anfrage ist weg, und niemand weiß es. Mit einem Fehlerweg landet sie in einer Liste, die jemand ansieht. Das Ziel der Fehlerbehandlung ist nicht, dass nichts schiefgeht. Das Ziel ist, dass nichts unbemerkt schiefgeht.\n\n## Fehlersuche: rückwärts lesen\n\nDer Ort, an dem ein Fehler auffällt, ist selten der Ort, an dem er entsteht. Meldet eine Aktion „Pflichtfeld Plätze fehlt“, obwohl die Anfrage acht Teilnehmende nennt, dann sitzt die Ursache davor: in dem Schritt, der die Felder zuordnet. Lies das Protokoll von hinten nach vorn, bis zu dem Schritt, nach dem der Wert zum ersten Mal fehlt.\n\n## Monitoring: Was ins Protokoll gehört\n\nZu jedem Fehler mindestens: **welcher Vorgang** (die Anfrage-Nummer), **welcher Schritt**, **wann**, **welche Fehlerart** und **wie viele Versuche**. Damit lässt sich ein Fall nachvollziehen, ohne ihn nachzustellen. Dazu gehört jemand, der zuständig ist, und eine Benachrichtigung, die ankommt — eine Fehlerliste, in die niemand schaut, ist kein Monitoring.\n\n## Sicherheit: so wenig wie möglich\n\n- **Ins Protokoll gehören Kennungen, keine Inhalte.** „A17, Schritt Rückfrage, Zeitüberschreitung“ genügt. Der Text der Anfrage, Namen und Adressen gehören nicht in ein Fehlerprotokoll, das viele lesen.\n- **Ein Ablauf bekommt nur die Rechte, die er braucht.** Wer Entwürfe anlegt, muss nicht versenden dürfen.\n- **Zugangsdaten stehen nicht im Ablauf.** Sie liegen im Zugangsspeicher des Werkzeugs, nicht in einem Textfeld oder in einer Notiz.\n- **Nach außen geht erst etwas nach einer Freigabe**, solange du einem Ablauf noch nicht vertraust. Ein doppelter Entwurf ist ärgerlich; eine doppelte Mail an eine Kundin ist nicht zurückzuholen.\n",
+  "content": {
+    "welt": {
+      "firma": "Talvera Teamevents GmbH",
+      "hinweis": "Ein erfundenes Unternehmen mit erfundenen Anfragen. Alle Aktionen und alle Störungen sind simuliert: Es wird nichts verschickt und nichts angelegt."
+    },
+    "felder": [
+      {
+        "key": "anfrage",
+        "label": "Anfrage",
+        "art": "text"
+      },
+      {
+        "key": "kontakt",
+        "label": "Kontakt",
+        "art": "text"
+      },
+      {
+        "key": "betreff",
+        "label": "Betreff",
+        "art": "text"
+      },
+      {
+        "key": "teilnehmer",
+        "label": "teilnehmer (Formular)",
+        "art": "zahl"
+      },
+      {
+        "key": "stadt",
+        "label": "stadt (Formular)",
+        "art": "text"
+      },
+      {
+        "key": "plaetze",
+        "label": "Plätze",
+        "art": "zahl"
+      },
+      {
+        "key": "ort",
+        "label": "Ort",
+        "art": "text"
+      }
+    ],
+    "aktionen": [
+      {
+        "key": "entwurf",
+        "label": "Angebotsentwurf anlegen",
+        "pflicht": [
+          "anfrage",
+          "plaetze",
+          "ort"
+        ],
+        "ergebnis": "Im Angebotssystem liegt ein Entwurf zu {{anfrage}}: {{plaetze}} Plätze in {{ort}}."
+      },
+      {
+        "key": "rueckfrage",
+        "label": "Rückfrage entwerfen",
+        "pflicht": [
+          "anfrage",
+          "kontakt"
+        ],
+        "ergebnis": "Im Postfach liegt ein Entwurf an {{kontakt}}: „Zu Ihrer Anfrage {{anfrage}} fehlt uns noch der Ort.“"
+      }
+    ],
+    "testfaelle": [
+      {
+        "id": "A18",
+        "titel": "A18 · acht Plätze, Berlin",
+        "beschreibung": "Eine vollständige Anfrage. Alle Systeme antworten.",
+        "daten": {
+          "anfrage": "A18",
+          "kontakt": "m.brandt@kundin.example",
+          "betreff": "Workshop im Juni",
+          "teilnehmer": 8,
+          "stadt": "Berlin"
+        }
+      },
+      {
+        "id": "A20",
+        "titel": "A20 · Platzzahl fehlt, Köln",
+        "beschreibung": "Der Ort steht da, die Zahl der Teilnehmenden nicht.",
+        "daten": {
+          "anfrage": "A20",
+          "kontakt": "s.demir@kundin.example",
+          "betreff": "Event in Köln",
+          "teilnehmer": null,
+          "stadt": "Köln"
+        }
+      },
+      {
+        "id": "A21",
+        "titel": "A21 · das Angebotssystem antwortet einmal nicht",
+        "beschreibung": "Sechs Plätze in Leipzig. Der erste Versuch läuft in eine Zeitüberschreitung, angelegt wird dabei nichts. Beim zweiten Versuch antwortet das System.",
+        "daten": {
+          "anfrage": "A21",
+          "kontakt": "p.nowak@kunde.example",
+          "betreff": "Kleines Teamevent",
+          "teilnehmer": 6,
+          "stadt": "Leipzig"
+        },
+        "stoerung": {
+          "aktion": "entwurf",
+          "fehlversuche": 1
+        }
+      },
+      {
+        "id": "A23",
+        "titel": "A23 · das Angebotssystem ist ausgefallen",
+        "beschreibung": "Neun Plätze in Bremen. Das Angebotssystem antwortet auf keinen Versuch.",
+        "daten": {
+          "anfrage": "A23",
+          "kontakt": "h.lindqvist@kunde.example",
+          "betreff": "Strategietag",
+          "teilnehmer": 9,
+          "stadt": "Bremen"
+        },
+        "stoerung": {
+          "aktion": "entwurf",
+          "fehlversuche": 5
+        }
+      },
+      {
+        "id": "A17",
+        "titel": "A17 · die Bestätigung bleibt aus",
+        "beschreibung": "Zwölf Plätze, kein Ort. Das Postfach legt den Rückfrage-Entwurf beim ersten Versuch an — aber die Bestätigung kommt nicht zurück.",
+        "daten": {
+          "anfrage": "A17",
+          "kontakt": "j.albers@kunde.example",
+          "betreff": "Teamevent im Mai",
+          "teilnehmer": 12,
+          "stadt": null
+        },
+        "stoerung": {
+          "aktion": "rueckfrage",
+          "fehlversuche": 1,
+          "wirkt": true
+        }
+      },
+      {
+        "id": "A17b",
+        "titel": "A17 kommt ein zweites Mal",
+        "beschreibung": "Dieselbe Anfrage wird noch einmal ausgelöst — ein doppeltes Ereignis. Diesmal antworten alle Systeme.",
+        "daten": {
+          "anfrage": "A17",
+          "kontakt": "j.albers@kunde.example",
+          "betreff": "Teamevent im Mai",
+          "teilnehmer": 12,
+          "stadt": null
+        }
+      }
+    ],
+    "stufen": [
+      {
+        "id": "abbruch",
+        "titel": "Der stille Abbruch",
+        "einfuehrung": "A20 nennt einen Ort, aber keine Platzzahl. Der Angebotsentwurf braucht beides und schlägt fehl. Die Frage ist nicht, ob das passieren darf — sondern was danach geschieht. In diesem Ablauf: nichts. Der Schritt „Zur manuellen Prüfung“ steht schon da, ist aber mit nichts verbunden.",
+        "auftrag": "Lass A20 laufen und lies den letzten Satz im Protokoll. Verbinde dann bei beiden Aktionen den Ausgang „bei Fehler“ mit „Zur manuellen Prüfung“ und lass A20 noch einmal laufen.",
+        "palette": [],
+        "start": {
+          "schema": 1,
+          "knoten": [
+            {
+              "id": "t1",
+              "art": "trigger",
+              "titel": "Neue Anfrage",
+              "x": 30,
+              "y": 170
+            },
+            {
+              "id": "z1",
+              "art": "transform",
+              "titel": "Daten zuordnen",
+              "x": 250,
+              "y": 170,
+              "zuordnungen": [
+                {
+                  "ziel": "plaetze",
+                  "quelle": "teilnehmer"
+                },
+                {
+                  "ziel": "ort",
+                  "quelle": "stadt"
+                }
+              ]
+            },
+            {
+              "id": "b1",
+              "art": "bedingung",
+              "titel": "Ort ausgefüllt?",
+              "x": 470,
+              "y": 170,
+              "feld": "ort",
+              "operator": "vorhanden",
+              "wert": ""
+            },
+            {
+              "id": "a1",
+              "art": "aktion",
+              "titel": "Angebotsentwurf anlegen",
+              "x": 710,
+              "y": 60,
+              "aktion": "entwurf"
+            },
+            {
+              "id": "a2",
+              "art": "aktion",
+              "titel": "Rückfrage entwerfen",
+              "x": 710,
+              "y": 290,
+              "aktion": "rueckfrage"
+            },
+            {
+              "id": "x1",
+              "art": "fehler",
+              "titel": "Zur manuellen Prüfung",
+              "x": 960,
+              "y": 175
+            }
+          ],
+          "kanten": [
+            {
+              "id": "t1-weiter-z1",
+              "von": "t1",
+              "ausgang": "weiter",
+              "nach": "z1"
+            },
+            {
+              "id": "z1-weiter-b1",
+              "von": "z1",
+              "ausgang": "weiter",
+              "nach": "b1"
+            },
+            {
+              "id": "b1-ja-a1",
+              "von": "b1",
+              "ausgang": "ja",
+              "nach": "a1"
+            },
+            {
+              "id": "b1-nein-a2",
+              "von": "b1",
+              "ausgang": "nein",
+              "nach": "a2"
+            }
+          ]
+        },
+        "testfaelle": [
+          "A20",
+          "A18"
+        ],
+        "erwartet": [
+          {
+            "testfall": "A20",
+            "ergebnis": "abgefangen"
+          },
+          {
+            "testfall": "A18",
+            "ergebnis": "entwurf"
+          }
+        ],
+        "aufloesung": {
+          "text": "Ohne Fehlerweg endet A20 mit „Niemand fängt den Fehler ab“: Die Anfrage ist weg, und niemand weiß es. Mit dem Fehlerweg landet sie in der manuellen Prüfung, und im Protokoll steht die Fehlerart: Pflichtfeld Plätze fehlt.\n\nDas ist kein Erfolg — aber es ist sichtbar. Das Ziel der Fehlerbehandlung ist nicht, dass nichts schiefgeht. Das Ziel ist, dass nichts unbemerkt schiefgeht.\n\nWiederholen würde hier nichts nützen: Beim zweiten Versuch fehlt die Platzzahl immer noch. Eine Vollständigkeitsprüfung wie in Lektion 10.04 fängt diesen Fall früher ab. Der Fehlerweg ist das Netz für alles, woran niemand gedacht hat.",
+          "workflow": {
+            "schema": 1,
+            "knoten": [
+              {
+                "id": "t1",
+                "art": "trigger",
+                "titel": "Neue Anfrage",
+                "x": 30,
+                "y": 170
+              },
+              {
+                "id": "z1",
+                "art": "transform",
+                "titel": "Daten zuordnen",
+                "x": 250,
+                "y": 170,
+                "zuordnungen": [
+                  {
+                    "ziel": "plaetze",
+                    "quelle": "teilnehmer"
+                  },
+                  {
+                    "ziel": "ort",
+                    "quelle": "stadt"
+                  }
+                ]
+              },
+              {
+                "id": "b1",
+                "art": "bedingung",
+                "titel": "Ort ausgefüllt?",
+                "x": 470,
+                "y": 170,
+                "feld": "ort",
+                "operator": "vorhanden",
+                "wert": ""
+              },
+              {
+                "id": "a1",
+                "art": "aktion",
+                "titel": "Angebotsentwurf anlegen",
+                "x": 710,
+                "y": 60,
+                "aktion": "entwurf"
+              },
+              {
+                "id": "a2",
+                "art": "aktion",
+                "titel": "Rückfrage entwerfen",
+                "x": 710,
+                "y": 290,
+                "aktion": "rueckfrage"
+              },
+              {
+                "id": "x1",
+                "art": "fehler",
+                "titel": "Zur manuellen Prüfung",
+                "x": 960,
+                "y": 175
+              }
+            ],
+            "kanten": [
+              {
+                "id": "t1-weiter-z1",
+                "von": "t1",
+                "ausgang": "weiter",
+                "nach": "z1"
+              },
+              {
+                "id": "z1-weiter-b1",
+                "von": "z1",
+                "ausgang": "weiter",
+                "nach": "b1"
+              },
+              {
+                "id": "b1-ja-a1",
+                "von": "b1",
+                "ausgang": "ja",
+                "nach": "a1"
+              },
+              {
+                "id": "b1-nein-a2",
+                "von": "b1",
+                "ausgang": "nein",
+                "nach": "a2"
+              },
+              {
+                "id": "a1-fehler-x1",
+                "von": "a1",
+                "ausgang": "fehler",
+                "nach": "x1"
+              },
+              {
+                "id": "a2-fehler-x1",
+                "von": "a2",
+                "ausgang": "fehler",
+                "nach": "x1"
+              }
+            ]
+          }
+        },
+        "tipp": "Klicke bei einer Aktion auf den unteren Punkt am rechten Rand („bei Fehler“) und danach auf „Zur manuellen Prüfung“."
+      },
+      {
+        "id": "timeout",
+        "titel": "Keine Antwort",
+        "einfuehrung": "Manche Fehler gehen von allein vorbei. A21 ist vollständig, aber das Angebotssystem antwortet beim ersten Versuch nicht — eine Zeitüberschreitung. Einen Moment später wäre es wieder da. A23 trifft dagegen auf ein System, das gar nicht mehr antwortet.",
+        "auftrag": "Lass A21 laufen: Die Anfrage landet in der manuellen Prüfung, obwohl ein zweiter Versuch gereicht hätte. Wähle „Angebotsentwurf anlegen“ aus und stelle zwei neue Versuche ein. Prüfe danach A21 und A23.",
+        "palette": [],
+        "erweitert": true,
+        "start": {
+          "schema": 1,
+          "knoten": [
+            {
+              "id": "t1",
+              "art": "trigger",
+              "titel": "Neue Anfrage",
+              "x": 30,
+              "y": 170
+            },
+            {
+              "id": "z1",
+              "art": "transform",
+              "titel": "Daten zuordnen",
+              "x": 250,
+              "y": 170,
+              "zuordnungen": [
+                {
+                  "ziel": "plaetze",
+                  "quelle": "teilnehmer"
+                },
+                {
+                  "ziel": "ort",
+                  "quelle": "stadt"
+                }
+              ]
+            },
+            {
+              "id": "b1",
+              "art": "bedingung",
+              "titel": "Ort ausgefüllt?",
+              "x": 470,
+              "y": 170,
+              "feld": "ort",
+              "operator": "vorhanden",
+              "wert": ""
+            },
+            {
+              "id": "a1",
+              "art": "aktion",
+              "titel": "Angebotsentwurf anlegen",
+              "x": 710,
+              "y": 60,
+              "aktion": "entwurf"
+            },
+            {
+              "id": "a2",
+              "art": "aktion",
+              "titel": "Rückfrage entwerfen",
+              "x": 710,
+              "y": 290,
+              "aktion": "rueckfrage"
+            },
+            {
+              "id": "x1",
+              "art": "fehler",
+              "titel": "Zur manuellen Prüfung",
+              "x": 960,
+              "y": 175
+            }
+          ],
+          "kanten": [
+            {
+              "id": "t1-weiter-z1",
+              "von": "t1",
+              "ausgang": "weiter",
+              "nach": "z1"
+            },
+            {
+              "id": "z1-weiter-b1",
+              "von": "z1",
+              "ausgang": "weiter",
+              "nach": "b1"
+            },
+            {
+              "id": "b1-ja-a1",
+              "von": "b1",
+              "ausgang": "ja",
+              "nach": "a1"
+            },
+            {
+              "id": "b1-nein-a2",
+              "von": "b1",
+              "ausgang": "nein",
+              "nach": "a2"
+            },
+            {
+              "id": "a1-fehler-x1",
+              "von": "a1",
+              "ausgang": "fehler",
+              "nach": "x1"
+            },
+            {
+              "id": "a2-fehler-x1",
+              "von": "a2",
+              "ausgang": "fehler",
+              "nach": "x1"
+            }
+          ]
+        },
+        "testfaelle": [
+          "A21",
+          "A23",
+          "A18"
+        ],
+        "erwartet": [
+          {
+            "testfall": "A21",
+            "ergebnis": "entwurf"
+          },
+          {
+            "testfall": "A23",
+            "ergebnis": "abgefangen"
+          },
+          {
+            "testfall": "A18",
+            "ergebnis": "entwurf"
+          }
+        ],
+        "aufloesung": {
+          "text": "Mit zwei neuen Versuchen kommt A21 beim zweiten Anlauf durch — im Protokoll steht der Verlauf: erst keine Antwort, dann ausgeführt und bestätigt.\n\nA23 scheitert dreimal und landet in der manuellen Prüfung, mit der Fehlerart „keine Antwort nach 3 Versuchen (Zeitüberschreitung)“. Dass der Ablauf dort aufhört, ist Absicht. Ein Ablauf, der unbegrenzt wiederholt, belastet ein System, das ohnehin nicht antwortet — und er meldet nie, dass etwas nicht stimmt.\n\nIn echten Abläufen liegt zwischen den Versuchen eine Pause, die mit jedem Versuch länger wird. Die Werkbank überspringt das Warten.",
+          "workflow": {
+            "schema": 1,
+            "knoten": [
+              {
+                "id": "t1",
+                "art": "trigger",
+                "titel": "Neue Anfrage",
+                "x": 30,
+                "y": 170
+              },
+              {
+                "id": "z1",
+                "art": "transform",
+                "titel": "Daten zuordnen",
+                "x": 250,
+                "y": 170,
+                "zuordnungen": [
+                  {
+                    "ziel": "plaetze",
+                    "quelle": "teilnehmer"
+                  },
+                  {
+                    "ziel": "ort",
+                    "quelle": "stadt"
+                  }
+                ]
+              },
+              {
+                "id": "b1",
+                "art": "bedingung",
+                "titel": "Ort ausgefüllt?",
+                "x": 470,
+                "y": 170,
+                "feld": "ort",
+                "operator": "vorhanden",
+                "wert": ""
+              },
+              {
+                "id": "a1",
+                "art": "aktion",
+                "titel": "Angebotsentwurf anlegen",
+                "x": 710,
+                "y": 60,
+                "aktion": "entwurf",
+                "wiederholungen": 2
+              },
+              {
+                "id": "a2",
+                "art": "aktion",
+                "titel": "Rückfrage entwerfen",
+                "x": 710,
+                "y": 290,
+                "aktion": "rueckfrage"
+              },
+              {
+                "id": "x1",
+                "art": "fehler",
+                "titel": "Zur manuellen Prüfung",
+                "x": 960,
+                "y": 175
+              }
+            ],
+            "kanten": [
+              {
+                "id": "t1-weiter-z1",
+                "von": "t1",
+                "ausgang": "weiter",
+                "nach": "z1"
+              },
+              {
+                "id": "z1-weiter-b1",
+                "von": "z1",
+                "ausgang": "weiter",
+                "nach": "b1"
+              },
+              {
+                "id": "b1-ja-a1",
+                "von": "b1",
+                "ausgang": "ja",
+                "nach": "a1"
+              },
+              {
+                "id": "b1-nein-a2",
+                "von": "b1",
+                "ausgang": "nein",
+                "nach": "a2"
+              },
+              {
+                "id": "a1-fehler-x1",
+                "von": "a1",
+                "ausgang": "fehler",
+                "nach": "x1"
+              },
+              {
+                "id": "a2-fehler-x1",
+                "von": "a2",
+                "ausgang": "fehler",
+                "nach": "x1"
+              }
+            ]
+          }
+        },
+        "tipp": "Die Einstellung heißt „Neue Versuche, wenn keine Antwort kommt“ und steht bei den Einstellungen der Aktion."
+      },
+      {
+        "id": "zweiter",
+        "titel": "Der zweite Versuch",
+        "einfuehrung": "Jetzt die heimtückische Sorte. A17 hat keinen Ort, also legt der Ablauf einen Rückfrage-Entwurf an. Das Postfach speichert ihn — aber die Bestätigung kommt nicht zurück. Für den Ablauf sieht das genauso aus wie „keine Antwort“. Beide Aktionen wiederholen inzwischen bis zu zweimal.",
+        "auftrag": "Lass A17 laufen und öffne im Protokoll den Schritt „Rückfrage entwerfen“: Wie viele Entwürfe gibt es jetzt? Stelle dann bei beiden Aktionen „Höchstens einmal je Anfrage“ ein und lass A17 noch einmal laufen. Prüfe zum Schluss alle Testfälle — auch die A17, die ein zweites Mal ankommt.",
+        "palette": [],
+        "erweitert": true,
+        "start": {
+          "schema": 1,
+          "knoten": [
+            {
+              "id": "t1",
+              "art": "trigger",
+              "titel": "Neue Anfrage",
+              "x": 30,
+              "y": 170
+            },
+            {
+              "id": "z1",
+              "art": "transform",
+              "titel": "Daten zuordnen",
+              "x": 250,
+              "y": 170,
+              "zuordnungen": [
+                {
+                  "ziel": "plaetze",
+                  "quelle": "teilnehmer"
+                },
+                {
+                  "ziel": "ort",
+                  "quelle": "stadt"
+                }
+              ]
+            },
+            {
+              "id": "b1",
+              "art": "bedingung",
+              "titel": "Ort ausgefüllt?",
+              "x": 470,
+              "y": 170,
+              "feld": "ort",
+              "operator": "vorhanden",
+              "wert": ""
+            },
+            {
+              "id": "a1",
+              "art": "aktion",
+              "titel": "Angebotsentwurf anlegen",
+              "x": 710,
+              "y": 60,
+              "aktion": "entwurf",
+              "wiederholungen": 2
+            },
+            {
+              "id": "a2",
+              "art": "aktion",
+              "titel": "Rückfrage entwerfen",
+              "x": 710,
+              "y": 290,
+              "aktion": "rueckfrage",
+              "wiederholungen": 2
+            },
+            {
+              "id": "x1",
+              "art": "fehler",
+              "titel": "Zur manuellen Prüfung",
+              "x": 960,
+              "y": 175
+            }
+          ],
+          "kanten": [
+            {
+              "id": "t1-weiter-z1",
+              "von": "t1",
+              "ausgang": "weiter",
+              "nach": "z1"
+            },
+            {
+              "id": "z1-weiter-b1",
+              "von": "z1",
+              "ausgang": "weiter",
+              "nach": "b1"
+            },
+            {
+              "id": "b1-ja-a1",
+              "von": "b1",
+              "ausgang": "ja",
+              "nach": "a1"
+            },
+            {
+              "id": "b1-nein-a2",
+              "von": "b1",
+              "ausgang": "nein",
+              "nach": "a2"
+            },
+            {
+              "id": "a1-fehler-x1",
+              "von": "a1",
+              "ausgang": "fehler",
+              "nach": "x1"
+            },
+            {
+              "id": "a2-fehler-x1",
+              "von": "a2",
+              "ausgang": "fehler",
+              "nach": "x1"
+            }
+          ]
+        },
+        "testfaelle": [
+          "A17",
+          "A17b",
+          "A21",
+          "A23",
+          "A18"
+        ],
+        "erwartet": [
+          {
+            "testfall": "A17",
+            "ergebnis": "rueckfrage"
+          },
+          {
+            "testfall": "A17b",
+            "ergebnis": "schon_erledigt"
+          },
+          {
+            "testfall": "A21",
+            "ergebnis": "entwurf"
+          },
+          {
+            "testfall": "A23",
+            "ergebnis": "abgefangen"
+          },
+          {
+            "testfall": "A18",
+            "ergebnis": "entwurf"
+          }
+        ],
+        "aufloesung": {
+          "text": "Bei vorhandenem Entwurf verknüpfen wir dessen ID. Sonst folgt ein begrenzter Wiederholungsversuch. Nach dem Limit landet der Fall mit Zeitpunkt und Fehlerart in der manuellen Prüfung.\n\nOhne die Prüfung legt der zweite Versuch einen zweiten Entwurf an — die Kundin bekäme dieselbe Rückfrage zweimal. Mit „Höchstens einmal je Anfrage“ sieht der Schritt vor jedem neuen Versuch nach, ob es zu A17 schon einen Entwurf gibt. Es gibt ihn: Er wird verknüpft, nichts wird neu angelegt.\n\nDieselbe Einstellung fängt auch das doppelte Ereignis ab. Kommt A17 ein zweites Mal an, ist sie schon erledigt.\n\nDer Fachbegriff heißt Idempotenz: Eine Aktion darf mehrfach angestoßen werden und hat trotzdem nur einmal eine Wirkung. Dafür braucht sie einen Schlüssel, an dem sie die Wiederholung erkennt — hier die Anfrage-Nummer.",
+          "workflow": {
+            "schema": 1,
+            "knoten": [
+              {
+                "id": "t1",
+                "art": "trigger",
+                "titel": "Neue Anfrage",
+                "x": 30,
+                "y": 170
+              },
+              {
+                "id": "z1",
+                "art": "transform",
+                "titel": "Daten zuordnen",
+                "x": 250,
+                "y": 170,
+                "zuordnungen": [
+                  {
+                    "ziel": "plaetze",
+                    "quelle": "teilnehmer"
+                  },
+                  {
+                    "ziel": "ort",
+                    "quelle": "stadt"
+                  }
+                ]
+              },
+              {
+                "id": "b1",
+                "art": "bedingung",
+                "titel": "Ort ausgefüllt?",
+                "x": 470,
+                "y": 170,
+                "feld": "ort",
+                "operator": "vorhanden",
+                "wert": ""
+              },
+              {
+                "id": "a1",
+                "art": "aktion",
+                "titel": "Angebotsentwurf anlegen",
+                "x": 710,
+                "y": 60,
+                "aktion": "entwurf",
+                "wiederholungen": 2,
+                "einmalJe": "anfrage"
+              },
+              {
+                "id": "a2",
+                "art": "aktion",
+                "titel": "Rückfrage entwerfen",
+                "x": 710,
+                "y": 290,
+                "aktion": "rueckfrage",
+                "wiederholungen": 2,
+                "einmalJe": "anfrage"
+              },
+              {
+                "id": "x1",
+                "art": "fehler",
+                "titel": "Zur manuellen Prüfung",
+                "x": 960,
+                "y": 175
+              }
+            ],
+            "kanten": [
+              {
+                "id": "t1-weiter-z1",
+                "von": "t1",
+                "ausgang": "weiter",
+                "nach": "z1"
+              },
+              {
+                "id": "z1-weiter-b1",
+                "von": "z1",
+                "ausgang": "weiter",
+                "nach": "b1"
+              },
+              {
+                "id": "b1-ja-a1",
+                "von": "b1",
+                "ausgang": "ja",
+                "nach": "a1"
+              },
+              {
+                "id": "b1-nein-a2",
+                "von": "b1",
+                "ausgang": "nein",
+                "nach": "a2"
+              },
+              {
+                "id": "a1-fehler-x1",
+                "von": "a1",
+                "ausgang": "fehler",
+                "nach": "x1"
+              },
+              {
+                "id": "a2-fehler-x1",
+                "von": "a2",
+                "ausgang": "fehler",
+                "nach": "x1"
+              }
+            ]
+          }
+        },
+        "tipp": "Wähle eine Aktion aus. Unter „Höchstens einmal je …“ stellst du das Feld ein, an dem der Schritt eine Wiederholung erkennt: Anfrage."
+      },
+      {
+        "id": "fehlersuche",
+        "titel": "Fehlersuche",
+        "einfuehrung": "Jemand hat gestern „nur eine Kleinigkeit“ am Ablauf geändert. Seitdem landet jede Anfrage mit Ort in der manuellen Prüfung — auch A18, die vollständig ist. Der Fehler zeigt sich an einer Stelle. Die Ursache sitzt an einer anderen.",
+        "auftrag": "Lass A18 laufen. Lies das Protokoll von hinten nach vorn: Bei welchem Schritt taucht der Fehler auf — und nach welchem Schritt davor fehlt der Wert zum ersten Mal? Behebe die Ursache und prüfe alle Testfälle.",
+        "palette": [],
+        "erweitert": true,
+        "start": {
+          "schema": 1,
+          "knoten": [
+            {
+              "id": "t1",
+              "art": "trigger",
+              "titel": "Neue Anfrage",
+              "x": 30,
+              "y": 170
+            },
+            {
+              "id": "z1",
+              "art": "transform",
+              "titel": "Daten zuordnen",
+              "x": 250,
+              "y": 170,
+              "zuordnungen": [
+                {
+                  "ziel": "plaetze",
+                  "quelle": "plaetze"
+                },
+                {
+                  "ziel": "ort",
+                  "quelle": "stadt"
+                }
+              ]
+            },
+            {
+              "id": "b1",
+              "art": "bedingung",
+              "titel": "Ort ausgefüllt?",
+              "x": 470,
+              "y": 170,
+              "feld": "ort",
+              "operator": "vorhanden",
+              "wert": ""
+            },
+            {
+              "id": "a1",
+              "art": "aktion",
+              "titel": "Angebotsentwurf anlegen",
+              "x": 710,
+              "y": 60,
+              "aktion": "entwurf",
+              "wiederholungen": 2,
+              "einmalJe": "anfrage"
+            },
+            {
+              "id": "a2",
+              "art": "aktion",
+              "titel": "Rückfrage entwerfen",
+              "x": 710,
+              "y": 290,
+              "aktion": "rueckfrage",
+              "wiederholungen": 2,
+              "einmalJe": "anfrage"
+            },
+            {
+              "id": "x1",
+              "art": "fehler",
+              "titel": "Zur manuellen Prüfung",
+              "x": 960,
+              "y": 175
+            }
+          ],
+          "kanten": [
+            {
+              "id": "t1-weiter-z1",
+              "von": "t1",
+              "ausgang": "weiter",
+              "nach": "z1"
+            },
+            {
+              "id": "z1-weiter-b1",
+              "von": "z1",
+              "ausgang": "weiter",
+              "nach": "b1"
+            },
+            {
+              "id": "b1-ja-a1",
+              "von": "b1",
+              "ausgang": "ja",
+              "nach": "a1"
+            },
+            {
+              "id": "b1-nein-a2",
+              "von": "b1",
+              "ausgang": "nein",
+              "nach": "a2"
+            },
+            {
+              "id": "a1-fehler-x1",
+              "von": "a1",
+              "ausgang": "fehler",
+              "nach": "x1"
+            },
+            {
+              "id": "a2-fehler-x1",
+              "von": "a2",
+              "ausgang": "fehler",
+              "nach": "x1"
+            }
+          ]
+        },
+        "testfaelle": [
+          "A18",
+          "A21",
+          "A17",
+          "A20"
+        ],
+        "erwartet": [
+          {
+            "testfall": "A18",
+            "ergebnis": "entwurf"
+          },
+          {
+            "testfall": "A21",
+            "ergebnis": "entwurf"
+          },
+          {
+            "testfall": "A17",
+            "ergebnis": "rueckfrage"
+          },
+          {
+            "testfall": "A20",
+            "ergebnis": "abgefangen"
+          }
+        ],
+        "aufloesung": {
+          "text": "Der Fehler erscheint bei „Angebotsentwurf anlegen“: Pflichtfeld Plätze fehlt. Aber A18 nennt acht Teilnehmende.\n\nZwei Schritte davor, bei „Daten zuordnen“, steht die Ursache: Plätze holt seinen Wert aus dem Feld Plätze — das es im Formular nicht gibt. Dort heißt es teilnehmer. Das Protokoll sagt es sogar: „Leer geblieben: Plätze“. Richtig ist: Plätze kommt aus teilnehmer.\n\nA20 landet auch danach in der manuellen Prüfung — zu Recht, denn dort fehlt die Angabe wirklich. Derselbe Fehlertext, zwei verschiedene Ursachen: einmal ein Fehler im Ablauf, einmal eine Lücke in den Daten.\n\nDie Regel für die Fehlersuche: Der Ort, an dem ein Fehler auffällt, ist selten der Ort, an dem er entsteht. Geh im Protokoll rückwärts bis zu dem Schritt, nach dem der Wert zum ersten Mal fehlt.",
+          "workflow": {
+            "schema": 1,
+            "knoten": [
+              {
+                "id": "t1",
+                "art": "trigger",
+                "titel": "Neue Anfrage",
+                "x": 30,
+                "y": 170
+              },
+              {
+                "id": "z1",
+                "art": "transform",
+                "titel": "Daten zuordnen",
+                "x": 250,
+                "y": 170,
+                "zuordnungen": [
+                  {
+                    "ziel": "plaetze",
+                    "quelle": "teilnehmer"
+                  },
+                  {
+                    "ziel": "ort",
+                    "quelle": "stadt"
+                  }
+                ]
+              },
+              {
+                "id": "b1",
+                "art": "bedingung",
+                "titel": "Ort ausgefüllt?",
+                "x": 470,
+                "y": 170,
+                "feld": "ort",
+                "operator": "vorhanden",
+                "wert": ""
+              },
+              {
+                "id": "a1",
+                "art": "aktion",
+                "titel": "Angebotsentwurf anlegen",
+                "x": 710,
+                "y": 60,
+                "aktion": "entwurf",
+                "wiederholungen": 2,
+                "einmalJe": "anfrage"
+              },
+              {
+                "id": "a2",
+                "art": "aktion",
+                "titel": "Rückfrage entwerfen",
+                "x": 710,
+                "y": 290,
+                "aktion": "rueckfrage",
+                "wiederholungen": 2,
+                "einmalJe": "anfrage"
+              },
+              {
+                "id": "x1",
+                "art": "fehler",
+                "titel": "Zur manuellen Prüfung",
+                "x": 960,
+                "y": 175
+              }
+            ],
+            "kanten": [
+              {
+                "id": "t1-weiter-z1",
+                "von": "t1",
+                "ausgang": "weiter",
+                "nach": "z1"
+              },
+              {
+                "id": "z1-weiter-b1",
+                "von": "z1",
+                "ausgang": "weiter",
+                "nach": "b1"
+              },
+              {
+                "id": "b1-ja-a1",
+                "von": "b1",
+                "ausgang": "ja",
+                "nach": "a1"
+              },
+              {
+                "id": "b1-nein-a2",
+                "von": "b1",
+                "ausgang": "nein",
+                "nach": "a2"
+              },
+              {
+                "id": "a1-fehler-x1",
+                "von": "a1",
+                "ausgang": "fehler",
+                "nach": "x1"
+              },
+              {
+                "id": "a2-fehler-x1",
+                "von": "a2",
+                "ausgang": "fehler",
+                "nach": "x1"
+              }
+            ]
+          }
+        },
+        "tipp": "Öffne im Protokoll den Schritt „Daten zuordnen“ und sieh dir das Datenpaket danach an: Welches Feld ist leer geblieben?"
+      }
+    ]
+  }
+}

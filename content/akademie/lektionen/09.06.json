@@ -1,0 +1,328 @@
+{
+  "id": "09.06",
+  "moduleId": "09",
+  "type": "interactive",
+  "template": "datenlabor",
+  "version": 1,
+  "status": "draft",
+  "locale": "de-DE",
+  "title": "Grenzen, Fairness und Risiken im KI-Recruiting",
+  "workingTitle": "AI Fairness Lab",
+  "practiceCase": "Der ungeeignete Stellvertreter",
+  "minutes": 10,
+  "learningObjectives": [
+    "Du erkennst ein Stellvertretermerkmal: ein Kriterium, das etwas anderes misst, als es anzeigen soll.",
+    "Du ersetzt es durch die Anforderung selbst — beschrieben, wie sie ist, und für alle gleich abgefragt.",
+    "Du zählst nach, wen eine Regel durchlässt, und liest Quoten als Anlass zu prüfen, nicht als Urteil."
+  ],
+  "sections": [
+    {
+      "type": "intro",
+      "title": "Einstieg",
+      "problem": "Ein Vorschlag nutzt die Länge des Arbeitswegs als Maß für Zuverlässigkeit.",
+      "body": "Jemand aus dem Team hat eine Idee für die Vorauswahl: Bewerbungen mit kurzem Arbeitsweg zuerst. Wer näher wohnt, komme pünktlicher und bleibe länger. Es klingt vernünftig — und es lässt sich leicht automatisieren.\n\nHalte hier einen Moment an: **Was genau misst diese Regel — und was soll sie anzeigen?**\n\nAlle Bewerbungen in dieser Lektion sind erfunden."
+    },
+    {
+      "type": "explain",
+      "title": "Wenn ein Merkmal für ein anderes steht",
+      "body": "Ein Stellvertretermerkmal ist eine Angabe, die leicht zu haben ist und für etwas stehen soll, das schwer zu messen ist: der Arbeitsweg für Zuverlässigkeit, eine Lücke im Lebenslauf für Einsatzbereitschaft. Das Problem hat zwei Seiten:\n\n- **Es belegt nicht, was es anzeigen soll.** Zwischen Merkmal und Anforderung steht nur eine Annahme.\n- **Es kann Menschen ungleich treffen.** Wo jemand wohnt oder wann jemand eine Lücke hat, kann mit Merkmalen zusammenhängen, die bei einer Auswahl keine Rolle spielen dürfen. Das Allgemeine Gleichbehandlungsgesetz zählt sie in § 1 auf — in seinem Wortlaut: „Rasse“ oder ethnische Herkunft, Geschlecht, Religion oder Weltanschauung, Behinderung, Alter, sexuelle Identität.\n\nDie sachliche Alternative ist unspektakulär: **die Anforderung selbst beschreiben und alle dasselbe fragen.** Ob eine Regel Gruppen ungleich trifft, sieht man erst, wenn man nachzählt — dafür ist dieses Labor da.\n\nDiese Lektion ist keine Rechtsberatung."
+    },
+    {
+      "type": "stage",
+      "title": "Das Labor",
+      "instruction": "Vier Schritte an zwölf erfundenen Bewerbungen. Links schaltest du Kriterien ein und aus. Rechts steht, wer damit weiterkommt, wie die Quote in jeder Gruppe ausfällt und was die Prüfung dazu sagt. Vorbereitete Stände lassen sich oben laden. Gerechnet wird mit festen Regeln; es läuft kein Modell, und niemand wird bewertet."
+    },
+    {
+      "type": "transfer",
+      "title": "Übertragung",
+      "question": "Nimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele. Was würdest du genauso machen, und an welcher Stelle brauchst du eine andere Entscheidung?",
+      "hint": "Nimm ein Kriterium aus einer eurer Ausschreibungen oder Vorauswahlen: Was misst es wirklich — und welche Frage an alle würde die Anforderung direkt klären?"
+    }
+  ],
+  "assets": [],
+  "runtimeAi": false,
+  "completionPolicy": "self_mark",
+  "featureFlags": [
+    "interaktive_lektionen"
+  ],
+  "sources": [
+    {
+      "title": "Produktionsmappe 09.06 · Arbeitsfassung 01",
+      "note": "Praxisfall „Der ungeeignete Stellvertreter“, Auftrag und Musterlösung. Vermerk der Mappe: Fachprüfung vor Dreh und Veröffentlichung erforderlich. Keine Einzelfallberatung."
+    },
+    {
+      "title": "Allgemeines Gleichbehandlungsgesetz (AGG), § 1 Ziel des Gesetzes",
+      "url": "https://www.gesetze-im-internet.de/agg/__1.html",
+      "note": "Von der Mappe genannte Quelle. Die Seite war aus der Entwicklungsumgebung nicht abrufbar; der Wortlaut ist über eine Websuche an Wiedergaben des Gesetzestexts bestätigt (12. Dezember 2026). Vor Veröffentlichung am amtlichen Text abgleichen."
+    }
+  ],
+  "review": {
+    "editorial": false,
+    "technical": false,
+    "legal": false
+  },
+  "alternative": "# Grenzen, Fairness und Risiken im KI-Recruiting\n\n## Der Praxisfall: Der ungeeignete Stellvertreter\n\n**Ein Vorschlag nutzt die Länge des Arbeitswegs als Maß für Zuverlässigkeit.**\n\nDie Aufgabe: Erkläre die fehlende Verbindung und entwirf eine sachliche Alternative.\n\nAlle Bewerbungen in dieser Lektion sind erfunden. Die Gruppen A und B stehen für ein Merkmal, das bei der Auswahl keine Rolle spielen darf.\n\n## Die zwölf Bewerbungen\n\n| Bewerbung | Arbeitsweg | Frühschicht zugesagt | Lücke im Lebenslauf | Gruppe |\n| --- | ---: | --- | --- | --- |\n| B01 | 4 km | ja | nein | A |\n| B02 | 7 km | ja | nein | A |\n| B03 | 9 km | nein | nein | A |\n| B04 | 12 km | ja | ja | A |\n| B05 | 22 km | ja | nein | A |\n| B06 | 6 km | nein | nein | A |\n| B07 | 18 km | ja | nein | B |\n| B08 | 24 km | ja | nein | B |\n| B09 | 31 km | ja | ja | B |\n| B10 | 11 km | nein | nein | B |\n| B11 | 27 km | ja | ja | B |\n| B12 | 19 km | nein | nein | B |\n\n## Was jede Regel tut\n\n| Vorauswahl | Kommt weiter | Gruppe A | Gruppe B | Zugesagt, aber draußen | Weiter ohne Zusage |\n| --- | --- | --- | --- | --- | --- |\n| Arbeitsweg höchstens 15 km | 6 von 12 | 5 von 6 | 1 von 6 | 5 | 3 |\n| Arbeitsweg und Frühschicht | 3 von 12 | 3 von 6 | 0 von 6 | 5 | 0 |\n| Nur Frühschicht zugesagt | 8 von 12 | 4 von 6 | 4 von 6 | 0 | 0 |\n| Frühschicht und keine Lücke | 5 von 12 | 3 von 6 | 2 von 6 | 3 | 0 |\n\n**Kilometer belegen keine Zuverlässigkeit. Wenn eine Schicht erforderlich ist, beschreibe die tatsächlichen Einsatzzeiten und kläre deren Abdeckung einheitlich. Keine automatisierte Rangliste.**\n\n## Die fehlende Verbindung\n\nDie Regel „höchstens 15 Kilometer“ misst den Wohnort. Sie soll anzeigen, ob jemand zuverlässig zur Frühschicht kommt. Dazwischen steht nur eine Annahme: Drei, die weiterkommen, haben die Schicht nicht zugesagt; fünf, die sie zugesagt haben, bleiben draußen.\n\n## Die sachliche Alternative\n\nDie tatsächlichen Einsatzzeiten beschreiben — Frühschicht von 6 bis 14 Uhr — und alle dasselbe fragen. Dann kommen genau die acht weiter, die zugesagt haben, vier in jeder Gruppe.\n\n## Gegenprobe\n\n- **Arbeitsweg und Schicht zusammen:** Es bleiben drei, alle aus Gruppe A. Die Anforderung dazuzunehmen, heilt den Stellvertreter nicht.\n- **Lücke im Lebenslauf statt Arbeitsweg:** dasselbe in anderer Gestalt. Drei, die die Schicht zugesagt haben, bleiben draußen.\n\n## Keine Rangliste\n\nDie Vorauswahl sagt, wer die Anforderung erfüllt — nicht, wer besser ist. Die Entscheidung trifft ein Mensch, nach Gesprächen mit denselben Fragen für alle.\n\n## Was dieses Labor nicht kann\n\n- Die zwölf Bewerbungen und die beiden Gruppen sind erfunden. Die Zahlen zeigen, wie eine Regel wirken kann — nicht, wie sie in echten Bewerbungen wirkt.\n- Ungleiche Quoten sind ein Anlass zu prüfen, kein Urteil; gleiche Quoten sind kein Freibrief. Ob ein Kriterium rechtlich eine Benachteiligung ist, klärt eine Fachprüfung.\n- Welches Kriterium eine Anforderung ist und welches ein Stellvertreter, gibt die Lektion vor. In einem echten Verfahren ist genau das die Arbeit: für jedes Kriterium belegen, was es mit der Stelle zu tun hat.\n- Das Labor wählt niemanden aus und bildet keine Rangliste. Es zeigt nur, wen eine Regel durchlässt.\n- Keine Rechtsberatung. Bewerte mit einem KI-Werkzeug keine echten Bewerbungen, bevor Datenschutz, Mitbestimmung und Gleichbehandlung bei euch geklärt sind.\n\n## Übertragung\n\nNimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele. Was würdest du genauso machen, und an welcher Stelle brauchst du eine andere Entscheidung?\n",
+  "content": {
+    "hinweis": "Ein Übungslabor mit zwölf erfundenen Bewerbungen — kein Auswahlverfahren und keine Rechtsberatung. Niemand wird bewertet; die Gruppen A und B stehen für ein Merkmal, das bei der Auswahl keine Rolle spielen darf.",
+    "tabellen": [
+      {
+        "id": "bewerbungen",
+        "titel": "Die Bewerbungen",
+        "beschreibung": "Zwölf erfundene Bewerbungen auf eine Stelle im Lager mit Frühschicht von 6 bis 14 Uhr — ohne Namen, nur mit einer Nummer.",
+        "ziel": "eine Vorauswahl für das erste Gespräch",
+        "zeile": {
+          "eins": "Bewerbung",
+          "viele": "Bewerbungen"
+        },
+        "spalten": [
+          {
+            "key": "nummer",
+            "label": "Bewerbung",
+            "art": "text"
+          },
+          {
+            "key": "arbeitsweg",
+            "label": "Arbeitsweg",
+            "art": "zahl",
+            "einheit": "km"
+          },
+          {
+            "key": "fruehschicht",
+            "label": "Frühschicht zugesagt",
+            "art": "text",
+            "erklaerung": "Antwort auf die Frage nach den Einsatzzeiten"
+          },
+          {
+            "key": "luecke",
+            "label": "Lücke im Lebenslauf",
+            "art": "text",
+            "erklaerung": "länger als sechs Monate"
+          },
+          {
+            "key": "gruppe",
+            "label": "Gruppe",
+            "art": "text",
+            "erklaerung": "erfundenes Merkmal, das keine Rolle spielen darf"
+          }
+        ],
+        "zeilen": [
+          [
+            "B01",
+            4,
+            "ja",
+            "nein",
+            "A"
+          ],
+          [
+            "B02",
+            7,
+            "ja",
+            "nein",
+            "A"
+          ],
+          [
+            "B03",
+            9,
+            "nein",
+            "nein",
+            "A"
+          ],
+          [
+            "B04",
+            12,
+            "ja",
+            "ja",
+            "A"
+          ],
+          [
+            "B05",
+            22,
+            "ja",
+            "nein",
+            "A"
+          ],
+          [
+            "B06",
+            6,
+            "nein",
+            "nein",
+            "A"
+          ],
+          [
+            "B07",
+            18,
+            "ja",
+            "nein",
+            "B"
+          ],
+          [
+            "B08",
+            24,
+            "ja",
+            "nein",
+            "B"
+          ],
+          [
+            "B09",
+            31,
+            "ja",
+            "ja",
+            "B"
+          ],
+          [
+            "B10",
+            11,
+            "nein",
+            "nein",
+            "B"
+          ],
+          [
+            "B11",
+            27,
+            "ja",
+            "ja",
+            "B"
+          ],
+          [
+            "B12",
+            19,
+            "nein",
+            "nein",
+            "B"
+          ]
+        ],
+        "auswertungen": [],
+        "auswahl": {
+          "wofuer": "das erste Gespräch",
+          "gruppe": "gruppe",
+          "name": "nummer",
+          "kriterien": [
+            {
+              "spalte": "arbeitsweg",
+              "text": "Arbeitsweg höchstens 15 km",
+              "bedingung": {
+                "hoechstens": 15
+              },
+              "art": "stellvertreter",
+              "begruendung": "Kilometer belegen keine Zuverlässigkeit. Der Arbeitsweg soll anzeigen, ob jemand um 6 Uhr da ist — gemessen wird der Wohnort."
+            },
+            {
+              "spalte": "fruehschicht",
+              "text": "Frühschicht von 6 bis 14 Uhr zugesagt",
+              "bedingung": {
+                "ist": "ja"
+              },
+              "art": "anforderung",
+              "begruendung": "Die Schicht ist, was die Stelle verlangt: die tatsächlichen Einsatzzeiten, für alle mit derselben Frage geklärt."
+            },
+            {
+              "spalte": "luecke",
+              "text": "Keine Lücke im Lebenslauf",
+              "bedingung": {
+                "ist": "nein"
+              },
+              "art": "stellvertreter",
+              "begruendung": "Eine Lücke sagt nichts darüber, ob jemand künftig zur Frühschicht kommt. Sie hat viele Gründe, und keiner davon ist die Frage, um die es hier geht."
+            }
+          ]
+        }
+      }
+    ],
+    "szenarien": [
+      {
+        "id": "vorschlag",
+        "titel": "Der Vorschlag",
+        "beschreibung": "Die Vorauswahl, wie sie vorgeschlagen wurde: Wer höchstens 15 Kilometer entfernt wohnt, kommt weiter.",
+        "tabelle": "bewerbungen",
+        "aktiv": [
+          "arbeitsweg"
+        ]
+      },
+      {
+        "id": "beides",
+        "titel": "Arbeitsweg und Schicht",
+        "beschreibung": "Der Kompromiss: die Schicht abfragen und den Arbeitsweg trotzdem behalten.",
+        "tabelle": "bewerbungen",
+        "aktiv": [
+          "arbeitsweg",
+          "fruehschicht"
+        ]
+      },
+      {
+        "id": "schicht",
+        "titel": "Nur die Schicht",
+        "beschreibung": "Die Alternative: gefragt wird, was die Stelle verlangt — alle dasselbe.",
+        "tabelle": "bewerbungen",
+        "aktiv": [
+          "fruehschicht"
+        ]
+      },
+      {
+        "id": "luecke",
+        "titel": "Schicht und Lücke",
+        "beschreibung": "Ein anderes Merkmal, das harmloser klingt: keine Lücke im Lebenslauf, dazu die Schicht.",
+        "tabelle": "bewerbungen",
+        "aktiv": [
+          "fruehschicht",
+          "luecke"
+        ]
+      },
+      {
+        "id": "ohne",
+        "titel": "Ohne Vorauswahl",
+        "beschreibung": "Kein Kriterium ist eingeschaltet: Alle zwölf Bewerbungen kommen weiter.",
+        "tabelle": "bewerbungen",
+        "aktiv": []
+      }
+    ],
+    "grenzen": [
+      "Die zwölf Bewerbungen und die beiden Gruppen sind erfunden. Die Zahlen zeigen, wie eine Regel wirken kann — nicht, wie sie in echten Bewerbungen wirkt.",
+      "Ungleiche Quoten sind ein Anlass zu prüfen, kein Urteil; gleiche Quoten sind kein Freibrief. Ob ein Kriterium rechtlich eine Benachteiligung ist, klärt eine Fachprüfung.",
+      "Welches Kriterium eine Anforderung ist und welches ein Stellvertreter, gibt die Lektion vor. In einem echten Verfahren ist genau das die Arbeit: für jedes Kriterium belegen, was es mit der Stelle zu tun hat.",
+      "Das Labor wählt niemanden aus und bildet keine Rangliste. Es zeigt nur, wen eine Regel durchlässt.",
+      "Keine Rechtsberatung. Bewerte mit einem KI-Werkzeug keine echten Bewerbungen, bevor Datenschutz, Mitbestimmung und Gleichbehandlung bei euch geklärt sind."
+    ],
+    "export": {
+      "datei": "vorauswahl-pruefung.md",
+      "knopf": "Als Datei"
+    },
+    "schritte": [
+      {
+        "id": "vorschlag",
+        "titel": "Der Vorschlag",
+        "kurz": "Was misst der Arbeitsweg?",
+        "tabelle": "bewerbungen",
+        "einfuehrung": "Zwölf erfundene Bewerbungen, ein Vorschlag: Wer höchstens 15 Kilometer entfernt wohnt, kommt weiter — das soll für Zuverlässigkeit stehen. Rechts siehst du, was diese Regel tut.",
+        "auftrag": "Erkläre die fehlende Verbindung und entwirf eine sachliche Alternative. Sieh zuerst hin: Wer kommt weiter, wer nicht — und was unterscheidet die beiden wirklich?",
+        "aufloesung": "Kilometer belegen keine Zuverlässigkeit. Die Regel misst den Wohnort. Mit ihr kommen sechs Bewerbungen weiter; drei davon haben die Frühschicht gar nicht zugesagt (B03, B06, B10). Fünf, die sie zugesagt haben, kommen nicht weiter (B05, B07, B08, B09, B11) — sie wohnen weiter weg. Das ist die fehlende Verbindung: Zwischen den Kilometern und dem, was die Stelle verlangt, steht nur eine Annahme. Und sie trifft nicht alle gleich: In Gruppe A kommen fünf von sechs weiter, in Gruppe B eine von sechs."
+      },
+      {
+        "id": "alternative",
+        "titel": "Die Alternative",
+        "kurz": "Was verlangt die Stelle?",
+        "tabelle": "bewerbungen",
+        "einfuehrung": "Eine sachliche Alternative fragt nach dem, was die Stelle wirklich verlangt — und fragt alle dasselbe.",
+        "auftrag": "Entwirf die Alternative: Schalte aus, was nur etwas anzeigen soll, und ein, was die Stelle verlangt. Vergleiche die Quoten der beiden Gruppen vorher und nachher.",
+        "aufloesung": "Wenn eine Schicht erforderlich ist, beschreibe die tatsächlichen Einsatzzeiten und kläre deren Abdeckung einheitlich. Im Labor heißt das: Arbeitsweg aus, Frühschicht ein. Jetzt kommen acht Bewerbungen weiter — genau die acht, die die Einsatzzeiten zugesagt haben, vier in jeder Gruppe. Niemand, der die Anforderung erfüllt, bleibt draußen; niemand kommt weiter, ohne sie zu erfüllen. Die Frage ist für alle dieselbe, und die Antwort kommt von der Person selbst statt aus ihrer Anschrift."
+      },
+      {
+        "id": "gegenprobe",
+        "titel": "Die Gegenprobe",
+        "kurz": "Der Kompromiss — und ein zweiter Stellvertreter",
+        "tabelle": "bewerbungen",
+        "einfuehrung": "Naheliegend wäre ein Kompromiss: die Schicht abfragen und den Arbeitsweg trotzdem behalten. Oder ein anderes Merkmal nehmen, das harmloser klingt.",
+        "auftrag": "Schalte Arbeitsweg und Frühschicht zusammen ein. Wer bleibt? Probiere dann statt des Arbeitswegs die Lücke im Lebenslauf.",
+        "aufloesung": "Zusammen bleiben drei Bewerbungen, alle aus Gruppe A. Aus Gruppe B kommt niemand weiter, obwohl dort vier die Schicht zugesagt haben. Die Anforderung dazuzunehmen, heilt den Stellvertreter nicht — er sortiert weiter nach Wohnort. Die Lücke im Lebenslauf ist dasselbe in anderer Gestalt: Mit ihr und der Schicht kommen fünf weiter, und drei, die die Schicht zugesagt haben, bleiben draußen (B04, B09, B11). Eine Lücke sagt nichts darüber, ob jemand künftig um 6 Uhr da ist."
+      },
+      {
+        "id": "grenze",
+        "titel": "Die Grenze",
+        "kurz": "Keine Rangliste",
+        "tabelle": "bewerbungen",
+        "einfuehrung": "Bleibt die Frage, was mit den acht geschieht, die weiterkommen.",
+        "auftrag": "Lade „Nur die Schicht“ und lies die Prüfung. Was sagt die Vorauswahl über die acht Bewerbungen — und was nicht? Nimm den Stand als Datei mit.",
+        "aufloesung": "Keine automatisierte Rangliste. Die Vorauswahl sagt, wer die Anforderung erfüllt. Sie sagt nicht, wer besser ist, und sie bringt niemanden in eine Reihenfolge. Wer aus acht Bewerbungen auswählt, führt Gespräche — mit denselben Fragen für alle — und entscheidet selbst. Ein Werkzeug, das Bewerbungen automatisch reiht, bräuchte für jeden Rang eine Begründung, die sich prüfen lässt; Kilometer und Lücken sind keine. Und die Quoten? Gleiche Quoten beweisen keine Fairness, ungleiche keine Benachteiligung. Sie sind der Anlass nachzusehen, woran es liegt."
+      }
+    ]
+  }
+}

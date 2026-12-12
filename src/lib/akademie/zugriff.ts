@@ -1,6 +1,8 @@
 import { db } from "@/lib/db";
 import {
   FREIGABEN,
+  abgeschalteteAus,
+  fehlendeVoraussetzungen,
   istAktiv,
   istFreigabe,
   type Freigabeschluessel,
@@ -10,15 +12,14 @@ import { gilt, type Berechtigung } from "./berechtigung";
 /**
  * Was gerade abgeschaltet ist.
  *
- * Gelesen wird nur, was auf `false` steht — alles andere läuft. So ist eine
- * leere Tabelle der Normalfall und nicht die Vollsperre.
+ * Aus den Zeilen der Datenbank und dem Standard jedes Schalters: Die meisten
+ * laufen ohne Zeile, was Geld kostet oder Daten Dritter berührt, nicht.
  */
 export async function abgeschaltete(): Promise<Set<string>> {
   const zeilen = await db.akademieFreigabe.findMany({
-    where: { aktiv: false },
-    select: { schluessel: true },
+    select: { schluessel: true, aktiv: true },
   });
-  return new Set(zeilen.map((z) => z.schluessel));
+  return abgeschalteteAus(zeilen);
 }
 
 export async function istFreigegeben(schluessel: Freigabeschluessel): Promise<boolean> {
@@ -32,15 +33,16 @@ export type Freigabestand = {
   eigenerSchalter: boolean;
   laeuft: boolean;
   fehlt: Freigabeschluessel[];
+  /** Steht der Schalter so, wie er ohne Eingriff stünde? */
+  standard: boolean;
   notiz: string | null;
 };
 
 /** Der ganze Stand für die Verwaltung. */
 export async function freigabestand(): Promise<Freigabestand[]> {
   const zeilen = await db.akademieFreigabe.findMany();
-  const aus = new Set(zeilen.filter((z) => !z.aktiv).map((z) => z.schluessel));
+  const aus = abgeschalteteAus(zeilen);
   const notizen = new Map(zeilen.map((z) => [z.schluessel, z.notiz]));
-  const { fehlendeVoraussetzungen } = await import("./freigaben");
   return FREIGABEN.map((f) => ({
     schluessel: f.schluessel,
     label: f.label,
@@ -48,6 +50,7 @@ export async function freigabestand(): Promise<Freigabestand[]> {
     eigenerSchalter: !aus.has(f.schluessel),
     laeuft: istAktiv(f.schluessel, aus),
     fehlt: fehlendeVoraussetzungen(f.schluessel, aus),
+    standard: f.standard,
     notiz: notizen.get(f.schluessel) ?? null,
   }));
 }

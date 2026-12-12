@@ -1,0 +1,495 @@
+{
+  "id": "07.02",
+  "moduleId": "07",
+  "type": "animated_video",
+  "template": "motion",
+  "version": 1,
+  "status": "draft",
+  "locale": "de-DE",
+  "title": "Markt- und Wettbewerbsanalysen",
+  "workingTitle": "Market Positioning",
+  "practiceCase": "Vergleichbare Angebote",
+  "minutes": 6,
+  "learningObjectives": [
+    "Du bringst zwei Preisangaben auf dieselbe Größe, bevor du sie vergleichst.",
+    "Du unterscheidest in einer Wettbewerbsanalyse Fakten von Annahmen und nennst zu jeder Angabe eine Quelle.",
+    "Du liest eine Positionierungsmatrix — und erkennst, wenn eine Achse nicht belegt ist."
+  ],
+  "sections": [
+    {
+      "type": "intro",
+      "title": "Einstieg",
+      "problem": "Ein Wettbewerber nennt 80 Euro pro Person, ein anderer 600 Euro für bis zu zehn Personen.",
+      "body": "Zwei Wettbewerber, zwei Preise — und die Versuchung, den günstigeren sofort zum Preisführer zu erklären.\n\nDie Animation dauert knapp vier Minuten. An einer Stelle hält sie an und fragt dich etwas — nimm dir die Zeit.\n\nTalvera Teamevents, die beiden Anbieter und alle Preise sind erfunden. Sie stehen für keinen echten Markt."
+    },
+    {
+      "type": "stage",
+      "title": "Animation",
+      "instruction": "Leertaste startet und hält an, die Pfeiltasten springen fünf Sekunden, M schaltet den Ton. Unter der Animation stehen Kapitel und Transkript. Die Stimme ist synthetisch erzeugt; der Sprechertext läuft als Untertitel mit."
+    },
+    {
+      "type": "transfer",
+      "title": "Übertragung",
+      "question": "Welche zwei Angebote aus deinem Markt vergleichst du — und auf welche gemeinsame Größe bringst du sie?",
+      "hint": "Nimm einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele. Was würdest du genauso machen, und an welcher Stelle brauchst du eine andere Entscheidung?"
+    }
+  ],
+  "assets": [
+    {
+      "id": "sprecher",
+      "kind": "audio",
+      "path": "07.02/sprecher.mp3"
+    }
+  ],
+  "runtimeAi": false,
+  "completionPolicy": "self_mark",
+  "featureFlags": [
+    "interaktive_lektionen"
+  ],
+  "sources": [
+    {
+      "title": "Produktionsmappe 07.02 · Arbeitsfassung 01",
+      "note": "Praxisfall „Vergleichbare Angebote“, Auftrag und Musterlösung."
+    }
+  ],
+  "review": {
+    "editorial": false,
+    "technical": false,
+    "legal": false
+  },
+  "alternative": "# Markt- und Wettbewerbsanalysen\n\nZwei Preise nebeneinander sehen aus wie ein Vergleich. Ein Vergleich wird daraus erst, wenn beide dasselbe meinen.\n\n## Der Praxisfall: Vergleichbare Angebote\n\nTalvera Teamevents sieht sich im Markt um und findet zwei Preisangaben: **„Ein Wettbewerber nennt 80 Euro pro Person, ein anderer 600 Euro für bis zu zehn Personen.“**\n\nEinmal ein Preis je Person, einmal eine Pauschale für die Gruppe.\n\nDie Aufgabe: Vergleiche bei acht Personen die Gesamtkosten und markiere fehlende Leistungen.\n\n## Auf dieselbe Größe bringen\n\n| | Rechnung | Gesamtpreis bei acht Personen |\n| --- | --- | --- |\n| Anbieter A | 8 × 80 € | 640 € |\n| Anbieter B | Pauschale bis zehn Personen | 600 € |\n\n**640 gegenüber 600 Euro. Der Abstand beträgt 40 Euro. Ob Material und Anfahrt enthalten sind, bleibt offen. Eine Preisführerschaft ist damit nicht belegt.**\n\n## Zu jeder Angabe eine Quelle\n\nWo steht der Preis — auf der Webseite, in einem Angebot, in einer Gesprächsnotiz? Und von wann ist er? Ohne Quelle und Datum lässt sich eine Angabe später nicht prüfen.\n\n## Die Positionierungsmatrix\n\nEine Positionierungsmatrix braucht zwei Achsen: hier Preis und Leistung. Auf der Preisachse lassen sich beide Anbieter einordnen. Auf der Leistungsachse nicht — dafür fehlen die Angaben. Eine Matrix mit nur einer belegten Achse ist noch keine Positionierung.\n\n## Fakt oder Annahme?\n\n| Aussage | Grundlage | Einordnung |\n| --- | --- | --- |\n| 640 und 600 Euro | aus den Preisangaben errechnet | Fakt |\n| B ist günstiger | um 40 Euro — bei acht Personen | Fakt, für diese Gruppe |\n| B ist Preisführer | setzt gleiche Leistung voraus | Annahme — nicht belegt |\n\nAngenommen, eine Nachfrage ergibt: Bei A sind Material und Anfahrt enthalten, bei B nicht. Dann stünde A in der Matrix weiter oben — teurer, aber vollständiger. Das ist hier eine Annahme. Zur Tatsache wird sie erst mit einer Quelle.\n\n## Die Gegenprobe: zwölf Personen\n\nBei A sind das 12 × 80 = 960 Euro. Bei B gilt die Pauschale nur bis zehn Personen; was zwölf kosten, steht nirgends. Der Vergleich gilt also nur für die Gruppengröße, für die er gerechnet wurde.\n\n## Das nimmst du mit\n\n- Erst auf dieselbe Größe bringen, dann vergleichen.\n- Preis und Leistung sind zwei Achsen — beide brauchen Belege.\n- Fakt ist, was sich aus den Angaben ergibt. Der Rest ist Annahme.\n- Ein günstigerer Preis belegt keine Preisführerschaft.\n\n## Übertragung\n\nWelche zwei Angebote aus deinem Markt vergleichst du — und auf welche gemeinsame Größe bringst du sie?\n",
+  "next": "07.03",
+  "content": {
+    "fps": 30,
+    "ton": "sprecher",
+    "szenen": [
+      {
+        "id": "titel",
+        "art": "titel",
+        "dauer": 11,
+        "kapitel": "Einstieg",
+        "kennung": "07.02",
+        "titel": "Markt- und Wettbewerbsanalysen",
+        "untertitel": "Vergleichbare Angebote",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Zwei Preise nebeneinander sehen aus wie ein Vergleich."
+          },
+          {
+            "at": 5.1,
+            "text": "Ein Vergleich wird daraus erst, wenn beide dasselbe meinen."
+          }
+        ]
+      },
+      {
+        "id": "fall",
+        "art": "fallstudie",
+        "dauer": 25,
+        "kapitel": "Der Praxisfall",
+        "ueberschrift": "Zwei Preisangaben",
+        "absender": "Talvera Teamevents · Marktrecherche",
+        "nachricht": "Ein Wettbewerber nennt 80 Euro pro Person, ein anderer 600 Euro für bis zu zehn Personen.",
+        "markierung": "600 Euro für bis zu zehn Personen",
+        "notizen": [
+          {
+            "at": 16.8,
+            "text": "A: Preis je Person"
+          },
+          {
+            "at": 19.0,
+            "text": "B: Pauschale für die Gruppe"
+          }
+        ],
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Talvera Teamevents sieht sich im Markt um und findet zwei Preisangaben."
+          },
+          {
+            "at": 7.9,
+            "text": "Ein Wettbewerber nennt 80 Euro pro Person, ein anderer 600 Euro für bis zu zehn Personen."
+          },
+          {
+            "at": 16.8,
+            "text": "Einmal ein Preis je Person, einmal eine Pauschale für die Gruppe."
+          }
+        ]
+      },
+      {
+        "id": "denkpause",
+        "art": "frage",
+        "dauer": 11,
+        "ueberschrift": "Denkpause",
+        "haltepunkt": true,
+        "frage": "Welches Angebot ist für acht Personen günstiger — und was weißt du über die Leistung?",
+        "hinweis": "Erst die Gesamtkosten, dann die fehlenden Leistungen.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Halte hier für einen Moment an."
+          },
+          {
+            "at": 4.0,
+            "text": "Vergleiche bei acht Personen die Gesamtkosten und markiere fehlende Leistungen."
+          }
+        ]
+      },
+      {
+        "id": "umrechnen",
+        "art": "prozess",
+        "dauer": 24,
+        "kapitel": "Vergleichbar machen",
+        "ueberschrift": "Auf dieselbe Größe bringen",
+        "schritte": [
+          {
+            "titel": "Gruppe",
+            "text": "Acht Personen.",
+            "ton": "tief"
+          },
+          {
+            "titel": "Anbieter A",
+            "text": "8 × 80 € = 640 €.",
+            "ton": "generativ"
+          },
+          {
+            "titel": "Anbieter B",
+            "text": "Pauschale bis zehn: 600 €.",
+            "ton": "lernen"
+          }
+        ],
+        "fazit": "640 gegenüber 600 Euro — ein Abstand von 40 Euro.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Zuerst bringen wir beide auf dieselbe Größe: acht Personen."
+          },
+          {
+            "at": 6.8,
+            "text": "Beim ersten Anbieter sind das acht mal 80, also 640 Euro."
+          },
+          {
+            "at": 12.8,
+            "text": "Beim zweiten gilt die Pauschale: 600 Euro."
+          },
+          {
+            "at": 17.6,
+            "text": "640 gegenüber 600 Euro. Der Abstand beträgt 40 Euro."
+          }
+        ]
+      },
+      {
+        "id": "leistung",
+        "art": "vergleich",
+        "dauer": 15,
+        "ueberschrift": "Was im Preis steckt",
+        "etikett": "Material und Anfahrt",
+        "spalten": [
+          {
+            "titel": "Anbieter A",
+            "zeit": "640 € bei acht Personen",
+            "kern": "80 Euro pro Person.",
+            "urteil": "Offen.",
+            "ton": "generativ"
+          },
+          {
+            "titel": "Anbieter B",
+            "zeit": "600 € bei acht Personen",
+            "kern": "600 Euro für bis zu zehn Personen.",
+            "urteil": "Offen.",
+            "ton": "lernen"
+          }
+        ],
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Jetzt die zweite Frage: Was steckt in diesen Preisen?"
+          },
+          {
+            "at": 5.1,
+            "text": "Ob Material und Anfahrt enthalten sind, bleibt offen."
+          },
+          {
+            "at": 9.6,
+            "text": "Beide Angaben nennen einen Preis, aber keine Leistung."
+          }
+        ]
+      },
+      {
+        "id": "quellen",
+        "art": "prozess",
+        "dauer": 20,
+        "kapitel": "Quellen",
+        "ueberschrift": "Zu jeder Angabe eine Quelle",
+        "schritte": [
+          {
+            "titel": "Angabe",
+            "text": "„80 Euro pro Person“.",
+            "ton": "generativ"
+          },
+          {
+            "titel": "Quelle",
+            "text": "Webseite, Angebot oder Gesprächsnotiz?",
+            "ton": "regel"
+          },
+          {
+            "titel": "Datum",
+            "text": "Von wann ist die Angabe?",
+            "ton": "tief"
+          }
+        ],
+        "fazit": "Ohne Quelle und Datum lässt sich eine Angabe nicht prüfen.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Zu jeder Angabe gehört eine Quelle."
+          },
+          {
+            "at": 4.0,
+            "text": "Wo steht der Preis: auf der Webseite, in einem Angebot, in einer Gesprächsnotiz?"
+          },
+          {
+            "at": 10.4,
+            "text": "Und von wann ist er?"
+          },
+          {
+            "at": 13.9,
+            "text": "Ohne Quelle und Datum lässt sich eine Angabe später nicht prüfen."
+          }
+        ]
+      },
+      {
+        "id": "matrix",
+        "art": "matrix",
+        "dauer": 22,
+        "kapitel": "Positionierung",
+        "ueberschrift": "Die Positionierungsmatrix",
+        "achseX": {
+          "titel": "Gesamtpreis bei acht Personen",
+          "links": "günstiger",
+          "rechts": "teurer"
+        },
+        "achseY": {
+          "titel": "Enthaltene Leistungen",
+          "unten": "wenig",
+          "oben": "viel"
+        },
+        "punkte": [
+          {
+            "titel": "Anbieter A · 640 €",
+            "x": 0.72,
+            "y": null,
+            "notiz": "Leistung nicht belegt",
+            "ton": "generativ"
+          },
+          {
+            "titel": "Anbieter B · 600 €",
+            "x": 0.38,
+            "y": null,
+            "notiz": "Leistung nicht belegt",
+            "ton": "lernen"
+          }
+        ],
+        "fazit": "Der Preis ist belegt. Die Leistung nicht.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Eine Positionierungsmatrix braucht zwei Achsen: hier Preis und Leistung."
+          },
+          {
+            "at": 6.4,
+            "text": "Auf der Preisachse lassen sich beide einordnen."
+          },
+          {
+            "at": 10.5,
+            "text": "Auf der Leistungsachse nicht — dafür fehlen die Angaben."
+          },
+          {
+            "at": 15.3,
+            "text": "Eine Matrix mit nur einer belegten Achse ist noch keine Positionierung."
+          }
+        ]
+      },
+      {
+        "id": "fakt",
+        "art": "vergleich",
+        "dauer": 19,
+        "kapitel": "Auflösung",
+        "ueberschrift": "Fakt oder Annahme?",
+        "etikett": "Einordnung",
+        "spalten": [
+          {
+            "titel": "640 und 600 Euro",
+            "kern": "Aus den Preisangaben errechnet.",
+            "urteil": "Fakt.",
+            "ton": "lernen"
+          },
+          {
+            "titel": "B ist günstiger",
+            "kern": "Um 40 Euro — bei acht Personen.",
+            "urteil": "Fakt, für diese Gruppe.",
+            "ton": "lernen"
+          },
+          {
+            "titel": "B ist Preisführer",
+            "kern": "Setzt gleiche Leistung voraus.",
+            "urteil": "Annahme — nicht belegt.",
+            "ton": "regel"
+          }
+        ],
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Was davon ist Fakt, was Annahme?"
+          },
+          {
+            "at": 4.3,
+            "text": "Die beiden Summen sind errechnet. Dass B bei acht Personen 40 Euro günstiger ist, stimmt."
+          },
+          {
+            "at": 13.3,
+            "text": "Eine Preisführerschaft ist damit nicht belegt."
+          }
+        ]
+      },
+      {
+        "id": "annahme",
+        "art": "matrix",
+        "dauer": 19,
+        "ueberschrift": "Annahme: die Matrix nach einer Nachfrage",
+        "achseX": {
+          "titel": "Gesamtpreis bei acht Personen",
+          "links": "günstiger",
+          "rechts": "teurer"
+        },
+        "achseY": {
+          "titel": "Enthaltene Leistungen",
+          "unten": "wenig",
+          "oben": "viel"
+        },
+        "punkte": [
+          {
+            "titel": "Anbieter A · 640 €",
+            "x": 0.72,
+            "y": 0.78,
+            "notiz": "Annahme: mit Material und Anfahrt",
+            "ton": "generativ"
+          },
+          {
+            "titel": "Anbieter B · 600 €",
+            "x": 0.38,
+            "y": 0.26,
+            "notiz": "Annahme: ohne Material und Anfahrt",
+            "ton": "lernen"
+          }
+        ],
+        "fazit": "Eine Annahme — bis eine Quelle sie belegt.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Angenommen, eine Nachfrage ergibt: Bei A sind Material und Anfahrt enthalten, bei B nicht."
+          },
+          {
+            "at": 7.6,
+            "text": "Dann stünde A weiter oben — teurer, aber vollständiger."
+          },
+          {
+            "at": 12.3,
+            "text": "Das ist hier eine Annahme. Zur Tatsache wird sie erst mit einer Quelle."
+          }
+        ]
+      },
+      {
+        "id": "gegenprobe",
+        "art": "vergleich",
+        "dauer": 25,
+        "ueberschrift": "Gegenprobe: zwölf Personen",
+        "etikett": "Bei zwölf Personen",
+        "spalten": [
+          {
+            "titel": "Anbieter A",
+            "kern": "12 × 80 Euro.",
+            "urteil": "960 Euro.",
+            "ton": "generativ"
+          },
+          {
+            "titel": "Anbieter B",
+            "kern": "Die Pauschale gilt bis zehn Personen.",
+            "urteil": "Preis unbekannt.",
+            "ton": "lernen"
+          }
+        ],
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Die Gegenprobe: zwölf statt acht Personen."
+          },
+          {
+            "at": 5.2,
+            "text": "Bei A sind das 960 Euro."
+          },
+          {
+            "at": 8.7,
+            "text": "Bei B gilt die Pauschale nur bis zehn. Was zwölf kosten, steht nirgends."
+          },
+          {
+            "at": 16.2,
+            "text": "Der Vergleich gilt also nur für die Gruppengröße, für die er gerechnet wurde."
+          }
+        ]
+      },
+      {
+        "id": "fazit",
+        "art": "zusammenfassung",
+        "dauer": 21,
+        "kapitel": "Zusammenfassung",
+        "ueberschrift": "Das nimmst du mit",
+        "punkte": [
+          "Erst auf dieselbe Größe bringen, dann vergleichen.",
+          "Preis und Leistung sind zwei Achsen — beide brauchen Belege.",
+          "Fakt ist, was sich aus den Angaben ergibt. Der Rest ist Annahme.",
+          "Ein günstigerer Preis belegt keine Preisführerschaft."
+        ],
+        "ausblick": "Weiter mit 07.03 · Zielgruppen und Kundenpsychologie",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Erst auf dieselbe Größe bringen, dann vergleichen."
+          },
+          {
+            "at": 4.8,
+            "text": "Preis und Leistung sind zwei Achsen — beide brauchen Belege."
+          },
+          {
+            "at": 9.9,
+            "text": "Fakt ist, was sich aus den Angaben ergibt. Der Rest ist Annahme."
+          },
+          {
+            "at": 15.2,
+            "text": "Ein günstigerer Preis belegt keine Preisführerschaft."
+          }
+        ]
+      },
+      {
+        "id": "transfer",
+        "art": "frage",
+        "dauer": 15,
+        "kapitel": "Übertragung",
+        "ueberschrift": "Jetzt dein Fall",
+        "haltepunkt": false,
+        "frage": "Welche zwei Angebote aus deinem Markt vergleichst du — und auf welche gemeinsame Größe bringst du sie?",
+        "hinweis": "Nimm einen eigenen Fall und ersetze die Angaben durch erfundene.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Nimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele."
+          },
+          {
+            "at": 6.9,
+            "text": "Welche zwei Angebote vergleichst du — und auf welche gemeinsame Größe bringst du sie?"
+          }
+        ]
+      }
+    ]
+  }
+}

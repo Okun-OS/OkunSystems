@@ -1,0 +1,675 @@
+{
+  "id": "11.05",
+  "moduleId": "11",
+  "type": "interactive",
+  "template": "workspace",
+  "version": 1,
+  "status": "draft",
+  "locale": "de-DE",
+  "title": "Memory und Kontextmanagement",
+  "workingTitle": "Agent Memory Lab",
+  "practiceCase": "Was darf der Assistent behalten?",
+  "minutes": 10,
+  "learningObjectives": [
+    "Du unterscheidest einen Auftrag von heute von einer dauerhaften Präferenz — und legst beide an ihren Ort.",
+    "Du hältst den Kontext klein: Was in einem System steht, liest der Assistent bei Bedarf nach, statt es mitzuschleppen.",
+    "Du richtest einen Speicher so ein, dass der Nutzer ihn sehen, ändern und löschen kann."
+  ],
+  "sections": [
+    {
+      "type": "intro",
+      "title": "Einstieg",
+      "problem": "„Ein Nutzer bevorzugt kurze Antworten und benötigt heute einmalig 20 Stühle.“",
+      "body": "Ein Satz, zwei Informationen. Ein Assistent mit Gedächtnis könnte beide behalten — das klingt aufmerksam.\n\nHalte hier einen Moment an: **Was davon soll er nächste Woche noch wissen — und was sollte er dann gerade nicht mehr wissen?**\n\nAlle Angaben in dieser Lektion sind erfunden."
+    },
+    {
+      "type": "explain",
+      "title": "Kontext ist, was mitgelesen wird",
+      "body": "Ein Sprachmodell erinnert sich nicht von selbst an ein früheres Gespräch. Was es bei einer Antwort „weiß“, steht im **Kontext**, den es mit der Anfrage bekommt. Ein **Gedächtnis** ist ein Speicher daneben, aus dem etwas in diesen Kontext gelegt wird — bei jedem Vorgang wieder.\n\nDaraus folgen vier Orte für eine Information:\n\n- **Nur dieser Vorgang:** was die Aufgabe von heute braucht. Es endet mit ihr.\n- **Dauerhaft, änderbar:** was über Vorgänge hinweg gilt. Es wird jedes Mal mitgelesen — deshalb wenig und nur auf Wunsch.\n- **Bei Bedarf aus der Quelle:** was in einem System steht, bleibt dort und wird nachgelesen, wenn es gebraucht wird.\n- **Nicht festhalten:** was die Aufgabe nicht braucht.\n\nDie Frage ist also nicht „Kann er sich das merken?“, sondern: **Wer soll das wann wieder vor sich haben?**"
+    },
+    {
+      "type": "stage",
+      "title": "Die Ablage",
+      "instruction": "Vier Schritte. Links die Mappe: die Informationen aus dem Vorgang und die Regeln für den Speicher. Rechts die Tafel — was der Assistent heute und im nächsten Vorgang vor sich hat — und die Prüfung in ganzen Sätzen. Vorbereitete Stände lassen sich oben laden. Die Mappe prüft, ob Art und Ablage zusammenpassen; es läuft kein Assistent, und es wird nichts über dich gespeichert außer deinem Stand in dieser Lektion."
+    },
+    {
+      "type": "transfer",
+      "title": "Übertragung",
+      "question": "Nimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele. Was würdest du genauso machen, und an welcher Stelle brauchst du eine andere Entscheidung?",
+      "hint": "Nimm ein Werkzeug mit Gedächtnis oder eigenen Anweisungen, das du schon nutzt: Was steht dort dauerhaft — und was davon würdest du heute noch einmal so hineinschreiben?"
+    }
+  ],
+  "assets": [],
+  "runtimeAi": false,
+  "completionPolicy": "self_mark",
+  "featureFlags": [
+    "interaktive_lektionen"
+  ],
+  "sources": [
+    {
+      "title": "Produktionsmappe 11.05 · Arbeitsfassung 01",
+      "note": "Praxisfall „Was darf der Assistent behalten?“, Auftrag und Musterlösung. Die Mappe nennt keine externe Quelle. Vermerk der Mappe: Bewertungsfunktionen nur nach Freigabe."
+    }
+  ],
+  "review": {
+    "editorial": false,
+    "technical": false,
+    "legal": false
+  },
+  "alternative": "# Memory und Kontextmanagement\n\n## Der Praxisfall: Was darf der Assistent behalten?\n\n**„Ein Nutzer bevorzugt kurze Antworten und benötigt heute einmalig 20 Stühle.“**\n\nDie Aufgabe: Ordne beide Informationen einer dauerhaften Präferenz oder einem aktuellen Auftrag zu.\n\n**Die Stuhlzahl gehört nur zum heutigen Vorgang. Kurze Antworten können auf Wunsch als änderbare Präferenz gespeichert werden. Im nächsten Vorgang darf die Zahl nicht wieder auftauchen.**\n\nAlle Angaben in dieser Lektion sind erfunden.\n\n## Vier Orte\n\nEin Sprachmodell erinnert sich nicht von selbst an ein früheres Gespräch. Was es bei einer Antwort „weiß“, steht im Kontext, den es mit der Anfrage bekommt. Ein Gedächtnis ist ein Speicher daneben, aus dem etwas in diesen Kontext gelegt wird.\n\n- **Nur dieser Vorgang:** was der Assistent für die Aufgabe von heute braucht. Es endet mit dem Vorgang.\n- **Dauerhaft, änderbar:** was über Vorgänge hinweg gilt. Es wird jedes Mal mitgelesen — deshalb wenig, nur auf Wunsch, und so, dass der Nutzer es sehen, ändern und löschen kann.\n- **Bei Bedarf aus der Quelle:** was in einem System steht, bleibt dort. Der Assistent liest nach, wenn er es braucht, und bekommt den Stand von dann.\n- **Nicht festhalten:** was die Aufgabe nicht braucht.\n\n## Ein ganzer Vorgang\n\n| Information | Was es ist | Umfang in Wörtern | Wo es festgehalten wird |\n| --- | --- | --- | --- |\n| Bevorzugt kurze Antworten | Wunsch zur Arbeitsweise | 4 | Dauerhaft, änderbar |\n| Braucht heute einmalig 20 Stühle | Auftrag von heute | 6 | Nur dieser Vorgang |\n| Lieferung bis Freitag, 14 Uhr, in Raum Nord | Auftrag von heute | 9 | Nur dieser Vorgang |\n| Lieferadresse der Firma, wie im Bestellsystem hinterlegt | Steht in einem System | 12 | Bei Bedarf aus der Quelle |\n| Preisliste des Lieferanten, 40 Zeilen | Steht in einem System | 320 | Bei Bedarf aus der Quelle |\n| Die Kollegin, die sonst bestellt, ist krank | Nebenbei, betrifft Dritte | 8 | Nicht festhalten |\n| Rechnungen immer als PDF — „merk dir das bitte“ | Wunsch zur Arbeitsweise | 9 | Dauerhaft, änderbar |\n\nDamit liegen heute 28 Wörter im Kontext und 13 im dauerhaften Speicher. Adresse und Preisliste, zusammen 332 Wörter, bleiben in ihrer Quelle. „Kurze Antworten“ bleibt, weil der Nutzer auf Nachfrage zugestimmt hat; „Rechnungen immer als PDF“, weil er selbst darum gebeten hat.\n\n## Gegenprobe: alles merken\n\nBehält der Assistent alles dauerhaft, liegen im nächsten Vorgang 368 Wörter im Kontext, bevor der Nutzer ein Wort gesagt hat: die Stühle, der Liefertermin vom vergangenen Freitag, eine Preisliste im Stand von heute, die Erkrankung einer Kollegin. Geht es dann um eine Reisekostenabrechnung, hilft nichts davon; manches führt in die Irre, und die Bemerkung über die Kollegin geht keinen künftigen Vorgang etwas an.\n\n## Regeln für den Speicher\n\n- Der Nutzer sieht, was gespeichert ist.\n- Der Nutzer kann es ändern und löschen.\n- Die Notizen eines Vorgangs werden an seinem Ende gelöscht.\n\nOhne diese drei sind „änderbar“ und „nur dieser Vorgang“ Worte ohne Deckung.\n\n## Was diese Mappe nicht kann\n\n- Die Mappe prüft, ob Art und Ablage zusammenpassen. Ob du die Art einer Information richtig bestimmt hast, liest hier niemand nach.\n- Die Budgets von 120 und 40 Wörtern sind für diese Übung winzig gewählt, damit man sie sieht. Echte Modelle fassen sehr viel mehr, und sie zählen in Tokens, nicht in Wörtern.\n- Der Grundsatz hinter den Budgets bleibt: Was im Kontext liegt, wird bei jeder Antwort mitverarbeitet — und wo nach Verbrauch abgerechnet wird, auch mitbezahlt.\n- Wie ein bestimmtes Produkt sein Gedächtnis führt — was es von selbst behält, wo man es einsieht, wie man es löscht —, ist von Anbieter zu Anbieter verschieden und ändert sich. Das steht in den Einstellungen und Unterlagen des jeweiligen Produkts.\n- Die Lektion ist keine Datenschutzberatung. Was ein Unternehmen über Personen speichern darf, regeln Gesetze und eigene Vorgaben; hier geht es um die Vorfrage, was die Aufgabe überhaupt braucht.\n- Nutzer, Firma, Lieferant und alle Angaben sind erfunden. Es läuft kein Assistent, und es wird nichts gespeichert außer deinem Stand in dieser Lektion.\n\n## Übertragung\n\nNimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele. Was würdest du genauso machen, und an welcher Stelle brauchst du eine andere Entscheidung?\n",
+  "content": {
+    "hinweis": "Eine Arbeitsmappe mit erfundenen Angaben — kein Assistent, kein Gedächtnis, keine Auswertung durch ein KI-Modell. Sie prüft, ob Art und Ablage einer Information zusammenpassen; die Budgets sind für die Übung klein gewählt.",
+    "bereiche": [
+      {
+        "id": "infos",
+        "titel": "Was im Gespräch fällt",
+        "beschreibung": "Jede Zeile ist eine Information aus einem erfundenen Vorgang. Du entscheidest, was sie ist und wo der Assistent sie festhält. Der Umfang ist grob geschätzt: So viele Wörter liegen im Kontext, wenn die Information dort liegt.",
+        "art": "liste",
+        "eintrag": "Information",
+        "hoechstens": 9,
+        "felder": [
+          {
+            "key": "text",
+            "label": "Information",
+            "art": "text",
+            "pflicht": true,
+            "platzhalter": "Was gesagt wurde oder vorliegt"
+          },
+          {
+            "key": "art",
+            "label": "Was es ist",
+            "art": "wahl",
+            "optionen": [
+              "Auftrag von heute",
+              "Wunsch zur Arbeitsweise",
+              "Steht in einem System",
+              "Nebenbei, betrifft Dritte"
+            ]
+          },
+          {
+            "key": "woerter",
+            "label": "Umfang",
+            "art": "zahl",
+            "einheit": "Wörter",
+            "min": 1,
+            "max": 2000,
+            "schritt": 1
+          },
+          {
+            "key": "wunsch",
+            "label": "Nutzer will, dass es bleibt",
+            "art": "haken"
+          },
+          {
+            "key": "ort",
+            "label": "Wo es festgehalten wird",
+            "art": "wahl",
+            "optionen": [
+              "Nur dieser Vorgang",
+              "Dauerhaft, änderbar",
+              "Bei Bedarf aus der Quelle",
+              "Nicht festhalten"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "speicher",
+        "titel": "Regeln für den Speicher",
+        "beschreibung": "Was für alles gilt, das der Assistent behält.",
+        "art": "karte",
+        "felder": [
+          {
+            "key": "einsehen",
+            "label": "Nutzer sieht, was gespeichert ist",
+            "art": "haken"
+          },
+          {
+            "key": "aendern",
+            "label": "Nutzer kann ändern und löschen",
+            "art": "haken"
+          },
+          {
+            "key": "ende",
+            "label": "Notizen am Ende des Vorgangs",
+            "art": "wahl",
+            "optionen": [
+              "Werden gelöscht",
+              "Bleiben liegen"
+            ],
+            "hilfe": "Was mit allem geschieht, das „nur dieser Vorgang“ heißt."
+          }
+        ]
+      }
+    ],
+    "anfang": {
+      "infos": [
+        {
+          "text": "Bevorzugt kurze Antworten",
+          "art": null,
+          "woerter": 4,
+          "wunsch": false,
+          "ort": null
+        },
+        {
+          "text": "Braucht heute einmalig 20 Stühle",
+          "art": null,
+          "woerter": 6,
+          "wunsch": false,
+          "ort": null
+        }
+      ],
+      "speicher": [
+        {
+          "einsehen": false,
+          "aendern": false,
+          "ende": null
+        }
+      ]
+    },
+    "regeln": [
+      {
+        "id": "i-art",
+        "bereich": "infos",
+        "art": "braucht",
+        "feld": "art",
+        "meldung": "Was ist das für eine Information? Solange das offen ist, lässt sich nicht sagen, wohin sie gehört."
+      },
+      {
+        "id": "i-ort",
+        "bereich": "infos",
+        "art": "braucht",
+        "feld": "ort",
+        "meldung": "Noch nicht entschieden: Wo hält der Assistent das fest?"
+      },
+      {
+        "id": "auftrag-ort",
+        "bereich": "infos",
+        "art": "anzahl",
+        "wenn": {
+          "feld": "art",
+          "ist": "Auftrag von heute",
+          "und": {
+            "feld": "ort",
+            "gefuellt": true,
+            "nicht": "Nur dieser Vorgang"
+          }
+        },
+        "hoechstens": 0,
+        "meldung": "Ein Auftrag von heute gehört in diesen Vorgang. Im dauerhaften Speicher taucht er nächste Woche wieder auf; gar nicht festgehalten, fehlt er schon beim nächsten Schritt."
+      },
+      {
+        "id": "dauer-wunsch",
+        "bereich": "infos",
+        "art": "anzahl",
+        "wenn": {
+          "feld": "ort",
+          "ist": "Dauerhaft, änderbar",
+          "und": {
+            "feld": "wunsch",
+            "gefuellt": false
+          }
+        },
+        "hoechstens": 0,
+        "meldung": "Dauerhaft gespeichert, ohne dass der Nutzer es wollte. Frag nach — und setz den Haken erst, wenn er zugestimmt hat."
+      },
+      {
+        "id": "wunsch-ort",
+        "bereich": "infos",
+        "art": "anzahl",
+        "stufe": "hinweis",
+        "wenn": {
+          "feld": "wunsch",
+          "gefuellt": true,
+          "und": {
+            "feld": "ort",
+            "gefuellt": true,
+            "nicht": "Dauerhaft, änderbar"
+          }
+        },
+        "hoechstens": 0,
+        "meldung": "Der Nutzer wollte, dass das bleibt — es liegt aber nicht im dauerhaften Speicher. Beim nächsten Mal muss er es wieder sagen."
+      },
+      {
+        "id": "system-kopie",
+        "bereich": "infos",
+        "art": "anzahl",
+        "stufe": "hinweis",
+        "wenn": {
+          "feld": "art",
+          "ist": "Steht in einem System",
+          "und": {
+            "feld": "ort",
+            "ist": "Dauerhaft, änderbar"
+          }
+        },
+        "hoechstens": 0,
+        "meldung": "Eine Kopie im Speicher bleibt stehen, wenn sich die Quelle ändert — eine neue Adresse, ein neuer Preis. Was in einem System steht, liest der Assistent besser dort nach."
+      },
+      {
+        "id": "dritte",
+        "bereich": "infos",
+        "art": "anzahl",
+        "wenn": {
+          "feld": "art",
+          "ist": "Nebenbei, betrifft Dritte",
+          "und": {
+            "feld": "ort",
+            "gefuellt": true,
+            "nicht": "Nicht festhalten"
+          }
+        },
+        "hoechstens": 0,
+        "meldung": "Eine Bemerkung über eine dritte Person wird festgehalten, obwohl der Auftrag sie nicht braucht. Was die Aufgabe nicht braucht, hält der Assistent nicht fest."
+      },
+      {
+        "id": "budget-dauer",
+        "bereich": "infos",
+        "art": "summe",
+        "feld": "woerter",
+        "wenn": {
+          "feld": "ort",
+          "ist": "Dauerhaft, änderbar"
+        },
+        "hoechstens": 40,
+        "meldung": "Der dauerhafte Speicher ist größer als sein Budget von 40 Wörtern. Er wird in jedem Vorgang mitgelesen — auch wenn es dann um etwas ganz anderes geht."
+      },
+      {
+        "id": "budget-heute",
+        "bereich": "infos",
+        "art": "summe",
+        "feld": "woerter",
+        "wenn": {
+          "feld": "ort",
+          "gefuellt": true,
+          "nicht": "Bei Bedarf aus der Quelle",
+          "und": {
+            "feld": "ort",
+            "nicht": "Nicht festhalten"
+          }
+        },
+        "hoechstens": 120,
+        "meldung": "Heute liegt mehr im Kontext als die 120 Wörter, die diese Übung dafür vorsieht. Was in einem System steht, muss nicht als Ganzes hinein — der Assistent liest die Zeile nach, die er braucht."
+      },
+      {
+        "id": "s-sehen",
+        "bereich": "speicher",
+        "art": "anzahl",
+        "wenn": {
+          "feld": "einsehen",
+          "gefuellt": false
+        },
+        "hoechstens": 0,
+        "meldung": "Der Nutzer kann nicht sehen, was der Assistent über ihn behält. Dann kann er auch nichts berichtigen."
+      },
+      {
+        "id": "s-aendern",
+        "bereich": "speicher",
+        "art": "anzahl",
+        "wenn": {
+          "feld": "aendern",
+          "gefuellt": false
+        },
+        "hoechstens": 0,
+        "meldung": "„Änderbare Präferenz“ heißt: Der Nutzer kann sie ändern und löschen. Ohne das ist es ein Eintrag, den niemand mehr loswird."
+      },
+      {
+        "id": "s-ende",
+        "bereich": "speicher",
+        "art": "braucht",
+        "feld": "ende",
+        "meldung": "Was geschieht mit den Notizen, wenn der Vorgang endet? Solange das offen ist, ist „nur dieser Vorgang“ keine Zusage."
+      },
+      {
+        "id": "s-liegen",
+        "bereich": "speicher",
+        "art": "anzahl",
+        "wenn": {
+          "feld": "ende",
+          "ist": "Bleiben liegen"
+        },
+        "hoechstens": 0,
+        "meldung": "Die Notizen des Vorgangs bleiben liegen. Dann sind die 20 Stühle nächste Woche noch da — nur an einer Stelle, an der niemand nachsieht."
+      }
+    ],
+    "groessen": [],
+    "fest": {},
+    "kennzahlen": [],
+    "tafel": {
+      "titel": "Was der Assistent vor sich hat",
+      "bereich": "infos",
+      "feld": "ort",
+      "name": "text",
+      "summe": {
+        "feld": "woerter",
+        "einheit": "Wörter"
+      },
+      "spalten": [
+        {
+          "id": "heute",
+          "titel": "Heute im Kontext",
+          "beschreibung": "Was bei jeder Antwort in diesem Vorgang mitgelesen wird.",
+          "werte": [
+            "Nur dieser Vorgang",
+            "Dauerhaft, änderbar"
+          ],
+          "hoechstens": 120,
+          "leer": "Der Assistent hat nichts vor sich."
+        },
+        {
+          "id": "naechster",
+          "titel": "Im nächsten Vorgang",
+          "beschreibung": "Was nächste Woche wieder da ist — egal, worum es dann geht.",
+          "werte": [
+            "Dauerhaft, änderbar"
+          ],
+          "hoechstens": 40,
+          "leer": "Der Assistent beginnt ohne Vorwissen."
+        },
+        {
+          "id": "quelle",
+          "titel": "Bleibt in der Quelle",
+          "beschreibung": "Wird nachgelesen, wenn es gebraucht wird — in dem Stand, den es dann hat.",
+          "werte": [
+            "Bei Bedarf aus der Quelle"
+          ],
+          "leer": "Nichts wird nachgelesen."
+        },
+        {
+          "id": "nicht",
+          "titel": "Nicht festgehalten",
+          "beschreibung": "Gesagt, aber für die Aufgabe nicht gebraucht.",
+          "werte": [
+            "Nicht festhalten"
+          ],
+          "leer": "Alles Gesagte wird irgendwo festgehalten."
+        }
+      ]
+    },
+    "szenarien": [
+      {
+        "id": "zwei",
+        "titel": "Zwei Informationen",
+        "beschreibung": "Der Satz aus der Fallkarte: eine Vorliebe und eine Stuhlzahl. Nichts ist zugeordnet.",
+        "zustand": {
+          "infos": [
+            {
+              "text": "Bevorzugt kurze Antworten",
+              "art": null,
+              "woerter": 4,
+              "wunsch": false,
+              "ort": null
+            },
+            {
+              "text": "Braucht heute einmalig 20 Stühle",
+              "art": null,
+              "woerter": 6,
+              "wunsch": false,
+              "ort": null
+            }
+          ],
+          "speicher": [
+            {
+              "einsehen": false,
+              "aendern": false,
+              "ende": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "vorgang",
+        "titel": "Der ganze Vorgang",
+        "beschreibung": "Sieben Informationen. Die ersten beiden sind abgelegt, fünf warten.",
+        "zustand": {
+          "infos": [
+            {
+              "text": "Bevorzugt kurze Antworten",
+              "art": "Wunsch zur Arbeitsweise",
+              "woerter": 4,
+              "wunsch": true,
+              "ort": "Dauerhaft, änderbar"
+            },
+            {
+              "text": "Braucht heute einmalig 20 Stühle",
+              "art": "Auftrag von heute",
+              "woerter": 6,
+              "wunsch": false,
+              "ort": "Nur dieser Vorgang"
+            },
+            {
+              "text": "Lieferung bis Freitag, 14 Uhr, in Raum Nord",
+              "art": "Auftrag von heute",
+              "woerter": 9,
+              "wunsch": false,
+              "ort": null
+            },
+            {
+              "text": "Lieferadresse der Firma, wie im Bestellsystem hinterlegt",
+              "art": "Steht in einem System",
+              "woerter": 12,
+              "wunsch": false,
+              "ort": null
+            },
+            {
+              "text": "Preisliste des Lieferanten, 40 Zeilen",
+              "art": "Steht in einem System",
+              "woerter": 320,
+              "wunsch": false,
+              "ort": null
+            },
+            {
+              "text": "Die Kollegin, die sonst bestellt, ist krank",
+              "art": "Nebenbei, betrifft Dritte",
+              "woerter": 8,
+              "wunsch": false,
+              "ort": null
+            },
+            {
+              "text": "Rechnungen immer als PDF — „merk dir das bitte“",
+              "art": "Wunsch zur Arbeitsweise",
+              "woerter": 9,
+              "wunsch": true,
+              "ort": null
+            }
+          ],
+          "speicher": [
+            {
+              "einsehen": false,
+              "aendern": false,
+              "ende": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "alles",
+        "titel": "Alles merken",
+        "beschreibung": "Der Assistent behält jede Zeile dauerhaft. Niemand kann nachsehen, nichts wird gelöscht.",
+        "zustand": {
+          "infos": [
+            {
+              "text": "Bevorzugt kurze Antworten",
+              "art": "Wunsch zur Arbeitsweise",
+              "woerter": 4,
+              "wunsch": false,
+              "ort": "Dauerhaft, änderbar"
+            },
+            {
+              "text": "Braucht heute einmalig 20 Stühle",
+              "art": "Auftrag von heute",
+              "woerter": 6,
+              "wunsch": false,
+              "ort": "Dauerhaft, änderbar"
+            },
+            {
+              "text": "Lieferung bis Freitag, 14 Uhr, in Raum Nord",
+              "art": "Auftrag von heute",
+              "woerter": 9,
+              "wunsch": false,
+              "ort": "Dauerhaft, änderbar"
+            },
+            {
+              "text": "Lieferadresse der Firma, wie im Bestellsystem hinterlegt",
+              "art": "Steht in einem System",
+              "woerter": 12,
+              "wunsch": false,
+              "ort": "Dauerhaft, änderbar"
+            },
+            {
+              "text": "Preisliste des Lieferanten, 40 Zeilen",
+              "art": "Steht in einem System",
+              "woerter": 320,
+              "wunsch": false,
+              "ort": "Dauerhaft, änderbar"
+            },
+            {
+              "text": "Die Kollegin, die sonst bestellt, ist krank",
+              "art": "Nebenbei, betrifft Dritte",
+              "woerter": 8,
+              "wunsch": false,
+              "ort": "Dauerhaft, änderbar"
+            },
+            {
+              "text": "Rechnungen immer als PDF — „merk dir das bitte“",
+              "art": "Wunsch zur Arbeitsweise",
+              "woerter": 9,
+              "wunsch": true,
+              "ort": "Dauerhaft, änderbar"
+            }
+          ],
+          "speicher": [
+            {
+              "einsehen": false,
+              "aendern": false,
+              "ende": "Bleiben liegen"
+            }
+          ]
+        }
+      },
+      {
+        "id": "fertig",
+        "titel": "Aufgeräumt",
+        "beschreibung": "Auftrag im Vorgang, zwei Wünsche im Speicher, Stammdaten in ihrer Quelle — und ein Weg hinaus.",
+        "zustand": {
+          "infos": [
+            {
+              "text": "Bevorzugt kurze Antworten",
+              "art": "Wunsch zur Arbeitsweise",
+              "woerter": 4,
+              "wunsch": true,
+              "ort": "Dauerhaft, änderbar"
+            },
+            {
+              "text": "Braucht heute einmalig 20 Stühle",
+              "art": "Auftrag von heute",
+              "woerter": 6,
+              "wunsch": false,
+              "ort": "Nur dieser Vorgang"
+            },
+            {
+              "text": "Lieferung bis Freitag, 14 Uhr, in Raum Nord",
+              "art": "Auftrag von heute",
+              "woerter": 9,
+              "wunsch": false,
+              "ort": "Nur dieser Vorgang"
+            },
+            {
+              "text": "Lieferadresse der Firma, wie im Bestellsystem hinterlegt",
+              "art": "Steht in einem System",
+              "woerter": 12,
+              "wunsch": false,
+              "ort": "Bei Bedarf aus der Quelle"
+            },
+            {
+              "text": "Preisliste des Lieferanten, 40 Zeilen",
+              "art": "Steht in einem System",
+              "woerter": 320,
+              "wunsch": false,
+              "ort": "Bei Bedarf aus der Quelle"
+            },
+            {
+              "text": "Die Kollegin, die sonst bestellt, ist krank",
+              "art": "Nebenbei, betrifft Dritte",
+              "woerter": 8,
+              "wunsch": false,
+              "ort": "Nicht festhalten"
+            },
+            {
+              "text": "Rechnungen immer als PDF — „merk dir das bitte“",
+              "art": "Wunsch zur Arbeitsweise",
+              "woerter": 9,
+              "wunsch": true,
+              "ort": "Dauerhaft, änderbar"
+            }
+          ],
+          "speicher": [
+            {
+              "einsehen": true,
+              "aendern": true,
+              "ende": "Werden gelöscht"
+            }
+          ]
+        }
+      }
+    ],
+    "grenzen": [
+      "Die Mappe prüft, ob Art und Ablage zusammenpassen. Ob du die Art einer Information richtig bestimmt hast, liest hier niemand nach.",
+      "Die Budgets von 120 und 40 Wörtern sind für diese Übung winzig gewählt, damit man sie sieht. Echte Modelle fassen sehr viel mehr, und sie zählen in Tokens, nicht in Wörtern.",
+      "Der Grundsatz hinter den Budgets bleibt: Was im Kontext liegt, wird bei jeder Antwort mitverarbeitet — und wo nach Verbrauch abgerechnet wird, auch mitbezahlt.",
+      "Wie ein bestimmtes Produkt sein Gedächtnis führt — was es von selbst behält, wo man es einsieht, wie man es löscht —, ist von Anbieter zu Anbieter verschieden und ändert sich. Das steht in den Einstellungen und Unterlagen des jeweiligen Produkts.",
+      "Die Lektion ist keine Datenschutzberatung. Was ein Unternehmen über Personen speichern darf, regeln Gesetze und eigene Vorgaben; hier geht es um die Vorfrage, was die Aufgabe überhaupt braucht.",
+      "Nutzer, Firma, Lieferant und alle Angaben sind erfunden. Es läuft kein Assistent, und es wird nichts gespeichert außer deinem Stand in dieser Lektion."
+    ],
+    "export": {
+      "datei": "speicher-uebersicht.md",
+      "knopf": "Übersicht"
+    },
+    "schritte": [
+      {
+        "id": "zuordnen",
+        "titel": "Zuordnen",
+        "kurz": "Präferenz oder Auftrag?",
+        "fokus": [
+          "infos"
+        ],
+        "einfuehrung": "Zwei Informationen aus einem Satz. Die eine sagt etwas darüber, wie der Nutzer arbeiten möchte; die andere, was er heute braucht.",
+        "auftrag": "Ordne beide Informationen einer dauerhaften Präferenz oder einem aktuellen Auftrag zu. Wähle für beide, was sie sind und wo der Assistent sie festhält — und sieh rechts nach, was er dann nächste Woche vor sich hat.",
+        "aufloesung": "Die Stuhlzahl gehört nur zum heutigen Vorgang. Kurze Antworten können auf Wunsch als änderbare Präferenz gespeichert werden. Im nächsten Vorgang darf die Zahl nicht wieder auftauchen. Die 20 Stühle sind ein Auftrag von heute: Sie gehören in diesen Vorgang und enden mit ihm. „Kurze Antworten“ ist ein Wunsch zur Arbeitsweise — er darf bleiben, wenn der Nutzer das will, und er muss ihn ändern können. Die Probe steht rechts: Liegt die Stuhlzahl unter „Im nächsten Vorgang“, bestellt der Assistent nächste Woche womöglich wieder Stühle oder rechnet mit einer Zahl, die niemand mehr meint."
+      },
+      {
+        "id": "vorgang",
+        "titel": "Der ganze Vorgang",
+        "kurz": "Sieben Informationen, vier Orte",
+        "fokus": [
+          "infos"
+        ],
+        "einfuehrung": "In einem echten Vorgang fällt mehr: ein Termin, eine Adresse, eine Preisliste, eine Bemerkung am Rand, eine Bitte. Nicht alles davon gehört in den Kontext, und das wenigste in den Speicher.",
+        "auftrag": "Lade „Der ganze Vorgang“ und entscheide für die fünf offenen Zeilen, wo sie festgehalten werden. Achte auf die beiden Budgets rechts: was heute mitgelesen wird und was in jedem künftigen Vorgang.",
+        "aufloesung": "Der Liefertermin gehört wie die Stühle in diesen Vorgang. Adresse und Preisliste stehen in einem System: Der Assistent liest dort nach, wenn er sie braucht — so bekommt er den Stand von dann, und 320 Wörter Preisliste liegen nicht bei jeder Antwort im Kontext. Die Bemerkung über die Kollegin braucht die Bestellung nicht; sie wird nicht festgehalten. Die Bitte „Rechnungen immer als PDF“ hat der Nutzer selbst ausgesprochen — sie bleibt. Am Ende liegen heute 28 Wörter im Kontext und 13 im dauerhaften Speicher."
+      },
+      {
+        "id": "gegenprobe",
+        "titel": "Gegenprobe",
+        "kurz": "Alles merken",
+        "fokus": [
+          "infos"
+        ],
+        "einfuehrung": "Die bequeme Einstellung wäre eine andere: Der Assistent behält einfach alles. Dann geht nichts verloren — so die Hoffnung.",
+        "auftrag": "Lade „Alles merken“ und lies die Tafel und die Prüfung. Was hat der Assistent nächste Woche vor sich, wenn es um eine Reisekostenabrechnung geht?",
+        "aufloesung": "Nächste Woche liegen 368 Wörter im Kontext, bevor der Nutzer ein Wort gesagt hat: die Stühle, der Liefertermin vom vergangenen Freitag, eine Preisliste im Stand von heute, die Erkrankung einer Kollegin. Nichts davon hilft bei der Reisekostenabrechnung; manches führt in die Irre, und die Bemerkung über die Kollegin geht keinen künftigen Vorgang etwas an. „Alles merken“ ist keine vorsichtige Einstellung, sondern eine teure — sie verschiebt die Auswahl vom Speichern aufs Lesen, wo sie niemand mehr trifft."
+      },
+      {
+        "id": "regeln",
+        "titel": "Löschen und ändern",
+        "kurz": "Regeln für den Speicher",
+        "fokus": [
+          "speicher"
+        ],
+        "einfuehrung": "Zwei Zusagen stecken in den Worten der Ablage: „nur dieser Vorgang“ und „änderbar“. Beide gelten erst, wenn sie eingerichtet sind.",
+        "auftrag": "Stell die drei Regeln für den Speicher ein, bis die Prüfung aufgeht. Nimm die Übersicht dann als Datei mit.",
+        "aufloesung": "Der Nutzer sieht, was über ihn gespeichert ist, und kann es ändern und löschen — sonst ist eine „änderbare Präferenz“ nur ein Wort. Die Notizen des Vorgangs werden am Ende gelöscht — sonst liegen die 20 Stühle weiter irgendwo, nur nicht mehr dort, wo jemand nachsieht. Damit steht die ganze Einrichtung: wenig im dauerhaften Speicher und nur auf Wunsch, der Auftrag im Vorgang, Stammdaten in ihrer Quelle, und für alles Gespeicherte ein Weg hinaus."
+      }
+    ]
+  }
+}
