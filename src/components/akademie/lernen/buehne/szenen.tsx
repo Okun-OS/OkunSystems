@@ -92,7 +92,7 @@ function Titel({ s, t }: { s: Extract<Szene, { art: "titel" }>; t: number }) {
             </span>
           </Auf>
         )}
-        <p style={{ marginTop: 38, fontSize: 112, lineHeight: 1.04, fontWeight: 700, color: WEISS, letterSpacing: "-0.03em" }}>
+        <p style={{ marginTop: 38, fontSize: 112, lineHeight: 1.04, fontWeight: 700, color: WEISS, letterSpacing: "-0.03em", textWrap: "balance" }}>
           {woerter.map((w, i) => {
             const p = ein(t, 0.45 + i * 0.09, 0.6);
             return (
@@ -168,7 +168,7 @@ function Fallstudie({ s, t, dauer }: { s: Extract<Szene, { art: "fallstudie" }>;
           <span style={{ fontSize: 30, color: GRAU }}>{s.absender}</span>
           <span style={{ marginLeft: "auto", fontSize: 24, color: MATT, fontFamily: "var(--font-geist-mono), monospace" }}>neu</span>
         </div>
-        <p style={{ fontSize: nachLaenge(s.nachricht, [[68, 100], [95, 84], [125, 72]], 62), fontWeight: 700, lineHeight: 1.1, color: WEISS, letterSpacing: "-0.03em" }}>
+        <p style={{ fontSize: nachLaenge(s.nachricht, [[62, 100], [72, 84], [100, 74], [130, 64]], 56), fontWeight: 700, lineHeight: 1.1, color: WEISS, letterSpacing: "-0.03em" }}>
           {getippt("„", t, 1.3, 40)}
           {getippt(teile[0], t, 1.3, 20)}
           <span
@@ -414,9 +414,24 @@ function DemoKlassifikator({ s, t, dauer }: { s: Extract<Szene, { art: "demo_kla
     <>
       <Kopfzeile text={s.ueberschrift} t={t} />
       <div style={{ position: "absolute", left: 120, top: 236, width: 700 }}>
+        {s.anweisung && (
+          <Auf t={t} ab={0.3} style={{ marginBottom: 26 }}>
+            <p style={{ fontSize: 24, color: BLAU, fontFamily: "var(--font-geist-mono), monospace", letterSpacing: "0.2em", textTransform: "uppercase", marginBottom: 14 }}>Anweisung</p>
+            <div style={{ borderRadius: 16, border: `2px solid ${LINIE}`, background: FLAECHE, padding: "16px 22px" }}>
+              <p style={{ fontSize: 28, lineHeight: 1.3, color: "#e6eef8" }}>{s.anweisung}</p>
+            </div>
+          </Auf>
+        )}
         <Auf t={t} ab={0.4}>
-          <p style={{ fontSize: 24, color: TON.lernen, fontFamily: "var(--font-geist-mono), monospace", letterSpacing: "0.2em", textTransform: "uppercase", marginBottom: 16 }}>Beispiele mit Etikett</p>
+          <p style={{ fontSize: 24, color: TON.lernen, fontFamily: "var(--font-geist-mono), monospace", letterSpacing: "0.2em", textTransform: "uppercase", marginBottom: 16 }}>{s.beispiele.length > 0 ? "Beispiele mit Etikett" : "Beispiele"}</p>
         </Auf>
+        {s.beispiele.length === 0 && (
+          <Auf t={t} ab={0.8}>
+            <div style={{ borderRadius: 16, border: `2px dashed ${LINIE}`, padding: "22px 22px" }}>
+              <p style={{ fontSize: 27, color: GRAU }}>keine — das Modell bekommt nur die Anweisung</p>
+            </div>
+          </Auf>
+        )}
         <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
           {s.beispiele.map((b, i) => {
             const p = ein(t, 0.8 + i * 0.75, 0.5);
@@ -587,9 +602,9 @@ function Vergleich({ s, t, dauer }: { s: Extract<Szene, { art: "vergleich" }>; t
             <span style={{ display: "block", width: 70, height: 6, borderRadius: 3, background: farbe }} />
             <p style={{ marginTop: 26, fontSize: 52, fontWeight: 700, color: WEISS, letterSpacing: "-0.025em", lineHeight: 1.08 }}>{sp.titel}</p>
             {sp.zeit && <p style={{ marginTop: 10, fontSize: 24, color: farbe, fontFamily: "var(--font-geist-mono), monospace" }}>{sp.zeit}</p>}
-            <p style={{ marginTop: 30, fontSize: 34, lineHeight: 1.3, color: "#c9d4e4" }}>{sp.kern}</p>
+            <p style={{ marginTop: sp.zeit ? 22 : 30, fontSize: n === 3 ? nachLaenge(sp.kern, [[45, 34], [70, 30]], 27) : nachLaenge(sp.kern, [[90, 34]], 30), lineHeight: 1.3, color: "#c9d4e4" }}>{sp.kern}</p>
             <div style={{ position: "absolute", left: 40, right: 40, bottom: 40, borderTop: `2px solid ${LINIE}`, paddingTop: 26, opacity: ein(t, ab + 1.2, 0.5) }}>
-              <p style={{ fontSize: 22, color: MATT, fontFamily: "var(--font-geist-mono), monospace", letterSpacing: "0.18em", textTransform: "uppercase" }}>Am Satz</p>
+              <p style={{ fontSize: 22, color: MATT, fontFamily: "var(--font-geist-mono), monospace", letterSpacing: "0.18em", textTransform: "uppercase" }}>{s.etikett ?? "Am Satz"}</p>
               <p style={{ marginTop: 8, fontSize: 38, fontWeight: 700, color: farbe, lineHeight: 1.18 }}>{sp.urteil}</p>
             </div>
           </div>
@@ -668,12 +683,16 @@ function Prozess({ s, t, dauer }: { s: Extract<Szene, { art: "prozess" }>; t: nu
 // ——— Zusammenfassung ———
 
 function Zusammenfassung({ s, t, dauer }: { s: Extract<Szene, { art: "zusammenfassung" }>; t: number; dauer: number }) {
+  // Brauchen die Punkte zusammen mehr als sechs Zeilen, wird die Schrift kleiner — sonst rutscht der Ausblick in den Bereich der Untertitel.
+  const zeilen = s.punkte.reduce((a, punkt) => a + Math.ceil(Array.from(punkt).length / 60), 0);
+  const eng = zeilen > 6 || (zeilen > 5 && s.punkte.length > 4);
+  const schrift = eng ? 40 : 46;
   return (
-    <div style={{ position: "absolute", left: 120, top: 170, right: 120 }}>
+    <div style={{ position: "absolute", left: 120, top: eng ? 150 : 170, right: 120 }}>
       <Auf t={t} ab={0.2}>
         <p style={{ fontSize: 86, fontWeight: 700, color: WEISS, letterSpacing: "-0.03em" }}>{s.ueberschrift}</p>
       </Auf>
-      <div style={{ marginTop: 54, display: "flex", flexDirection: "column", gap: 32 }}>
+      <div style={{ marginTop: eng ? 44 : 54, display: "flex", flexDirection: "column", gap: eng ? 26 : 32 }}>
         {s.punkte.map((punkt, i) => {
           const p = ein(t, 0.9 + i * dauer * 0.16, 0.55);
           return (
@@ -681,13 +700,13 @@ function Zusammenfassung({ s, t, dauer }: { s: Extract<Szene, { art: "zusammenfa
               <span style={{ marginTop: 6, width: 46, height: 46, borderRadius: 23, flexShrink: 0, border: `3px solid ${BLAU}`, display: "flex", alignItems: "center", justifyContent: "center", color: BLAU, fontSize: 24, fontWeight: 700, fontFamily: "var(--font-geist-mono), monospace" }}>
                 {i + 1}
               </span>
-              <p style={{ fontSize: 46, lineHeight: 1.24, color: "#e6eef8", maxWidth: 1500 }}>{punkt}</p>
+              <p style={{ fontSize: schrift, lineHeight: 1.24, color: "#e6eef8", maxWidth: 1560 }}>{punkt}</p>
             </div>
           );
         })}
       </div>
       {s.ausblick && (
-        <Auf t={t} ab={dauer * 0.8} style={{ marginTop: 56 }}>
+        <Auf t={t} ab={dauer * 0.8} style={{ marginTop: eng ? 40 : 56 }}>
           <span style={{ display: "inline-block", fontSize: 30, color: BLAU, border: `2px solid ${BLAU}55`, borderRadius: 14, padding: "12px 26px" }}>{s.ausblick} →</span>
         </Auf>
       )}

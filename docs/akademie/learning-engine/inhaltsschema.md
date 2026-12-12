@@ -95,10 +95,10 @@ VTT-Datei — es gibt keine zweite Quelle.
 | `frage` | `ueberschrift`, `frage`, wahlweise `hinweis`; `haltepunkt: true` hält die Animation an |
 | `zeitstrahl` | `ueberschrift`, `von`, `bis`, `epochen` (`von`, `bis`, `titel`, `ton`), `ereignisse` (`jahr`, `titel`, `text`, `at`, wahlweise `ton`), `spuren` |
 | `demo_regel` | `ueberschrift`, `eingabe`, `regeln` (`wenn`, `dann`), `sonst`, `fazit` |
-| `demo_klassifikator` | `ueberschrift`, `eingabe`, `beispiele` (`text`, `label`), `verteilung` (`label`, `anteil`; Summe 1), `fazit`, `hinweis` |
+| `demo_klassifikator` | `ueberschrift`, `eingabe`, `beispiele` (`text`, `label`; auch keine — dann zeigt die Szene, dass nur die Anweisung vorliegt), wahlweise `anweisung` (Pflicht ohne Beispiele), `verteilung` (`label`, `anteil`; Summe 1), `fazit`, `hinweis` |
 | `demo_generator` | `ueberschrift`, `eingabe`, `ausgabe`, `fazit`, `hinweis` |
 | `netzwerk` | `ueberschrift`, `schichten` (Knoten je Schicht), `eingang`, `ausgang`, `fazit` |
-| `vergleich` | `ueberschrift`, 2–3 `spalten` (`titel`, wahlweise `zeit`, `kern`, `urteil`, `ton`) |
+| `vergleich` | `ueberschrift`, wahlweise `etikett` (die kleine Zeile über dem Urteil jeder Spalte, höchstens 28 Zeichen; ohne Angabe „Am Satz“), 2–3 `spalten` (`titel`, wahlweise `zeit`, `kern`, `urteil`, `ton`) |
 | `prozess` | `ueberschrift`, 2–4 `schritte` (`titel`, `text`, `ton`), `fazit` |
 | `zusammenfassung` | `ueberschrift`, 2–5 `punkte`, wahlweise `ausblick` |
 
@@ -108,10 +108,19 @@ VTT-Datei — es gibt keine zweite Quelle.
 `hinweis` ist an beiden Demonstrationen Pflicht, die wie eine Modellausgabe
 aussehen: Dort steht, dass die Darstellung schematisch ist und keine Messung.
 
+**Textlängen.** Die Bühne passt die Schrift an, wo Texte unterschiedlich
+lang sein dürfen: die Nachricht der Fallstudie, die Eingabe der
+Modell-Demonstration, der Kern der Vergleichsspalten, vier Prozessschritte
+und die Punkte der Zusammenfassung. Das verhindert Überläufe, ersetzt aber
+nicht den Blick auf die Bilder — kurze Texte bleiben das Ziel.
+
 Geprüft wird außerdem: keine doppelte Szenenkennung; keine Sprecherzeile
 beginnt nach dem Ende ihrer Szene; jedes Ereignis liegt im Zeitstrahl. Der
-Test `tests/lernen.ts` prüft zusätzlich, dass keine Zeile schneller als
-3,4 Wörter je Sekunde gelesen werden müsste.
+Test `tests/lernen.ts` prüft für jede Animation zusätzlich: keine Zeile
+schneller als 3,4 Wörter je Sekunde, Denkpause und Zusammenfassung
+vorhanden, die Punkte der Zusammenfassung stehen in der Textfassung, die
+Musterlösung der Produktionsmappe wird wörtlich gesprochen — und die
+Sprecheraufnahme passt Zeile für Zeile zum Sprechertext.
 
 ### 3.2 `prompt-studio`
 

@@ -125,7 +125,10 @@ const szene = z.discriminatedUnion("art", [
     art: z.literal("demo_klassifikator"),
     ueberschrift: text(2, 90),
     eingabe: text(2, 200),
-    beispiele: z.array(z.object({ text: text(2, 90), label: text(1, 30) })).min(2).max(6),
+    /** Die Anweisung, die dem Modell gegeben wird — steht über den Beispielen. */
+    anweisung: text(5, 160).optional(),
+    /** Beispiele mit Etikett. Keine Beispiele: Die Szene zeigt, dass nur die Anweisung vorliegt — dann ist `anweisung` Pflicht. */
+    beispiele: z.array(z.object({ text: text(2, 90), label: text(1, 30) })).max(6),
     verteilung: z.array(z.object({ label: text(1, 30), anteil: z.number().min(0).max(1) })).min(2).max(5),
     fazit: text(3, 200),
     hinweis: schematisch,
@@ -136,6 +139,8 @@ const szene = z.discriminatedUnion("art", [
     ...szenenkopf,
     art: z.literal("vergleich"),
     ueberschrift: text(2, 90),
+    /** Die kleine Zeile über dem Urteil jeder Spalte. Ohne Angabe: „Am Satz“. */
+    etikett: text(2, 28).optional(),
     spalten: z.array(z.object({ titel: text(2, 50), zeit: text(1, 40).optional(), kern: text(3, 160), urteil: text(2, 120), ton: z.enum(["regel", "lernen", "tief", "generativ"]) })).min(2).max(3),
   }),
   z.object({ ...szenenkopf, art: z.literal("prozess"), ueberschrift: text(2, 90), schritte: z.array(z.object({ titel: text(2, 40), text: text(3, 120), ton: z.enum(["regel", "lernen", "tief", "generativ"]) })).min(2).max(4), fazit: text(3, 200) }),
@@ -164,6 +169,7 @@ const motion = z
       if (s.art === "demo_klassifikator") {
         const summe = s.verteilung.reduce((a, v) => a + v.anteil, 0);
         if (Math.abs(summe - 1) > 0.001) ctx.addIssue({ code: "custom", path: ["szenen", i, "verteilung"], message: `Die Anteile ergeben ${summe.toFixed(3)}, nicht 1.` });
+        if (s.beispiele.length === 0 && !s.anweisung) ctx.addIssue({ code: "custom", path: ["szenen", i, "beispiele"], message: "Ohne Beispiele braucht die Szene eine Anweisung." });
       }
       if (s.art === "fallstudie" && s.markierung && !s.nachricht.includes(s.markierung)) {
         ctx.addIssue({ code: "custom", path: ["szenen", i, "markierung"], message: "Die markierte Stelle kommt in der Nachricht nicht vor." });

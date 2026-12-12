@@ -1,0 +1,452 @@
+{
+  "id": "02.01",
+  "moduleId": "02",
+  "type": "animated_video",
+  "template": "motion",
+  "version": 1,
+  "status": "draft",
+  "locale": "de-DE",
+  "title": "Die wichtigsten KI-Anbieter und Modelle",
+  "workingTitle": "AI Ecosystem",
+  "practiceCase": "Anbieter, Modell oder App?",
+  "minutes": 6,
+  "learningObjectives": [
+    "Du unterscheidest Anbieter, Modell und App — und nennst die Infrastruktur als vierte Ebene.",
+    "Du erklärst, warum dieselbe App verschieden antworten kann: gewähltes Modell, aktivierte Werkzeuge, Zufall.",
+    "Du versiehst Aussagen über KI-Produkte mit einem Stand."
+  ],
+  "sections": [
+    {
+      "type": "intro",
+      "title": "Einstieg",
+      "problem": "Zwei Kollegen verwenden dieselbe App und erhalten unterschiedliche Antworten.",
+      "body": "Dieselbe App, dieselbe Aufgabe — und zwei verschiedene Antworten. Wer hat recht? Vielleicht beide: Sie haben womöglich gar nicht mit demselben Modell gearbeitet.\n\nDie Animation dauert gut vier Minuten. An einer Stelle hält sie an und fragt dich etwas — nimm dir die Zeit.\n\nDie genannten Anbieter und Produkte sind echte Beispiele mit dem Stand Dezember 2026. Namen, Modelle und Funktionen ändern sich laufend. Talvera Teamevents und der Fall sind erfunden."
+    },
+    {
+      "type": "stage",
+      "title": "Animation",
+      "instruction": "Leertaste startet und hält an, die Pfeiltasten springen fünf Sekunden, M schaltet den Ton. Unter der Animation stehen Kapitel und Transkript. Die Stimme ist synthetisch erzeugt; der Sprechertext läuft als Untertitel mit."
+    },
+    {
+      "type": "transfer",
+      "title": "Übertragung",
+      "question": "Welches Modell und welche Werkzeuge waren bei deiner letzten KI-Antwort aktiv — und wo könntest du es nachsehen?",
+      "hint": "Nimm einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele. Was würdest du genauso machen, und an welcher Stelle brauchst du eine andere Entscheidung?"
+    }
+  ],
+  "assets": [
+    {
+      "id": "sprecher",
+      "kind": "audio",
+      "path": "02.01/sprecher.mp3"
+    }
+  ],
+  "runtimeAi": false,
+  "completionPolicy": "self_mark",
+  "featureFlags": [
+    "interaktive_lektionen"
+  ],
+  "sources": [
+    {
+      "title": "Produktionsmappe 02.01 · Arbeitsfassung 01",
+      "note": "Praxisfall „Anbieter, Modell oder App?“, Auftrag und Musterlösung."
+    },
+    {
+      "title": "Mistral AI Help Center: Le Chat is now Vibe",
+      "url": "https://help.mistral.ai/en/articles/682992-le-chat-is-now-vibe",
+      "note": "Umbenennung der App. Abruf am 12.12.2026."
+    },
+    {
+      "title": "Google AI for Developers: Gemini models",
+      "url": "https://ai.google.dev/gemini-api/docs/models",
+      "note": "Modelle der Gemini-Reihe. Abruf am 12.12.2026."
+    }
+  ],
+  "review": {
+    "editorial": false,
+    "technical": false,
+    "legal": false
+  },
+  "alternative": "# Die wichtigsten KI-Anbieter und Modelle\n\nWer mit KI arbeitet, begegnet vielen Namen. Dahinter stecken meist drei verschiedene Dinge: ein **Anbieter**, ein **Modell** und eine **App** — und darunter die Infrastruktur, auf der alles läuft.\n\n## Der Praxisfall: Anbieter, Modell oder App?\n\nBei Talvera Teamevents fällt etwas auf: **„Zwei Kollegen verwenden dieselbe App und erhalten unterschiedliche Antworten.“**\n\nDieselbe App — das steht fest. Ob auch dasselbe Modell geantwortet hat, steht nirgends.\n\nDie Aufgabe: Erstelle drei Vergleichsspalten für Anbieter, gewähltes Modell und aktivierte Werkzeuge.\n\n## Vier Ebenen\n\n| Ebene | Was sie ist |\n| --- | --- |\n| Infrastruktur | Rechenzentren und Chips, auf denen alles läuft |\n| Anbieter | das Unternehmen, das Modelle entwickelt und betreibt |\n| Modell | verarbeitet deine Eingabe und erzeugt die Antwort |\n| App | die Oberfläche, in der du schreibst |\n\nWas du siehst, ist die App. Was antwortet, ist das Modell.\n\n## Drei Beispiele · Stand Dezember 2026\n\n| Anbieter | App | Modelle |\n| --- | --- | --- |\n| OpenAI | ChatGPT | GPT-Reihe |\n| Anthropic | Claude | Claude-Reihe |\n| Google | Gemini | Gemini-Reihe |\n\nBei zwei der drei heißen App und Modelle gleich. Darum werden Anbieter, App und Modell so leicht verwechselt.\n\nSolche Zuordnungen gelten immer nur für einen Zeitpunkt. Der französische Anbieter Mistral zum Beispiel hat seine App umbenannt: Aus „Le Chat“ wurde „Vibe“. Zu jeder Aussage über ein KI-Produkt gehört deshalb ein Datum.\n\n## Die drei Spalten\n\n| Spalte | Befund für die beiden Kollegen |\n| --- | --- |\n| Anbieter | Bei beiden derselbe — es ist dieselbe App. Kein Unterschied. |\n| Gewähltes Modell | In vielen Apps lässt sich zwischen mehreren Modellen wählen. Unbekannt — nachsehen. |\n| Aktivierte Werkzeuge | Eine zugeschaltete Suche kann zusätzliche Quellen liefern. Unbekannt — nachsehen. |\n\n**Die App ist die Oberfläche. Das Modell verarbeitet die Eingabe. Eine zugeschaltete Suche kann zusätzliche Quellen liefern. Ohne diese Angaben vergleichen wir ganze Arbeitsumgebungen.**\n\n## Die Gegenprobe\n\nAngenommen, Modell und Werkzeuge sind bei beiden gleich. Auch dann können zwei Antworten leicht voneinander abweichen, denn ein Sprachmodell wählt seine Wörter mit einem Anteil Zufall. Große Unterschiede aber deuten auf eine andere Umgebung: ein anderes Modell, eine Suche, ein anderer Gesprächsverlauf.\n\n## Das nimmst du mit\n\n- Anbieter, Modell und App sind drei verschiedene Dinge — auch wenn sie gleich heißen.\n- Was du siehst, ist die App. Was antwortet, ist das Modell.\n- Werkzeuge wie eine Suche verändern, worauf sich eine Antwort stützt.\n- Wer Antworten vergleicht, notiert Modell, Werkzeuge und Datum.\n\n## Übertragung\n\nWelches Modell und welche Werkzeuge waren bei deiner letzten KI-Antwort aktiv — und wo könntest du es nachsehen?\n",
+  "next": "02.02",
+  "content": {
+    "fps": 30,
+    "ton": "sprecher",
+    "szenen": [
+      {
+        "id": "titel",
+        "art": "titel",
+        "dauer": 12,
+        "kapitel": "Einstieg",
+        "kennung": "02.01",
+        "titel": "Die wichtigsten KI-Anbieter und Modelle",
+        "untertitel": "Anbieter, Modell, App — drei Dinge, oft ein Name",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Wer mit KI arbeitet, begegnet vielen Namen."
+          },
+          {
+            "at": 4.4,
+            "text": "Dahinter stecken meist drei verschiedene Dinge: ein Anbieter, ein Modell und eine App."
+          }
+        ]
+      },
+      {
+        "id": "fall",
+        "art": "fallstudie",
+        "dauer": 19,
+        "kapitel": "Der Praxisfall",
+        "ueberschrift": "Zwei Kollegen, eine App",
+        "absender": "Talvera Teamevents · Büro",
+        "nachricht": "Zwei Kollegen verwenden dieselbe App und erhalten unterschiedliche Antworten.",
+        "markierung": "dieselbe App",
+        "notizen": [
+          {
+            "at": 10.3,
+            "text": "Dieselbe App — steht da"
+          },
+          {
+            "at": 13.8,
+            "text": "Dasselbe Modell? — steht nicht da"
+          }
+        ],
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Bei Talvera Teamevents fällt etwas auf."
+          },
+          {
+            "at": 4.1,
+            "text": "Zwei Kollegen verwenden dieselbe App und erhalten unterschiedliche Antworten."
+          },
+          {
+            "at": 10.3,
+            "text": "Dieselbe App — das steht fest."
+          },
+          {
+            "at": 13.8,
+            "text": "Ob auch dasselbe Modell geantwortet hat, steht nirgends."
+          }
+        ]
+      },
+      {
+        "id": "denkpause",
+        "art": "frage",
+        "dauer": 12,
+        "ueberschrift": "Denkpause",
+        "haltepunkt": true,
+        "frage": "Woran kann es liegen, wenn dieselbe App verschieden antwortet?",
+        "hinweis": "Drei Spalten: Anbieter, gewähltes Modell, aktivierte Werkzeuge.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Halte hier für einen Moment an."
+          },
+          {
+            "at": 4.0,
+            "text": "Erstelle drei Vergleichsspalten für Anbieter, gewähltes Modell und aktivierte Werkzeuge."
+          }
+        ]
+      },
+      {
+        "id": "ebenen",
+        "art": "prozess",
+        "dauer": 25,
+        "kapitel": "Vier Ebenen",
+        "ueberschrift": "Vier Ebenen — von unten nach oben",
+        "schritte": [
+          {
+            "titel": "Infrastruktur",
+            "text": "Rechenzentren und Chips, auf denen alles läuft.",
+            "ton": "regel"
+          },
+          {
+            "titel": "Anbieter",
+            "text": "Entwickelt und betreibt Modelle.",
+            "ton": "lernen"
+          },
+          {
+            "titel": "Modell",
+            "text": "Verarbeitet die Eingabe, erzeugt die Antwort.",
+            "ton": "generativ"
+          },
+          {
+            "titel": "App",
+            "text": "Die Oberfläche, in der du schreibst.",
+            "ton": "tief"
+          }
+        ],
+        "fazit": "Was du siehst, ist die App. Was antwortet, ist das Modell.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Fangen wir unten an. Die Infrastruktur: Rechenzentren und Chips, auf denen alles läuft."
+          },
+          {
+            "at": 7.4,
+            "text": "Darüber der Anbieter: das Unternehmen, das Modelle entwickelt und betreibt."
+          },
+          {
+            "at": 13.5,
+            "text": "Dann das Modell. Es verarbeitet deine Eingabe und erzeugt die Antwort."
+          },
+          {
+            "at": 19.2,
+            "text": "Und ganz oben die App: die Oberfläche, in der du schreibst."
+          }
+        ]
+      },
+      {
+        "id": "beispiele",
+        "art": "vergleich",
+        "dauer": 34,
+        "ueberschrift": "Drei Beispiele · Stand Dezember 2026",
+        "etikett": "Modelle",
+        "spalten": [
+          {
+            "titel": "OpenAI",
+            "zeit": "Anbieter",
+            "kern": "App: ChatGPT",
+            "urteil": "GPT-Reihe",
+            "ton": "lernen"
+          },
+          {
+            "titel": "Anthropic",
+            "zeit": "Anbieter",
+            "kern": "App: Claude",
+            "urteil": "Claude-Reihe",
+            "ton": "generativ"
+          },
+          {
+            "titel": "Google",
+            "zeit": "Anbieter",
+            "kern": "App: Gemini",
+            "urteil": "Gemini-Reihe",
+            "ton": "tief"
+          }
+        ],
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Drei Beispiele, Stand Dezember 2026."
+          },
+          {
+            "at": 4.8,
+            "text": "OpenAI ist der Anbieter, ChatGPT die App, und die Modelle tragen meist den Namen GPT."
+          },
+          {
+            "at": 13.8,
+            "text": "Bei Anthropic heißen App und Modelle gleich: Claude."
+          },
+          {
+            "at": 19.7,
+            "text": "Genauso bei Google: Die App heißt Gemini, die Modelle auch."
+          },
+          {
+            "at": 26.2,
+            "text": "Darum werden Anbieter, App und Modell so leicht verwechselt."
+          }
+        ]
+      },
+      {
+        "id": "stand",
+        "art": "definition",
+        "dauer": 19,
+        "begriff": "Stand",
+        "erklaerung": "Namen, Modelle und Funktionen ändern sich laufend. Zu jeder Aussage über ein KI-Produkt gehört ein Datum.",
+        "beispiel": "Mistral: Aus der App „Le Chat“ wurde „Vibe“.",
+        "ton": "tief",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Solche Zuordnungen gelten immer nur für einen Zeitpunkt."
+          },
+          {
+            "at": 5.3,
+            "text": "Der französische Anbieter Mistral zum Beispiel hat seine App umbenannt: Aus Le Chat wurde Vibe."
+          },
+          {
+            "at": 12.7,
+            "text": "Zu jeder Aussage über ein KI-Produkt gehört deshalb ein Datum."
+          }
+        ]
+      },
+      {
+        "id": "spalten",
+        "art": "vergleich",
+        "dauer": 22,
+        "kapitel": "Auflösung",
+        "ueberschrift": "Die drei Spalten",
+        "etikett": "Befund",
+        "spalten": [
+          {
+            "titel": "Anbieter",
+            "kern": "Bei beiden derselbe — es ist dieselbe App.",
+            "urteil": "Kein Unterschied.",
+            "ton": "regel"
+          },
+          {
+            "titel": "Gewähltes Modell",
+            "kern": "In vielen Apps lässt sich zwischen mehreren Modellen wählen.",
+            "urteil": "Unbekannt — nachsehen.",
+            "ton": "generativ"
+          },
+          {
+            "titel": "Aktivierte Werkzeuge",
+            "kern": "Eine zugeschaltete Suche kann zusätzliche Quellen liefern.",
+            "urteil": "Unbekannt — nachsehen.",
+            "ton": "lernen"
+          }
+        ],
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Zurück zu den beiden Kollegen und den drei Spalten."
+          },
+          {
+            "at": 4.9,
+            "text": "Der Anbieter ist bei beiden derselbe."
+          },
+          {
+            "at": 8.4,
+            "text": "Aber welches Modell war jeweils ausgewählt? In vielen Apps gibt es mehrere."
+          },
+          {
+            "at": 14.5,
+            "text": "Und war bei einem die Suche zugeschaltet? Sie kann zusätzliche Quellen liefern."
+          }
+        ]
+      },
+      {
+        "id": "umgebung",
+        "art": "prozess",
+        "dauer": 18,
+        "ueberschrift": "Was eine Antwort bestimmt",
+        "schritte": [
+          {
+            "titel": "App",
+            "text": "Die Oberfläche.",
+            "ton": "tief"
+          },
+          {
+            "titel": "Modell",
+            "text": "Verarbeitet die Eingabe.",
+            "ton": "generativ"
+          },
+          {
+            "titel": "Werkzeuge",
+            "text": "Eine zugeschaltete Suche liefert zusätzliche Quellen.",
+            "ton": "lernen"
+          }
+        ],
+        "fazit": "Ohne diese Angaben vergleichen wir ganze Arbeitsumgebungen.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Die App ist die Oberfläche."
+          },
+          {
+            "at": 4.0,
+            "text": "Das Modell verarbeitet die Eingabe."
+          },
+          {
+            "at": 7.5,
+            "text": "Eine zugeschaltete Suche kann zusätzliche Quellen liefern."
+          },
+          {
+            "at": 12.4,
+            "text": "Ohne diese Angaben vergleichen wir ganze Arbeitsumgebungen."
+          }
+        ]
+      },
+      {
+        "id": "gegenprobe",
+        "art": "vergleich",
+        "dauer": 26,
+        "ueberschrift": "Gegenprobe: alles gleich eingestellt?",
+        "etikett": "Folge",
+        "spalten": [
+          {
+            "titel": "Gleiche Umgebung",
+            "kern": "Selbes Modell, selbe Werkzeuge, selbe Frage.",
+            "urteil": "Antworten können leicht abweichen — ein Anteil Zufall gehört dazu.",
+            "ton": "lernen"
+          },
+          {
+            "titel": "Andere Umgebung",
+            "kern": "Anderes Modell, Suche an oder aus, anderer Gesprächsverlauf.",
+            "urteil": "Antworten weichen deutlich ab — verglichen werden Umgebungen.",
+            "ton": "generativ"
+          }
+        ],
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Die Gegenprobe: Angenommen, Modell und Werkzeuge sind bei beiden gleich."
+          },
+          {
+            "at": 6.4,
+            "text": "Auch dann können zwei Antworten leicht voneinander abweichen, denn ein Sprachmodell wählt seine Wörter mit einem Anteil Zufall."
+          },
+          {
+            "at": 16.0,
+            "text": "Große Unterschiede aber deuten auf eine andere Umgebung: ein anderes Modell, eine Suche, ein anderer Gesprächsverlauf."
+          }
+        ]
+      },
+      {
+        "id": "fazit",
+        "art": "zusammenfassung",
+        "dauer": 24,
+        "kapitel": "Zusammenfassung",
+        "ueberschrift": "Das nimmst du mit",
+        "punkte": [
+          "Anbieter, Modell und App sind drei verschiedene Dinge — auch wenn sie gleich heißen.",
+          "Was du siehst, ist die App. Was antwortet, ist das Modell.",
+          "Werkzeuge wie eine Suche verändern, worauf sich eine Antwort stützt.",
+          "Wer Antworten vergleicht, notiert Modell, Werkzeuge und Datum."
+        ],
+        "ausblick": "Weiter mit 02.02 · ChatGPT – Funktionen und Einsatzmöglichkeiten",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Anbieter, Modell und App sind drei verschiedene Dinge — auch wenn sie gleich heißen."
+          },
+          {
+            "at": 7.2,
+            "text": "Was du siehst, ist die App. Was antwortet, ist das Modell."
+          },
+          {
+            "at": 12.1,
+            "text": "Werkzeuge wie eine Suche verändern, worauf sich eine Antwort stützt."
+          },
+          {
+            "at": 17.7,
+            "text": "Wer Antworten vergleicht, notiert Modell, Werkzeuge und Datum."
+          }
+        ]
+      },
+      {
+        "id": "transfer",
+        "art": "frage",
+        "dauer": 14,
+        "kapitel": "Übertragung",
+        "ueberschrift": "Jetzt dein Fall",
+        "haltepunkt": false,
+        "frage": "Welches Modell und welche Werkzeuge waren bei deiner letzten KI-Antwort aktiv — und wo könntest du es nachsehen?",
+        "hinweis": "Nimm einen eigenen Fall und ersetze die Angaben durch erfundene.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Nimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele."
+          },
+          {
+            "at": 6.9,
+            "text": "Welches Modell und welche Werkzeuge waren bei deiner letzten KI-Antwort aktiv?"
+          }
+        ]
+      }
+    ]
+  }
+}

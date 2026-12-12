@@ -155,7 +155,7 @@ nicht gelesen.
 | 0 | Befund, Referenzdesign | dieses Dokument |
 | 1 | Lektionsrahmen, Inhaltsschema, Verwaltung, Bühne, drei Referenzlektionen | gebaut und technisch geprüft; redaktionelle und rechtliche Abnahme offen — siehe [Abnahmebericht](abnahme-referenzlektionen.md) |
 | 2 | LLM Explorer (01.05), Prompt-Prüfstand (03.08), Vorlagenbibliothek (03.10); weitere Lektionen auf der Werkbank (03.06, 10.02, 10.10); Ton für Animationen | gebaut und technisch geprüft, alle sechs als Entwurf; redaktionelle und rechtliche Abnahme offen — siehe Abnahmebericht, Abschnitt 9 |
-| 3 | Weitere Animationen aus den Szenenvorlagen | begonnen: 10.01 und 01.02 liegen als Entwurf mit Arbeitsstimme vor, 17 offen |
+| 3 | Weitere Animationen aus den Szenenvorlagen | sieben liegen als Entwurf mit Arbeitsstimme vor (01.02, 02.01, 03.03, 03.05, 10.01, 11.01, 11.02), 12 offen |
 | 4 | Weitere Vorlagen: Rechner (14.01, 14.03, 07.08, 02.08 als Entwurf), danach Matrix, Vergleich, Szenario, Datenlabor, Agent, Datenbank, Software, Sicherheit, Workspace | begonnen: eine von zehn Vorlagen gebaut |
 | 5 | Barrierefreiheit im Ganzen, rechtliche Freigabe, Import in den Kurs | danach |
 
@@ -214,12 +214,12 @@ Verwaltung unter „Lektionsinhalte“.
 | 01.02 | Eine neue technologische Ära | A | motion | **Entwurf** (mit Arbeitsstimme) |
 | 01.04 | Die Geschichte und Evolution der KI | A | motion | **Referenz** |
 | 01.05 | Wie moderne Sprachmodelle funktionieren | I | llm-explorer | **Entwurf** |
-| 02.01 | Die wichtigsten KI-Anbieter und Modelle | A | motion | Vorlage da |
+| 02.01 | Die wichtigsten KI-Anbieter und Modelle | A | motion | **Entwurf** (mit Arbeitsstimme) |
 | 02.08 | Abonnements, APIs und KI-Kosten verstehen | I | rechner | **Entwurf** |
 | 02.09 | Welches KI-Modell für welche Aufgabe? | I | vergleich | offen |
 | 03.02 | Die Anatomie eines professionellen Prompts | I | prompt-studio | **Referenz** |
-| 03.03 | Rollen, Kontext, Ziele und Anforderungen | A | motion | Vorlage da |
-| 03.05 | Zero-Shot und Few-Shot Prompting | A | motion | Vorlage da |
+| 03.03 | Rollen, Kontext, Ziele und Anforderungen | A | motion | **Entwurf** (mit Arbeitsstimme) |
+| 03.05 | Zero-Shot und Few-Shot Prompting | A | motion | **Entwurf** (mit Arbeitsstimme) |
 | 03.06 | Komplexe Aufgaben systematisch zerlegen | I | workflow-lab | **Entwurf** |
 | 03.08 | Prompts testen, bewerten und optimieren | I | prompt-test | **Entwurf** (eigene Vorlage statt Prompt Studio) |
 | 03.10 | Ein eigenes professionelles Prompt-System aufbauen | I | vorlagen | **Entwurf** (eigene Vorlage statt Prompt Studio) |
@@ -241,8 +241,8 @@ Verwaltung unter „Lektionsinhalte“.
 | 10.03 | APIs, Webhooks und Schnittstellen verstehen | A | motion | Vorlage da, Szene „Datenpakete“ fehlt |
 | 10.04 | Trigger, Aktionen, Bedingungen und Datenflüsse | I | workflow-lab | **Referenz** |
 | 10.10 | Fehlerbehandlung, Sicherheit und Monitoring | I | workflow-lab | **Entwurf** |
-| 11.01 | Was ein KI-Agent wirklich ist | A | motion | Vorlage da |
-| 11.02 | Chatbots, Workflows und autonome Agenten | A | motion | Vorlage da |
+| 11.01 | Was ein KI-Agent wirklich ist | A | motion | **Entwurf** (mit Arbeitsstimme) |
+| 11.02 | Chatbots, Workflows und autonome Agenten | A | motion | **Entwurf** (mit Arbeitsstimme) |
 | 11.04 | Wissensdatenbanken und RAG | A | motion | Vorlage da |
 | 11.05 | Memory und Kontextmanagement | I | agent | offen |
 | 11.06 | MCP und die Vernetzung von KI-Systemen | A | motion | Vorlage da |

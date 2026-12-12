@@ -1,0 +1,408 @@
+{
+  "id": "11.02",
+  "moduleId": "11",
+  "type": "animated_video",
+  "template": "motion",
+  "version": 1,
+  "status": "draft",
+  "locale": "de-DE",
+  "title": "Chatbots, Workflows und autonome Agenten",
+  "workingTitle": "Three Approaches",
+  "practiceCase": "Drei Wege zum selben Ergebnis",
+  "minutes": 5,
+  "learningObjectives": [
+    "Du unterscheidest Chatbot, Workflow und Agent danach, wer die Schritte festlegt.",
+    "Du vergleichst die drei nach Kontrolle und Flexibilität.",
+    "Du wählst für eine Aufgabe den passenden Automatisierungsgrad — und begründest ihn."
+  ],
+  "sections": [
+    {
+      "type": "intro",
+      "title": "Einstieg",
+      "problem": "Jeden Morgen soll eine Liste offener Räume erscheinen.",
+      "body": "Ein einfacher Wunsch — und drei Systeme, die ihn erfüllen könnten. Welches ist das richtige?\n\nDie Animation dauert gut vier Minuten. An einer Stelle hält sie an und fragt dich etwas — nimm dir die Zeit. Talvera Teamevents und der Fall sind erfunden."
+    },
+    {
+      "type": "stage",
+      "title": "Animation",
+      "instruction": "Leertaste startet und hält an, die Pfeiltasten springen fünf Sekunden, M schaltet den Ton. Unter der Animation stehen Kapitel und Transkript. Die Stimme ist synthetisch erzeugt; der Sprechertext läuft als Untertitel mit."
+    },
+    {
+      "type": "transfer",
+      "title": "Übertragung",
+      "question": "Welche deiner Aufgaben ist eine Einzelfrage, welche ein fester Ablauf — und wo wechseln die Quellen wirklich?",
+      "hint": "Nimm einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele. Was würdest du genauso machen, und an welcher Stelle brauchst du eine andere Entscheidung?"
+    }
+  ],
+  "assets": [
+    {
+      "id": "sprecher",
+      "kind": "audio",
+      "path": "11.02/sprecher.mp3"
+    }
+  ],
+  "runtimeAi": false,
+  "completionPolicy": "self_mark",
+  "featureFlags": [
+    "interaktive_lektionen"
+  ],
+  "sources": [
+    {
+      "title": "Produktionsmappe 11.02 · Arbeitsfassung 01",
+      "note": "Praxisfall „Drei Wege zum selben Ergebnis“, Auftrag und Musterlösung."
+    }
+  ],
+  "review": {
+    "editorial": false,
+    "technical": false,
+    "legal": false
+  },
+  "alternative": "# Chatbots, Workflows und autonome Agenten\n\nChatbot, Workflow, Agent: drei Wörter, die oft durcheinandergehen. Der Unterschied liegt darin, wer die Schritte festlegt — und wie viel Kontrolle du behältst.\n\n## Der Praxisfall: Drei Wege zum selben Ergebnis\n\nBei Talvera Teamevents gibt es einen Wunsch: **„Jeden Morgen soll eine Liste offener Räume erscheinen.“**\n\n„Jeden Morgen“ — also regelmäßig. „Eine Liste“ — also immer in derselben Form.\n\nDie Aufgabe: Vergleiche eine Chatantwort, eine geplante Abfrage und eine freie Recherche.\n\n## Drei Wege\n\n| | Wie es arbeitet | Wer legt die Schritte fest? |\n| --- | --- | --- |\n| **Chatbot** — auf Zuruf | antwortet auf eine Frage, wenn jemand fragt | du, mit jeder Frage neu |\n| **Workflow** — nach Plan | führt jeden Morgen dieselben Schritte aus | du, einmal vorab |\n| **Agent** — auf ein Ziel hin | entscheidet selbst, was er als Nächstes tut | das System, in deinen Grenzen |\n\n## Die geplante Abfrage\n\n1. **07:00** — der Zeitplan startet den Ablauf.\n2. **Lesen** — Raumtabelle abrufen.\n3. **Filtern** — nur offene Räume behalten.\n4. **Senden** — Liste an das Team.\n\nFeste Schritte, jeden Tag gleich — und jeder Schritt lässt sich prüfen.\n\n## Kontrolle gegen Flexibilität\n\n| | Stärke | Preis dafür |\n| --- | --- | --- |\n| Chatbot | flexibel in der Frage | nur auf Zuruf: Niemand fragt — nichts erscheint |\n| Workflow | volle Kontrolle: Jeder Schritt steht fest | kann nur, was vorgesehen ist |\n| Agent | findet Wege, die niemand vorab beschrieben hat | der Weg steht vorher nicht fest |\n\n## Welcher Weg wozu passt\n\n**Bei einer vollständigen Raumtabelle reicht ein geplanter Workflow. Ein Chat hilft bei einer Einzelfrage. Erst wechselnde Informationsquellen machen eine Auswahl des nächsten Werkzeugs interessant.**\n\n- **Einzelfrage** („Ist Raum Nord heute frei?“): ein Chat genügt.\n- **Fester Ablauf** (jeden Morgen dieselbe Liste aus einer Tabelle): ein Workflow.\n- **Wechselnde Quellen** (mal Tabelle, mal Plan, mal Nachfrage): erst hier ein Agent.\n\nSo viel Automatik wie nötig, so wenig Freiheit wie möglich.\n\n## Die Gegenprobe\n\nAngenommen, die Raumtabelle ist nicht vollständig: Manche Räume stehen nur im Gebäudeplan, andere muss man erfragen. Dann reicht der feste Ablauf nicht mehr — und die Auswahl des nächsten Werkzeugs wird zur eigentlichen Aufgabe. Das ist die Stelle für einen Agenten, mit Zielen, Grenzen und Abbruchregel.\n\n## Das nimmst du mit\n\n- Chatbot: auf Zuruf. Workflow: nach Plan. Agent: auf ein Ziel hin.\n- Je mehr das System selbst entscheidet, desto weniger steht der Weg vorher fest.\n- Für feste, wiederkehrende Aufgaben reicht ein Workflow.\n- Ein Agent lohnt sich erst, wenn die Quellen wechseln.\n\n## Übertragung\n\nWelche deiner Aufgaben ist eine Einzelfrage, welche ein fester Ablauf — und wo wechseln die Quellen wirklich?\n",
+  "next": "11.03",
+  "content": {
+    "fps": 30,
+    "ton": "sprecher",
+    "szenen": [
+      {
+        "id": "titel",
+        "art": "titel",
+        "dauer": 14,
+        "kapitel": "Einstieg",
+        "kennung": "11.02",
+        "titel": "Chatbots, Workflows und autonome Agenten",
+        "untertitel": "Drei Wege zum selben Ergebnis",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Chatbot, Workflow, Agent: drei Wörter, die oft durcheinandergehen."
+          },
+          {
+            "at": 6.0,
+            "text": "Der Unterschied liegt darin, wer die Schritte festlegt — und wie viel Kontrolle du behältst."
+          }
+        ]
+      },
+      {
+        "id": "fall",
+        "art": "fallstudie",
+        "dauer": 16,
+        "kapitel": "Der Praxisfall",
+        "ueberschrift": "Ein Wunsch aus dem Team",
+        "absender": "Talvera Teamevents · Wunsch",
+        "nachricht": "Jeden Morgen soll eine Liste offener Räume erscheinen.",
+        "markierung": "Jeden Morgen",
+        "notizen": [
+          {
+            "at": 9.1,
+            "text": "Regelmäßig"
+          },
+          {
+            "at": 11.5,
+            "text": "Immer dieselbe Form"
+          }
+        ],
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Bei Talvera Teamevents gibt es einen Wunsch."
+          },
+          {
+            "at": 4.4,
+            "text": "Jeden Morgen soll eine Liste offener Räume erscheinen."
+          },
+          {
+            "at": 9.1,
+            "text": "Jeden Morgen — also regelmäßig. Eine Liste — also immer in derselben Form."
+          }
+        ]
+      },
+      {
+        "id": "denkpause",
+        "art": "frage",
+        "dauer": 11,
+        "ueberschrift": "Denkpause",
+        "haltepunkt": true,
+        "frage": "Welcher der drei Wege passt zu diesem Wunsch — und warum?",
+        "hinweis": "Chatantwort, geplante Abfrage, freie Recherche.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Halte hier für einen Moment an."
+          },
+          {
+            "at": 4.0,
+            "text": "Vergleiche eine Chatantwort, eine geplante Abfrage und eine freie Recherche."
+          }
+        ]
+      },
+      {
+        "id": "drei",
+        "art": "vergleich",
+        "dauer": 19,
+        "kapitel": "Drei Wege",
+        "ueberschrift": "Drei Wege zum selben Ergebnis",
+        "etikett": "Wer legt fest?",
+        "spalten": [
+          {
+            "titel": "Chatbot",
+            "zeit": "auf Zuruf",
+            "kern": "Antwortet auf eine Frage — wenn jemand fragt.",
+            "urteil": "Du, mit jeder Frage neu.",
+            "ton": "generativ"
+          },
+          {
+            "titel": "Workflow",
+            "zeit": "nach Plan",
+            "kern": "Führt jeden Morgen dieselben Schritte aus.",
+            "urteil": "Du, einmal vorab.",
+            "ton": "regel"
+          },
+          {
+            "titel": "Agent",
+            "zeit": "auf ein Ziel hin",
+            "kern": "Entscheidet selbst, was er als Nächstes tut.",
+            "urteil": "Das System, in deinen Grenzen.",
+            "ton": "lernen"
+          }
+        ],
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Drei Systeme könnten die Liste liefern."
+          },
+          {
+            "at": 4.1,
+            "text": "Ein Chatbot antwortet, wenn ihn jemand fragt."
+          },
+          {
+            "at": 8.1,
+            "text": "Ein Workflow läuft nach Plan: jeden Morgen dieselben Schritte."
+          },
+          {
+            "at": 13.3,
+            "text": "Ein Agent bekommt ein Ziel und sucht sich seinen Weg selbst."
+          }
+        ]
+      },
+      {
+        "id": "workflow",
+        "art": "prozess",
+        "dauer": 19,
+        "ueberschrift": "Die geplante Abfrage",
+        "schritte": [
+          {
+            "titel": "07:00",
+            "text": "Der Zeitplan startet den Ablauf.",
+            "ton": "regel"
+          },
+          {
+            "titel": "Lesen",
+            "text": "Raumtabelle abrufen.",
+            "ton": "regel"
+          },
+          {
+            "titel": "Filtern",
+            "text": "Nur offene Räume behalten.",
+            "ton": "regel"
+          },
+          {
+            "titel": "Senden",
+            "text": "Liste an das Team.",
+            "ton": "lernen"
+          }
+        ],
+        "fazit": "Feste Schritte, jeden Tag gleich — und jeder Schritt lässt sich prüfen.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Für den Workflow sieht das so aus."
+          },
+          {
+            "at": 4.0,
+            "text": "Um sieben Uhr startet er von selbst."
+          },
+          {
+            "at": 7.5,
+            "text": "Er liest die Raumtabelle, filtert die offenen Räume und verschickt die Liste."
+          },
+          {
+            "at": 13.7,
+            "text": "Jeden Tag gleich. Du weißt vorher, was passiert."
+          }
+        ]
+      },
+      {
+        "id": "kontrolle",
+        "art": "vergleich",
+        "dauer": 25,
+        "kapitel": "Kontrolle und Flexibilität",
+        "ueberschrift": "Kontrolle gegen Flexibilität",
+        "etikett": "Preis dafür",
+        "spalten": [
+          {
+            "titel": "Chatbot",
+            "kern": "Flexibel in der Frage, aber nur auf Zuruf.",
+            "urteil": "Niemand fragt — nichts erscheint.",
+            "ton": "generativ"
+          },
+          {
+            "titel": "Workflow",
+            "kern": "Volle Kontrolle: Jeder Schritt steht fest.",
+            "urteil": "Kann nur, was vorgesehen ist.",
+            "ton": "regel"
+          },
+          {
+            "titel": "Agent",
+            "kern": "Flexibel: findet Wege, die niemand vorab beschrieben hat.",
+            "urteil": "Der Weg steht vorher nicht fest.",
+            "ton": "lernen"
+          }
+        ],
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Vergleichen wir Kontrolle und Flexibilität."
+          },
+          {
+            "at": 4.4,
+            "text": "Beim Workflow steht jeder Schritt fest. Dafür kann er nur, was vorgesehen ist."
+          },
+          {
+            "at": 10.6,
+            "text": "Der Agent kommt mit Unvorhergesehenem zurecht. Dafür weißt du nicht vorher, welchen Weg er nimmt."
+          },
+          {
+            "at": 18.2,
+            "text": "Der Chatbot wartet auf deine Frage — von selbst erscheint nichts."
+          }
+        ]
+      },
+      {
+        "id": "aufloesung",
+        "art": "prozess",
+        "dauer": 18,
+        "kapitel": "Auflösung",
+        "ueberschrift": "Welcher Weg wozu passt",
+        "schritte": [
+          {
+            "titel": "Einzelfrage",
+            "text": "„Ist Raum Nord heute frei?“ — ein Chat genügt.",
+            "ton": "generativ"
+          },
+          {
+            "titel": "Fester Ablauf",
+            "text": "Jeden Morgen dieselbe Liste aus einer Tabelle — ein Workflow.",
+            "ton": "regel"
+          },
+          {
+            "titel": "Wechselnde Quellen",
+            "text": "Mal Tabelle, mal Plan, mal Nachfrage — erst hier ein Agent.",
+            "ton": "lernen"
+          }
+        ],
+        "fazit": "So viel Automatik wie nötig, so wenig Freiheit wie möglich.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Bei einer vollständigen Raumtabelle reicht ein geplanter Workflow."
+          },
+          {
+            "at": 6.0,
+            "text": "Ein Chat hilft bei einer Einzelfrage."
+          },
+          {
+            "at": 9.5,
+            "text": "Erst wechselnde Informationsquellen machen eine Auswahl des nächsten Werkzeugs interessant."
+          }
+        ]
+      },
+      {
+        "id": "gegenprobe",
+        "art": "vergleich",
+        "dauer": 21,
+        "ueberschrift": "Gegenprobe: Die Tabelle ist lückenhaft",
+        "etikett": "Passender Weg",
+        "spalten": [
+          {
+            "titel": "Vollständige Tabelle",
+            "kern": "Alle Räume, immer am selben Ort.",
+            "urteil": "Workflow.",
+            "ton": "regel"
+          },
+          {
+            "titel": "Lückenhafte Tabelle",
+            "kern": "Angaben verteilt auf Tabelle, Plan und Nachfragen.",
+            "urteil": "Agent — mit Zielen, Grenzen und Abbruchregel.",
+            "ton": "lernen"
+          }
+        ],
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Die Gegenprobe: Angenommen, die Raumtabelle ist nicht vollständig."
+          },
+          {
+            "at": 6.0,
+            "text": "Manche Räume stehen nur im Gebäudeplan, andere muss man erfragen."
+          },
+          {
+            "at": 11.3,
+            "text": "Dann reicht der feste Ablauf nicht mehr — und die Auswahl des nächsten Werkzeugs wird zur eigentlichen Aufgabe."
+          }
+        ]
+      },
+      {
+        "id": "fazit",
+        "art": "zusammenfassung",
+        "dauer": 25,
+        "kapitel": "Zusammenfassung",
+        "ueberschrift": "Das nimmst du mit",
+        "punkte": [
+          "Chatbot: auf Zuruf. Workflow: nach Plan. Agent: auf ein Ziel hin.",
+          "Je mehr das System selbst entscheidet, desto weniger steht der Weg vorher fest.",
+          "Für feste, wiederkehrende Aufgaben reicht ein Workflow.",
+          "Ein Agent lohnt sich erst, wenn die Quellen wechseln."
+        ],
+        "ausblick": "Weiter mit 11.03 · Tools, Funktionen und externe Schnittstellen",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Ein Chatbot antwortet auf Zuruf. Ein Workflow läuft nach Plan. Ein Agent sucht seinen Weg zum Ziel."
+          },
+          {
+            "at": 8.2,
+            "text": "Je mehr das System selbst entscheidet, desto weniger steht der Weg vorher fest."
+          },
+          {
+            "at": 14.6,
+            "text": "Für feste, wiederkehrende Aufgaben reicht ein Workflow."
+          },
+          {
+            "at": 19.3,
+            "text": "Ein Agent lohnt sich erst, wenn die Quellen wechseln."
+          }
+        ]
+      },
+      {
+        "id": "transfer",
+        "art": "frage",
+        "dauer": 14,
+        "kapitel": "Übertragung",
+        "ueberschrift": "Jetzt dein Fall",
+        "haltepunkt": false,
+        "frage": "Welche deiner Aufgaben ist eine Einzelfrage, welche ein fester Ablauf — und wo wechseln die Quellen wirklich?",
+        "hinweis": "Nimm einen eigenen Fall und ersetze die Angaben durch erfundene.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Nimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele."
+          },
+          {
+            "at": 6.9,
+            "text": "Welche deiner Aufgaben ist eine Einzelfrage, welche ein fester Ablauf?"
+          }
+        ]
+      }
+    ]
+  }
+}

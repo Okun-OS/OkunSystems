@@ -129,6 +129,7 @@
         "art": "vergleich",
         "dauer": 18,
         "ueberschrift": "Derselbe Ablauf, zweimal",
+        "etikett": "Folge",
         "spalten": [
           {
             "titel": "Von Hand",
@@ -334,6 +335,7 @@
         "art": "vergleich",
         "dauer": 26,
         "ueberschrift": "Gegenprobe: ein Sprachmodell für den Ordner?",
+        "etikett": "Urteil",
         "spalten": [
           {
             "titel": "Regel",

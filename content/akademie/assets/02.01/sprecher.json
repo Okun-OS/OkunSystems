@@ -1,0 +1,306 @@
+{
+  "kennung": "02.01",
+  "dateiversion": 1,
+  "stimme": "de_DE-thorsten-high",
+  "grundtempo": 1.0,
+  "sekunden": 225.0,
+  "woerterJeSekunde": 2.75,
+  "zeilen": [
+    {
+      "szene": "titel",
+      "ab": 0.5,
+      "dauer": 2.58,
+      "luecke": 3.72,
+      "dehnung": 1.0,
+      "gesprochen": "Wer mit K I arbeitet, begegnet vielen Namen."
+    },
+    {
+      "szene": "titel",
+      "ab": 4.4,
+      "dauer": 4.78,
+      "luecke": 7.92,
+      "dehnung": 1.0,
+      "gesprochen": "Dahinter stecken meist drei verschiedene Dinge: ein Anbieter, ein Modell und eine Äpp."
+    },
+    {
+      "szene": "fall",
+      "ab": 12.5,
+      "dauer": 2.13,
+      "luecke": 3.42,
+      "dehnung": 1.0,
+      "gesprochen": "Bei Talwera Tiem-Iwents fällt etwas auf."
+    },
+    {
+      "szene": "fall",
+      "ab": 16.1,
+      "dauer": 4.06,
+      "luecke": 6.02,
+      "dehnung": 1.0,
+      "gesprochen": "Zwei Kollegen verwenden dieselbe Äpp und erhalten unterschiedliche Antworten."
+    },
+    {
+      "szene": "fall",
+      "ab": 22.3,
+      "dauer": 1.66,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Dieselbe Äpp , das steht fest."
+    },
+    {
+      "szene": "fall",
+      "ab": 25.8,
+      "dauer": 3.05,
+      "luecke": 5.52,
+      "dehnung": 1.0,
+      "gesprochen": "Ob auch dasselbe Modell geantwortet hat, steht nirgends."
+    },
+    {
+      "szene": "denkpause",
+      "ab": 31.5,
+      "dauer": 1.43,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Halte hier für einen Moment an."
+    },
+    {
+      "szene": "denkpause",
+      "ab": 35.0,
+      "dauer": 4.69,
+      "luecke": 8.32,
+      "dehnung": 1.0,
+      "gesprochen": "Erstelle drei Vergleichsspalten für Anbieter, gewähltes Modell und aktivierte Werkzeuge."
+    },
+    {
+      "szene": "ebenen",
+      "ab": 43.5,
+      "dauer": 5.32,
+      "luecke": 6.72,
+      "dehnung": 1.0,
+      "gesprochen": "Fangen wir unten an. Die Infrastruktur: Rechenzentren und Chips, auf denen alles läuft."
+    },
+    {
+      "szene": "ebenen",
+      "ab": 50.4,
+      "dauer": 3.98,
+      "luecke": 5.92,
+      "dehnung": 1.0,
+      "gesprochen": "Darüber der Anbieter: das Unternehmen, das Modelle entwickelt und betreibt."
+    },
+    {
+      "szene": "ebenen",
+      "ab": 56.5,
+      "dauer": 3.98,
+      "luecke": 5.52,
+      "dehnung": 1.0,
+      "gesprochen": "Dann das Modell. Es verarbeitet deine Eingabe und erzeugt die Antwort."
+    },
+    {
+      "szene": "ebenen",
+      "ab": 62.2,
+      "dauer": 3.12,
+      "luecke": 6.12,
+      "dehnung": 1.0,
+      "gesprochen": "Und ganz oben die Äpp: die Oberfläche, in der du schreibst."
+    },
+    {
+      "szene": "beispiele",
+      "ab": 68.5,
+      "dauer": 3.58,
+      "luecke": 4.12,
+      "dehnung": 1.0,
+      "gesprochen": "Drei Beispiele, Stand Dezember 2026."
+    },
+    {
+      "szene": "beispiele",
+      "ab": 72.8,
+      "dauer": 5.74,
+      "luecke": 8.82,
+      "dehnung": 1.0,
+      "gesprochen": "Open Ä-Ei ist der Anbieter, Tschätt Dschie-Pie-Tie die Äpp, und die Modelle tragen meist den Namen Dschie-Pie-Tie."
+    },
+    {
+      "szene": "beispiele",
+      "ab": 81.8,
+      "dauer": 3.28,
+      "luecke": 5.72,
+      "dehnung": 1.0,
+      "gesprochen": "Bei Änthroppik heißen Äpp und Modelle gleich: Klohd."
+    },
+    {
+      "szene": "beispiele",
+      "ab": 87.7,
+      "dauer": 3.08,
+      "luecke": 6.32,
+      "dehnung": 1.0,
+      "gesprochen": "Genauso bei Google: Die Äpp heißt Dschemminai, die Modelle auch."
+    },
+    {
+      "szene": "beispiele",
+      "ab": 94.2,
+      "dauer": 3.06,
+      "luecke": 8.12,
+      "dehnung": 1.0,
+      "gesprochen": "Darum werden Anbieter, Äpp und Modell so leicht verwechselt."
+    },
+    {
+      "szene": "stand",
+      "ab": 102.5,
+      "dauer": 2.73,
+      "luecke": 4.62,
+      "dehnung": 1.0,
+      "gesprochen": "Solche Zuordnungen gelten immer nur für einen Zeitpunkt."
+    },
+    {
+      "szene": "stand",
+      "ab": 107.3,
+      "dauer": 4.9,
+      "luecke": 7.22,
+      "dehnung": 1.0,
+      "gesprochen": "Der französische Anbieter Mistral zum Beispiel hat seine Äpp umbenannt: Aus Lö Scha wurde Waib."
+    },
+    {
+      "szene": "stand",
+      "ab": 114.7,
+      "dauer": 3.71,
+      "luecke": 6.62,
+      "dehnung": 1.0,
+      "gesprochen": "Zu jeder Aussage über ein K I-Produkt gehört deshalb ein Datum."
+    },
+    {
+      "szene": "spalten",
+      "ab": 121.5,
+      "dauer": 2.54,
+      "luecke": 4.22,
+      "dehnung": 1.0,
+      "gesprochen": "Zurück zu den beiden Kollegen und den drei Spalten."
+    },
+    {
+      "szene": "spalten",
+      "ab": 125.9,
+      "dauer": 2.02,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Der Anbieter ist bei beiden derselbe."
+    },
+    {
+      "szene": "spalten",
+      "ab": 129.4,
+      "dauer": 3.97,
+      "luecke": 5.92,
+      "dehnung": 1.0,
+      "gesprochen": "Aber welches Modell war jeweils ausgewählt? In vielen Äpps gibt es mehrere."
+    },
+    {
+      "szene": "spalten",
+      "ab": 135.5,
+      "dauer": 3.5,
+      "luecke": 7.82,
+      "dehnung": 1.0,
+      "gesprochen": "Und war bei einem die Suche zugeschaltet? Sie kann zusätzliche Quellen liefern."
+    },
+    {
+      "szene": "umgebung",
+      "ab": 143.5,
+      "dauer": 1.46,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Die Äpp ist die Oberfläche."
+    },
+    {
+      "szene": "umgebung",
+      "ab": 147.0,
+      "dauer": 1.77,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Das Modell verarbeitet die Eingabe."
+    },
+    {
+      "szene": "umgebung",
+      "ab": 150.5,
+      "dauer": 2.87,
+      "luecke": 4.72,
+      "dehnung": 1.0,
+      "gesprochen": "Eine zugeschaltete Suche kann zusätzliche Quellen liefern."
+    },
+    {
+      "szene": "umgebung",
+      "ab": 155.4,
+      "dauer": 2.85,
+      "luecke": 5.92,
+      "dehnung": 1.0,
+      "gesprochen": "Ohne diese Angaben vergleichen wir ganze Arbeitsumgebungen."
+    },
+    {
+      "szene": "gegenprobe",
+      "ab": 161.5,
+      "dauer": 4.13,
+      "luecke": 5.72,
+      "dehnung": 1.0,
+      "gesprochen": "Die Gegenprobe: Angenommen, Modell und Werkzeuge sind bei beiden gleich."
+    },
+    {
+      "szene": "gegenprobe",
+      "ab": 167.4,
+      "dauer": 6.26,
+      "luecke": 9.42,
+      "dehnung": 1.0,
+      "gesprochen": "Auch dann können zwei Antworten leicht voneinander abweichen, denn ein Sprachmodell wählt seine Wörter mit einem Anteil Zufall."
+    },
+    {
+      "szene": "gegenprobe",
+      "ab": 177.0,
+      "dauer": 6.66,
+      "luecke": 10.32,
+      "dehnung": 1.0,
+      "gesprochen": "Große Unterschiede aber deuten auf eine andere Umgebung: ein anderes Modell, eine Suche, ein anderer Gesprächsverlauf."
+    },
+    {
+      "szene": "fazit",
+      "ab": 187.5,
+      "dauer": 4.51,
+      "luecke": 6.52,
+      "dehnung": 1.0,
+      "gesprochen": "Anbieter, Modell und Äpp sind drei verschiedene Dinge , auch wenn sie gleich heißen."
+    },
+    {
+      "szene": "fazit",
+      "ab": 194.2,
+      "dauer": 3.41,
+      "luecke": 4.72,
+      "dehnung": 1.0,
+      "gesprochen": "Was du siehst, ist die Äpp. Was antwortet, ist das Modell."
+    },
+    {
+      "szene": "fazit",
+      "ab": 199.1,
+      "dauer": 3.42,
+      "luecke": 5.42,
+      "dehnung": 1.0,
+      "gesprochen": "Werkzeuge wie eine Suche verändern, worauf sich eine Antwort stützt."
+    },
+    {
+      "szene": "fazit",
+      "ab": 204.7,
+      "dauer": 3.5,
+      "luecke": 6.62,
+      "dehnung": 1.0,
+      "gesprochen": "Wer Antworten vergleicht, notiert Modell, Werkzeuge und Datum."
+    },
+    {
+      "szene": "transfer",
+      "ab": 211.5,
+      "dauer": 4.09,
+      "luecke": 6.22,
+      "dehnung": 1.0,
+      "gesprochen": "Nimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele."
+    },
+    {
+      "szene": "transfer",
+      "ab": 217.9,
+      "dauer": 4.4,
+      "luecke": 6.92,
+      "dehnung": 1.0,
+      "gesprochen": "Welches Modell und welche Werkzeuge waren bei deiner letzten K I-Antwort aktiv?"
+    }
+  ]
+}

@@ -1,0 +1,290 @@
+{
+  "kennung": "03.05",
+  "dateiversion": 1,
+  "stimme": "de_DE-thorsten-high",
+  "grundtempo": 1.0,
+  "sekunden": 199.0,
+  "woerterJeSekunde": 2.86,
+  "zeilen": [
+    {
+      "szene": "titel",
+      "ab": 0.5,
+      "dauer": 5.09,
+      "luecke": 7.42,
+      "dehnung": 1.0,
+      "gesprochen": "Manchmal genügt eine Anweisung. Manchmal versteht ein Modell erst an Beispielen, was gemeint ist."
+    },
+    {
+      "szene": "titel",
+      "ab": 8.1,
+      "dauer": 3.95,
+      "luecke": 7.22,
+      "dehnung": 1.0,
+      "gesprochen": "Ohne Beispiele heißt das Siro Schott, mit wenigen Beispielen Fju Schott."
+    },
+    {
+      "szene": "fall",
+      "ab": 15.5,
+      "dauer": 5.22,
+      "luecke": 7.32,
+      "dehnung": 1.0,
+      "gesprochen": "Bei Talwera Tiem-Iwents werden Anfragen nach Kategorien sortiert, zum Beispiel Preis und Termin."
+    },
+    {
+      "szene": "fall",
+      "ab": 23.0,
+      "dauer": 2.39,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Neu im Postfach: Was zahle ich im Mai?"
+    },
+    {
+      "szene": "fall",
+      "ab": 26.5,
+      "dauer": 2.44,
+      "luecke": 5.82,
+      "dehnung": 1.0,
+      "gesprochen": "Zahlen klingt nach Preis. Mai klingt nach Termin."
+    },
+    {
+      "szene": "denkpause",
+      "ab": 32.5,
+      "dauer": 1.47,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Halte hier für einen Moment an."
+    },
+    {
+      "szene": "denkpause",
+      "ab": 36.0,
+      "dauer": 4.16,
+      "luecke": 7.32,
+      "dehnung": 1.0,
+      "gesprochen": "Klassifiziere zuerst ohne Beispiele und dann mit den beiden Zuordnungen."
+    },
+    {
+      "szene": "ohne",
+      "ab": 43.5,
+      "dauer": 3.82,
+      "luecke": 5.32,
+      "dehnung": 1.0,
+      "gesprochen": "Zuerst ohne Beispiele: nur die Anweisung und die beiden Kategorien."
+    },
+    {
+      "szene": "ohne",
+      "ab": 49.0,
+      "dauer": 3.71,
+      "luecke": 5.32,
+      "dehnung": 1.0,
+      "gesprochen": "Die Anfrage enthält beides , eine Frage nach Geld und einen Monat."
+    },
+    {
+      "szene": "ohne",
+      "ab": 54.5,
+      "dauer": 3.28,
+      "luecke": 5.82,
+      "dehnung": 1.0,
+      "gesprochen": "Was hier den Ausschlag geben soll, sagt die Anweisung nicht."
+    },
+    {
+      "szene": "mit",
+      "ab": 60.5,
+      "dauer": 1.63,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Jetzt mit den beiden Zuordnungen."
+    },
+    {
+      "szene": "mit",
+      "ab": 64.0,
+      "dauer": 4.14,
+      "luecke": 5.42,
+      "dehnung": 1.0,
+      "gesprochen": "Was kostet das? gehört zu Preis. Wann startet ihr? gehört zu Termin."
+    },
+    {
+      "szene": "mit",
+      "ab": 69.6,
+      "dauer": 3.85,
+      "luecke": 5.52,
+      "dehnung": 1.0,
+      "gesprochen": "Die Beispiele zeigen, worauf es ankommt: auf das, wonach gefragt wird."
+    },
+    {
+      "szene": "mit",
+      "ab": 75.3,
+      "dauer": 2.87,
+      "luecke": 5.02,
+      "dehnung": 1.0,
+      "gesprochen": "Gefragt wird, was zu zahlen ist. Also Preis."
+    },
+    {
+      "szene": "hauptfrage",
+      "ab": 80.5,
+      "dauer": 2.97,
+      "luecke": 4.72,
+      "dehnung": 1.0,
+      "gesprochen": "Die Hauptfrage betrifft den Preis. Mai ist nur ein Zusatz."
+    },
+    {
+      "szene": "hauptfrage",
+      "ab": 85.4,
+      "dauer": 3.69,
+      "luecke": 6.92,
+      "dehnung": 1.0,
+      "gesprochen": "Genau diese Unterscheidung haben die beiden Beispiele noch nicht gezeigt."
+    },
+    {
+      "szene": "gegenbeispiel",
+      "ab": 92.5,
+      "dauer": 4.64,
+      "luecke": 6.92,
+      "dehnung": 1.0,
+      "gesprochen": "Ein Gegenbeispiel wie: Ist im Mai noch Platz? macht die Grenze zur Terminanfrage sichtbar."
+    },
+    {
+      "szene": "gegenbeispiel",
+      "ab": 99.6,
+      "dauer": 2.33,
+      "luecke": 3.42,
+      "dehnung": 1.0,
+      "gesprochen": "Derselbe Monat, aber eine andere Frage."
+    },
+    {
+      "szene": "gegenbeispiel",
+      "ab": 103.2,
+      "dauer": 3.1,
+      "luecke": 6.12,
+      "dehnung": 1.0,
+      "gesprochen": "Gute Beispiele liegen nah an der Grenze, nicht weit weg von ihr."
+    },
+    {
+      "szene": "auswahl",
+      "ab": 109.5,
+      "dauer": 1.93,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Woran erkennst du geeignete Beispiele?"
+    },
+    {
+      "szene": "auswahl",
+      "ab": 113.0,
+      "dauer": 3.01,
+      "luecke": 4.12,
+      "dehnung": 1.0,
+      "gesprochen": "Erstens: je Kategorie ein typischer, klarer Fall."
+    },
+    {
+      "szene": "auswahl",
+      "ab": 117.3,
+      "dauer": 2.52,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Zweitens: ein Fall nah an der Grenze."
+    },
+    {
+      "szene": "auswahl",
+      "ab": 120.8,
+      "dauer": 1.81,
+      "luecke": 4.52,
+      "dehnung": 1.0,
+      "gesprochen": "Drittens: alle im selben Format."
+    },
+    {
+      "szene": "form",
+      "ab": 125.5,
+      "dauer": 3.27,
+      "luecke": 5.32,
+      "dehnung": 1.0,
+      "gesprochen": "Beispiele prägen nicht nur die Entscheidung, sondern auch die Form."
+    },
+    {
+      "szene": "form",
+      "ab": 131.0,
+      "dauer": 3.32,
+      "luecke": 4.72,
+      "dehnung": 1.0,
+      "gesprochen": "Ohne Beispiele antwortet ein Modell oft in ganzen Sätzen."
+    },
+    {
+      "szene": "form",
+      "ab": 135.9,
+      "dauer": 3.82,
+      "luecke": 7.42,
+      "dehnung": 1.0,
+      "gesprochen": "Mit Beispielen übernimmt es meist deren Format: ein Wort, eine Kategorie."
+    },
+    {
+      "szene": "garantie",
+      "ab": 143.5,
+      "dauer": 1.71,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Eine Garantie sind Beispiele nicht."
+    },
+    {
+      "szene": "garantie",
+      "ab": 147.0,
+      "dauer": 3.23,
+      "luecke": 5.32,
+      "dehnung": 1.0,
+      "gesprochen": "Sie machen das gewünschte Ergebnis wahrscheinlicher, nicht sicher."
+    },
+    {
+      "szene": "garantie",
+      "ab": 152.5,
+      "dauer": 4.31,
+      "luecke": 7.82,
+      "dehnung": 1.0,
+      "gesprochen": "Ob sie wirken, zeigt sich nur an neuen Fällen , nicht an den Beispielen selbst."
+    },
+    {
+      "szene": "fazit",
+      "ab": 160.5,
+      "dauer": 4.78,
+      "luecke": 6.42,
+      "dehnung": 1.0,
+      "gesprochen": "Siro Schott ist nur die Anweisung. Fju Schott ist die Anweisung plus wenige Beispiele."
+    },
+    {
+      "szene": "fazit",
+      "ab": 167.1,
+      "dauer": 4.18,
+      "luecke": 6.22,
+      "dehnung": 1.0,
+      "gesprochen": "Beispiele zeigen, was den Ausschlag gibt , und in welcher Form geantwortet wird."
+    },
+    {
+      "szene": "fazit",
+      "ab": 173.5,
+      "dauer": 3.7,
+      "luecke": 5.62,
+      "dehnung": 1.0,
+      "gesprochen": "Die besten Beispiele liegen nah an der Grenze zwischen zwei Kategorien."
+    },
+    {
+      "szene": "fazit",
+      "ab": 179.3,
+      "dauer": 3.44,
+      "luecke": 7.02,
+      "dehnung": 1.0,
+      "gesprochen": "Beispiele erhöhen die Trefferquote. Eine Garantie sind sie nicht."
+    },
+    {
+      "szene": "transfer",
+      "ab": 186.5,
+      "dauer": 4.14,
+      "luecke": 6.22,
+      "dehnung": 1.0,
+      "gesprochen": "Nimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele."
+    },
+    {
+      "szene": "transfer",
+      "ab": 192.9,
+      "dauer": 3.6,
+      "luecke": 5.92,
+      "dehnung": 1.0,
+      "gesprochen": "Welche zwei Beispiele und welches Gegenbeispiel würdest du wählen?"
+    }
+  ]
+}

@@ -8,7 +8,7 @@
  * Auflösung, die ihr eigenes Ziel verfehlt, ist ein Fehler wie jeder andere.
  */
 import assert from "node:assert/strict";
-import { readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 
 import {
@@ -923,6 +923,78 @@ test("Sprechertext und Bild passen zusammen: keine Zeile zu schnell, keine über
   const tempo = sprechwoerter(szenen) / (plan.gesamt / 60);
   assert.ok(tempo >= 90 && tempo <= 150, `${Math.round(tempo)} Wörter je Minute`);
   assert.ok(kapitelliste(szenen).length >= 5);
+});
+
+// Was jede Animation aus ihrer Produktionsmappe wörtlich sprechen muss — die Musterlösung des Praxisfalls.
+const MUSTERSAETZE: Record<string, string[]> = {
+  "01.02": ["Die KI kann in Sekunden eine höfliche Mail entwerfen.", "Ob ein Termin frei ist, muss der Kalender zeigen.", "Das ist der Unterschied zwischen Formulieren und Buchen."],
+  "02.01": ["Die App ist die Oberfläche.", "Das Modell verarbeitet die Eingabe.", "Eine zugeschaltete Suche kann zusätzliche Quellen liefern.", "Ohne diese Angaben vergleichen wir ganze Arbeitsumgebungen."],
+  "03.03": ["Der Export verzögert sich. Wir prüfen die Ursache und melden uns mit einem Update.", "Die Rolle bestimmt die Perspektive. Status und Grenzen kommen aus der Meldung."],
+  "03.05": ["Die Hauptfrage betrifft den Preis. Mai ist nur ein Zusatz.", "macht die Grenze zur Terminanfrage sichtbar."],
+  "10.01": ["Den Ordner erzeugt eine Regel aus der Anfrage-ID.", "Die Freigabe bleibt beim Team."],
+  "11.01": ["Ein Agent kann selbst die Raumliste wählen und bei fehlender Angabe zum Gebäudeplan wechseln.", "Fehlt auch dort die Kapazität, meldet er die Lücke.", "Eine Buchung gehört nicht zum Auftrag."],
+  "11.02": ["Bei einer vollständigen Raumtabelle reicht ein geplanter Workflow.", "Ein Chat hilft bei einer Einzelfrage.", "Erst wechselnde Informationsquellen machen eine Auswahl des nächsten Werkzeugs interessant."],
+};
+
+const filme = readdirSync(path.join(process.cwd(), "content", "akademie", "lektionen"))
+  .filter((d) => d.endsWith(".json"))
+  .map((d) => d.replace(/\.json$/, ""))
+  .filter((k) => (datei(k) as { template?: string }).template === "motion")
+  .sort();
+
+test("Jede Animation: Zeitplan, Lesetempo, Denkpause, Zusammenfassung, Textfassung — und die Musterlösung wird gesprochen", () => {
+  assert.ok(filme.length >= 8, `nur ${filme.length} Animationen gefunden`);
+  for (const k of filme) {
+    const l = lektion(k, "motion");
+    const { szenen } = l.content;
+    const plan = zeitplan(szenen);
+    assert.ok(plan.gesamt >= 150 && plan.gesamt <= 480, `${k}: ${plan.gesamt} s`);
+    assert.ok(Math.abs(plan.gesamt / 60 - l.minutes) <= 3, `${k}: ${l.minutes} Minuten angegeben, die Animation dauert ${Math.round(plan.gesamt / 6) / 10}`);
+    const zeilen = untertitel(szenen);
+    assert.deepEqual(zuSchnell(zeilen), [], `${k}: Zeilen, die zu schnell gelesen werden müssten`);
+    assert.ok(zeilen.every((z) => z.bis <= plan.gesamt), `${k}: eine Zeile läuft über das Ende hinaus`);
+    assert.ok(kapitelliste(szenen).length >= 4, `${k}: zu wenige Kapitel`);
+    assert.ok(szenen.some((s) => s.art === "frage" && s.haltepunkt), `${k}: keine Denkpause`);
+    assert.ok(szenen.some((s) => s.art === "zusammenfassung"), `${k}: keine Zusammenfassung`);
+    assert.equal(szenen[0].art, "titel", `${k}: beginnt nicht mit dem Titel`);
+    // Was wie eine Modellausgabe aussieht, sagt, dass es keine ist.
+    for (const s of szenen) if (s.art === "demo_generator" || s.art === "demo_klassifikator") assert.match(s.hinweis, /[Ss]chematisch/, `${k} · ${s.id}`);
+    // Die Fassung ohne Animation nennt die Fallkarte und jeden Punkt der Zusammenfassung.
+    const einstieg = l.sections.find((s) => s.type === "intro");
+    assert.ok(einstieg && "problem" in einstieg, `${k}: kein Einstieg mit Fallkarte`);
+    const fazit = szenen.find((s) => s.art === "zusammenfassung");
+    if (fazit && fazit.art === "zusammenfassung" && k !== "01.04") for (const p of fazit.punkte) assert.ok(l.alternative.includes(p), `${k}: „${p}“ fehlt in der Textfassung`);
+    const gesprochen = zeilen.map((z) => z.text).join(" ");
+    for (const satz of MUSTERSAETZE[k] ?? []) assert.ok(gesprochen.includes(satz), `${k}: „${satz}“ wird nicht gesprochen`);
+    if (k !== "01.04") assert.ok(MUSTERSAETZE[k], `${k}: Für diese Animation sind keine Mustersätze hinterlegt`);
+  }
+});
+
+test("Jede Animation mit Ton: Die Aufnahme liegt vor und passt Zeile für Zeile zum Sprechertext", () => {
+  for (const k of filme) {
+    const l = lektion(k, "motion");
+    if (!l.content.ton) continue;
+    const asset = l.assets.find((a) => a.id === l.content.ton);
+    assert.ok(asset && asset.kind === "audio", `${k}: Die Tonspur nennt kein Audio-Asset`);
+    const ordner = path.join(process.cwd(), "content", "akademie", "assets", k);
+    assert.ok(existsSync(path.join(ordner, "sprecher.mp3")), `${k}: sprecher.mp3 fehlt`);
+    const zettel = JSON.parse(readFileSync(path.join(ordner, "sprecher.json"), "utf8")) as { sekunden: number; zeilen: { szene: string; ab: number; dauer: number; luecke: number; dehnung: number }[] };
+    // Die Aufnahme zählt die Zeit vom Anfang der Animation, die Datei je Szene.
+    let beginn = 0;
+    const zeilen = l.content.szenen.flatMap((s) => {
+      const hier = s.sprecher.map((z) => ({ szene: s.id, ab: beginn + z.at }));
+      beginn += s.dauer;
+      return hier;
+    });
+    assert.equal(zettel.zeilen.length, zeilen.length, `${k}: Die Aufnahme hat ${zettel.zeilen.length} Zeilen, der Sprechertext ${zeilen.length}`);
+    zettel.zeilen.forEach((z, i) => {
+      assert.equal(z.szene, zeilen[i].szene, `${k}: Zeile ${i + 1} gehört in der Aufnahme zu einer anderen Szene`);
+      assert.ok(Math.abs(z.ab - zeilen[i].ab) < 0.06, `${k}: Zeile ${i + 1} beginnt in der Aufnahme bei ${z.ab}, im Text bei ${zeilen[i].ab}`);
+      assert.ok(z.dauer <= z.luecke + 0.01, `${k}: Zeile ${i + 1} ist länger als ihr Platz`);
+      assert.ok(z.dehnung >= 0.85, `${k}: Zeile ${i + 1} ist stark beschleunigt`);
+    });
+    assert.ok(Math.abs(zettel.sekunden - zeitplan(l.content.szenen).gesamt) < 1, `${k}: Die Aufnahme ist ${zettel.sekunden} s lang, die Animation ${zeitplan(l.content.szenen).gesamt}`);
+  }
 });
 
 test("Die Lektion hat Praxisfall, Denkpause, Zusammenfassung, Transferfrage und Quellen", () => {

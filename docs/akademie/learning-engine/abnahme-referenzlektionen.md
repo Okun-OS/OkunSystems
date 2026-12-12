@@ -154,7 +154,7 @@ der Lektionen darf nur laden, was auf einer Liste steht (Test „Null KI im
 Betrieb“); und der Testserver lief ohne `ANTHROPIC_API_KEY` — die einzige
 Variable, aus der die Anwendung einen KI-Schlüssel liest.
 
-Das Protokoll des jüngsten Laufs — inzwischen über alle 15 Lektionen, ohne
+Das Protokoll des jüngsten Laufs — inzwischen über alle 20 Lektionen, ohne
 Verstoß: [laufzeitkosten-2026-12-11.md](laufzeitkosten-2026-12-11.md). Die
 Tabelle oben zeigt den Lauf der ersten Lieferung.
 
@@ -245,7 +245,7 @@ gemessen.
 
 | Vorlage | Liegt vor | Was eine weitere Lektion braucht |
 |---|---|---|
-| `motion` | 01.02, 01.04, 10.01 | 17 weitere Kennungen: Sprechertext mit Zeitmarken, Szenen aus den zwölf Arten, Quellen, Textfassung; danach Ton erzeugen. Zu bauen ist nichts — außer für 10.03 die Szene „Datenpakete“ |
+| `motion` | 01.02, 01.04, 02.01, 03.03, 03.05, 10.01, 11.01, 11.02 | 12 weitere Kennungen: Sprechertext mit Zeitmarken, Szenen aus den zwölf Arten, Quellen, Textfassung; danach Ton erzeugen. Zu bauen ist nichts — außer für 10.03 die Szene „Datenpakete“ |
 | `workflow-lab` | 03.06, 10.02, 10.04, 10.10 | nur eine Lektionsdatei |
 | `prompt-studio` | 03.02 | nur eine Lektionsdatei |
 | `prompt-test` | 03.08 | nur eine Lektionsdatei |
@@ -256,7 +256,7 @@ gemessen.
 
 Die Zuordnung je Kennung und der Stand stehen im Katalog
 (`content/akademie/katalog.json`) und in der Verwaltung. Von 55 Kennungen
-liegen 15 als Datei vor; für weitere 17 gibt es die Vorlage (Animationen);
+liegen 20 als Datei vor; für weitere 12 gibt es die Vorlage (Animationen);
 für 23 fehlt sie noch.
 
 ## 6. Rückweg
@@ -437,6 +437,35 @@ Kästen etwas höher und die Schrift kleiner. In 10.01 ändert das zwei Szenen
 leicht (kleinere Schrift, mehr Abstand); 01.04 bleibt, wie es war. Das für
 10.01 gerenderte Video stammt vom Stand davor.
 
+**Fünf weitere Animationen**, jede mit Arbeitsstimme, Denkpause, Gegenprobe,
+Zusammenfassung und Textfassung:
+
+| Lektion | Praxisfall | Länge | Kern |
+|---|---|---|---|
+| **02.01** Die wichtigsten KI-Anbieter und Modelle | „Anbieter, Modell oder App?“ | 3:45 | Vier Ebenen; drei echte Beispiele mit Stand Dezember 2026; warum dieselbe App verschieden antwortet |
+| **03.03** Rollen, Kontext, Ziele und Anforderungen | „Rolle mit Grenzen“ | 3:07 | Eine Rolle bestimmt Perspektive und Ton — Fakten kommen aus dem Kontext; Rolle ist keine Qualifikation |
+| **03.05** Zero-Shot und Few-Shot Prompting | „Wann Beispiele helfen“ | 3:19 | Ohne Beispiele, mit zwei Zuordnungen, mit Gegenbeispiel; Beispiele prägen auch die Form; keine Garantie |
+| **11.01** Was ein KI-Agent wirklich ist | „Wer bestimmt den nächsten Schritt?“ | 3:11 | Antwort gegen Agent; Ziel, Werkzeuge, Prüfung, Abbruchregel, Zustand; der Lauf am Fall |
+| **11.02** Chatbots, Workflows und autonome Agenten | „Drei Wege zum selben Ergebnis“ | 3:02 | Wer legt die Schritte fest; Kontrolle gegen Flexibilität; welcher Weg wozu passt |
+
+02.01 nennt echte Anbieter und Produkte. Die Zuordnungen stehen mit Stand im
+Bild; als Beispiel dafür, wie schnell sie sich ändern, dient die
+Umbenennung der Mistral-App von „Le Chat“ in „Vibe“ (im Netz nachgeschlagen
+am 12. Dezember 2026, Fundstelle in den Quellen der Lektion). Vor einer
+Veröffentlichung gehört diese Lektion zuerst geprüft — sie veraltet am
+schnellsten.
+
+Für diese Lektionen hat die Bühne zwei kleine Erweiterungen bekommen: Der
+Vergleich kann die Zeile über dem Urteil benennen (bisher fest „Am Satz“),
+und die Klassifikator-Demonstration kann ohne Beispiele auskommen und
+stattdessen die Anweisung zeigen. Ein neuer Test prüft jede Animation:
+Zeitplan, Lesetempo, Denkpause, Textfassung, die Musterlösung der Mappe im
+Wortlaut — und dass die Aufnahme Zeile für Zeile zum Sprechertext passt.
+
+Gerendert als Video sind bisher 01.04 und 10.01 (beide vom Stand vor den
+Anpassungen der Bühne). Für die sieben neueren Animationen steht das
+Rendern noch aus; im Browser laufen sie mit Ton.
+
 ### Die Rechner-Vorlage und drei Lektionen
 
 Eine siebte Vorlage: Eingaben links, Kennzahlen rechts — jede mit ihrer
@@ -515,10 +544,10 @@ da) und ein Testkonto.
 
 | Prüfung | Ergebnis |
 |---|---|
-| `npm run test:lernen` | 90 von 90 — neu: Ton und Assets; unbestätigte Ausführung und Dublette; Zeiten und Prozesskarte; KI-Schritt und Abhängigkeiten; Prüfstand; Sprachmodell; Vorlagenkarte; Formelleser und Rechner; für jede Werkbank-Lektion: Start ungelöst, Auflösung trifft; für 01.05, 03.08, 03.10, 02.08, 07.08, 14.01 und 14.03: Die Datei trägt, was ihre Auflösungstexte behaupten |
+| `npm run test:lernen` | 92 von 92 — neu: Ton und Assets; unbestätigte Ausführung und Dublette; Zeiten und Prozesskarte; KI-Schritt und Abhängigkeiten; Prüfstand; Sprachmodell; Vorlagenkarte; Formelleser und Rechner; für jede Werkbank-Lektion: Start ungelöst, Auflösung trifft; für 01.05, 03.08, 03.10, 02.08, 07.08, 14.01 und 14.03: Die Datei trägt, was ihre Auflösungstexte behaupten; für jede Animation: Zeitplan, Lesetempo, Denkpause, Textfassung, Musterlösung wörtlich gesprochen, Aufnahme passt Zeile für Zeile zum Sprechertext |
 | `npm run test:unit` | 279 von 279 |
 | Typprüfung, Lint der geänderten Dateien, `next build` | ohne Befund |
-| `npm run test:lernen-browser` über alle 15 Lektionen | 227 von 227 |
+| `npm run test:lernen-browser` über alle 20 Lektionen | 272 von 272 |
 | Browser, 03.06 · 10.02 · 10.10 (Desktop, Selbstkontrolle an, Telefonbreite) | 50 von 50 (Stand vor dem Rechner) |
 | Browser, 01.05 · 03.08 · 03.10 (Desktop, Selbstkontrolle an, Telefonbreite) | 41 von 41 (Stand vor dem Rechner) |
 | Browser, die drei Referenzlektionen | 66 von 66 (Stand vor dem Rechner) |
@@ -526,8 +555,8 @@ da) und ein Testkonto.
 | Ton und Auslieferung | 18 von 18 (Stand vor dem Rechner) |
 | Barrierefreiheit (axe, WCAG 2 A/AA), 31 Zustände in neun Lektionen | ohne Befund (Stand vor dem Rechner) |
 | Barrierefreiheit, Tastatur, Export und Telefonbreite der vier Rechner-Lektionen, je neun Zustände | ohne Befund |
-| Bilder der Animationen 01.02, 10.01 und 01.04, je Szene eines, auf Überläufe geprüft | ohne Befund, nachdem die Bühne die Schrift an die Textlänge anpasst |
-| Laufzeitkosten über alle 15 Lektionen | kein Verstoß: kein fremder Host, kein KI-Dienst, kein Schlüssel, alle Bühnen ohne Netz bedienbar |
+| Bilder der acht Animationen, je Szene eines, auf Überläufe geprüft und angesehen | ohne Befund, nachdem die Bühne die Schrift an die Textlänge anpasst |
+| Laufzeitkosten über alle 20 Lektionen | kein Verstoß: kein fremder Host, kein KI-Dienst, kein Schlüssel, alle Bühnen ohne Netz bedienbar |
 
 Zwei Adressen sind dazugekommen, beide auf dem eigenen Server: die
 Auslieferung der Sprecheraufnahme (`/api/akademie/lektionsasset`) und das
@@ -537,7 +566,7 @@ Die Zeilen eins bis vier und die letzten beiden stammen aus dem Durchlauf
 auf dem Stand, der übergeben wird. Die Zeilen mit dem Vermerk „Stand vor
 dem Rechner“ liefen zuletzt vor dem Einbau der Rechner-Vorlage und sind
 seither nicht wiederholt; was sie prüfen, deckt der Test im Repository
-(Zeile vier) für alle 15 Lektionen großenteils ab. Alle Abnahmen außer
+(Zeile vier) für alle 20 Lektionen großenteils ab. Alle Abnahmen außer
 Zeile eins bis vier liefen mit dem Testwerkzeug der Entwicklungsumgebung
 und liegen nicht im Repository.
 

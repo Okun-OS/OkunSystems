@@ -187,6 +187,7 @@
         "dauer": 24,
         "kapitel": "Automatisierung und KI",
         "ueberschrift": "Automatisierung ist nicht KI",
+        "etikett": "Ergebnis",
         "spalten": [
           {
             "titel": "Automatisierung",
@@ -330,6 +331,7 @@
         "art": "vergleich",
         "dauer": 21,
         "ueberschrift": "Frei oder belegt",
+        "etikett": "Befund",
         "spalten": [
           {
             "titel": "Freie Antwort",
