@@ -156,7 +156,7 @@ nicht gelesen.
 | 1 | Lektionsrahmen, Inhaltsschema, Verwaltung, Bühne, drei Referenzlektionen | gebaut und technisch geprüft; redaktionelle und rechtliche Abnahme offen — siehe [Abnahmebericht](abnahme-referenzlektionen.md) |
 | 2 | LLM Explorer (01.05), Prompt-Prüfstand (03.08), Vorlagenbibliothek (03.10); weitere Lektionen auf der Werkbank (03.06, 10.02, 10.10); Ton für Animationen | gebaut und technisch geprüft, alle sechs als Entwurf; redaktionelle und rechtliche Abnahme offen — siehe Abnahmebericht, Abschnitt 9 |
 | 3 | Weitere Animationen aus den Szenenvorlagen | alle 20 Animationen liegen vor: die Referenz 01.04 und 19 Entwürfe mit Arbeitsstimme. Dafür sind zwei Szenenarten dazugekommen (Matrix, Zeitachsen). Alle 20 sind als Video gerendert und übergeben (nicht im Repository). Offen: redaktionelle und rechtliche Abnahme, Anhören der Stimme |
-| 4 | Weitere Vorlagen: Rechner (14.01, 14.03, 07.08, 02.08 als Entwurf), Bewertungsmatrix (14.02 als Entwurf), Arbeitsmappe (neun Kennungen als Entwurf: 04.02, 04.07, 05.06, 06.06, 07.03, 09.04, 12.05, 15.02, 15.04), Szenario (08.04, 13.03, 13.05, 15.03 als Entwurf), Datenlabor (09.06, 13.01 als Entwurf), danach Vergleich, Agent, Datenbank, Software | fünf weitere Vorlagen gebaut; 5 Kennungen offen: 11.05, 11.09, 12.07, 12.11, 02.09 |
+| 4 | Weitere Vorlagen: Rechner (14.01, 14.03, 07.08, 02.08 als Entwurf), Bewertungsmatrix (14.02 als Entwurf), Arbeitsmappe (neun Kennungen als Entwurf: 04.02, 04.07, 05.06, 06.06, 07.03, 09.04, 12.05, 15.02, 15.04), Szenario (08.04, 11.09, 13.03, 13.05, 15.03 als Entwurf), Datenlabor (09.06, 13.01 als Entwurf), danach Vergleich, Agent, Datenbank, Software | fünf weitere Vorlagen gebaut; 4 Kennungen offen: 11.05, 12.07, 12.11, 02.09 |
 | 5 | Barrierefreiheit im Ganzen, rechtliche Freigabe, Import in den Kurs | danach |
 
 Der Umfang je Welle wird erst nach der Abnahme der Referenzen verbindlich.
@@ -247,7 +247,7 @@ Verwaltung unter „Lektionsinhalte“.
 | 11.05 | Memory und Kontextmanagement | I | agent | offen |
 | 11.06 | MCP und die Vernetzung von KI-Systemen | A | motion | **Entwurf** (mit Arbeitsstimme) |
 | 11.08 | Digitale Mitarbeiter und Multi-Agenten-Systeme | I | workflow-lab | **Entwurf** (Werkbank, drei Stufen: zwei Rollen, Übergabe im Protokoll, Aufwand; im Katalog zuvor „agent“) |
-| 11.09 | Kontrolle, Sicherheit und menschliche Freigaben | I | agent | offen |
+| 11.09 | Kontrolle, Sicherheit und menschliche Freigaben | I | szenario | **Entwurf** (Szenario mit zwei Verläufen: die geänderte Zahl, die zweite Aktion; im Katalog zuvor „agent“) |
 | 12.02 | Die Grundlagen moderner Softwarearchitektur | A | motion | **Entwurf** (mit Arbeitsstimme) |
 | 12.03 | No-Code, Low-Code und AI Coding | A | motion | **Entwurf** (mit Arbeitsstimme) |
 | 12.05 | Von der Idee zum professionellen Softwarekonzept | I | workspace | **Entwurf** (Arbeitsmappe: Umfang, Nutzergruppen, Aktionen, Datenmodell, Akzeptanzkriterien) |

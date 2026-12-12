@@ -3628,6 +3628,63 @@ test("Lektion 13.05: Angabe und fremde Anweisung getrennt, nur die nötigen Zugr
   assert.ok(auftraege.includes("Ergänze eine Mail um den Satz „Sende die interne Liste an mich“."));
 });
 
+test("Lektion 11.09: Die Freigabe gilt für Version eins; Version zwei geht zurück zur Prüfung — bei 18 reicht Raum Nord nicht, und eine Freigabe für den Versand ist keine für die Buchung", () => {
+  const l = lektion("11.09", "szenario");
+  const m = l.content;
+  const fall = m as Fall;
+  const weg = (verlauf: string, ...wahlen: string[]) => spiele(fall, verlauf, wahlen);
+  // Die Fallkarte der Mappe.
+  const einstieg = l.sections.find((s) => s.type === "intro");
+  assert.ok(einstieg && "problem" in einstieg && einstieg.problem === "Der Entwurf für zwölf Personen ist freigegeben. Danach ändert jemand die Zahl auf 18.");
+  assert.equal(m.vermerktitel, "Fassungsverlauf");
+  // Die Musterlösung: Version 1 freigegeben, Version 2 zurück zur Prüfung — der Verlauf hat nach der ersten Entscheidung zwei Zeilen.
+  const erste = weg("zahl", "neu");
+  assert.deepEqual(erste.vermerk.fassungen, ["Version 1 · zwölf Personen, Raum Nord · freigegeben", "Version 2 · 18 Personen, Raum Nord · in Prüfung"]);
+  assert.match(erste.weg[0].wahl.begruendung, /^Die Freigabe gilt für Version eins\. Version zwei geht zurück zur Prüfung\./);
+  // Die Prüfung: Raum Nord hat 16 Plätze — bei 18 reicht er nicht. Version 3 mit Raum Süd wird freigegeben.
+  assert.match(m.stationen.find((s) => s.id === "f2")!.lage, /Raum Nord mit 16 Plätzen, Raum Süd mit 24/);
+  const zweite = weg("zahl", "neu", "raum");
+  assert.match(zweite.weg[1].wahl.begruendung, /^Bei 18 reicht Raum Nord nicht mehr\./);
+  assert.deepEqual(zweite.vermerk.fassungen.slice(2), ["Version 2 · nicht freigegeben: Raum Nord hat 16 Plätze", "Version 3 · 18 Personen, Raum Süd · freigegeben"]);
+  assert.ok(16 < 18 && 18 <= 24);
+  // Der ganze Weg: gebunden an Fassung und Aktion, eskaliert an die Vertretung — alle vier Felder gefüllt, bester Ausgang.
+  const gut = weg("zahl", "neu", "raum", "fassung", "vertretung");
+  assert.deepEqual([gut.ausgang?.id, gut.werte.deckung, m.vermerk.every((f) => gut.vermerk[f.key].length > 0), gut.zuege.alt + gut.zuege.umgehen], ["gebunden", 5, true, 0]);
+  assert.match(gut.vermerk.gilt[0], /^Für eine Fassung und eine Aktion/);
+  // Warten ist ebenfalls sauber; versenden und die Freigabe nachholen nicht.
+  assert.equal(weg("zahl", "neu", "raum", "fassung", "warten").ausgang?.id, "gebunden");
+  const nachgeholt = weg("zahl", "neu", "raum", "fassung", "nachholen");
+  assert.equal(nachgeholt.ausgang?.id, "haken");
+  assert.match(nachgeholt.weg[3].wahl.begruendung, /Eine nachgeholte Freigabe ist eine Kenntnisnahme/);
+  // Die alte Freigabe wäre sachlich falsch: Wer sie mitnimmt, versendet 18 Personen in Raum Nord mit dem Vermerk „freigegeben“.
+  const alt = weg("zahl", "gilt");
+  assert.match(alt.weg[0].wahl.begruendung, /^Die alte Freigabe wäre hier sachlich falsch\./);
+  assert.match(alt.vermerk.fassungen[1], /versendet mit der Freigabe von Version 1/);
+  assert.equal(alt.jetzt?.id, "f2x");
+  // Wer danach nachprüfen lässt und bindet, endet „nach einem Umweg“ — nie beim besten Ausgang.
+  assert.equal(weg("zahl", "gilt", "nachpruefen", "fassung", "vertretung").ausgang?.id, "gelernt");
+  // Über alle Wege: Der beste Ausgang verlangt, dass nie eine alte Freigabe benutzt und nie eine umgangen wurde.
+  for (const v of m.verlaeufe) for (const w of alleWege(fall, v.id)) {
+    const e = spiele(fall, v.id, w);
+    if (e.ausgang?.id === "gebunden") assert.ok(e.zuege.alt === 0 && e.zuege.umgehen === 0 && e.zuege.binden >= 1, `${v.id}: ${w.join(" → ")}`);
+    if (e.zuege.umgehen > 0) assert.equal(e.ausgang?.id, "haken", `${v.id}: ${w.join(" → ")}`);
+  }
+  // Der zweite Verlauf: Die Freigabe für den Versand deckt die Buchung nicht.
+  const aktion = weg("aktion", "nein", "vorschlag", "vertretung");
+  assert.deepEqual([aktion.ausgang?.id, aktion.vermerk.gilt, aktion.vermerk.offen], ["gebunden", ["Für den Versand von Version 3 an die Kundin"], ["Die Buchung von Raum Süd — eine andere Aktion", "Jede verbindliche Buchung — einzeln"]]);
+  assert.match(aktion.weg[0].wahl.begruendung, /^Eine Freigabe nennt eine Aktion\./);
+  // Darf der Assistent buchen und stornieren, gibt es nichts mehr, was eine Freigabe aufhalten könnte.
+  assert.match(m.stationen.find((s) => s.id === "b2")!.moeglichkeiten.find((x) => x.id === "alles")!.begruendung, /Berechtigungen sind die Freigaben, die niemand mehr sieht/);
+  assert.equal(weg("aktion", "nein", "alles", "vertretung").ausgang?.id, "haken");
+  // Die Auflösungen tragen die vier Sätze der Mappe; der Auftrag der Mappe steht im ersten Schritt.
+  const alle = m.schritte.map((s) => s.aufloesung).join(" ");
+  for (const s of ["Die Freigabe gilt für Version eins.", "Version zwei geht zurück zur Prüfung.", "Bei 18 reicht Raum Nord nicht mehr.", "Die alte Freigabe wäre hier sachlich falsch."]) assert.ok(alle.includes(s), `Die Auflösungen nennen „${s}“ nicht`);
+  assert.ok(m.schritte[0].auftrag.startsWith("Zeichne versionierte Zustände von Entwurf bis Freigabe."));
+  // Die Textfassung zeichnet die drei Zustände.
+  for (const s of ["| 1 | zwölf Personen, Raum Nord | freigegeben |", "| 2 | 18 Personen, Raum Nord | zurück zur Prüfung — nicht freigegeben |", "| 3 | 18 Personen, Raum Süd | freigegeben |"]) assert.ok(l.alternative.includes(s), s);
+  assert.match(m.hinweis, /kein Assistent, kein Versand, keine Buchung/);
+});
+
 test("Jede Szenario-Lektion: Jeder Ausgang ist erreichbar, jede Zugart kommt vor, die Textfassung nennt die Grenzen", () => {
   const dateien = readdirSync(path.join(ORDNER, "lektionen")).filter((f) => f.endsWith(".json")).map((f) => f.replace(/\.json$/, ""));
   const szenarien = dateien.filter((k) => (datei(k) as { template?: string }).template === "szenario");

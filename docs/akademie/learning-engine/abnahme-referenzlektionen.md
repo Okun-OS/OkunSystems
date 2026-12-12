@@ -154,7 +154,7 @@ der Lektionen darf nur laden, was auf einer Liste steht (Test „Null KI im
 Betrieb“); und der Testserver lief ohne `ANTHROPIC_API_KEY` — die einzige
 Variable, aus der die Anwendung einen KI-Schlüssel liest.
 
-Das Protokoll des jüngsten Laufs — inzwischen über alle 50 Lektionen, ohne
+Das Protokoll des jüngsten Laufs — inzwischen über alle 51 Lektionen, ohne
 Verstoß: [laufzeitkosten-2026-12-12.md](laufzeitkosten-2026-12-12.md). Die
 Tabelle oben zeigt den Lauf der ersten Lieferung.
 
@@ -276,17 +276,20 @@ gemessen.
 | `rechner` | 02.08, 07.08, 14.01, 14.03 | nur eine Lektionsdatei |
 | `matrix` | 14.02 | nur eine Lektionsdatei |
 | `workspace` | 04.02, 04.07, 05.06, 06.06, 07.03, 09.04, 12.05, 15.02, 15.04 | nur eine Lektionsdatei |
-| `szenario` | 08.04, 13.03, 13.05, 15.03 | nur eine Lektionsdatei |
+| `szenario` | 08.04, 11.09, 13.03, 13.05, 15.03 | nur eine Lektionsdatei |
 | `datenlabor` | 09.06, 13.01 | nur eine Lektionsdatei |
-| weitere Vorlagen | — | je Vorlage Engine, Oberfläche, Schema: Agent (11.05, 11.09), Vergleich (02.09), Datenbank (12.07), Software (12.11) — zusammen 5 Kennungen |
+| weitere Vorlagen | — | je Vorlage Engine, Oberfläche, Schema: Agent (11.05), Vergleich (02.09), Datenbank (12.07), Software (12.11) — zusammen 4 Kennungen |
 
 Die Zuordnung je Kennung und der Stand stehen im Katalog
 (`content/akademie/katalog.json`) und in der Verwaltung. Von 55 Kennungen
-liegen 50 als Datei vor — alle 20 Animationen und 30 der 35 interaktiven
-Lektionen. Für die übrigen 5 fehlt die Vorlage. 08.07 (im Katalog
+liegen 51 als Datei vor — alle 20 Animationen und 31 der 35 interaktiven
+Lektionen. Für die übrigen 4 fehlt die Vorlage. 08.07 (im Katalog
 „Datenlabor“) und 11.08 (im Katalog „Agent“) sind auf der Werkbank gebaut:
 Beide handeln von Abläufen — Ereignisse und ihr Schlüssel, Rollen und ihre
-Übergabe —, und die Werkbank konnte beides schon. 07.03 war im Katalog dem Datenlabor
+Übergabe —, und die Werkbank konnte beides schon. 11.09 (im Katalog
+„Agent“) ist als Szenario gebaut: Ihr Abnahmepunkt — eine Freigabe an
+eine bestimmte Aktion und Fassung binden — ist eine Folge von
+Entscheidungen an einem Fall. 07.03 war im Katalog dem Datenlabor
 zugeordnet und ist als Arbeitsmappe gebaut: Aussagen codieren und
 Hypothesen belegen ist ein Dokument, das man ausfüllt und mitnimmt. 13.01 und 13.05 waren im Katalog der
 Vorlage „Sicherheit“ zugeordnet; 13.01 ist als Datenlabor gebaut, weil ihr
@@ -1044,6 +1047,38 @@ Werkbank liest nicht nach, ob die übergebene Quelle die richtige ist.
 dicht, dass die Beschriftungen der Ausgänge in den nächsten Schritt
 hineinragten. Die Schritte haben jetzt mehr Abstand.
 
+### Eine fünfte Szenario-Lektion: 11.09
+
+Auch 11.09 kommt ohne Änderung am Code aus. Die Lektion war im Katalog der
+Vorlage „Agent“ zugeordnet („Agent Control Center“: Berechtigungen,
+Freigaben, Eskalation und Versionen anhand kritischer Szenarien). Was die
+Mappe verlangt, ist kein Schaltpult, sondern eine Unterscheidung: Eine
+Freigabe gilt für eine Fassung und eine Aktion, nicht für einen Vorgang.
+Das zeigt sich an Entscheidungen und ihren Folgen — dafür gibt es das
+Szenario.
+
+| Lektion | Praxisfall | Was die Schritte zeigen |
+|---|---|---|
+| **11.09** Kontrolle, Sicherheit und menschliche Freigaben | „Die Freigabe gilt für eine Fassung“ | Ein freigegebenes Angebot für zwölf Personen; zwei Stunden vor dem Versand ändert jemand die Zahl auf 18. Erster Zug: Die Freigabe gilt für Version eins, die geänderte Fassung geht zurück zur Prüfung. Die Prüfung findet, was die alte Freigabe nicht wissen konnte: Raum Nord hat 16 Plätze. Danach die Bindung — Freigabe an Fassung und Aktion statt an Vorgang oder Person — und der Fall, dass niemand erreichbar ist: eskalieren an die festgelegte Vertretung, nicht nachträglich freigeben lassen. Gegenprobe: Wer die alte Freigabe weiterbenutzt, bekommt zwei Tage später den Anruf der Kundin; im System steht „freigegeben“. Zweiter Verlauf: Version 3 ist freigegeben, der Assistent will daraufhin auch den Raum buchen — Versenden ist nicht Buchen. 72 Wege, drei Ausgänge. Rechts entsteht der Fassungsverlauf mit vier Punkten: Fassungen und ihr Stand, wofür die Freigabe gilt, was eine eigene Freigabe braucht, wer entscheidet, wenn niemand freigeben kann. |
+
+**Was die Lektion hinzufügt, das die Mappe nicht vorgibt:** die Raumliste
+(Nord 16, Süd 24 Plätze), die Uhrzeiten, den Anruf der Kundin, die
+Vertretung, den ganzen zweiten Verlauf zur Buchung mit der ablaufenden
+Option und die Größe „Geprüft, was hinausgeht“. Die Mappe gibt die Sätze
+„Die Freigabe gilt für Version eins. Version zwei geht zurück zur Prüfung.
+Bei 18 reicht Raum Nord nicht mehr.“ und den Auftrag, versionierte Zustände
+von Entwurf bis Freigabe zu zeichnen; gezeichnet wird hier nicht mit dem
+Stift, sondern der Fassungsverlauf wächst rechts mit jeder Entscheidung.
+
+**Der Assistent in 11.09 ist eine Figur im Fall.** Es läuft keiner; was er
+„vorschlägt“ oder „versendet“, steht in der Lektionsdatei. Wie ein
+bestimmtes Werkzeug Versionen zählt und Freigaben speichert, zeigt die
+Lektion nicht — das sagt sie unter „Was dieses Szenario nicht kann“. Wer
+freigeben darf und wer vertritt, setzt sie als geregelt voraus. Die Mappe
+nennt keine externe Quelle; die Lektion führt deshalb nur die Mappe als
+Quelle. Die Mappe vermerkt „Bewertungsfunktionen nur nach Freigabe“; die
+Lektion bewertet nichts.
+
 ### Nichts geht beim Verlassen verloren
 
 Beim Bau des Browser-Tests fiel auf: Wer innerhalb von gut einer Sekunde
@@ -1079,10 +1114,10 @@ da) und ein Testkonto.
 
 | Prüfung | Ergebnis |
 |---|---|
-| `npm run test:lernen` | 156 von 156 — neu: Ton und Assets; unbestätigte Ausführung und Dublette; Zeiten und Prozesskarte; KI-Schritt und Abhängigkeiten; Prüfstand; Sprachmodell; Vorlagenkarte; Formelleser und Rechner; Bewertungsmatrix (Punkte, Rangfolge, Probe, Begründung, Export); Arbeitsmappe (Feldarten, Regeln, Zeitplan, Zeitfenster und Frist, Gültigkeit am Stichwert, Farben und Kontrast, Wortsuche, Druckfassung, Belege aus einem anderen Bereich nach Einträgen und Quellen, Größen und Kennzahlen, Dokument, Ablehnen fehlerhafter Vorlagen); Szenario (Weg nachspielen, Ausgänge, Protokoll, Ablehnen fehlerhafter Fälle; für jede Szenario-Lektion: jeder Ausgang erreichbar, jede Zugart und jedes Vermerkfeld kommt vor); Datenlabor (rechnen mit den Spalten, die da sind; Schlüssel und Vorzeichen; was eine Frage braucht; Lage lesen und erkennen; Bericht; Ablehnen fehlerhafter Labore; für jede Labor-Lektion: Anfang nicht sparsam, alle drei Stände vertreten, sparsame Stände rechnen richtig; Vorauswahl: Bedingungen, Quote je Gruppe, zu Unrecht drin und draußen, die vier Stände, Bericht, Ablehnen fehlerhafter Vorauswahlen); für jede Werkbank-Lektion: Start ungelöst, Auflösung trifft; für 01.05, 03.08, 03.10, 02.08, 07.08, 14.01, 14.02 und 14.03: Die Datei trägt, was ihre Auflösungstexte behaupten; für jede Animation: Zeitplan, Lesetempo, Denkpause, Textfassung, Musterlösung wörtlich gesprochen, Aufnahme passt Zeile für Zeile zum Sprechertext; eigene Tests für die Matrix in 07.02, die Zeitachsen in 10.03 und Rechtsstand und Quellen in 13.02; für jede der acht Mappen-Lektionen: Die Szenarien ergeben, was die Auflösungstexte behaupten; für jede Mappen-Lektion: Anfang ist ein Szenario, eines geht auf, eines nicht |
+| `npm run test:lernen` | 157 von 157 — neu: Ton und Assets; unbestätigte Ausführung und Dublette; Zeiten und Prozesskarte; KI-Schritt und Abhängigkeiten; Prüfstand; Sprachmodell; Vorlagenkarte; Formelleser und Rechner; Bewertungsmatrix (Punkte, Rangfolge, Probe, Begründung, Export); Arbeitsmappe (Feldarten, Regeln, Zeitplan, Zeitfenster und Frist, Gültigkeit am Stichwert, Farben und Kontrast, Wortsuche, Druckfassung, Belege aus einem anderen Bereich nach Einträgen und Quellen, Größen und Kennzahlen, Dokument, Ablehnen fehlerhafter Vorlagen); Szenario (Weg nachspielen, Ausgänge, Protokoll, Ablehnen fehlerhafter Fälle; für jede Szenario-Lektion: jeder Ausgang erreichbar, jede Zugart und jedes Vermerkfeld kommt vor); Datenlabor (rechnen mit den Spalten, die da sind; Schlüssel und Vorzeichen; was eine Frage braucht; Lage lesen und erkennen; Bericht; Ablehnen fehlerhafter Labore; für jede Labor-Lektion: Anfang nicht sparsam, alle drei Stände vertreten, sparsame Stände rechnen richtig; Vorauswahl: Bedingungen, Quote je Gruppe, zu Unrecht drin und draußen, die vier Stände, Bericht, Ablehnen fehlerhafter Vorauswahlen); für jede Werkbank-Lektion: Start ungelöst, Auflösung trifft; für 01.05, 03.08, 03.10, 02.08, 07.08, 14.01, 14.02 und 14.03: Die Datei trägt, was ihre Auflösungstexte behaupten; für jede Animation: Zeitplan, Lesetempo, Denkpause, Textfassung, Musterlösung wörtlich gesprochen, Aufnahme passt Zeile für Zeile zum Sprechertext; eigene Tests für die Matrix in 07.02, die Zeitachsen in 10.03 und Rechtsstand und Quellen in 13.02; für jede der acht Mappen-Lektionen: Die Szenarien ergeben, was die Auflösungstexte behaupten; für jede Mappen-Lektion: Anfang ist ein Szenario, eines geht auf, eines nicht |
 | `npm run test:unit` | 279 von 279 |
 | Typprüfung, Lint der geänderten Dateien, `next build` | ohne Befund |
-| `npm run test:lernen-browser` über alle 50 Lektionen | 733 von 733 |
+| `npm run test:lernen-browser` über alle 51 Lektionen | 753 von 753 |
 | Browser, 03.06 · 10.02 · 10.10 (Desktop, Selbstkontrolle an, Telefonbreite) | 50 von 50 (Stand vor dem Rechner) |
 | Browser, 01.05 · 03.08 · 03.10 (Desktop, Selbstkontrolle an, Telefonbreite) | 41 von 41 (Stand vor dem Rechner) |
 | Browser, die drei Referenzlektionen | 66 von 66 (Stand vor dem Rechner) |
@@ -1097,10 +1132,11 @@ da) und ein Testkonto.
 | Barrierefreiheit (axe), Tastatur und Telefonbreite der Mappe 07.03 mit Belegbild, acht Zustände | ohne Befund; Bildschirmfoto angesehen |
 | Barrierefreiheit (axe), Tastatur und Telefonbreite der Vorauswahl 09.06, elf Zustände | ohne Befund; Bildschirmfotos von zwei Ständen angesehen |
 | Barrierefreiheit (axe) und Telefonbreite der Werkbank-Lektionen 08.07 und 11.08, jede Stufe nach dem Lauf der Testfälle und die Listenansicht | ohne Befund; Bildschirmfotos von 08.07 (Stufe drei) und 11.08 (Stufe zwei) angesehen |
+| Barrierefreiheit (axe), Tastatur samt Fokus nach jeder Entscheidung und Telefonbreite der Szenario-Lektion 11.09, acht Zustände | ohne Befund; Bildschirmfoto des ersten Verlaufs am Ende angesehen |
 | Die 20 gerenderten Videos: schwarze Schlüsselbilder, Tonspur und Pegel, Untertitel, Vorschaubild | ohne Befund; Einzelbilder aus 03.03 und 13.02 angesehen |
 | Druckfassung von 06.06 im Browser geöffnet und als PDF gedruckt | lädt nichts nach (eine Anfrage: die Datei selbst), drei Seiten A4, in den Farben und Schriften der Marke |
 | Bilder aller 20 Animationen, je Szene eines: Text im Bild, nichts breiter als sein Kasten, kein Kasten am Untertitel, keine Kästen ineinander | ohne Befund bis auf eine gewollte Stelle (01.04: die Jahreszahlen 2017 und 2018 stehen versetzt übereinander); die Bögen der zwölf neuen Animationen sind angesehen |
-| Laufzeitkosten über alle 50 Lektionen | kein Verstoß: kein fremder Host, kein KI-Dienst, kein Schlüssel, alle Bühnen ohne Netz bedienbar |
+| Laufzeitkosten über alle 51 Lektionen | kein Verstoß: kein fremder Host, kein KI-Dienst, kein Schlüssel, alle Bühnen ohne Netz bedienbar |
 
 Zwei Adressen sind dazugekommen, beide auf dem eigenen Server: die
 Auslieferung der Sprecheraufnahme (`/api/akademie/lektionsasset`) und das
@@ -1110,7 +1146,7 @@ Die Zeilen eins bis vier und die letzten drei stammen aus dem Durchlauf
 auf dem Stand, der übergeben wird (12. Dezember 2026). Die Zeilen mit dem
 Vermerk „Stand vor dem Rechner“ liefen zuletzt vor dem Einbau der
 Rechner-Vorlage und sind seither nicht wiederholt; was sie prüfen, deckt
-der Test im Repository (Zeile vier) für alle 50 Lektionen großenteils ab.
+der Test im Repository (Zeile vier) für alle 51 Lektionen großenteils ab.
 Die Prüfung der vier Rechner-Lektionen stammt vom Stand vor der Matrix.
 Alle Abnahmen außer Zeile eins bis vier und dem Laufzeitkosten-Test liefen
 mit dem Testwerkzeug der Entwicklungsumgebung und liegen nicht im

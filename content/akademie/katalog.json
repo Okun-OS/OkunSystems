@@ -407,8 +407,8 @@
       "arbeitstitel": "Agent Control Center",
       "kernkonzept": "Berechtigungen, Freigaben, Eskalation und Versionen anhand kritischer Szenarien konfigurieren.",
       "abnahme": "Freigabe an konkrete Aktion und Fassung binden.",
-      "vorlage": "agent",
-      "vorlageGebaut": false
+      "vorlage": "szenario",
+      "vorlageGebaut": true
     },
     {
       "id": "12.02",

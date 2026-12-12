@@ -561,7 +561,7 @@ Ein vorbereiteter Fall, durch den Lernende sich entscheiden: ein
 Verkaufsgespräch, eine Rechtefrage, ein Prozess mit zwei Fehlern. Der Fall
 ist ein Netz aus Stationen; jede schildert eine Lage und bietet zwei bis
 vier Möglichkeiten, jede Möglichkeit hat eine Folge, eine Begründung und
-führt zur nächsten Station oder ans Ende. Für 08.04, 13.03, 13.05 und 15.03.
+führt zur nächsten Station oder ans Ende. Für 08.04, 11.09, 13.03, 13.05 und 15.03.
 
 | Feld | Inhalt |
 |---|---|
