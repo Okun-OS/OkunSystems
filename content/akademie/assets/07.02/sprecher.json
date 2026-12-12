@@ -1,0 +1,314 @@
+{
+  "kennung": "07.02",
+  "dateiversion": 1,
+  "stimme": "de_DE-thorsten-high",
+  "grundtempo": 1.0,
+  "sekunden": 227.0,
+  "woerterJeSekunde": 2.84,
+  "zeilen": [
+    {
+      "szene": "titel",
+      "ab": 0.5,
+      "dauer": 3.17,
+      "luecke": 4.42,
+      "dehnung": 1.0,
+      "gesprochen": "Zwei Preise nebeneinander sehen aus wie ein Vergleich."
+    },
+    {
+      "szene": "titel",
+      "ab": 5.1,
+      "dauer": 3.21,
+      "luecke": 6.22,
+      "dehnung": 1.0,
+      "gesprochen": "Ein Vergleich wird daraus erst, wenn beide dasselbe meinen."
+    },
+    {
+      "szene": "fall",
+      "ab": 11.5,
+      "dauer": 4.02,
+      "luecke": 7.22,
+      "dehnung": 1.0,
+      "gesprochen": "Talwera Tiem-Iwents sieht sich im Markt um und findet zwei Preisangaben."
+    },
+    {
+      "szene": "fall",
+      "ab": 18.9,
+      "dauer": 5.88,
+      "luecke": 8.72,
+      "dehnung": 1.0,
+      "gesprochen": "Ein Wettbewerber nennt 80 Euro pro Person, ein anderer 600 Euro für bis zu zehn Personen."
+    },
+    {
+      "szene": "fall",
+      "ab": 27.8,
+      "dauer": 3.54,
+      "luecke": 8.52,
+      "dehnung": 1.0,
+      "gesprochen": "Einmal ein Preis je Person, einmal eine Pauschale für die Gruppe."
+    },
+    {
+      "szene": "denkpause",
+      "ab": 36.5,
+      "dauer": 1.58,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Halte hier für einen Moment an."
+    },
+    {
+      "szene": "denkpause",
+      "ab": 40.0,
+      "dauer": 4.39,
+      "luecke": 7.32,
+      "dehnung": 1.0,
+      "gesprochen": "Vergleiche bei acht Personen die Gesamtkosten und markiere fehlende Leistungen."
+    },
+    {
+      "szene": "umrechnen",
+      "ab": 47.5,
+      "dauer": 3.3,
+      "luecke": 6.12,
+      "dehnung": 1.0,
+      "gesprochen": "Zuerst bringen wir beide auf dieselbe Größe: acht Personen."
+    },
+    {
+      "szene": "umrechnen",
+      "ab": 53.8,
+      "dauer": 4.45,
+      "luecke": 5.82,
+      "dehnung": 1.0,
+      "gesprochen": "Beim ersten Anbieter sind das acht mal 80, also 640 Euro."
+    },
+    {
+      "szene": "umrechnen",
+      "ab": 59.8,
+      "dauer": 2.75,
+      "luecke": 4.62,
+      "dehnung": 1.0,
+      "gesprochen": "Beim zweiten gilt die Pauschale: 600 Euro."
+    },
+    {
+      "szene": "umrechnen",
+      "ab": 64.6,
+      "dauer": 4.91,
+      "luecke": 6.72,
+      "dehnung": 1.0,
+      "gesprochen": "640 gegenüber 600 Euro. Der Abstand beträgt 40 Euro."
+    },
+    {
+      "szene": "leistung",
+      "ab": 71.5,
+      "dauer": 2.54,
+      "luecke": 4.42,
+      "dehnung": 1.0,
+      "gesprochen": "Jetzt die zweite Frage: Was steckt in diesen Preisen?"
+    },
+    {
+      "szene": "leistung",
+      "ab": 76.1,
+      "dauer": 2.91,
+      "luecke": 4.32,
+      "dehnung": 1.0,
+      "gesprochen": "Ob Material und Anfahrt enthalten sind, bleibt offen."
+    },
+    {
+      "szene": "leistung",
+      "ab": 80.6,
+      "dauer": 2.96,
+      "luecke": 5.72,
+      "dehnung": 1.0,
+      "gesprochen": "Beide Angaben nennen einen Preis, aber keine Leistung."
+    },
+    {
+      "szene": "quellen",
+      "ab": 86.5,
+      "dauer": 2.02,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Zu jeder Angabe gehört eine Quelle."
+    },
+    {
+      "szene": "quellen",
+      "ab": 90.0,
+      "dauer": 4.63,
+      "luecke": 6.22,
+      "dehnung": 1.0,
+      "gesprochen": "Wo steht der Preis: auf der Webseite, in einem Angebot, in einer Gesprächsnotiz?"
+    },
+    {
+      "szene": "quellen",
+      "ab": 96.4,
+      "dauer": 1.03,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Und von wann ist er?"
+    },
+    {
+      "szene": "quellen",
+      "ab": 99.9,
+      "dauer": 3.54,
+      "luecke": 6.42,
+      "dehnung": 1.0,
+      "gesprochen": "Ohne Quelle und Datum lässt sich eine Angabe später nicht prüfen."
+    },
+    {
+      "szene": "matrix",
+      "ab": 106.5,
+      "dauer": 4.17,
+      "luecke": 5.72,
+      "dehnung": 1.0,
+      "gesprochen": "Eine Positionierungsmatrix braucht zwei Achsen: hier Preis und Leistung."
+    },
+    {
+      "szene": "matrix",
+      "ab": 112.4,
+      "dauer": 2.43,
+      "luecke": 3.92,
+      "dehnung": 1.0,
+      "gesprochen": "Auf der Preisachse lassen sich beide einordnen."
+    },
+    {
+      "szene": "matrix",
+      "ab": 116.5,
+      "dauer": 2.73,
+      "luecke": 4.62,
+      "dehnung": 1.0,
+      "gesprochen": "Auf der Leistungsachse nicht , dafür fehlen die Angaben."
+    },
+    {
+      "szene": "matrix",
+      "ab": 121.3,
+      "dauer": 3.82,
+      "luecke": 7.02,
+      "dehnung": 1.0,
+      "gesprochen": "Eine Matrix mit nur einer belegten Achse ist noch keine Positionierung."
+    },
+    {
+      "szene": "fakt",
+      "ab": 128.5,
+      "dauer": 1.78,
+      "luecke": 3.62,
+      "dehnung": 1.0,
+      "gesprochen": "Was davon ist Fakt, was Annahme?"
+    },
+    {
+      "szene": "fakt",
+      "ab": 132.3,
+      "dauer": 5.29,
+      "luecke": 8.82,
+      "dehnung": 1.0,
+      "gesprochen": "Die beiden Summen sind errechnet. Dass B bei acht Personen 40 Euro günstiger ist, stimmt."
+    },
+    {
+      "szene": "fakt",
+      "ab": 141.3,
+      "dauer": 2.43,
+      "luecke": 6.02,
+      "dehnung": 1.0,
+      "gesprochen": "Eine Preisführerschaft ist damit nicht belegt."
+    },
+    {
+      "szene": "annahme",
+      "ab": 147.5,
+      "dauer": 5.14,
+      "luecke": 6.92,
+      "dehnung": 1.0,
+      "gesprochen": "Angenommen, eine Nachfrage ergibt: Bei A sind Material und Anfahrt enthalten, bei B nicht."
+    },
+    {
+      "szene": "annahme",
+      "ab": 154.6,
+      "dauer": 2.82,
+      "luecke": 4.52,
+      "dehnung": 1.0,
+      "gesprochen": "Dann stünde A weiter oben , teurer, aber vollständiger."
+    },
+    {
+      "szene": "annahme",
+      "ab": 159.3,
+      "dauer": 3.5,
+      "luecke": 7.02,
+      "dehnung": 1.0,
+      "gesprochen": "Das ist hier eine Annahme. Zur Tatsache wird sie erst mit einer Quelle."
+    },
+    {
+      "szene": "gegenprobe",
+      "ab": 166.5,
+      "dauer": 2.4,
+      "luecke": 4.52,
+      "dehnung": 1.0,
+      "gesprochen": "Die Gegenprobe: zwölf statt acht Personen."
+    },
+    {
+      "szene": "gegenprobe",
+      "ab": 171.2,
+      "dauer": 2.08,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Bei A sind das 960 Euro."
+    },
+    {
+      "szene": "gegenprobe",
+      "ab": 174.7,
+      "dauer": 4.72,
+      "luecke": 7.32,
+      "dehnung": 1.0,
+      "gesprochen": "Bei B gilt die Pauschale nur bis zehn. Was zwölf kosten, steht nirgends."
+    },
+    {
+      "szene": "gegenprobe",
+      "ab": 182.2,
+      "dauer": 3.44,
+      "luecke": 9.12,
+      "dehnung": 1.0,
+      "gesprochen": "Der Vergleich gilt also nur für die Gruppengröße, für die er gerechnet wurde."
+    },
+    {
+      "szene": "fazit",
+      "ab": 191.5,
+      "dauer": 2.45,
+      "luecke": 4.12,
+      "dehnung": 1.0,
+      "gesprochen": "Erst auf dieselbe Größe bringen, dann vergleichen."
+    },
+    {
+      "szene": "fazit",
+      "ab": 195.8,
+      "dauer": 3.31,
+      "luecke": 4.92,
+      "dehnung": 1.0,
+      "gesprochen": "Preis und Leistung sind zwei Achsen , beide brauchen Belege."
+    },
+    {
+      "szene": "fazit",
+      "ab": 200.9,
+      "dauer": 3.91,
+      "luecke": 5.12,
+      "dehnung": 1.0,
+      "gesprochen": "Fakt ist, was sich aus den Angaben ergibt. Der Rest ist Annahme."
+    },
+    {
+      "szene": "fazit",
+      "ab": 206.2,
+      "dauer": 2.8,
+      "luecke": 6.12,
+      "dehnung": 1.0,
+      "gesprochen": "Ein günstigerer Preis belegt keine Preisführerschaft."
+    },
+    {
+      "szene": "transfer",
+      "ab": 212.5,
+      "dauer": 4.1,
+      "luecke": 6.22,
+      "dehnung": 1.0,
+      "gesprochen": "Nimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele."
+    },
+    {
+      "szene": "transfer",
+      "ab": 218.9,
+      "dauer": 4.26,
+      "luecke": 7.92,
+      "dehnung": 1.0,
+      "gesprochen": "Welche zwei Angebote vergleichst du , und auf welche gemeinsame Größe bringst du sie?"
+    }
+  ]
+}

@@ -229,6 +229,29 @@ async function bediene(seite) {
       .catch(() => false);
     if (getippt) getan.push("Wert eintippen");
     await warte(300);
+    // Bewertungsmatrix: eine Note ändern, ein Gewicht verschieben, einen eigenen Eintrag anlegen.
+    const benotet = await seite
+      .evaluate(() => {
+        const note = document.querySelector('section[aria-label="Bewertungen"] input[type="radio"]:not(:checked)');
+        if (!note) return false;
+        note.click();
+        return true;
+      })
+      .catch(() => false);
+    if (benotet) getan.push("Note ändern");
+    const gewichtet = await seite
+      .evaluate(() => {
+        const regler = document.querySelector('section[aria-label="Gewichtung"] input[type="range"]');
+        if (!regler) return false;
+        Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set?.call(regler, "3");
+        regler.dispatchEvent(new Event("input", { bubbles: true }));
+        regler.dispatchEvent(new Event("change", { bubbles: true }));
+        return true;
+      })
+      .catch(() => false);
+    if (gewichtet) getan.push("Gewicht verschieben");
+    if (benotet || gewichtet) await warte(300);
+    await klicke("Eigenen Eintrag anlegen", /^Eigenen Eintrag bewerten$/, 300);
     await klicke("Auflösung ansehen", /^Mit der Auflösung vergleichen$/, 300);
     await klicke("Nächster Schritt", /^Weiter: /, 400);
   }

@@ -1,0 +1,409 @@
+{
+  "id": "11.04",
+  "moduleId": "11",
+  "type": "animated_video",
+  "template": "motion",
+  "version": 1,
+  "status": "draft",
+  "locale": "de-DE",
+  "title": "Wissensdatenbanken und RAG",
+  "workingTitle": "Inside RAG",
+  "practiceCase": "Die richtige Passage finden",
+  "minutes": 5,
+  "learningObjectives": [
+    "Du unterscheidest, was ein Modell aus dem Training weiß, von dem, was ihm zur Frage beigelegt wird.",
+    "Du beschreibst den Weg von Dokumenten über Passagen und Index zur Antwort mit Quelle.",
+    "Du erkennst, wenn die passende Quelle fehlt — und dass die Antwort dann offenbleiben muss."
+  ],
+  "sections": [
+    {
+      "type": "intro",
+      "title": "Einstieg",
+      "problem": "Hausordnung „Nord bis 12 Personen“. Preisblatt „Nord 15 Euro je Stunde“.",
+      "body": "Zwei Dokumente, zwei Zahlen, ein Raum. Welche Zahl gehört zu welcher Frage — und woher soll ein Sprachmodell das wissen?\n\nDie Animation dauert gut drei Minuten. An einer Stelle hält sie an und fragt dich etwas — nimm dir die Zeit. Talvera Teamevents und die Dokumente sind erfunden."
+    },
+    {
+      "type": "stage",
+      "title": "Animation",
+      "instruction": "Leertaste startet und hält an, die Pfeiltasten springen fünf Sekunden, M schaltet den Ton. Unter der Animation stehen Kapitel und Transkript. Die Stimme ist synthetisch erzeugt; der Sprechertext läuft als Untertitel mit."
+    },
+    {
+      "type": "transfer",
+      "title": "Übertragung",
+      "question": "Welche zwei Dokumente aus deinem Alltag nennen dieselbe Sache mit verschiedenen Zahlen — und welche Frage gehört zu welcher Passage?",
+      "hint": "Nimm einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele. Was würdest du genauso machen, und an welcher Stelle brauchst du eine andere Entscheidung?"
+    }
+  ],
+  "assets": [
+    {
+      "id": "sprecher",
+      "kind": "audio",
+      "path": "11.04/sprecher.mp3"
+    }
+  ],
+  "runtimeAi": false,
+  "completionPolicy": "self_mark",
+  "featureFlags": [
+    "interaktive_lektionen"
+  ],
+  "sources": [
+    {
+      "title": "Produktionsmappe 11.04 · Arbeitsfassung 01",
+      "note": "Praxisfall „Die richtige Passage finden“, Auftrag und Musterlösung."
+    }
+  ],
+  "review": {
+    "editorial": false,
+    "technical": false,
+    "legal": false
+  },
+  "alternative": "# Wissensdatenbanken und RAG\n\nEin Sprachmodell kennt deine Hausordnung nicht. Damit es trotzdem daraus antworten kann, bekommt es die passende Stelle mitgeliefert. Das nennt man **RAG** — auf Deutsch etwa: Antworten, die sich auf Nachgeschlagenes stützen.\n\n## Der Praxisfall: Die richtige Passage finden\n\nBei Talvera Teamevents gibt es zwei Dokumente: **Hausordnung „Nord bis 12 Personen“. Preisblatt „Nord 15 Euro je Stunde“.**\n\nZwei Quellen, zwei Zahlen — und beide nennen den Raum Nord.\n\nDie Aufgabe: Zerlege die Texte nach Quelle und wähle für eine Kapazitätsfrage die passende Passage aus.\n\n## Woher weiß ein Modell etwas?\n\n| Weg | Was es ist | Für die Hausordnung |\n| --- | --- | --- |\n| Training | was das Modell beim Lernen gesehen hat — bis zu einem Stichtag | Die Hausordnung war nicht dabei. |\n| Retrieval | was zur Frage herausgesucht und der Anfrage beigelegt wird — jetzt | Die Passage steht im Kontext. |\n\n## So arbeitet RAG\n\n**Vorher, einmal:**\n\n1. **Dokumente:** Hausordnung und Preisblatt.\n2. **Abschnitte:** Jedes Dokument wird in Passagen zerlegt — und jede Passage behält ihre Quelle.\n3. **Index:** ein Verzeichnis, in dem sich passende Passagen finden lassen.\n\n**Bei jeder Frage:**\n\n1. Die **Frage** kommt herein.\n2. Das **Retrieval** sucht die passende Passage.\n3. Passage und Frage gehen zusammen als **Kontext** an das Modell.\n4. Das Modell formuliert die **Antwort** — mit Angabe der Quelle.\n\nErst suchen, dann formulieren.\n\n## Welche Passage passt?\n\nFrage: „Für wie viele Personen reicht Raum Nord?“\n\n| Quelle | Passage | Für die Frage |\n| --- | --- | --- |\n| Hausordnung | „Nord bis 12 Personen“ | passt: eine Kapazität |\n| Preisblatt | „Nord 15 Euro je Stunde“ | passt nicht: ein Preis |\n\n**Die Hausordnung liefert zwölf. Die 15 ist ein Preis. Retrieval sucht eine Passage, anschließend formuliert das Modell die Antwort. Fehlt die Passage, muss die Antwort offenbleiben.**\n\nDie Antwort (schematisch, keine Ausgabe eines echten Modells): „Raum Nord ist für bis zu 12 Personen vorgesehen. Quelle: Hausordnung.“ Wer die Quelle sieht, kann nachprüfen.\n\n## Die Gegenprobe\n\nDie Hausordnung wurde nie in die Wissensbasis aufgenommen. Fehlt die Passage, muss die Antwort offenbleiben: „Dazu liegt mir keine Quelle vor.“ Ein System, das dann trotzdem eine Zahl nennt, hat sie nicht nachgeschlagen, sondern geraten.\n\n## Das nimmst du mit\n\n- Training ist, was ein Modell gelernt hat. Retrieval ist, was ihm zur Frage beigelegt wird.\n- Dokumente werden in Passagen zerlegt, und jede behält ihre Quelle.\n- Erst wird gesucht, dann formuliert — die Antwort nennt ihre Quelle.\n- Fehlt die Passage, bleibt die Antwort offen.\n\n## Übertragung\n\nWelche zwei Dokumente aus deinem Alltag nennen dieselbe Sache mit verschiedenen Zahlen — und welche Frage gehört zu welcher Passage?\n",
+  "next": "11.05",
+  "content": {
+    "fps": 30,
+    "ton": "sprecher",
+    "szenen": [
+      {
+        "id": "titel",
+        "art": "titel",
+        "dauer": 14,
+        "kapitel": "Einstieg",
+        "kennung": "11.04",
+        "titel": "Wissensdatenbanken und RAG",
+        "untertitel": "Die richtige Passage finden",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Ein Sprachmodell kennt deine Hausordnung nicht."
+          },
+          {
+            "at": 4.6,
+            "text": "Damit es trotzdem daraus antworten kann, bekommt es die passende Stelle mitgeliefert. Das nennt man RAG."
+          }
+        ]
+      },
+      {
+        "id": "fall",
+        "art": "fallstudie",
+        "dauer": 22,
+        "kapitel": "Der Praxisfall",
+        "ueberschrift": "Zwei Dokumente bei Talvera Teamevents",
+        "absender": "Hausordnung · Preisblatt",
+        "nachricht": "Hausordnung: Nord bis 12 Personen. Preisblatt: Nord 15 Euro je Stunde.",
+        "markierung": "Nord bis 12 Personen",
+        "notizen": [
+          {
+            "at": 15.1,
+            "text": "Zwei Quellen"
+          },
+          {
+            "at": 16.7,
+            "text": "Zwei Zahlen: 12 und 15"
+          }
+        ],
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Bei Talvera Teamevents gibt es zwei Dokumente."
+          },
+          {
+            "at": 5.4,
+            "text": "In der Hausordnung steht: Nord bis 12 Personen."
+          },
+          {
+            "at": 10.4,
+            "text": "Im Preisblatt steht: Nord 15 Euro je Stunde."
+          },
+          {
+            "at": 15.1,
+            "text": "Zwei Quellen, zwei Zahlen — und beide nennen den Raum Nord."
+          }
+        ]
+      },
+      {
+        "id": "denkpause",
+        "art": "frage",
+        "dauer": 12,
+        "ueberschrift": "Denkpause",
+        "haltepunkt": true,
+        "frage": "Jemand fragt: „Für wie viele Personen reicht Raum Nord?“ Welche Passage gehört zur Antwort?",
+        "hinweis": "Zerlege die Texte nach Quelle.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Halte hier für einen Moment an."
+          },
+          {
+            "at": 4.0,
+            "text": "Zerlege die Texte nach Quelle und wähle für eine Kapazitätsfrage die passende Passage aus."
+          }
+        ]
+      },
+      {
+        "id": "wege",
+        "art": "vergleich",
+        "dauer": 19,
+        "kapitel": "Training oder Nachschlagen",
+        "ueberschrift": "Woher weiß ein Modell etwas?",
+        "etikett": "Für die Hausordnung",
+        "spalten": [
+          {
+            "titel": "Training",
+            "kern": "Was das Modell beim Lernen gesehen hat — bis zu einem Stichtag.",
+            "urteil": "Die Hausordnung war nicht dabei.",
+            "ton": "tief"
+          },
+          {
+            "titel": "Retrieval",
+            "kern": "Was zur Frage herausgesucht und beigelegt wird — jetzt.",
+            "urteil": "Die Passage steht im Kontext.",
+            "ton": "lernen"
+          }
+        ],
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Woher weiß ein Modell etwas? Es gibt zwei Wege."
+          },
+          {
+            "at": 4.6,
+            "text": "Training: was es beim Lernen gesehen hat, bis zu einem Stichtag. Deine Hausordnung war nicht dabei."
+          },
+          {
+            "at": 12.4,
+            "text": "Und Retrieval: was zur Frage herausgesucht und der Anfrage beigelegt wird."
+          }
+        ]
+      },
+      {
+        "id": "basis",
+        "art": "prozess",
+        "dauer": 19,
+        "kapitel": "So arbeitet RAG",
+        "ueberschrift": "Vorher: die Wissensbasis",
+        "schritte": [
+          {
+            "titel": "Dokumente",
+            "text": "Hausordnung und Preisblatt.",
+            "ton": "regel"
+          },
+          {
+            "titel": "Abschnitte",
+            "text": "Jedes Dokument wird in Passagen zerlegt — mit Quelle.",
+            "ton": "regel"
+          },
+          {
+            "titel": "Index",
+            "text": "Ein Verzeichnis, in dem sich Passagen finden lassen.",
+            "ton": "tief"
+          }
+        ],
+        "fazit": "Jede Passage behält ihre Quelle.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Vorbereitet wird einmal."
+          },
+          {
+            "at": 4.0,
+            "text": "Die Dokumente werden in Abschnitte zerlegt, und jeder Abschnitt behält seine Quelle."
+          },
+          {
+            "at": 10.7,
+            "text": "Dann kommen sie in einen Index: ein Verzeichnis, in dem sich passende Passagen finden lassen."
+          }
+        ]
+      },
+      {
+        "id": "frage-lauf",
+        "art": "prozess",
+        "dauer": 22,
+        "ueberschrift": "Bei jeder Frage",
+        "schritte": [
+          {
+            "titel": "Frage",
+            "text": "Kommt herein.",
+            "ton": "tief"
+          },
+          {
+            "titel": "Retrieval",
+            "text": "Sucht die passende Passage.",
+            "ton": "regel"
+          },
+          {
+            "titel": "Kontext",
+            "text": "Passage und Frage gehen an das Modell.",
+            "ton": "lernen"
+          },
+          {
+            "titel": "Antwort",
+            "text": "Formuliert — mit Quelle.",
+            "ton": "generativ"
+          }
+        ],
+        "fazit": "Erst suchen, dann formulieren.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Bei jeder Frage laufen dann vier Schritte ab."
+          },
+          {
+            "at": 4.5,
+            "text": "Die Frage kommt herein."
+          },
+          {
+            "at": 8.0,
+            "text": "Das Retrieval sucht die passende Passage."
+          },
+          {
+            "at": 11.7,
+            "text": "Passage und Frage gehen zusammen an das Modell."
+          },
+          {
+            "at": 15.9,
+            "text": "Und das Modell formuliert die Antwort — mit Angabe der Quelle."
+          }
+        ]
+      },
+      {
+        "id": "passage",
+        "art": "vergleich",
+        "dauer": 14,
+        "kapitel": "Auflösung",
+        "ueberschrift": "Welche Passage passt zur Kapazitätsfrage?",
+        "etikett": "Für die Frage",
+        "spalten": [
+          {
+            "titel": "Hausordnung",
+            "kern": "„Nord bis 12 Personen“",
+            "urteil": "Passt: eine Kapazität.",
+            "ton": "lernen"
+          },
+          {
+            "titel": "Preisblatt",
+            "kern": "„Nord 15 Euro je Stunde“",
+            "urteil": "Passt nicht: ein Preis.",
+            "ton": "tief"
+          }
+        ],
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Die Hausordnung liefert zwölf. Die 15 ist ein Preis."
+          },
+          {
+            "at": 5.6,
+            "text": "Retrieval sucht eine Passage, anschließend formuliert das Modell die Antwort."
+          }
+        ]
+      },
+      {
+        "id": "antwort",
+        "art": "demo_generator",
+        "dauer": 14,
+        "ueberschrift": "Die Antwort mit Quelle",
+        "eingabe": "Für wie viele Personen reicht Raum Nord?",
+        "ausgabe": "Raum Nord ist für bis zu 12 Personen vorgesehen. Quelle: Hausordnung.",
+        "fazit": "Die Antwort nennt, worauf sie sich stützt.",
+        "hinweis": "Schematische Darstellung — keine Ausgabe eines echten Modells.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Die Antwort lautet dann: Raum Nord ist für bis zu 12 Personen vorgesehen. Quelle: Hausordnung."
+          },
+          {
+            "at": 8.9,
+            "text": "Wer die Quelle sieht, kann nachprüfen."
+          }
+        ]
+      },
+      {
+        "id": "gegenprobe",
+        "art": "vergleich",
+        "dauer": 19,
+        "ueberschrift": "Gegenprobe: Die Passage fehlt",
+        "etikett": "Antwort",
+        "spalten": [
+          {
+            "titel": "Passage gefunden",
+            "kern": "Die Hausordnung liegt im Index.",
+            "urteil": "„Bis zu 12 Personen. Quelle: Hausordnung.“",
+            "ton": "lernen"
+          },
+          {
+            "titel": "Passage fehlt",
+            "kern": "Die Hausordnung wurde nie aufgenommen.",
+            "urteil": "„Dazu liegt mir keine Quelle vor.“",
+            "ton": "tief"
+          }
+        ],
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Die Gegenprobe: Die Hausordnung wurde nie in die Wissensbasis aufgenommen."
+          },
+          {
+            "at": 6.5,
+            "text": "Fehlt die Passage, muss die Antwort offenbleiben."
+          },
+          {
+            "at": 10.8,
+            "text": "Ein System, das dann trotzdem eine Zahl nennt, hat sie nicht nachgeschlagen, sondern geraten."
+          }
+        ]
+      },
+      {
+        "id": "fazit",
+        "art": "zusammenfassung",
+        "dauer": 24,
+        "kapitel": "Zusammenfassung",
+        "ueberschrift": "Das nimmst du mit",
+        "punkte": [
+          "Training ist, was ein Modell gelernt hat. Retrieval ist, was ihm zur Frage beigelegt wird.",
+          "Dokumente werden in Passagen zerlegt, und jede behält ihre Quelle.",
+          "Erst wird gesucht, dann formuliert — die Antwort nennt ihre Quelle.",
+          "Fehlt die Passage, bleibt die Antwort offen."
+        ],
+        "ausblick": "Weiter mit 11.05 · Memory und Kontextmanagement",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Training ist, was ein Modell gelernt hat. Retrieval ist, was ihm zur Frage beigelegt wird."
+          },
+          {
+            "at": 7.6,
+            "text": "Dokumente werden in Passagen zerlegt, und jede behält ihre Quelle."
+          },
+          {
+            "at": 13.1,
+            "text": "Erst wird gesucht, dann formuliert — und die Antwort nennt ihre Quelle."
+          },
+          {
+            "at": 18.9,
+            "text": "Fehlt die Passage, bleibt die Antwort offen."
+          }
+        ]
+      },
+      {
+        "id": "transfer",
+        "art": "frage",
+        "dauer": 14,
+        "kapitel": "Übertragung",
+        "ueberschrift": "Jetzt dein Fall",
+        "haltepunkt": false,
+        "frage": "Welche zwei Dokumente aus deinem Alltag nennen dieselbe Sache mit verschiedenen Zahlen — und welche Frage gehört zu welcher Passage?",
+        "hinweis": "Nimm einen eigenen Fall und ersetze die Angaben durch erfundene.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Nimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele."
+          },
+          {
+            "at": 6.9,
+            "text": "Welche zwei Dokumente nennen bei dir dieselbe Sache mit verschiedenen Zahlen?"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,330 @@
+{
+  "kennung": "13.02",
+  "dateiversion": 1,
+  "stimme": "de_DE-thorsten-high",
+  "grundtempo": 1.0,
+  "sekunden": 259.0,
+  "woerterJeSekunde": 2.58,
+  "zeilen": [
+    {
+      "szene": "titel",
+      "ab": 0.5,
+      "dauer": 1.74,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Ein Vorhaben, zwei Regelwerke."
+    },
+    {
+      "szene": "titel",
+      "ab": 4.0,
+      "dauer": 3.68,
+      "luecke": 6.32,
+      "dehnung": 1.0,
+      "gesprochen": "Das eine fragt nach den Daten. Das andere fragt nach dem System."
+    },
+    {
+      "szene": "fall",
+      "ab": 10.5,
+      "dauer": 2.79,
+      "luecke": 4.62,
+      "dehnung": 1.0,
+      "gesprochen": "Stell dir vor, du hast gerade diese Information bekommen."
+    },
+    {
+      "szene": "fall",
+      "ab": 15.3,
+      "dauer": 3.42,
+      "luecke": 5.02,
+      "dehnung": 1.0,
+      "gesprochen": "Ein Team möchte Bewerbungsunterlagen automatisch priorisieren."
+    },
+    {
+      "szene": "fall",
+      "ab": 20.5,
+      "dauer": 2.61,
+      "luecke": 5.82,
+      "dehnung": 1.0,
+      "gesprochen": "Bevor irgendetwas gebaut wird: Was ist zu prüfen?"
+    },
+    {
+      "szene": "denkpause",
+      "ab": 26.5,
+      "dauer": 1.49,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Halte hier für einen Moment an."
+    },
+    {
+      "szene": "denkpause",
+      "ab": 30.0,
+      "dauer": 6.33,
+      "luecke": 9.32,
+      "dehnung": 1.0,
+      "gesprochen": "Lege zwei Prüfkarten an, eine für personenbezogene Daten und eine für Zweck und Rolle des K I-Systems."
+    },
+    {
+      "szene": "regelwerke",
+      "ab": 39.5,
+      "dauer": 5.78,
+      "luecke": 8.52,
+      "dehnung": 1.0,
+      "gesprochen": "Die Datenschutz-Grundverordnung, kurz Deh Ess Geh Vau Oh, schützt Menschen, deren Daten verarbeitet werden."
+    },
+    {
+      "szene": "regelwerke",
+      "ab": 48.2,
+      "dauer": 4.11,
+      "luecke": 6.22,
+      "dehnung": 1.0,
+      "gesprochen": "Die K I-Verordnung regelt K I-Systeme , abgestuft nach ihrem Risiko."
+    },
+    {
+      "szene": "regelwerke",
+      "ab": 54.6,
+      "dauer": 3.48,
+      "luecke": 7.72,
+      "dehnung": 1.0,
+      "gesprochen": "Beide können gleichzeitig gelten. Die eine ersetzt die andere nicht."
+    },
+    {
+      "szene": "karte-daten",
+      "ab": 62.5,
+      "dauer": 0.88,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Die erste Karte."
+    },
+    {
+      "szene": "karte-daten",
+      "ab": 66.0,
+      "dauer": 3.97,
+      "luecke": 5.72,
+      "dehnung": 1.0,
+      "gesprochen": "Für die Deh Ess Geh Vau Oh erfassen wir Daten, Zweck und Rechtsgrundlage."
+    },
+    {
+      "szene": "karte-daten",
+      "ab": 71.9,
+      "dauer": 3.63,
+      "luecke": 5.72,
+      "dehnung": 1.0,
+      "gesprochen": "Daten: Bewerbungsunterlagen enthalten Angaben über Personen."
+    },
+    {
+      "szene": "karte-daten",
+      "ab": 77.8,
+      "dauer": 2.27,
+      "luecke": 4.22,
+      "dehnung": 1.0,
+      "gesprochen": "Zweck: Wofür genau werden sie verarbeitet?"
+    },
+    {
+      "szene": "karte-daten",
+      "ab": 82.2,
+      "dauer": 2.99,
+      "luecke": 7.12,
+      "dehnung": 1.0,
+      "gesprochen": "Rechtsgrundlage: Worauf stützt sich diese Verarbeitung?"
+    },
+    {
+      "szene": "karte-system",
+      "ab": 89.5,
+      "dauer": 1.0,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Die zweite Karte."
+    },
+    {
+      "szene": "karte-system",
+      "ab": 93.0,
+      "dauer": 7.01,
+      "luecke": 10.32,
+      "dehnung": 1.0,
+      "gesprochen": "Für die K I-Verordnung prüfen wir insbesondere Artikel 6 und Anhang drei samt Ausnahmen und Anwendungszeitpunkt."
+    },
+    {
+      "szene": "karte-system",
+      "ab": 103.5,
+      "dauer": 5.51,
+      "luecke": 9.22,
+      "dehnung": 1.0,
+      "gesprochen": "Der Zweck: Anhang drei nennt Systeme für die Auswahl von Personen , etwa um Bewerbungen zu sichten."
+    },
+    {
+      "szene": "karte-system",
+      "ab": 112.9,
+      "dauer": 2.77,
+      "luecke": 5.32,
+      "dehnung": 1.0,
+      "gesprochen": "Die Rolle: Baust du das System, oder setzt du es ein?"
+    },
+    {
+      "szene": "karte-system",
+      "ab": 118.4,
+      "dauer": 5.16,
+      "luecke": 9.22,
+      "dehnung": 1.0,
+      "gesprochen": "Die Ausnahmen: Artikel 6 nennt Fälle, in denen ein solches System doch nicht als hochriskant gilt."
+    },
+    {
+      "szene": "karte-system",
+      "ab": 127.8,
+      "dauer": 2.3,
+      "luecke": 6.52,
+      "dehnung": 1.0,
+      "gesprochen": "Und der Zeitpunkt: Ab wann gelten die Pflichten?"
+    },
+    {
+      "szene": "rolle",
+      "ab": 134.5,
+      "dauer": 2.19,
+      "luecke": 4.52,
+      "dehnung": 1.0,
+      "gesprochen": "Zur Rolle kennt die Verordnung zwei Begriffe."
+    },
+    {
+      "szene": "rolle",
+      "ab": 139.2,
+      "dauer": 4.45,
+      "luecke": 7.32,
+      "dehnung": 1.0,
+      "gesprochen": "Anbieter ist, wer ein K I-System entwickelt und unter eigenem Namen bereitstellt."
+    },
+    {
+      "szene": "rolle",
+      "ab": 146.7,
+      "dauer": 3.9,
+      "luecke": 6.42,
+      "dehnung": 1.0,
+      "gesprochen": "Betreiber ist, wer ein K I-System in eigener Verantwortung verwendet."
+    },
+    {
+      "szene": "rolle",
+      "ab": 153.3,
+      "dauer": 3.66,
+      "luecke": 8.02,
+      "dehnung": 1.0,
+      "gesprochen": "Die Pflichten sind verschieden. Deshalb steht die Rolle auf der Karte."
+    },
+    {
+      "szene": "stand",
+      "ab": 161.5,
+      "dauer": 4.04,
+      "luecke": 8.62,
+      "dehnung": 1.0,
+      "gesprochen": "Zum Zeitpunkt ein Beispiel dafür, warum du den Rechtsstand immer dazuschreibst."
+    },
+    {
+      "szene": "stand",
+      "ab": 170.3,
+      "dauer": 5.62,
+      "luecke": 9.02,
+      "dehnung": 1.0,
+      "gesprochen": "Ursprünglich sollten die Pflichten für solche Systeme ab dem zweiten August zweitausendsechsundzwanzig gelten."
+    },
+    {
+      "szene": "stand",
+      "ab": 179.5,
+      "dauer": 6.1,
+      "luecke": 7.52,
+      "dehnung": 1.0,
+      "gesprochen": "Im Juli zweitausendsechsundzwanzig wurde der Termin verschoben , auf den zweiten Dezember zweitausendsiebenundzwanzig."
+    },
+    {
+      "szene": "stand",
+      "ab": 187.2,
+      "dauer": 5.07,
+      "luecke": 9.12,
+      "dehnung": 1.0,
+      "gesprochen": "Der Stand dieser Lektion ist Dezember zweitausendsechsundzwanzig. Prüfe den Termin an der Quelle."
+    },
+    {
+      "szene": "gegenprobe",
+      "ab": 196.5,
+      "dauer": 1.83,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Die Gegenprobe: Streich den Zweck."
+    },
+    {
+      "szene": "gegenprobe",
+      "ab": 200.0,
+      "dauer": 3.5,
+      "luecke": 5.22,
+      "dehnung": 1.0,
+      "gesprochen": "Übrig bleibt: Ein Team möchte Unterlagen automatisch verarbeiten."
+    },
+    {
+      "szene": "gegenprobe",
+      "ab": 205.4,
+      "dauer": 4.95,
+      "luecke": 7.52,
+      "dehnung": 1.0,
+      "gesprochen": "Jetzt lässt sich keine der beiden Karten ausfüllen , weder die Rechtsgrundlage noch die Einstufung."
+    },
+    {
+      "szene": "gegenprobe",
+      "ab": 213.1,
+      "dauer": 2.73,
+      "luecke": 6.22,
+      "dehnung": 1.0,
+      "gesprochen": "Der Zweck ist die Angabe, an der beide Prüfungen hängen."
+    },
+    {
+      "szene": "fazit",
+      "ab": 219.5,
+      "dauer": 5.6,
+      "luecke": 6.12,
+      "dehnung": 1.0,
+      "gesprochen": "Deh Ess Geh Vau Oh und K I-Verordnung sind zwei Prüfungen , beide können gleichzeitig gelten."
+    },
+    {
+      "szene": "fazit",
+      "ab": 225.8,
+      "dauer": 3.73,
+      "luecke": 4.12,
+      "dehnung": 1.0,
+      "gesprochen": "Für die Deh Ess Geh Vau Oh: Daten, Zweck und Rechtsgrundlage."
+    },
+    {
+      "szene": "fazit",
+      "ab": 230.1,
+      "dauer": 4.3,
+      "luecke": 5.62,
+      "dehnung": 1.0,
+      "gesprochen": "Für die K I-Verordnung: Zweck, Rolle, Ausnahmen und Anwendungszeitpunkt."
+    },
+    {
+      "szene": "fazit",
+      "ab": 235.9,
+      "dauer": 2.69,
+      "luecke": 4.22,
+      "dehnung": 1.0,
+      "gesprochen": "Schreib den Rechtsstand dazu , Termine ändern sich."
+    },
+    {
+      "szene": "fazit",
+      "ab": 240.3,
+      "dauer": 3.12,
+      "luecke": 6.02,
+      "dehnung": 1.0,
+      "gesprochen": "Vor einer fachlichen Freigabe bleiben wir bei erfundenen Fällen."
+    },
+    {
+      "szene": "transfer",
+      "ab": 246.5,
+      "dauer": 4.05,
+      "luecke": 6.22,
+      "dehnung": 1.0,
+      "gesprochen": "Nimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele."
+    },
+    {
+      "szene": "transfer",
+      "ab": 252.9,
+      "dauer": 2.63,
+      "luecke": 5.92,
+      "dehnung": 1.0,
+      "gesprochen": "Welches Vorhaben würdest du auf beide Prüfkarten legen?"
+    }
+  ]
+}

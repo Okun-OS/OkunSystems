@@ -1,0 +1,445 @@
+{
+  "id": "14.06",
+  "moduleId": "14",
+  "type": "animated_video",
+  "template": "motion",
+  "version": 1,
+  "status": "draft",
+  "locale": "de-DE",
+  "title": "Mitarbeiter, Change Management und KI-Kompetenz",
+  "workingTitle": "Change Case Study",
+  "practiceCase": "Einwände als Testfälle nutzen",
+  "minutes": 5,
+  "learningObjectives": [
+    "Du nimmst einen Einwand als Testfall und prüfst ihn in einem kleinen Piloten.",
+    "Du vergleichst ähnliche Fälle mit und ohne Entwurf — einschließlich der Prüfzeit.",
+    "Du vollziehst die Bausteine einer Einführung nach: Einwände, Pilot, Schulung, Feedback."
+  ],
+  "sections": [
+    {
+      "type": "intro",
+      "title": "Einstieg",
+      "problem": "Ein Kollege sagt „Das Nachprüfen dauert länger als selber schreiben“.",
+      "body": "Ein Kollege widerspricht — und hat einen Punkt, den niemand gemessen hat. Was tust du damit?\n\nDie Animation dauert gut drei Minuten. An einer Stelle hält sie an und fragt dich etwas — nimm dir die Zeit. Talvera Teamevents und alle Zeiten sind erfunden."
+    },
+    {
+      "type": "stage",
+      "title": "Animation",
+      "instruction": "Leertaste startet und hält an, die Pfeiltasten springen fünf Sekunden, M schaltet den Ton. Unter der Animation stehen Kapitel und Transkript. Die Stimme ist synthetisch erzeugt; der Sprechertext läuft als Untertitel mit."
+    },
+    {
+      "type": "transfer",
+      "title": "Übertragung",
+      "question": "Welcher Einwand aus deinem Team ließe sich in einer Woche messen — und was würdest du dafür notieren?",
+      "hint": "Nimm einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele. Was würdest du genauso machen, und an welcher Stelle brauchst du eine andere Entscheidung?"
+    }
+  ],
+  "assets": [
+    {
+      "id": "sprecher",
+      "kind": "audio",
+      "path": "14.06/sprecher.mp3"
+    }
+  ],
+  "runtimeAi": false,
+  "completionPolicy": "self_mark",
+  "featureFlags": [
+    "interaktive_lektionen"
+  ],
+  "sources": [
+    {
+      "title": "Produktionsmappe 14.06 · Arbeitsfassung 01",
+      "note": "Praxisfall „Einwände als Testfälle nutzen“, Auftrag und Musterlösung."
+    }
+  ],
+  "review": {
+    "editorial": false,
+    "technical": false,
+    "legal": false
+  },
+  "alternative": "# Mitarbeiter, Change Management und KI-Kompetenz\n\nWer ein neues Werkzeug einführt, hört Einwände. Ein Einwand ist kein Hindernis. Er ist eine Behauptung, die sich prüfen lässt.\n\n## Der Praxisfall: Einwände als Testfälle nutzen\n\nBei Talvera Teamevents sollen Antwortentwürfe aus einem Sprachmodell eingeführt werden. **Ein Kollege sagt „Das Nachprüfen dauert länger als selber schreiben“.**\n\nDas ist eine Behauptung über Zeit — und Zeit lässt sich messen.\n\nDie Aufgabe: Vergleiche ähnliche Fälle mit und ohne Entwurf einschließlich Korrekturzeit.\n\n## Zwei Arten, auf einen Einwand zu reagieren\n\n| | Was man tut | Folge |\n| --- | --- | --- |\n| Überzeugen | Argumente sammeln, warum der Einwand nicht stimmt | Der Kollege fühlt sich nicht gehört. |\n| Prüfen | den Einwand als Testfall nehmen und messen | Das Team erfährt, was stimmt. |\n\n## Der Pilot\n\n1. **Fälle:** ähnliche Anfragen, eine Woche lang.\n2. **Ohne Entwurf:** selbst schreiben, Zeit notieren.\n3. **Mit Entwurf:** Entwurf plus Prüfung — die Prüfzeit wird mitgezählt.\n4. **Vergleich:** beide Zeiten nebeneinander.\n\n## Das Ergebnis\n\n| | Zeit je Fall |\n| --- | --- |\n| Ohne Entwurf | 6 Minuten |\n| Mit Entwurf | 2 Minuten Entwurf + 5 Minuten Prüfung = 7 Minuten |\n\n**Bei sechs Minuten manuell und zwei Minuten Entwurf plus fünf Minuten Prüfung verlieren wir eine Minute. Analysiere die Korrekturen vor einer weiteren Schulung.**\n\nDer Kollege hatte recht. Das ist kein Scheitern der Einführung. Es ist ihr erstes Messergebnis.\n\n## Was jetzt?\n\nWas genau wurde an den Entwürfen geändert: fehlende Fakten, der Ton, die Länge? Erst wenn die Ursache klar ist, lohnt sich eine Schulung — oder eine bessere Vorlage.\n\n## Vier Bausteine einer Einführung\n\n1. **Einwände** sammeln und als Testfälle nehmen.\n2. **Pilot:** klein, kurz, messbar.\n3. **Schulung:** gezielt auf die gefundene Ursache.\n4. **Feedback:** regelmäßig nachmessen.\n\nEinführung ist eine Schleife, kein Stichtag.\n\n## Die Gegenprobe\n\nSinkt die Prüfzeit von fünf auf drei Minuten, dreht sich das Ergebnis: 2 + 3 = 5 statt 6 Minuten. Die Prüfzeit entscheidet — und genau sie hat der Kollege benannt.\n\n## Das nimmst du mit\n\n- Ein Einwand ist eine Behauptung, die sich prüfen lässt.\n- Ein Pilot vergleicht ähnliche Fälle — mit der Prüfzeit.\n- Erst die Korrekturen analysieren, dann schulen.\n- Einführung ist eine Schleife aus Einwand, Pilot, Schulung und Feedback.\n\n## Übertragung\n\nWelcher Einwand aus deinem Team ließe sich in einer Woche messen — und was würdest du dafür notieren?\n",
+  "next": "14.07",
+  "content": {
+    "fps": 30,
+    "ton": "sprecher",
+    "szenen": [
+      {
+        "id": "titel",
+        "art": "titel",
+        "dauer": 12,
+        "kapitel": "Einstieg",
+        "kennung": "14.06",
+        "titel": "Mitarbeiter, Change Management und KI-Kompetenz",
+        "untertitel": "Einwände als Testfälle nutzen",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Wer ein neues Werkzeug einführt, hört Einwände."
+          },
+          {
+            "at": 4.6,
+            "text": "Ein Einwand ist kein Hindernis. Er ist eine Behauptung, die sich prüfen lässt."
+          }
+        ]
+      },
+      {
+        "id": "fall",
+        "art": "fallstudie",
+        "dauer": 19,
+        "kapitel": "Der Praxisfall",
+        "ueberschrift": "Ein Einwand im Team",
+        "absender": "Talvera Teamevents · Teamrunde",
+        "nachricht": "Das Nachprüfen dauert länger als selber schreiben.",
+        "markierung": "dauert länger",
+        "notizen": [
+          {
+            "at": 13.0,
+            "text": "Eine Behauptung über Zeit"
+          },
+          {
+            "at": 15.0,
+            "text": "Lässt sich messen"
+          }
+        ],
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Bei Talvera Teamevents sollen Antwortentwürfe aus einem Sprachmodell eingeführt werden."
+          },
+          {
+            "at": 7.4,
+            "text": "Ein Kollege sagt: Das Nachprüfen dauert länger als selber schreiben."
+          },
+          {
+            "at": 13.0,
+            "text": "Das ist eine Behauptung über Zeit — und Zeit lässt sich messen."
+          }
+        ]
+      },
+      {
+        "id": "denkpause",
+        "art": "frage",
+        "dauer": 11,
+        "ueberschrift": "Denkpause",
+        "haltepunkt": true,
+        "frage": "Wie würdest du diesen Einwand prüfen, statt ihn zu widerlegen?",
+        "hinweis": "Ähnliche Fälle, mit und ohne Entwurf — die Korrekturzeit zählt mit.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Halte hier für einen Moment an."
+          },
+          {
+            "at": 4.0,
+            "text": "Vergleiche ähnliche Fälle mit und ohne Entwurf einschließlich Korrekturzeit."
+          }
+        ]
+      },
+      {
+        "id": "reaktionen",
+        "art": "vergleich",
+        "dauer": 15,
+        "kapitel": "Zwei Reaktionen",
+        "ueberschrift": "Zwei Arten, auf einen Einwand zu reagieren",
+        "etikett": "Folge",
+        "spalten": [
+          {
+            "titel": "Überzeugen",
+            "kern": "Argumente sammeln, warum der Einwand nicht stimmt.",
+            "urteil": "Der Kollege fühlt sich nicht gehört.",
+            "ton": "generativ"
+          },
+          {
+            "titel": "Prüfen",
+            "kern": "Den Einwand als Testfall nehmen und messen.",
+            "urteil": "Das Team erfährt, was stimmt.",
+            "ton": "lernen"
+          }
+        ],
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Auf einen Einwand kann man auf zwei Arten reagieren."
+          },
+          {
+            "at": 5.0,
+            "text": "Überzeugen: Argumente sammeln, warum er nicht stimmt."
+          },
+          {
+            "at": 9.5,
+            "text": "Oder prüfen: den Einwand als Testfall nehmen und messen."
+          }
+        ]
+      },
+      {
+        "id": "pilot",
+        "art": "prozess",
+        "dauer": 23,
+        "kapitel": "Der Pilot",
+        "ueberschrift": "Der Pilot",
+        "schritte": [
+          {
+            "titel": "Fälle",
+            "text": "Ähnliche Anfragen, eine Woche lang.",
+            "ton": "tief"
+          },
+          {
+            "titel": "Ohne Entwurf",
+            "text": "Selbst schreiben, Zeit notieren.",
+            "ton": "regel"
+          },
+          {
+            "titel": "Mit Entwurf",
+            "text": "Entwurf plus Prüfung, Zeit notieren.",
+            "ton": "generativ"
+          },
+          {
+            "titel": "Vergleich",
+            "text": "Beide Zeiten nebeneinander.",
+            "ton": "lernen"
+          }
+        ],
+        "fazit": "Klein, kurz, mit ähnlichen Fällen.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Dafür gibt es einen Piloten: klein und kurz."
+          },
+          {
+            "at": 4.4,
+            "text": "Eine Woche lang ähnliche Anfragen."
+          },
+          {
+            "at": 7.9,
+            "text": "Die Hälfte wird wie bisher selbst geschrieben, die Zeit notiert."
+          },
+          {
+            "at": 13.2,
+            "text": "Die andere Hälfte mit Entwurf — und die Prüfzeit wird mitgezählt."
+          },
+          {
+            "at": 18.6,
+            "text": "Dann stehen beide Zeiten nebeneinander."
+          }
+        ]
+      },
+      {
+        "id": "ergebnis",
+        "art": "vergleich",
+        "dauer": 21,
+        "kapitel": "Auflösung",
+        "ueberschrift": "Das Ergebnis des Piloten",
+        "etikett": "Zeit je Fall",
+        "spalten": [
+          {
+            "titel": "Ohne Entwurf",
+            "kern": "Selbst schreiben.",
+            "urteil": "6 Minuten.",
+            "ton": "regel"
+          },
+          {
+            "titel": "Mit Entwurf",
+            "kern": "2 Minuten Entwurf plus 5 Minuten Prüfung.",
+            "urteil": "7 Minuten.",
+            "ton": "generativ"
+          }
+        ],
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Bei sechs Minuten manuell und zwei Minuten Entwurf plus fünf Minuten Prüfung verlieren wir eine Minute."
+          },
+          {
+            "at": 10.0,
+            "text": "Der Kollege hatte recht."
+          },
+          {
+            "at": 13.5,
+            "text": "Das ist kein Scheitern der Einführung. Es ist ihr erstes Messergebnis."
+          }
+        ]
+      },
+      {
+        "id": "korrekturen",
+        "art": "prozess",
+        "dauer": 22,
+        "ueberschrift": "Was jetzt?",
+        "schritte": [
+          {
+            "titel": "Korrekturen",
+            "text": "Was genau wurde an den Entwürfen geändert?",
+            "ton": "tief"
+          },
+          {
+            "titel": "Ursache",
+            "text": "Fehlen Fakten? Stimmt der Ton nicht?",
+            "ton": "regel"
+          },
+          {
+            "titel": "Entscheidung",
+            "text": "Vorlage verbessern, schulen — oder lassen.",
+            "ton": "lernen"
+          }
+        ],
+        "fazit": "Erst die Korrekturen analysieren, dann schulen.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Was folgt daraus?"
+          },
+          {
+            "at": 4.0,
+            "text": "Analysiere die Korrekturen vor einer weiteren Schulung."
+          },
+          {
+            "at": 8.7,
+            "text": "Was genau wurde geändert: fehlende Fakten, der Ton, die Länge?"
+          },
+          {
+            "at": 13.9,
+            "text": "Erst wenn die Ursache klar ist, lohnt sich eine Schulung — oder eine bessere Vorlage."
+          }
+        ]
+      },
+      {
+        "id": "bausteine",
+        "art": "prozess",
+        "dauer": 21,
+        "kapitel": "Einführen",
+        "ueberschrift": "Vier Bausteine einer Einführung",
+        "schritte": [
+          {
+            "titel": "Einwände",
+            "text": "Sammeln und als Testfälle nehmen.",
+            "ton": "generativ"
+          },
+          {
+            "titel": "Pilot",
+            "text": "Klein, kurz, messbar.",
+            "ton": "tief"
+          },
+          {
+            "titel": "Schulung",
+            "text": "Gezielt auf die gefundene Ursache.",
+            "ton": "lernen"
+          },
+          {
+            "titel": "Feedback",
+            "text": "Regelmäßig nachmessen.",
+            "ton": "regel"
+          }
+        ],
+        "fazit": "Einführung ist eine Schleife, kein Stichtag.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "So sieht eine Einführung aus, die Menschen mitnimmt."
+          },
+          {
+            "at": 5.0,
+            "text": "Einwände sammeln und als Testfälle nehmen."
+          },
+          {
+            "at": 8.8,
+            "text": "Ein Pilot, der klein, kurz und messbar ist."
+          },
+          {
+            "at": 12.6,
+            "text": "Schulung, die auf die gefundene Ursache zielt."
+          },
+          {
+            "at": 16.7,
+            "text": "Und Feedback: regelmäßig nachmessen."
+          }
+        ]
+      },
+      {
+        "id": "gegenprobe",
+        "art": "vergleich",
+        "dauer": 20,
+        "ueberschrift": "Gegenprobe: drei Minuten Prüfung",
+        "etikett": "Zeit je Fall",
+        "spalten": [
+          {
+            "titel": "Fünf Minuten Prüfung",
+            "kern": "2 + 5 Minuten.",
+            "urteil": "7 Minuten — eine Minute langsamer.",
+            "ton": "generativ"
+          },
+          {
+            "titel": "Drei Minuten Prüfung",
+            "kern": "2 + 3 Minuten.",
+            "urteil": "5 Minuten — eine Minute schneller.",
+            "ton": "lernen"
+          }
+        ],
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Die Gegenprobe: Sinkt die Prüfzeit von fünf auf drei Minuten, dreht sich das Ergebnis."
+          },
+          {
+            "at": 8.6,
+            "text": "Dann sind es fünf statt sechs Minuten."
+          },
+          {
+            "at": 12.6,
+            "text": "Die Prüfzeit entscheidet — und genau sie hat der Kollege benannt."
+          }
+        ]
+      },
+      {
+        "id": "fazit",
+        "art": "zusammenfassung",
+        "dauer": 21,
+        "kapitel": "Zusammenfassung",
+        "ueberschrift": "Das nimmst du mit",
+        "punkte": [
+          "Ein Einwand ist eine Behauptung, die sich prüfen lässt.",
+          "Ein Pilot vergleicht ähnliche Fälle — mit der Prüfzeit.",
+          "Erst die Korrekturen analysieren, dann schulen.",
+          "Einführung ist eine Schleife aus Einwand, Pilot, Schulung und Feedback."
+        ],
+        "ausblick": "Weiter mit 14.07 · Langfristig technologisch wettbewerbsfähig bleiben",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Ein Einwand ist eine Behauptung, die sich prüfen lässt."
+          },
+          {
+            "at": 5.2,
+            "text": "Ein Pilot vergleicht ähnliche Fälle — mit der Prüfzeit."
+          },
+          {
+            "at": 9.9,
+            "text": "Erst die Korrekturen analysieren, dann schulen."
+          },
+          {
+            "at": 14.0,
+            "text": "Einführung ist eine Schleife aus Einwand, Pilot, Schulung und Feedback."
+          }
+        ]
+      },
+      {
+        "id": "transfer",
+        "art": "frage",
+        "dauer": 13,
+        "kapitel": "Übertragung",
+        "ueberschrift": "Jetzt dein Fall",
+        "haltepunkt": false,
+        "frage": "Welcher Einwand aus deinem Team ließe sich in einer Woche messen — und was würdest du dafür notieren?",
+        "hinweis": "Nimm einen eigenen Fall und ersetze die Angaben durch erfundene.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Nimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele."
+          },
+          {
+            "at": 6.9,
+            "text": "Welcher Einwand aus deinem Team ließe sich in einer Woche messen?"
+          }
+        ]
+      }
+    ]
+  }
+}

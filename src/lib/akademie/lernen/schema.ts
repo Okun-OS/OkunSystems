@@ -12,6 +12,7 @@
 import { z } from "zod";
 import { de } from "zod/locales";
 
+import { pruefeMatrix } from "./matrix";
 import { pruefeRechner } from "./rechner";
 import { KNOTENARTEN, OPERATOREN } from "./workflow";
 
@@ -145,6 +146,50 @@ const szene = z.discriminatedUnion("art", [
   }),
   z.object({ ...szenenkopf, art: z.literal("prozess"), ueberschrift: text(2, 90), schritte: z.array(z.object({ titel: text(2, 40), text: text(3, 120), ton: z.enum(["regel", "lernen", "tief", "generativ"]) })).min(2).max(4), fazit: text(3, 200) }),
   z.object({ ...szenenkopf, art: z.literal("zusammenfassung"), ueberschrift: text(2, 90), punkte: z.array(text(3, 160)).min(2).max(5), ausblick: text(3, 160).optional() }),
+  z.object({
+    ...szenenkopf,
+    art: z.literal("matrix"),
+    ueberschrift: text(2, 90),
+    achseX: z.object({ titel: text(2, 40), links: text(1, 24), rechts: text(1, 24) }),
+    achseY: z.object({ titel: text(2, 40), unten: text(1, 24), oben: text(1, 24) }),
+    /** Lage je Punkt von 0 bis 1. `y: null` heißt: Die Lage auf der senkrechten Achse ist nicht belegt — der Punkt bekommt ein Fragezeichen statt eines Platzes. */
+    punkte: z
+      .array(z.object({ titel: text(1, 40), x: z.number().min(0).max(1), y: z.number().min(0).max(1).nullable(), notiz: text(2, 80).optional(), ton: z.enum(["regel", "lernen", "tief", "generativ"]) }))
+      .min(2)
+      .max(4),
+    fazit: text(3, 160),
+  }),
+  z.object({
+    ...szenenkopf,
+    art: z.literal("zeitachsen"),
+    ueberschrift: text(2, 90),
+    /** Die Marken der Zeit, von links nach rechts in gleichem Abstand. Sie gelten für beide Achsen. */
+    marken: z.array(text(1, 12)).min(2).max(6),
+    /** Das Ereignis, das beide Achsen trifft. `x` von 0 (erste Marke) bis 1 (letzte Marke). */
+    ereignis: z.object({ text: text(1, 40), x: z.number().min(0).max(1) }),
+    /** So viele Sekunden braucht der Zeiger einer Achse von der ersten bis zur letzten Marke. */
+    lauf: z.number().min(2).max(30).default(6),
+    /**
+     * Zwei Achsen über derselben Zeit: `punkte` sind die Zeitpunkte, an denen die Achse von sich aus etwas tut
+     * (etwa abfragt) — leer, wenn sie nur auf das Ereignis wartet. `bemerkt` ist der Moment, in dem sie das
+     * Ereignis mitbekommt; `warten` beschriftet die Strecke dazwischen. `ab` ist die Sekunde der Szene, in der
+     * der Zeiger dieser Achse losläuft — so folgt das Bild dem Sprechertext, erst die eine, dann die andere.
+     */
+    achsen: z
+      .array(
+        z.object({
+          titel: text(2, 32),
+          notiz: text(2, 70).optional(),
+          ton: z.enum(["regel", "lernen", "tief", "generativ"]),
+          ab: z.number().min(0).default(1.2),
+          punkte: z.array(z.number().min(0).max(1)).max(8).default([]),
+          bemerkt: z.object({ x: z.number().min(0).max(1), text: text(1, 40) }),
+          warten: text(1, 40).optional(),
+        }),
+      )
+      .length(2),
+    fazit: text(3, 160),
+  }),
 ]);
 
 const motion = z
@@ -173,6 +218,13 @@ const motion = z
       }
       if (s.art === "fallstudie" && s.markierung && !s.nachricht.includes(s.markierung)) {
         ctx.addIssue({ code: "custom", path: ["szenen", i, "markierung"], message: "Die markierte Stelle kommt in der Nachricht nicht vor." });
+      }
+      if (s.art === "zeitachsen") {
+        s.achsen.forEach((a, j) => {
+          if (a.ab + s.lauf > s.dauer) ctx.addIssue({ code: "custom", path: ["szenen", i, "achsen", j, "ab"], message: "Der Zeiger dieser Achse kommt vor dem Ende der Szene nicht an." });
+          if (a.bemerkt.x < s.ereignis.x) ctx.addIssue({ code: "custom", path: ["szenen", i, "achsen", j, "bemerkt", "x"], message: "Die Achse bemerkt das Ereignis, bevor es eintritt." });
+          if (a.punkte.some((x) => x > s.ereignis.x && x < a.bemerkt.x - 1e-9)) ctx.addIssue({ code: "custom", path: ["szenen", i, "achsen", j, "punkte"], message: "Zwischen Ereignis und Bemerken liegt ein Zeitpunkt, an dem die Achse schon hätte bemerken müssen." });
+        });
       }
       if (s.art === "zeitstrahl") {
         if (s.bis <= s.von) ctx.addIssue({ code: "custom", path: ["szenen", i, "bis"], message: "Der Zeitstrahl endet vor seinem Anfang." });
@@ -597,6 +649,81 @@ const rechner = z
     });
   });
 
+// ——— Bewertungsmatrix ———
+
+const note = z.number().int().min(1).max(5);
+const gewicht = z.number().int().min(0).max(5);
+
+const bewertungsmatrix = z
+  .object({
+    /** Was diese Bewertung nicht ist — steht dauerhaft über der Bühne (keine Prognose, keine Entscheidung). */
+    hinweis: text(20, 400),
+    /** Wonach bewertet wird. `richtung` sagt, ob eine hohe oder eine niedrige Note gut ist. */
+    kriterien: z
+      .array(
+        z.object({
+          key: rechnername,
+          label: text(2, 40),
+          richtung: z.enum(["hoch", "niedrig"]),
+          gewicht,
+          frage: text(5, 200),
+          /** Wofür jede Note steht: fünf Beschriftungen von 1 bis 5. */
+          stufen: z.array(text(1, 60)).length(5).optional(),
+        })
+      )
+      .min(2)
+      .max(6),
+    /** Was bewertet wird. Jede Note mit dem Satz, auf den sie sich stützt — oder als Annahme gekennzeichnet. */
+    kandidaten: z
+      .array(
+        z.object({
+          id: kennung,
+          titel: text(2, 60),
+          beschreibung: text(5, 240),
+          werte: z.record(z.string(), note),
+          belege: z.record(z.string(), text(3, 240)).default({}),
+          annahmen: z.array(rechnername).max(6).default([]),
+        })
+      )
+      .min(2)
+      .max(6),
+    /** Wie viele eigene Einträge Lernende anlegen dürfen. Ihr Titel wird nur angezeigt und exportiert, nie ausgewertet. */
+    eigene: z.number().int().min(0).max(3).default(1),
+    /** Das Bild: zwei Kriterien als Achsen, die Einträge als Punkte. */
+    bild: z.object({ titel: text(2, 80), x: rechnername, y: rechnername }).optional(),
+    /** Vorbereitete Lagen zum Laden — mindestens zwei. Jede nennt nur, was vom Anfang abweicht. */
+    szenarien: z
+      .array(z.object({ id: kennung, titel: text(2, 60), beschreibung: text(5, 240), gewichte: z.record(z.string(), gewicht).default({}), werte: z.record(z.string(), z.record(z.string(), note)).default({}) }))
+      .min(2)
+      .max(6),
+    /** Was eine solche Bewertung nicht leisten kann — steht unter der Matrix und im Export. */
+    grenzen: z.array(text(5, 300)).min(1).max(8),
+    schritte: z
+      .array(z.object({ id: kennung, titel: text(2, 60), kurz: text(2, 60), ...schritttexte, fokus: z.array(z.string().max(30)).max(8).default([]) }))
+      .min(1)
+      .max(4),
+  })
+  .superRefine((m, ctx) => {
+    for (const f of pruefeMatrix(m.kriterien, m.kandidaten)) ctx.addIssue({ code: "custom", path: ["kandidaten"], message: f });
+    const kriterien = new Set(m.kriterien.map((k) => k.key));
+    const kandidaten = new Set(m.kandidaten.map((k) => k.id));
+    if (m.bild) {
+      if (!kriterien.has(m.bild.x)) ctx.addIssue({ code: "custom", path: ["bild", "x"], message: `„${m.bild.x}“ ist kein Kriterium.` });
+      if (!kriterien.has(m.bild.y)) ctx.addIssue({ code: "custom", path: ["bild", "y"], message: `„${m.bild.y}“ ist kein Kriterium.` });
+      if (m.bild.x === m.bild.y) ctx.addIssue({ code: "custom", path: ["bild", "y"], message: "Das Bild braucht zwei verschiedene Kriterien." });
+    }
+    m.szenarien.forEach((s, i) => {
+      for (const k of Object.keys(s.gewichte)) if (!kriterien.has(k)) ctx.addIssue({ code: "custom", path: ["szenarien", i, "gewichte", k], message: `„${k}“ ist kein Kriterium.` });
+      for (const [id, werte] of Object.entries(s.werte)) {
+        if (!kandidaten.has(id)) ctx.addIssue({ code: "custom", path: ["szenarien", i, "werte", id], message: `„${id}“ ist kein Eintrag.` });
+        for (const k of Object.keys(werte)) if (!kriterien.has(k)) ctx.addIssue({ code: "custom", path: ["szenarien", i, "werte", id, k], message: `„${k}“ ist kein Kriterium.` });
+      }
+    });
+    m.schritte.forEach((s, i) => {
+      for (const f of s.fokus) if (!kriterien.has(f) && !kandidaten.has(f)) ctx.addIssue({ code: "custom", path: ["schritte", i, "fokus"], message: `„${f}“ ist weder Kriterium noch Eintrag.` });
+    });
+  });
+
 // ——— Die Lektion ———
 
 const lektionRoh = z.discriminatedUnion("template", [
@@ -607,6 +734,7 @@ const lektionRoh = z.discriminatedUnion("template", [
   z.object({ ...kopf, type: z.literal("interactive"), template: z.literal("llm-explorer"), content: llmExplorer }),
   z.object({ ...kopf, type: z.literal("interactive"), template: z.literal("vorlagen"), content: vorlagen }),
   z.object({ ...kopf, type: z.literal("interactive"), template: z.literal("rechner"), content: rechner }),
+  z.object({ ...kopf, type: z.literal("interactive"), template: z.literal("matrix"), content: bewertungsmatrix }),
 ]);
 
 export const lektionsinhalt = lektionRoh.superRefine((l, ctx) => {
@@ -631,10 +759,11 @@ export type PromptTestInhalt = z.infer<typeof promptTest>;
 export type LlmExplorerInhalt = z.infer<typeof llmExplorer>;
 export type VorlagenInhalt = z.infer<typeof vorlagen>;
 export type RechnerInhalt = z.infer<typeof rechner>;
+export type MatrixInhalt = z.infer<typeof bewertungsmatrix>;
 export type Vorlagenkarte = z.infer<typeof vorlagenkarte>;
 export type Herkunft = z.infer<typeof herkunft>;
 
-export const VORLAGEN = ["motion", "prompt-studio", "workflow-lab", "prompt-test", "llm-explorer", "vorlagen", "rechner"] as const;
+export const VORLAGEN = ["motion", "prompt-studio", "workflow-lab", "prompt-test", "llm-explorer", "vorlagen", "rechner", "matrix"] as const;
 export type Vorlage = (typeof VORLAGEN)[number];
 
 export const VORLAGENNAME: Record<Vorlage, string> = {
@@ -645,6 +774,7 @@ export const VORLAGENNAME: Record<Vorlage, string> = {
   "llm-explorer": "Interaktive Lernumgebung · LLM Explorer",
   vorlagen: "Interaktive Lernumgebung · Vorlagenbibliothek",
   rechner: "Interaktive Lernumgebung · Rechner",
+  matrix: "Interaktive Lernumgebung · Bewertungsmatrix",
 };
 
 export type Schemafehler = { pfad: string; text: string };

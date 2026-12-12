@@ -27,6 +27,7 @@ import puppeteer, { type Page } from "puppeteer";
 
 import { kapitelliste, untertitel } from "../src/lib/akademie/lernen/motion";
 import { bilanz, redaktionsurteile, regressionen } from "../src/lib/akademie/lernen/prompttest";
+import { alsListe, leseGewichte, notenVon, rangfolge, satz, sensitivitaet, sichtbar, startgewichte, type Gewichte, type Kandidat, type Noten } from "../src/lib/akademie/lernen/matrix";
 import { alsZahl, berechne, leseWerte, rechenweg, startwerte, stufeVon } from "../src/lib/akademie/lernen/rechner";
 import { leseLektion, type Lektionsinhalt } from "../src/lib/akademie/lernen/schema";
 import { alsSatz, baueModell, erzeuge, tokenisiere, verteilung } from "../src/lib/akademie/lernen/sprachmodell";
@@ -388,6 +389,148 @@ async function pruefeRechnerlektion(seite: Page, l: Extract<Lektionsinhalt, { te
   };
 }
 
+async function pruefeMatrixlektion(seite: Page, l: Extract<Lektionsinhalt, { template: "matrix" }>) {
+  const c = l.content;
+  const band = '[role="tablist"][aria-label="Schritte in der Bewertungsmatrix"]';
+  const rang = 'section[aria-label="Rangfolge"]';
+  type Eigener = { titel: string; werte: Record<string, number> };
+  const anfang: Noten = Object.fromEntries(c.kandidaten.map((k) => [k.id, notenVon(c.kriterien, k.werte)]));
+  const lage = (sz: (typeof c.szenarien)[number]) => ({
+    gewichte: leseGewichte(c.kriterien, { ...startgewichte(c.kriterien), ...sz.gewichte }),
+    noten: Object.fromEntries(c.kandidaten.map((k) => [k.id, notenVon(c.kriterien, { ...anfang[k.id], ...sz.werte[k.id] })])) as Noten,
+  });
+  /** Die Einträge, wie die Oberfläche sie führt: Noten von jetzt, Geändertes gekennzeichnet, dahinter die eigenen. */
+  const eintraege = (noten: Noten, eigene: Eigener[] = []): Kandidat[] => [
+    ...c.kandidaten.map((k) => ({ ...k, werte: noten[k.id], geaendert: c.kriterien.filter((kr) => noten[k.id][kr.key] !== k.werte[kr.key]).map((kr) => kr.key) })),
+    ...eigene.map((e, i) => ({ id: `eigen-${i + 1}`, titel: e.titel.trim() || `Eigener Eintrag ${i + 1}`, werte: e.werte, eigen: true })),
+  ];
+  /** Steht auf der Seite die Rangfolge, die die Engine für diese Lage ausrechnet — Reihenfolge, Rang, Punkte, Begründung, Probe? */
+  const zeigt = async (gewichte: Gewichte, kandidaten: Kandidat[]): Promise<string | null> => {
+    const soll = rangfolge(c.kriterien, gewichte, kandidaten);
+    const ist = await seite.evaluate((wo) => [...document.querySelectorAll(`${wo} [data-platz]`)].map((li) => ({ id: li.getAttribute("data-platz"), rang: li.getAttribute("data-rang"), text: (li as HTMLElement).innerText.replace(/\s+/g, " ").trim() })), rang);
+    if (soll.some((p) => p.punkte === null)) return ist.length === 0 && (await text(seite, rang)).includes("Kein Kriterium hat Gewicht") ? null : "ohne Gewicht steht trotzdem eine Rangfolge da";
+    if (ist.length !== soll.length) return `${ist.length} Plätze statt ${soll.length}`;
+    for (const [i, p] of soll.entries()) {
+      const da = ist[i];
+      if (da.id !== p.id || da.rang !== String(p.rang)) return `Platz ${i + 1}: ${da.id} auf Rang ${da.rang} statt ${p.id} auf Rang ${p.rang}`;
+      if (!da.text.includes(`${sichtbar(p.punkte!)} Punkte`)) return `${p.id}: ${sichtbar(p.punkte!)} Punkte stehen nicht da — ${kurz(da.text, 90)}`;
+      if (!da.text.includes(flach(satz(c.kriterien, gewichte, kandidaten.find((k) => k.id === p.id)!)))) return `${p.id}: die Begründung weicht ab — ${kurz(da.text, 160)}`;
+      if (p.geteilt !== da.text.includes("geteilter Rang")) return `${p.id}: „geteilter Rang“ steht ${p.geteilt ? "nicht " : ""}da`;
+    }
+    const probe = await seite.evaluate(() => [...document.querySelectorAll('section[aria-label="Sensitivität"] [data-probe]')].map((li) => `${li.getAttribute("data-probe")}:${li.getAttribute("data-kippt")}`).join(","));
+    const erwartet = sensitivitaet(c.kriterien, gewichte, kandidaten).map((p) => `${p.key}:${p.kippt ? "ja" : "nein"}`).join(",");
+    return probe === erwartet ? null : `Probe ${probe} statt ${erwartet}`;
+  };
+  const waehle = async (id: string, key: string, note: number) => {
+    await seite.evaluate((name, wert) => (document.querySelector(`input[type="radio"][name="${name}"][value="${wert}"]`) as HTMLInputElement | null)?.click(), `mx-${id}-${key}`, note);
+    await warte(150);
+  };
+  const geladen = () => seite.evaluate(() => document.querySelector('[aria-label="Szenario laden"] [aria-pressed="true"]')?.textContent ?? "");
+
+  pruefe("der Hinweis der Lektion steht über der Matrix", (await text(seite, "main")).includes(flach(c.hinweis)));
+  if (c.schritte.length > 1) pruefe(`${c.schritte.length} Schritte`, (await anzahl(seite, `${band} [role="tab"]`)) === c.schritte.length);
+  pruefe(
+    `${c.kriterien.length} Kriterien mit Regler, ${c.kandidaten.length} Einträge mit je ${c.kriterien.length} Noten`,
+    (await anzahl(seite, 'section[aria-label="Gewichtung"] input[type="range"]')) === c.kriterien.length &&
+      (await anzahl(seite, 'section[aria-label="Bewertungen"] [data-eintrag]')) === c.kandidaten.length &&
+      (await anzahl(seite, 'section[aria-label="Bewertungen"] input[type="radio"]')) === c.kandidaten.length * c.kriterien.length * 5
+  );
+  const start = c.szenarien.find((sz) => Object.keys(sz.gewichte).length === 0 && Object.keys(sz.werte).length === 0);
+  let befund = await zeigt(startgewichte(c.kriterien), eintraege(anfang));
+  pruefe("am Anfang steht die Rangfolge der Datei — und das Anfangsszenario ist als geladen erkannt", befund === null && (!start || (await geladen()) === start.titel), befund ?? `geladen: ${await geladen()}`);
+  // Jede Note zeigt ihren Beleg oder ist als Annahme gekennzeichnet.
+  const karten = await text(seite, 'section[aria-label="Bewertungen"]');
+  pruefe("jede Note steht mit ihrem Beleg da; Annahmen sind gekennzeichnet", c.kandidaten.every((k) => Object.values(k.belege).every((b) => karten.includes(flach(b)))) && (await seite.evaluate(() => [...document.querySelectorAll('section[aria-label="Bewertungen"] legend')].filter((x) => x.textContent?.includes("Annahme")).length)) === c.kandidaten.reduce((a, k) => a + k.annahmen.length, 0));
+
+  // Jedes Szenario laden: Auf der Seite steht, was die Engine für diese Lage ausrechnet.
+  for (const sz of c.szenarien) {
+    await klicke(seite, new RegExp(`^${escapeRegex(sz.titel)}$`), 'section[aria-label="Gewichtung"]');
+    const x = lage(sz);
+    befund = await zeigt(x.gewichte, eintraege(x.noten));
+    pruefe(`Szenario „${sz.titel}“: Rangfolge, Punkte, Begründung und Probe wie berechnet`, befund === null, befund ?? "");
+  }
+
+  // Von Hand: das zweite Szenario mit Reglern und Noten einstellen — die Matrix erkennt es an seinen Werten.
+  await klicke(seite, /^Zurücksetzen$/, 'section[aria-label="Gewichtung"]');
+  const zweites = c.szenarien[1];
+  const ziel = lage(zweites);
+  for (const k of c.kriterien) await setze(seite, `#mx-g-${k.key}`, ziel.gewichte[k.key]);
+  for (const k of c.kandidaten) for (const kr of c.kriterien) if (ziel.noten[k.id][kr.key] !== anfang[k.id][kr.key]) await waehle(k.id, kr.key, ziel.noten[k.id][kr.key]);
+  befund = await zeigt(ziel.gewichte, eintraege(ziel.noten));
+  pruefe("von Hand eingestellt ergibt dasselbe wie das geladene Szenario — und wird als dieses erkannt", befund === null && (await geladen()) === zweites.titel, befund ?? `geladen: ${await geladen()}`);
+
+  // Eine Note ändern: Die Rangfolge rechnet neu, die Karte sagt „geändert“ und nennt den Beleg der Vorlage nicht mehr.
+  const k0 = c.kandidaten[0];
+  const kr0 = c.kriterien[0];
+  const neu = ziel.noten[k0.id][kr0.key] === k0.werte[kr0.key] ? (k0.werte[kr0.key] === 1 ? 2 : k0.werte[kr0.key] - 1) : ziel.noten[k0.id][kr0.key];
+  const geaendert: Noten = { ...ziel.noten, [k0.id]: { ...ziel.noten[k0.id], [kr0.key]: neu } };
+  await waehle(k0.id, kr0.key, neu);
+  befund = await zeigt(ziel.gewichte, eintraege(geaendert));
+  const karte = await text(seite, `[data-eintrag="${k0.id}"]`);
+  pruefe("eine geänderte Note rechnet die Rangfolge neu und ist als „geändert“ gekennzeichnet", befund === null && karte.includes("geändert") && karte.includes("deine Einschätzung") && !(k0.belege[kr0.key] && karte.includes(flach(k0.belege[kr0.key]))), befund ?? kurz(karte, 200));
+
+  // Alle Gewichte auf null: Dann steht ein Satz da, keine Rangfolge mit Nullen.
+  for (const k of c.kriterien) await setze(seite, `#mx-g-${k.key}`, 0);
+  befund = await zeigt(Object.fromEntries(c.kriterien.map((k) => [k.key, 0])), eintraege(geaendert));
+  pruefe("ohne Gewicht gibt es keine Rangfolge — das steht als Satz da", befund === null && (await text(seite, 'section[aria-label="Sensitivität"]')).includes("Ohne Gewichtung"), befund ?? "");
+  await klicke(seite, /^Zurücksetzen$/, 'section[aria-label="Gewichtung"]');
+
+  // Eigene Einträge: so viele, wie die Datei erlaubt — danach gibt es den Knopf nicht mehr.
+  const eigene: Eigener[] = [];
+  if (c.eigene > 0) {
+    for (let i = 0; i < c.eigene; i++) await klicke(seite, /^Eigenen Eintrag bewerten$/, 'section[aria-label="Bewertungen"]');
+    for (let i = 0; i < c.eigene; i++) eigene.push({ titel: "", werte: notenVon(c.kriterien, {}) });
+    await setze(seite, "#mx-t-eigen-1", "Angebote nachfassen");
+    eigene[0].titel = "Angebote nachfassen";
+    const hoch = c.kriterien.find((k) => k.richtung === "hoch") ?? c.kriterien[0];
+    await waehle("eigen-1", hoch.key, 5);
+    eigene[0].werte = { ...eigene[0].werte, [hoch.key]: 5 };
+    befund = await zeigt(startgewichte(c.kriterien), eintraege(anfang, eigene));
+    pruefe(
+      `${c.eigene === 1 ? "ein eigener Eintrag wird" : `${c.eigene} eigene Einträge werden`} mitgereiht; mehr lässt die Lektion nicht zu`,
+      befund === null && (await anzahl(seite, 'section[aria-label="Bewertungen"] [data-eintrag]')) === c.kandidaten.length + c.eigene && !(await klicke(seite, /^Eigenen Eintrag bewerten$/, 'section[aria-label="Bewertungen"]', 0)),
+      befund ?? ""
+    );
+  }
+
+  if (c.bild) {
+    const punkte = await anzahl(seite, 'section[aria-label="Bild der Matrix"] svg g > circle:first-child');
+    const name = await seite.evaluate(() => document.querySelector('section[aria-label="Bild der Matrix"] svg')?.getAttribute("aria-label") ?? "");
+    pruefe("das Bild zeigt jeden Eintrag als Punkt und nennt ihn im Namen der Grafik", punkte === c.kandidaten.length + eigene.length && c.kandidaten.every((k) => name.includes(k.titel)), `${punkte} Punkte · ${kurz(name, 120)}`);
+  }
+  const grenzen = await text(seite, 'section[aria-label="Grenzen"]');
+  pruefe("die Grenzen der Bewertung stehen unter der Matrix", c.grenzen.every((g) => grenzen.includes(flach(g))));
+
+  // Die Liste zum Mitnehmen: Die Datei, die der Knopf erzeugt, ist die, die die Engine für diesen Stand schreibt.
+  await seite.evaluate(() => {
+    const w = window as unknown as { __liste?: Blob };
+    const echt = URL.createObjectURL.bind(URL);
+    URL.createObjectURL = (b: Blob | MediaSource) => {
+      if (b instanceof Blob) w.__liste = b;
+      return echt(b);
+    };
+  });
+  await klicke(seite, /^Liste$/, rang);
+  const datei = await seite.evaluate(async () => (await (window as unknown as { __liste?: Blob }).__liste?.text()) ?? "");
+  const tag = /Stand: (\d{4}-\d{2}-\d{2})/.exec(datei)?.[1] ?? "";
+  const erwartet = alsListe(l.title, c.kriterien, startgewichte(c.kriterien), eintraege(anfang, eigene), c.grenzen, tag);
+  pruefe("die heruntergeladene Liste ist die, die die Engine für diesen Stand schreibt", tag !== "" && datei === erwartet, datei === "" ? "keine Datei" : `${datei.length} Zeichen statt ${erwartet.length}`);
+
+  // Letzter Schritt, zweites Szenario, Auflösung offen — das ist der Stand, der wiederkommen muss. Die eigenen Einträge bleiben.
+  const letzter = c.schritte[c.schritte.length - 1];
+  if (c.schritte.length > 1) await klicke(seite, enthaelt(letzter.titel), band);
+  await klicke(seite, new RegExp(`^${escapeRegex(zweites.titel)}$`), 'section[aria-label="Gewichtung"]');
+  await klicke(seite, /^Mit der Auflösung vergleichen$/);
+  pruefe("die Auflösung des letzten Schritts lässt sich öffnen", (await text(seite, "main")).includes(flach(letzter.aufloesung).slice(0, 60)));
+  return async () => {
+    if (c.schritte.length > 1 && !(await seite.evaluate((b) => document.querySelector(`${b} [aria-selected="true"]`)?.textContent ?? "", band)).includes(letzter.titel)) return `der Schritt „${letzter.titel}“ ist nicht mehr gewählt`;
+    const nachher = await zeigt(ziel.gewichte, eintraege(ziel.noten, eigene));
+    if (nachher !== null) return `die Rangfolge des Szenarios „${zweites.titel}“ steht nicht mehr da: ${nachher}`;
+    if (eigene.length > 0 && (await seite.evaluate(() => (document.querySelector("#mx-t-eigen-1") as HTMLInputElement | null)?.value ?? "")) !== eigene[0].titel) return "der eigene Eintrag hat seine Bezeichnung verloren";
+    return null;
+  };
+}
+
 // ——— Ablauf ———
 
 async function haupt(email: string, passwort: string): Promise<number> {
@@ -448,6 +591,7 @@ async function haupt(email: string, passwort: string): Promise<number> {
       else if (l.template === "llm-explorer") nachNeuladen = await pruefeExplorer(seite, l);
       else if (l.template === "vorlagen") nachNeuladen = await pruefeVorlagen(seite, l);
       else if (l.template === "rechner") nachNeuladen = await pruefeRechnerlektion(seite, l);
+      else if (l.template === "matrix") nachNeuladen = await pruefeMatrixlektion(seite, l);
 
       // ——— Telefonbreite ———
       await seite.setViewport({ width: 390, height: 844 });

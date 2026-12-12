@@ -1,0 +1,290 @@
+{
+  "kennung": "11.06",
+  "dateiversion": 1,
+  "stimme": "de_DE-thorsten-high",
+  "grundtempo": 1.0,
+  "sekunden": 193.0,
+  "woerterJeSekunde": 2.9,
+  "zeilen": [
+    {
+      "szene": "titel",
+      "ab": 0.5,
+      "dauer": 3.97,
+      "luecke": 6.12,
+      "dehnung": 1.0,
+      "gesprochen": "Ein Sprachmodell kann von sich aus keinen Raum nachschlagen und nichts buchen."
+    },
+    {
+      "szene": "titel",
+      "ab": 6.8,
+      "dauer": 6.14,
+      "luecke": 9.52,
+      "dehnung": 1.0,
+      "gesprochen": "Dafür braucht es Werkzeuge , und eine gemeinsame Sprache, um sie anzusprechen. Eine solche Sprache ist Emm Zeh Peh."
+    },
+    {
+      "szene": "fall",
+      "ab": 16.5,
+      "dauer": 2.73,
+      "luecke": 4.12,
+      "dehnung": 1.0,
+      "gesprochen": "Der Fall: Ein Testserver bietet zwei Werkzeuge an."
+    },
+    {
+      "szene": "fall",
+      "ab": 20.8,
+      "dauer": 1.54,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Raum lesen und Raum buchen."
+    },
+    {
+      "szene": "fall",
+      "ab": 24.3,
+      "dauer": 2.76,
+      "luecke": 6.02,
+      "dehnung": 1.0,
+      "gesprochen": "Das eine sieht nur nach. Das andere verändert etwas."
+    },
+    {
+      "szene": "denkpause",
+      "ab": 30.5,
+      "dauer": 1.52,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Halte hier für einen Moment an."
+    },
+    {
+      "szene": "denkpause",
+      "ab": 34.0,
+      "dauer": 6.58,
+      "luecke": 9.32,
+      "dehnung": 1.0,
+      "gesprochen": "Zeichne Hohst, Emm Zeh Peh Klaient und Sörwer. Simuliere die Werkzeugliste und wähle nur die Lesefunktion aus."
+    },
+    {
+      "szene": "rollen",
+      "ab": 43.5,
+      "dauer": 1.49,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Drei Rollen gehören dazu."
+    },
+    {
+      "szene": "rollen",
+      "ab": 47.0,
+      "dauer": 2.7,
+      "luecke": 4.32,
+      "dehnung": 1.0,
+      "gesprochen": "Der Hohst: die Anwendung, in der das Modell arbeitet."
+    },
+    {
+      "szene": "rollen",
+      "ab": 51.5,
+      "dauer": 2.71,
+      "luecke": 4.82,
+      "dehnung": 1.0,
+      "gesprochen": "Der Klaient: Er hält im Hohst die Verbindung zu einem Sörwer."
+    },
+    {
+      "szene": "rollen",
+      "ab": 56.5,
+      "dauer": 2.17,
+      "luecke": 4.82,
+      "dehnung": 1.0,
+      "gesprochen": "Und der Sörwer: Er bietet Werkzeuge an."
+    },
+    {
+      "szene": "ablauf",
+      "ab": 61.5,
+      "dauer": 1.42,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Der Ablauf hat vier Schritte."
+    },
+    {
+      "szene": "ablauf",
+      "ab": 65.0,
+      "dauer": 3.06,
+      "luecke": 4.42,
+      "dehnung": 1.0,
+      "gesprochen": "Der Klaient fragt den Sörwer: Welche Werkzeuge gibt es?"
+    },
+    {
+      "szene": "ablauf",
+      "ab": 69.6,
+      "dauer": 2.65,
+      "luecke": 4.32,
+      "dehnung": 1.0,
+      "gesprochen": "Aus der Liste wird nur die Lesefunktion freigegeben."
+    },
+    {
+      "szene": "ablauf",
+      "ab": 74.1,
+      "dauer": 2.26,
+      "luecke": 3.62,
+      "dehnung": 1.0,
+      "gesprochen": "Dann der Aufruf: Raum lesen für Raum Nord."
+    },
+    {
+      "szene": "ablauf",
+      "ab": 77.9,
+      "dauer": 2.49,
+      "luecke": 5.42,
+      "dehnung": 1.0,
+      "gesprochen": "Und das Ergebnis kommt zurück: zwölf Personen."
+    },
+    {
+      "szene": "mcp",
+      "ab": 83.5,
+      "dauer": 2.59,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Emm Zeh Peh steht für Moddl Kontekst Protokoll."
+    },
+    {
+      "szene": "mcp",
+      "ab": 87.0,
+      "dauer": 6.51,
+      "luecke": 8.02,
+      "dehnung": 1.0,
+      "gesprochen": "Es legt fest, wie Anwendungen Werkzeuge finden und aufrufen , einheitlich, egal von wem der Sörwer stammt."
+    },
+    {
+      "szene": "mcp",
+      "ab": 95.2,
+      "dauer": 3.81,
+      "luecke": 7.12,
+      "dehnung": 1.0,
+      "gesprochen": "Es ist ein Protokoll. Ob ein Sörwer vertrauenswürdig ist, sagt es nicht."
+    },
+    {
+      "szene": "regelt",
+      "ab": 102.5,
+      "dauer": 4.66,
+      "luecke": 6.32,
+      "dehnung": 1.0,
+      "gesprochen": "Der Klaient vermittelt den Aufruf an den Sörwer. Emm Zeh Peh standardisiert den Austausch."
+    },
+    {
+      "szene": "regelt",
+      "ab": 109.0,
+      "dauer": 2.65,
+      "luecke": 4.52,
+      "dehnung": 1.0,
+      "gesprochen": "Die Freigabe für eine Buchung ergibt sich daraus nicht."
+    },
+    {
+      "szene": "regelt",
+      "ab": 113.7,
+      "dauer": 1.88,
+      "luecke": 4.62,
+      "dehnung": 1.0,
+      "gesprochen": "Unser Test endet mit der Kapazität."
+    },
+    {
+      "szene": "entscheidet",
+      "ab": 118.5,
+      "dauer": 1.96,
+      "luecke": 3.42,
+      "dehnung": 1.0,
+      "gesprochen": "Wer entscheidet also, was benutzt wird?"
+    },
+    {
+      "szene": "entscheidet",
+      "ab": 122.1,
+      "dauer": 1.33,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Der Sörwer bietet nur an."
+    },
+    {
+      "szene": "entscheidet",
+      "ab": 125.6,
+      "dauer": 2.97,
+      "luecke": 4.42,
+      "dehnung": 1.0,
+      "gesprochen": "Der Hohst legt fest, welche Werkzeuge freigegeben sind."
+    },
+    {
+      "szene": "entscheidet",
+      "ab": 130.2,
+      "dauer": 3.24,
+      "luecke": 7.12,
+      "dehnung": 1.0,
+      "gesprochen": "Und was etwas verändert , wie eine Buchung ,, gibt ein Mensch frei."
+    },
+    {
+      "szene": "gegenprobe",
+      "ab": 137.5,
+      "dauer": 2.82,
+      "luecke": 4.02,
+      "dehnung": 1.0,
+      "gesprochen": "Die Gegenprobe: ein Sörwer unbekannter Herkunft."
+    },
+    {
+      "szene": "gegenprobe",
+      "ab": 141.7,
+      "dauer": 3.43,
+      "luecke": 5.52,
+      "dehnung": 1.0,
+      "gesprochen": "Er spricht dasselbe Protokoll. Vertrauenswürdig ist er deshalb nicht."
+    },
+    {
+      "szene": "gegenprobe",
+      "ab": 147.4,
+      "dauer": 4.84,
+      "luecke": 7.92,
+      "dehnung": 1.0,
+      "gesprochen": "Vor der Freigabe steht die Frage: Wer betreibt ihn, und was tun seine Werkzeuge wirklich?"
+    },
+    {
+      "szene": "fazit",
+      "ab": 155.5,
+      "dauer": 4.51,
+      "luecke": 6.32,
+      "dehnung": 1.0,
+      "gesprochen": "Hohst, Klaient und Sörwer: Der Klaient vermittelt zwischen Anwendung und Werkzeugen."
+    },
+    {
+      "szene": "fazit",
+      "ab": 162.0,
+      "dauer": 3.91,
+      "luecke": 5.22,
+      "dehnung": 1.0,
+      "gesprochen": "Emm Zeh Peh standardisiert, wie Werkzeuge gefunden und aufgerufen werden."
+    },
+    {
+      "szene": "fazit",
+      "ab": 167.4,
+      "dauer": 3.44,
+      "luecke": 5.12,
+      "dehnung": 1.0,
+      "gesprochen": "Entdecken heißt nicht benutzen dürfen: Freigaben setzt der Hohst."
+    },
+    {
+      "szene": "fazit",
+      "ab": 172.7,
+      "dauer": 2.65,
+      "luecke": 5.62,
+      "dehnung": 1.0,
+      "gesprochen": "Und ein Protokoll macht keinen Sörwer vertrauenswürdig."
+    },
+    {
+      "szene": "transfer",
+      "ab": 178.5,
+      "dauer": 4.06,
+      "luecke": 6.22,
+      "dehnung": 1.0,
+      "gesprochen": "Nimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele."
+    },
+    {
+      "szene": "transfer",
+      "ab": 184.9,
+      "dauer": 4.37,
+      "luecke": 7.92,
+      "dehnung": 1.0,
+      "gesprochen": "Welche Werkzeuge würdest du zum Lesen freigeben , und welche nur mit deiner Bestätigung?"
+    }
+  ]
+}

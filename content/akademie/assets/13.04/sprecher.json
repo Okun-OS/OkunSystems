@@ -1,0 +1,290 @@
+{
+  "kennung": "13.04",
+  "dateiversion": 1,
+  "stimme": "de_DE-thorsten-high",
+  "grundtempo": 1.0,
+  "sekunden": 192.0,
+  "woerterJeSekunde": 2.78,
+  "zeilen": [
+    {
+      "szene": "titel",
+      "ab": 0.5,
+      "dauer": 3.78,
+      "luecke": 5.72,
+      "dehnung": 1.0,
+      "gesprochen": "Stimmen, Gesichter und Texte lassen sich heute täuschend echt nachbilden."
+    },
+    {
+      "szene": "titel",
+      "ab": 6.4,
+      "dauer": 3.27,
+      "luecke": 5.92,
+      "dehnung": 1.0,
+      "gesprochen": "Was schützt, ist kein geschultes Ohr , sondern ein Ablauf."
+    },
+    {
+      "szene": "fall",
+      "ab": 12.5,
+      "dauer": 1.57,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Der Fall aus einer Buchhaltung."
+    },
+    {
+      "szene": "fall",
+      "ab": 16.0,
+      "dauer": 5.22,
+      "luecke": 7.42,
+      "dehnung": 1.0,
+      "gesprochen": "Eine angebliche Führungskraft verlangt per Sprachnachricht eine sofortige Änderung der Bankdaten."
+    },
+    {
+      "szene": "fall",
+      "ab": 23.6,
+      "dauer": 4.74,
+      "luecke": 7.72,
+      "dehnung": 1.0,
+      "gesprochen": "Drei Merkmale fallen auf: eine vertraute Stimme, Zeitdruck , und es geht um Geld."
+    },
+    {
+      "szene": "denkpause",
+      "ab": 31.5,
+      "dauer": 1.54,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Halte hier für einen Moment an."
+    },
+    {
+      "szene": "denkpause",
+      "ab": 35.0,
+      "dauer": 3.94,
+      "luecke": 7.32,
+      "dehnung": 1.0,
+      "gesprochen": "Entwirf den Ablauf zur unabhängigen Bestätigung ohne der Nachricht zu folgen."
+    },
+    {
+      "szene": "wege",
+      "ab": 42.5,
+      "dauer": 1.97,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Es gibt zwei Wege, damit umzugehen."
+    },
+    {
+      "szene": "wege",
+      "ab": 46.0,
+      "dauer": 2.96,
+      "luecke": 4.62,
+      "dehnung": 1.0,
+      "gesprochen": "Erkennen: genau hinhören, ob die Stimme künstlich klingt."
+    },
+    {
+      "szene": "wege",
+      "ab": 50.8,
+      "dauer": 5.82,
+      "luecke": 8.02,
+      "dehnung": 1.0,
+      "gesprochen": "Darauf ist kein Verlass. Gute Fälschungen fallen nicht auf, und echte Aufnahmen klingen manchmal seltsam."
+    },
+    {
+      "szene": "wege",
+      "ab": 59.0,
+      "dauer": 3.62,
+      "luecke": 6.32,
+      "dehnung": 1.0,
+      "gesprochen": "Bestätigen: auf einem anderen, bereits bekannten Weg nachfragen."
+    },
+    {
+      "szene": "ablauf",
+      "ab": 65.5,
+      "dauer": 1.5,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Der Ablauf hat vier Schritte."
+    },
+    {
+      "szene": "ablauf",
+      "ab": 69.0,
+      "dauer": 2.06,
+      "luecke": 3.72,
+      "dehnung": 1.0,
+      "gesprochen": "Stoppen: Die Änderung wird nicht ausgeführt."
+    },
+    {
+      "szene": "ablauf",
+      "ab": 72.9,
+      "dauer": 5.19,
+      "luecke": 8.32,
+      "dehnung": 1.0,
+      "gesprochen": "Nachfragen auf einem bekannten Weg: Rückruf unter der hinterlegten Nummer, nicht unter der aus der Nachricht."
+    },
+    {
+      "szene": "ablauf",
+      "ab": 81.4,
+      "dauer": 2.55,
+      "luecke": 4.02,
+      "dehnung": 1.0,
+      "gesprochen": "Eine zweite zuständige Person prüft den Vorgang."
+    },
+    {
+      "szene": "ablauf",
+      "ab": 85.6,
+      "dauer": 1.78,
+      "luecke": 4.72,
+      "dehnung": 1.0,
+      "gesprochen": "Und das Ergebnis wird festgehalten."
+    },
+    {
+      "szene": "herkunft",
+      "ab": 90.5,
+      "dauer": 2.29,
+      "luecke": 3.92,
+      "dehnung": 1.0,
+      "gesprochen": "Entscheidend ist die Herkunft, nicht der Klang."
+    },
+    {
+      "szene": "herkunft",
+      "ab": 94.6,
+      "dauer": 5.42,
+      "luecke": 6.92,
+      "dehnung": 1.0,
+      "gesprochen": "Woher eine Nachricht kommt, zeigt ihr Weg: der Kanal, der Absender, der bisherige Kontakt."
+    },
+    {
+      "szene": "herkunft",
+      "ab": 101.7,
+      "dauer": 2.07,
+      "luecke": 4.62,
+      "dehnung": 1.0,
+      "gesprochen": "Eine Stimme allein belegt keine Herkunft."
+    },
+    {
+      "szene": "entscheidet",
+      "ab": 106.5,
+      "dauer": 3.28,
+      "luecke": 5.22,
+      "dehnung": 1.0,
+      "gesprochen": "Stoppe die Änderung und nutze einen bereits bekannten Kontaktweg."
+    },
+    {
+      "szene": "entscheidet",
+      "ab": 111.9,
+      "dauer": 2.52,
+      "luecke": 4.02,
+      "dehnung": 1.0,
+      "gesprochen": "Eine zweite zuständige Person prüft den Vorgang."
+    },
+    {
+      "szene": "entscheidet",
+      "ab": 116.1,
+      "dauer": 2.8,
+      "luecke": 6.22,
+      "dehnung": 1.0,
+      "gesprochen": "Ob die Stimme künstlich klingt, entscheidet den Fall nicht."
+    },
+    {
+      "szene": "gegenprobe",
+      "ab": 122.5,
+      "dauer": 2.61,
+      "luecke": 4.22,
+      "dehnung": 1.0,
+      "gesprochen": "Die Gegenprobe: Angenommen, die Nachricht war echt."
+    },
+    {
+      "szene": "gegenprobe",
+      "ab": 126.9,
+      "dauer": 1.82,
+      "luecke": 3.52,
+      "dehnung": 1.0,
+      "gesprochen": "Dann kostet der Ablauf ein paar Minuten."
+    },
+    {
+      "szene": "gegenprobe",
+      "ab": 130.6,
+      "dauer": 4.72,
+      "luecke": 8.72,
+      "dehnung": 1.0,
+      "gesprochen": "War sie gefälscht, verhindert er den Schaden. Deshalb gilt er immer , nicht nur bei Verdacht."
+    },
+    {
+      "szene": "meldungen",
+      "ab": 139.5,
+      "dauer": 3.45,
+      "luecke": 4.52,
+      "dehnung": 1.0,
+      "gesprochen": "Dasselbe Prinzip gilt für Bilder, Videos und Meldungen."
+    },
+    {
+      "szene": "meldungen",
+      "ab": 144.2,
+      "dauer": 1.44,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Wer hat es zuerst veröffentlicht?"
+    },
+    {
+      "szene": "meldungen",
+      "ab": 147.7,
+      "dauer": 2.29,
+      "luecke": 3.72,
+      "dehnung": 1.0,
+      "gesprochen": "Bestätigt eine unabhängige Stelle dasselbe?"
+    },
+    {
+      "szene": "meldungen",
+      "ab": 151.6,
+      "dauer": 3.52,
+      "luecke": 6.72,
+      "dehnung": 1.0,
+      "gesprochen": "Werkzeuge zur Erkennung können helfen, irren aber in beide Richtungen."
+    },
+    {
+      "szene": "fazit",
+      "ab": 158.5,
+      "dauer": 2.51,
+      "luecke": 3.72,
+      "dehnung": 1.0,
+      "gesprochen": "Eine vertraute Stimme belegt keine Herkunft."
+    },
+    {
+      "szene": "fazit",
+      "ab": 162.4,
+      "dauer": 3.87,
+      "luecke": 5.22,
+      "dehnung": 1.0,
+      "gesprochen": "Stoppen, auf bekanntem Weg nachfragen, zweite Person, festhalten."
+    },
+    {
+      "szene": "fazit",
+      "ab": 167.8,
+      "dauer": 2.36,
+      "luecke": 4.02,
+      "dehnung": 1.0,
+      "gesprochen": "Der Ablauf gilt immer , nicht erst bei Verdacht."
+    },
+    {
+      "szene": "fazit",
+      "ab": 172.0,
+      "dauer": 3.23,
+      "luecke": 6.32,
+      "dehnung": 1.0,
+      "gesprochen": "Verifizieren statt einzelnen Erkennungsmerkmalen vertrauen."
+    },
+    {
+      "szene": "transfer",
+      "ab": 178.5,
+      "dauer": 4.01,
+      "luecke": 6.22,
+      "dehnung": 1.0,
+      "gesprochen": "Nimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele."
+    },
+    {
+      "szene": "transfer",
+      "ab": 184.9,
+      "dauer": 4.02,
+      "luecke": 6.92,
+      "dehnung": 1.0,
+      "gesprochen": "Für welche Vorgänge in deinem Umfeld gibt es einen bekannten zweiten Kontaktweg?"
+    }
+  ]
+}

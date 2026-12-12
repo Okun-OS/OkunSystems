@@ -154,8 +154,8 @@ der Lektionen darf nur laden, was auf einer Liste steht (Test „Null KI im
 Betrieb“); und der Testserver lief ohne `ANTHROPIC_API_KEY` — die einzige
 Variable, aus der die Anwendung einen KI-Schlüssel liest.
 
-Das Protokoll des jüngsten Laufs — inzwischen über alle 20 Lektionen, ohne
-Verstoß: [laufzeitkosten-2026-12-11.md](laufzeitkosten-2026-12-11.md). Die
+Das Protokoll des jüngsten Laufs — inzwischen über alle 33 Lektionen, ohne
+Verstoß: [laufzeitkosten-2026-12-12.md](laufzeitkosten-2026-12-12.md). Die
 Tabelle oben zeigt den Lauf der ersten Lieferung.
 
 ### Gewicht
@@ -245,19 +245,20 @@ gemessen.
 
 | Vorlage | Liegt vor | Was eine weitere Lektion braucht |
 |---|---|---|
-| `motion` | 01.02, 01.04, 02.01, 03.03, 03.05, 10.01, 11.01, 11.02 | 12 weitere Kennungen: Sprechertext mit Zeitmarken, Szenen aus den zwölf Arten, Quellen, Textfassung; danach Ton erzeugen. Zu bauen ist nichts — außer für 10.03 die Szene „Datenpakete“ |
+| `motion` | alle 20: 01.02, 01.04, 02.01, 03.03, 03.05, 07.02, 08.01, 09.03, 10.01, 10.03, 11.01, 11.02, 11.04, 11.06, 12.02, 12.03, 12.08, 13.02, 13.04, 14.06 | keine weitere Kennung im Katalog. Eine neue Animation bräuchte: Sprechertext mit Zeitmarken, Szenen aus den vierzehn Arten, Quellen, Textfassung; danach Ton erzeugen |
 | `workflow-lab` | 03.06, 10.02, 10.04, 10.10 | nur eine Lektionsdatei |
 | `prompt-studio` | 03.02 | nur eine Lektionsdatei |
 | `prompt-test` | 03.08 | nur eine Lektionsdatei |
 | `llm-explorer` | 01.05 | nur eine Lektionsdatei (eigener Übungstext) |
 | `vorlagen` | 03.10 | nur eine Lektionsdatei |
 | `rechner` | 02.08, 07.08, 14.01, 14.03 | nur eine Lektionsdatei |
-| weitere Vorlagen | — | je Vorlage Engine, Oberfläche, Schema: Szenario, Workspace, Datenlabor, Agent, Sicherheit, Vergleich, Datenbank, Software, Matrix — zusammen 23 Kennungen |
+| `matrix` | 14.02 | nur eine Lektionsdatei |
+| weitere Vorlagen | — | je Vorlage Engine, Oberfläche, Schema: Szenario, Workspace, Datenlabor, Agent, Sicherheit, Vergleich, Datenbank, Software — zusammen 22 Kennungen |
 
 Die Zuordnung je Kennung und der Stand stehen im Katalog
 (`content/akademie/katalog.json`) und in der Verwaltung. Von 55 Kennungen
-liegen 20 als Datei vor; für weitere 12 gibt es die Vorlage (Animationen);
-für 23 fehlt sie noch.
+liegen 33 als Datei vor — alle 20 Animationen und 13 der 35 interaktiven
+Lektionen; für 22 fehlt die Vorlage noch.
 
 ## 6. Rückweg
 
@@ -462,8 +463,90 @@ stattdessen die Anweisung zeigen. Ein neuer Test prüft jede Animation:
 Zeitplan, Lesetempo, Denkpause, Textfassung, die Musterlösung der Mappe im
 Wortlaut — und dass die Aufnahme Zeile für Zeile zum Sprechertext passt.
 
+**Zwölf weitere Animationen** — damit liegen alle 20 vor. Wieder jede mit
+Arbeitsstimme, Denkpause, Gegenprobe, Zusammenfassung und Textfassung:
+
+| Lektion | Praxisfall | Länge | Kern |
+|---|---|---|---|
+| **07.02** Markt- und Wettbewerbsanalysen | „Vergleichbare Angebote“ | 3:47 | Erst auf dieselbe Größe bringen, dann vergleichen; Preis und Leistung als zwei Achsen; was nicht belegt ist, bleibt im Bild offen |
+| **08.01** KI entlang der Customer Journey | „Wo geht Kontext verloren?“ | 3:00 | Jede Station braucht Signal und Folgeaktion; Kontext geht an Übergaben verloren; ein Klick belegt keinen Kauf |
+| **09.03** Bewerbungsprozesse und Interviewvorbereitung | „Gleiche Ausgangsfrage“ | 3:10 | Dieselbe arbeitsbezogene Frage für alle, Kriterien vorher; Auswertung und Auswahl bleiben bei Menschen |
+| **10.03** APIs, Webhooks und Schnittstellen verstehen | „Abrufen oder benachrichtigen?“ | 3:42 | Anfrage, Statuscode, Inhalt; Abruf gegen Webhook auf zwei Zeitachsen; drei Gruppen von Statuscodes; gemeldet heißt nicht verarbeitet |
+| **11.04** Wissensdatenbanken und RAG | „Die richtige Passage finden“ | 3:13 | Training gegen Retrieval; Passagen mit Quelle; fehlt die Passage, bleibt die Antwort offen |
+| **11.06** MCP und die Vernetzung von KI-Systemen | „Wie ein Client Werkzeuge findet“ | 3:13 | Host, Client, Server; entdecken heißt nicht benutzen dürfen; ein Protokoll macht keinen Server vertrauenswürdig |
+| **12.02** Die Grundlagen moderner Softwarearchitektur | „Was passiert nach dem Klick?“ | 2:47 | Oberfläche, Server, Datenspeicher; geprüft wird auf dem Server; eine Bestätigung zählt erst, wenn sie vom Server kommt |
+| **12.03** No-Code, Low-Code und AI Coding | „Welche Bauweise passt?“ | 2:57 | Aufwand, Kontrolle, Wartung; die Bauweise folgt der strengsten Anforderung; Betrieb verantwortet ein Mensch |
+| **12.08** Benutzerkonten, Authentifizierung und Sicherheit | „Eingeloggt ist nicht berechtigt“ | 2:52 | Wer du bist gegen was du darfst; der Server prüft Nutzer, Firma und Objekt; drei Tests |
+| **13.02** DSGVO und der europäische AI Act | „Zwei unterschiedliche Prüfungen“ | 4:19 | Zwei Regelwerke, zwei Prüfkarten: Daten, Zweck, Rechtsgrundlage — und Zweck, Rolle, Ausnahmen, Anwendungszeitpunkt; der Rechtsstand steht dabei |
+| **13.04** Deepfakes, Manipulation und Desinformation | „Eine vertraute Stimme reicht nicht“ | 3:12 | Stoppen, auf bekanntem Weg nachfragen, zweite Person, festhalten — immer, nicht erst bei Verdacht |
+| **14.06** Mitarbeiter, Change Management und KI-Kompetenz | „Einwände als Testfälle nutzen“ | 3:18 | Ein Einwand ist eine prüfbare Behauptung; Pilot mit Prüfzeit; erst Korrekturen analysieren, dann schulen |
+
+Sechs Anmerkungen zum Inhalt, die vor einer Veröffentlichung zählen:
+
+- **07.02** hat für die Bühne eine neue Szenenart gebraucht, die
+  **Matrix**: zwei Achsen, bis zu vier Punkte, daneben die Legende. Ein
+  Punkt darf auf der senkrechten Achse *ohne Wert* stehen — dann zeichnet
+  die Bühne eine gestrichelte Linie mit Fragezeichen statt einer Position.
+  Damit zeigt die Lektion, was die Angebote wirklich belegen, und behauptet
+  nichts darüber hinaus. Ein eigener Test hält das fest.
+- **10.03** hat die zweite neue Szenenart gebraucht, die **Zeitachsen**:
+  zwei Achsen über derselben Zeit, ein gemeinsames Ereignis, je Achse ein
+  Zeiger, der losläuft, wenn der Sprecher bei ihr ist. Was der Zeiger
+  überstreicht, erscheint — die Abrufe, das Ereignis, der Moment des
+  Bemerkens und dazwischen die Wartezeit. Das Schema lehnt ab, was nicht
+  sein kann (bemerkt vor dem Ereignis; ein Abruf nach dem Ereignis, der es
+  übersehen hätte). Ein Test rechnet die Fallkarte nach: Eingang 09:01,
+  Abruf zur Viertelstunde, gefunden 09:15, also 14 Minuten. Die Gruppen der
+  Statuscodes sind an der Referenz von MDN geprüft (abgerufen am
+  12. Dezember 2026).
+- **13.02** ist die Lektion mit dem größten rechtlichen Gewicht. Sie stuft
+  den Fall nicht ein, sondern zeigt, welche Fragen zu stellen sind; „keine
+  Rechtsberatung“ und der Rechtsstand (Dezember 2026) stehen im Einstieg, im
+  Bild und in der Textfassung. **Eine Aussage ist nur aus Sekundärquellen
+  belegt:** dass die Pflichten für Hochrisiko-Systeme nach Anhang III durch
+  die Verordnung (EU) 2026/1744 vom 2. August 2026 auf den 2. Dezember 2027
+  verschoben wurden. Mehrere Kanzleien und Fachseiten berichten das
+  übereinstimmend (über die Websuche gefunden am 12. Dezember 2026); das
+  Amtsblatt selbst war aus der Entwicklungsumgebung nicht abrufbar, auch
+  nicht der Wortlaut von DSGVO und KI-Verordnung. Die Artikelangaben
+  (Artikel 6 DSGVO; Artikel 3, 6 und 113 sowie Anhang III Nummer 4 der
+  KI-Verordnung) stammen aus der Produktionsmappe und aus dem Gedächtnis des
+  Entwicklungswerkzeugs, nicht aus einem Abgleich. **Diese Lektion darf ohne
+  juristische Prüfung am Amtsblatt nicht veröffentlicht werden.** Ein Test
+  hält fest, dass Stand, Fundstellen und der Vermerk „Sekundärquellen“ an
+  der Lektion stehen und dass sie nichts als geprüft ausgibt.
+- **13.04** zeigt und erzeugt keine gefälschten Medien — keine Stimme, kein
+  Bild, kein Video. Die Lektion erklärt den Ablauf der Rückfrage an einem
+  erfundenen Fall; die Sprecherstimme ist dieselbe Arbeitsstimme wie in
+  allen Lektionen.
+- **09.03** (Auswahl von Bewerbern) und **13.04** berühren Recht. Beide
+  sagen im Einstieg und in der Textfassung, dass sie keine Beratung im
+  Einzelfall ersetzen; die fachliche und rechtliche Abnahme steht aus wie
+  bei allen Lektionen.
+- **11.06** nennt das Model Context Protocol. Rollen (Host, Client, Server)
+  und der Ablauf (Werkzeuge auflisten, aufrufen) sind an der
+  Architekturseite der öffentlichen Dokumentation geprüft (Fassung
+  2026-07-28, abgerufen am 12. Dezember 2026). Dass der Host Freigaben
+  setzt und ein Mensch Veränderndes bestätigt, ist die Aussage der Mappe
+  und nicht am Wortlaut der Spezifikation abgeglichen. **12.08** stützt
+  sich auf das Authorization Cheat Sheet von OWASP (Berechtigungen bei
+  jeder Anfrage, Entscheidung auf dem Server; ebenfalls abgerufen).
+
+**Was beim Ansehen der Bilder gefunden wurde.** Die automatische
+Bildprüfung hatte zwei Dinge nicht erkannt, die erst beim Ansehen von 13.02
+auffielen: ein Wort, das breiter ist als seine Karte („Bewerbungsunterlagen“
+in großer Schrift), und Karten, die bis an den Untertitel reichen. Mit der
+geschärften Prüfung fanden sich vier solche Stellen in bereits gebauten
+Animationen (03.03, 11.06, 12.08, 13.04). Die Bühne schätzt jetzt für die
+Fallkarte und die Eingabe der Modell-Demonstration die Zeilen und wählt die
+Schrift so, dass ein langes Wort passt und der Kasten über dem Untertitel
+endet; die Fallkarte sitzt dafür 50 Pixel höher. Danach meldet die Prüfung
+in allen 20 Animationen nur noch eine Stelle, und die ist gewollt: Im
+Zeitstrahl von 01.04 stehen die Jahreszahlen 2017 und 2018 versetzt
+übereinander.
+
 Gerendert als Video sind bisher 01.04 und 10.01 (beide vom Stand vor den
-Anpassungen der Bühne). Für die sieben neueren Animationen steht das
+Anpassungen der Bühne). Für die achtzehn neueren Animationen steht das
 Rendern noch aus; im Browser laufen sie mit Ton.
 
 ### Die Rechner-Vorlage und drei Lektionen
@@ -506,8 +589,48 @@ beiden weiteren Szenarien. Diese Ergänzungen sind redaktionell nicht
 abgenommen.
 
 14.02 (Opportunity Matrix) braucht mehr als einen Rechner — mehrere
-Anwendungsfälle nebeneinander bewerten und reihen — und ist im Katalog
-deshalb einer eigenen Vorlage zugeordnet, die es noch nicht gibt.
+Anwendungsfälle nebeneinander bewerten und reihen — und hat deshalb eine
+eigene Vorlage bekommen (nächster Abschnitt).
+
+### Die Bewertungsmatrix und Lektion 14.02
+
+Die achte Vorlage (`matrix`): Kriterien mit Gewicht, Einträge mit Noten von
+1 bis 5, daraus Punkte von 0 bis 100 und eine Rangfolge. Zu jedem Platz
+steht ein Satz, der ihn begründet; darunter eine Probe, die jedes Kriterium
+einmal wegnimmt und einmal doppelt zählt und sagt, ob dann jemand anderes
+vorn liegt. Jede Note zeigt den Satz, auf den sie sich stützt, oder ist als
+Annahme gekennzeichnet; wer eine Note ändert, sieht „geändert — deine
+Einschätzung“. Bis zu zwei eigene Einträge lassen sich mitbewerten. Ein
+Bild zeigt die Einträge auf zwei Kriterien als Achsen. Die priorisierte
+Liste mit Begründung, Probe, Annahmen und Grenzen lässt sich als Textdatei
+mitnehmen — das ist die Abnahme, die der Auftrag für 14.02 nennt.
+
+**14.02 — Potenziale und Anwendungsfälle identifizieren („Wo entsteht
+unnötige Arbeit?“).** Drei Aufgaben aus der Mappe und dem Praxisfall: das
+Sortieren der Anfragen (20 am Tag, je zwei Minuten, fünf Tage: 200 Minuten),
+der Wochenbericht (60) und ein Sonderfall (30). Vier Schritte:
+
+| Schritt | Was er zeigt |
+|---|---|
+| Minuten zählen | Nach Minuten allein führt die Sortierung mit 100 Punkten vor dem Bericht (25) und dem Sonderfall (0). Die Auflösung nennt die Musterlösung: Das ist Aufwand, keine garantierte Ersparnis. |
+| Vier Kriterien | Mit Nutzen, Aufwand, Risiko und Machbarkeit, gleich gewichtet, liegen Sortierung und Bericht gleichauf: 63 zu 63. Acht der zwölf Noten sind Annahmen. |
+| Gewichtung | Nutzen doppelt: Sortierung 70 zu 55. Risiko doppelt: Bericht 65 zu 60. Beide Rechnungen stimmen — die Rangfolge entsteht aus der Gewichtung. |
+| Erst messen | Die Machbarkeit der Sortierung ist nicht gemessen. Fast immer eindeutig: 75 zu 63 für die Sortierung. Fast nur Ausnahmen: 63 zu 50 für den Bericht. Daraus folgt der Messpunkt der Mappe und der kleine Pilot mit Abbruchkriterium. |
+
+Der Gleichstand im zweiten Schritt ist Absicht: Er macht sichtbar, dass
+jede Gewichtung entscheidet — die Probe zeigt dann bei allen vier Kriterien
+„daran hängt die Spitze“.
+
+**Was die Lektion hinzufügt, das die Mappe nicht vorgibt:** die Noten für
+Aufwand, Risiko und Machbarkeit samt ihren Begründungen, die Stufen der vier
+Kriterien (auch die Grenzen in Minuten für den Nutzen) und die sechs
+Szenarien. Alles davon ist in der Lektion als Annahme gekennzeichnet, wo es
+eine ist — und redaktionell nicht abgenommen.
+
+**Beim Prüfen gefunden und behoben:** Bei Telefonbreite war die Seite sieben
+Pixel zu breit — ein abgeschnittener Titel in der Rangfolge hatte die Spalte
+aufgedrückt. Die Browser-Abnahme hat das gemeldet; die Spalten dürfen jetzt
+schmaler werden als ihr Inhalt.
 
 ### Nichts geht beim Verlassen verloren
 
@@ -544,10 +667,10 @@ da) und ein Testkonto.
 
 | Prüfung | Ergebnis |
 |---|---|
-| `npm run test:lernen` | 92 von 92 — neu: Ton und Assets; unbestätigte Ausführung und Dublette; Zeiten und Prozesskarte; KI-Schritt und Abhängigkeiten; Prüfstand; Sprachmodell; Vorlagenkarte; Formelleser und Rechner; für jede Werkbank-Lektion: Start ungelöst, Auflösung trifft; für 01.05, 03.08, 03.10, 02.08, 07.08, 14.01 und 14.03: Die Datei trägt, was ihre Auflösungstexte behaupten; für jede Animation: Zeitplan, Lesetempo, Denkpause, Textfassung, Musterlösung wörtlich gesprochen, Aufnahme passt Zeile für Zeile zum Sprechertext |
+| `npm run test:lernen` | 109 von 109 — neu: Ton und Assets; unbestätigte Ausführung und Dublette; Zeiten und Prozesskarte; KI-Schritt und Abhängigkeiten; Prüfstand; Sprachmodell; Vorlagenkarte; Formelleser und Rechner; Bewertungsmatrix (Punkte, Rangfolge, Probe, Begründung, Export); für jede Werkbank-Lektion: Start ungelöst, Auflösung trifft; für 01.05, 03.08, 03.10, 02.08, 07.08, 14.01, 14.02 und 14.03: Die Datei trägt, was ihre Auflösungstexte behaupten; für jede Animation: Zeitplan, Lesetempo, Denkpause, Textfassung, Musterlösung wörtlich gesprochen, Aufnahme passt Zeile für Zeile zum Sprechertext; eigene Tests für die Matrix in 07.02, die Zeitachsen in 10.03 und Rechtsstand und Quellen in 13.02 |
 | `npm run test:unit` | 279 von 279 |
 | Typprüfung, Lint der geänderten Dateien, `next build` | ohne Befund |
-| `npm run test:lernen-browser` über alle 20 Lektionen | 272 von 272 |
+| `npm run test:lernen-browser` über alle 33 Lektionen | 405 von 405 |
 | Browser, 03.06 · 10.02 · 10.10 (Desktop, Selbstkontrolle an, Telefonbreite) | 50 von 50 (Stand vor dem Rechner) |
 | Browser, 01.05 · 03.08 · 03.10 (Desktop, Selbstkontrolle an, Telefonbreite) | 41 von 41 (Stand vor dem Rechner) |
 | Browser, die drei Referenzlektionen | 66 von 66 (Stand vor dem Rechner) |
@@ -555,18 +678,21 @@ da) und ein Testkonto.
 | Ton und Auslieferung | 18 von 18 (Stand vor dem Rechner) |
 | Barrierefreiheit (axe, WCAG 2 A/AA), 31 Zustände in neun Lektionen | ohne Befund (Stand vor dem Rechner) |
 | Barrierefreiheit, Tastatur, Export und Telefonbreite der vier Rechner-Lektionen, je neun Zustände | ohne Befund |
-| Bilder der acht Animationen, je Szene eines, auf Überläufe geprüft und angesehen | ohne Befund, nachdem die Bühne die Schrift an die Textlänge anpasst |
-| Laufzeitkosten über alle 20 Lektionen | kein Verstoß: kein fremder Host, kein KI-Dienst, kein Schlüssel, alle Bühnen ohne Netz bedienbar |
+| Barrierefreiheit (axe), Tastatur und Telefonbreite der Bewertungsmatrix 14.02, zehn Zustände | ohne Befund |
+| Bilder aller 20 Animationen, je Szene eines: Text im Bild, nichts breiter als sein Kasten, kein Kasten am Untertitel, keine Kästen ineinander | ohne Befund bis auf eine gewollte Stelle (01.04: die Jahreszahlen 2017 und 2018 stehen versetzt übereinander); die Bögen der zwölf neuen Animationen sind angesehen |
+| Laufzeitkosten über alle 33 Lektionen | kein Verstoß: kein fremder Host, kein KI-Dienst, kein Schlüssel, alle Bühnen ohne Netz bedienbar |
 
 Zwei Adressen sind dazugekommen, beide auf dem eigenen Server: die
 Auslieferung der Sprecheraufnahme (`/api/akademie/lektionsasset`) und das
 Sichern beim Verlassen (`/api/akademie/lektionsstand`).
 
-Die Zeilen eins bis vier und die letzten beiden stammen aus dem Durchlauf
-auf dem Stand, der übergeben wird. Die Zeilen mit dem Vermerk „Stand vor
-dem Rechner“ liefen zuletzt vor dem Einbau der Rechner-Vorlage und sind
-seither nicht wiederholt; was sie prüfen, deckt der Test im Repository
-(Zeile vier) für alle 20 Lektionen großenteils ab. Alle Abnahmen außer
-Zeile eins bis vier liefen mit dem Testwerkzeug der Entwicklungsumgebung
-und liegen nicht im Repository.
+Die Zeilen eins bis vier und die letzten drei stammen aus dem Durchlauf
+auf dem Stand, der übergeben wird (12. Dezember 2026). Die Zeilen mit dem
+Vermerk „Stand vor dem Rechner“ liefen zuletzt vor dem Einbau der
+Rechner-Vorlage und sind seither nicht wiederholt; was sie prüfen, deckt
+der Test im Repository (Zeile vier) für alle 33 Lektionen großenteils ab.
+Die Prüfung der vier Rechner-Lektionen stammt vom Stand vor der Matrix.
+Alle Abnahmen außer Zeile eins bis vier und dem Laufzeitkosten-Test liefen
+mit dem Testwerkzeug der Entwicklungsumgebung und liegen nicht im
+Repository — auch die Bildprüfung der Animationen nicht.
 

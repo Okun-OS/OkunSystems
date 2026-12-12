@@ -224,8 +224,8 @@ Aufrufs.
 ## Was Code braucht
 
 - eine neue Vorlage (zum Beispiel Szenario, Datenlabor, Workspace) — es
-  gibt sieben: Animation, Prompt Studio, Werkbank, Prüfstand, LLM Explorer,
-  Vorlagenbibliothek, Rechner,
+  gibt acht: Animation, Prompt Studio, Werkbank, Prüfstand, LLM Explorer,
+  Vorlagenbibliothek, Rechner, Bewertungsmatrix,
 - eine neue Szenenart in Animationen,
 - eine neue Schrittart oder Regelart.
 

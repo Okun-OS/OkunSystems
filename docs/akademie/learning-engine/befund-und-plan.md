@@ -155,8 +155,8 @@ nicht gelesen.
 | 0 | Befund, Referenzdesign | dieses Dokument |
 | 1 | Lektionsrahmen, Inhaltsschema, Verwaltung, Bühne, drei Referenzlektionen | gebaut und technisch geprüft; redaktionelle und rechtliche Abnahme offen — siehe [Abnahmebericht](abnahme-referenzlektionen.md) |
 | 2 | LLM Explorer (01.05), Prompt-Prüfstand (03.08), Vorlagenbibliothek (03.10); weitere Lektionen auf der Werkbank (03.06, 10.02, 10.10); Ton für Animationen | gebaut und technisch geprüft, alle sechs als Entwurf; redaktionelle und rechtliche Abnahme offen — siehe Abnahmebericht, Abschnitt 9 |
-| 3 | Weitere Animationen aus den Szenenvorlagen | sieben liegen als Entwurf mit Arbeitsstimme vor (01.02, 02.01, 03.03, 03.05, 10.01, 11.01, 11.02), 12 offen |
-| 4 | Weitere Vorlagen: Rechner (14.01, 14.03, 07.08, 02.08 als Entwurf), danach Matrix, Vergleich, Szenario, Datenlabor, Agent, Datenbank, Software, Sicherheit, Workspace | begonnen: eine von zehn Vorlagen gebaut |
+| 3 | Weitere Animationen aus den Szenenvorlagen | alle 20 Animationen liegen vor: die Referenz 01.04 und 19 Entwürfe mit Arbeitsstimme. Dafür sind zwei Szenenarten dazugekommen (Matrix, Zeitachsen). Offen: redaktionelle und rechtliche Abnahme, Anhören der Stimme, Rendern der Videos |
+| 4 | Weitere Vorlagen: Rechner (14.01, 14.03, 07.08, 02.08 als Entwurf), Bewertungsmatrix (14.02 als Entwurf), danach Vergleich, Szenario, Datenlabor, Agent, Datenbank, Software, Sicherheit, Workspace | begonnen: zwei von zehn Vorlagen gebaut; 22 Kennungen auf acht Vorlagen offen |
 | 5 | Barrierefreiheit im Ganzen, rechtliche Freigabe, Import in den Kurs | danach |
 
 Der Umfang je Welle wird erst nach der Abnahme der Referenzen verbindlich.
@@ -175,7 +175,7 @@ braucht, steht im [Abnahmebericht](abnahme-referenzlektionen.md).
 | Lektionsrahmen | `src/components/akademie/lernen/Lernraum.tsx` |
 | Werkbank | `src/components/akademie/lernen/werkbank/` (Fläche, Liste, Formular, Protokoll) |
 | Prompt Studio | `src/components/akademie/lernen/studio/` (Anatomie, Vergleich, eigener Prompt) |
-| Bühne | `src/components/akademie/lernen/buehne/` (zwölf Szenenarten, Spieler) |
+| Bühne | `src/components/akademie/lernen/buehne/` (vierzehn Szenenarten, Spieler) |
 | Lektionsseite | `src/app/(akademie)/akademie/lektion/[id]/page.tsx` (erweitert), `lernen-aktionen.ts` |
 | Verwaltung | `src/app/(admin)/admin/akademie/lektionsinhalte/` (Katalog), `…/lektion/[id]/programm/` (Aufnehmen, Prüfen, Veröffentlichen, Vorschau, Renderansicht, Dateien) |
 | Inhalte | `content/akademie/lektionen/01.04.json`, `03.02.json`, `10.04.json`; `content/akademie/katalog.json` (55 Kennungen) |
@@ -227,42 +227,42 @@ Verwaltung unter „Lektionsinhalte“.
 | 04.07 | Dein persönliches KI-Produktivitätssystem | I | workspace | offen |
 | 05.06 | Wissensmanagement und interne Dokumentation | I | workspace | offen |
 | 06.06 | Markenidentität und konsistente Inhalte | I | workspace | offen |
-| 07.02 | Markt- und Wettbewerbsanalysen | A | motion | Vorlage da |
+| 07.02 | Markt- und Wettbewerbsanalysen | A | motion | **Entwurf** (mit Arbeitsstimme; neue Szene „Matrix“) |
 | 07.03 | Zielgruppen und Kundenpsychologie | I | datenlabor | offen |
 | 07.08 | Marketingdaten analysieren und optimieren | I | rechner | **Entwurf** |
-| 08.01 | KI entlang der Customer Journey | A | motion | Vorlage da |
+| 08.01 | KI entlang der Customer Journey | A | motion | **Entwurf** (mit Arbeitsstimme) |
 | 08.04 | Verkaufsgespräche und Einwandbehandlung | I | szenario | offen |
 | 08.07 | Ein intelligentes Vertriebssystem aufbauen | I | datenlabor | offen |
-| 09.03 | Bewerbungsprozesse und Interviewvorbereitung | A | motion | Vorlage da |
+| 09.03 | Bewerbungsprozesse und Interviewvorbereitung | A | motion | **Entwurf** (mit Arbeitsstimme); Fachprüfung nötig |
 | 09.04 | Onboarding und Mitarbeiterentwicklung | I | workspace | offen |
 | 09.06 | Grenzen, Fairness und Risiken im KI-Recruiting | I | datenlabor | offen |
 | 10.01 | Was Automatisierung wirklich bedeutet | A | motion | **Entwurf** (mit Arbeitsstimme) |
 | 10.02 | Geschäftsprozesse erkennen und analysieren | I | workflow-lab | **Entwurf** |
-| 10.03 | APIs, Webhooks und Schnittstellen verstehen | A | motion | Vorlage da, Szene „Datenpakete“ fehlt |
+| 10.03 | APIs, Webhooks und Schnittstellen verstehen | A | motion | **Entwurf** (mit Arbeitsstimme; neue Szene „Zeitachsen“) |
 | 10.04 | Trigger, Aktionen, Bedingungen und Datenflüsse | I | workflow-lab | **Referenz** |
 | 10.10 | Fehlerbehandlung, Sicherheit und Monitoring | I | workflow-lab | **Entwurf** |
 | 11.01 | Was ein KI-Agent wirklich ist | A | motion | **Entwurf** (mit Arbeitsstimme) |
 | 11.02 | Chatbots, Workflows und autonome Agenten | A | motion | **Entwurf** (mit Arbeitsstimme) |
-| 11.04 | Wissensdatenbanken und RAG | A | motion | Vorlage da |
+| 11.04 | Wissensdatenbanken und RAG | A | motion | **Entwurf** (mit Arbeitsstimme) |
 | 11.05 | Memory und Kontextmanagement | I | agent | offen |
-| 11.06 | MCP und die Vernetzung von KI-Systemen | A | motion | Vorlage da |
+| 11.06 | MCP und die Vernetzung von KI-Systemen | A | motion | **Entwurf** (mit Arbeitsstimme) |
 | 11.08 | Digitale Mitarbeiter und Multi-Agenten-Systeme | I | agent | offen |
 | 11.09 | Kontrolle, Sicherheit und menschliche Freigaben | I | agent | offen |
-| 12.02 | Die Grundlagen moderner Softwarearchitektur | A | motion | Vorlage da |
-| 12.03 | No-Code, Low-Code und AI Coding | A | motion | Vorlage da |
+| 12.02 | Die Grundlagen moderner Softwarearchitektur | A | motion | **Entwurf** (mit Arbeitsstimme) |
+| 12.03 | No-Code, Low-Code und AI Coding | A | motion | **Entwurf** (mit Arbeitsstimme) |
 | 12.05 | Von der Idee zum professionellen Softwarekonzept | I | workspace | offen |
 | 12.07 | Datenbanken, Backend und Schnittstellen | I | datenbank | offen |
-| 12.08 | Benutzerkonten, Authentifizierung und Sicherheit | A | motion | Vorlage da |
+| 12.08 | Benutzerkonten, Authentifizierung und Sicherheit | A | motion | **Entwurf** (mit Arbeitsstimme) |
 | 12.11 | Testing, Debugging und Qualitätskontrolle | I | software | offen |
 | 13.01 | Datenschutz beim Einsatz künstlicher Intelligenz | I | sicherheit | offen |
-| 13.02 | DSGVO und der europäische AI Act | A | motion | Vorlage da; Rechtsprüfung nötig |
+| 13.02 | DSGVO und der europäische AI Act | A | motion | **Entwurf** (mit Arbeitsstimme); Rechtsprüfung nötig — Rechtsstand nur aus Sekundärquellen belegt |
 | 13.03 | Urheberrecht und KI-generierte Inhalte | I | szenario | offen; Rechtsprüfung nötig |
-| 13.04 | Deepfakes, Manipulation und Desinformation | A | motion | Vorlage da |
+| 13.04 | Deepfakes, Manipulation und Desinformation | A | motion | **Entwurf** (mit Arbeitsstimme); Fachprüfung nötig |
 | 13.05 | Prompt Injection und KI-Sicherheitsrisiken | I | sicherheit | offen |
 | 14.01 | Den eigenen KI-Reifegrad bestimmen | I | rechner | **Entwurf** |
-| 14.02 | Potenziale und Anwendungsfälle identifizieren | I | matrix | offen (mehrere Anwendungsfälle nebeneinander bewerten und reihen — eigene Vorlage) |
+| 14.02 | Potenziale und Anwendungsfälle identifizieren | I | matrix | **Entwurf** (eigene Vorlage: Bewertungsmatrix) |
 | 14.03 | Wirtschaftlichkeit und KI-ROI berechnen | I | rechner | **Entwurf** |
-| 14.06 | Mitarbeiter, Change Management und KI-Kompetenz | A | motion | Vorlage da |
+| 14.06 | Mitarbeiter, Change Management und KI-Kompetenz | A | motion | **Entwurf** (mit Arbeitsstimme) |
 | 15.02 | Das große KI-Abschlussprojekt | I | workspace | offen |
 | 15.03 | Vorbereitung auf den finalen Wissenstest | I | szenario | offen; rechtlich separat schaltbar |
 | 15.04 | Dein persönlicher Plan für die nächsten 90 Tage | I | workspace | offen |

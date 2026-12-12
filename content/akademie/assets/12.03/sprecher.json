@@ -1,0 +1,242 @@
+{
+  "kennung": "12.03",
+  "dateiversion": 1,
+  "stimme": "de_DE-thorsten-high",
+  "grundtempo": 1.0,
+  "sekunden": 177.0,
+  "woerterJeSekunde": 2.81,
+  "zeilen": [
+    {
+      "szene": "titel",
+      "ab": 0.5,
+      "dauer": 2.84,
+      "luecke": 4.22,
+      "dehnung": 1.0,
+      "gesprochen": "Dieselbe Anwendung lässt sich auf drei Arten bauen."
+    },
+    {
+      "szene": "titel",
+      "ab": 4.9,
+      "dauer": 3.33,
+      "luecke": 7.42,
+      "dehnung": 1.0,
+      "gesprochen": "Welche passt, entscheidet nicht der Geschmack, sondern die Anforderung."
+    },
+    {
+      "szene": "fall",
+      "ab": 12.5,
+      "dauer": 1.44,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Die Anforderung klingt klein."
+    },
+    {
+      "szene": "fall",
+      "ab": 16.0,
+      "dauer": 4.99,
+      "luecke": 7.02,
+      "dehnung": 1.0,
+      "gesprochen": "Eine Liste braucht drei Felder. Später sollen mehrere Firmen ihre Daten getrennt verwalten."
+    },
+    {
+      "szene": "fall",
+      "ab": 23.2,
+      "dauer": 2.71,
+      "luecke": 6.12,
+      "dehnung": 1.0,
+      "gesprochen": "Achte auf das Wort später , und auf das Wort getrennt."
+    },
+    {
+      "szene": "denkpause",
+      "ab": 29.5,
+      "dauer": 1.4,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Halte hier für einen Moment an."
+    },
+    {
+      "szene": "denkpause",
+      "ab": 33.0,
+      "dauer": 5.39,
+      "luecke": 9.32,
+      "dehnung": 1.0,
+      "gesprochen": "Vergleiche Formularbaukasten, erweiterbaren Wörkfloh und eigenen Kohd anhand der Trennung der Daten."
+    },
+    {
+      "szene": "drei",
+      "ab": 42.5,
+      "dauer": 3.94,
+      "luecke": 5.32,
+      "dehnung": 1.0,
+      "gesprochen": "Noh-Kohd: ein Formularbaukasten. Zusammenklicken und sofort nutzen."
+    },
+    {
+      "szene": "drei",
+      "ab": 48.0,
+      "dauer": 5.02,
+      "luecke": 6.32,
+      "dehnung": 1.0,
+      "gesprochen": "Loh-Kohd: ein erweiterbarer Wörkfloh. Fertige Bausteine, ergänzt um eigene Regeln."
+    },
+    {
+      "szene": "drei",
+      "ab": 54.5,
+      "dauer": 3.52,
+      "luecke": 6.82,
+      "dehnung": 1.0,
+      "gesprochen": "Und eigener Kohd: Alles ist möglich , und alles ist selbst zu bauen."
+    },
+    {
+      "szene": "kriterien",
+      "ab": 61.5,
+      "dauer": 3.16,
+      "luecke": 5.02,
+      "dehnung": 1.0,
+      "gesprochen": "Die drei unterscheiden sich in Aufwand, Kontrolle und Wartung."
+    },
+    {
+      "szene": "kriterien",
+      "ab": 66.7,
+      "dauer": 3.9,
+      "luecke": 6.02,
+      "dehnung": 1.0,
+      "gesprochen": "Der Baukasten braucht am wenigsten Aufwand, gibt aber am wenigsten Kontrolle."
+    },
+    {
+      "szene": "kriterien",
+      "ab": 72.9,
+      "dauer": 3.25,
+      "luecke": 5.32,
+      "dehnung": 1.0,
+      "gesprochen": "Eigener Kohd gibt volle Kontrolle , und alle Wartung liegt bei dir."
+    },
+    {
+      "szene": "kriterien",
+      "ab": 78.4,
+      "dauer": 2.16,
+      "luecke": 4.92,
+      "dehnung": 1.0,
+      "gesprochen": "Der erweiterbare Wörkfloh liegt dazwischen."
+    },
+    {
+      "szene": "heute-spaeter",
+      "ab": 83.5,
+      "dauer": 2.0,
+      "luecke": 3.62,
+      "dehnung": 1.0,
+      "gesprochen": "Für den internen Test genügt ein Formular."
+    },
+    {
+      "szene": "heute-spaeter",
+      "ab": 87.3,
+      "dauer": 3.02,
+      "luecke": 4.42,
+      "dehnung": 1.0,
+      "gesprochen": "Für mehrere Firmen muss die Trennung nachweisbar sein."
+    },
+    {
+      "szene": "heute-spaeter",
+      "ab": 91.9,
+      "dauer": 4.93,
+      "luecke": 8.42,
+      "dehnung": 1.0,
+      "gesprochen": "Nachweisbar heißt: Du kannst zeigen, dass Firma A die Daten von Firma B nicht sehen kann."
+    },
+    {
+      "szene": "verantwortung",
+      "ab": 100.5,
+      "dauer": 4.4,
+      "luecke": 6.12,
+      "dehnung": 1.0,
+      "gesprochen": "K I kann bei jeder Bauweise helfen, übernimmt aber keine Betriebsverantwortung."
+    },
+    {
+      "szene": "verantwortung",
+      "ab": 106.8,
+      "dauer": 3.55,
+      "luecke": 5.32,
+      "dehnung": 1.0,
+      "gesprochen": "Sie kann Formulare vorschlagen, Regeln formulieren, Kohd schreiben."
+    },
+    {
+      "szene": "verantwortung",
+      "ab": 112.3,
+      "dauer": 4.62,
+      "luecke": 8.02,
+      "dehnung": 1.0,
+      "gesprochen": "Dafür einstehen, dass die Anwendung läuft und Daten getrennt bleiben, muss ein Mensch."
+    },
+    {
+      "szene": "gegenprobe",
+      "ab": 120.5,
+      "dauer": 3.21,
+      "luecke": 4.72,
+      "dehnung": 1.0,
+      "gesprochen": "Die Gegenprobe: Streiche den zweiten Satz der Anforderung."
+    },
+    {
+      "szene": "gegenprobe",
+      "ab": 125.4,
+      "dauer": 4.07,
+      "luecke": 6.42,
+      "dehnung": 1.0,
+      "gesprochen": "Dann bleibt eine Liste mit drei Feldern , und der Baukasten ist die richtige Wahl."
+    },
+    {
+      "szene": "gegenprobe",
+      "ab": 132.0,
+      "dauer": 2.17,
+      "luecke": 5.32,
+      "dehnung": 1.0,
+      "gesprochen": "Erst das Wort später ändert die Entscheidung."
+    },
+    {
+      "szene": "fazit",
+      "ab": 137.5,
+      "dauer": 4.98,
+      "luecke": 6.82,
+      "dehnung": 1.0,
+      "gesprochen": "Noh-Kohd, Loh-Kohd und eigener Kohd unterscheiden sich in Aufwand, Kontrolle und Wartung."
+    },
+    {
+      "szene": "fazit",
+      "ab": 144.5,
+      "dauer": 3.33,
+      "luecke": 5.12,
+      "dehnung": 1.0,
+      "gesprochen": "Die Bauweise folgt der strengsten Anforderung, nicht der ersten."
+    },
+    {
+      "szene": "fazit",
+      "ab": 149.8,
+      "dauer": 3.41,
+      "luecke": 5.42,
+      "dehnung": 1.0,
+      "gesprochen": "Die Trennung von Daten muss nachweisbar sein, nicht nur versprochen."
+    },
+    {
+      "szene": "fazit",
+      "ab": 155.4,
+      "dauer": 3.84,
+      "luecke": 6.92,
+      "dehnung": 1.0,
+      "gesprochen": "K I hilft bei jeder Bauweise. Die Betriebsverantwortung bleibt beim Menschen."
+    },
+    {
+      "szene": "transfer",
+      "ab": 162.5,
+      "dauer": 4.08,
+      "luecke": 6.22,
+      "dehnung": 1.0,
+      "gesprochen": "Nimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele."
+    },
+    {
+      "szene": "transfer",
+      "ab": 168.9,
+      "dauer": 4.29,
+      "luecke": 7.92,
+      "dehnung": 1.0,
+      "gesprochen": "Welche Anforderung von später steckt in deinem Vorhaben , und welche Bauweise trägt sie?"
+    }
+  ]
+}

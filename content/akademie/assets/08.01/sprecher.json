@@ -1,0 +1,282 @@
+{
+  "kennung": "08.01",
+  "dateiversion": 1,
+  "stimme": "de_DE-thorsten-high",
+  "grundtempo": 1.0,
+  "sekunden": 180.0,
+  "woerterJeSekunde": 2.92,
+  "zeilen": [
+    {
+      "szene": "titel",
+      "ab": 0.5,
+      "dauer": 4.33,
+      "luecke": 5.92,
+      "dehnung": 1.0,
+      "gesprochen": "Vom ersten Interesse bis zur Nutzung durchläuft ein Kunde mehrere Stationen."
+    },
+    {
+      "szene": "titel",
+      "ab": 6.6,
+      "dauer": 4.07,
+      "luecke": 7.72,
+      "dehnung": 1.0,
+      "gesprochen": "An jeder Übergabe kann verloren gehen, was die Station davor schon wusste."
+    },
+    {
+      "szene": "fall",
+      "ab": 14.5,
+      "dauer": 2.07,
+      "luecke": 3.52,
+      "dehnung": 1.0,
+      "gesprochen": "Ein Beispiel von einem Softwareanbieter."
+    },
+    {
+      "szene": "fall",
+      "ab": 18.2,
+      "dauer": 5.22,
+      "luecke": 7.42,
+      "dehnung": 1.0,
+      "gesprochen": "Ein Interessent fragt nach einer Teamlizenz und erhält nach Kauf erneut dieselbe Einstiegswerbung."
+    },
+    {
+      "szene": "fall",
+      "ab": 25.8,
+      "dauer": 2.83,
+      "luecke": 5.52,
+      "dehnung": 1.0,
+      "gesprochen": "Der Vertrieb weiß vom Kauf. Die Werbung offenbar nicht."
+    },
+    {
+      "szene": "denkpause",
+      "ab": 31.5,
+      "dauer": 1.52,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Halte hier für einen Moment an."
+    },
+    {
+      "szene": "denkpause",
+      "ab": 35.0,
+      "dauer": 3.87,
+      "luecke": 6.32,
+      "dehnung": 1.0,
+      "gesprochen": "Ordne jeder Station ein Signal und eine gewünschte Folgeaktion zu."
+    },
+    {
+      "szene": "reise",
+      "ab": 41.5,
+      "dauer": 1.91,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Die Reise hat hier vier Stationen."
+    },
+    {
+      "szene": "reise",
+      "ab": 45.0,
+      "dauer": 2.21,
+      "luecke": 3.92,
+      "dehnung": 1.0,
+      "gesprochen": "Interesse: Jemand sieht die Werbung und klickt."
+    },
+    {
+      "szene": "reise",
+      "ab": 49.1,
+      "dauer": 2.51,
+      "luecke": 3.52,
+      "dehnung": 1.0,
+      "gesprochen": "Anfrage: Er fragt nach einer Teamlizenz."
+    },
+    {
+      "szene": "reise",
+      "ab": 52.8,
+      "dauer": 1.83,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Kauf: Er bestellt und bezahlt."
+    },
+    {
+      "szene": "reise",
+      "ab": 56.3,
+      "dauer": 1.82,
+      "luecke": 5.02,
+      "dehnung": 1.0,
+      "gesprochen": "Nutzung: Er richtet sein Team ein."
+    },
+    {
+      "szene": "signal",
+      "ab": 61.5,
+      "dauer": 4.29,
+      "luecke": 5.62,
+      "dehnung": 1.0,
+      "gesprochen": "Jede Station hat ein Signal: ein Ereignis, das belegt, wo jemand steht."
+    },
+    {
+      "szene": "signal",
+      "ab": 67.3,
+      "dauer": 2.02,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Kauf bestätigt , das ist ein Signal."
+    },
+    {
+      "szene": "signal",
+      "ab": 70.8,
+      "dauer": 2.18,
+      "luecke": 4.52,
+      "dehnung": 1.0,
+      "gesprochen": "Hat geklickt , das ist nur ein Hinweis."
+    },
+    {
+      "szene": "zuordnung",
+      "ab": 75.5,
+      "dauer": 3.75,
+      "luecke": 5.62,
+      "dehnung": 1.0,
+      "gesprochen": "Anfrage führt zur Klärung der Plätze, bestätigter Kauf zur Einrichtung."
+    },
+    {
+      "szene": "zuordnung",
+      "ab": 81.3,
+      "dauer": 3.44,
+      "luecke": 5.32,
+      "dehnung": 1.0,
+      "gesprochen": "Für die Kaufwerbung muss die Zielgruppenzuordnung überprüft werden."
+    },
+    {
+      "szene": "zuordnung",
+      "ab": 86.8,
+      "dauer": 1.72,
+      "luecke": 4.52,
+      "dehnung": 1.0,
+      "gesprochen": "Ein Klick allein belegt keinen Kauf."
+    },
+    {
+      "szene": "verlust",
+      "ab": 91.5,
+      "dauer": 2.27,
+      "luecke": 3.72,
+      "dehnung": 1.0,
+      "gesprochen": "Der Kontext ging an einer Übergabe verloren."
+    },
+    {
+      "szene": "verlust",
+      "ab": 95.4,
+      "dauer": 2.13,
+      "luecke": 3.82,
+      "dehnung": 1.0,
+      "gesprochen": "Der Vertrieb kennt die Anfrage und den Kauf."
+    },
+    {
+      "szene": "verlust",
+      "ab": 99.4,
+      "dauer": 5.33,
+      "luecke": 8.92,
+      "dehnung": 1.0,
+      "gesprochen": "Das Werbesystem kennt nur den Klick von damals , und wirbt weiter um einen Kunden, der längst gekauft hat."
+    },
+    {
+      "szene": "einsatz",
+      "ab": 108.5,
+      "dauer": 2.1,
+      "luecke": 3.42,
+      "dehnung": 1.0,
+      "gesprochen": "Wo kann K I entlang dieser Reise helfen?"
+    },
+    {
+      "szene": "einsatz",
+      "ab": 112.1,
+      "dauer": 4.4,
+      "luecke": 6.42,
+      "dehnung": 1.0,
+      "gesprochen": "Bei der Anfrage: den Bedarf aus dem Freitext erkennen und eine Rückfrage entwerfen."
+    },
+    {
+      "szene": "einsatz",
+      "ab": 118.7,
+      "dauer": 4.24,
+      "luecke": 6.22,
+      "dehnung": 1.0,
+      "gesprochen": "An der Übergabe: den bisherigen Verlauf für die nächste Station zusammenfassen."
+    },
+    {
+      "szene": "einsatz",
+      "ab": 125.1,
+      "dauer": 3.61,
+      "luecke": 6.22,
+      "dehnung": 1.0,
+      "gesprochen": "Angebot, Zusage und Ausnahmen verantwortet weiterhin ein Mensch."
+    },
+    {
+      "szene": "gegenprobe",
+      "ab": 131.5,
+      "dauer": 2.41,
+      "luecke": 3.52,
+      "dehnung": 1.0,
+      "gesprochen": "Die Gegenprobe: Lass das Kaufsignal weg."
+    },
+    {
+      "szene": "gegenprobe",
+      "ab": 135.2,
+      "dauer": 2.17,
+      "luecke": 3.92,
+      "dehnung": 1.0,
+      "gesprochen": "Bekannt ist dann nur der Klick auf die Anzeige."
+    },
+    {
+      "szene": "gegenprobe",
+      "ab": 139.3,
+      "dauer": 2.89,
+      "luecke": 6.02,
+      "dehnung": 1.0,
+      "gesprochen": "Ob daraus ein Kauf wurde, lässt sich damit nicht sagen."
+    },
+    {
+      "szene": "fazit",
+      "ab": 145.5,
+      "dauer": 3.02,
+      "luecke": 4.42,
+      "dehnung": 1.0,
+      "gesprochen": "Jede Station braucht ein Signal und eine Folgeaktion."
+    },
+    {
+      "szene": "fazit",
+      "ab": 150.1,
+      "dauer": 3.31,
+      "luecke": 4.92,
+      "dehnung": 1.0,
+      "gesprochen": "Kontext geht an Übergaben verloren , meist zwischen Systemen."
+    },
+    {
+      "szene": "fazit",
+      "ab": 155.2,
+      "dauer": 2.95,
+      "luecke": 4.22,
+      "dehnung": 1.0,
+      "gesprochen": "K I kann Bedarf erkennen und Verläufe zusammenfassen."
+    },
+    {
+      "szene": "fazit",
+      "ab": 159.6,
+      "dauer": 3.26,
+      "luecke": 6.72,
+      "dehnung": 1.0,
+      "gesprochen": "Ein Klick belegt keinen Kauf, und Zusagen verantwortet ein Mensch."
+    },
+    {
+      "szene": "transfer",
+      "ab": 166.5,
+      "dauer": 4.09,
+      "luecke": 6.22,
+      "dehnung": 1.0,
+      "gesprochen": "Nimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele."
+    },
+    {
+      "szene": "transfer",
+      "ab": 172.9,
+      "dauer": 4.38,
+      "luecke": 6.92,
+      "dehnung": 1.0,
+      "gesprochen": "Welche Stationen hat die Reise deiner Kunden , und welches Signal belegt jede?"
+    }
+  ]
+}

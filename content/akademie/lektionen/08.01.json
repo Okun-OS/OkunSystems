@@ -1,0 +1,429 @@
+{
+  "id": "08.01",
+  "moduleId": "08",
+  "type": "animated_video",
+  "template": "motion",
+  "version": 1,
+  "status": "draft",
+  "locale": "de-DE",
+  "title": "KI entlang der Customer Journey",
+  "workingTitle": "Customer Journey",
+  "practiceCase": "Wo geht Kontext verloren?",
+  "minutes": 5,
+  "learningObjectives": [
+    "Du ordnest jeder Station einer Kundenreise ein Signal und eine Folgeaktion zu.",
+    "Du erkennst, an welcher Übergabe Kontext verloren geht.",
+    "Du benennst passende Einsatzpunkte für KI — und wo ein Mensch verantwortlich bleibt."
+  ],
+  "sections": [
+    {
+      "type": "intro",
+      "title": "Einstieg",
+      "problem": "Ein Interessent fragt nach einer Teamlizenz und erhält nach Kauf erneut dieselbe Einstiegswerbung.",
+      "body": "Ein Kunde hat gekauft — und bekommt trotzdem weiter die Werbung für Einsteiger. Niemand hat etwas falsch gemacht; zwei Systeme wissen nur nichts voneinander.\n\nDie Animation dauert gut drei Minuten. An einer Stelle hält sie an und fragt dich etwas — nimm dir die Zeit. Der Fall ist erfunden."
+    },
+    {
+      "type": "stage",
+      "title": "Animation",
+      "instruction": "Leertaste startet und hält an, die Pfeiltasten springen fünf Sekunden, M schaltet den Ton. Unter der Animation stehen Kapitel und Transkript. Die Stimme ist synthetisch erzeugt; der Sprechertext läuft als Untertitel mit."
+    },
+    {
+      "type": "transfer",
+      "title": "Übertragung",
+      "question": "Welche Stationen hat die Reise deiner Kunden — und welches Signal belegt jede einzelne?",
+      "hint": "Nimm einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele. Was würdest du genauso machen, und an welcher Stelle brauchst du eine andere Entscheidung?"
+    }
+  ],
+  "assets": [
+    {
+      "id": "sprecher",
+      "kind": "audio",
+      "path": "08.01/sprecher.mp3"
+    }
+  ],
+  "runtimeAi": false,
+  "completionPolicy": "self_mark",
+  "featureFlags": [
+    "interaktive_lektionen"
+  ],
+  "sources": [
+    {
+      "title": "Produktionsmappe 08.01 · Arbeitsfassung 01",
+      "note": "Praxisfall „Wo geht Kontext verloren?“, Auftrag und Musterlösung."
+    }
+  ],
+  "review": {
+    "editorial": false,
+    "technical": false,
+    "legal": false
+  },
+  "alternative": "# KI entlang der Customer Journey\n\nVom ersten Interesse bis zur Nutzung durchläuft ein Kunde mehrere Stationen. An jeder Übergabe kann verloren gehen, was die Station davor schon wusste.\n\n## Der Praxisfall: Wo geht Kontext verloren?\n\n**„Ein Interessent fragt nach einer Teamlizenz und erhält nach Kauf erneut dieselbe Einstiegswerbung.“**\n\nDer Vertrieb weiß vom Kauf. Die Werbung offenbar nicht.\n\nDie Aufgabe: Ordne jeder Station ein Signal und eine gewünschte Folgeaktion zu.\n\n## Vier Stationen\n\n1. **Interesse:** Jemand sieht die Werbung und klickt.\n2. **Anfrage:** Er fragt nach einer Teamlizenz.\n3. **Kauf:** Er bestellt und bezahlt.\n4. **Nutzung:** Er richtet sein Team ein.\n\nZwischen den Stationen liegen Übergaben — oft zwischen verschiedenen Systemen.\n\n## Signal\n\nEin Signal ist ein Ereignis, das belegt, an welcher Station jemand steht — und das die nächste Aktion auslöst. „Kauf bestätigt“ ist ein Signal. „Hat geklickt“ ist nur ein Hinweis.\n\n## Signal und Folgeaktion\n\n| Station | Signal | Folgeaktion |\n| --- | --- | --- |\n| Anfrage | Frage nach Teamlizenz — der Bedarf ist genannt, die Größe noch nicht | Plätze klären |\n| Kauf | Kauf bestätigt — der Vertrag steht | Einrichtung anstoßen |\n| Werbung | fehlt — die Zielgruppe der Interessenten enthält auch Käufer | Zuordnung überprüfen |\n\n**Anfrage führt zur Klärung der Plätze, bestätigter Kauf zur Einrichtung. Für die Kaufwerbung muss die Zielgruppenzuordnung überprüft werden. Ein Klick allein belegt keinen Kauf.**\n\n## Wo der Kontext verloren ging\n\nDer Vertrieb kennt die Anfrage und den Kauf und stellt auf Einrichtung um. Das Werbesystem kennt nur den Klick von damals — und wirbt weiter um einen Kunden, der längst gekauft hat.\n\n## Wo KI helfen kann\n\n- **Bei der Anfrage:** den Bedarf aus dem Freitext erkennen und eine Rückfrage entwerfen.\n- **An der Übergabe:** den bisherigen Verlauf für die nächste Station zusammenfassen.\n- **Der Mensch** verantwortet weiterhin Angebot, Zusage und Ausnahmen.\n\nKI trägt Kontext weiter. Die Verantwortung für die Zusage nicht.\n\n## Die Gegenprobe\n\nLass das Kaufsignal weg. Bekannt ist dann nur der Klick auf die Anzeige. Ob daraus ein Kauf wurde, lässt sich damit nicht sagen.\n\n## Das nimmst du mit\n\n- Jede Station braucht ein Signal und eine Folgeaktion.\n- Kontext geht an Übergaben verloren — meist zwischen Systemen.\n- KI kann Bedarf erkennen und Verläufe zusammenfassen.\n- Ein Klick belegt keinen Kauf, und Zusagen verantwortet ein Mensch.\n\n## Übertragung\n\nWelche Stationen hat die Reise deiner Kunden — und welches Signal belegt jede einzelne?\n",
+  "next": "08.02",
+  "content": {
+    "fps": 30,
+    "ton": "sprecher",
+    "szenen": [
+      {
+        "id": "titel",
+        "art": "titel",
+        "dauer": 14,
+        "kapitel": "Einstieg",
+        "kennung": "08.01",
+        "titel": "KI entlang der Customer Journey",
+        "untertitel": "Wo geht Kontext verloren?",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Vom ersten Interesse bis zur Nutzung durchläuft ein Kunde mehrere Stationen."
+          },
+          {
+            "at": 6.6,
+            "text": "An jeder Übergabe kann verloren gehen, was die Station davor schon wusste."
+          }
+        ]
+      },
+      {
+        "id": "fall",
+        "art": "fallstudie",
+        "dauer": 17,
+        "kapitel": "Der Praxisfall",
+        "ueberschrift": "Ein Kunde, zwei Nachrichten",
+        "absender": "Softwareanbieter · Kundenverlauf",
+        "nachricht": "Ein Interessent fragt nach einer Teamlizenz und erhält nach Kauf erneut dieselbe Einstiegswerbung.",
+        "markierung": "nach Kauf erneut dieselbe Einstiegswerbung",
+        "notizen": [
+          {
+            "at": 4.2,
+            "text": "Anfrage: Teamlizenz"
+          },
+          {
+            "at": 7.2,
+            "text": "Kauf: bestätigt"
+          },
+          {
+            "at": 11.8,
+            "text": "Werbung: weiß nichts vom Kauf"
+          }
+        ],
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Ein Beispiel von einem Softwareanbieter."
+          },
+          {
+            "at": 4.2,
+            "text": "Ein Interessent fragt nach einer Teamlizenz und erhält nach Kauf erneut dieselbe Einstiegswerbung."
+          },
+          {
+            "at": 11.8,
+            "text": "Der Vertrieb weiß vom Kauf. Die Werbung offenbar nicht."
+          }
+        ]
+      },
+      {
+        "id": "denkpause",
+        "art": "frage",
+        "dauer": 10,
+        "ueberschrift": "Denkpause",
+        "haltepunkt": true,
+        "frage": "An welcher Übergabe ist der Kontext verloren gegangen?",
+        "hinweis": "Je Station: ein Signal und eine gewünschte Folgeaktion.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Halte hier für einen Moment an."
+          },
+          {
+            "at": 4.0,
+            "text": "Ordne jeder Station ein Signal und eine gewünschte Folgeaktion zu."
+          }
+        ]
+      },
+      {
+        "id": "reise",
+        "art": "prozess",
+        "dauer": 20,
+        "kapitel": "Die Reise",
+        "ueberschrift": "Vier Stationen",
+        "schritte": [
+          {
+            "titel": "Interesse",
+            "text": "Sieht die Werbung, klickt.",
+            "ton": "tief"
+          },
+          {
+            "titel": "Anfrage",
+            "text": "Fragt nach einer Teamlizenz.",
+            "ton": "generativ"
+          },
+          {
+            "titel": "Kauf",
+            "text": "Bestellt und bezahlt.",
+            "ton": "lernen"
+          },
+          {
+            "titel": "Nutzung",
+            "text": "Richtet das Team ein.",
+            "ton": "regel"
+          }
+        ],
+        "fazit": "Zwischen den Stationen liegen Übergaben — oft zwischen verschiedenen Systemen.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Die Reise hat hier vier Stationen."
+          },
+          {
+            "at": 4.0,
+            "text": "Interesse: Jemand sieht die Werbung und klickt."
+          },
+          {
+            "at": 8.1,
+            "text": "Anfrage: Er fragt nach einer Teamlizenz."
+          },
+          {
+            "at": 11.8,
+            "text": "Kauf: Er bestellt und bezahlt."
+          },
+          {
+            "at": 15.3,
+            "text": "Nutzung: Er richtet sein Team ein."
+          }
+        ]
+      },
+      {
+        "id": "signal",
+        "art": "definition",
+        "dauer": 14,
+        "begriff": "Signal",
+        "erklaerung": "Ein Ereignis, das belegt, an welcher Station jemand steht — und das die nächste Aktion auslöst.",
+        "beispiel": "„Kauf bestätigt“ ist ein Signal. „Hat geklickt“ ist nur ein Hinweis.",
+        "ton": "regel",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Jede Station hat ein Signal: ein Ereignis, das belegt, wo jemand steht."
+          },
+          {
+            "at": 6.3,
+            "text": "Kauf bestätigt — das ist ein Signal."
+          },
+          {
+            "at": 9.8,
+            "text": "Hat geklickt — das ist nur ein Hinweis."
+          }
+        ]
+      },
+      {
+        "id": "zuordnung",
+        "art": "vergleich",
+        "dauer": 16,
+        "kapitel": "Auflösung",
+        "ueberschrift": "Signal und Folgeaktion",
+        "etikett": "Folgeaktion",
+        "spalten": [
+          {
+            "titel": "Anfrage",
+            "zeit": "Signal: Frage nach Teamlizenz",
+            "kern": "Der Bedarf ist genannt, die Größe noch nicht.",
+            "urteil": "Plätze klären.",
+            "ton": "generativ"
+          },
+          {
+            "titel": "Kauf",
+            "zeit": "Signal: Kauf bestätigt",
+            "kern": "Der Vertrag steht.",
+            "urteil": "Einrichtung anstoßen.",
+            "ton": "lernen"
+          },
+          {
+            "titel": "Werbung",
+            "zeit": "Signal: fehlt",
+            "kern": "Die Zielgruppe der Interessenten enthält auch Käufer.",
+            "urteil": "Zuordnung überprüfen.",
+            "ton": "tief"
+          }
+        ],
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Anfrage führt zur Klärung der Plätze, bestätigter Kauf zur Einrichtung."
+          },
+          {
+            "at": 6.3,
+            "text": "Für die Kaufwerbung muss die Zielgruppenzuordnung überprüft werden."
+          },
+          {
+            "at": 11.8,
+            "text": "Ein Klick allein belegt keinen Kauf."
+          }
+        ]
+      },
+      {
+        "id": "verlust",
+        "art": "vergleich",
+        "dauer": 17,
+        "ueberschrift": "Wo der Kontext verloren ging",
+        "etikett": "Folge",
+        "spalten": [
+          {
+            "titel": "Vertrieb",
+            "kern": "Kennt die Anfrage und den Kauf.",
+            "urteil": "Stellt auf Einrichtung um.",
+            "ton": "lernen"
+          },
+          {
+            "titel": "Werbesystem",
+            "kern": "Kennt nur den Klick von damals.",
+            "urteil": "Zeigt weiter die Einstiegswerbung.",
+            "ton": "tief"
+          }
+        ],
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Der Kontext ging an einer Übergabe verloren."
+          },
+          {
+            "at": 4.4,
+            "text": "Der Vertrieb kennt die Anfrage und den Kauf."
+          },
+          {
+            "at": 8.4,
+            "text": "Das Werbesystem kennt nur den Klick von damals — und wirbt weiter um einen Kunden, der längst gekauft hat."
+          }
+        ]
+      },
+      {
+        "id": "einsatz",
+        "art": "prozess",
+        "dauer": 23,
+        "kapitel": "KI-Einsatzpunkte",
+        "ueberschrift": "Wo KI helfen kann",
+        "schritte": [
+          {
+            "titel": "Anfrage",
+            "text": "Bedarf im Freitext erkennen, Rückfrage entwerfen.",
+            "ton": "generativ"
+          },
+          {
+            "titel": "Übergabe",
+            "text": "Den Verlauf für die nächste Station zusammenfassen.",
+            "ton": "generativ"
+          },
+          {
+            "titel": "Mensch",
+            "text": "Verantwortet Angebot, Zusage und Ausnahmen.",
+            "ton": "lernen"
+          }
+        ],
+        "fazit": "KI trägt Kontext weiter. Die Verantwortung für die Zusage nicht.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Wo kann KI entlang dieser Reise helfen?"
+          },
+          {
+            "at": 4.1,
+            "text": "Bei der Anfrage: den Bedarf aus dem Freitext erkennen und eine Rückfrage entwerfen."
+          },
+          {
+            "at": 10.7,
+            "text": "An der Übergabe: den bisherigen Verlauf für die nächste Station zusammenfassen."
+          },
+          {
+            "at": 17.1,
+            "text": "Angebot, Zusage und Ausnahmen verantwortet weiterhin ein Mensch."
+          }
+        ]
+      },
+      {
+        "id": "gegenprobe",
+        "art": "vergleich",
+        "dauer": 14,
+        "ueberschrift": "Gegenprobe: nur der Klick",
+        "etikett": "Aussage",
+        "spalten": [
+          {
+            "titel": "Mit Kaufsignal",
+            "kern": "„Kauf bestätigt“ liegt vor.",
+            "urteil": "Kunde — die Einstiegswerbung endet.",
+            "ton": "lernen"
+          },
+          {
+            "titel": "Nur der Klick",
+            "kern": "Bekannt ist nur: hat auf die Anzeige geklickt.",
+            "urteil": "Ob gekauft wurde, lässt sich nicht sagen.",
+            "ton": "tief"
+          }
+        ],
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Die Gegenprobe: Lass das Kaufsignal weg."
+          },
+          {
+            "at": 4.2,
+            "text": "Bekannt ist dann nur der Klick auf die Anzeige."
+          },
+          {
+            "at": 8.3,
+            "text": "Ob daraus ein Kauf wurde, lässt sich damit nicht sagen."
+          }
+        ]
+      },
+      {
+        "id": "fazit",
+        "art": "zusammenfassung",
+        "dauer": 21,
+        "kapitel": "Zusammenfassung",
+        "ueberschrift": "Das nimmst du mit",
+        "punkte": [
+          "Jede Station braucht ein Signal und eine Folgeaktion.",
+          "Kontext geht an Übergaben verloren — meist zwischen Systemen.",
+          "KI kann Bedarf erkennen und Verläufe zusammenfassen.",
+          "Ein Klick belegt keinen Kauf, und Zusagen verantwortet ein Mensch."
+        ],
+        "ausblick": "Weiter mit 08.02 · Leadgenerierung und Kundenrecherche",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Jede Station braucht ein Signal und eine Folgeaktion."
+          },
+          {
+            "at": 5.1,
+            "text": "Kontext geht an Übergaben verloren — meist zwischen Systemen."
+          },
+          {
+            "at": 10.2,
+            "text": "KI kann Bedarf erkennen und Verläufe zusammenfassen."
+          },
+          {
+            "at": 14.6,
+            "text": "Ein Klick belegt keinen Kauf, und Zusagen verantwortet ein Mensch."
+          }
+        ]
+      },
+      {
+        "id": "transfer",
+        "art": "frage",
+        "dauer": 14,
+        "kapitel": "Übertragung",
+        "ueberschrift": "Jetzt dein Fall",
+        "haltepunkt": false,
+        "frage": "Welche Stationen hat die Reise deiner Kunden — und welches Signal belegt jede einzelne?",
+        "hinweis": "Nimm einen eigenen Fall und ersetze die Angaben durch erfundene.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Nimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele."
+          },
+          {
+            "at": 6.9,
+            "text": "Welche Stationen hat die Reise deiner Kunden — und welches Signal belegt jede?"
+          }
+        ]
+      }
+    ]
+  }
+}

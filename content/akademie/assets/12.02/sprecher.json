@@ -1,0 +1,250 @@
+{
+  "kennung": "12.02",
+  "dateiversion": 1,
+  "stimme": "de_DE-thorsten-high",
+  "grundtempo": 1.0,
+  "sekunden": 167.0,
+  "woerterJeSekunde": 2.92,
+  "zeilen": [
+    {
+      "szene": "titel",
+      "ab": 0.5,
+      "dauer": 2.23,
+      "luecke": 4.02,
+      "dehnung": 1.0,
+      "gesprochen": "Ein Klick auf Speichern dauert einen Augenblick."
+    },
+    {
+      "szene": "titel",
+      "ab": 4.7,
+      "dauer": 4.23,
+      "luecke": 8.62,
+      "dehnung": 1.0,
+      "gesprochen": "In diesem Augenblick wandert deine Eingabe durch mehrere Schichten , und wieder zurück."
+    },
+    {
+      "szene": "fall",
+      "ab": 13.5,
+      "dauer": 1.82,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Jemand füllt ein Buchungsformular aus."
+    },
+    {
+      "szene": "fall",
+      "ab": 17.0,
+      "dauer": 3.14,
+      "luecke": 4.42,
+      "dehnung": 1.0,
+      "gesprochen": "Eine Person klickt auf Speichern und sieht danach A siebzehn."
+    },
+    {
+      "szene": "fall",
+      "ab": 21.6,
+      "dauer": 3.43,
+      "luecke": 6.72,
+      "dehnung": 1.0,
+      "gesprochen": "A siebzehn ist die Nummer der neuen Buchung. Aber woher kommt sie?"
+    },
+    {
+      "szene": "denkpause",
+      "ab": 28.5,
+      "dauer": 1.39,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Halte hier für einen Moment an."
+    },
+    {
+      "szene": "denkpause",
+      "ab": 32.0,
+      "dauer": 3.58,
+      "luecke": 6.32,
+      "dehnung": 1.0,
+      "gesprochen": "Zeichne Oberfläche, Sörwer und Datenspeicher mit Hin- und Rückweg."
+    },
+    {
+      "szene": "hinweg",
+      "ab": 38.5,
+      "dauer": 5.36,
+      "luecke": 7.82,
+      "dehnung": 1.0,
+      "gesprochen": "Der Hinweg beginnt in der Oberfläche, dem Frant-Ennd. Sie nimmt die Eingabe entgegen und schickt sie los."
+    },
+    {
+      "szene": "hinweg",
+      "ab": 46.5,
+      "dauer": 3.2,
+      "luecke": 4.62,
+      "dehnung": 1.0,
+      "gesprochen": "Über eine Schnittstelle, die A P I, gelangt sie zum Sörwer."
+    },
+    {
+      "szene": "hinweg",
+      "ab": 51.3,
+      "dauer": 4.93,
+      "luecke": 6.42,
+      "dehnung": 1.0,
+      "gesprochen": "Der Sörwer, das Bäck-Ennd, prüft: Darf diese Person das? Sind die Daten vollständig?"
+    },
+    {
+      "szene": "hinweg",
+      "ab": 57.9,
+      "dauer": 5.33,
+      "luecke": 8.42,
+      "dehnung": 1.0,
+      "gesprochen": "Erst dann legt der Datenspeicher, die Datenbank, den Eintrag ab , und vergibt die Nummer A siebzehn."
+    },
+    {
+      "szene": "rueckweg",
+      "ab": 66.5,
+      "dauer": 0.65,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Dann der Rückweg."
+    },
+    {
+      "szene": "rueckweg",
+      "ab": 70.0,
+      "dauer": 3.41,
+      "luecke": 4.62,
+      "dehnung": 1.0,
+      "gesprochen": "Der Datenspeicher meldet dem Sörwer: gespeichert als A siebzehn."
+    },
+    {
+      "szene": "rueckweg",
+      "ab": 74.8,
+      "dauer": 1.68,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Der Sörwer bestätigt den Vorgang."
+    },
+    {
+      "szene": "rueckweg",
+      "ab": 78.3,
+      "dauer": 2.56,
+      "luecke": 5.02,
+      "dehnung": 1.0,
+      "gesprochen": "Und erst jetzt zeigt die Oberfläche A siebzehn an."
+    },
+    {
+      "szene": "zustaendig",
+      "ab": 83.5,
+      "dauer": 1.7,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Die Oberfläche sendet Eingaben."
+    },
+    {
+      "szene": "zustaendig",
+      "ab": 87.0,
+      "dauer": 2.21,
+      "luecke": 3.52,
+      "dehnung": 1.0,
+      "gesprochen": "Der Sörwer prüft Berechtigung und Daten."
+    },
+    {
+      "szene": "zustaendig",
+      "ab": 90.7,
+      "dauer": 3.06,
+      "luecke": 6.62,
+      "dehnung": 1.0,
+      "gesprochen": "Erst nach erfolgreichem Speichern bestätigt er den Vorgang."
+    },
+    {
+      "szene": "button",
+      "ab": 97.5,
+      "dauer": 3.5,
+      "luecke": 5.52,
+      "dehnung": 1.0,
+      "gesprochen": "Die Gegenprobe: Stell dir vor, der Batten wird sofort beim Klick grün."
+    },
+    {
+      "szene": "button",
+      "ab": 103.2,
+      "dauer": 2.72,
+      "luecke": 4.22,
+      "dehnung": 1.0,
+      "gesprochen": "Ein grüner Batten allein ist kein Speichernachweis."
+    },
+    {
+      "szene": "button",
+      "ab": 107.6,
+      "dauer": 4.55,
+      "luecke": 7.72,
+      "dehnung": 1.0,
+      "gesprochen": "Er zeigt nur, dass geklickt wurde. Die Nummer A siebzehn dagegen kann nur vom Sörwer kommen."
+    },
+    {
+      "szene": "schicht",
+      "ab": 115.5,
+      "dauer": 1.92,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Deshalb prüft der Sörwer immer selbst."
+    },
+    {
+      "szene": "schicht",
+      "ab": 119.0,
+      "dauer": 4.6,
+      "luecke": 7.12,
+      "dehnung": 1.0,
+      "gesprochen": "Auch wenn die Oberfläche einen Knopf ausblendet: Der Sörwer prüft die Berechtigung trotzdem."
+    },
+    {
+      "szene": "schicht",
+      "ab": 126.3,
+      "dauer": 3.42,
+      "luecke": 7.02,
+      "dehnung": 1.0,
+      "gesprochen": "Jede Schicht erledigt ihre Aufgabe und verlässt sich nicht auf die anderen."
+    },
+    {
+      "szene": "fazit",
+      "ab": 133.5,
+      "dauer": 3.42,
+      "luecke": 5.02,
+      "dehnung": 1.0,
+      "gesprochen": "Oberfläche, Sörwer und Datenspeicher haben getrennte Aufgaben."
+    },
+    {
+      "szene": "fazit",
+      "ab": 138.7,
+      "dauer": 2.75,
+      "luecke": 4.52,
+      "dehnung": 1.0,
+      "gesprochen": "Zwischen Oberfläche und Sörwer liegt eine Schnittstelle."
+    },
+    {
+      "szene": "fazit",
+      "ab": 143.4,
+      "dauer": 2.11,
+      "luecke": 3.82,
+      "dehnung": 1.0,
+      "gesprochen": "Geprüft und entschieden wird auf dem Sörwer."
+    },
+    {
+      "szene": "fazit",
+      "ab": 147.4,
+      "dauer": 3.05,
+      "luecke": 5.92,
+      "dehnung": 1.0,
+      "gesprochen": "Eine Bestätigung zählt erst, wenn sie vom Sörwer zurückkommt."
+    },
+    {
+      "szene": "transfer",
+      "ab": 153.5,
+      "dauer": 4.1,
+      "luecke": 6.22,
+      "dehnung": 1.0,
+      "gesprochen": "Nimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele."
+    },
+    {
+      "szene": "transfer",
+      "ab": 159.9,
+      "dauer": 4.15,
+      "luecke": 6.92,
+      "dehnung": 1.0,
+      "gesprochen": "Bei welcher Anwendung könntest du Hinweg und Rückweg eines Klicks nachzeichnen?"
+    }
+  ]
+}

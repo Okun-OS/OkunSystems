@@ -22,6 +22,7 @@ const Pruefstand = dynamic(() => import("./pruefstand/Pruefstand").then((m) => m
 const Explorer = dynamic(() => import("./explorer/Explorer").then((m) => m.Explorer), { loading: laedt });
 const Vorlagenwerk = dynamic(() => import("./bibliothek/Vorlagenwerk").then((m) => m.Vorlagenwerk), { loading: laedt });
 const Rechner = dynamic(() => import("./rechner/Rechner").then((m) => m.Rechner), { loading: laedt });
+const Bewertungsmatrix = dynamic(() => import("./matrix/Bewertungsmatrix").then((m) => m.Bewertungsmatrix), { loading: laedt });
 
 const FORMAT: Record<Lektionsinhalt["template"], string> = {
   motion: "Animiertes Erklärvideo",
@@ -31,6 +32,7 @@ const FORMAT: Record<Lektionsinhalt["template"], string> = {
   "llm-explorer": "Interaktive Lernumgebung",
   vorlagen: "Interaktive Lernumgebung",
   rechner: "Interaktive Lernumgebung",
+  matrix: "Interaktive Lernumgebung",
 };
 
 type Gespeichert = { buehne?: unknown; transfer?: string; abschnitt?: number };
@@ -379,6 +381,7 @@ function Rahmen({
               <Vorlagenwerk key={runde} inhalt={lektion.content} gespeichert={buehnenanfang} onStand={aufBuehnenstand} titel={lektion.title} inBibliothek={vorschau ? undefined : inBibliothek} />
             )}
             {lektion.template === "rechner" && <Rechner key={runde} inhalt={lektion.content} gespeichert={buehnenanfang} onStand={aufBuehnenstand} titel={lektion.title} />}
+            {lektion.template === "matrix" && <Bewertungsmatrix key={runde} inhalt={lektion.content} gespeichert={buehnenanfang} onStand={aufBuehnenstand} titel={lektion.title} />}
             {lektion.template === "motion" && (
               <Buehne
                 key={runde}

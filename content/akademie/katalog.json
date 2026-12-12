@@ -555,7 +555,7 @@
       "kernkonzept": "Nutzen, Aufwand, Risiko und Machbarkeit bewerten; Gewichtung und Sensitivität ändern.",
       "abnahme": "Priorisierte Liste mit Begründung exportieren.",
       "vorlage": "matrix",
-      "vorlageGebaut": false
+      "vorlageGebaut": true
     },
     {
       "id": "14.03",

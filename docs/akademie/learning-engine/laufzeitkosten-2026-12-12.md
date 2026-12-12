@@ -1,6 +1,6 @@
 # Laufzeitkosten-Test
 
-Stand: 2026-12-12T00:47:25.819Z · Server: http://localhost:3123 · 20 Lektion(en) · 29 gesperrte KI-Dienste
+Stand: 2026-12-12T02:01:58.251Z · Server: http://localhost:3123 · 33 Lektion(en) · 29 gesperrte KI-Dienste
 
 **Ergebnis: kein Verstoß.** Kein Aufruf eines KI-Dienstes, kein Schlüssel im Browser, die Bühnen laufen ohne Netz.
 
@@ -17,15 +17,28 @@ Stand: 2026-12-12T00:47:25.819Z · Server: http://localhost:3123 · 20 Lektion(e
 | [TEST] 03.06 · Komplexe Aufgaben systematisch zerlegen | 63 | keine | 7 | 7 | keine |
 | [TEST] 03.08 · Prompts testen, bewerten und optimieren | 55 | keine | 8 | 7 | keine |
 | [TEST] 03.10 · Ein eigenes professionelles Prompt-System aufbauen | 55 | keine | 7 | 6 | keine |
+| [TEST] 07.02 · Markt- und Wettbewerbsanalysen | 72 | keine | 3 | 3 | keine |
 | [TEST] 07.08 · Marketingdaten analysieren und optimieren | 70 | keine | 6 | 6 | keine |
+| [TEST] 08.01 · KI entlang der Customer Journey | 72 | keine | 3 | 3 | keine |
+| [TEST] 09.03 · Bewerbungsprozesse und Interviewvorbereitung | 61 | keine | 3 | 3 | keine |
 | [TEST] 10.01 · Was Automatisierung wirklich bedeutet | 61 | keine | 3 | 3 | keine |
 | [TEST] 10.02 · Geschäftsprozesse erkennen und analysieren | 72 | keine | 7 | 7 | keine |
+| [TEST] 10.03 · APIs, Webhooks und Schnittstellen verstehen | 72 | keine | 3 | 3 | keine |
 | [TEST] 10.04 · Trigger, Aktionen, Bedingungen und Datenflüsse | 72 | keine | 7 | 7 | keine |
 | [TEST] 10.10 · Fehlerbehandlung, Sicherheit und Monitoring | 72 | keine | 7 | 7 | keine |
 | [TEST] 11.01 · Was ein KI-Agent wirklich ist | 72 | keine | 3 | 3 | keine |
-| [TEST] 11.02 · Chatbots, Workflows und autonome Agenten | 70 | keine | 3 | 3 | keine |
+| [TEST] 11.02 · Chatbots, Workflows und autonome Agenten | 72 | keine | 3 | 3 | keine |
+| [TEST] 11.04 · Wissensdatenbanken und RAG | 72 | keine | 3 | 3 | keine |
+| [TEST] 11.06 · MCP und die Vernetzung von KI-Systemen | 72 | keine | 3 | 3 | keine |
+| [TEST] 12.02 · Die Grundlagen moderner Softwarearchitektur | 72 | keine | 3 | 3 | keine |
+| [TEST] 12.03 · No-Code, Low-Code und AI Coding | 72 | keine | 3 | 3 | keine |
+| [TEST] 12.08 · Benutzerkonten, Authentifizierung und Sicherheit | 72 | keine | 3 | 3 | keine |
+| [TEST] 13.02 · DSGVO und der europäische AI Act | 61 | keine | 3 | 3 | keine |
+| [TEST] 13.04 · Deepfakes, Manipulation und Desinformation | 61 | keine | 3 | 3 | keine |
 | [TEST] 14.01 · Den eigenen KI-Reifegrad bestimmen | 70 | keine | 6 | 6 | keine |
+| [TEST] 14.02 · Potenziale und Anwendungsfälle identifizieren | 68 | keine | 8 | 8 | keine |
 | [TEST] 14.03 · Wirtschaftlichkeit und KI-ROI berechnen | 70 | keine | 6 | 6 | keine |
+| [TEST] 14.06 · Mitarbeiter, Change Management und KI-Kompetenz | 72 | keine | 3 | 3 | keine |
 
 ## Gewöhnliche Anfragen der Academy
 
@@ -143,6 +156,15 @@ Ohne Netz versucht (und gescheitert, ohne die Bühne zu stören):
 Ohne Netz versucht (und gescheitert, ohne die Bühne zu stören):
 - 1 × Serveraktion (Speichern, Fortschritt)
 
+### [TEST] 07.02 · Markt- und Wettbewerbsanalysen
+
+- 46 × Seitenwechsel (Vorabladen)
+- 20 × ausgelieferter Code und Schrift
+- 2 × Seite oder Datei
+- 2 × Anmeldung
+- 1 × Academy-Schnittstelle /api/akademie/lektionsasset
+- 1 × Serveraktion (Speichern, Fortschritt)
+
 ### [TEST] 07.08 · Marketingdaten analysieren und optimieren
 
 - 46 × Seitenwechsel (Vorabladen)
@@ -152,6 +174,24 @@ Ohne Netz versucht (und gescheitert, ohne die Bühne zu stören):
 - 1 × Serveraktion (Speichern, Fortschritt)
 
 Ohne Netz versucht (und gescheitert, ohne die Bühne zu stören):
+- 1 × Serveraktion (Speichern, Fortschritt)
+
+### [TEST] 08.01 · KI entlang der Customer Journey
+
+- 46 × Seitenwechsel (Vorabladen)
+- 20 × ausgelieferter Code und Schrift
+- 2 × Seite oder Datei
+- 2 × Anmeldung
+- 1 × Academy-Schnittstelle /api/akademie/lektionsasset
+- 1 × Serveraktion (Speichern, Fortschritt)
+
+### [TEST] 09.03 · Bewerbungsprozesse und Interviewvorbereitung
+
+- 36 × Seitenwechsel (Vorabladen)
+- 19 × ausgelieferter Code und Schrift
+- 2 × Seite oder Datei
+- 2 × Anmeldung
+- 1 × Academy-Schnittstelle /api/akademie/lektionsasset
 - 1 × Serveraktion (Speichern, Fortschritt)
 
 ### [TEST] 10.01 · Was Automatisierung wirklich bedeutet
@@ -172,6 +212,15 @@ Ohne Netz versucht (und gescheitert, ohne die Bühne zu stören):
 - 1 × Seite oder Datei
 
 Ohne Netz versucht (und gescheitert, ohne die Bühne zu stören):
+- 1 × Serveraktion (Speichern, Fortschritt)
+
+### [TEST] 10.03 · APIs, Webhooks und Schnittstellen verstehen
+
+- 46 × Seitenwechsel (Vorabladen)
+- 20 × ausgelieferter Code und Schrift
+- 2 × Seite oder Datei
+- 2 × Anmeldung
+- 1 × Academy-Schnittstelle /api/akademie/lektionsasset
 - 1 × Serveraktion (Speichern, Fortschritt)
 
 ### [TEST] 10.04 · Trigger, Aktionen, Bedingungen und Datenflüsse
@@ -207,8 +256,71 @@ Ohne Netz versucht (und gescheitert, ohne die Bühne zu stören):
 
 ### [TEST] 11.02 · Chatbots, Workflows und autonome Agenten
 
-- 44 × Seitenwechsel (Vorabladen)
+- 46 × Seitenwechsel (Vorabladen)
 - 20 × ausgelieferter Code und Schrift
+- 2 × Seite oder Datei
+- 2 × Anmeldung
+- 1 × Academy-Schnittstelle /api/akademie/lektionsasset
+- 1 × Serveraktion (Speichern, Fortschritt)
+
+### [TEST] 11.04 · Wissensdatenbanken und RAG
+
+- 46 × Seitenwechsel (Vorabladen)
+- 20 × ausgelieferter Code und Schrift
+- 2 × Seite oder Datei
+- 2 × Anmeldung
+- 1 × Academy-Schnittstelle /api/akademie/lektionsasset
+- 1 × Serveraktion (Speichern, Fortschritt)
+
+### [TEST] 11.06 · MCP und die Vernetzung von KI-Systemen
+
+- 46 × Seitenwechsel (Vorabladen)
+- 20 × ausgelieferter Code und Schrift
+- 2 × Seite oder Datei
+- 2 × Anmeldung
+- 1 × Academy-Schnittstelle /api/akademie/lektionsasset
+- 1 × Serveraktion (Speichern, Fortschritt)
+
+### [TEST] 12.02 · Die Grundlagen moderner Softwarearchitektur
+
+- 46 × Seitenwechsel (Vorabladen)
+- 20 × ausgelieferter Code und Schrift
+- 2 × Seite oder Datei
+- 2 × Anmeldung
+- 1 × Academy-Schnittstelle /api/akademie/lektionsasset
+- 1 × Serveraktion (Speichern, Fortschritt)
+
+### [TEST] 12.03 · No-Code, Low-Code und AI Coding
+
+- 46 × Seitenwechsel (Vorabladen)
+- 20 × ausgelieferter Code und Schrift
+- 2 × Seite oder Datei
+- 2 × Anmeldung
+- 1 × Academy-Schnittstelle /api/akademie/lektionsasset
+- 1 × Serveraktion (Speichern, Fortschritt)
+
+### [TEST] 12.08 · Benutzerkonten, Authentifizierung und Sicherheit
+
+- 46 × Seitenwechsel (Vorabladen)
+- 20 × ausgelieferter Code und Schrift
+- 2 × Seite oder Datei
+- 2 × Anmeldung
+- 1 × Academy-Schnittstelle /api/akademie/lektionsasset
+- 1 × Serveraktion (Speichern, Fortschritt)
+
+### [TEST] 13.02 · DSGVO und der europäische AI Act
+
+- 36 × Seitenwechsel (Vorabladen)
+- 19 × ausgelieferter Code und Schrift
+- 2 × Seite oder Datei
+- 2 × Anmeldung
+- 1 × Academy-Schnittstelle /api/akademie/lektionsasset
+- 1 × Serveraktion (Speichern, Fortschritt)
+
+### [TEST] 13.04 · Deepfakes, Manipulation und Desinformation
+
+- 36 × Seitenwechsel (Vorabladen)
+- 19 × ausgelieferter Code und Schrift
 - 2 × Seite oder Datei
 - 2 × Anmeldung
 - 1 × Academy-Schnittstelle /api/akademie/lektionsasset
@@ -217,6 +329,17 @@ Ohne Netz versucht (und gescheitert, ohne die Bühne zu stören):
 ### [TEST] 14.01 · Den eigenen KI-Reifegrad bestimmen
 
 - 46 × Seitenwechsel (Vorabladen)
+- 19 × ausgelieferter Code und Schrift
+- 2 × Anmeldung
+- 1 × Seite oder Datei
+- 1 × Serveraktion (Speichern, Fortschritt)
+
+Ohne Netz versucht (und gescheitert, ohne die Bühne zu stören):
+- 1 × Serveraktion (Speichern, Fortschritt)
+
+### [TEST] 14.02 · Potenziale und Anwendungsfälle identifizieren
+
+- 44 × Seitenwechsel (Vorabladen)
 - 19 × ausgelieferter Code und Schrift
 - 2 × Anmeldung
 - 1 × Seite oder Datei
@@ -234,4 +357,13 @@ Ohne Netz versucht (und gescheitert, ohne die Bühne zu stören):
 - 1 × Serveraktion (Speichern, Fortschritt)
 
 Ohne Netz versucht (und gescheitert, ohne die Bühne zu stören):
+- 1 × Serveraktion (Speichern, Fortschritt)
+
+### [TEST] 14.06 · Mitarbeiter, Change Management und KI-Kompetenz
+
+- 46 × Seitenwechsel (Vorabladen)
+- 20 × ausgelieferter Code und Schrift
+- 2 × Seite oder Datei
+- 2 × Anmeldung
+- 1 × Academy-Schnittstelle /api/akademie/lektionsasset
 - 1 × Serveraktion (Speichern, Fortschritt)

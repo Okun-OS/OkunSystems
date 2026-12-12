@@ -55,6 +55,31 @@ function nachLaenge(text: string, stufen: [number, number][], sonst: number): nu
   return stufen.find(([bis]) => n <= bis)?.[1] ?? sonst;
 }
 
+/**
+ * Die größte Schrift aus `stufen`, mit der `text` in einen Kasten von `breite` × `hoehe` passt.
+ *
+ * Die Bühne misst nichts aus — jedes Bild ist eine reine Funktion der Zeit. Also wird geschätzt: gut ein halbes
+ * Geviert je Zeichen, Umbruch nur zwischen Wörtern. Ein Wort, das allein breiter wäre als der Kasten, schließt
+ * die Schriftgröße aus; ebenso eine Zeilenzahl, die höher würde als der Kasten.
+ */
+function passend(text: string, breite: number, hoehe: number, stufen: number[], zeilenhoehe: number): number {
+  const woerter = text.split(/\s+/).map((w) => Array.from(w).length);
+  for (const groesse of stufen) {
+    const jeZeile = breite / (groesse * 0.53);
+    if (Math.max(...woerter) > jeZeile) continue;
+    let zeilen = 1;
+    let voll = 0;
+    for (const w of woerter) {
+      if (voll > 0 && voll + 1 + w > jeZeile) {
+        zeilen++;
+        voll = w;
+      } else voll += (voll > 0 ? 1 : 0) + w;
+    }
+    if (zeilen * groesse * zeilenhoehe <= hoehe) return groesse;
+  }
+  return stufen[stufen.length - 1];
+}
+
 function Fusszeile({ text }: { text: string }) {
   return <p style={{ position: "absolute", left: 120, bottom: 214, fontSize: 23, color: MATT, fontStyle: "italic", maxWidth: 1500 }}>{text}</p>;
 }
@@ -142,6 +167,9 @@ function Fallstudie({ s, t, dauer }: { s: Extract<Szene, { art: "fallstudie" }>;
   const teile = i >= 0 && s.markierung ? [s.nachricht.slice(0, i), s.markierung, s.nachricht.slice(i + s.markierung.length)] : [s.nachricht, "", ""];
   const strich = ein(t, dauer * 0.3, 0.9, kurve.einAus);
   const karte = ein(t, 0.5, 0.7);
+  // Die Schrift richtet sich nach der Länge der Nachricht — und danach, was in die Karte passt: 968 px breit,
+  // und so hoch, dass die Karte über dem Untertitel endet, auch wenn der zwei Zeilen hat.
+  const schrift = Math.min(nachLaenge(s.nachricht, [[62, 100], [72, 84], [100, 74], [130, 64]], 56), passend(`„${s.nachricht}“`, 968, 421, [100, 92, 84, 74, 64, 56, 50], 1.1));
   return (
     <>
       <Kopfzeile text={s.ueberschrift} t={t} />
@@ -149,7 +177,7 @@ function Fallstudie({ s, t, dauer }: { s: Extract<Szene, { art: "fallstudie" }>;
         style={{
           position: "absolute",
           left: 120,
-          top: 300,
+          top: 250,
           width: 1080,
           padding: "46px 56px 58px",
           borderRadius: 34,
@@ -168,7 +196,7 @@ function Fallstudie({ s, t, dauer }: { s: Extract<Szene, { art: "fallstudie" }>;
           <span style={{ fontSize: 30, color: GRAU }}>{s.absender}</span>
           <span style={{ marginLeft: "auto", fontSize: 24, color: MATT, fontFamily: "var(--font-geist-mono), monospace" }}>neu</span>
         </div>
-        <p style={{ fontSize: nachLaenge(s.nachricht, [[62, 100], [72, 84], [100, 74], [130, 64]], 56), fontWeight: 700, lineHeight: 1.1, color: WEISS, letterSpacing: "-0.03em" }}>
+        <p style={{ fontSize: schrift, fontWeight: 700, lineHeight: 1.1, color: WEISS, letterSpacing: "-0.03em" }}>
           {getippt("„", t, 1.3, 40)}
           {getippt(teile[0], t, 1.3, 20)}
           <span
@@ -185,7 +213,7 @@ function Fallstudie({ s, t, dauer }: { s: Extract<Szene, { art: "fallstudie" }>;
           {getippt(`${teile[2]}“`, t, 1.3 + (teile[0].length + teile[1].length) / 20, 20)}
         </p>
       </div>
-      <div style={{ position: "absolute", left: 1290, top: 330, width: 520, display: "flex", flexDirection: "column", gap: 26 }}>
+      <div style={{ position: "absolute", left: 1290, top: 280, width: 520, display: "flex", flexDirection: "column", gap: 26 }}>
         {s.notizen.map((n, k) => {
           const p = ein(t, n.at, 0.5);
           const letzte = k === s.notizen.length - 1;
@@ -494,7 +522,8 @@ function DemoGenerator({ s, t, dauer }: { s: Extract<Szene, { art: "demo_generat
       <Auf t={t} ab={0.4} style={{ position: "absolute", left: 120, top: 240, width: 820 }}>
         <p style={{ fontSize: 24, color: BLAU, fontFamily: "var(--font-geist-mono), monospace", letterSpacing: "0.2em", textTransform: "uppercase", marginBottom: 16 }}>Eingang</p>
         <div style={{ borderRadius: 24, borderBottomLeftRadius: 6, border: `2px solid ${LINIE}`, background: FLAECHE, padding: "28px 34px" }}>
-          <p style={{ fontSize: nachLaenge(s.eingabe, [[56, 52], [80, 44], [115, 38]], 32), fontWeight: 700, lineHeight: 1.2, color: WEISS, letterSpacing: "-0.02em" }}>„{s.eingabe}“</p>
+          {/* Der Kasten der Eingabe endet über dem der Ausgabe: 752 px breit, höchstens 164 px Text. */}
+          <p style={{ fontSize: Math.min(nachLaenge(s.eingabe, [[56, 52], [80, 44], [115, 38]], 32), passend(`„${s.eingabe}“`, 752, 164, [52, 44, 38, 32, 28], 1.2)), fontWeight: 700, lineHeight: 1.2, color: WEISS, letterSpacing: "-0.02em" }}>„{s.eingabe}“</p>
         </div>
       </Auf>
       <Auf t={t} ab={ab - 0.5} style={{ position: "absolute", left: 560, top: 470, width: 1240 }}>
@@ -714,6 +743,188 @@ function Zusammenfassung({ s, t, dauer }: { s: Extract<Szene, { art: "zusammenfa
   );
 }
 
+// ——— Matrix ———
+
+/**
+ * Zwei Achsen, einige Punkte. Ein Punkt, dessen Lage auf der senkrechten
+ * Achse nicht belegt ist, steht nicht irgendwo — er bekommt eine
+ * gestrichelte Linie über die ganze Höhe und ein Fragezeichen.
+ */
+function Matrix({ s, t, dauer }: { s: Extract<Szene, { art: "matrix" }>; t: number; dauer: number }) {
+  const links = 190;
+  const oben = 250;
+  const breite = 820;
+  const hoehe = 520;
+  const ab = (i: number) => 1.4 + i * dauer * 0.2;
+  const achsen = ein(t, 0.5, 0.8, kurve.einAus);
+  return (
+    <>
+      <Kopfzeile text={s.ueberschrift} t={t} />
+      <svg width={BREITE} height={HOEHE} style={{ position: "absolute", inset: 0 }} aria-hidden>
+        <g opacity={achsen}>
+          <rect x={links} y={oben} width={breite} height={hoehe} rx={18} fill={FLAECHE} stroke={LINIE} strokeWidth={2} />
+          <line x1={links + breite / 2} y1={oben} x2={links + breite / 2} y2={oben + hoehe} stroke={LINIE} strokeWidth={2} strokeDasharray="6 10" />
+          <line x1={links} y1={oben + hoehe / 2} x2={links + breite} y2={oben + hoehe / 2} stroke={LINIE} strokeWidth={2} strokeDasharray="6 10" />
+          <text x={links + breite / 2} y={oben + hoehe + 84} textAnchor="middle" fontSize={28} fontWeight={600} fill="#c9d4e4">
+            {s.achseX.titel}
+          </text>
+          <text x={links} y={oben + hoehe + 42} fontSize={24} fill={MATT} fontFamily="var(--font-geist-mono), monospace">
+            {s.achseX.links}
+          </text>
+          <text x={links + breite} y={oben + hoehe + 42} textAnchor="end" fontSize={24} fill={MATT} fontFamily="var(--font-geist-mono), monospace">
+            {s.achseX.rechts}
+          </text>
+          <text transform={`translate(${links - 70} ${oben + hoehe / 2}) rotate(-90)`} textAnchor="middle" fontSize={28} fontWeight={600} fill="#c9d4e4">
+            {s.achseY.titel}
+          </text>
+          <text transform={`translate(${links - 26} ${oben + hoehe}) rotate(-90)`} fontSize={24} fill={MATT} fontFamily="var(--font-geist-mono), monospace">
+            {s.achseY.unten}
+          </text>
+          <text transform={`translate(${links - 26} ${oben}) rotate(-90)`} textAnchor="end" fontSize={24} fill={MATT} fontFamily="var(--font-geist-mono), monospace">
+            {s.achseY.oben}
+          </text>
+        </g>
+        {s.punkte.map((p, i) => {
+          const da = ein(t, ab(i), 0.6);
+          const farbe = TON[p.ton as Ton];
+          const x = links + 60 + p.x * (breite - 120);
+          if (p.y === null)
+            return (
+              <g key={i} opacity={da}>
+                <line x1={x} y1={oben + 24} x2={x} y2={oben + 24 + (hoehe - 48) * da} stroke={farbe} strokeWidth={4} strokeDasharray="4 12" strokeLinecap="round" />
+                <circle cx={x} cy={oben + hoehe / 2} r={30} fill={FLAECHE} stroke={farbe} strokeWidth={3} strokeDasharray="5 7" />
+                <text x={x} y={oben + hoehe / 2 + 12} textAnchor="middle" fontSize={34} fontWeight={700} fill={farbe}>
+                  ?
+                </text>
+              </g>
+            );
+          const y = oben + hoehe - 60 - p.y * (hoehe - 120);
+          return (
+            <g key={i} opacity={da}>
+              <circle cx={x} cy={y} r={44 * da} fill={farbe} opacity={0.16} />
+              <circle cx={x} cy={y} r={18} fill={farbe} />
+            </g>
+          );
+        })}
+      </svg>
+      <div style={{ position: "absolute", left: links + breite + 90, top: oben, width: BREITE - (links + breite + 90) - 120, display: "flex", flexDirection: "column", gap: 22 }}>
+        {s.punkte.map((p, i) => {
+          const da = ein(t, ab(i), 0.6);
+          const farbe = TON[p.ton as Ton];
+          return (
+            <div key={i} style={{ opacity: da, transform: `translateX(${(1 - da) * 30}px)`, borderRadius: 20, border: `2px solid ${LINIE}`, background: FLAECHE, padding: "22px 28px" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+                <span style={{ width: 22, height: 22, borderRadius: 11, flexShrink: 0, background: p.y === null ? "transparent" : farbe, border: `3px ${p.y === null ? "dashed" : "solid"} ${farbe}` }} />
+                <span style={{ fontSize: 36, fontWeight: 700, color: WEISS, letterSpacing: "-0.02em" }}>{p.titel}</span>
+              </div>
+              {p.notiz && <p style={{ marginTop: 10, fontSize: 28, lineHeight: 1.3, color: p.y === null ? farbe : "#c9d4e4" }}>{p.notiz}</p>}
+            </div>
+          );
+        })}
+        <p style={{ marginTop: 14, fontSize: 38, fontWeight: 600, lineHeight: 1.22, color: WEISS, letterSpacing: "-0.015em", opacity: ein(t, dauer * 0.72, 0.6) }}>{s.fazit}</p>
+      </div>
+    </>
+  );
+}
+
+/**
+ * Zwei Achsen über derselben Zeit — etwa „regelmäßig abfragen“ gegen
+ * „benachrichtigt werden“. Ein Zeiger läuft von links nach rechts; was er
+ * überstreicht, erscheint: das Ereignis, die Zeitpunkte jeder Achse und
+ * der Moment, in dem sie das Ereignis bemerkt. Die Strecke dazwischen ist
+ * die Wartezeit.
+ */
+function Zeitachsen({ s, t, dauer }: { s: Extract<Szene, { art: "zeitachsen" }>; t: number; dauer: number }) {
+  const links = 560;
+  const breite = 1200;
+  const lagen = [372, 580];
+  /** Die Sekunde, in der der Zeiger der Achse `i` die Stelle `x` erreicht. */
+  const wann = (i: number, x: number) => s.achsen[i].ab + x * s.lauf;
+  const px = (x: number) => links + x * breite;
+  const ex = px(s.ereignis.x);
+  const eDa = ein(t, Math.min(...s.achsen.map((_, i) => wann(i, s.ereignis.x))), 0.45);
+  const eRechts = s.ereignis.x > 0.7;
+  return (
+    <>
+      <Kopfzeile text={s.ueberschrift} t={t} />
+      <svg width={BREITE} height={HOEHE} style={{ position: "absolute", inset: 0 }} aria-hidden>
+        {/* Das Ereignis: eine Linie durch beide Achsen. */}
+        <g opacity={eDa}>
+          <line x1={ex} y1={262} x2={ex} y2={262 + (lagen[1] + 26 - 262) * eDa} stroke={WEISS} strokeWidth={3} strokeDasharray="5 9" strokeLinecap="round" />
+          <text x={eRechts ? ex + 14 : ex - 14} y={238} textAnchor={eRechts ? "end" : "start"} fontSize={30} fontWeight={700} fill={WEISS}>
+            {s.ereignis.text}
+          </text>
+        </g>
+        {s.achsen.map((a, i) => {
+          const y = lagen[i];
+          const farbe = TON[a.ton as Ton];
+          const bx = px(a.bemerkt.x);
+          const strecke = bx - ex;
+          const zeiger = zwischen(t, [a.ab, a.ab + s.lauf], [0, 1], kurve.linear);
+          const achsen = ein(t, Math.max(0.4, a.ab - 0.8), 0.7, kurve.einAus);
+          const bis = Math.min(bx, Math.max(ex, px(zeiger)));
+          const bDa = ein(t, wann(i, a.bemerkt.x), 0.5);
+          const nachLinks = a.bemerkt.x > 0.62;
+          const mitte = a.warten && strecke >= 300 && !nachLinks;
+          return (
+            <g key={i}>
+              <g opacity={achsen}>
+                <line x1={links} y1={y} x2={links + breite * achsen} y2={y} stroke={LINIE} strokeWidth={4} strokeLinecap="round" />
+                {s.marken.map((m, j) => {
+                  const mx = px(j / (s.marken.length - 1));
+                  return (
+                    <g key={j}>
+                      <line x1={mx} y1={y - 12} x2={mx} y2={y + 12} stroke={LINIE} strokeWidth={3} />
+                      <text x={mx} y={y + 46} textAnchor="middle" fontSize={22} fill={MATT} fontFamily="var(--font-geist-mono), monospace">
+                        {m}
+                      </text>
+                    </g>
+                  );
+                })}
+              </g>
+              {/* Die Wartezeit: vom Ereignis bis zum Bemerken. */}
+              {bis > ex && <line x1={ex} y1={y} x2={bis} y2={y} stroke={farbe} strokeWidth={14} strokeLinecap="round" opacity={0.34} />}
+              {a.punkte.map((x, j) => {
+                const da = ein(t, wann(i, x), 0.4);
+                return <circle key={j} cx={px(x)} cy={y} r={11} fill={FLAECHE} stroke={farbe} strokeWidth={4} opacity={da} />;
+              })}
+              <g opacity={bDa}>
+                <circle cx={bx} cy={y} r={34 * bDa} fill={farbe} opacity={0.18} />
+                <circle cx={bx} cy={y} r={15} fill={farbe} />
+                <text x={nachLinks ? bx - 30 : bx + 30} y={a.warten && !mitte ? y - 62 : y - 30} textAnchor={nachLinks ? "end" : "start"} fontSize={29} fontWeight={700} fill={WEISS}>
+                  {a.bemerkt.text}
+                </text>
+                {a.warten && !mitte && (
+                  <text x={nachLinks ? bx - 30 : bx + 30} y={y - 28} textAnchor={nachLinks ? "end" : "start"} fontSize={25} fontWeight={600} fill={farbe}>
+                    {a.warten}
+                  </text>
+                )}
+                {mitte && (
+                  <text x={ex + strecke / 2} y={y - 30} textAnchor="middle" fontSize={26} fontWeight={600} fill={farbe}>
+                    {a.warten}
+                  </text>
+                )}
+              </g>
+              {/* Der Zeiger: die Zeit, die auf dieser Achse gerade läuft. */}
+              <line x1={px(zeiger)} y1={y - 40} x2={px(zeiger)} y2={y + 22} stroke={BLAU} strokeWidth={3} strokeLinecap="round" opacity={0.85 * ein(t, a.ab, 0.3) * (1 - ein(t, a.ab + s.lauf, 0.5))} />
+            </g>
+          );
+        })}
+      </svg>
+      {s.achsen.map((a, i) => (
+        <Auf key={i} t={t} ab={Math.max(0.4, a.ab - 0.8)} y={16} style={{ position: "absolute", left: 120, top: lagen[i] - 58, width: 390 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+            <span style={{ width: 20, height: 20, borderRadius: 10, flexShrink: 0, background: TON[a.ton as Ton] }} />
+            <span style={{ fontSize: nachLaenge(a.titel, [[14, 40], [20, 34]], 28), fontWeight: 700, color: WEISS, letterSpacing: "-0.02em", lineHeight: 1.1 }}>{a.titel}</span>
+          </div>
+          {a.notiz && <p style={{ marginTop: 10, fontSize: 25, lineHeight: 1.28, color: GRAU }}>{a.notiz}</p>}
+        </Auf>
+      ))}
+      <Fazit text={s.fazit} t={t} ab={dauer * 0.72} />
+    </>
+  );
+}
+
 /**
  * Ein Bild der Bühne.
  *
@@ -753,6 +964,8 @@ export function Szenenbild({ szene, t, zeit, ruhig }: { szene: Szene; t: number;
         {szene.art === "vergleich" && <Vergleich s={szene} t={lokal} dauer={dauer} />}
         {szene.art === "prozess" && <Prozess s={szene} t={lokal} dauer={dauer} />}
         {szene.art === "zusammenfassung" && <Zusammenfassung s={szene} t={lokal} dauer={dauer} />}
+        {szene.art === "matrix" && <Matrix s={szene} t={lokal} dauer={dauer} />}
+        {szene.art === "zeitachsen" && <Zeitachsen s={szene} t={lokal} dauer={dauer} />}
       </div>
     </div>
   );

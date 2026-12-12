@@ -1,0 +1,298 @@
+{
+  "kennung": "14.06",
+  "dateiversion": 1,
+  "stimme": "de_DE-thorsten-high",
+  "grundtempo": 1.0,
+  "sekunden": 198.0,
+  "woerterJeSekunde": 2.94,
+  "zeilen": [
+    {
+      "szene": "titel",
+      "ab": 0.5,
+      "dauer": 2.81,
+      "luecke": 3.92,
+      "dehnung": 1.0,
+      "gesprochen": "Wer ein neues Werkzeug einführt, hört Einwände."
+    },
+    {
+      "szene": "titel",
+      "ab": 4.6,
+      "dauer": 4.26,
+      "luecke": 7.72,
+      "dehnung": 1.0,
+      "gesprochen": "Ein Einwand ist kein Hindernis. Er ist eine Behauptung, die sich prüfen lässt."
+    },
+    {
+      "szene": "fall",
+      "ab": 12.5,
+      "dauer": 4.51,
+      "luecke": 6.72,
+      "dehnung": 1.0,
+      "gesprochen": "Bei Talwera Tiem-Iwents sollen Antwortentwürfe aus einem Sprachmodell eingeführt werden."
+    },
+    {
+      "szene": "fall",
+      "ab": 19.4,
+      "dauer": 3.64,
+      "luecke": 5.42,
+      "dehnung": 1.0,
+      "gesprochen": "Ein Kollege sagt: Das Nachprüfen dauert länger als selber schreiben."
+    },
+    {
+      "szene": "fall",
+      "ab": 25.0,
+      "dauer": 3.1,
+      "luecke": 6.32,
+      "dehnung": 1.0,
+      "gesprochen": "Das ist eine Behauptung über Zeit , und Zeit lässt sich messen."
+    },
+    {
+      "szene": "denkpause",
+      "ab": 31.5,
+      "dauer": 1.38,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Halte hier für einen Moment an."
+    },
+    {
+      "szene": "denkpause",
+      "ab": 35.0,
+      "dauer": 4.01,
+      "luecke": 7.32,
+      "dehnung": 1.0,
+      "gesprochen": "Vergleiche ähnliche Fälle mit und ohne Entwurf einschließlich Korrekturzeit."
+    },
+    {
+      "szene": "reaktionen",
+      "ab": 42.5,
+      "dauer": 2.67,
+      "luecke": 4.32,
+      "dehnung": 1.0,
+      "gesprochen": "Auf einen Einwand kann man auf zwei Arten reagieren."
+    },
+    {
+      "szene": "reaktionen",
+      "ab": 47.0,
+      "dauer": 3.12,
+      "luecke": 4.32,
+      "dehnung": 1.0,
+      "gesprochen": "Überzeugen: Argumente sammeln, warum er nicht stimmt."
+    },
+    {
+      "szene": "reaktionen",
+      "ab": 51.5,
+      "dauer": 2.85,
+      "luecke": 5.82,
+      "dehnung": 1.0,
+      "gesprochen": "Oder prüfen: den Einwand als Testfall nehmen und messen."
+    },
+    {
+      "szene": "pilot",
+      "ab": 57.5,
+      "dauer": 2.48,
+      "luecke": 3.72,
+      "dehnung": 1.0,
+      "gesprochen": "Dafür gibt es einen Piloten: klein und kurz."
+    },
+    {
+      "szene": "pilot",
+      "ab": 61.4,
+      "dauer": 1.76,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Eine Woche lang ähnliche Anfragen."
+    },
+    {
+      "szene": "pilot",
+      "ab": 64.9,
+      "dauer": 2.92,
+      "luecke": 5.12,
+      "dehnung": 1.0,
+      "gesprochen": "Die Hälfte wird wie bisher selbst geschrieben, die Zeit notiert."
+    },
+    {
+      "szene": "pilot",
+      "ab": 70.2,
+      "dauer": 3.58,
+      "luecke": 5.22,
+      "dehnung": 1.0,
+      "gesprochen": "Die andere Hälfte mit Entwurf , und die Prüfzeit wird mitgezählt."
+    },
+    {
+      "szene": "pilot",
+      "ab": 75.6,
+      "dauer": 1.98,
+      "luecke": 4.72,
+      "dehnung": 1.0,
+      "gesprochen": "Dann stehen beide Zeiten nebeneinander."
+    },
+    {
+      "szene": "ergebnis",
+      "ab": 80.5,
+      "dauer": 5.61,
+      "luecke": 9.32,
+      "dehnung": 1.0,
+      "gesprochen": "Bei sechs Minuten manuell und zwei Minuten Entwurf plus fünf Minuten Prüfung verlieren wir eine Minute."
+    },
+    {
+      "szene": "ergebnis",
+      "ab": 90.0,
+      "dauer": 1.13,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Der Kollege hatte recht."
+    },
+    {
+      "szene": "ergebnis",
+      "ab": 93.5,
+      "dauer": 3.51,
+      "luecke": 7.82,
+      "dehnung": 1.0,
+      "gesprochen": "Das ist kein Scheitern der Einführung. Es ist ihr erstes Messergebnis."
+    },
+    {
+      "szene": "korrekturen",
+      "ab": 101.5,
+      "dauer": 1.02,
+      "luecke": 3.32,
+      "dehnung": 1.0,
+      "gesprochen": "Was folgt daraus?"
+    },
+    {
+      "szene": "korrekturen",
+      "ab": 105.0,
+      "dauer": 2.81,
+      "luecke": 4.52,
+      "dehnung": 1.0,
+      "gesprochen": "Analysiere die Korrekturen vor einer weiteren Schulung."
+    },
+    {
+      "szene": "korrekturen",
+      "ab": 109.7,
+      "dauer": 3.38,
+      "luecke": 5.02,
+      "dehnung": 1.0,
+      "gesprochen": "Was genau wurde geändert: fehlende Fakten, der Ton, die Länge?"
+    },
+    {
+      "szene": "korrekturen",
+      "ab": 114.9,
+      "dauer": 4.48,
+      "luecke": 8.42,
+      "dehnung": 1.0,
+      "gesprochen": "Erst wenn die Ursache klar ist, lohnt sich eine Schulung , oder eine bessere Vorlage."
+    },
+    {
+      "szene": "bausteine",
+      "ab": 123.5,
+      "dauer": 2.62,
+      "luecke": 4.32,
+      "dehnung": 1.0,
+      "gesprochen": "So sieht eine Einführung aus, die Menschen mitnimmt."
+    },
+    {
+      "szene": "bausteine",
+      "ab": 128.0,
+      "dauer": 2.21,
+      "luecke": 3.62,
+      "dehnung": 1.0,
+      "gesprochen": "Einwände sammeln und als Testfälle nehmen."
+    },
+    {
+      "szene": "bausteine",
+      "ab": 131.8,
+      "dauer": 2.71,
+      "luecke": 3.62,
+      "dehnung": 1.0,
+      "gesprochen": "Ein Pilot, der klein, kurz und messbar ist."
+    },
+    {
+      "szene": "bausteine",
+      "ab": 135.6,
+      "dauer": 2.4,
+      "luecke": 3.92,
+      "dehnung": 1.0,
+      "gesprochen": "Schulung, die auf die gefundene Ursache zielt."
+    },
+    {
+      "szene": "bausteine",
+      "ab": 139.7,
+      "dauer": 2.16,
+      "luecke": 4.62,
+      "dehnung": 1.0,
+      "gesprochen": "Und Fiedbäck: regelmäßig nachmessen."
+    },
+    {
+      "szene": "gegenprobe",
+      "ab": 144.5,
+      "dauer": 4.87,
+      "luecke": 7.92,
+      "dehnung": 1.0,
+      "gesprochen": "Die Gegenprobe: Sinkt die Prüfzeit von fünf auf drei Minuten, dreht sich das Ergebnis."
+    },
+    {
+      "szene": "gegenprobe",
+      "ab": 152.6,
+      "dauer": 2.09,
+      "luecke": 3.82,
+      "dehnung": 1.0,
+      "gesprochen": "Dann sind es fünf statt sechs Minuten."
+    },
+    {
+      "szene": "gegenprobe",
+      "ab": 156.6,
+      "dauer": 3.11,
+      "luecke": 7.72,
+      "dehnung": 1.0,
+      "gesprochen": "Die Prüfzeit entscheidet , und genau sie hat der Kollege benannt."
+    },
+    {
+      "szene": "fazit",
+      "ab": 164.5,
+      "dauer": 2.93,
+      "luecke": 4.52,
+      "dehnung": 1.0,
+      "gesprochen": "Ein Einwand ist eine Behauptung, die sich prüfen lässt."
+    },
+    {
+      "szene": "fazit",
+      "ab": 169.2,
+      "dauer": 2.75,
+      "luecke": 4.52,
+      "dehnung": 1.0,
+      "gesprochen": "Ein Pilot vergleicht ähnliche Fälle , mit der Prüfzeit."
+    },
+    {
+      "szene": "fazit",
+      "ab": 173.9,
+      "dauer": 2.47,
+      "luecke": 3.92,
+      "dehnung": 1.0,
+      "gesprochen": "Erst die Korrekturen analysieren, dann schulen."
+    },
+    {
+      "szene": "fazit",
+      "ab": 178.0,
+      "dauer": 4.26,
+      "luecke": 7.32,
+      "dehnung": 1.0,
+      "gesprochen": "Einführung ist eine Schleife aus Einwand, Pilot, Schulung und Fiedbäck."
+    },
+    {
+      "szene": "transfer",
+      "ab": 185.5,
+      "dauer": 4.0,
+      "luecke": 6.22,
+      "dehnung": 1.0,
+      "gesprochen": "Nimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele."
+    },
+    {
+      "szene": "transfer",
+      "ab": 191.9,
+      "dauer": 2.76,
+      "luecke": 5.92,
+      "dehnung": 1.0,
+      "gesprochen": "Welcher Einwand aus deinem Team ließe sich in einer Woche messen?"
+    }
+  ]
+}

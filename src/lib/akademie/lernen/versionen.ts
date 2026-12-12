@@ -1,3 +1,4 @@
+import { MATRIX_ENGINE } from "./matrix";
 import { MOTION_ENGINE } from "./motion";
 import { PROMPT_ENGINE } from "./prompt";
 import { PROMPTTEST_ENGINE } from "./prompttest";
@@ -15,4 +16,5 @@ export const ENGINEVERSION = {
   "llm-explorer": LLM_ENGINE,
   vorlagen: VORLAGEN_ENGINE,
   rechner: RECHNER_ENGINE,
+  matrix: MATRIX_ENGINE,
 } as const;

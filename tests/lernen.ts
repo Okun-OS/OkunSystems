@@ -91,6 +91,7 @@ import {
   type Karte,
 } from "../src/lib/akademie/lernen/vorlagenwerk";
 import { alsBericht, alsZahl, begrenze, berechne, leseFormel, leseWerte, leseZahl, pruefeRechner, rechenweg, startwerte, stufeVon, werteAus } from "../src/lib/akademie/lernen/rechner";
+import { alsGewicht, alsListe, alsNote, anteile, begruendung as matrixBegruendung, beitraege, erfuellung, leseGewichte, notenVon, pruefeMatrix, punkte, rangfolge, satz, sensitivitaet, sichtbar, spitze, startgewichte, type Kandidat, type Kriterium } from "../src/lib/akademie/lernen/matrix";
 
 let passed = 0;
 function test(name: string, fn: () => void) {
@@ -931,9 +932,21 @@ const MUSTERSAETZE: Record<string, string[]> = {
   "02.01": ["Die App ist die Oberfläche.", "Das Modell verarbeitet die Eingabe.", "Eine zugeschaltete Suche kann zusätzliche Quellen liefern.", "Ohne diese Angaben vergleichen wir ganze Arbeitsumgebungen."],
   "03.03": ["Der Export verzögert sich. Wir prüfen die Ursache und melden uns mit einem Update.", "Die Rolle bestimmt die Perspektive. Status und Grenzen kommen aus der Meldung."],
   "03.05": ["Die Hauptfrage betrifft den Preis. Mai ist nur ein Zusatz.", "macht die Grenze zur Terminanfrage sichtbar."],
+  "07.02": ["640 gegenüber 600 Euro. Der Abstand beträgt 40 Euro.", "Ob Material und Anfahrt enthalten sind, bleibt offen.", "Eine Preisführerschaft ist damit nicht belegt."],
+  "08.01": ["Anfrage führt zur Klärung der Plätze, bestätigter Kauf zur Einrichtung.", "Für die Kaufwerbung muss die Zielgruppenzuordnung überprüft werden.", "Ein Klick allein belegt keinen Kauf."],
+  "09.03": ["Wie würdest du bei einer unklaren Bestellung vorgehen?", "Achte auf Klärung der Bestellnummer und eine verständliche Zusammenfassung.", "Die Auswertung bleibt beim geschulten Team."],
   "10.01": ["Den Ordner erzeugt eine Regel aus der Anfrage-ID.", "Die Freigabe bleibt beim Team."],
+  "10.03": ["Beim Abruf erscheint A17 frühestens um 09:15.", "Ein Webhook kann die Anfrage direkt nach Eingang melden.", "Ob sie verarbeitet wurde, muss der Empfänger gesondert nachvollziehen."],
   "11.01": ["Ein Agent kann selbst die Raumliste wählen und bei fehlender Angabe zum Gebäudeplan wechseln.", "Fehlt auch dort die Kapazität, meldet er die Lücke.", "Eine Buchung gehört nicht zum Auftrag."],
   "11.02": ["Bei einer vollständigen Raumtabelle reicht ein geplanter Workflow.", "Ein Chat hilft bei einer Einzelfrage.", "Erst wechselnde Informationsquellen machen eine Auswahl des nächsten Werkzeugs interessant."],
+  "11.04": ["Die Hausordnung liefert zwölf. Die 15 ist ein Preis.", "Retrieval sucht eine Passage, anschließend formuliert das Modell die Antwort.", "Fehlt die Passage, muss die Antwort offenbleiben."],
+  "11.06": ["Der Client vermittelt den Aufruf an den Server. MCP standardisiert den Austausch.", "Die Freigabe für eine Buchung ergibt sich daraus nicht.", "Unser Test endet mit der Kapazität."],
+  "12.02": ["Die Oberfläche sendet Eingaben.", "Der Server prüft Berechtigung und Daten.", "Erst nach erfolgreichem Speichern bestätigt er den Vorgang.", "Ein grüner Button allein ist kein Speichernachweis."],
+  "12.03": ["Für den internen Test genügt ein Formular.", "Für mehrere Firmen muss die Trennung nachweisbar sein.", "KI kann bei jeder Bauweise helfen, übernimmt aber keine Betriebsverantwortung."],
+  "12.08": ["Nur das eigene Objekt ist im Lesetest erlaubt.", "Der Server prüft Nutzer, Firma und Objekt bei jeder Anfrage.", "Das Verstecken einer Zeile im Browser genügt nicht."],
+  "13.02": ["Für die DSGVO erfassen wir Daten, Zweck und Rechtsgrundlage.", "Für die KI-Verordnung prüfen wir insbesondere Artikel 6 und Anhang III samt Ausnahmen und Anwendungszeitpunkt.", "Vor einer fachlichen Freigabe bleiben wir bei erfundenen Fällen."],
+  "13.04": ["Stoppe die Änderung und nutze einen bereits bekannten Kontaktweg.", "Eine zweite zuständige Person prüft den Vorgang.", "Ob die Stimme künstlich klingt, entscheidet den Fall nicht."],
+  "14.06": ["Bei sechs Minuten manuell und zwei Minuten Entwurf plus fünf Minuten Prüfung verlieren wir eine Minute.", "Analysiere die Korrekturen vor einer weiteren Schulung."],
 };
 
 const filme = readdirSync(path.join(process.cwd(), "content", "akademie", "lektionen"))
@@ -943,7 +956,7 @@ const filme = readdirSync(path.join(process.cwd(), "content", "akademie", "lekti
   .sort();
 
 test("Jede Animation: Zeitplan, Lesetempo, Denkpause, Zusammenfassung, Textfassung — und die Musterlösung wird gesprochen", () => {
-  assert.ok(filme.length >= 8, `nur ${filme.length} Animationen gefunden`);
+  assert.ok(filme.length >= 20, `nur ${filme.length} Animationen gefunden`);
   for (const k of filme) {
     const l = lektion(k, "motion");
     const { szenen } = l.content;
@@ -968,6 +981,90 @@ test("Jede Animation: Zeitplan, Lesetempo, Denkpause, Zusammenfassung, Textfassu
     for (const satz of MUSTERSAETZE[k] ?? []) assert.ok(gesprochen.includes(satz), `${k}: „${satz}“ wird nicht gesprochen`);
     if (k !== "01.04") assert.ok(MUSTERSAETZE[k], `${k}: Für diese Animation sind keine Mustersätze hinterlegt`);
   }
+});
+
+test("Lektion 07.02: Die Matrix zeigt, was belegt ist — der Preis ja, die Leistung erst als Annahme", () => {
+  const l = lektion("07.02", "motion");
+  const matrizen = l.content.szenen.filter((s) => s.art === "matrix");
+  assert.equal(matrizen.length, 2);
+  const [belegt, annahme] = matrizen;
+  if (belegt.art !== "matrix" || annahme.art !== "matrix") throw new Error("keine Matrix");
+  assert.ok(belegt.punkte.every((p) => p.y === null), "ohne Leistungsangaben hat kein Anbieter eine Lage auf der Leistungsachse");
+  assert.ok(annahme.punkte.every((p) => p.y !== null));
+  assert.match(annahme.ueberschrift, /^Annahme/);
+  assert.ok(annahme.punkte.every((p) => /^Annahme/.test(p.notiz ?? "")), "was angenommen ist, heißt auch so");
+  // 8 × 80 = 640; der günstigere Anbieter steht weiter links.
+  assert.equal(8 * 80, 640);
+  const a = belegt.punkte.find((p) => p.titel.includes("640"));
+  const b = belegt.punkte.find((p) => p.titel.includes("600"));
+  assert.ok(a && b && b.x < a.x);
+  // Die Gegenprobe rechnet richtig: zwölf Personen kosten bei A 960 Euro.
+  assert.equal(12 * 80, 960);
+  assert.ok(untertitel(l.content.szenen).some((z) => z.text.includes("960 Euro")));
+  // Das Schema lehnt eine Lage außerhalb der Matrix ab.
+  const roh = structuredClone(datei("07.02")) as { content: { szenen: { art: string; punkte?: { x: number }[] }[] } };
+  roh.content.szenen.find((s) => s.art === "matrix")!.punkte![0].x = 1.4;
+  assert.equal(leseLektion(roh).ok, false);
+});
+
+test("Lektion 10.03: Die beiden Zeitachsen zeigen, was die Fallkarte hergibt — 09:15 beim Abruf, 09:01 beim Webhook", () => {
+  const l = lektion("10.03", "motion");
+  const s = l.content.szenen.find((x) => x.art === "zeitachsen");
+  if (!s || s.art !== "zeitachsen") throw new Error("keine Zeitachsen");
+  // Drei Marken von 09:00 bis 09:30: Eine Minute ist ein Dreißigstel der Strecke.
+  assert.deepEqual(s.marken, ["09:00", "09:15", "09:30"]);
+  const minute = (x: number) => Math.round(x * 30);
+  assert.equal(minute(s.ereignis.x), 1, "A17 trifft um 09:01 ein");
+  const [abruf, webhook] = s.achsen;
+  // Der Abruf fragt zur vollen Viertelstunde — und findet A17 beim ersten Abruf nach dem Eingang.
+  assert.deepEqual(abruf.punkte.map(minute), [0, 15, 30]);
+  assert.equal(minute(abruf.bemerkt.x), 15);
+  assert.equal(minute(abruf.bemerkt.x) - minute(s.ereignis.x), 14);
+  assert.match(abruf.warten ?? "", /^14 Minuten/);
+  assert.match(abruf.bemerkt.text, /^09:15/);
+  // Der Webhook fragt nie von sich aus und meldet in derselben Minute.
+  assert.equal(webhook.punkte.length, 0);
+  assert.equal(minute(webhook.bemerkt.x), 1);
+  assert.match(webhook.bemerkt.text, /^09:01/);
+  // Das Bild folgt dem Sprechertext: erst die Achse des Abrufs, dann die des Webhooks.
+  assert.ok(abruf.ab < webhook.ab && webhook.ab + s.lauf <= s.dauer);
+  // Das Schema lehnt ab, was nicht sein kann: bemerkt vor dem Ereignis, und ein Abruf nach dem Ereignis, der es übersehen hätte.
+  type Roh = { content: { szenen: { art: string; achsen?: { punkte: number[]; bemerkt: { x: number } }[] }[] } };
+  const frueh = structuredClone(datei("10.03")) as Roh;
+  frueh.content.szenen.find((x) => x.art === "zeitachsen")!.achsen![0].bemerkt.x = 0;
+  assert.equal(leseLektion(frueh).ok, false);
+  const uebersehen = structuredClone(datei("10.03")) as Roh;
+  uebersehen.content.szenen.find((x) => x.art === "zeitachsen")!.achsen![0].punkte = [0, 0.25, 0.5, 1];
+  assert.equal(leseLektion(uebersehen).ok, false);
+  // Die drei Gruppen der Statuscodes stehen mit je einem Beispiel im Bild.
+  const status = l.content.szenen.find((x) => x.id === "status");
+  if (!status || status.art !== "vergleich") throw new Error("keine Statuscodes");
+  assert.deepEqual(status.spalten.map((sp) => [sp.titel, sp.urteil.slice(0, 3)]), [["2xx", "200"], ["4xx", "404"], ["5xx", "500"]]);
+});
+
+test("Lektion 13.02: Rechtsstand und Quellen stehen dabei — und nichts wird als geprüft ausgegeben", () => {
+  const l = lektion("13.02", "motion");
+  const alles = JSON.stringify(l);
+  // Der Stand steht im Einstieg, im Bild und in der Textfassung.
+  const einstieg = l.sections.find((s) => s.type === "intro");
+  assert.ok(einstieg && einstieg.type === "intro" && einstieg.body.includes("Rechtsstand: Dezember 2026"));
+  assert.ok(l.alternative.includes("Rechtsstand: Dezember 2026"));
+  const stand = l.content.szenen.find((s) => s.id === "stand");
+  if (!stand || stand.art !== "vergleich") throw new Error("keine Szene zum Rechtsstand");
+  assert.match(stand.ueberschrift, /Stand Dezember 2026/);
+  assert.deepEqual(stand.spalten.map((s) => s.urteil), ["2. August 2026", "2. Dezember 2027"]);
+  // Jede der drei Verordnungen ist mit ihrer Fundstelle im Amtsblatt genannt.
+  for (const nr of ["2016/679", "2024/1689", "2026/1744"]) {
+    assert.ok(l.sources.some((q) => q.url?.startsWith("https://eur-lex.europa.eu/eli/reg/" + nr)), `Fundstelle für ${nr} fehlt`);
+  }
+  // Die Verschiebung ist nur aus Sekundärquellen belegt — das steht an der Quelle.
+  assert.ok(l.sources.some((q) => q.url?.includes("2026/1744") && /Sekundärquellen/.test(q.note ?? "")));
+  // Keine Beratung, und keine Freigabe behauptet.
+  assert.ok(l.alternative.includes("keine Rechtsberatung"));
+  assert.deepEqual(l.review, { editorial: false, technical: false, legal: false });
+  assert.equal(l.status, "draft");
+  // Die Lektion stuft den Fall nicht selbst ein.
+  assert.ok(!/ist ein Hochrisiko|gilt als hochriskant\.|ist hochriskant/.test(alles));
 });
 
 test("Jede Animation mit Ton: Die Aufnahme liegt vor und passt Zeile für Zeile zum Sprechertext", () => {
@@ -1839,6 +1936,254 @@ test("Rechner: Die Rechnung als Datei nennt Eingaben, Ergebnisse mit Rechenweg, 
   assert.match(md, /\| Rechnerische Amortisation \| Der Start amortisiert sich rechnerisch nicht[^|]*\| — \|/);
   for (const a of kalkul.annahmen) assert.ok(md.includes(`- ${a}`));
   assert.match(md, /keine Prognose/);
+});
+
+// ——— Bewertungsmatrix ———
+
+const MK: Kriterium[] = [
+  { key: "nutzen", label: "Nutzen", richtung: "hoch", gewicht: 1, frage: "Wie viel bringt es?" },
+  { key: "aufwand", label: "Aufwand", richtung: "niedrig", gewicht: 1, frage: "Wie viel kostet es?" },
+];
+const mk = (id: string, nutzen: number, aufwand: number): Kandidat => ({ id, titel: id.toUpperCase(), werte: { nutzen, aufwand } });
+
+test("Matrix: Noten und Gewichte sind ganze Zahlen im Bereich — alles andere wird zur Mitte oder zum Rand", () => {
+  assert.deepEqual([0, 1, 3.4, 3.5, 5, 9, "4", "x", null, undefined].map((x) => alsNote(x)), [1, 1, 3, 4, 5, 5, 4, 3, 3, 3]);
+  assert.deepEqual([-1, 0, 2.5, 5, 7, "3", "", NaN].map((x) => alsGewicht(x)), [0, 0, 3, 5, 5, 3, 1, 1]);
+  assert.deepEqual(notenVon(MK, { nutzen: 9, fremd: 2 }), { nutzen: 5, aufwand: 3 });
+  assert.deepEqual(leseGewichte(MK, { nutzen: 4, fremd: 2 }), { nutzen: 4, aufwand: 1 });
+  assert.deepEqual(leseGewichte(MK, "kaputt"), startgewichte(MK));
+});
+
+test("Matrix: Erfüllung von 0 bis 1 — bei Aufwand und Risiko zählt die niedrige Note", () => {
+  assert.deepEqual([1, 2, 3, 4, 5].map((n) => erfuellung(MK[0], n)), [0, 0.25, 0.5, 0.75, 1]);
+  assert.deepEqual([1, 2, 3, 4, 5].map((n) => erfuellung(MK[1], n)), [1, 0.75, 0.5, 0.25, 0]);
+});
+
+test("Matrix: Punkte von 0 bis 100 — die Beiträge ergeben die Summe, ohne Gewicht gibt es keine Zahl", () => {
+  assert.equal(punkte(MK, { nutzen: 1, aufwand: 1 }, { nutzen: 5, aufwand: 1 }), 100);
+  assert.equal(punkte(MK, { nutzen: 1, aufwand: 1 }, { nutzen: 1, aufwand: 5 }), 0);
+  assert.equal(punkte(MK, { nutzen: 3, aufwand: 1 }, { nutzen: 5, aufwand: 5 }), 75);
+  assert.equal(punkte(MK, { nutzen: 0, aufwand: 0 }, { nutzen: 5, aufwand: 1 }), null);
+  assert.deepEqual(anteile(MK, { nutzen: 3, aufwand: 1 }), { nutzen: 75, aufwand: 25 });
+  assert.deepEqual(anteile(MK, { nutzen: 0, aufwand: 0 }), { nutzen: 0, aufwand: 0 });
+  const b = beitraege(MK, { nutzen: 3, aufwand: 1 }, { nutzen: 4, aufwand: 2 });
+  assert.deepEqual(b, [{ key: "nutzen", punkte: 56.25, moeglich: 75 }, { key: "aufwand", punkte: 18.75, moeglich: 25 }]);
+  assert.equal(b.reduce((a, x) => a + x.punkte, 0), punkte(MK, { nutzen: 3, aufwand: 1 }, { nutzen: 4, aufwand: 2 }));
+  // Ein Gewicht über dem Regler zählt wie das Maximum.
+  assert.equal(punkte(MK, { nutzen: 50, aufwand: 5 }, { nutzen: 5, aufwand: 5 }), 50);
+});
+
+test("Matrix: Rangfolge nach sichtbaren Punkten — Gleichstand teilt den Rang, der nächste wird übersprungen", () => {
+  const k = [mk("a", 3, 3), mk("b", 5, 1), mk("c", 1, 5), mk("d", 4, 4)];
+  const r = rangfolge(MK, { nutzen: 1, aufwand: 1 }, k);
+  assert.deepEqual(r.map((p) => [p.id, sichtbar(p.punkte!), p.rang, p.geteilt]), [["b", 100, 1, false], ["a", 50, 2, true], ["d", 50, 2, true], ["c", 0, 4, false]]);
+  assert.deepEqual(spitze(MK, { nutzen: 1, aufwand: 1 }, k), ["b"]);
+  // 62,5 wird 63 — und zwei, die beide 63 zeigen, liegen gleichauf.
+  assert.equal(sichtbar(62.5), 63);
+  assert.equal(sichtbar(62.49), 62);
+  // Ohne Gewicht: keine Punkte, kein Rang, niemand vorn — die Reihenfolge der Liste bleibt.
+  const ohne = rangfolge(MK, { nutzen: 0, aufwand: 0 }, k);
+  assert.deepEqual(ohne.map((p) => [p.id, p.punkte, p.rang]), [["a", null, null], ["b", null, null], ["c", null, null], ["d", null, null]]);
+  assert.deepEqual(spitze(MK, { nutzen: 0, aufwand: 0 }, k), []);
+});
+
+test("Matrix: Sensitivität — ein Kriterium weg oder doppelt; „kippt“ heißt, dass dann jemand anderes vorn liegt", () => {
+  // a: viel Nutzen, viel Aufwand. b: wenig Nutzen, wenig Aufwand. Gleich gewichtet: Gleichstand.
+  const k = [mk("a", 5, 4), mk("b", 2, 1)];
+  assert.deepEqual(spitze(MK, { nutzen: 1, aufwand: 1 }, k), ["a", "b"]);
+  const p = sensitivitaet(MK, { nutzen: 1, aufwand: 1 }, k);
+  assert.deepEqual(p, [
+    { key: "nutzen", label: "Nutzen", ohne: ["b"], doppelt: ["a"], kippt: true },
+    { key: "aufwand", label: "Aufwand", ohne: ["a"], doppelt: ["b"], kippt: true },
+  ]);
+  // Ein klarer Sieger in beiden Kriterien kippt nie.
+  const klar = [mk("a", 5, 1), mk("b", 2, 4)];
+  assert.ok(sensitivitaet(MK, { nutzen: 1, aufwand: 1 }, klar).every((x) => !x.kippt && x.ohne[0] === "a" && x.doppelt[0] === "a"));
+  // Hängt alles an einem Kriterium, bleibt ohne es nichts übrig — auch das kippt. Ein Kriterium ohne Gewicht zählt zur Probe einfach.
+  const nur = sensitivitaet(MK, { nutzen: 2, aufwand: 0 }, k);
+  assert.deepEqual(nur[0], { key: "nutzen", label: "Nutzen", ohne: [], doppelt: ["a"], kippt: true });
+  assert.deepEqual(nur[1], { key: "aufwand", label: "Aufwand", ohne: ["a"], doppelt: ["a"], kippt: false });
+  // Verdoppelt wird über den Regler hinaus: Mit Gewicht 5 gegen 5 kippt das Doppelte trotzdem.
+  assert.deepEqual(sensitivitaet(MK, { nutzen: 5, aufwand: 5 }, k)[0].doppelt, ["a"]);
+});
+
+test("Matrix: Die Begründung nennt, wo die Punkte herkommen und wo sie fehlen — bei Gleichstand alle", () => {
+  const drei: Kriterium[] = [...MK, { key: "risiko", label: "Risiko", richtung: "niedrig", gewicht: 1, frage: "Was kann schiefgehen?", stufen: ["keins", "gering", "mittel", "hoch", "kritisch"] }];
+  const g = { nutzen: 1, aufwand: 1, risiko: 1 };
+  assert.deepEqual(matrixBegruendung(drei, g, { nutzen: 5, aufwand: 3, risiko: 3 }), { staerken: ["nutzen"], schwaechen: ["aufwand", "risiko"] });
+  assert.equal(satz(drei, g, { id: "a", titel: "A", werte: { nutzen: 5, aufwand: 3, risiko: 3 } }), "Holt die meisten Punkte bei Nutzen 5, lässt die meisten liegen bei Aufwand 3 und Risiko 3.");
+  assert.equal(satz(drei, g, { id: "a", titel: "A", werte: { nutzen: 5, aufwand: 1, risiko: 4 } }), "Holt die meisten Punkte bei Nutzen 5 und Aufwand 1, lässt die meisten liegen bei Risiko 4 (hoch).");
+  assert.equal(satz(drei, g, { id: "a", titel: "A", werte: { nutzen: 5, aufwand: 1, risiko: 1 } }), "Holt die meisten Punkte bei Nutzen 5, Aufwand 1 und Risiko 1 und lässt nirgends Punkte liegen.");
+  assert.equal(satz(drei, g, { id: "a", titel: "A", werte: { nutzen: 1, aufwand: 5, risiko: 5 } }), "Holt nirgends Punkte; am meisten fehlt bei Nutzen 1, Aufwand 5 und Risiko 5.");
+  assert.equal(satz(drei, { nutzen: 0, aufwand: 0, risiko: 2 }, { id: "a", titel: "A", werte: { nutzen: 5, aufwand: 1, risiko: 3 } }), "Holt und verliert gleich viel bei Risiko 3 (mittel).");
+  assert.equal(satz(drei, { nutzen: 0, aufwand: 0, risiko: 0 }, { id: "a", titel: "A", werte: { nutzen: 5, aufwand: 1, risiko: 3 } }), "Ohne Gewicht keine Begründung.");
+});
+
+test("Matrix: Doppelte Namen, fehlende Noten, unbekannte Kriterien und falsche Stufenzahl werden abgelehnt", () => {
+  assert.deepEqual(pruefeMatrix(MK, [mk("a", 3, 3), mk("b", 3, 3)]), []);
+  assert.match(pruefeMatrix([...MK, MK[0]], [mk("a", 3, 3)]).join(" "), /„nutzen“ gibt es zweimal/);
+  assert.match(pruefeMatrix(MK, [mk("a", 3, 3), mk("a", 1, 1)]).join(" "), /„a“ gibt es zweimal/);
+  assert.match(pruefeMatrix(MK, [{ id: "a", titel: "A", werte: { nutzen: 3 } }]).join(" "), /keine Note für „Aufwand“/);
+  assert.match(pruefeMatrix(MK, [{ ...mk("a", 3, 3), annahmen: ["risiko"] }]).join(" "), /unbekannte Kriterium „risiko“/);
+  assert.match(pruefeMatrix([{ ...MK[0], stufen: ["wenig", "viel"] }, MK[1]], [mk("a", 3, 3)]).join(" "), /genau fünf Stufen/);
+});
+
+const matrix1402 = () => lektion("14.02", "matrix").content;
+/** Die Lage eines Szenarios: Gewichte und Einträge, wie die Oberfläche sie lädt. */
+function lage1402(id: string) {
+  const m = matrix1402();
+  const sz = m.szenarien.find((s) => s.id === id);
+  assert.ok(sz, `Szenario „${id}“ fehlt`);
+  return {
+    m,
+    gewichte: leseGewichte(m.kriterien, { ...startgewichte(m.kriterien), ...sz.gewichte }),
+    kandidaten: m.kandidaten.map((c) => ({ ...c, werte: notenVon(m.kriterien, { ...c.werte, ...sz.werte[c.id] }) })) as Kandidat[],
+  };
+}
+const punkte1402 = (id: string) => {
+  const { m, gewichte, kandidaten } = lage1402(id);
+  return Object.fromEntries(rangfolge(m.kriterien, gewichte, kandidaten).map((p) => [p.id, sichtbar(p.punkte!)]));
+};
+
+test("Lektion 14.02: Die Fallkarte ergibt 200, 60 und 30 Minuten — und die Noten für den Nutzen folgen daraus", () => {
+  const m = matrix1402();
+  // 20 Anfragen × 2 Minuten × 5 Tage; ein Bericht zu 60; ein Sonderfall zu 30.
+  const minuten = { sortierung: 20 * 2 * 5, bericht: 60, sonderfall: 30 };
+  assert.deepEqual(minuten, { sortierung: 200, bericht: 60, sonderfall: 30 });
+  // Die Stufen des Nutzens sind Grenzen in Minuten: bis 30, 60, 120, 180, darüber.
+  const nutzen = m.kriterien.find((k) => k.key === "nutzen")!;
+  const grenzen = nutzen.stufen!.map((s) => Number(/(\d+) Minuten/.exec(s)![1]));
+  assert.deepEqual(grenzen, [30, 60, 120, 180, 180]);
+  const note = (min: number) => (min <= 30 ? 1 : min <= 60 ? 2 : min <= 120 ? 3 : min <= 180 ? 4 : 5);
+  for (const c of m.kandidaten) {
+    assert.equal(c.werte.nutzen, note(minuten[c.id as keyof typeof minuten]), `${c.id}: Die Note für den Nutzen passt nicht zu den Minuten`);
+    assert.ok(c.belege.nutzen.includes(String(minuten[c.id as keyof typeof minuten])), `${c.id}: Der Beleg nennt die Minuten nicht`);
+    assert.ok(!c.annahmen.includes("nutzen"), "Der Nutzen ist belegt, keine Annahme");
+  }
+  // Am Anfang zählt nur der Nutzen: 100, 25, 0.
+  assert.deepEqual(startgewichte(m.kriterien), { nutzen: 1, aufwand: 0, risiko: 0, machbarkeit: 0 });
+  assert.deepEqual(punkte1402("nur-minuten"), { sortierung: 100, bericht: 25, sonderfall: 0 });
+  // Die Auflösung nennt die Musterlösung der Mappe im Wortlaut.
+  const a = m.schritte[0].aufloesung;
+  for (const s of ["Sortierung belegt 200 Minuten, Berichte 60.", "Das ist Aufwand, keine garantierte Ersparnis.", "100 Punkten", "25", "30"]) assert.ok(a.includes(s), `Schritt 1 nennt „${s}“ nicht`);
+});
+
+test("Lektion 14.02: Vier Kriterien ergeben einen Gleichstand von 63 zu 63 — und acht von zwölf Noten sind Annahmen", () => {
+  const { m, gewichte, kandidaten } = lage1402("vier-kriterien");
+  assert.deepEqual(gewichte, { nutzen: 1, aufwand: 1, risiko: 1, machbarkeit: 1 });
+  const r = rangfolge(m.kriterien, gewichte, kandidaten);
+  assert.deepEqual(r.map((p) => [p.id, sichtbar(p.punkte!), p.rang, p.geteilt]), [["sortierung", 63, 1, true], ["bericht", 63, 1, true], ["sonderfall", 13, 3, false]]);
+  // Genau gleich, nicht nur gerundet: beide 62,5.
+  assert.equal(r[0].punkte, 62.5);
+  assert.equal(r[1].punkte, 62.5);
+  assert.deepEqual(matrixBegruendung(m.kriterien, gewichte, kandidaten[0].werte), { staerken: ["nutzen"], schwaechen: ["aufwand", "risiko", "machbarkeit"] });
+  assert.deepEqual(matrixBegruendung(m.kriterien, gewichte, kandidaten[1].werte), { staerken: ["aufwand", "risiko", "machbarkeit"], schwaechen: ["nutzen"] });
+  // Bei Gleichstand hängt die Spitze an jedem Kriterium.
+  assert.ok(sensitivitaet(m.kriterien, gewichte, kandidaten).every((p) => p.kippt));
+  assert.equal(m.kandidaten.reduce((a, c) => a + c.annahmen.length, 0), 8);
+  assert.equal(m.kandidaten.length * m.kriterien.length, 12);
+  const a = m.schritte[1].aufloesung;
+  for (const s of ["63 zu 63 Punkten", "13 Punkten", "Acht der zwölf Noten sind Annahmen"]) assert.ok(a.includes(s), `Schritt 2 nennt „${s}“ nicht`);
+});
+
+test("Lektion 14.02: Die Gewichtung entscheidet — Nutzen doppelt 70 zu 55, Risiko doppelt 65 zu 60", () => {
+  assert.deepEqual(punkte1402("nutzen-doppelt"), { sortierung: 70, bericht: 55, sonderfall: 10 });
+  assert.deepEqual(punkte1402("risiko-doppelt"), { bericht: 65, sortierung: 60, sonderfall: 15 });
+  const n = lage1402("nutzen-doppelt");
+  const r = lage1402("risiko-doppelt");
+  assert.deepEqual(spitze(n.m.kriterien, n.gewichte, n.kandidaten), ["sortierung"]);
+  assert.deepEqual(spitze(r.m.kriterien, r.gewichte, r.kandidaten), ["bericht"]);
+  const a = matrix1402().schritte[2].aufloesung;
+  for (const s of ["70 zu 55", "65 zu 60"]) assert.ok(a.includes(s), `Schritt 3 nennt „${s}“ nicht`);
+});
+
+test("Lektion 14.02: Eine ungemessene Note entscheidet — eindeutig 75 zu 63, unklar 63 zu 50; erst messen, dann ein kleiner Pilot", () => {
+  const m = matrix1402();
+  const sortierung = m.kandidaten.find((c) => c.id === "sortierung")!;
+  assert.ok(sortierung.annahmen.includes("machbarkeit"), "Die Machbarkeit der Sortierung ist eine Annahme");
+  assert.match(sortierung.belege.machbarkeit, /^Nicht gemessen/);
+  assert.equal(sortierung.werte.machbarkeit, 3);
+  assert.deepEqual(punkte1402("eindeutig"), { sortierung: 75, bericht: 63, sonderfall: 13 });
+  assert.deepEqual(punkte1402("unklar"), { bericht: 63, sortierung: 50, sonderfall: 13 });
+  // Die beiden Lagen unterscheiden sich nur in dieser einen Note.
+  for (const id of ["eindeutig", "unklar"]) assert.deepEqual(Object.keys(m.szenarien.find((s) => s.id === id)!.werte), ["sortierung"]);
+  const u = lage1402("unklar");
+  assert.deepEqual(sensitivitaet(u.m.kriterien, u.gewichte, u.kandidaten).filter((p) => p.kippt).map((p) => p.key), ["nutzen", "machbarkeit"]);
+  const a = m.schritte[3].aufloesung;
+  for (const s of ["75 zu 63", "63 zu 50", "Miss zuerst den Anteil eindeutig sortierbarer Anfragen.", "Prüfe zehn typische Anfragen.", "Stoppe, wenn eine fachlich kritische Anfrage falsch zugeordnet wird."]) assert.ok(a.includes(s), `Schritt 4 nennt „${s}“ nicht`);
+});
+
+test("Lektion 14.02: Mindestens zwei Szenarien mit verschiedener Spitze, Grenzen, Bild und eine Textfassung mit allen Zahlen", () => {
+  const l = lektion("14.02", "matrix");
+  const m = l.content;
+  const spitzen = new Set(m.szenarien.map((s) => { const x = lage1402(s.id); return spitze(x.m.kriterien, x.gewichte, x.kandidaten).join("+"); }));
+  assert.ok(spitzen.size >= 3, "Die Szenarien führen zu verschiedenen Spitzen — auch zu einem Gleichstand");
+  assert.ok(m.grenzen.some((g) => /keine garantierte Ersparnis/.test(g)));
+  assert.match(m.hinweis, /keine Prognose/);
+  assert.deepEqual([m.bild?.x, m.bild?.y], ["aufwand", "nutzen"]);
+  assert.ok(m.eigene >= 1, "Ein eigener Eintrag ist möglich — für die Übertragung");
+  for (const s of ["200", "| vier Kriterien, gleich gewichtet | 63 | 63 | 13 |", "| Nutzen zählt doppelt | 70 | 55 | Sortierung |", "| Risiko zählt doppelt | 60 | 65 | Wochenbericht |", "| fast immer eindeutig (Note 5) | 75 | 63 | Sortierung |", "| fast nur Ausnahmen (Note 1) | 50 | 63 | Wochenbericht |", "Acht der zwölf Noten sind Annahmen"]) {
+    assert.ok(l.alternative.includes(s), `Die Textfassung nennt „${s}“ nicht`);
+  }
+  for (const g of m.grenzen) assert.ok(l.alternative.includes(g), "Die Textfassung nennt jede Grenze");
+  // Das Schema lehnt ab: eine Note außerhalb von 1 bis 5, ein Szenario für einen Eintrag, den es nicht gibt, ein Bild mit zweimal derselben Achse.
+  type Roh = { content: { kandidaten: { werte: Record<string, number> }[]; szenarien: { werte: Record<string, Record<string, number>> }[]; bild: { x: string; y: string } } };
+  const note = structuredClone(datei("14.02")) as Roh;
+  note.content.kandidaten[0].werte.nutzen = 6;
+  assert.equal(leseLektion(note).ok, false);
+  const fremd = structuredClone(datei("14.02")) as Roh;
+  fremd.content.szenarien[4].werte = { gibtsnicht: { nutzen: 3 } };
+  assert.equal(leseLektion(fremd).ok, false);
+  const bild = structuredClone(datei("14.02")) as Roh;
+  bild.content.bild.y = bild.content.bild.x;
+  assert.equal(leseLektion(bild).ok, false);
+});
+
+test("Matrix: Die Liste als Datei nennt Gewichtung, Rangfolge mit Begründung, Probe, Annahmen — und was geändert wurde", () => {
+  const { m, gewichte, kandidaten } = lage1402("vier-kriterien");
+  const eigene: Kandidat[] = [
+    ...kandidaten.map((c) => (c.id === "sortierung" ? { ...c, werte: { ...c.werte, machbarkeit: 5 }, geaendert: ["machbarkeit"] } : c)),
+    { id: "eigen-1", titel: "Angebote nachfassen", werte: notenVon(m.kriterien, { nutzen: 4, aufwand: 1 }), eigen: true },
+  ];
+  const md = alsListe("Potenziale", m.kriterien, gewichte, eigene, m.grenzen, "2026-12-12");
+  assert.match(md, /^# Potenziale — priorisierte Liste/);
+  assert.match(md, /Stand: 2026-12-12/);
+  assert.match(md, /\| Nutzen \| 1 \| 25 % \| eine hohe Note \|/);
+  assert.match(md, /\| Risiko \| 1 \| 25 % \| eine niedrige Note \|/);
+  assert.match(md, /### 1\. Anfragen sortieren — 75 von 100 Punkten\n/);
+  assert.match(md, /### 2\. Angebote nachfassen — 69 von 100 Punkten · eigener Eintrag/);
+  assert.match(md, /### 3\. Wochenbericht schreiben — 63 von 100 Punkten/);
+  assert.match(md, /- Machbarkeit: 5 — fast immer eindeutig · \*\*geändert\*\* \(eigene Einschätzung\)\n/);
+  assert.ok(!md.includes("fast immer eindeutig · **geändert** (eigene Einschätzung) · Nicht gemessen"), "Ein geänderter Wert trägt den Beleg der Vorlage nicht mehr");
+  assert.match(md, /- Nutzen: 5 — über 180 Minuten je Woche · 20 Anfragen × 2 Minuten × 5 Tage = 200 Minuten je Woche\./);
+  assert.match(md, /- Aufwand: 3 — Regeln festlegen und testen · \*\*Annahme\*\* · /);
+  assert.match(md, /- Nutzen: 4 — bis 180 Minuten je Woche · eigene Einschätzung\n/);
+  assert.match(md, /## Wie fest steht die Spitze\?\n\nVorn liegt: „Anfragen sortieren“\./);
+  assert.match(md, /- Nutzen: ohne dieses Kriterium vorn „Wochenbericht schreiben“; doppelt gewichtet vorn „Anfragen sortieren“ — \*\*die Spitze hängt an diesem Kriterium\*\*\./);
+  assert.match(md, /„Anfragen sortieren“ · Machbarkeit: geändert — eigene Einschätzung\./);
+  assert.match(md, /„Angebote nachfassen“: alle Noten sind eine eigene Einschätzung\./);
+  assert.ok(!md.includes("„Anfragen sortieren“ · Machbarkeit: angenommen"), "Geändert ersetzt „angenommen“");
+  for (const g of m.grenzen) assert.ok(md.includes(`- ${g}`));
+  // Ohne Gewicht steht ein Satz da, keine Rangfolge mit Nullen.
+  const leer = alsListe("Potenziale", m.kriterien, { nutzen: 0, aufwand: 0, risiko: 0, machbarkeit: 0 }, kandidaten, m.grenzen, "2026-12-12");
+  assert.match(leer, /Kein Kriterium hat Gewicht — ohne Gewichtung gibt es keine Rangfolge\./);
+  assert.ok(!/### \d/.test(leer));
+});
+
+test("Jede Matrix-Lektion: Start ist ein Szenario, Hervorhebungen gültig, jede Note hat Beleg oder ist als Annahme gekennzeichnet", () => {
+  const dateien = readdirSync(path.join(ORDNER, "lektionen")).filter((f) => f.endsWith(".json")).map((f) => f.replace(/\.json$/, ""));
+  const matrizen = dateien.filter((k) => (datei(k) as { template?: string }).template === "matrix");
+  assert.ok(matrizen.length >= 1);
+  for (const k of matrizen) {
+    const m = lektion(k, "matrix").content;
+    assert.deepEqual(pruefeMatrix(m.kriterien, m.kandidaten), [], k);
+    // Der Anfangszustand ist eines der Szenarien — damit „geladen“ von Beginn an stimmt.
+    assert.ok(m.szenarien.some((s) => Object.keys(s.gewichte).length === 0 && Object.keys(s.werte).length === 0), `${k}: Kein Szenario entspricht dem Anfang`);
+    assert.ok(m.kriterien.some((c) => c.gewicht > 0), `${k}: Am Anfang hat kein Kriterium Gewicht`);
+    for (const c of m.kandidaten) for (const kr of m.kriterien) assert.ok(c.belege[kr.key] || c.annahmen.includes(kr.key), `${k}: „${c.titel}“ · ${kr.label} hat weder Beleg noch Kennzeichnung`);
+    const namen = new Set([...m.kriterien.map((c) => c.key), ...m.kandidaten.map((c) => c.id)]);
+    for (const s of m.schritte) for (const f of s.fokus) assert.ok(namen.has(f), `${k}: Schritt „${s.id}“ hebt „${f}“ hervor, das es nicht gibt`);
+  }
 });
 
 console.log(`\n${passed} Tests bestanden.\n`);

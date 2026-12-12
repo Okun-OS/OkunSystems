@@ -1,0 +1,480 @@
+{
+  "id": "13.02",
+  "moduleId": "13",
+  "type": "animated_video",
+  "template": "motion",
+  "version": 1,
+  "status": "draft",
+  "locale": "de-DE",
+  "title": "DSGVO und der europäische AI Act",
+  "workingTitle": "Legal Framework",
+  "practiceCase": "Zwei unterschiedliche Prüfungen",
+  "minutes": 5,
+  "learningObjectives": [
+    "Du unterscheidest die beiden Regelungsbereiche: Die DSGVO fragt nach den Daten, die KI-Verordnung nach Zweck und Rolle des Systems.",
+    "Du legst für ein Vorhaben zwei Prüfkarten an und weißt, welche Angaben auf jede gehören.",
+    "Du gibst zu jeder rechtlichen Aussage Stand und Quelle an — und erkennst, wann eine Fachprüfung nötig ist."
+  ],
+  "sections": [
+    {
+      "type": "intro",
+      "title": "Einstieg",
+      "problem": "Ein Team möchte Bewerbungsunterlagen automatisch priorisieren.",
+      "body": "Ein Team möchte Bewerbungen automatisch vorsortieren. Bevor irgendetwas gebaut wird, sind zwei verschiedene Prüfungen fällig.\n\nDie Animation dauert knapp vier Minuten. An einer Stelle hält sie an und fragt dich etwas — nimm dir die Zeit.\n\nRechtsstand: Dezember 2026. Der Fall ist erfunden. Die Lektion zeigt, welche Fragen zu stellen sind; sie ist keine Rechtsberatung und keine Beratung im Einzelfall."
+    },
+    {
+      "type": "stage",
+      "title": "Animation",
+      "instruction": "Leertaste startet und hält an, die Pfeiltasten springen fünf Sekunden, M schaltet den Ton. Unter der Animation stehen Kapitel und Transkript. Die Stimme ist synthetisch erzeugt; der Sprechertext läuft als Untertitel mit."
+    },
+    {
+      "type": "transfer",
+      "title": "Übertragung",
+      "question": "Welches Vorhaben aus deinem Umfeld würdest du auf beide Prüfkarten legen — und welche Angabe fehlt dir dafür noch?",
+      "hint": "Nimm einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele. Was würdest du genauso machen, und an welcher Stelle brauchst du eine andere Entscheidung?"
+    }
+  ],
+  "assets": [
+    {
+      "id": "sprecher",
+      "kind": "audio",
+      "path": "13.02/sprecher.mp3"
+    }
+  ],
+  "runtimeAi": false,
+  "completionPolicy": "self_mark",
+  "featureFlags": [
+    "interaktive_lektionen"
+  ],
+  "sources": [
+    {
+      "title": "Produktionsmappe 13.02 · Arbeitsfassung 01",
+      "note": "Praxisfall „Zwei unterschiedliche Prüfungen“, Auftrag und Musterlösung. Vermerk der Mappe: Fachprüfung vor Dreh und Veröffentlichung erforderlich. Keine Einzelfallberatung."
+    },
+    {
+      "title": "Verordnung (EU) 2016/679 (Datenschutz-Grundverordnung)",
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/deu",
+      "note": "Artikel 4 Nummer 1 (personenbezogene Daten), Artikel 5 (Zweckbindung), Artikel 6 (Rechtmäßigkeit der Verarbeitung). Genannt in der Mappe. Wortlaut hier nicht abrufbar; vor einer Veröffentlichung abgleichen."
+    },
+    {
+      "title": "Verordnung (EU) 2024/1689 (KI-Verordnung)",
+      "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/deu",
+      "note": "Artikel 3 Nummern 3 und 4 (Anbieter, Betreiber), Artikel 6 mit Absatz 3 (Einstufung, Ausnahmen), Anhang III Nummer 4 (Einstellung oder Auswahl von Personen), Artikel 113 (Anwendungszeitpunkte). Genannt in der Mappe. Wortlaut hier nicht abrufbar; vor einer Veröffentlichung abgleichen."
+    },
+    {
+      "title": "Verordnung (EU) 2026/1744 zur Änderung der KI-Verordnung",
+      "url": "https://eur-lex.europa.eu/eli/reg/2026/1744/oj/deu",
+      "note": "Verschiebt die Pflichten für Hochrisiko-Systeme nach Anhang III vom 2. August 2026 auf den 2. Dezember 2027. Hier nur aus Sekundärquellen belegt (nächste Zeilen); das Amtsblatt war nicht abrufbar. Vor einer Veröffentlichung am Amtsblatt prüfen."
+    },
+    {
+      "title": "Gibson Dunn: EU AI Act Omnibus Agreement — Postponed High-Risk Deadlines and Other Key Changes",
+      "url": "https://www.gibsondunn.com/eu-ai-act-omnibus-agreement-postponed-high-risk-deadlines-and-other-key-changes/",
+      "note": "Sekundärquelle zur Verschiebung; über die Websuche gefunden am 12. Dezember 2026."
+    },
+    {
+      "title": "Pinsent Masons, Out-Law: Law delaying EU high-risk AI rules finalised",
+      "url": "https://www.pinsentmasons.com/out-law/news/law-delaying-eu-high-risk-ai-rules-finalised",
+      "note": "Sekundärquelle zur Verschiebung; über die Websuche gefunden am 12. Dezember 2026."
+    }
+  ],
+  "review": {
+    "editorial": false,
+    "technical": false,
+    "legal": false
+  },
+  "alternative": "# DSGVO und der europäische AI Act\n\nEin Vorhaben, zwei Regelwerke. Das eine fragt nach den Daten. Das andere fragt nach dem System.\n\n*Rechtsstand: Dezember 2026. Diese Lektion zeigt, welche Fragen zu stellen sind. Sie ist keine Rechtsberatung und keine Beratung im Einzelfall; die Antworten für ein echtes Vorhaben gibt eine Fachprüfung.*\n\n## Der Praxisfall: Zwei unterschiedliche Prüfungen\n\n**„Ein Team möchte Bewerbungsunterlagen automatisch priorisieren.“**\n\nBevor irgendetwas gebaut wird: Was ist zu prüfen?\n\nDie Aufgabe: Lege zwei Prüfkarten an, eine für personenbezogene Daten und eine für Zweck und Rolle des KI-Systems.\n\n## Zwei Regelwerke, zwei Fragen\n\n| | Worum es geht | Die Frage |\n| --- | --- | --- |\n| **DSGVO** — Verordnung (EU) 2016/679 | Schützt Menschen, deren Daten verarbeitet werden. | Welche Daten, wozu, auf welcher Grundlage? |\n| **KI-Verordnung** — Verordnung (EU) 2024/1689 | Regelt KI-Systeme — abgestuft nach ihrem Risiko. | Wofür ist das System da, und in welcher Rolle bist du? |\n\nBeide können gleichzeitig gelten. Die eine ersetzt die andere nicht.\n\n## Prüfkarte 1 · Personenbezogene Daten\n\n**Für die DSGVO erfassen wir Daten, Zweck und Rechtsgrundlage.**\n\n1. **Daten:** Welche Angaben über Personen? Bewerbungsunterlagen enthalten Angaben über Personen.\n2. **Zweck:** Wofür genau werden sie verarbeitet?\n3. **Rechtsgrundlage:** Worauf stützt sich diese Verarbeitung? Die DSGVO regelt die Rechtmäßigkeit der Verarbeitung in Artikel 6.\n\nFehlt eine der drei Angaben, ist die Karte nicht fertig.\n\n## Prüfkarte 2 · Zweck und Rolle des KI-Systems\n\n**Für die KI-Verordnung prüfen wir insbesondere Artikel 6 und Anhang III samt Ausnahmen und Anwendungszeitpunkt.**\n\n1. **Zweck:** Anhang III nennt Systeme für die Einstellung oder Auswahl von Personen — etwa um Bewerbungen zu sichten oder zu filtern (Anhang III Nummer 4).\n2. **Rolle:** Baust du das System, oder setzt du es ein?\n3. **Ausnahmen:** Artikel 6 Absatz 3 nennt Fälle, in denen ein System aus Anhang III doch nicht als hochriskant gilt. Ob einer davon vorliegt, ist zu prüfen und festzuhalten. Nach demselben Absatz gilt die Ausnahme nicht, wenn das System ein Profiling natürlicher Personen vornimmt.\n4. **Zeitpunkt:** Ab wann gelten die Pflichten?\n\n### Welche Rolle hat das Team?\n\n| Rolle | Wer das ist | Im Fall |\n| --- | --- | --- |\n| **Anbieter** | Entwickelt ein KI-System und stellt es unter eigenem Namen bereit. | Das Team baut das System selbst. |\n| **Betreiber** | Verwendet ein KI-System in eigener Verantwortung. | Das Team setzt ein fertiges Werkzeug ein. |\n\nDie Pflichten sind verschieden. Deshalb steht die Rolle auf der Karte.\n\n### Anwendungszeitpunkt · Stand Dezember 2026\n\nEin Beispiel dafür, warum du den Rechtsstand immer dazuschreibst:\n\n| Fassung | Pflichten für Hochrisiko-Systeme nach Anhang III ab |\n| --- | --- |\n| Ursprüngliche Fassung — Verordnung (EU) 2024/1689 | 2. August 2026 |\n| Geänderte Fassung — Verordnung (EU) 2026/1744, in Kraft seit Juli 2026 | 2. Dezember 2027 |\n\nDer Stand dieser Lektion ist Dezember 2026. Prüfe den Termin an der Quelle.\n\n## Die Gegenprobe: ohne Zweck\n\nStreich den Zweck. Übrig bleibt: „Ein Team möchte Unterlagen automatisch verarbeiten.“ Jetzt lässt sich keine der beiden Karten ausfüllen — weder die Rechtsgrundlage noch die Einstufung. Der Zweck ist die Angabe, an der beide Prüfungen hängen.\n\n## Das nimmst du mit\n\n- DSGVO und KI-Verordnung sind zwei Prüfungen — beide können gleichzeitig gelten.\n- Für die DSGVO: Daten, Zweck und Rechtsgrundlage.\n- Für die KI-Verordnung: Zweck, Rolle, Ausnahmen und Anwendungszeitpunkt.\n- Schreib den Rechtsstand dazu — Termine ändern sich.\n- Vor einer fachlichen Freigabe bleiben wir bei erfundenen Fällen.\n\n## Übertragung\n\nWelches Vorhaben aus deinem Umfeld würdest du auf beide Prüfkarten legen — und welche Angabe fehlt dir dafür noch?\n",
+  "next": "13.03",
+  "content": {
+    "fps": 30,
+    "ton": "sprecher",
+    "szenen": [
+      {
+        "id": "titel",
+        "art": "titel",
+        "dauer": 10,
+        "kapitel": "Einstieg",
+        "kennung": "13.02",
+        "titel": "DSGVO und der europäische AI Act",
+        "untertitel": "Zwei unterschiedliche Prüfungen",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Ein Vorhaben, zwei Regelwerke."
+          },
+          {
+            "at": 4.0,
+            "text": "Das eine fragt nach den Daten. Das andere fragt nach dem System."
+          }
+        ]
+      },
+      {
+        "id": "fall",
+        "art": "fallstudie",
+        "dauer": 16,
+        "kapitel": "Der Praxisfall",
+        "ueberschrift": "Die Ausgangsangabe",
+        "absender": "Aus einer Projektidee",
+        "nachricht": "Ein Team möchte Bewerbungsunterlagen automatisch priorisieren.",
+        "markierung": "Bewerbungsunterlagen automatisch priorisieren",
+        "notizen": [
+          {
+            "at": 5.3,
+            "text": "Bewerbungsunterlagen: Angaben über Personen"
+          },
+          {
+            "at": 8.1,
+            "text": "Automatisch priorisieren: ein System mit einem Zweck"
+          }
+        ],
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Stell dir vor, du hast gerade diese Information bekommen."
+          },
+          {
+            "at": 5.3,
+            "text": "Ein Team möchte Bewerbungsunterlagen automatisch priorisieren."
+          },
+          {
+            "at": 10.5,
+            "text": "Bevor irgendetwas gebaut wird: Was ist zu prüfen?"
+          }
+        ]
+      },
+      {
+        "id": "denkpause",
+        "art": "frage",
+        "dauer": 13,
+        "ueberschrift": "Denkpause",
+        "haltepunkt": true,
+        "frage": "Was gehört auf die Karte für die Daten — und was auf die Karte für das System?",
+        "hinweis": "Zwei Karten: eine für personenbezogene Daten, eine für Zweck und Rolle des KI-Systems.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Halte hier für einen Moment an."
+          },
+          {
+            "at": 4.0,
+            "text": "Lege zwei Prüfkarten an, eine für personenbezogene Daten und eine für Zweck und Rolle des KI-Systems."
+          }
+        ]
+      },
+      {
+        "id": "regelwerke",
+        "art": "vergleich",
+        "dauer": 23,
+        "kapitel": "Zwei Regelwerke",
+        "ueberschrift": "Zwei Regelwerke, zwei Fragen",
+        "etikett": "Fragt",
+        "spalten": [
+          {
+            "titel": "DSGVO",
+            "kern": "Schützt Menschen, deren Daten verarbeitet werden.",
+            "urteil": "Welche Daten, wozu, auf welcher Grundlage?",
+            "ton": "tief"
+          },
+          {
+            "titel": "KI-Verordnung",
+            "kern": "Regelt KI-Systeme — abgestuft nach ihrem Risiko.",
+            "urteil": "Wofür ist das System da, und in welcher Rolle bist du?",
+            "ton": "regel"
+          }
+        ],
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Die Datenschutz-Grundverordnung, kurz DSGVO, schützt Menschen, deren Daten verarbeitet werden."
+          },
+          {
+            "at": 9.2,
+            "text": "Die KI-Verordnung regelt KI-Systeme — abgestuft nach ihrem Risiko."
+          },
+          {
+            "at": 15.6,
+            "text": "Beide können gleichzeitig gelten. Die eine ersetzt die andere nicht."
+          }
+        ]
+      },
+      {
+        "id": "karte-daten",
+        "art": "prozess",
+        "dauer": 27,
+        "kapitel": "Prüfkarte Daten",
+        "ueberschrift": "Prüfkarte 1 · Personenbezogene Daten",
+        "schritte": [
+          {
+            "titel": "Daten",
+            "text": "Welche Angaben über Personen?",
+            "ton": "tief"
+          },
+          {
+            "titel": "Zweck",
+            "text": "Wofür genau werden sie verarbeitet?",
+            "ton": "generativ"
+          },
+          {
+            "titel": "Rechtsgrundlage",
+            "text": "Worauf stützt sich die Verarbeitung?",
+            "ton": "lernen"
+          }
+        ],
+        "fazit": "Drei Angaben. Fehlt eine, ist die Karte nicht fertig.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Die erste Karte."
+          },
+          {
+            "at": 4.0,
+            "text": "Für die DSGVO erfassen wir Daten, Zweck und Rechtsgrundlage."
+          },
+          {
+            "at": 9.9,
+            "text": "Daten: Bewerbungsunterlagen enthalten Angaben über Personen."
+          },
+          {
+            "at": 15.8,
+            "text": "Zweck: Wofür genau werden sie verarbeitet?"
+          },
+          {
+            "at": 20.2,
+            "text": "Rechtsgrundlage: Worauf stützt sich diese Verarbeitung?"
+          }
+        ]
+      },
+      {
+        "id": "karte-system",
+        "art": "prozess",
+        "dauer": 45,
+        "kapitel": "Prüfkarte System",
+        "ueberschrift": "Prüfkarte 2 · Zweck und Rolle des KI-Systems",
+        "schritte": [
+          {
+            "titel": "Zweck",
+            "text": "Bewerbungen sichten: in Anhang III genannt.",
+            "ton": "regel"
+          },
+          {
+            "titel": "Rolle",
+            "text": "Anbieter oder Betreiber?",
+            "ton": "tief"
+          },
+          {
+            "titel": "Ausnahmen",
+            "text": "Artikel 6 Absatz 3: prüfen und festhalten.",
+            "ton": "generativ"
+          },
+          {
+            "titel": "Zeitpunkt",
+            "text": "Ab wann gelten die Pflichten?",
+            "ton": "lernen"
+          }
+        ],
+        "fazit": "Vier Angaben — und der Zweck kommt zuerst.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Die zweite Karte."
+          },
+          {
+            "at": 4.0,
+            "text": "Für die KI-Verordnung prüfen wir insbesondere Artikel 6 und Anhang III samt Ausnahmen und Anwendungszeitpunkt."
+          },
+          {
+            "at": 14.5,
+            "text": "Der Zweck: Anhang III nennt Systeme für die Auswahl von Personen — etwa um Bewerbungen zu sichten."
+          },
+          {
+            "at": 23.9,
+            "text": "Die Rolle: Baust du das System, oder setzt du es ein?"
+          },
+          {
+            "at": 29.4,
+            "text": "Die Ausnahmen: Artikel 6 nennt Fälle, in denen ein solches System doch nicht als hochriskant gilt."
+          },
+          {
+            "at": 38.8,
+            "text": "Und der Zeitpunkt: Ab wann gelten die Pflichten?"
+          }
+        ]
+      },
+      {
+        "id": "rolle",
+        "art": "vergleich",
+        "dauer": 27,
+        "ueberschrift": "Welche Rolle hat das Team?",
+        "etikett": "Im Fall",
+        "spalten": [
+          {
+            "titel": "Anbieter",
+            "kern": "Entwickelt ein KI-System und stellt es unter eigenem Namen bereit.",
+            "urteil": "Das Team baut das System selbst.",
+            "ton": "regel"
+          },
+          {
+            "titel": "Betreiber",
+            "kern": "Verwendet ein KI-System in eigener Verantwortung.",
+            "urteil": "Das Team setzt ein fertiges Werkzeug ein.",
+            "ton": "tief"
+          }
+        ],
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Zur Rolle kennt die Verordnung zwei Begriffe."
+          },
+          {
+            "at": 5.2,
+            "text": "Anbieter ist, wer ein KI-System entwickelt und unter eigenem Namen bereitstellt."
+          },
+          {
+            "at": 12.7,
+            "text": "Betreiber ist, wer ein KI-System in eigener Verantwortung verwendet."
+          },
+          {
+            "at": 19.3,
+            "text": "Die Pflichten sind verschieden. Deshalb steht die Rolle auf der Karte."
+          }
+        ]
+      },
+      {
+        "id": "stand",
+        "art": "vergleich",
+        "dauer": 35,
+        "kapitel": "Rechtsstand",
+        "ueberschrift": "Anwendungszeitpunkt · Stand Dezember 2026",
+        "etikett": "Pflichten ab",
+        "spalten": [
+          {
+            "titel": "Ursprüngliche Fassung",
+            "kern": "Verordnung (EU) 2024/1689",
+            "urteil": "2. August 2026",
+            "ton": "tief"
+          },
+          {
+            "titel": "Geänderte Fassung",
+            "kern": "Verordnung (EU) 2026/1744, in Kraft seit Juli 2026",
+            "urteil": "2. Dezember 2027",
+            "ton": "lernen"
+          }
+        ],
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Zum Zeitpunkt ein Beispiel dafür, warum du den Rechtsstand immer dazuschreibst."
+          },
+          {
+            "at": 9.3,
+            "text": "Ursprünglich sollten die Pflichten für solche Systeme ab dem 2. August 2026 gelten."
+          },
+          {
+            "at": 18.5,
+            "text": "Im Juli 2026 wurde der Termin verschoben — auf den 2. Dezember 2027."
+          },
+          {
+            "at": 26.2,
+            "text": "Der Stand dieser Lektion ist Dezember 2026. Prüfe den Termin an der Quelle."
+          }
+        ]
+      },
+      {
+        "id": "gegenprobe",
+        "art": "vergleich",
+        "dauer": 23,
+        "kapitel": "Gegenprobe",
+        "ueberschrift": "Gegenprobe: ohne Zweck",
+        "etikett": "Folge",
+        "spalten": [
+          {
+            "titel": "Mit Zweck",
+            "kern": "Bewerbungsunterlagen automatisch priorisieren.",
+            "urteil": "Beide Karten lassen sich ausfüllen.",
+            "ton": "lernen"
+          },
+          {
+            "titel": "Ohne Zweck",
+            "kern": "Unterlagen automatisch verarbeiten.",
+            "urteil": "Rechtsgrundlage und Einstufung bleiben offen.",
+            "ton": "regel"
+          }
+        ],
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Die Gegenprobe: Streich den Zweck."
+          },
+          {
+            "at": 4.0,
+            "text": "Übrig bleibt: Ein Team möchte Unterlagen automatisch verarbeiten."
+          },
+          {
+            "at": 9.4,
+            "text": "Jetzt lässt sich keine der beiden Karten ausfüllen — weder die Rechtsgrundlage noch die Einstufung."
+          },
+          {
+            "at": 17.1,
+            "text": "Der Zweck ist die Angabe, an der beide Prüfungen hängen."
+          }
+        ]
+      },
+      {
+        "id": "fazit",
+        "art": "zusammenfassung",
+        "dauer": 27,
+        "kapitel": "Zusammenfassung",
+        "ueberschrift": "Das nimmst du mit",
+        "punkte": [
+          "DSGVO und KI-Verordnung sind zwei Prüfungen — beide können gleichzeitig gelten.",
+          "Für die DSGVO: Daten, Zweck und Rechtsgrundlage.",
+          "Für die KI-Verordnung: Zweck, Rolle, Ausnahmen und Anwendungszeitpunkt.",
+          "Schreib den Rechtsstand dazu — Termine ändern sich.",
+          "Vor einer fachlichen Freigabe bleiben wir bei erfundenen Fällen."
+        ],
+        "ausblick": "Weiter mit 13.03 · Urheberrecht und KI-generierte Inhalte",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "DSGVO und KI-Verordnung sind zwei Prüfungen — beide können gleichzeitig gelten."
+          },
+          {
+            "at": 6.8,
+            "text": "Für die DSGVO: Daten, Zweck und Rechtsgrundlage."
+          },
+          {
+            "at": 11.1,
+            "text": "Für die KI-Verordnung: Zweck, Rolle, Ausnahmen und Anwendungszeitpunkt."
+          },
+          {
+            "at": 16.9,
+            "text": "Schreib den Rechtsstand dazu — Termine ändern sich."
+          },
+          {
+            "at": 21.3,
+            "text": "Vor einer fachlichen Freigabe bleiben wir bei erfundenen Fällen."
+          }
+        ]
+      },
+      {
+        "id": "transfer",
+        "art": "frage",
+        "dauer": 13,
+        "kapitel": "Übertragung",
+        "ueberschrift": "Jetzt dein Fall",
+        "haltepunkt": false,
+        "frage": "Welches Vorhaben aus deinem Umfeld würdest du auf beide Prüfkarten legen — und welche Angabe fehlt dir dafür noch?",
+        "hinweis": "Nimm einen eigenen Fall und ersetze die Angaben durch erfundene.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Nimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele."
+          },
+          {
+            "at": 6.9,
+            "text": "Welches Vorhaben würdest du auf beide Prüfkarten legen?"
+          }
+        ]
+      }
+    ]
+  }
+}

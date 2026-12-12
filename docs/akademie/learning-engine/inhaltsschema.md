@@ -101,6 +101,8 @@ VTT-Datei — es gibt keine zweite Quelle.
 | `vergleich` | `ueberschrift`, wahlweise `etikett` (die kleine Zeile über dem Urteil jeder Spalte, höchstens 28 Zeichen; ohne Angabe „Am Satz“), 2–3 `spalten` (`titel`, wahlweise `zeit`, `kern`, `urteil`, `ton`) |
 | `prozess` | `ueberschrift`, 2–4 `schritte` (`titel`, `text`, `ton`), `fazit` |
 | `zusammenfassung` | `ueberschrift`, 2–5 `punkte`, wahlweise `ausblick` |
+| `matrix` | `ueberschrift`, `achseX` (`titel`, `links`, `rechts`), `achseY` (`titel`, `unten`, `oben`), 2–4 `punkte` (`titel`, `x` und `y` von 0 bis 1, wahlweise `notiz`, `ton`), `fazit`. `y: null` heißt: Die Lage auf der senkrechten Achse ist nicht belegt — der Punkt bekommt eine gestrichelte Linie mit Fragezeichen statt eines Platzes |
+| `zeitachsen` | `ueberschrift`, 2–6 `marken` (in gleichem Abstand, für beide Achsen), `ereignis` (`text`, `x` von 0 bis 1), genau zwei `achsen` (`titel`, wahlweise `notiz`, `ton`, `ab` — die Sekunde, in der ihr Zeiger losläuft —, `punkte` — wann sie von sich aus etwas tut —, `bemerkt` mit `x` und `text`, wahlweise `warten`), wahlweise `lauf` (Sekunden je Durchlauf des Zeigers, sonst 6), `fazit` |
 
 `ton` ist eine von vier festen Farben: `regel`, `lernen`, `tief`,
 `generativ`. Es gibt keine freien Farben — das Bild bleibt im OKUN-Design.
@@ -111,11 +113,17 @@ aussehen: Dort steht, dass die Darstellung schematisch ist und keine Messung.
 **Textlängen.** Die Bühne passt die Schrift an, wo Texte unterschiedlich
 lang sein dürfen: die Nachricht der Fallstudie, die Eingabe der
 Modell-Demonstration, der Kern der Vergleichsspalten, vier Prozessschritte
-und die Punkte der Zusammenfassung. Das verhindert Überläufe, ersetzt aber
-nicht den Blick auf die Bilder — kurze Texte bleiben das Ziel.
+und die Punkte der Zusammenfassung. Bei der Fallstudie und der Eingabe der
+Modell-Demonstration schätzt sie dafür die Zeilen: Ein langes Wort muss als
+Ganzes in den Kasten passen, und der Kasten endet über dem Untertitel — auch
+wenn der zwei Zeilen hat. Das verhindert Überläufe, ersetzt aber nicht den
+Blick auf die Bilder — kurze Texte bleiben das Ziel.
 
 Geprüft wird außerdem: keine doppelte Szenenkennung; keine Sprecherzeile
-beginnt nach dem Ende ihrer Szene; jedes Ereignis liegt im Zeitstrahl. Der
+beginnt nach dem Ende ihrer Szene; jedes Ereignis liegt im Zeitstrahl; bei
+den Zeitachsen bemerkt keine Achse das Ereignis, bevor es eintritt, zwischen
+Ereignis und Bemerken liegt kein Zeitpunkt, an dem sie es schon hätte
+bemerken müssen, und jeder Zeiger kommt vor dem Ende der Szene an. Der
 Test `tests/lernen.ts` prüft für jede Animation zusätzlich: keine Zeile
 schneller als 3,4 Wörter je Sekunde, Denkpause und Zusammenfassung
 vorhanden, die Punkte der Zusammenfassung stehen in der Textfassung, die
@@ -345,6 +353,69 @@ Rechner-Lektion nach, was ihre Auflösungstexte behaupten — bei 14.03 etwa
 fünf Stunden, 150 Euro, 90 Euro, drei Monate und das Minus von 10 Euro bei
 vier Minuten Prüfung. Wer eine Zahl in der Datei ändert, ohne den Text
 anzupassen, sieht den Test scheitern.
+
+### 3.8 `matrix` — die Bewertungsmatrix
+
+Mehrere Möglichkeiten nach gewichteten Kriterien bewerten und reihen: Noten
+von 1 bis 5 je Kriterium, Gewichte von 0 bis 5, daraus Punkte von 0 bis 100,
+eine Rangfolge mit Begründung und eine Probe, wie fest die Spitze steht. Für
+Lektionen, in denen etwas priorisiert und die Priorisierung an ihrer
+Gewichtung geprüft wird (14.02).
+
+| Feld | Inhalt |
+|---|---|
+| `hinweis` | was diese Bewertung nicht ist — steht dauerhaft über der Matrix („keine Prognose und keine Entscheidung“) |
+| `kriterien` | 2–6 Kriterien: `key`, `label`, `richtung` (`hoch`: eine hohe Note ist gut; `niedrig`: eine niedrige — Aufwand, Risiko), `gewicht` am Anfang (0–5), `frage`, wahlweise fünf `stufen` (wofür jede Note steht) |
+| `kandidaten` | 2–6 Einträge: `id`, `titel`, `beschreibung`, `werte` (je Kriterium eine Note von 1 bis 5), `belege` (je Kriterium der Satz, auf den sich die Note stützt), `annahmen` (die Kriterien, deren Note nicht belegt ist) |
+| `eigene` | wie viele eigene Einträge Lernende anlegen dürfen (0–3, sonst 1) |
+| `bild` | wahlweise: `titel` und zwei Kriterien `x` und `y` — die Einträge als Punkte auf zwei Achsen |
+| `szenarien` | 2–6 vorbereitete Lagen: `id`, `titel`, `beschreibung`, wahlweise `gewichte` und `werte` je Eintrag — jede nennt nur, was vom Anfang abweicht |
+| `grenzen` | 1–8 Sätze: was eine solche Bewertung nicht leisten kann — stehen unter der Matrix und im Export |
+| `schritte` | 1–4 Schritte mit `einfuehrung`, `auftrag`, `aufloesung`, wahlweise `tipp`; `fokus` nennt die Kriterien und Einträge, die der Schritt hervorhebt |
+
+**Die Rechnung.** Jede Note wird auf 0 bis 1 gebracht — bei `richtung:
+"niedrig"` umgekehrt —, mit dem Gewicht ihres Kriteriums multipliziert, und
+die Summe durch die Summe der Gewichte geteilt: Das ergibt 0 bis 100 Punkte.
+Verglichen wird, was man sieht — die auf ganze Punkte gerundete Zahl;
+gleiche Punkte teilen sich den Rang. Hat kein Kriterium Gewicht, gibt es
+keine Punktzahl: Dann steht da ein Satz, keine Rangfolge mit Nullen.
+
+**Die Begründung.** Zu jedem Platz steht, bei welchen Kriterien der Eintrag
+die meisten Punkte holt und bei welchen er die meisten liegen lässt — bei
+Gleichstand alle, damit die Begründung nicht an der Reihenfolge der
+Kriterien hängt.
+
+**Die Probe.** Für jedes Kriterium rechnet die Matrix zweimal neu: einmal
+ohne dieses Kriterium, einmal mit doppeltem Gewicht. Liegt in einem der
+beiden Fälle jemand anderes vorn als jetzt, „hängt die Spitze an diesem
+Kriterium“. So wird sichtbar, dass eine Rangfolge keine Eigenschaft der
+Einträge ist, sondern aus der Gewichtung entsteht.
+
+**Belege und Annahmen.** Jede Note braucht ihren Beleg oder die Kennzeichnung
+als Annahme — das prüft der Test für jede Matrix-Lektion. Ändert jemand eine
+Note, gilt der Beleg der Vorlage dafür nicht mehr: Die Karte sagt „geändert
+— deine Einschätzung“, und so steht es auch im Export.
+
+**Eigene Einträge.** Die Bezeichnung eines eigenen Eintrags ist freier Text
+(höchstens 60 Zeichen). Sie wird angezeigt und exportiert, aber nie
+ausgewertet; gerechnet wird nur mit den Noten.
+
+**Der Export** ist eine Markdown-Datei: Gewichtung mit Anteilen, Rangfolge
+mit Punkten, Begründung und Noten samt Beleg oder Kennzeichnung, die Probe,
+die Liste der Annahmen und die Grenzen.
+
+Geprüft wird beim Einlesen: Kriterien und Einträge sind eindeutig benannt;
+jeder Eintrag hat für jedes Kriterium eine Note und nennt kein unbekanntes;
+`stufen` sind genau fünf; `bild` nennt zwei verschiedene Kriterien;
+Szenarien und `fokus` nennen nur, was es gibt. Der Test verlangt außerdem,
+dass der Anfangszustand eines der Szenarien ist — damit die Oberfläche von
+Beginn an ein Szenario als geladen zeigt.
+
+**Der Test als Sicherung.** `tests/lernen.ts` rechnet für 14.02 nach, was
+die Auflösungstexte behaupten: 200, 60 und 30 Minuten; 100, 25 und 0 Punkte
+nach Minuten allein; der Gleichstand von 63 zu 63 bei vier Kriterien; 70 zu
+55 und 65 zu 60 bei doppeltem Gewicht; 75 zu 63 und 63 zu 50 je nach der
+einen ungemessenen Note.
 
 ## 4. Was eine Lektionsdatei nicht kann
 

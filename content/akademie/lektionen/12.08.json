@@ -1,0 +1,405 @@
+{
+  "id": "12.08",
+  "moduleId": "12",
+  "type": "animated_video",
+  "template": "motion",
+  "version": 1,
+  "status": "draft",
+  "locale": "de-DE",
+  "title": "Benutzerkonten, Authentifizierung und Sicherheit",
+  "workingTitle": "Identity & Access",
+  "practiceCase": "Eingeloggt ist nicht berechtigt",
+  "minutes": 5,
+  "learningObjectives": [
+    "Du unterscheidest Authentifizierung — wer bist du? — von Autorisierung — was darfst du?",
+    "Du beschreibst Login, Sitzung, Rolle und Ablauf und die Prüfung auf dem Server bei jeder Anfrage.",
+    "Du stellst eine Testmatrix auf: eigenes Objekt, fremdes Objekt, abgemeldeter Zugriff."
+  ],
+  "sections": [
+    {
+      "type": "intro",
+      "title": "Einstieg",
+      "problem": "Testkonto A gehört zu Firma Nord, Anfrage B18 zu Firma Süd.",
+      "body": "Ein angemeldetes Konto, eine fremde Anfrage — und die Frage, ob „eingeloggt“ schon „berechtigt“ heißt.\n\nDie Animation dauert gut drei Minuten. An einer Stelle hält sie an und fragt dich etwas — nimm dir die Zeit. Die Firmen, das Konto und die Anfrage sind erfunden."
+    },
+    {
+      "type": "stage",
+      "title": "Animation",
+      "instruction": "Leertaste startet und hält an, die Pfeiltasten springen fünf Sekunden, M schaltet den Ton. Unter der Animation stehen Kapitel und Transkript. Die Stimme ist synthetisch erzeugt; der Sprechertext läuft als Untertitel mit."
+    },
+    {
+      "type": "transfer",
+      "title": "Übertragung",
+      "question": "Welche drei Testfälle — eigenes Objekt, fremdes Objekt, abgemeldet — würdest du für eine Anwendung aus deinem Umfeld aufschreiben?",
+      "hint": "Nimm einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele. Was würdest du genauso machen, und an welcher Stelle brauchst du eine andere Entscheidung?"
+    }
+  ],
+  "assets": [
+    {
+      "id": "sprecher",
+      "kind": "audio",
+      "path": "12.08/sprecher.mp3"
+    }
+  ],
+  "runtimeAi": false,
+  "completionPolicy": "self_mark",
+  "featureFlags": [
+    "interaktive_lektionen"
+  ],
+  "sources": [
+    {
+      "title": "Produktionsmappe 12.08 · Arbeitsfassung 01",
+      "note": "Praxisfall „Eingeloggt ist nicht berechtigt“, Auftrag und Musterlösung."
+    },
+    {
+      "title": "OWASP Cheat Sheet Series: Authorization Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+      "note": "Berechtigungen bei jeder Anfrage prüfen; Prüfungen im Browser sind kein Schutz, entschieden wird auf dem Server. Genannt in der Produktionsmappe 12.08; abgerufen am 12. Dezember 2026."
+    }
+  ],
+  "review": {
+    "editorial": false,
+    "technical": false,
+    "legal": false
+  },
+  "alternative": "# Benutzerkonten, Authentifizierung und Sicherheit\n\nWer sich anmeldet, hat bewiesen, wer er ist. Was er sehen und tun darf, ist eine zweite Frage.\n\n## Der Praxisfall: Eingeloggt ist nicht berechtigt\n\n**„Testkonto A gehört zu Firma Nord, Anfrage B18 zu Firma Süd.“**\n\nKonto A ist angemeldet. Darf es die Anfrage B18 lesen?\n\nDie Aufgabe: Erstelle eine Testmatrix für eigenes Objekt, fremdes Objekt und abgemeldeten Zugriff.\n\n## Zwei verschiedene Fragen\n\n| | Die Frage | Wann geprüft | Im Fall |\n| --- | --- | --- | --- |\n| **Authentifizierung** | Wer bist du? | beim Login | Konto A — bestätigt |\n| **Autorisierung** | Was darfst du? | bei jeder Anfrage | B18 gehört zu Süd — nicht erlaubt |\n\n## Vom Login zur Anfrage\n\n1. **Login:** Name und Passwort werden geprüft.\n2. **Sitzung:** Der Server merkt sich, dass hier Konto A arbeitet.\n3. **Rolle:** Zum Konto gehören eine Rolle und eine Firma — hier Firma Nord.\n4. **Ablauf:** Die Sitzung endet nach einer Zeit oder beim Abmelden.\n\nDie Sitzung sagt, wer anfragt — nicht, was erlaubt ist.\n\n## Die Prüfung bei jeder Anfrage\n\n1. **Nutzer:** Gibt es eine gültige Sitzung?\n2. **Firma:** Zu welcher Firma gehört das Konto?\n3. **Objekt:** Gehört das angefragte Objekt zu dieser Firma?\n\n## Die Testmatrix\n\n| Testfall | Was geschieht | Erwartet |\n| --- | --- | --- |\n| Eigenes Objekt | Konto A liest eine Anfrage der Firma Nord | erlaubt |\n| Fremdes Objekt | Konto A liest B18 der Firma Süd | abgelehnt |\n| Abgemeldet | ohne Sitzung wird B18 angefragt | abgelehnt — zum Login |\n\n**Nur das eigene Objekt ist im Lesetest erlaubt. Der Server prüft Nutzer, Firma und Objekt bei jeder Anfrage. Das Verstecken einer Zeile im Browser genügt nicht.**\n\n## Die Gegenprobe: nur ausgeblendet\n\nDie Zeile B18 wird im Browser nur ausgeblendet, der Server liefert sie trotzdem. Dann kann jeder, der die Adresse der Anfrage kennt, sie direkt abrufen. Erst wenn der Server selbst prüft, genügt es nicht mehr, die Adresse zu kennen.\n\n## Das nimmst du mit\n\n- Authentifizierung klärt, wer du bist. Autorisierung klärt, was du darfst.\n- Der Server prüft Nutzer, Firma und Objekt bei jeder Anfrage.\n- Getestet wird dreifach: eigenes Objekt, fremdes Objekt, abgemeldet.\n- Ausblenden im Browser ist kein Schutz.\n\n## Übertragung\n\nWelche drei Testfälle — eigenes Objekt, fremdes Objekt, abgemeldet — würdest du für eine Anwendung aus deinem Umfeld aufschreiben?\n",
+  "next": "12.09",
+  "content": {
+    "fps": 30,
+    "ton": "sprecher",
+    "szenen": [
+      {
+        "id": "titel",
+        "art": "titel",
+        "dauer": 10,
+        "kapitel": "Einstieg",
+        "kennung": "12.08",
+        "titel": "Benutzerkonten, Authentifizierung und Sicherheit",
+        "untertitel": "Eingeloggt ist nicht berechtigt",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Wer sich anmeldet, hat bewiesen, wer er ist."
+          },
+          {
+            "at": 4.4,
+            "text": "Was er sehen und tun darf, ist eine zweite Frage."
+          }
+        ]
+      },
+      {
+        "id": "fall",
+        "art": "fallstudie",
+        "dauer": 16,
+        "kapitel": "Der Praxisfall",
+        "ueberschrift": "Ein Testfall",
+        "absender": "Testumgebung",
+        "nachricht": "Testkonto A gehört zu Firma Nord, Anfrage B18 zu Firma Süd.",
+        "markierung": "Anfrage B18 zu Firma Süd",
+        "notizen": [
+          {
+            "at": 4.1,
+            "text": "Konto A: Firma Nord"
+          },
+          {
+            "at": 6.699999999999999,
+            "text": "B18: Firma Süd"
+          }
+        ],
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Ein Fall aus einer Testumgebung."
+          },
+          {
+            "at": 4.1,
+            "text": "Testkonto A gehört zu Firma Nord, Anfrage B18 zu Firma Süd."
+          },
+          {
+            "at": 9.9,
+            "text": "Konto A ist angemeldet. Darf es die Anfrage B18 lesen?"
+          }
+        ]
+      },
+      {
+        "id": "denkpause",
+        "art": "frage",
+        "dauer": 12,
+        "ueberschrift": "Denkpause",
+        "haltepunkt": true,
+        "frage": "Darf das angemeldete Konto A die Anfrage B18 lesen — und wer entscheidet das?",
+        "hinweis": "Drei Fälle: eigenes Objekt, fremdes Objekt, abgemeldet.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Halte hier für einen Moment an."
+          },
+          {
+            "at": 4.0,
+            "text": "Erstelle eine Testmatrix für eigenes Objekt, fremdes Objekt und abgemeldeten Zugriff."
+          }
+        ]
+      },
+      {
+        "id": "zwei-fragen",
+        "art": "vergleich",
+        "dauer": 21,
+        "kapitel": "Zwei Fragen",
+        "ueberschrift": "Zwei verschiedene Fragen",
+        "etikett": "Im Fall",
+        "spalten": [
+          {
+            "titel": "Authentifizierung",
+            "kern": "Wer bist du? Geprüft beim Login.",
+            "urteil": "Konto A — bestätigt.",
+            "ton": "lernen"
+          },
+          {
+            "titel": "Autorisierung",
+            "kern": "Was darfst du? Geprüft bei jeder Anfrage.",
+            "urteil": "B18 gehört zu Süd — nicht erlaubt.",
+            "ton": "regel"
+          }
+        ],
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Authentifizierung fragt: Wer bist du? Das klärt der Login."
+          },
+          {
+            "at": 6.0,
+            "text": "Autorisierung fragt: Was darfst du? Das muss bei jeder einzelnen Anfrage geklärt werden."
+          },
+          {
+            "at": 14.0,
+            "text": "Konto A ist bestätigt. Erlaubt ist ihm B18 damit noch nicht."
+          }
+        ]
+      },
+      {
+        "id": "weg",
+        "art": "prozess",
+        "dauer": 25,
+        "kapitel": "Login, Sitzung, Rolle",
+        "ueberschrift": "Vom Login zur Anfrage",
+        "schritte": [
+          {
+            "titel": "Login",
+            "text": "Name und Passwort werden geprüft.",
+            "ton": "lernen"
+          },
+          {
+            "titel": "Sitzung",
+            "text": "Der Server merkt sich: Das ist Konto A.",
+            "ton": "tief"
+          },
+          {
+            "titel": "Rolle",
+            "text": "Konto A gehört zu Firma Nord.",
+            "ton": "generativ"
+          },
+          {
+            "titel": "Ablauf",
+            "text": "Endet nach einer Zeit oder beim Abmelden.",
+            "ton": "regel"
+          }
+        ],
+        "fazit": "Die Sitzung sagt, wer anfragt — nicht, was erlaubt ist.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Der Weg dorthin hat vier Stationen."
+          },
+          {
+            "at": 4.0,
+            "text": "Beim Login werden Name und Passwort geprüft."
+          },
+          {
+            "at": 7.9,
+            "text": "Danach gibt es eine Sitzung: Der Server merkt sich, dass hier Konto A arbeitet."
+          },
+          {
+            "at": 14.3,
+            "text": "Zum Konto gehören eine Rolle und eine Firma: hier Firma Nord."
+          },
+          {
+            "at": 19.4,
+            "text": "Und die Sitzung läuft ab — nach einer Zeit oder beim Abmelden."
+          }
+        ]
+      },
+      {
+        "id": "pruefung",
+        "art": "prozess",
+        "dauer": 18,
+        "kapitel": "Die Prüfung",
+        "ueberschrift": "Die Prüfung bei jeder Anfrage",
+        "schritte": [
+          {
+            "titel": "Nutzer",
+            "text": "Gibt es eine gültige Sitzung?",
+            "ton": "lernen"
+          },
+          {
+            "titel": "Firma",
+            "text": "Zu welcher Firma gehört das Konto?",
+            "ton": "generativ"
+          },
+          {
+            "titel": "Objekt",
+            "text": "Gehört das Objekt zu dieser Firma?",
+            "ton": "regel"
+          }
+        ],
+        "fazit": "Drei Prüfungen — auf dem Server, jedes Mal.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Der Server prüft Nutzer, Firma und Objekt bei jeder Anfrage."
+          },
+          {
+            "at": 5.5,
+            "text": "Gibt es eine gültige Sitzung?"
+          },
+          {
+            "at": 9.0,
+            "text": "Zu welcher Firma gehört das Konto?"
+          },
+          {
+            "at": 12.5,
+            "text": "Und gehört das angefragte Objekt zu dieser Firma?"
+          }
+        ]
+      },
+      {
+        "id": "matrix",
+        "art": "vergleich",
+        "dauer": 14,
+        "kapitel": "Auflösung",
+        "ueberschrift": "Die Testmatrix",
+        "etikett": "Erwartet",
+        "spalten": [
+          {
+            "titel": "Eigenes Objekt",
+            "kern": "Konto A liest eine Anfrage der Firma Nord.",
+            "urteil": "Erlaubt.",
+            "ton": "lernen"
+          },
+          {
+            "titel": "Fremdes Objekt",
+            "kern": "Konto A liest B18 der Firma Süd.",
+            "urteil": "Abgelehnt.",
+            "ton": "regel"
+          },
+          {
+            "titel": "Abgemeldet",
+            "kern": "Ohne Sitzung wird B18 angefragt.",
+            "urteil": "Abgelehnt — zum Login.",
+            "ton": "tief"
+          }
+        ],
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Daraus ergibt sich die Testmatrix."
+          },
+          {
+            "at": 4.0,
+            "text": "Nur das eigene Objekt ist im Lesetest erlaubt."
+          },
+          {
+            "at": 8.1,
+            "text": "Das fremde Objekt wird abgelehnt, der abgemeldete Zugriff ebenso."
+          }
+        ]
+      },
+      {
+        "id": "gegenprobe",
+        "art": "vergleich",
+        "dauer": 21,
+        "ueberschrift": "Gegenprobe: nur ausgeblendet",
+        "etikett": "Folge",
+        "spalten": [
+          {
+            "titel": "Im Browser versteckt",
+            "kern": "Die Zeile fehlt in der Anzeige — der Server liefert sie trotzdem.",
+            "urteil": "Wer die Adresse kennt, kommt heran.",
+            "ton": "generativ"
+          },
+          {
+            "titel": "Auf dem Server geprüft",
+            "kern": "Der Server liefert B18 nur an Firma Süd.",
+            "urteil": "Die Adresse zu kennen, genügt nicht.",
+            "ton": "lernen"
+          }
+        ],
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Die Gegenprobe: Die Zeile B18 wird im Browser nur ausgeblendet."
+          },
+          {
+            "at": 6.4,
+            "text": "Das Verstecken einer Zeile im Browser genügt nicht."
+          },
+          {
+            "at": 11.4,
+            "text": "Wer die Adresse der Anfrage kennt, kann sie direkt abrufen — wenn der Server nicht selbst prüft."
+          }
+        ]
+      },
+      {
+        "id": "fazit",
+        "art": "zusammenfassung",
+        "dauer": 21,
+        "kapitel": "Zusammenfassung",
+        "ueberschrift": "Das nimmst du mit",
+        "punkte": [
+          "Authentifizierung klärt, wer du bist. Autorisierung klärt, was du darfst.",
+          "Der Server prüft Nutzer, Firma und Objekt bei jeder Anfrage.",
+          "Getestet wird dreifach: eigenes Objekt, fremdes Objekt, abgemeldet.",
+          "Ausblenden im Browser ist kein Schutz."
+        ],
+        "ausblick": "Weiter mit 12.09 · Eine eigene Webanwendung entwickeln – Teil 1",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Authentifizierung klärt, wer du bist. Autorisierung klärt, was du darfst."
+          },
+          {
+            "at": 6.4,
+            "text": "Der Server prüft Nutzer, Firma und Objekt bei jeder Anfrage."
+          },
+          {
+            "at": 11.5,
+            "text": "Getestet wird dreifach: eigenes Objekt, fremdes Objekt, abgemeldet."
+          },
+          {
+            "at": 17.0,
+            "text": "Ausblenden im Browser ist kein Schutz."
+          }
+        ]
+      },
+      {
+        "id": "transfer",
+        "art": "frage",
+        "dauer": 14,
+        "kapitel": "Übertragung",
+        "ueberschrift": "Jetzt dein Fall",
+        "haltepunkt": false,
+        "frage": "Welche drei Testfälle — eigenes Objekt, fremdes Objekt, abgemeldet — würdest du für eine Anwendung aus deinem Umfeld aufschreiben?",
+        "hinweis": "Nimm einen eigenen Fall und ersetze die Angaben durch erfundene.",
+        "sprecher": [
+          {
+            "at": 0.5,
+            "text": "Nimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele."
+          },
+          {
+            "at": 6.9,
+            "text": "Welche drei Testfälle würdest du für eine Anwendung aus deinem Umfeld aufschreiben?"
+          }
+        ]
+      }
+    ]
+  }
+}
