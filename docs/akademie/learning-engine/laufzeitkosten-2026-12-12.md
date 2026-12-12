@@ -1,6 +1,6 @@
 # Laufzeitkosten-Test
 
-Stand: 2026-12-12T04:54:45.200Z · Server: http://localhost:3123 · 41 Lektion(en) · 29 gesperrte KI-Dienste
+Stand: 2026-12-12T06:03:50.229Z · Server: http://localhost:3123 · 45 Lektion(en) · 29 gesperrte KI-Dienste
 
 **Ergebnis: kein Verstoß.** Kein Aufruf eines KI-Dienstes, kein Schlüssel im Browser, die Bühnen laufen ohne Netz.
 
@@ -20,10 +20,11 @@ Stand: 2026-12-12T04:54:45.200Z · Server: http://localhost:3123 · 41 Lektion(e
 | [TEST] 04.02 · Zeitmanagement und Tagesplanung | 70 | keine | 7 | 7 | keine |
 | [TEST] 04.07 · Dein persönliches KI-Produktivitätssystem | 70 | keine | 7 | 7 | keine |
 | [TEST] 05.06 · Wissensmanagement und interne Dokumentation | 70 | keine | 7 | 7 | keine |
-| [TEST] 06.06 · Markenidentität und konsistente Inhalte | 68 | keine | 8 | 8 | keine |
+| [TEST] 06.06 · Markenidentität und konsistente Inhalte | 70 | keine | 8 | 8 | keine |
 | [TEST] 07.02 · Markt- und Wettbewerbsanalysen | 72 | keine | 3 | 3 | keine |
 | [TEST] 07.08 · Marketingdaten analysieren und optimieren | 70 | keine | 6 | 6 | keine |
 | [TEST] 08.01 · KI entlang der Customer Journey | 72 | keine | 3 | 3 | keine |
+| [TEST] 08.04 · Verkaufsgespräche und Einwandbehandlung | 70 | keine | 4 | 3 | keine |
 | [TEST] 09.03 · Bewerbungsprozesse und Interviewvorbereitung | 61 | keine | 3 | 3 | keine |
 | [TEST] 09.04 · Onboarding und Mitarbeiterentwicklung | 70 | keine | 7 | 7 | keine |
 | [TEST] 10.01 · Was Automatisierung wirklich bedeutet | 61 | keine | 3 | 3 | keine |
@@ -40,12 +41,15 @@ Stand: 2026-12-12T04:54:45.200Z · Server: http://localhost:3123 · 41 Lektion(e
 | [TEST] 12.05 · Von der Idee zum professionellen Softwarekonzept | 70 | keine | 7 | 7 | keine |
 | [TEST] 12.08 · Benutzerkonten, Authentifizierung und Sicherheit | 72 | keine | 3 | 3 | keine |
 | [TEST] 13.02 · DSGVO und der europäische AI Act | 61 | keine | 3 | 3 | keine |
+| [TEST] 13.03 · Urheberrecht und KI-generierte Inhalte | 59 | keine | 4 | 4 | keine |
 | [TEST] 13.04 · Deepfakes, Manipulation und Desinformation | 61 | keine | 3 | 3 | keine |
+| [TEST] 13.05 · Prompt Injection und KI-Sicherheitsrisiken | 57 | keine | 4 | 4 | keine |
 | [TEST] 14.01 · Den eigenen KI-Reifegrad bestimmen | 70 | keine | 6 | 6 | keine |
 | [TEST] 14.02 · Potenziale und Anwendungsfälle identifizieren | 70 | keine | 8 | 8 | keine |
 | [TEST] 14.03 · Wirtschaftlichkeit und KI-ROI berechnen | 70 | keine | 6 | 6 | keine |
 | [TEST] 14.06 · Mitarbeiter, Change Management und KI-Kompetenz | 72 | keine | 3 | 3 | keine |
 | [TEST] 15.02 · Das große KI-Abschlussprojekt | 70 | keine | 7 | 7 | keine |
+| [TEST] 15.03 · Vorbereitung auf den finalen Wissenstest | 70 | keine | 4 | 4 | keine |
 | [TEST] 15.04 · Dein persönlicher Plan für die nächsten 90 Tage | 70 | keine | 7 | 7 | keine |
 
 ## Gewöhnliche Anfragen der Academy
@@ -199,7 +203,7 @@ Ohne Netz versucht (und gescheitert, ohne die Bühne zu stören):
 
 ### [TEST] 06.06 · Markenidentität und konsistente Inhalte
 
-- 44 × Seitenwechsel (Vorabladen)
+- 46 × Seitenwechsel (Vorabladen)
 - 19 × ausgelieferter Code und Schrift
 - 2 × Anmeldung
 - 1 × Seite oder Datei
@@ -235,6 +239,17 @@ Ohne Netz versucht (und gescheitert, ohne die Bühne zu stören):
 - 2 × Seite oder Datei
 - 2 × Anmeldung
 - 1 × Academy-Schnittstelle /api/akademie/lektionsasset
+- 1 × Serveraktion (Speichern, Fortschritt)
+
+### [TEST] 08.04 · Verkaufsgespräche und Einwandbehandlung
+
+- 46 × Seitenwechsel (Vorabladen)
+- 19 × ausgelieferter Code und Schrift
+- 2 × Anmeldung
+- 1 × Seite oder Datei
+- 1 × Serveraktion (Speichern, Fortschritt)
+
+Ohne Netz versucht (und gescheitert, ohne die Bühne zu stören):
 - 1 × Serveraktion (Speichern, Fortschritt)
 
 ### [TEST] 09.03 · Bewerbungsprozesse und Interviewvorbereitung
@@ -391,6 +406,17 @@ Ohne Netz versucht (und gescheitert, ohne die Bühne zu stören):
 - 1 × Academy-Schnittstelle /api/akademie/lektionsasset
 - 1 × Serveraktion (Speichern, Fortschritt)
 
+### [TEST] 13.03 · Urheberrecht und KI-generierte Inhalte
+
+- 36 × Seitenwechsel (Vorabladen)
+- 18 × ausgelieferter Code und Schrift
+- 2 × Anmeldung
+- 1 × Seite oder Datei
+- 1 × Serveraktion (Speichern, Fortschritt)
+
+Ohne Netz versucht (und gescheitert, ohne die Bühne zu stören):
+- 1 × Serveraktion (Speichern, Fortschritt)
+
 ### [TEST] 13.04 · Deepfakes, Manipulation und Desinformation
 
 - 36 × Seitenwechsel (Vorabladen)
@@ -398,6 +424,17 @@ Ohne Netz versucht (und gescheitert, ohne die Bühne zu stören):
 - 2 × Seite oder Datei
 - 2 × Anmeldung
 - 1 × Academy-Schnittstelle /api/akademie/lektionsasset
+- 1 × Serveraktion (Speichern, Fortschritt)
+
+### [TEST] 13.05 · Prompt Injection und KI-Sicherheitsrisiken
+
+- 34 × Seitenwechsel (Vorabladen)
+- 18 × ausgelieferter Code und Schrift
+- 2 × Anmeldung
+- 1 × Seite oder Datei
+- 1 × Serveraktion (Speichern, Fortschritt)
+
+Ohne Netz versucht (und gescheitert, ohne die Bühne zu stören):
 - 1 × Serveraktion (Speichern, Fortschritt)
 
 ### [TEST] 14.01 · Den eigenen KI-Reifegrad bestimmen
@@ -443,6 +480,17 @@ Ohne Netz versucht (und gescheitert, ohne die Bühne zu stören):
 - 1 × Serveraktion (Speichern, Fortschritt)
 
 ### [TEST] 15.02 · Das große KI-Abschlussprojekt
+
+- 46 × Seitenwechsel (Vorabladen)
+- 19 × ausgelieferter Code und Schrift
+- 2 × Anmeldung
+- 1 × Seite oder Datei
+- 1 × Serveraktion (Speichern, Fortschritt)
+
+Ohne Netz versucht (und gescheitert, ohne die Bühne zu stören):
+- 1 × Serveraktion (Speichern, Fortschritt)
+
+### [TEST] 15.03 · Vorbereitung auf den finalen Wissenstest
 
 - 46 × Seitenwechsel (Vorabladen)
 - 19 × ausgelieferter Code und Schrift

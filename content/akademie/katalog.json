@@ -231,7 +231,7 @@
       "kernkonzept": "Verzweigte Dialoge mit Preis-, Vertrauens- und Bedarfseinwänden; vorbereitete Reaktionen und Erläuterungen.",
       "abnahme": "Einwände durch Rückfragen klären statt Druck auszuüben.",
       "vorlage": "szenario",
-      "vorlageGebaut": false
+      "vorlageGebaut": true
     },
     {
       "id": "08.07",
@@ -509,7 +509,7 @@
       "kernkonzept": "Vorbereitete Fälle mit Lizenzbedingungen, Eingaben, Ausgaben und Nutzungskontext vergleichen.",
       "abnahme": "Offene Rechtsfragen erkennen; keine individuelle Rechtsberatung.",
       "vorlage": "szenario",
-      "vorlageGebaut": false,
+      "vorlageGebaut": true,
       "rechtspruefung": true
     },
     {
@@ -531,8 +531,8 @@
       "arbeitstitel": "AI Security Lab",
       "kernkonzept": "Isolierte fiktive Dokumente mit widersprüchlichen Anweisungen; Daten- und Befehlsgrenzen, Freigaben.",
       "abnahme": "Manipulation erkennen; keine echten Systeme oder Geheimnisse verwenden.",
-      "vorlage": "sicherheit",
-      "vorlageGebaut": false,
+      "vorlage": "szenario",
+      "vorlageGebaut": true,
       "rechtspruefung": true
     },
     {
@@ -599,7 +599,7 @@
       "kernkonzept": "Modulübergreifende Unternehmensfälle mit vorbereiteten Erläuterungen und Alternativen.",
       "abnahme": "Fehler im Gesamtprozess erkennen; rechtlich separat schaltbar.",
       "vorlage": "szenario",
-      "vorlageGebaut": false,
+      "vorlageGebaut": true,
       "rechtspruefung": true
     },
     {

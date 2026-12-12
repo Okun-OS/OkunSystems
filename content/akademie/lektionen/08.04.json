@@ -1,0 +1,744 @@
+{
+  "id": "08.04",
+  "moduleId": "08",
+  "type": "interactive",
+  "template": "szenario",
+  "version": 1,
+  "status": "draft",
+  "locale": "de-DE",
+  "title": "Verkaufsgespräche und Einwandbehandlung",
+  "workingTitle": "Sales Conversation Simulator",
+  "practiceCase": "Was bedeutet zu teuer?",
+  "minutes": 10,
+  "learningObjectives": [
+    "Du klärst einen Preiseinwand mit einer Rückfrage, bevor du antwortest.",
+    "Du unterscheidest eine Budgetgrenze von einem unklaren Nutzen und wählst für jeden Fall den passenden zweiten Zug.",
+    "Du erkennst, was ein Nachlass oder eine Frist an dieser Stelle kostet — und was sie offen lassen."
+  ],
+  "sections": [
+    {
+      "type": "intro",
+      "title": "Einstieg",
+      "problem": "Eine Kundin sagt „Das ist für uns zu teuer“.",
+      "body": "Der Satz fällt in fast jedem Verkaufsgespräch, und fast immer folgt darauf eines von zwei Dingen: ein Nachlass oder eine Verteidigung des Preises.\n\nHalte hier einen Moment an: **Was weißt du in diesem Augenblick über die Kundin — und was nimmst du nur an?**\n\nAngebot, Beträge und Antworten in dieser Lektion sind erfunden."
+    },
+    {
+      "type": "explain",
+      "title": "Ein Einwand ist eine halbe Auskunft",
+      "body": "„Zu teuer“ kann mindestens drei Dinge heißen:\n\n- **Die Summe fehlt.** Der Wunsch ist da, der Rahmen nicht.\n- **Der Nutzen ist unklar.** Das Geld wäre da, der Grund nicht.\n- **Das Vertrauen fehlt.** Es geht um eine Erfahrung, nicht um einen Betrag.\n\nVon außen klingen alle drei gleich. Deshalb kommt vor jeder Antwort eine **Rückfrage** — eine, die Möglichkeiten nennt und trotzdem Platz für eine andere lässt.\n\nErst danach entscheidet sich der zweite Zug: den **Umfang** anpassen, einen **Arbeitsablauf** zeigen oder **weiterfragen**. Ein Nachlass passt zu keinem der drei Fälle, solange du nicht weißt, welcher es ist. Und Druck klärt nichts: Er ersetzt eine offene Frage durch eine geschlossene Tür."
+    },
+    {
+      "type": "stage",
+      "title": "Das Gespräch",
+      "instruction": "Vier Schritte. Links steht das Gespräch: An jeder Station wählst du eine Antwort und liest, was daraufhin geschieht und warum — danach auch, wohin die anderen Antworten geführt hätten. Rechts siehst du, was sich dadurch geändert hat, und die Gesprächsnotiz füllt sich. Jeden Schritt kannst du zurücknehmen. Drei Verläufe mit verschiedenen Ursachen lassen sich oben wählen; das Protokoll kannst du als Textdatei mitnehmen."
+    },
+    {
+      "type": "transfer",
+      "title": "Übertragung",
+      "question": "Nimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele. Was würdest du genauso machen, und an welcher Stelle brauchst du eine andere Entscheidung?",
+      "hint": "Nimm den Einwand, den du selbst am häufigsten hörst: Welche zwei Dinge kann er bedeuten — und mit welcher Frage fändest du es heraus?"
+    }
+  ],
+  "assets": [],
+  "runtimeAi": false,
+  "completionPolicy": "self_mark",
+  "featureFlags": [
+    "interaktive_lektionen"
+  ],
+  "sources": [
+    {
+      "title": "Produktionsmappe 08.04 · Arbeitsfassung 01",
+      "note": "Praxisfall „Was bedeutet zu teuer?“, Auftrag und Musterlösung. Die Mappe nennt keine externe Quelle. Vermerk der Mappe: Bewertungsfunktionen nur nach Freigabe."
+    }
+  ],
+  "review": {
+    "editorial": false,
+    "technical": false,
+    "legal": false
+  },
+  "alternative": "# Verkaufsgespräche und Einwandbehandlung\n\n## Der Praxisfall: Was bedeutet zu teuer?\n\n**Eine Kundin sagt „Das ist für uns zu teuer“.**\n\nDie Aufgabe: Spiele zwei Gesprächsverläufe durch, einmal mit Budgetgrenze und einmal mit unklarem Nutzen.\n\nAngebot, Beträge und Antworten sind erfunden: ein Paket aus Vorlagen (900 Euro), Schulung (2.000 Euro) und sechs Wochen Begleitung (1.300 Euro), zusammen 4.200 Euro.\n\n## Der erste Zug\n\n**„Geht es um die verfügbare Summe oder ist der Nutzen noch unklar?“**\n\n„Zu teuer“ ist kein Grund, sondern ein Ergebnis. Solange du nicht weißt, was dahintersteckt, ist jede Antwort geraten.\n\n## Zwei Verläufe\n\n| | Die Summe ist begrenzt | Der Nutzen ist unklar |\n| --- | --- | --- |\n| Antwort auf die Rückfrage | „Wir haben für dieses Jahr 3.000 Euro, mehr ist nicht freigegeben.“ | „Die Summe wäre da. Ich sehe nur nicht, was sich für uns ändert.“ |\n| Zweiter Zug | Den Umfang prüfen: Vorlagen und Schulung jetzt (2.900 Euro), die Begleitung als Option für das nächste Jahr | Einen konkreten Arbeitsablauf zeigen: eine eigene Anfrage vom Eingang bis zur Antwort, wie jetzt und mit den Vorlagen |\n| Was sich ändert | Was geliefert wird — nicht der Preis je Baustein | Nichts am Angebot — die Kundin sieht, was es am Montag bedeutet |\n\n**Beim Budget prüfen wir den Umfang. Beim Nutzen zeigen wir einen konkreten Arbeitsablauf.**\n\nVertauscht helfen beide Züge nicht: Ein Arbeitsablauf schafft kein Budget, und ein kleinerer Umfang macht keinen Nutzen sichtbar.\n\n## Gegenprobe: Nachlass und Frist\n\n| Antwort | Was daraufhin geschieht | Was du danach weißt |\n| --- | --- | --- |\n| „Ich kann Ihnen zehn Prozent Nachlass geben.“ | Die Kundin lehnt ab oder zögert. | Nicht mehr als vorher — und dein Preis wirkt verhandelbar. |\n| „Das Angebot gilt nur noch bis Freitag.“ | Die Kundin geht auf Abstand. | Nichts über den Einwand. |\n\nBeide Wege lassen sich mit derselben Rückfrage noch retten, nur später und teurer. Wer stattdessen nachlegt, beendet das Gespräch selbst.\n\n## Der dritte Fall\n\nDie Kundin antwortet auf die Rückfrage: „Weder noch. Wir haben letztes Jahr für etwas Ähnliches bezahlt, und danach lag es in der Schublade.“ Die Frage war nicht richtig geraten, aber offen genug für das Dritte. Darauf antwortet kein Preis, sondern eine zweite Frage: Woran lag es? Die Antwort — nach der Schulung war niemand mehr da — führt zum nächsten Schritt: mit der Begleitung beginnen und nach vier Wochen gemeinsam prüfen, ob das Team die Vorlagen nutzt.\n\n## Was dieses Szenario nicht kann\n\n- Jede Antwort der Kundin ist vorbereitet. Ein echtes Gespräch hat mehr als drei Möglichkeiten — und ein Gegenüber, das anders reagieren kann.\n- „Klarheit“, „Druck“ und „Vertrauen“ sind Hilfen zum Vergleichen zweier Wege, keine Messwerte.\n- Die Lektion bewertet dein Gespräch nicht. Sie zeigt, wohin ein Zug in diesem Fall führt.\n- Eine Rückfrage ist kein Kunstgriff. Wer fragt und danach doch nur drückt, verliert mehr als ohne Frage.\n- Angebot, Beträge und Antworten sind erfunden.\n\n## Übertragung\n\nNimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele. Was würdest du genauso machen, und an welcher Stelle brauchst du eine andere Entscheidung?\n",
+  "content": {
+    "hinweis": "Ein vorbereiteter Fall mit festen Antworten — kein Gesprächspartner und kein Verkaufstraining mit Bewertung. Niemand spielt die Kundin; jede ihrer Antworten steht in der Lektion. Angebot und Beträge sind erfunden.",
+    "groessen": [
+      {
+        "key": "klarheit",
+        "label": "Klarheit über den Einwand",
+        "start": 0,
+        "min": 0,
+        "max": 3,
+        "gut": "hoch",
+        "erklaerung": "Wie gut du weißt, was hinter „zu teuer“ steckt."
+      },
+      {
+        "key": "vertrauen",
+        "label": "Vertrauen",
+        "start": 2,
+        "min": 0,
+        "max": 4,
+        "gut": "hoch",
+        "erklaerung": "Ob die Kundin dir nach diesem Gespräch noch etwas sagt."
+      },
+      {
+        "key": "druck",
+        "label": "Druck auf die Kundin",
+        "start": 0,
+        "min": 0,
+        "max": 4,
+        "gut": "niedrig",
+        "erklaerung": "Was sie entscheiden soll, bevor sie es kann."
+      }
+    ],
+    "zugarten": [
+      {
+        "key": "rueckfrage",
+        "label": "Rückfrage",
+        "ton": "gut"
+      },
+      {
+        "key": "umfang",
+        "label": "Umfang prüfen",
+        "ton": "gut"
+      },
+      {
+        "key": "ablauf",
+        "label": "Arbeitsablauf zeigen",
+        "ton": "gut"
+      },
+      {
+        "key": "rechtfertigung",
+        "label": "Rechtfertigung",
+        "ton": "neutral"
+      },
+      {
+        "key": "rabatt",
+        "label": "Nachlass",
+        "ton": "heikel"
+      },
+      {
+        "key": "druck",
+        "label": "Druck",
+        "ton": "heikel"
+      }
+    ],
+    "vermerktitel": "Gesprächsnotiz",
+    "vermerk": [
+      {
+        "key": "einwand",
+        "label": "Der Einwand im Wortlaut"
+      },
+      {
+        "key": "ursache",
+        "label": "Was dahintersteckt"
+      },
+      {
+        "key": "schritt",
+        "label": "Nächster Schritt"
+      }
+    ],
+    "verlaeufe": [
+      {
+        "id": "budget",
+        "titel": "Die Summe ist begrenzt",
+        "beschreibung": "Die Kundin hat für dieses Jahr einen festen Rahmen. Das weißt du am Anfang nicht — du hörst nur den Einwand.",
+        "start": "b1"
+      },
+      {
+        "id": "nutzen",
+        "titel": "Der Nutzen ist unklar",
+        "beschreibung": "Die Kundin könnte zahlen. Sie sieht nur noch nicht, wofür. Auch das weißt du am Anfang nicht.",
+        "start": "n1"
+      },
+      {
+        "id": "vertrauen",
+        "titel": "Das Vertrauen fehlt",
+        "beschreibung": "Derselbe Satz, eine dritte Ursache: Die Kundin hat mit etwas Ähnlichem eine schlechte Erfahrung gemacht.",
+        "start": "v1"
+      }
+    ],
+    "stationen": [
+      {
+        "id": "b1",
+        "titel": "Der Einwand",
+        "quelle": "Die Kundin",
+        "lage": "Du hast ein Paket aus drei Bausteinen angeboten: Vorlagen für 900 Euro, eine Schulung für 2.000 Euro und sechs Wochen Begleitung für 1.300 Euro — zusammen 4.200 Euro. Die Kundin liest die letzte Zeile, legt das Blatt hin und sagt: „Das ist für uns zu teuer.“",
+        "frage": "Was antwortest du?",
+        "moeglichkeiten": [
+          {
+            "id": "frage",
+            "text": "Nachfragen: „Geht es um die verfügbare Summe oder ist der Nutzen noch unklar?“",
+            "art": "rueckfrage",
+            "folge": "Die Kundin überlegt kurz. „Ehrlich gesagt: die Summe. Wir haben für dieses Jahr 3.000 Euro freigegeben, mehr ist nicht da.“",
+            "begruendung": "„Zu teuer“ ist kein Grund, sondern ein Ergebnis. Dahinter kann eine feste Summe stehen, ein Nutzen, den die Kundin noch nicht sieht, oder etwas Drittes. Die Frage nennt zwei Möglichkeiten und lässt Raum für eine dritte — und erst die Antwort entscheidet, was du als Nächstes tust.",
+            "weiter": "b2",
+            "wirkung": {
+              "klarheit": 2,
+              "vertrauen": 1
+            },
+            "notiz": [
+              {
+                "feld": "einwand",
+                "text": "„Das ist für uns zu teuer.“"
+              },
+              {
+                "feld": "ursache",
+                "text": "Budgetgrenze: 3.000 Euro in diesem Jahr"
+              }
+            ]
+          },
+          {
+            "id": "nachlass",
+            "text": "Entgegenkommen: „Ich kann Ihnen zehn Prozent Nachlass geben.“",
+            "art": "rabatt",
+            "folge": "„Danke — aber das hilft uns nicht. Es bleibt über dem, was wir haben.“ Du weißt jetzt, dass es ums Geld geht. Um wie viel, weißt du nicht.",
+            "begruendung": "Ein Nachlass beantwortet eine Frage, die niemand gestellt hat. Du weißt danach nicht mehr als vorher — und dein Preis wirkt verhandelbar, bevor klar ist, ob er überhaupt das Problem war.",
+            "weiter": "b1x",
+            "wirkung": {
+              "vertrauen": -1
+            },
+            "notiz": [
+              {
+                "feld": "einwand",
+                "text": "„Das ist für uns zu teuer.“"
+              }
+            ]
+          },
+          {
+            "id": "frist",
+            "text": "Nachdruck: „Das Angebot gilt in dieser Form nur noch bis Freitag.“",
+            "art": "druck",
+            "folge": "Die Kundin lehnt sich zurück. „Dann wird es bis Freitag wohl nichts.“",
+            "begruendung": "Eine Frist macht aus einem offenen Einwand eine Entscheidung unter Druck. Wer „zu teuer“ sagt, hat ein Problem genannt; wer mit einer Frist antwortet, hat es überhört.",
+            "weiter": "b1x",
+            "wirkung": {
+              "druck": 2,
+              "vertrauen": -1
+            },
+            "notiz": [
+              {
+                "feld": "einwand",
+                "text": "„Das ist für uns zu teuer.“"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "b1x",
+        "titel": "Zweiter Anlauf",
+        "quelle": "Die Kundin",
+        "lage": "Die Kundin schaut auf die Uhr. Der Einwand steht noch im Raum, und du weißt nicht mehr über ihn als vor fünf Minuten.",
+        "frage": "Wie machst du weiter?",
+        "moeglichkeiten": [
+          {
+            "id": "zurueck",
+            "text": "Zurückgehen: „Darf ich noch einmal ansetzen? Geht es um die verfügbare Summe oder ist der Nutzen noch unklar?“",
+            "art": "rueckfrage",
+            "folge": "„Die Summe. Wir haben für dieses Jahr 3.000 Euro, mehr ist nicht freigegeben.“ Sie klingt knapper als am Anfang.",
+            "begruendung": "Die Frage kommt spät, aber sie kommt. Ein Gespräch verträgt einen Fehlstart, wenn danach zugehört wird — nur kostet der Umweg Vertrauen, das du nicht zurückbekommst, indem du fragst.",
+            "weiter": "b2",
+            "wirkung": {
+              "klarheit": 2
+            },
+            "notiz": [
+              {
+                "feld": "ursache",
+                "text": "Budgetgrenze: 3.000 Euro in diesem Jahr"
+              }
+            ]
+          },
+          {
+            "id": "nachlegen",
+            "text": "Nachlegen: „Überlegen Sie es sich gut — so ein Angebot bekommen Sie nicht wieder.“",
+            "art": "druck",
+            "folge": "Die Kundin steht auf. „Dann ist das wohl nichts für uns. Danke für Ihre Zeit.“",
+            "begruendung": "Wer auf einen ungeklärten Einwand zweimal mit Nachdruck antwortet, beendet das Gespräch selbst. Was hinter „zu teuer“ steckte, erfährst du nicht mehr.",
+            "weiter": null,
+            "wirkung": {
+              "druck": 2,
+              "vertrauen": -1
+            }
+          }
+        ]
+      },
+      {
+        "id": "b2",
+        "titel": "Die Summe steht fest",
+        "quelle": "Die Kundin",
+        "lage": "„3.000 Euro. Darüber entscheide nicht ich, das ist der Rahmen für dieses Jahr.“ Dein Paket kostet 4.200 Euro.",
+        "frage": "Wie gehst du mit der Grenze um?",
+        "moeglichkeiten": [
+          {
+            "id": "umfang",
+            "text": "Den Umfang prüfen: „Welcher der drei Bausteine hilft Ihrem Team jetzt am meisten — und was kann warten?“",
+            "art": "umfang",
+            "folge": "Ihr geht die drei Bausteine durch. Vorlagen und Schulung braucht das Team sofort — das sind 2.900 Euro. Die Begleitung kommt als Option für das nächste Jahr ins Angebot.",
+            "begruendung": "Beim Budget prüfen wir den Umfang. Die Grenze ist echt, also passt du an, was geliefert wird — nicht, was es wert ist. Der Preis je Baustein bleibt derselbe, und die Kundin bekommt, was sie jetzt braucht.",
+            "weiter": null,
+            "wirkung": {
+              "klarheit": 1,
+              "vertrauen": 1
+            },
+            "notiz": [
+              {
+                "feld": "schritt",
+                "text": "Neues Angebot über Vorlagen und Schulung (2.900 Euro); Begleitung als Option für das nächste Jahr"
+              }
+            ]
+          },
+          {
+            "id": "alles",
+            "text": "Das ganze Paket für 3.000 Euro anbieten.",
+            "art": "rabatt",
+            "folge": "Die Kundin nimmt an. Du lieferst drei Bausteine zum Preis von zweien — und beim nächsten Angebot weiß sie, dass 4.200 Euro auch 3.000 bedeuten können.",
+            "begruendung": "Du kanntest die Ursache und hast trotzdem nur am Preis gedreht. Der Umfang ist derselbe geblieben, die Gegenleistung fehlt. Ein Nachlass ohne Grund ist eine Auskunft über deine Preise.",
+            "weiter": null,
+            "notiz": [
+              {
+                "feld": "schritt",
+                "text": "Gesamtpaket für 3.000 Euro — 1.200 Euro Nachlass ohne Gegenleistung"
+              }
+            ]
+          },
+          {
+            "id": "mehr",
+            "text": "Nachhaken: „Lässt sich nicht doch noch etwas Budget finden? Es lohnt sich wirklich.“",
+            "art": "druck",
+            "folge": "„Nein.“ Die Kundin bleibt freundlich, aber das Gespräch ist zu Ende. Einen nächsten Schritt gibt es nicht.",
+            "begruendung": "Sie hat dir die Grenze genannt, und du hast sie infrage gestellt. Wer eine klare Auskunft bekommt und sie nicht gelten lässt, wird beim nächsten Mal keine mehr bekommen.",
+            "weiter": null,
+            "wirkung": {
+              "druck": 1,
+              "vertrauen": -1
+            }
+          }
+        ]
+      },
+      {
+        "id": "n1",
+        "titel": "Der Einwand",
+        "quelle": "Die Kundin",
+        "lage": "Du hast ein Paket aus drei Bausteinen angeboten: Vorlagen für 900 Euro, eine Schulung für 2.000 Euro und sechs Wochen Begleitung für 1.300 Euro — zusammen 4.200 Euro. Die Kundin liest die letzte Zeile, legt das Blatt hin und sagt: „Das ist für uns zu teuer.“",
+        "frage": "Was antwortest du?",
+        "moeglichkeiten": [
+          {
+            "id": "frage",
+            "text": "Nachfragen: „Geht es um die verfügbare Summe oder ist der Nutzen noch unklar?“",
+            "art": "rueckfrage",
+            "folge": "„Die Summe wäre da“, sagt die Kundin. „Aber ich sehe noch nicht, was sich für uns dadurch ändert. Vorlagen haben wir schon einmal gekauft.“",
+            "begruendung": "„Zu teuer“ ist kein Grund, sondern ein Ergebnis. Dahinter kann eine feste Summe stehen, ein Nutzen, den die Kundin noch nicht sieht, oder etwas Drittes. Die Frage nennt zwei Möglichkeiten und lässt Raum für eine dritte — und erst die Antwort entscheidet, was du als Nächstes tust.",
+            "weiter": "n2",
+            "wirkung": {
+              "klarheit": 2,
+              "vertrauen": 1
+            },
+            "notiz": [
+              {
+                "feld": "einwand",
+                "text": "„Das ist für uns zu teuer.“"
+              },
+              {
+                "feld": "ursache",
+                "text": "Nutzen unklar — das Budget wäre vorhanden"
+              }
+            ]
+          },
+          {
+            "id": "nachlass",
+            "text": "Entgegenkommen: „Ich kann Ihnen zehn Prozent Nachlass geben.“",
+            "art": "rabatt",
+            "folge": "Die Kundin zögert. „Der Preis ist es gar nicht so sehr …“ Sie spricht den Satz nicht zu Ende. Du hast den Preis gesenkt und weißt immer noch nicht, was sie stört.",
+            "begruendung": "Ein Nachlass beantwortet eine Frage, die niemand gestellt hat. Du weißt danach nicht mehr als vorher — und dein Preis wirkt verhandelbar, bevor klar ist, ob er überhaupt das Problem war.",
+            "weiter": "n1x",
+            "wirkung": {
+              "vertrauen": -1
+            },
+            "notiz": [
+              {
+                "feld": "einwand",
+                "text": "„Das ist für uns zu teuer.“"
+              }
+            ]
+          },
+          {
+            "id": "frist",
+            "text": "Nachdruck: „Das Angebot gilt in dieser Form nur noch bis Freitag.“",
+            "art": "druck",
+            "folge": "„Bis Freitag kann ich das nicht entscheiden“, sagt die Kundin. „Ich weiß ja noch nicht einmal, wofür.“",
+            "begruendung": "Eine Frist macht aus einem offenen Einwand eine Entscheidung unter Druck. Wer „zu teuer“ sagt, hat ein Problem genannt; wer mit einer Frist antwortet, hat es überhört.",
+            "weiter": "n1x",
+            "wirkung": {
+              "druck": 2,
+              "vertrauen": -1
+            },
+            "notiz": [
+              {
+                "feld": "einwand",
+                "text": "„Das ist für uns zu teuer.“"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "n1x",
+        "titel": "Zweiter Anlauf",
+        "quelle": "Die Kundin",
+        "lage": "Die Kundin blättert im Angebot. Sie wirkt nicht überzeugt, und du weißt nicht, wovon.",
+        "frage": "Wie machst du weiter?",
+        "moeglichkeiten": [
+          {
+            "id": "zurueck",
+            "text": "Zurückgehen: „Darf ich noch einmal ansetzen? Geht es um die verfügbare Summe oder ist der Nutzen noch unklar?“",
+            "art": "rueckfrage",
+            "folge": "„Die Summe wäre da. Ich sehe nur nicht, was sich für uns ändert.“ Sie legt das Angebot zur Seite.",
+            "begruendung": "Die Frage kommt spät, aber sie kommt. Ein Gespräch verträgt einen Fehlstart, wenn danach zugehört wird — nur kostet der Umweg Vertrauen, das du nicht zurückbekommst, indem du fragst.",
+            "weiter": "n2",
+            "wirkung": {
+              "klarheit": 2
+            },
+            "notiz": [
+              {
+                "feld": "ursache",
+                "text": "Nutzen unklar — das Budget wäre vorhanden"
+              }
+            ]
+          },
+          {
+            "id": "nachlegen",
+            "text": "Nachlegen: „Überlegen Sie es sich gut — so ein Angebot bekommen Sie nicht wieder.“",
+            "art": "druck",
+            "folge": "Die Kundin steht auf. „Dann ist das wohl nichts für uns. Danke für Ihre Zeit.“",
+            "begruendung": "Wer auf einen ungeklärten Einwand zweimal mit Nachdruck antwortet, beendet das Gespräch selbst. Was hinter „zu teuer“ steckte, erfährst du nicht mehr.",
+            "weiter": null,
+            "wirkung": {
+              "druck": 2,
+              "vertrauen": -1
+            }
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "titel": "Der Nutzen ist unklar",
+        "quelle": "Die Kundin",
+        "lage": "„Was ändert sich für uns konkret? Im Angebot stehen drei Bausteine. Was meine Leute am Montag anders machen, steht da nicht.“",
+        "frage": "Wie antwortest du?",
+        "moeglichkeiten": [
+          {
+            "id": "ablauf",
+            "text": "Einen Arbeitsablauf zeigen: „Nehmen wir eine Anfrage von heute Morgen — ich zeige Ihnen den Weg vom Eingang bis zur Antwort, einmal wie jetzt und einmal mit den Vorlagen.“",
+            "art": "ablauf",
+            "folge": "Ihr nehmt eine echte Art von Anfrage aus ihrem Alltag. Die Kundin sieht, an welcher Stelle ihr Team heute nachfragt und wo eine Vorlage das übernimmt. „Das will ich mit zwei Kolleginnen sehen.“",
+            "begruendung": "Beim Nutzen zeigen wir einen konkreten Arbeitsablauf. Ein Nutzen, den man aufzählt, bleibt eine Behauptung; einer, den die Kundin an ihrer eigenen Anfrage sieht, ist eine Beobachtung.",
+            "weiter": null,
+            "wirkung": {
+              "klarheit": 1,
+              "vertrauen": 1
+            },
+            "notiz": [
+              {
+                "feld": "schritt",
+                "text": "Termin mit zwei Kolleginnen: ein Arbeitsablauf an einer eigenen Anfrage, 30 Minuten"
+              }
+            ]
+          },
+          {
+            "id": "liste",
+            "text": "Die Vorteile aufzählen: alle Funktionen der Vorlagen, die Inhalte der Schulung, den Umfang der Begleitung.",
+            "art": "rechtfertigung",
+            "folge": "Die Kundin hört zu und nickt. „Das klingt alles gut. Ich melde mich.“",
+            "begruendung": "Du hast ihre Frage nicht beantwortet, sondern das Angebot noch einmal vorgelesen. Sie wollte wissen, was sich am Montag ändert — und hat eine Liste bekommen.",
+            "weiter": null
+          },
+          {
+            "id": "einstieg",
+            "text": "Einen Einstiegspreis anbieten: „Dann fangen wir kleiner an — ich gebe Ihnen das Paket zum Start günstiger.“",
+            "art": "rabatt",
+            "folge": "„Günstiger ist nett“, sagt die Kundin. „Aber wofür?“ Sie nimmt das Angebot mit.",
+            "begruendung": "Ein niedrigerer Preis macht keinen Nutzen sichtbar. Du kanntest die Ursache und hast trotzdem am Preis gedreht — das Problem ist dasselbe wie vorher.",
+            "weiter": null,
+            "notiz": [
+              {
+                "feld": "schritt",
+                "text": "Einstiegspreis angeboten — der Nutzen ist weiter unklar"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "v1",
+        "titel": "Der Einwand",
+        "quelle": "Die Kundin",
+        "lage": "Du hast ein Paket aus drei Bausteinen angeboten: Vorlagen für 900 Euro, eine Schulung für 2.000 Euro und sechs Wochen Begleitung für 1.300 Euro — zusammen 4.200 Euro. Die Kundin liest die letzte Zeile, legt das Blatt hin und sagt: „Das ist für uns zu teuer.“",
+        "frage": "Was antwortest du?",
+        "moeglichkeiten": [
+          {
+            "id": "frage",
+            "text": "Nachfragen: „Geht es um die verfügbare Summe oder ist der Nutzen noch unklar?“",
+            "art": "rueckfrage",
+            "folge": "Die Kundin schüttelt den Kopf. „Weder noch, eigentlich. Wir haben letztes Jahr für etwas Ähnliches bezahlt. Danach lag es in der Schublade.“",
+            "begruendung": "„Zu teuer“ ist kein Grund, sondern ein Ergebnis. Dahinter kann eine feste Summe stehen, ein Nutzen, den die Kundin noch nicht sieht, oder etwas Drittes. Die Frage nennt zwei Möglichkeiten und lässt Raum für eine dritte — und erst die Antwort entscheidet, was du als Nächstes tust.",
+            "weiter": "v2",
+            "wirkung": {
+              "klarheit": 2,
+              "vertrauen": 1
+            },
+            "notiz": [
+              {
+                "feld": "einwand",
+                "text": "„Das ist für uns zu teuer.“"
+              },
+              {
+                "feld": "ursache",
+                "text": "Weder Summe noch Nutzen: eine schlechte Erfahrung mit einem ähnlichen Projekt"
+              }
+            ]
+          },
+          {
+            "id": "nachlass",
+            "text": "Entgegenkommen: „Ich kann Ihnen zehn Prozent Nachlass geben.“",
+            "art": "rabatt",
+            "folge": "„Das ist freundlich“, sagt die Kundin. „Aber am Preis liegt es nicht allein.“ Mehr sagt sie nicht.",
+            "begruendung": "Ein Nachlass beantwortet eine Frage, die niemand gestellt hat. Du weißt danach nicht mehr als vorher — und dein Preis wirkt verhandelbar, bevor klar ist, ob er überhaupt das Problem war.",
+            "weiter": "v1x",
+            "wirkung": {
+              "vertrauen": -1
+            },
+            "notiz": [
+              {
+                "feld": "einwand",
+                "text": "„Das ist für uns zu teuer.“"
+              }
+            ]
+          },
+          {
+            "id": "frist",
+            "text": "Nachdruck: „Das Angebot gilt in dieser Form nur noch bis Freitag.“",
+            "art": "druck",
+            "folge": "Die Kundin zieht die Augenbrauen hoch. „So etwas habe ich letztes Jahr schon einmal gehört.“",
+            "begruendung": "Eine Frist macht aus einem offenen Einwand eine Entscheidung unter Druck. Wer „zu teuer“ sagt, hat ein Problem genannt; wer mit einer Frist antwortet, hat es überhört.",
+            "weiter": "v1x",
+            "wirkung": {
+              "druck": 2,
+              "vertrauen": -1
+            },
+            "notiz": [
+              {
+                "feld": "einwand",
+                "text": "„Das ist für uns zu teuer.“"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "v1x",
+        "titel": "Zweiter Anlauf",
+        "quelle": "Die Kundin",
+        "lage": "Die Kundin ist höflich, aber merklich auf Abstand. Irgendetwas an diesem Gespräch kennt sie schon.",
+        "frage": "Wie machst du weiter?",
+        "moeglichkeiten": [
+          {
+            "id": "zurueck",
+            "text": "Zurückgehen: „Darf ich noch einmal ansetzen? Geht es um die verfügbare Summe oder ist der Nutzen noch unklar?“",
+            "art": "rueckfrage",
+            "folge": "„Weder noch. Wir haben letztes Jahr für etwas Ähnliches bezahlt, und danach lag es in der Schublade.“",
+            "begruendung": "Die Frage kommt spät, aber sie kommt. Ein Gespräch verträgt einen Fehlstart, wenn danach zugehört wird — nur kostet der Umweg Vertrauen, das du nicht zurückbekommst, indem du fragst.",
+            "weiter": "v2",
+            "wirkung": {
+              "klarheit": 2
+            },
+            "notiz": [
+              {
+                "feld": "ursache",
+                "text": "Weder Summe noch Nutzen: eine schlechte Erfahrung mit einem ähnlichen Projekt"
+              }
+            ]
+          },
+          {
+            "id": "nachlegen",
+            "text": "Nachlegen: „Überlegen Sie es sich gut — so ein Angebot bekommen Sie nicht wieder.“",
+            "art": "druck",
+            "folge": "Die Kundin steht auf. „Dann ist das wohl nichts für uns. Danke für Ihre Zeit.“",
+            "begruendung": "Wer auf einen ungeklärten Einwand zweimal mit Nachdruck antwortet, beendet das Gespräch selbst. Was hinter „zu teuer“ steckte, erfährst du nicht mehr.",
+            "weiter": null,
+            "wirkung": {
+              "druck": 2,
+              "vertrauen": -1
+            }
+          }
+        ]
+      },
+      {
+        "id": "v2",
+        "titel": "Die Erfahrung vom letzten Jahr",
+        "quelle": "Die Kundin",
+        "lage": "„Wir haben damals eine Schulung gekauft. Zwei gute Tage. Drei Wochen später hat es niemand mehr benutzt.“",
+        "frage": "Was machst du mit dieser Auskunft?",
+        "moeglichkeiten": [
+          {
+            "id": "woran",
+            "text": "Weiterfragen: „Woran lag es, dass es nach drei Wochen niemand mehr benutzt hat?“",
+            "art": "rueckfrage",
+            "folge": "„Nach der Schulung war niemand mehr da, den man fragen konnte.“ Du schlägst vor, mit der Begleitung zu beginnen und nach vier Wochen gemeinsam nachzusehen, ob das Team die Vorlagen nutzt.",
+            "begruendung": "Die Frage aus dem Auftrag nannte zwei Möglichkeiten, die Antwort war eine dritte — und genau dafür war sie gut. Der Einwand hieß „zu teuer“, gemeint war: Ich will nicht noch einmal für etwas zahlen, das liegen bleibt. Darauf antwortet kein Preis.",
+            "weiter": null,
+            "wirkung": {
+              "klarheit": 1,
+              "vertrauen": 1
+            },
+            "notiz": [
+              {
+                "feld": "schritt",
+                "text": "Mit der Begleitung beginnen; nach vier Wochen gemeinsam prüfen, ob das Team die Vorlagen nutzt"
+              }
+            ]
+          },
+          {
+            "id": "anders",
+            "text": "Versichern: „Bei uns wird das anders laufen, das kann ich Ihnen versprechen.“",
+            "art": "rechtfertigung",
+            "folge": "„Das hat der andere Anbieter auch gesagt.“ Die Kundin lächelt, aber sie nimmt das Angebot nicht wieder in die Hand.",
+            "begruendung": "Ein Versprechen ist das Einzige, was sie schon hatte. Sie hat dir gesagt, woran es lag — und du hast mit einer Behauptung geantwortet statt mit einer Frage.",
+            "weiter": null
+          },
+          {
+            "id": "probe",
+            "text": "Entgegenkommen: „Dann gebe ich Ihnen einen Nachlass, damit das Risiko für Sie kleiner ist.“",
+            "art": "rabatt",
+            "folge": "„Dann liegt es eben billiger in der Schublade“, sagt die Kundin.",
+            "begruendung": "Ihr Risiko ist nicht der Preis, sondern dass wieder niemand das Gekaufte benutzt. Ein Nachlass macht dieses Risiko nicht kleiner. Du kanntest die Ursache und hast trotzdem am Preis gedreht.",
+            "weiter": null,
+            "notiz": [
+              {
+                "feld": "schritt",
+                "text": "Nachlass angeboten — die Sorge, dass es liegen bleibt, ist dieselbe"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "ausgaenge": [
+      {
+        "id": "geklaert",
+        "titel": "Geklärt statt gedrückt",
+        "text": "Du weißt, was hinter dem Einwand steckt, und es gibt einen nächsten Schritt, der dazu passt. Der Preis je Baustein ist derselbe geblieben.",
+        "wenn": [
+          {
+            "groesse": "klarheit",
+            "mindestens": 3
+          },
+          {
+            "groesse": "druck",
+            "hoechstens": 0
+          },
+          {
+            "zugart": "rabatt",
+            "hoechstens": 0
+          },
+          {
+            "vermerk": true,
+            "mindestens": 3
+          }
+        ]
+      },
+      {
+        "id": "umweg",
+        "titel": "Auf einem Umweg geklärt",
+        "text": "Am Ende steht ein nächster Schritt, der zur Ursache passt. Der erste Zug hat trotzdem etwas gekostet: Vertrauen — oder einen Preis, der jetzt verhandelbar aussieht.",
+        "wenn": [
+          {
+            "groesse": "klarheit",
+            "mindestens": 3
+          },
+          {
+            "vermerk": true,
+            "mindestens": 3
+          }
+        ]
+      },
+      {
+        "id": "preis",
+        "titel": "Der Preis bewegt sich, das Problem bleibt",
+        "text": "Du kanntest die Ursache und hast trotzdem am Preis gedreht. Umfang, Nutzen und Vertrauen sind dieselben wie vorher — nur der Preis nicht.",
+        "wenn": [
+          {
+            "zugart": "rabatt",
+            "mindestens": 1
+          },
+          {
+            "vermerk": true,
+            "mindestens": 3
+          }
+        ]
+      },
+      {
+        "id": "abgebrochen",
+        "titel": "Das Gespräch ist zu Ende",
+        "text": "Die Kundin hat das Gespräch beendet. Was hinter „zu teuer“ steckte, weißt du nicht — und wirst es so schnell nicht erfahren.",
+        "wenn": [
+          {
+            "groesse": "druck",
+            "mindestens": 2
+          },
+          {
+            "groesse": "klarheit",
+            "hoechstens": 1
+          }
+        ]
+      },
+      {
+        "id": "erkannt",
+        "titel": "Erkannt, aber nicht genutzt",
+        "text": "Du weißt, was hinter dem Einwand steckt. Geantwortet hast du darauf nicht: Es gibt keinen nächsten Schritt, der zur Ursache passt."
+      }
+    ],
+    "grenzen": [
+      "Jede Antwort der Kundin ist vorbereitet. Ein echtes Gespräch hat mehr als drei Möglichkeiten — und ein Gegenüber, das anders reagieren kann.",
+      "„Klarheit“, „Druck“ und „Vertrauen“ sind Hilfen zum Vergleichen zweier Wege, keine Messwerte.",
+      "Die Lektion bewertet dein Gespräch nicht. Sie zeigt, wohin ein Zug in diesem Fall führt.",
+      "Eine Rückfrage ist kein Kunstgriff. Wer fragt und danach doch nur drückt, verliert mehr als ohne Frage.",
+      "Angebot, Beträge und Antworten sind erfunden."
+    ],
+    "export": {
+      "datei": "gespraechsprotokoll.md",
+      "knopf": "Protokoll"
+    },
+    "schritte": [
+      {
+        "id": "einwand",
+        "titel": "Der Einwand",
+        "kurz": "Dein erster Versuch",
+        "einfuehrung": "Vier Wörter, und das Gespräch steht still. Bevor du etwas über Einwandbehandlung liest: Antworte einmal so, wie du es im Alltag tun würdest.",
+        "auftrag": "Spiel den Verlauf „Die Summe ist begrenzt“ einmal durch — mit der Antwort, die dir zuerst einfällt. Lies nach jeder Entscheidung, was daraufhin geschieht und warum.",
+        "aufloesung": "„Geht es um die verfügbare Summe oder ist der Nutzen noch unklar?“ Mehr braucht der erste Zug nicht. „Zu teuer“ klingt wie eine Auskunft über den Preis, ist aber eine über die Kundin: Ihr fehlt die Summe, oder ihr fehlt der Grund. Solange du nicht weißt, welches von beiden, ist jede Antwort geraten — der Nachlass ebenso wie die Verteidigung des Preises."
+      },
+      {
+        "id": "verlaeufe",
+        "titel": "Zwei Verläufe",
+        "kurz": "Summe oder Nutzen",
+        "einfuehrung": "Derselbe Satz, zwei verschiedene Gespräche. Welches von beiden du führst, weißt du erst nach der Rückfrage — und danach brauchst du in jedem einen anderen zweiten Zug.",
+        "auftrag": "Spiele zwei Gesprächsverläufe durch, einmal mit Budgetgrenze und einmal mit unklarem Nutzen. Stell in beiden zuerst die Rückfrage, und vergleiche, was du danach tust.",
+        "aufloesung": "„Geht es um die verfügbare Summe oder ist der Nutzen noch unklar?“ Beim Budget prüfen wir den Umfang. Beim Nutzen zeigen wir einen konkreten Arbeitsablauf. Bei der Budgetgrenze bleibt der Preis je Baustein, und es ändert sich, was geliefert wird: Vorlagen und Schulung jetzt, die Begleitung später. Beim unklaren Nutzen ändert sich gar nichts am Angebot — die Kundin sieht an einer eigenen Anfrage, was es am Montag bedeutet. Vertauscht helfen beide Züge nicht: Ein Arbeitsablauf schafft kein Budget, und ein kleinerer Umfang macht keinen Nutzen sichtbar."
+      },
+      {
+        "id": "gegenprobe",
+        "titel": "Gegenprobe",
+        "kurz": "Nachlass und Frist",
+        "einfuehrung": "Die zwei häufigsten Antworten auf „zu teuer“ sind keine Fragen: ein Nachlass und eine Frist. Sieh dir an, was nach ihnen bekannt ist.",
+        "auftrag": "Beginne einen Verlauf neu und antworte zuerst mit dem Nachlass, in einem zweiten Durchgang mit der Frist. Was weißt du danach über den Einwand — und was steht in der Gesprächsnotiz?",
+        "aufloesung": "Nach dem Nachlass weißt du so viel wie vorher, und dein Preis sieht verhandelbar aus. Nach der Frist weißt du ebenfalls nichts, und die Kundin ist auf Abstand. In beiden Fällen bleibt das Feld „Was dahintersteckt“ in der Gesprächsnotiz leer. Der Weg lässt sich noch retten — mit derselben Rückfrage, nur später und teurer. Wer stattdessen nachlegt, beendet das Gespräch selbst."
+      },
+      {
+        "id": "dritter",
+        "titel": "Der dritte Fall",
+        "kurz": "Weder Summe noch Nutzen",
+        "einfuehrung": "Die Rückfrage nennt zwei Möglichkeiten. Was, wenn keine von beiden stimmt?",
+        "auftrag": "Lade „Das Vertrauen fehlt“ und stell die Rückfrage. Die Kundin wählt keine der beiden Möglichkeiten: Was hat die Frage trotzdem bewirkt? Nimm am Ende das Gesprächsprotokoll mit.",
+        "aufloesung": "Die Kundin antwortet „weder noch“ — und erzählt von einer Schulung, die nach drei Wochen niemand mehr benutzt hat. Die Frage war nicht richtig geraten, aber sie war offen genug: Sie hat der Kundin Platz gelassen, das Dritte zu sagen. Hinter „zu teuer“ steckte hier die Sorge, noch einmal für etwas zu zahlen, das liegen bleibt. Darauf antwortet kein Preis, sondern eine zweite Frage: Woran lag es?"
+      }
+    ]
+  }
+}

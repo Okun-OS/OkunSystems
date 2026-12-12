@@ -9,7 +9,7 @@ import type { Lektionsinhalt } from "@/lib/akademie/lernen/schema";
 import { ENGINEVERSION } from "@/lib/akademie/lernen/versionen";
 
 const laedt = () => (
-  <div className="flex h-[320px] items-center justify-center rounded-xl border border-[#1a2840] bg-[#0c1520]">
+  <div data-laedt className="flex h-[320px] items-center justify-center rounded-xl border border-[#1a2840] bg-[#0c1520]">
     <Loader2 size={20} className="animate-spin text-[#00b8ff] motion-reduce:animate-none" />
   </div>
 );
@@ -24,6 +24,7 @@ const Vorlagenwerk = dynamic(() => import("./bibliothek/Vorlagenwerk").then((m) 
 const Rechner = dynamic(() => import("./rechner/Rechner").then((m) => m.Rechner), { loading: laedt });
 const Bewertungsmatrix = dynamic(() => import("./matrix/Bewertungsmatrix").then((m) => m.Bewertungsmatrix), { loading: laedt });
 const Arbeitsmappe = dynamic(() => import("./mappe/Arbeitsmappe").then((m) => m.Arbeitsmappe), { loading: laedt });
+const Szenario = dynamic(() => import("./szenario/Szenario").then((m) => m.Szenario), { loading: laedt });
 
 const FORMAT: Record<Lektionsinhalt["template"], string> = {
   motion: "Animiertes Erklärvideo",
@@ -35,6 +36,7 @@ const FORMAT: Record<Lektionsinhalt["template"], string> = {
   rechner: "Interaktive Lernumgebung",
   matrix: "Interaktive Lernumgebung",
   workspace: "Interaktive Lernumgebung",
+  szenario: "Interaktive Lernumgebung",
 };
 
 type Gespeichert = { buehne?: unknown; transfer?: string; abschnitt?: number };
@@ -385,6 +387,7 @@ function Rahmen({
             {lektion.template === "rechner" && <Rechner key={runde} inhalt={lektion.content} gespeichert={buehnenanfang} onStand={aufBuehnenstand} titel={lektion.title} />}
             {lektion.template === "matrix" && <Bewertungsmatrix key={runde} inhalt={lektion.content} gespeichert={buehnenanfang} onStand={aufBuehnenstand} titel={lektion.title} />}
             {lektion.template === "workspace" && <Arbeitsmappe key={runde} inhalt={lektion.content} gespeichert={buehnenanfang} onStand={aufBuehnenstand} titel={lektion.title} />}
+            {lektion.template === "szenario" && <Szenario key={runde} inhalt={lektion.content} gespeichert={buehnenanfang} onStand={aufBuehnenstand} titel={lektion.title} />}
             {lektion.template === "motion" && (
               <Buehne
                 key={runde}

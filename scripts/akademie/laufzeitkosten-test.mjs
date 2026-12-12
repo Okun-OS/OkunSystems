@@ -316,6 +316,24 @@ async function bediene(seite) {
     await klicke("Auflösung ansehen", /^Mit der Auflösung vergleichen$/, 300);
     await klicke("Nächster Schritt", /^Weiter: /, 400);
   }
+  // Szenario: zwei Entscheidungen treffen, eine zurücknehmen, das Protokoll erzeugen.
+  const entscheide = () =>
+    seite
+      .evaluate(() => {
+        const knopf = document.querySelector('section[aria-label="Weg"] [data-offen] [data-moeglichkeit]');
+        if (!knopf) return false;
+        knopf.click();
+        return true;
+      })
+      .catch(() => false);
+  if (await entscheide()) {
+    getan.push("Im Szenario entscheiden");
+    await warte(300);
+    if (await entscheide()) getan.push("Im Szenario weiter entscheiden");
+    await warte(300);
+    await klicke("Einen Schritt zurücknehmen", /^Einen Schritt zurück$/, 300, 'section[aria-label="Weg"]');
+    await klicke("Protokoll erzeugen", /\S/, 300, 'section[aria-label="Protokoll"]');
+  }
   // Bühne
   if (await klicke("Animation abspielen", /^(Animation abspielen|Abspielen|Von vorn)$/, 2500)) {
     await klicke("Anhalten", /^Anhalten$/, 200);

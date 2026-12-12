@@ -28,6 +28,7 @@ import puppeteer, { type Page } from "puppeteer";
 import { kapitelliste, untertitel } from "../src/lib/akademie/lernen/motion";
 import { bilanz, redaktionsurteile, regressionen } from "../src/lib/akademie/lernen/prompttest";
 import { alsDokument, alsDruckseite, alsKontrast, bloecke, fundstellen, kennzahlenVon, kontrast, leseZustand, pruefe as pruefeStand, spannen, stelle, wortliste, type Bereich as Mappenbereich, type Groesse, type Regel as Mappenregel, type Wert as Mappenwert, type Zustand as Mappenzustand } from "../src/lib/akademie/lernen/mappe";
+import { alleWege, alsProtokoll, spiele, type Fall } from "../src/lib/akademie/lernen/szenario";
 import { alsListe, leseGewichte, notenVon, rangfolge, satz, sensitivitaet, sichtbar, startgewichte, type Gewichte, type Kandidat, type Noten } from "../src/lib/akademie/lernen/matrix";
 import { alsZahl, berechne, leseWerte, rechenweg, startwerte, stufeVon } from "../src/lib/akademie/lernen/rechner";
 import { leseLektion, type Lektionsinhalt } from "../src/lib/akademie/lernen/schema";
@@ -532,6 +533,141 @@ async function pruefeMatrixlektion(seite: Page, l: Extract<Lektionsinhalt, { tem
   };
 }
 
+/**
+ * Szenario: Jeder Verlauf beginnt an seiner ersten Station; ein Weg, Wahl für
+ * Wahl geklickt, zeigt Folge, Begründung, Größen, Vermerk und Ausgang so, wie
+ * die Engine sie für diesen Weg berechnet. Zurück nimmt einen Schritt, das
+ * Protokoll ist das der Engine, und nach dem Neuladen steht der Weg wieder da.
+ */
+async function pruefeSzenariolektion(seite: Page, l: Extract<Lektionsinhalt, { template: "szenario" }>) {
+  const c = l.content;
+  const fall = c as Fall;
+  const band = '[role="tablist"][aria-label="Schritte im Szenario"]';
+  const weg = 'section[aria-label="Weg"]';
+  /** Steht auf der Seite, was die Engine für diesen Weg berechnet? */
+  const zeigt = async (verlauf: string, wahlen: string[]): Promise<string | null> => {
+    const soll = spiele(fall, verlauf, wahlen);
+    // In der Seite keine benannten Hilfsfunktionen: Der Übersetzer des Tests hängt ihnen einen Namen an, den der Browser nicht kennt.
+    const ist = await seite.evaluate((w) => {
+      return {
+        verlauf: document.querySelector('[aria-label="Verlauf wählen"] [aria-pressed="true"]')?.textContent?.trim() ?? "",
+        gewaehlt: [...document.querySelectorAll(`${w} [data-station][data-wahl]`)].map((x) => `${x.getAttribute("data-station")}/${x.getAttribute("data-wahl")}`),
+        offen: document.querySelector(`${w} [data-offen]`)?.getAttribute("data-station") ?? null,
+        moeglichkeiten: [...document.querySelectorAll(`${w} [data-offen] [data-moeglichkeit]`)].map((x) => x.getAttribute("data-moeglichkeit")),
+        text: (document.querySelector(w) as HTMLElement | null)?.innerText.replace(/\s+/g, " ") ?? "",
+        werte: Object.fromEntries([...document.querySelectorAll("[data-groesse]")].map((x) => [x.getAttribute("data-groesse"), Number(x.getAttribute("data-wert"))])),
+        meter: Object.fromEntries([...document.querySelectorAll('[data-groesse] [role="meter"]')].map((x) => [x.closest("[data-groesse]")?.getAttribute("data-groesse"), Number(x.getAttribute("aria-valuenow"))])),
+        vermerk: Object.fromEntries([...document.querySelectorAll("[data-vermerk]")].map((x) => [x.getAttribute("data-vermerk"), (x.querySelector("dd") as HTMLElement).innerText.replace(/\s+/g, " ").trim()])),
+        zuege: Object.fromEntries([...document.querySelectorAll("[data-zugart]")].map((x) => [x.getAttribute("data-zugart"), Number(x.getAttribute("data-zahl"))])),
+        ausgang: document.querySelector(`${w} [data-ausgang]`)?.getAttribute("data-ausgang") ?? null,
+      };
+    }, weg);
+    if (ist.verlauf !== soll.verlauf.titel) return `gewählt ist der Verlauf „${ist.verlauf}“ statt „${soll.verlauf.titel}“`;
+    const gewaehlt = soll.weg.map((s) => `${s.station.id}/${s.wahl.id}`);
+    if (JSON.stringify(ist.gewaehlt) !== JSON.stringify(gewaehlt)) return `Weg ${JSON.stringify(ist.gewaehlt)} statt ${JSON.stringify(gewaehlt)}`;
+    if (ist.offen !== (soll.jetzt?.id ?? null)) return `offene Station „${ist.offen}“ statt „${soll.jetzt?.id ?? null}“`;
+    if (soll.jetzt && JSON.stringify(ist.moeglichkeiten) !== JSON.stringify(soll.jetzt.moeglichkeiten.map((m) => m.id))) return `Möglichkeiten ${JSON.stringify(ist.moeglichkeiten)} an der Station „${soll.jetzt.id}“`;
+    for (const s of soll.weg) for (const t of [s.station.lage, s.wahl.text, s.wahl.folge, s.wahl.begruendung]) if (!ist.text.includes(flach(t))) return `im Weg fehlt: ${kurz(t, 80)}`;
+    if (soll.jetzt && !(ist.text.includes(flach(soll.jetzt.lage)) && ist.text.includes(flach(soll.jetzt.frage)))) return `die offene Station „${soll.jetzt.id}“ zeigt Lage oder Frage nicht`;
+    for (const g of fall.groessen) if (ist.werte[g.key] !== soll.werte[g.key] || ist.meter[g.key] !== soll.werte[g.key]) return `${g.label}: ${ist.werte[g.key]} (Anzeige ${ist.meter[g.key]}) statt ${soll.werte[g.key]}`;
+    for (const f of fall.vermerk) {
+      const erwartet = soll.vermerk[f.key].length ? soll.vermerk[f.key].map(flach).join(" ") : "noch offen";
+      if (flach(ist.vermerk[f.key] ?? "") !== erwartet) return `Vermerk „${f.label}“: ${kurz(ist.vermerk[f.key] ?? "fehlt", 80)} statt ${kurz(erwartet, 80)}`;
+    }
+    for (const z of fall.zugarten) if (ist.zuege[z.key] !== soll.zuege[z.key]) return `Zugart „${z.label}“: ${ist.zuege[z.key]} statt ${soll.zuege[z.key]}`;
+    if (ist.ausgang !== (soll.ende ? (soll.ausgang?.id ?? "") : null)) return `Ausgang „${ist.ausgang}“ statt „${soll.ende ? soll.ausgang?.id : null}“`;
+    if (soll.ausgang && !(ist.text.includes(flach(soll.ausgang.titel)) && ist.text.includes(flach(soll.ausgang.text)))) return "der Ausgang steht nicht im Weg";
+    return null;
+  };
+  const waehle = async (id: string) => {
+    await seite.evaluate((w, m) => (document.querySelector(`${w} [data-offen] [data-moeglichkeit="${m}"]`) as HTMLElement | null)?.click(), weg, id);
+    await warte(150);
+  };
+  const lade = (titel: string) => klicke(seite, new RegExp(`^${escapeRegex(titel)}$`), '[aria-label="Verlauf wählen"]');
+
+  pruefe("der Hinweis der Lektion steht über dem Szenario", (await text(seite, "main")).includes(flach(c.hinweis)));
+  if (c.schritte.length > 1) pruefe(`${c.schritte.length} Schritte`, (await anzahl(seite, `${band} [role="tab"]`)) === c.schritte.length);
+  let befund = await zeigt(c.verlaeufe[0].id, []);
+  pruefe(`${c.verlaeufe.length} Verläufe; am Anfang steht die erste Station des ersten, mit ihren Möglichkeiten und den Anfangswerten`, befund === null && (await anzahl(seite, '[aria-label="Verlauf wählen"] button')) === c.verlaeufe.length, befund ?? "");
+  // Vor der Entscheidung steht an keiner Möglichkeit, welche Art von Zug sie ist — sonst wäre die Antwort verraten.
+  const verraten = await seite.evaluate((w, namen) => namen.filter((n) => [...document.querySelectorAll(`${w} [data-offen] [data-moeglichkeit]`)].some((x) => (x as HTMLElement).innerText.includes(n))), weg, fall.zugarten.map((z) => z.label).filter((n) => !fall.stationen.some((s) => s.moeglichkeiten.some((m) => m.text.includes(n)))));
+  pruefe("vor der Entscheidung verrät keine Möglichkeit ihre Zugart", verraten.length === 0, verraten.join(", "));
+
+  // Je Verlauf zwei Wege zu Ende: der erste und der letzte, den die Engine aufzählt — Schritt für Schritt wie berechnet.
+  for (const v of c.verlaeufe) {
+    const wege = alleWege(fall, v.id);
+    for (const [name, w] of [["erster Weg", wege[0]], ["letzter Weg", wege[wege.length - 1]]] as const) {
+      await lade(v.titel);
+      let fehler: string | null = await zeigt(v.id, []);
+      for (let i = 0; i < w.length && fehler === null; i++) {
+        await waehle(w[i]);
+        fehler = await zeigt(v.id, w.slice(0, i + 1));
+      }
+      const ende = spiele(fall, v.id, w);
+      pruefe(`Verlauf „${v.titel}“, ${name} (${w.length === 1 ? "eine Entscheidung" : `${w.length} Entscheidungen`}): Folge, Begründung, Größen, Vermerk und Ausgang „${ende.ausgang?.titel ?? "—"}“ wie berechnet`, fehler === null, fehler ?? "");
+    }
+  }
+
+  // Nach der Entscheidung stehen die anderen Möglichkeiten mit ihrer Begründung bereit.
+  const erster = c.verlaeufe[0];
+  const wege = alleWege(fall, erster.id);
+  await lade(erster.titel);
+  await waehle(wege[0][0]);
+  const start = fall.stationen.find((s) => s.id === erster.start)!;
+  const andere = start.moeglichkeiten.filter((m) => m.id !== wege[0][0]);
+  await seite.evaluate((w) => (document.querySelector(`${w} [data-station][data-wahl] details summary`) as HTMLElement | null)?.click(), weg);
+  await warte(150);
+  const offenText = await text(seite, weg);
+  pruefe("nach der Entscheidung lassen sich die anderen Möglichkeiten mit ihrer Begründung aufklappen", andere.every((m) => offenText.includes(flach(m.text)) && offenText.includes(flach(m.begruendung))));
+
+  // Ein Schritt zurück nimmt die letzte Entscheidung; „Neu beginnen“ alle.
+  if (wege[0].length > 1) await waehle(wege[0][1]);
+  await klicke(seite, /^Einen Schritt zurück$/, weg);
+  befund = await zeigt(erster.id, wege[0].slice(0, Math.max(0, Math.min(wege[0].length, 2) - 1)));
+  pruefe("ein Schritt zurück nimmt die letzte Entscheidung — die Station ist wieder offen", befund === null, befund ?? "");
+  await klicke(seite, /^Neu beginnen$/, 'section[aria-label="Ausgangslage"]');
+  befund = await zeigt(erster.id, []);
+  pruefe("„Neu beginnen“ setzt den Verlauf auf seine erste Station zurück", befund === null, befund ?? "");
+
+  const grenzen = await text(seite, 'section[aria-label="Grenzen"]');
+  pruefe("die Grenzen des Szenarios stehen daneben", c.grenzen.every((g) => grenzen.includes(flach(g))));
+
+  // Das Protokoll zum Mitnehmen: die Datei, die die Engine für diesen Weg schreibt.
+  const letzter = c.verlaeufe[c.verlaeufe.length - 1];
+  const ganz = alleWege(fall, letzter.id)[0];
+  await lade(letzter.titel);
+  for (const id of ganz) await waehle(id);
+  await seite.evaluate(() => {
+    const w = window as unknown as { __dokument?: Blob };
+    const echt = URL.createObjectURL.bind(URL);
+    URL.createObjectURL = (b: Blob | MediaSource) => {
+      if (b instanceof Blob) w.__dokument = b;
+      return echt(b);
+    };
+  });
+  await klicke(seite, new RegExp(`^${escapeRegex(c.export.knopf)}$`), 'section[aria-label="Protokoll"]');
+  const datei = await seite.evaluate(async () => (await (window as unknown as { __dokument?: Blob }).__dokument?.text()) ?? "");
+  const tag = /Stand: (\d{4}-\d{2}-\d{2})/.exec(datei)?.[1] ?? "";
+  const erwartet = alsProtokoll({ titel: l.title, fall, stand: spiele(fall, letzter.id, ganz), hinweise: c.grenzen, datum: tag });
+  pruefe(`das heruntergeladene Protokoll (${c.export.datei}) ist das, das die Engine für diesen Weg schreibt`, tag !== "" && datei === erwartet, datei === "" ? "keine Datei" : `${datei.length} Zeichen statt ${erwartet.length}`);
+
+  // Letzter Schritt, ein Weg mitten im Fall, Auflösung offen — das ist der Stand, der wiederkommen muss.
+  const schluss = c.schritte[c.schritte.length - 1];
+  if (c.schritte.length > 1) await klicke(seite, enthaelt(schluss.titel), band);
+  const mitte = alleWege(fall, letzter.id).find((w) => w.length > 1) ?? ganz;
+  const halb = mitte.slice(0, Math.max(1, mitte.length - 1));
+  await lade(letzter.titel);
+  for (const id of halb) await waehle(id);
+  await klicke(seite, /^Mit der Auflösung vergleichen$/);
+  pruefe("die Auflösung des letzten Schritts lässt sich öffnen", (await text(seite, "main")).includes(flach(schluss.aufloesung).slice(0, 60)));
+  return async () => {
+    const gewaehlt = await seite.evaluate((b) => document.querySelector(`${b} [aria-selected="true"]`)?.textContent ?? "", band);
+    if (c.schritte.length > 1 && !gewaehlt.includes(schluss.titel)) return `der Schritt „${schluss.titel}“ ist nicht mehr gewählt, sondern „${gewaehlt}“`;
+    const nachher = await zeigt(letzter.id, halb);
+    return nachher === null ? null : `der Weg im Verlauf „${letzter.titel}“ steht nicht mehr da: ${nachher}`;
+  };
+}
+
 async function pruefeMappenlektion(seite: Page, l: Extract<Lektionsinhalt, { template: "workspace" }>) {
   const c = l.content;
   const bereiche = c.bereiche as Mappenbereich[];
@@ -783,6 +919,7 @@ async function haupt(email: string, passwort: string): Promise<number> {
       else if (l.template === "rechner") nachNeuladen = await pruefeRechnerlektion(seite, l);
       else if (l.template === "matrix") nachNeuladen = await pruefeMatrixlektion(seite, l);
       else if (l.template === "workspace") nachNeuladen = await pruefeMappenlektion(seite, l);
+      else if (l.template === "szenario") nachNeuladen = await pruefeSzenariolektion(seite, l);
 
       // ——— Telefonbreite ———
       await seite.setViewport({ width: 390, height: 844 });
@@ -799,6 +936,9 @@ async function haupt(email: string, passwort: string): Promise<number> {
         await warte(900);
         const offen = await seite.evaluate(() => document.querySelector('nav[aria-label="Abschnitte der Lektion"] [aria-current]')?.textContent ?? "");
         if (!flach(offen).includes(l.sections[buehne].title)) await oeffneBuehne();
+        // Die Bühne lädt ihren Code nach. Geprüft wird erst, wenn sie da ist — sonst misst der Test die Ladezeit statt des Stands.
+        await seite.waitForFunction(() => !document.querySelector("[data-laedt]"), { timeout: 10000 }).catch(() => {});
+        await warte(200);
         const befund = await nachNeuladen();
         pruefe("nach dem Neuladen ist der Stand wieder da", befund === null, befund ?? "");
       }

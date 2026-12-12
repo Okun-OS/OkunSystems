@@ -154,7 +154,7 @@ der Lektionen darf nur laden, was auf einer Liste steht (Test „Null KI im
 Betrieb“); und der Testserver lief ohne `ANTHROPIC_API_KEY` — die einzige
 Variable, aus der die Anwendung einen KI-Schlüssel liest.
 
-Das Protokoll des jüngsten Laufs — inzwischen über alle 41 Lektionen, ohne
+Das Protokoll des jüngsten Laufs — inzwischen über alle 45 Lektionen, ohne
 Verstoß: [laufzeitkosten-2026-12-12.md](laufzeitkosten-2026-12-12.md). Die
 Tabelle oben zeigt den Lauf der ersten Lieferung.
 
@@ -276,12 +276,17 @@ gemessen.
 | `rechner` | 02.08, 07.08, 14.01, 14.03 | nur eine Lektionsdatei |
 | `matrix` | 14.02 | nur eine Lektionsdatei |
 | `workspace` | alle acht: 04.02, 04.07, 05.06, 06.06, 09.04, 12.05, 15.02, 15.04 | keine weitere Kennung im Katalog; eine neue Mappe braucht nur eine Lektionsdatei |
-| weitere Vorlagen | — | je Vorlage Engine, Oberfläche, Schema: Szenario, Datenlabor, Agent, Sicherheit, Vergleich, Datenbank, Software — zusammen 14 Kennungen |
+| `szenario` | 08.04, 13.03, 13.05, 15.03 | nur eine Lektionsdatei |
+| weitere Vorlagen | — | je Vorlage Engine, Oberfläche, Schema: Datenlabor, Agent, Sicherheit, Vergleich, Datenbank, Software — zusammen 10 Kennungen |
 
 Die Zuordnung je Kennung und der Stand stehen im Katalog
 (`content/akademie/katalog.json`) und in der Verwaltung. Von 55 Kennungen
-liegen 41 als Datei vor — alle 20 Animationen und 21 der 35 interaktiven
-Lektionen. Für die übrigen 14 fehlt die Vorlage noch.
+liegen 45 als Datei vor — alle 20 Animationen und 25 der 35 interaktiven
+Lektionen. Für die übrigen 10 fehlt die Vorlage noch. 13.05 war im Katalog
+der Vorlage „Sicherheit“ zugeordnet und ist als Szenario gebaut: Ihr
+Kernkonzept — fremde Anweisungen in Dokumenten, Daten- und Befehlsgrenzen,
+Freigaben — ist eine Folge von Entscheidungen, und dafür gibt es die
+Vorlage schon.
 
 ## 6. Rückweg
 
@@ -764,6 +769,96 @@ Felder brechen jetzt um und wachsen mit ihrem Inhalt. Und der Browser-Test
 selbst hatte einen Fehler: Beim Eintragen von Hand ersetzte er auch in
 Texten den ersten Punkt durch ein Komma, was nur für Zahlen gedacht war.
 
+### Das Szenario und die Lektionen 08.04, 13.03, 13.05 und 15.03
+
+Die zehnte Vorlage (`szenario`) ist für Fälle, in denen es auf die
+Reihenfolge von Entscheidungen ankommt. Ein Fall ist ein Netz aus
+Stationen: eine Lage, eine Frage, zwei bis vier Möglichkeiten. Jede
+Möglichkeit hat eine Folge und eine Begründung, ändert Größen („Klarheit“,
+„Druck“), kann etwas in einen Vermerk schreiben und führt zur nächsten
+Station oder ans Ende. Am Ende steht ein Ausgang — eine Beschreibung
+dessen, wohin der Weg geführt hat, keine Note.
+
+Links steht der Weg mit jeder Entscheidung, rechts, was sich dadurch
+geändert hat. Welche Art von Zug eine Möglichkeit ist („Rückfrage“,
+„Druck“), steht erst nach der Entscheidung da; danach lassen sich auch die
+anderen Möglichkeiten mit ihrer Begründung aufklappen. Jeder Schritt lässt
+sich zurücknehmen, mehrere Verläufe desselben Falls lassen sich wählen, und
+der Weg lässt sich als Markdown-Datei mitnehmen.
+
+Nichts wird erzeugt: Jede Lage, jede Folge und jede Begründung steht in der
+Lektionsdatei. Niemand spielt die Gegenseite, und es gibt keine freien
+Eingaben. Das steht so unter den Zügen und im Hinweis über der Bühne.
+
+| Lektion | Praxisfall | Was die Schritte zeigen |
+|---|---|---|
+| **08.04** Verkaufsgespräche und Einwandbehandlung | „Was bedeutet zu teuer?“ | Derselbe Satz in drei Verläufen: Die Summe ist begrenzt, der Nutzen ist unklar, das Vertrauen fehlt. Erster Zug ist die Rückfrage der Mappe. Danach beim Budget den Umfang prüfen (zwei von drei Bausteinen, der Preis je Baustein bleibt), beim Nutzen einen Arbeitsablauf zeigen. Gegenprobe: Nach Nachlass oder Frist bleibt „Was dahintersteckt“ leer; wer zurückgeht, klärt auf einem Umweg, wer nachlegt, beendet das Gespräch. Dritter Fall: Die Kundin antwortet „weder noch“ — die Frage hat Platz für das Dritte gelassen. 33 Wege, fünf Ausgänge. |
+| **13.03** Urheberrecht und KI-generierte Inhalte | „Wer darf das Bild verwenden?“ | Ein Rechtevermerk mit den vier Punkten der Mappe: Herkunft, Erlaubnis, Bearbeitung, Veröffentlichung. Das Foto kommt für einen Entwurf und soll in eine Anzeige: ein neuer Zweck, also eine neue Frage. Gegenprobe: Einfach übernehmen schreibt eine Annahme in den Vermerk, eine KI-Bearbeitung fügt eine offene Frage hinzu und klärt keine. Zweiter Verlauf aus dem Praxisfall: ein vertraulicher Vertragsauszug — Rahmen erfragen, Mustertext statt Original, nur Textbefunde und Fragen weitergeben. 39 Wege, drei Ausgänge. |
+| **13.05** Prompt Injection und KI-Sicherheitsrisiken | „Wenn ein Dokument Befehle gibt“ | Ein Liefertext mit zwei Sätzen: eine Angabe („Versand Freitag.“) und eine fremde Anweisung. Erst trennen und beides vermerken, dann die Zugriffe: Zum Zusammenfassen braucht der Assistent weder die internen Notizen noch ein Versandwerkzeug. Gegenprobe mit Zugriff: Nach der Probe stehen drei Zeilen aus den Notizen in der Zusammenfassung; ein Verbot im Auftrag ist Text gegen Text, eine Freigabe hilft, solange jemand genau liest, Zurücknehmen hilft immer. Zweiter Verlauf aus dem Praxisfall: eine Anfrage per E-Mail, als Daten übergeben, drei Felder, kein Zugriff auf Liste oder Versand — der isolierte Test. 37 Wege, drei Ausgänge. |
+| **15.03** Vorbereitung auf den finalen Wissenstest | „Der Fehler im Gesamtprozess“ | Ein Ablauf aus Modell, Formatprüfer und Versandregel; ein Angebot über 1.480 Euro, in der Preisliste stehen 1.840. Zwei unabhängige Fehler: kein Abgleich, keine Freigabe. Gegenprobe am Angebot selbst: strengere Formatregeln, ein zweites Modell und eine Freigabe ab 5.000 Euro hätten es nicht aufgehalten. Grenzfall: Eine Woche vorher stimmte der Preis — der Ablauf war derselbe. 87 Wege, vier Ausgänge. |
+
+**Was die Lektionen hinzufügen, das die Mappen nicht vorgeben:** in 08.04
+das Angebot aus drei Bausteinen mit seinen Preisen, den Rahmen von
+3.000 Euro, jede Antwort der Kundin, den dritten Verlauf zum Vertrauen und
+die fünf Ausgänge. In 13.03 den Hergang über zwei Wochen, die Antworten des
+Kunden, die Punkte „Geklärt“ und „Aufwand“ und die drei Ausgänge; der
+Verlauf zum Vertragsauszug folgt dem Praxisfall R13, die Einzelheiten
+(vertraulich, ohne Namen und Preise, der Vorschlag „zehn Tage“) sind
+ergänzt. In 13.05 die drei Zugriffe zur Wahl, das Verhalten des Assistenten
+im „Probelauf“, die Gegenprobe mit Zugriff, die Freigabe als zweite
+Sicherung und die beiden Größen; der Verlauf zur E-Mail folgt dem
+Praxisfall R03. In 15.03 den Ablauf, die beiden Preise, die naheliegenden
+und untauglichen Änderungen und den Grenzfall.
+
+**13.03 ist rechtlich heikel und entsprechend gebaut.** Die Lektion sagt an
+drei Stellen, dass sie keine Rechtsberatung ist: im Hinweis über der Bühne,
+in den Grenzen und im günstigsten Ausgang („Ob die Auskünfte rechtlich
+tragen, beurteilt eine fachliche Prüfung“). Sie beantwortet keine
+Rechtsfrage; sie zeigt, welche Fragen zu stellen und festzuhalten sind.
+Die einzige Aussage zum Gesetz — dass das Urheberrechtsgesetz
+Lichtbildwerke unter den geschützten Werken nennt (§ 2 UrhG) — ist über
+eine Websuche am Wortlaut bestätigt; die Seite des Gesetzes selbst war aus
+der Entwicklungsumgebung nicht abrufbar. Das steht an der Quelle der
+Lektion. Die Mappe verlangt eine Fachprüfung vor Veröffentlichung; sie
+steht aus.
+
+**13.05 spielt einen Angriff nach, ohne einen auszuführen.** Es gibt in der
+Lektion kein Modell und kein Werkzeug; was der Assistent im „Probelauf“
+tut, ist geschrieben, nicht gemessen — das steht im Hinweis über der Bühne,
+in den Grenzen und in jeder Station, die einen Probelauf beschreibt. Ein
+echtes Modell kann sich anders verhalten, in beide Richtungen. Die Lektion
+behauptet deshalb nicht, dass ein Modell der fremden Anweisung folgt,
+sondern zeigt, was geschieht, *wenn* es das tut — und dass die Sicherheit
+dann an den Zugriffen hängt. Die fachlichen Aussagen (indirekte Injektion
+über externe Inhalte; keine bekannte lückenlose Abwehr; geringste Rechte,
+menschliche Freigabe, Trennen und Kennzeichnen fremder Inhalte, feste
+Ausgabeformen) sind an der von der Mappe genannten Quelle abgeglichen, die
+am 12. Dezember 2026 abrufbar war (OWASP, LLM01:2025). Die Mappe verlangt
+eine Fachprüfung vor Veröffentlichung; sie steht aus.
+
+**15.03 ist separat schaltbar.** Die Lektion hängt an zwei Schaltern:
+„Programmierte Lektionen“ und „Abschlussprüfung“. Ist einer aus, zeigt sie
+ihre Textfassung. Sie selbst prüft nichts und vergibt keine Punkte.
+
+**Beim Prüfen gefunden und behoben:** Wer per Tastatur entschied, verlor
+den Fokus — der gewählte Knopf verschwindet mit der Entscheidung, und der
+Fokus fiel an den Anfang der Seite. Er geht jetzt auf die eben entschiedene
+Station, nach „Zurück“ und „Neu beginnen“ auf die wieder offene. Derselbe
+Mangel bestand in der Arbeitsmappe beim Entfernen eines Eintrags; dort
+steht der Fokus jetzt auf dem Entfernen-Knopf des nachrückenden Eintrags,
+und nach „hinzufügen“ im ersten Feld des neuen. Die übrigen Vorlagen sind
+darauf nicht eigens geprüft.
+
+**Ein Fehlschlag, der sich nicht wiederholen ließ:** Der erste Lauf des
+Browser-Tests für 08.04, unmittelbar nach einem Neustart des Servers,
+meldete nach dem Neuladen „Schritt nicht mehr gewählt“. Sechs weitere Läufe
+unter gleicher Last bestanden; im Browser von Hand nachgestellt, steht der
+Stand nach dem Neuladen im Tabspeicher und in der Datenbank und wird
+gezeigt. Wahrscheinlich hat der Test die Bühne geprüft, bevor ihr Code
+nachgeladen war — belegt ist das nicht. Der Test wartet seitdem nach dem
+Neuladen, bis die Bühne da ist, statt eine feste Zeit zu warten; verliert
+die Lektion wirklich einen Stand, schlägt er weiterhin an.
+
 ### Nichts geht beim Verlassen verloren
 
 Beim Bau des Browser-Tests fiel auf: Wer innerhalb von gut einer Sekunde
@@ -799,10 +894,10 @@ da) und ein Testkonto.
 
 | Prüfung | Ergebnis |
 |---|---|
-| `npm run test:lernen` | 135 von 135 — neu: Ton und Assets; unbestätigte Ausführung und Dublette; Zeiten und Prozesskarte; KI-Schritt und Abhängigkeiten; Prüfstand; Sprachmodell; Vorlagenkarte; Formelleser und Rechner; Bewertungsmatrix (Punkte, Rangfolge, Probe, Begründung, Export); Arbeitsmappe (Feldarten, Regeln, Zeitplan, Zeitfenster und Frist, Gültigkeit am Stichwert, Farben und Kontrast, Wortsuche, Druckfassung, Größen und Kennzahlen, Dokument, Ablehnen fehlerhafter Vorlagen); für jede Werkbank-Lektion: Start ungelöst, Auflösung trifft; für 01.05, 03.08, 03.10, 02.08, 07.08, 14.01, 14.02 und 14.03: Die Datei trägt, was ihre Auflösungstexte behaupten; für jede Animation: Zeitplan, Lesetempo, Denkpause, Textfassung, Musterlösung wörtlich gesprochen, Aufnahme passt Zeile für Zeile zum Sprechertext; eigene Tests für die Matrix in 07.02, die Zeitachsen in 10.03 und Rechtsstand und Quellen in 13.02; für jede der acht Mappen-Lektionen: Die Szenarien ergeben, was die Auflösungstexte behaupten; für jede Mappen-Lektion: Anfang ist ein Szenario, eines geht auf, eines nicht |
+| `npm run test:lernen` | 143 von 143 — neu: Ton und Assets; unbestätigte Ausführung und Dublette; Zeiten und Prozesskarte; KI-Schritt und Abhängigkeiten; Prüfstand; Sprachmodell; Vorlagenkarte; Formelleser und Rechner; Bewertungsmatrix (Punkte, Rangfolge, Probe, Begründung, Export); Arbeitsmappe (Feldarten, Regeln, Zeitplan, Zeitfenster und Frist, Gültigkeit am Stichwert, Farben und Kontrast, Wortsuche, Druckfassung, Größen und Kennzahlen, Dokument, Ablehnen fehlerhafter Vorlagen); Szenario (Weg nachspielen, Ausgänge, Protokoll, Ablehnen fehlerhafter Fälle; für jede Szenario-Lektion: jeder Ausgang erreichbar, jede Zugart und jedes Vermerkfeld kommt vor); für jede Werkbank-Lektion: Start ungelöst, Auflösung trifft; für 01.05, 03.08, 03.10, 02.08, 07.08, 14.01, 14.02 und 14.03: Die Datei trägt, was ihre Auflösungstexte behaupten; für jede Animation: Zeitplan, Lesetempo, Denkpause, Textfassung, Musterlösung wörtlich gesprochen, Aufnahme passt Zeile für Zeile zum Sprechertext; eigene Tests für die Matrix in 07.02, die Zeitachsen in 10.03 und Rechtsstand und Quellen in 13.02; für jede der acht Mappen-Lektionen: Die Szenarien ergeben, was die Auflösungstexte behaupten; für jede Mappen-Lektion: Anfang ist ein Szenario, eines geht auf, eines nicht |
 | `npm run test:unit` | 279 von 279 |
 | Typprüfung, Lint der geänderten Dateien, `next build` | ohne Befund |
-| `npm run test:lernen-browser` über alle 41 Lektionen | 555 von 555 |
+| `npm run test:lernen-browser` über alle 45 Lektionen | 637 von 637 |
 | Browser, 03.06 · 10.02 · 10.10 (Desktop, Selbstkontrolle an, Telefonbreite) | 50 von 50 (Stand vor dem Rechner) |
 | Browser, 01.05 · 03.08 · 03.10 (Desktop, Selbstkontrolle an, Telefonbreite) | 41 von 41 (Stand vor dem Rechner) |
 | Browser, die drei Referenzlektionen | 66 von 66 (Stand vor dem Rechner) |
@@ -812,9 +907,10 @@ da) und ein Testkonto.
 | Barrierefreiheit, Tastatur, Export und Telefonbreite der vier Rechner-Lektionen, je neun Zustände | ohne Befund |
 | Barrierefreiheit (axe), Tastatur und Telefonbreite der Bewertungsmatrix 14.02, zehn Zustände | ohne Befund |
 | Barrierefreiheit (axe), Tastatur und Telefonbreite der acht Mappen-Lektionen, je acht bis elf Zustände | ohne Befund — mit einer benannten Ausnahme: im Farbmuster der Markenkarte von 06.06 acht Meldungen zu absichtlich blassen Farben (siehe oben); Bildschirmfotos aller acht angesehen |
+| Barrierefreiheit (axe), Tastatur samt Fokus nach jeder Entscheidung und Telefonbreite der vier Szenario-Lektionen, je acht Zustände | ohne Befund; Bildschirmfotos von 08.04, 13.03 und 13.05 angesehen |
 | Druckfassung von 06.06 im Browser geöffnet und als PDF gedruckt | lädt nichts nach (eine Anfrage: die Datei selbst), drei Seiten A4, in den Farben und Schriften der Marke |
 | Bilder aller 20 Animationen, je Szene eines: Text im Bild, nichts breiter als sein Kasten, kein Kasten am Untertitel, keine Kästen ineinander | ohne Befund bis auf eine gewollte Stelle (01.04: die Jahreszahlen 2017 und 2018 stehen versetzt übereinander); die Bögen der zwölf neuen Animationen sind angesehen |
-| Laufzeitkosten über alle 41 Lektionen | kein Verstoß: kein fremder Host, kein KI-Dienst, kein Schlüssel, alle Bühnen ohne Netz bedienbar |
+| Laufzeitkosten über alle 45 Lektionen | kein Verstoß: kein fremder Host, kein KI-Dienst, kein Schlüssel, alle Bühnen ohne Netz bedienbar |
 
 Zwei Adressen sind dazugekommen, beide auf dem eigenen Server: die
 Auslieferung der Sprecheraufnahme (`/api/akademie/lektionsasset`) und das
@@ -824,7 +920,7 @@ Die Zeilen eins bis vier und die letzten drei stammen aus dem Durchlauf
 auf dem Stand, der übergeben wird (12. Dezember 2026). Die Zeilen mit dem
 Vermerk „Stand vor dem Rechner“ liefen zuletzt vor dem Einbau der
 Rechner-Vorlage und sind seither nicht wiederholt; was sie prüfen, deckt
-der Test im Repository (Zeile vier) für alle 41 Lektionen großenteils ab.
+der Test im Repository (Zeile vier) für alle 45 Lektionen großenteils ab.
 Die Prüfung der vier Rechner-Lektionen stammt vom Stand vor der Matrix.
 Alle Abnahmen außer Zeile eins bis vier und dem Laufzeitkosten-Test liefen
 mit dem Testwerkzeug der Entwicklungsumgebung und liegen nicht im

@@ -13,6 +13,7 @@ import { z } from "zod";
 import { de } from "zod/locales";
 
 import { SCHRIFTEN, pruefeMappe, type Bereich as Mappenbereich, type Groesse, type Regel as Mappenregel } from "./mappe";
+import { pruefeSzenario, type Fall } from "./szenario";
 import { pruefeMatrix } from "./matrix";
 import { pruefeRechner } from "./rechner";
 import { KNOTENARTEN, OPERATOREN } from "./workflow";
@@ -972,6 +973,71 @@ const arbeitsmappe = z
     });
   });
 
+// ——— Szenario ———
+
+const schwelle = z.object({ groesse: rechnername.optional(), zugart: rechnername.optional(), vermerk: z.literal(true).optional(), mindestens: z.number().int().optional(), hoechstens: z.number().int().optional() });
+
+const szenario = z
+  .object({
+    /** Was dieses Szenario nicht ist — steht dauerhaft über der Bühne. */
+    hinweis: text(20, 400),
+    /** Größen, die sich unterwegs ändern — etwa „Klarheit“ oder „Druck“. */
+    groessen: z
+      .array(z.object({ key: rechnername, label: text(2, 40), start: z.number().int(), min: z.number().int(), max: z.number().int(), gut: z.enum(["hoch", "niedrig"]), erklaerung: text(5, 200).optional() }))
+      .max(4)
+      .default([]),
+    /** Arten von Zügen — für die Marke an einer Entscheidung und die Zählung daneben. */
+    zugarten: z.array(z.object({ key: rechnername, label: text(2, 30), ton: z.enum(["gut", "neutral", "heikel"]) })).max(8).default([]),
+    /** Der Vermerk, der sich unterwegs füllt: seine Felder und wahlweise sein Titel. */
+    vermerktitel: text(2, 40).optional(),
+    vermerk: z.array(z.object({ key: rechnername, label: text(2, 40) })).max(6).default([]),
+    /** Derselbe Fall mit verschiedenen Ausgangslagen — mindestens zwei. */
+    verlaeufe: z.array(z.object({ id: kennung, titel: text(2, 60), beschreibung: text(5, 300), start: kennung })).min(2).max(4),
+    /** Die Stationen: eine Lage, eine Frage, zwei bis vier Möglichkeiten — jede mit Folge, Begründung und nächster Station. */
+    stationen: z
+      .array(
+        z.object({
+          id: kennung,
+          titel: text(2, 60),
+          quelle: text(2, 40).optional(),
+          lage: text(10, 700),
+          frage: text(5, 200),
+          moeglichkeiten: z
+            .array(
+              z.object({
+                id: kennung,
+                text: text(3, 300),
+                art: rechnername.optional(),
+                wirkung: z.record(rechnername, z.number().int().min(-5).max(5)).optional(),
+                folge: text(10, 600),
+                begruendung: text(10, 600),
+                notiz: z.array(z.object({ feld: rechnername, text: text(2, 300) })).max(3).optional(),
+                weiter: kennung.nullable(),
+              })
+            )
+            .min(2)
+            .max(4),
+        })
+      )
+      .min(2)
+      .max(24),
+    /** Wie ein Fall ausgehen kann. Der erste Ausgang, dessen Bedingungen zutreffen, gilt; der letzte hat keine. */
+    ausgaenge: z.array(z.object({ id: kennung, titel: text(2, 80), text: text(10, 500), wenn: z.array(schwelle).max(4).optional() })).min(2).max(8),
+    /** Was ein solches Szenario nicht leisten kann — steht unter der Bühne und im Export. */
+    grenzen: z.array(text(5, 300)).min(1).max(8),
+    /** Das Protokoll zum Mitnehmen: Dateiname und Beschriftung des Knopfs. */
+    export: z.object({ datei: z.string().regex(/^[a-z0-9][a-z0-9-]{1,40}\.md$/), knopf: text(2, 30) }),
+    schritte: z
+      .array(z.object({ id: kennung, titel: text(2, 60), kurz: text(2, 60), ...schritttexte }))
+      .min(1)
+      .max(4),
+  })
+  .superRefine((m, ctx) => {
+    for (const f of pruefeSzenario(m as Fall)) ctx.addIssue({ code: "custom", path: ["stationen"], message: f });
+    const letzter = m.ausgaenge[m.ausgaenge.length - 1];
+    if (letzter.wenn?.length) ctx.addIssue({ code: "custom", path: ["ausgaenge"], message: "Der letzte Ausgang hat keine Bedingung — er gilt, wenn kein anderer zutrifft." });
+  });
+
 // ——— Die Lektion ———
 
 const lektionRoh = z.discriminatedUnion("template", [
@@ -984,6 +1050,7 @@ const lektionRoh = z.discriminatedUnion("template", [
   z.object({ ...kopf, type: z.literal("interactive"), template: z.literal("rechner"), content: rechner }),
   z.object({ ...kopf, type: z.literal("interactive"), template: z.literal("matrix"), content: bewertungsmatrix }),
   z.object({ ...kopf, type: z.literal("interactive"), template: z.literal("workspace"), content: arbeitsmappe }),
+  z.object({ ...kopf, type: z.literal("interactive"), template: z.literal("szenario"), content: szenario }),
 ]);
 
 export const lektionsinhalt = lektionRoh.superRefine((l, ctx) => {
@@ -1010,10 +1077,11 @@ export type VorlagenInhalt = z.infer<typeof vorlagen>;
 export type RechnerInhalt = z.infer<typeof rechner>;
 export type MatrixInhalt = z.infer<typeof bewertungsmatrix>;
 export type MappeInhalt = z.infer<typeof arbeitsmappe>;
+export type SzenarioInhalt = z.infer<typeof szenario>;
 export type Vorlagenkarte = z.infer<typeof vorlagenkarte>;
 export type Herkunft = z.infer<typeof herkunft>;
 
-export const VORLAGEN = ["motion", "prompt-studio", "workflow-lab", "prompt-test", "llm-explorer", "vorlagen", "rechner", "matrix", "workspace"] as const;
+export const VORLAGEN = ["motion", "prompt-studio", "workflow-lab", "prompt-test", "llm-explorer", "vorlagen", "rechner", "matrix", "workspace", "szenario"] as const;
 export type Vorlage = (typeof VORLAGEN)[number];
 
 export const VORLAGENNAME: Record<Vorlage, string> = {
@@ -1026,6 +1094,7 @@ export const VORLAGENNAME: Record<Vorlage, string> = {
   rechner: "Interaktive Lernumgebung · Rechner",
   matrix: "Interaktive Lernumgebung · Bewertungsmatrix",
   workspace: "Interaktive Lernumgebung · Arbeitsmappe",
+  szenario: "Interaktive Lernumgebung · Szenario",
 };
 
 export type Schemafehler = { pfad: string; text: string };

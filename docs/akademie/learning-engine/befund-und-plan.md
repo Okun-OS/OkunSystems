@@ -156,7 +156,7 @@ nicht gelesen.
 | 1 | Lektionsrahmen, Inhaltsschema, Verwaltung, Bühne, drei Referenzlektionen | gebaut und technisch geprüft; redaktionelle und rechtliche Abnahme offen — siehe [Abnahmebericht](abnahme-referenzlektionen.md) |
 | 2 | LLM Explorer (01.05), Prompt-Prüfstand (03.08), Vorlagenbibliothek (03.10); weitere Lektionen auf der Werkbank (03.06, 10.02, 10.10); Ton für Animationen | gebaut und technisch geprüft, alle sechs als Entwurf; redaktionelle und rechtliche Abnahme offen — siehe Abnahmebericht, Abschnitt 9 |
 | 3 | Weitere Animationen aus den Szenenvorlagen | alle 20 Animationen liegen vor: die Referenz 01.04 und 19 Entwürfe mit Arbeitsstimme. Dafür sind zwei Szenenarten dazugekommen (Matrix, Zeitachsen). Offen: redaktionelle und rechtliche Abnahme, Anhören der Stimme, Rendern der Videos |
-| 4 | Weitere Vorlagen: Rechner (14.01, 14.03, 07.08, 02.08 als Entwurf), Bewertungsmatrix (14.02 als Entwurf), Arbeitsmappe (alle acht Kennungen als Entwurf: 04.02, 04.07, 05.06, 06.06, 09.04, 12.05, 15.02, 15.04), danach Vergleich, Szenario, Datenlabor, Agent, Datenbank, Software, Sicherheit | drei von zehn Vorlagen gebaut; 14 Kennungen auf sieben Vorlagen offen |
+| 4 | Weitere Vorlagen: Rechner (14.01, 14.03, 07.08, 02.08 als Entwurf), Bewertungsmatrix (14.02 als Entwurf), Arbeitsmappe (alle acht Kennungen als Entwurf: 04.02, 04.07, 05.06, 06.06, 09.04, 12.05, 15.02, 15.04), Szenario (08.04, 13.03, 13.05, 15.03 als Entwurf), danach Vergleich, Datenlabor, Agent, Datenbank, Software, Sicherheit | vier von zehn Vorlagen gebaut; 10 Kennungen auf sechs Vorlagen offen |
 | 5 | Barrierefreiheit im Ganzen, rechtliche Freigabe, Import in den Kurs | danach |
 
 Der Umfang je Welle wird erst nach der Abnahme der Referenzen verbindlich.
@@ -231,7 +231,7 @@ Verwaltung unter „Lektionsinhalte“.
 | 07.03 | Zielgruppen und Kundenpsychologie | I | datenlabor | offen |
 | 07.08 | Marketingdaten analysieren und optimieren | I | rechner | **Entwurf** |
 | 08.01 | KI entlang der Customer Journey | A | motion | **Entwurf** (mit Arbeitsstimme) |
-| 08.04 | Verkaufsgespräche und Einwandbehandlung | I | szenario | offen |
+| 08.04 | Verkaufsgespräche und Einwandbehandlung | I | szenario | **Entwurf** (Szenario mit drei Verläufen: Budget, Nutzen, Vertrauen) |
 | 08.07 | Ein intelligentes Vertriebssystem aufbauen | I | datenlabor | offen |
 | 09.03 | Bewerbungsprozesse und Interviewvorbereitung | A | motion | **Entwurf** (mit Arbeitsstimme); Fachprüfung nötig |
 | 09.04 | Onboarding und Mitarbeiterentwicklung | I | workspace | **Entwurf** (Arbeitsmappe mit Zeitplan und Zeitfenstern); Fachprüfung nötig |
@@ -256,15 +256,15 @@ Verwaltung unter „Lektionsinhalte“.
 | 12.11 | Testing, Debugging und Qualitätskontrolle | I | software | offen |
 | 13.01 | Datenschutz beim Einsatz künstlicher Intelligenz | I | sicherheit | offen |
 | 13.02 | DSGVO und der europäische AI Act | A | motion | **Entwurf** (mit Arbeitsstimme); Rechtsprüfung nötig — Rechtsstand nur aus Sekundärquellen belegt |
-| 13.03 | Urheberrecht und KI-generierte Inhalte | I | szenario | offen; Rechtsprüfung nötig |
+| 13.03 | Urheberrecht und KI-generierte Inhalte | I | szenario | **Entwurf** (Szenario mit zwei Verläufen: Foto, Vertragsauszug); Rechtsprüfung nötig, keine Rechtsberatung |
 | 13.04 | Deepfakes, Manipulation und Desinformation | A | motion | **Entwurf** (mit Arbeitsstimme); Fachprüfung nötig |
-| 13.05 | Prompt Injection und KI-Sicherheitsrisiken | I | sicherheit | offen |
+| 13.05 | Prompt Injection und KI-Sicherheitsrisiken | I | szenario | **Entwurf** (Szenario mit zwei Verläufen: Liefertext, Anfrage per E-Mail; im Katalog zuvor „sicherheit“); Fachprüfung nötig |
 | 14.01 | Den eigenen KI-Reifegrad bestimmen | I | rechner | **Entwurf** |
 | 14.02 | Potenziale und Anwendungsfälle identifizieren | I | matrix | **Entwurf** (eigene Vorlage: Bewertungsmatrix) |
 | 14.03 | Wirtschaftlichkeit und KI-ROI berechnen | I | rechner | **Entwurf** |
 | 14.06 | Mitarbeiter, Change Management und KI-Kompetenz | A | motion | **Entwurf** (mit Arbeitsstimme) |
 | 15.02 | Das große KI-Abschlussprojekt | I | workspace | **Entwurf** (Arbeitsmappe: Projekt, Ablauf, Testfälle, Risiken, Rechnung, Selbstprüfung); keine Bewertung, kein Zertifikat |
-| 15.03 | Vorbereitung auf den finalen Wissenstest | I | szenario | offen; rechtlich separat schaltbar |
+| 15.03 | Vorbereitung auf den finalen Wissenstest | I | szenario | **Entwurf** (Szenario mit zwei Verläufen: Vorfall, Grenzfall); hängt zusätzlich am Schalter „Abschlussprüfung“ |
 | 15.04 | Dein persönlicher Plan für die nächsten 90 Tage | I | workspace | **Entwurf** (Arbeitsmappe mit Zeitplan und Wochenleiste) |
 
 „Vorlage da“ heißt nicht „fertig“: Jede dieser Lektionen braucht ihren

@@ -582,6 +582,22 @@ export function Arbeitsmappe({ inhalt, gespeichert, onStand, titel }: { inhalt: 
     onStand(stand);
   }, [stand, onStand]);
 
+  // Der Fokus folgt der Bedienung: Wer einen Eintrag anlegt, steht in dessen erstem Feld; wer einen entfernt, auf dem
+  // Entfernen-Knopf des Eintrags, der an seine Stelle rückt — oder, wenn keiner mehr da ist, auf „hinzufügen“.
+  // Sonst fiele der Fokus mit dem verschwundenen Knopf an den Anfang der Seite.
+  const wurzel = useRef<HTMLDivElement>(null);
+  const fokusziel = useRef<{ bereich: string; zeile: number; was: "feld" | "entfernen" } | null>(null);
+  useEffect(() => {
+    const ziel = fokusziel.current;
+    fokusziel.current = null;
+    const bereich = ziel ? wurzel.current?.querySelector(`[data-bereich="${ziel.bereich}"]`) : null;
+    if (!ziel || !bereich) return;
+    const zeilen = bereich.querySelectorAll<HTMLElement>("[data-zeile]");
+    const zeile = zeilen[Math.min(ziel.zeile, zeilen.length - 1)];
+    const element = zeile ? zeile.querySelector<HTMLElement>(ziel.was === "feld" ? "input, select, textarea" : 'button[aria-label$=" entfernen"]') : bereich.querySelector<HTMLElement>("button");
+    element?.focus();
+  }, [stand.zustand]);
+
   const bereiche = inhalt.bereiche as Bereich[];
   const band: Schritt[] = inhalt.schritte.map((s, i) => ({ key: s.id, name: s.titel, kurz: s.kurz, Symbol: SYMBOLE[i % SYMBOLE.length] }));
   const index = Math.max(0, inhalt.schritte.findIndex((s) => s.id === stand.schritt));
@@ -626,7 +642,7 @@ export function Arbeitsmappe({ inhalt, gespeichert, onStand, titel }: { inhalt: 
   const planbetroffen = new Set(plan ? befunde.filter((b) => b.bereich === plan.bereich && b.stufe === "fehler" && (inhalt.regeln as Regel[]).some((r) => r.id === b.regel && (r.art === "zeitplan" || r.art === "zeitfenster" || r.art === "frist"))).flatMap((b) => b.zeilen) : []);
 
   return (
-    <div aria-label={`Arbeitsmappe: ${titel}`}>
+    <div ref={wurzel} aria-label={`Arbeitsmappe: ${titel}`}>
       <p className="mb-4 flex items-start gap-2.5 rounded-xl border border-[#f5a524]/35 bg-[#f5a524]/[0.05] px-4 py-3 text-[12.5px] leading-relaxed text-[#f5c46b]">
         <Info size={15} className="mt-0.5 shrink-0" />
         <span>{inhalt.hinweis}</span>
@@ -674,7 +690,11 @@ export function Arbeitsmappe({ inhalt, gespeichert, onStand, titel }: { inhalt: 
                     <h4 className="text-[13px] font-semibold text-[#f0f0f0]">{b.titel}</h4>
                     <span className="flex-1" />
                     {b.art === "liste" && (
-                      <button type="button" className={knopf} disabled={voll} title={voll ? `Höchstens ${obergrenze(b)} Einträge` : undefined} onClick={() => setStand((s) => ({ ...s, zustand: { ...s.zustand, [b.id]: [...s.zustand[b.id], leereZeile(b)] } }))}>
+                      <button type="button" className={knopf} disabled={voll} title={voll ? `Höchstens ${obergrenze(b)} Einträge` : undefined} onClick={() => {
+                          fokusziel.current = { bereich: b.id, zeile: zeilen.length, was: "feld" };
+                          setStand((s) => ({ ...s, zustand: { ...s.zustand, [b.id]: [...s.zustand[b.id], leereZeile(b)] } }));
+                        }}
+                      >
                         <Plus size={12} /> {b.eintrag ?? "Eintrag"} hinzufügen
                       </button>
                     )}
@@ -692,7 +712,11 @@ export function Arbeitsmappe({ inhalt, gespeichert, onStand, titel }: { inhalt: 
                             <div className="mb-2 flex items-center gap-2">
                               <span className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-[#7b8da5]">{name}</span>
                               <span className="flex-1" />
-                              <button type="button" className={knopf} aria-label={`${name} entfernen`} title="Entfernen" onClick={() => setStand((s) => ({ ...s, zustand: { ...s.zustand, [b.id]: s.zustand[b.id].filter((_, j) => j !== i) } }))}>
+                              <button type="button" className={knopf} aria-label={`${name} entfernen`} title="Entfernen" onClick={() => {
+                                  fokusziel.current = { bereich: b.id, zeile: i, was: "entfernen" };
+                                  setStand((s) => ({ ...s, zustand: { ...s.zustand, [b.id]: s.zustand[b.id].filter((_, j) => j !== i) } }));
+                                }}
+                              >
                                 <Trash2 size={12} />
                               </button>
                             </div>

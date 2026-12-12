@@ -539,6 +539,58 @@ Mappen-Lektion: Der Anfang ist eines der Szenarien; mindestens ein Szenario
 geht auf und mindestens eines nicht; kein vorbereiteter Wert wird beim
 Einlesen verändert; die Textfassung nennt jede Grenze.
 
+### 3.10 `szenario` — der verzweigte Fall
+
+Ein vorbereiteter Fall, durch den Lernende sich entscheiden: ein
+Verkaufsgespräch, eine Rechtefrage, ein Prozess mit zwei Fehlern. Der Fall
+ist ein Netz aus Stationen; jede schildert eine Lage und bietet zwei bis
+vier Möglichkeiten, jede Möglichkeit hat eine Folge, eine Begründung und
+führt zur nächsten Station oder ans Ende. Für 08.04, 13.03, 13.05 und 15.03.
+
+| Feld | Inhalt |
+|---|---|
+| `hinweis` | was dieses Szenario nicht ist — steht dauerhaft über der Bühne |
+| `groessen` | bis zu vier Größen, die sich unterwegs ändern: `key`, `label`, `start`, `min`, `max`, `gut` (`hoch` oder `niedrig`), wahlweise `erklaerung` |
+| `zugarten` | bis zu acht Arten von Zügen: `key`, `label`, `ton` (`gut`, `neutral`, `heikel`) — die Marke an einer Entscheidung und die Zählung daneben |
+| `vermerktitel`, `vermerk` | der Vermerk, der sich unterwegs füllt: sein Titel und bis zu sechs Felder mit `key` und `label` |
+| `verlaeufe` | 2–4 Verläufe: `id`, `titel`, `beschreibung`, `start` (die erste Station) — derselbe Fall mit verschiedenen Ausgangslagen |
+| `stationen` | 2–24 Stationen: `id`, `titel`, wahlweise `quelle` (wer spricht oder was vorliegt), `lage`, `frage` und 2–4 `moeglichkeiten` |
+| `moeglichkeiten` | je Möglichkeit `id`, `text`, wahlweise `art` (eine Zugart), `wirkung` (Größe → Zuschlag oder Abzug, −5 bis 5), `folge`, `begruendung`, wahlweise `notiz` (bis zu drei Einträge für den Vermerk: `feld`, `text`), `weiter` (die nächste Station oder `null` für das Ende) |
+| `ausgaenge` | 2–8 Ausgänge: `id`, `titel`, `text`, wahlweise `wenn` (bis zu vier Bedingungen). Der erste Ausgang, dessen Bedingungen alle zutreffen, gilt; der letzte hat keine |
+| `grenzen` | 1–8 Sätze: was ein solches Szenario nicht leisten kann |
+| `export` | `datei` (Name der Markdown-Datei) und `knopf` |
+| `schritte` | 1–4 Schritte mit `einfuehrung`, `auftrag`, `aufloesung`, wahlweise `tipp` |
+
+**Bedingungen eines Ausgangs.** Jede nennt genau eines: eine `groesse`,
+eine `zugart` (wie oft sie gewählt wurde) oder `vermerk: true` (wie viele
+Felder gefüllt sind) — dazu `mindestens` und/oder `hoechstens`. Ein Ausgang
+ist eine Beschreibung dessen, wohin der Weg geführt hat, keine Note.
+
+**Was die Oberfläche zeigt.** Links der Weg: Station für Station, mit der
+eigenen Entscheidung, ihrer Folge und der Begründung. Welche Art von Zug
+eine Möglichkeit ist, steht erst da, wenn entschieden ist — vorher würde es
+die Antwort verraten. Nach der Entscheidung lassen sich die anderen
+Möglichkeiten mit ihrer Begründung aufklappen. Rechts die Größen, der
+Vermerk und die Züge. Jeder Schritt lässt sich zurücknehmen; der Weg lässt
+sich als Markdown-Datei mitnehmen. Nach einer Entscheidung liegt der Fokus
+auf der eben entschiedenen Station, nach „Zurück“ auf der wieder offenen.
+
+**Nichts wird erzeugt.** Jede Lage, jede Folge und jede Begründung steht in
+der Lektionsdatei. Kein Modell spielt die Gegenseite; freie Eingaben gibt
+es nicht.
+
+Geprüft wird beim Einlesen: Größen, Zugarten, Vermerkfelder, Verläufe,
+Stationen und Ausgänge sind eindeutig benannt; jede Möglichkeit führt zu
+einer Station, die es gibt, und nennt nur Größen, Zugarten und
+Vermerkfelder, die es gibt; kein Weg führt im Kreis; jede Station ist von
+einem Verlauf aus erreichbar; jeder Verlauf hat mindestens zwei Wege und
+keinen mit mehr als elf Entscheidungen; jeder Weg endet mit einem Ausgang.
+Der Test verlangt außerdem für jede Szenario-Lektion: Jeder Ausgang wird
+von mindestens einem Weg erreicht; jede Zugart und jedes Vermerkfeld kommt
+auf einem Weg vor; in jedem Verlauf gibt es einen Weg, auf dem der Vermerk
+vollständig wird, und einen, auf dem er es nicht wird; die Textfassung
+nennt jede Grenze.
+
 ## 4. Was eine Lektionsdatei nicht kann
 
 - Kein Code, kein HTML, keine Skripte. Texte werden als Text gezeigt.

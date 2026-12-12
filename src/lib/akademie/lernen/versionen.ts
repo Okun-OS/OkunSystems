@@ -5,6 +5,7 @@ import { PROMPT_ENGINE } from "./prompt";
 import { PROMPTTEST_ENGINE } from "./prompttest";
 import { RECHNER_ENGINE } from "./rechner";
 import { LLM_ENGINE } from "./sprachmodell";
+import { SZENARIO_ENGINE } from "./szenario";
 import { VORLAGEN_ENGINE } from "./vorlagenwerk";
 import { WORKFLOW_ENGINE } from "./workflow";
 
@@ -19,4 +20,5 @@ export const ENGINEVERSION = {
   rechner: RECHNER_ENGINE,
   matrix: MATRIX_ENGINE,
   workspace: MAPPE_ENGINE,
+  szenario: SZENARIO_ENGINE,
 } as const;
