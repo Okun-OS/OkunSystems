@@ -1182,6 +1182,110 @@ test("Jede Werkbank-Lektion: Die Auflösung erfüllt den Auftrag, der Ausgangsab
   assert.ok(stufen >= 16);
 });
 
+test("Lektion 08.07: A17 erzeugt eine Aufgabe, ihr zweiter Eingang nichts, K8 setzt den Status — und der Kontakt als Schlüssel verschluckt zwei neue Anfragen, ohne einen Fehler zu melden", () => {
+  const l = lektion("08.07", "workflow-lab");
+  const c = l.content;
+  const stufe = (id: string) => c.stufen.find((s) => s.id === id)!;
+  const laufe = (w: Workflow, ids: string[]) => fuehreAlleAus(w, ids.map((id) => c.testfaelle.find((t) => t.id === id) as Testfall), c);
+  const status = (x: ReturnType<typeof fuehreAus>) => x.schritte[x.schritte.length - 1].ausgang.status;
+  const aufgaben = (laeufe: ReturnType<typeof fuehreAus>[]) => laeufe.flatMap((x) => x.aktionen).filter((a) => a.aktion === "aufgabe").length;
+  const einmal = (w: Workflow) => w.knoten.filter((k) => k.art === "aktion").map((k) => k.einmalJe ?? null);
+  // Die Fallkarte der Mappe.
+  const einstieg = l.sections.find((s) => s.type === "intro");
+  assert.ok(einstieg && "problem" in einstieg && einstieg.problem === "Dieselbe Anfrage A17 erreicht das CRM zweimal. Danach kommt ein bestätigter Kauf K8.");
+  // Die Ereignisse: A17 zweimal mit denselben Daten, K8 vom selben Kontakt; A21 derselbe Kontakt, A22 derselbe Name mit anderer Kundennummer.
+  const fall = (id: string) => c.testfaelle.find((t) => t.id === id)!.daten;
+  assert.deepEqual(fall("A17"), fall("A17b"));
+  assert.deepEqual([fall("K8").kontakt, fall("K8").kunde, fall("K8").art], [fall("A17").kontakt, fall("A17").kunde, "Kauf"]);
+  assert.deepEqual([fall("A21").kontakt === fall("A17").kontakt, fall("A21").kunde === fall("A17").kunde, fall("A22").kontakt === fall("A17").kontakt, fall("A22").kunde === fall("A17").kunde], [true, true, true, false]);
+  // Stufe 1 — der Statuswechsel. Am Anfang wird aus dem Kauf eine Rückruf-Aufgabe, und der Kontakt bleibt auf „angefragt“.
+  const s1 = stufe("status");
+  const vorher = laufe(s1.start as Workflow, ["K8", "A17"]);
+  assert.deepEqual([ergebnisVon(vorher[0]), status(vorher[0])], ["aufgabe", "angefragt"]);
+  const nachher = laufe(s1.aufloesung.workflow as Workflow, ["K8", "A17"]);
+  assert.deepEqual(nachher.map((x) => [ergebnisVon(x), status(x)]), [["kauf", "gekauft"], ["aufgabe", "angefragt"]]);
+  // Ein Kauf erzeugt keine Folgeaufgabe.
+  assert.equal(aufgaben([nachher[0]]), 0);
+  // Stufe 2 — zweimal dieselbe Anfrage. Ohne Schutz liegen zwei Aufgaben im CRM, und der Kauf ist zweimal verbucht.
+  const s2 = stufe("doppelt");
+  const ids2 = ["A17", "A17b", "K8", "K8b"];
+  const ohne = laufe(s2.start as Workflow, ids2);
+  assert.deepEqual([ohne.map(ergebnisVon), aufgaben(ohne), einmal(s2.start as Workflow)], [["aufgabe", "aufgabe", "kauf", "kauf"], 2, [null, null]]);
+  // Mit dem Ereignis als Schlüssel: A17 erzeugt eine Aufgabe, ihr zweiter Eingang ändert nichts; K8 wechselt den Status, sein zweiter Eingang ändert nichts.
+  const mit = laufe(s2.aufloesung.workflow as Workflow, ids2);
+  assert.deepEqual([mit.map(ergebnisVon), aufgaben(mit), einmal(s2.aufloesung.workflow as Workflow), status(mit[2])], [["aufgabe", "schon_erledigt", "kauf", "schon_erledigt"], 1, ["ereignis", "ereignis"], "gekauft"]);
+  // Stufe 3 — der falsche Schlüssel. Mit dem Kontakt als Schlüssel bleibt das doppelte A17 wirkungslos — aber A21 und A22 auch.
+  const s3 = stufe("schluessel");
+  const ids3 = ["A17", "A17b", "A21", "A22", "K8"];
+  const grob = laufe(s3.start as Workflow, ids3);
+  assert.deepEqual([grob.map(ergebnisVon), aufgaben(grob), einmal(s3.start as Workflow)], [["aufgabe", "schon_erledigt", "schon_erledigt", "schon_erledigt", "kauf"], 1, ["kontakt", "kontakt"]]);
+  // Kein Lauf meldet dabei einen Fehler: Jeder endet ordentlich. Das ist das Heimtückische daran.
+  assert.ok(grob.every((x) => x.ende === "fertig"));
+  assert.match(grob[2].schritte.find((x) => x.status === "uebersprungen")!.meldung, /für „M\. Lindner“ schon erledigt/);
+  // Mit dem Ereignis als Schlüssel: drei Aufgaben für drei Anfragen, das doppelte A17 bleibt wirkungslos.
+  const fein = laufe(s3.aufloesung.workflow as Workflow, ids3);
+  assert.deepEqual([fein.map(ergebnisVon), aufgaben(fein)], [["aufgabe", "schon_erledigt", "aufgabe", "aufgabe", "kauf"], 3]);
+  // Jede Stufe beginnt, wo die vorige aufgehört hat — bis auf den Schlüssel.
+  assert.deepEqual(s2.start, s1.aufloesung.workflow);
+  assert.deepEqual((s3.start as Workflow).kanten, (s2.aufloesung.workflow as Workflow).kanten);
+  // Die Auflösungen tragen die Sätze der Mappe.
+  const alle = c.stufen.map((s) => s.aufloesung.text).join(" ");
+  for (const s of ["A17 erzeugt eine Aufgabe.", "Ihr zweiter Eingang ändert nichts.", "K8 ist ein neues Ereignis und wechselt den Status zu gekauft.", "Kontaktnamen eignen sich nicht als Ereignisschlüssel."]) assert.ok(alle.includes(s), `Die Auflösungen nennen „${s}“ nicht`);
+  assert.ok(l.alternative.includes("Zeichne den Statuswechsel und verhindere doppelte Folgeaufgaben."));
+  // Simuliert: Es wird nichts angelegt und niemand angerufen.
+  assert.match(c.welt.hinweis, /erfunden[\s\S]*simuliert[\s\S]*nichts angelegt/);
+});
+
+test("Lektion 11.08: Ohne Originalquelle wiederholt die zweite Rolle die Behauptung; mit ihr streicht sie „frei“ und behält „groß genug“ — und was sich nicht protokollieren lässt, geht nicht hinaus", () => {
+  const l = lektion("11.08", "workflow-lab");
+  const c = l.content;
+  const stufe = (id: string) => c.stufen.find((s) => s.id === id)!;
+  const laufe = (w: Workflow, ids: string[]) => fuehreAlleAus(w, ids.map((id) => c.testfaelle.find((t) => t.id === id) as Testfall), c);
+  const feld = (x: ReturnType<typeof fuehreAus>, key: string) => x.schritte[x.schritte.length - 1].ausgang[key];
+  // Die Fallkarte der Mappe; die Recherche behauptet „frei“, die Raumliste nennt nur Plätze.
+  const einstieg = l.sections.find((s) => s.type === "intro");
+  assert.ok(einstieg && "problem" in einstieg && einstieg.problem === "Ein Rechercheagent behauptet „Nord ist frei“, obwohl nur die Kapazität bekannt ist.");
+  const r1 = c.testfaelle.find((t) => t.id === "R1")!;
+  assert.match(String(r1.daten.dokument), /Nord 24 Plätze[\s\S]*Belegung: nicht enthalten/);
+  assert.equal(r1.vorbereitet?.schritte?.recherche.aussage, "Nord ist frei und groß genug.");
+  // Stufe 1 — am Anfang liest die zweite Rolle nur die Aussage: Sie kommt unverändert wieder heraus.
+  const s1 = stufe("rollen");
+  const blind = laufe(s1.start as Workflow, ["R1", "R2"]);
+  assert.deepEqual([feld(blind[0], "geprueft"), feld(blind[0], "aussage"), "quelle" in blind[0].schritte[blind[0].schritte.length - 1].ausgang], ["Nord ist frei und groß genug.", "Nord ist frei und groß genug.", false]);
+  // Mit Übergabe der Originalquelle: „frei“ gestrichen, „groß genug“ bleibt. Die Quelle bei der Prüfung ist die Raumliste.
+  const mit = laufe(s1.aufloesung.workflow as Workflow, ["R1", "R2"]);
+  assert.match(String(feld(mit[0], "geprueft")), /^Nord ist groß genug\. „Frei“ gestrichen/);
+  assert.equal(feld(mit[0], "quelle"), r1.daten.dokument);
+  // Enthält die Quelle Plätze und Belegung, bestätigt die Prüfung — sie streicht nicht aus Prinzip.
+  assert.match(String(feld(mit[1], "geprueft")), /^Süd ist frei und groß genug — beides steht in der Raumliste\.$/);
+  // Wer nur den Schritt umstellt, ohne die Quelle zu übergeben, bekommt einen Fehler: Die Prüfung hat nichts in der Hand.
+  const ohneUebergabe: Workflow = { ...(s1.start as Workflow), knoten: (s1.start as Workflow).knoten.map((k) => (k.id === "k2" ? { ...k, schritt: "quellenpruefung" } : k)) };
+  const kaputt = laufe(ohneUebergabe, ["R1"])[0];
+  assert.equal(ergebnisVon(kaputt), "fehler");
+  assert.match(kaputt.schritte[kaputt.schritte.length - 1].meldung, /„Quelle bei der Prüfung“ hat noch kein Schritt geliefert/);
+  // Stufe 2 — ohne Raumliste geht am Anfang „Nicht prüfbar“ als Antwort an die Planung.
+  const s2 = stufe("protokoll");
+  const vorher = laufe(s2.start as Workflow, ["R3"])[0];
+  assert.deepEqual([ergebnisVon(vorher), vorher.aktionen[0].ergebnis], ["antwort", "An die Planung: Nicht prüfbar — es liegt keine Quelle vor."]);
+  // Mit dem Protokoll vor der Antwort: Ohne Quelle lässt es sich nicht schreiben, der Fall geht an einen Menschen, und nichts geht hinaus.
+  const nachher = laufe(s2.aufloesung.workflow as Workflow, ["R3", "R1", "R2"]);
+  assert.deepEqual([nachher.map(ergebnisVon), nachher[0].aktionen.length], [["abgefangen", "antwort", "antwort"], 0]);
+  // Bei R1 steht im Protokoll, was übergeben wurde und was die Prüfung daraus gemacht hat — vor der Antwort.
+  assert.deepEqual(nachher[1].aktionen.map((a) => a.aktion), ["protokoll", "antwort"]);
+  assert.match(nachher[1].aktionen[0].ergebnis, /Übergeben: „Nord ist frei und groß genug\.“ mit Quelle „Raumliste: Nord 24 Plätze[\s\S]*Ergebnis der Prüfung: „Nord ist groß genug\./);
+  // Stufe 3 — der Aufwand: acht Minuten gegen vier für einen einzelnen Prüfschritt. Die Stufe beobachtet nur.
+  const s3 = stufe("aufwand");
+  const zeit = zeitVon(laufe(s3.start as Workflow, ["R1"])[0]);
+  assert.deepEqual([zeit, s3.vergleich, s3.erwartet, s3.zeiten], [{ aktiv: 7, warten: 1, gesamt: 8 }, { titel: "Ein einzelner Prüfschritt", gesamt: 4, aktiv: 4 }, [], true]);
+  // Jede Ausgabe einer Rolle ist als vorbereitet gekennzeichnet.
+  assert.ok((c.schritte ?? []).every((s) => /vorbereitet|keine Ausgabe eines echten Modells/.test(s.hinweis ?? "")));
+  assert.match(c.welt.hinweis, /vorbereiteten Ausgaben: Es rechnet kein Modell/);
+  // Die Auflösungen tragen die Sätze der Mappe.
+  const alle = c.stufen.map((s) => `${s.auftrag} ${s.aufloesung.text}`).join(" ");
+  for (const s of ["Die zweite Rolle streicht „frei“ und behält „groß genug“.", "Ohne Originalquelle hätte sie nur die Behauptung wiederholt.", "Vergleiche den Aufwand mit einem einzelnen Prüfschritt.", "Acht Minuten mit zwei Rollen", "Die Minuten sind Annahmen für diese Übung"]) assert.ok(alle.includes(s), `Die Stufen nennen „${s}“ nicht`);
+  assert.ok(l.alternative.includes("Lass eine zweite Rolle die Aussage gegen die Originalquelle prüfen und protokolliere die Übergabe."));
+});
+
 test("Fertig zählt nur, was veröffentlicht ist", () => {
   const gebaut = { vorlageGebaut: true };
   assert.equal(standImKatalog({ vorlageGebaut: false }, false, null), "offen");

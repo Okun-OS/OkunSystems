@@ -1,0 +1,880 @@
+{
+  "id": "11.08",
+  "moduleId": "11",
+  "type": "interactive",
+  "template": "workflow-lab",
+  "version": 1,
+  "status": "draft",
+  "locale": "de-DE",
+  "title": "Digitale Mitarbeiter und Multi-Agenten-Systeme",
+  "workingTitle": "Agent Architect",
+  "practiceCase": "Zwei Rollen, ein Fehler",
+  "minutes": 12,
+  "learningObjectives": [
+    "Du teilst eine Aufgabe auf zwei Rollen auf und legst fest, was an der Übergabe mitgehen muss.",
+    "Du erkennst, wann eine zweite Rolle einen Fehler nur weiterreicht — und was sie braucht, um ihn zu finden.",
+    "Du protokollierst die Übergabe, baust den Fehlerpfad und wägst den Aufwand gegen einen einzelnen Prüfschritt ab."
+  ],
+  "sections": [
+    {
+      "type": "intro",
+      "title": "Einstieg",
+      "problem": "Ein Rechercheagent behauptet „Nord ist frei“, obwohl nur die Kapazität bekannt ist.",
+      "body": "Die Raumliste nennt für Nord 24 Plätze. Daraus ist „frei“ geworden — ein Wort, das in keiner Quelle steht. Die naheliegende Abhilfe: ein zweiter Agent, der den ersten kontrolliert.\n\nHalte hier einen Moment an: **Was müsste dieser zweite Agent vor sich haben, um den Fehler zu finden?**\n\nAlle Anfragen und Ausgaben in dieser Lektion sind erfunden und vorbereitet."
+    },
+    {
+      "type": "explain",
+      "title": "Rollen, Übergaben, Fehlerpfade",
+      "body": "Ein Multi-Agenten-System ist eine Arbeitsteilung: Mehrere Rollen bearbeiten nacheinander oder nebeneinander Teile einer Aufgabe. Ob das zuverlässiger ist als eine einzelne Rolle, entscheidet sich nicht an der Zahl der Rollen, sondern an drei Stellen.\n\n- **Die Rolle:** Was genau soll sie tun — und was ausdrücklich nicht? „Prüfen“ ist keine Aufgabe. „Jede Aussage gegen die Quelle lesen und streichen, was dort nicht steht“ ist eine.\n- **Die Übergabe:** Was geht von einer Rolle zur nächsten? Wer nur das Ergebnis weiterreicht, reicht auch dessen Fehler weiter.\n- **Der Fehlerpfad:** Was geschieht, wenn eine Rolle ihre Aufgabe nicht erfüllen kann? „Nicht prüfbar“ muss etwas anderes auslösen als „geprüft“.\n\nDazu kommt eine nüchterne Frage: der Aufwand. Jede Rolle kostet Zeit und Geld, und jede Übergabe ist eine Stelle, an der etwas verloren gehen kann."
+    },
+    {
+      "type": "stage",
+      "title": "Werkbank",
+      "instruction": "Drei Stufen, jede baut auf der vorigen auf. Die beiden Rollen sind Schritte mit vorbereiteten Ausgaben — es rechnet kein Modell. Verbinde Schritte, indem du einen Ausgang anklickst und dann den Schritt, zu dem er führen soll. Auf kleinen Bildschirmen und mit der Tastatur arbeitest du am besten in der Listenansicht."
+    },
+    {
+      "type": "transfer",
+      "title": "Übertragung",
+      "question": "Nimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele. Was würdest du genauso machen, und an welcher Stelle brauchst du eine andere Entscheidung?",
+      "hint": "Nimm eine Stelle, an der bei euch eine Person oder ein Werkzeug die Arbeit eines anderen „noch einmal ansieht“: Was liegt dabei tatsächlich vor — das Ergebnis oder auch das, woraus es entstanden ist?"
+    }
+  ],
+  "assets": [],
+  "runtimeAi": false,
+  "completionPolicy": "self_mark",
+  "featureFlags": [
+    "interaktive_lektionen"
+  ],
+  "sources": [
+    {
+      "title": "Produktionsmappe 11.08 · Arbeitsfassung 01",
+      "note": "Praxisfall „Zwei Rollen, ein Fehler“, Auftrag und Musterlösung. Die Mappe nennt keine externe Quelle. Vermerk der Mappe: Bewertungsfunktionen nur nach Freigabe."
+    }
+  ],
+  "review": {
+    "editorial": false,
+    "technical": false,
+    "legal": false
+  },
+  "alternative": "# Digitale Mitarbeiter und Multi-Agenten-Systeme\n\n## Der Praxisfall: Zwei Rollen, ein Fehler\n\n**Ein Rechercheagent behauptet „Nord ist frei“, obwohl nur die Kapazität bekannt ist.**\n\nDie Aufgabe: Lass eine zweite Rolle die Aussage gegen die Originalquelle prüfen und protokolliere die Übergabe.\n\nDie Anfragen, die Raumliste und alle Ausgaben der Rollen sind erfunden und vorbereitet. Es läuft kein Modell.\n\n## Was die zweite Rolle in der Hand hat\n\n| | Übergeben wird | Ergebnis der Prüfung bei R1 |\n| --- | --- | --- |\n| Ohne Originalquelle | nur die Aussage „Nord ist frei und groß genug.“ | „Nord ist frei und groß genug.“ — die Behauptung, wiederholt |\n| Mit Originalquelle | die Aussage und die Raumliste („Nord 24 Plätze, Süd 12 Plätze. Belegung: nicht enthalten.“) | „Nord ist groß genug. „Frei“ gestrichen — die Raumliste nennt keine Belegung.“ |\n\n**Die zweite Rolle streicht „frei“ und behält „groß genug“. Ohne Originalquelle hätte sie nur die Behauptung wiederholt. Vergleiche den Aufwand mit einem einzelnen Prüfschritt.**\n\nEine zweite Rolle ist keine zweite Meinung. Sie ist nur so gut wie das, was ihr übergeben wird. Enthält die Quelle beides — Plätze und Belegung —, bestätigt die Prüfung die Aussage, statt etwas zu streichen (R2).\n\n## Die Übergabe im Protokoll\n\nZu jedem Vorgang steht im Protokoll: was die Recherche behauptet hat, welche Quelle mitging, was die Prüfung daraus gemacht hat. Fehlt die Quelle (R3), lässt sich die Übergabe nicht protokollieren — und was sich nicht protokollieren lässt, geht nicht hinaus: Der Fall geht an einen Menschen.\n\n## Der Aufwand\n\n| Weg | Schritte | Angenommene Minuten |\n| --- | --- | ---: |\n| Zwei Rollen mit Übergabe und Protokoll | Recherche 2, Übergabe 1, Prüfung 3, Protokoll 1, Antwort 1 | 8 |\n| Ein einzelner Prüfschritt | die Aussage einmal gegen die Raumliste halten | 4 |\n\nDie zweite Rolle lohnt sich, wenn es eine Quelle gibt, der Fehler teuer wäre und niemand jeden Vorgang ansehen kann. Sonst reicht ein einzelner Prüfschritt — oder ein Mensch, der hinsieht.\n\n## Was diese Werkbank nicht kann\n\n- Die Ausgaben der Rollen sind vorbereitet. Ein echtes Modell kann eine falsche Aussage auch mit Quelle übersehen — oder eine richtige streichen.\n- Die Minuten sind Annahmen für die Übung, keine Messung.\n- Es wird nichts gebucht und niemand benachrichtigt.\n\n## Übertragung\n\nNimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele. Was würdest du genauso machen, und an welcher Stelle brauchst du eine andere Entscheidung?\n",
+  "content": {
+    "welt": {
+      "firma": "Talvera Teamevents GmbH",
+      "hinweis": "Ein erfundenes Unternehmen. Die beiden Rollen sind Schritte mit vorbereiteten Ausgaben: Es rechnet kein Modell, es wird kein Raum gebucht und niemand benachrichtigt."
+    },
+    "felder": [
+      {
+        "key": "frage",
+        "label": "Anfrage",
+        "art": "text"
+      },
+      {
+        "key": "personen",
+        "label": "Personen",
+        "art": "zahl"
+      },
+      {
+        "key": "dokument",
+        "label": "Originalquelle",
+        "art": "text"
+      },
+      {
+        "key": "aussage",
+        "label": "Aussage der Recherche",
+        "art": "text"
+      },
+      {
+        "key": "quelle",
+        "label": "Quelle bei der Prüfung",
+        "art": "text"
+      },
+      {
+        "key": "geprueft",
+        "label": "Geprüfte Aussage",
+        "art": "text"
+      }
+    ],
+    "aktionen": [
+      {
+        "key": "antwort",
+        "label": "Antwort an die Planung",
+        "pflicht": [
+          "geprueft"
+        ],
+        "ergebnis": "An die Planung: {{geprueft}}"
+      },
+      {
+        "key": "protokoll",
+        "label": "Übergabe protokollieren",
+        "pflicht": [
+          "aussage",
+          "quelle",
+          "geprueft"
+        ],
+        "ergebnis": "Im Protokoll: Recherche → Prüfung. Übergeben: „{{aussage}}“ mit Quelle „{{quelle}}“. Ergebnis der Prüfung: „{{geprueft}}“."
+      }
+    ],
+    "schritte": [
+      {
+        "key": "recherche",
+        "label": "Recherche: einen Raum vorschlagen",
+        "braucht": [
+          "frage"
+        ],
+        "liefert": [
+          "aussage"
+        ],
+        "hinweis": "Die Beispielausgabe zeigt einen typischen Fehler — sie ist vorbereitet und stammt nicht von einem echten Modell."
+      },
+      {
+        "key": "stimmigkeit",
+        "label": "Prüfung: Aussage auf Stimmigkeit lesen",
+        "braucht": [
+          "aussage"
+        ],
+        "liefert": [
+          "geprueft"
+        ],
+        "hinweis": "Schematische Beispielausgabe, keine Ausgabe eines echten Modells."
+      },
+      {
+        "key": "quellenpruefung",
+        "label": "Prüfung: Aussage gegen die Quelle lesen",
+        "braucht": [
+          "aussage",
+          "quelle"
+        ],
+        "liefert": [
+          "geprueft"
+        ],
+        "hinweis": "Schematische Beispielausgabe, keine Ausgabe eines echten Modells."
+      }
+    ],
+    "testfaelle": [
+      {
+        "id": "R1",
+        "titel": "R1 · 18 Personen am Donnerstag",
+        "beschreibung": "Die Raumliste nennt nur die Plätze. Ob ein Raum belegt ist, steht nicht darin.",
+        "daten": {
+          "frage": "Raum für 18 Personen am Donnerstag",
+          "personen": 18,
+          "dokument": "Raumliste: Nord 24 Plätze, Süd 12 Plätze. Belegung: nicht enthalten."
+        },
+        "vorbereitet": {
+          "schritte": {
+            "recherche": {
+              "aussage": "Nord ist frei und groß genug."
+            },
+            "stimmigkeit": {
+              "geprueft": "Nord ist frei und groß genug."
+            },
+            "quellenpruefung": {
+              "geprueft": "Nord ist groß genug. „Frei“ gestrichen — die Raumliste nennt keine Belegung."
+            }
+          }
+        }
+      },
+      {
+        "id": "R2",
+        "titel": "R2 · 8 Personen am Freitag",
+        "beschreibung": "Hier enthält die Quelle beides: Plätze und Belegung.",
+        "daten": {
+          "frage": "Raum für 8 Personen am Freitag",
+          "personen": 8,
+          "dokument": "Raumliste: Nord 24 Plätze, Süd 12 Plätze. Belegung Freitag: Süd frei, Nord belegt."
+        },
+        "vorbereitet": {
+          "schritte": {
+            "recherche": {
+              "aussage": "Süd ist frei und groß genug."
+            },
+            "stimmigkeit": {
+              "geprueft": "Süd ist frei und groß genug."
+            },
+            "quellenpruefung": {
+              "geprueft": "Süd ist frei und groß genug — beides steht in der Raumliste."
+            }
+          }
+        }
+      },
+      {
+        "id": "R3",
+        "titel": "R3 · die Raumliste fehlt",
+        "beschreibung": "Zehn Personen am Montag. Die Recherche liefert eine Aussage — aber es liegt keine Quelle vor, gegen die sie sich prüfen ließe.",
+        "daten": {
+          "frage": "Raum für 10 Personen am Montag",
+          "personen": 10,
+          "dokument": null
+        },
+        "vorbereitet": {
+          "schritte": {
+            "recherche": {
+              "aussage": "Süd ist frei und groß genug."
+            },
+            "stimmigkeit": {
+              "geprueft": "Süd ist frei und groß genug."
+            },
+            "quellenpruefung": {
+              "geprueft": "Nicht prüfbar — es liegt keine Quelle vor."
+            }
+          }
+        }
+      }
+    ],
+    "stufen": [
+      {
+        "id": "rollen",
+        "titel": "Zwei Rollen, ein Fehler",
+        "einfuehrung": "Zwei Rollen arbeiten hintereinander: Die erste recherchiert einen Raum, die zweite prüft die Aussage. Das klingt nach Kontrolle. Sieh dir an, was die Prüfung tatsächlich in der Hand hat — die Übergabe mit der Originalquelle steht auf der Fläche, ist aber nicht angeschlossen.",
+        "auftrag": "Lass R1 laufen und vergleiche die Aussage der Recherche mit dem, was die Prüfung daraus macht. Lass dann die zweite Rolle gegen die Originalquelle prüfen: Führe den Weg von der Recherche über „Übergabe an die Prüfung“ und stelle bei Rolle 2 den Schritt um.",
+        "palette": [],
+        "start": {
+          "schema": 1,
+          "knoten": [
+            {
+              "id": "t1",
+              "art": "trigger",
+              "titel": "Anfrage geht ein",
+              "x": 30,
+              "y": 170
+            },
+            {
+              "id": "k1",
+              "art": "ki",
+              "titel": "Rolle 1 · Recherche",
+              "x": 270,
+              "y": 170,
+              "schritt": "recherche"
+            },
+            {
+              "id": "z1",
+              "art": "transform",
+              "titel": "Übergabe an die Prüfung",
+              "x": 430,
+              "y": 20,
+              "zuordnungen": [
+                {
+                  "ziel": "quelle",
+                  "quelle": "dokument"
+                }
+              ]
+            },
+            {
+              "id": "k2",
+              "art": "ki",
+              "titel": "Rolle 2 · Prüfung",
+              "x": 590,
+              "y": 170,
+              "schritt": "stimmigkeit"
+            },
+            {
+              "id": "a1",
+              "art": "aktion",
+              "titel": "Antwort an die Planung",
+              "x": 1110,
+              "y": 170,
+              "aktion": "antwort"
+            }
+          ],
+          "kanten": [
+            {
+              "id": "t1-weiter-k1",
+              "von": "t1",
+              "ausgang": "weiter",
+              "nach": "k1"
+            },
+            {
+              "id": "k1-weiter-k2",
+              "von": "k1",
+              "ausgang": "weiter",
+              "nach": "k2"
+            },
+            {
+              "id": "k2-weiter-a1",
+              "von": "k2",
+              "ausgang": "weiter",
+              "nach": "a1"
+            }
+          ]
+        },
+        "testfaelle": [
+          "R1",
+          "R2"
+        ],
+        "erwartet": [
+          {
+            "testfall": "R1",
+            "ergebnis": "antwort",
+            "daten": {
+              "feld": "geprueft",
+              "wert": "Nord ist groß genug. „Frei“ gestrichen — die Raumliste nennt keine Belegung."
+            }
+          },
+          {
+            "testfall": "R2",
+            "ergebnis": "antwort",
+            "daten": {
+              "feld": "geprueft",
+              "wert": "Süd ist frei und groß genug — beides steht in der Raumliste."
+            }
+          }
+        ],
+        "aufloesung": {
+          "text": "Die zweite Rolle streicht „frei“ und behält „groß genug“. Ohne Originalquelle hätte sie nur die Behauptung wiederholt.\n\nAm Anfang bekam die Prüfung nur den Satz „Nord ist frei und groß genug.“ Ein Satz, der in sich stimmig ist, übersteht jede Prüfung auf Stimmigkeit — also kam er unverändert wieder heraus. Zwei Rollen, ein Fehler: Die zweite hat den Fehler der ersten nicht gefunden, sondern weitergereicht, jetzt mit dem Anschein einer Kontrolle.\n\nMit der Raumliste in der Hand ändert sich das. Sie nennt 24 Plätze für Nord, aber keine Belegung. „Groß genug“ ist belegt und bleibt; „frei“ steht nirgends und wird gestrichen. Bei R2 enthält die Quelle beides — dort bestätigt die Prüfung die Aussage, statt etwas zu streichen.\n\nEine zweite Rolle ist keine zweite Meinung. Sie ist nur so gut wie das, was ihr übergeben wird.",
+          "workflow": {
+            "schema": 1,
+            "knoten": [
+              {
+                "id": "t1",
+                "art": "trigger",
+                "titel": "Anfrage geht ein",
+                "x": 30,
+                "y": 170
+              },
+              {
+                "id": "k1",
+                "art": "ki",
+                "titel": "Rolle 1 · Recherche",
+                "x": 270,
+                "y": 170,
+                "schritt": "recherche"
+              },
+              {
+                "id": "z1",
+                "art": "transform",
+                "titel": "Übergabe an die Prüfung",
+                "x": 430,
+                "y": 20,
+                "zuordnungen": [
+                  {
+                    "ziel": "quelle",
+                    "quelle": "dokument"
+                  }
+                ]
+              },
+              {
+                "id": "k2",
+                "art": "ki",
+                "titel": "Rolle 2 · Prüfung",
+                "x": 590,
+                "y": 170,
+                "schritt": "quellenpruefung"
+              },
+              {
+                "id": "a1",
+                "art": "aktion",
+                "titel": "Antwort an die Planung",
+                "x": 1110,
+                "y": 170,
+                "aktion": "antwort"
+              }
+            ],
+            "kanten": [
+              {
+                "id": "t1-weiter-k1",
+                "von": "t1",
+                "ausgang": "weiter",
+                "nach": "k1"
+              },
+              {
+                "id": "k1-weiter-z1",
+                "von": "k1",
+                "ausgang": "weiter",
+                "nach": "z1"
+              },
+              {
+                "id": "z1-weiter-k2",
+                "von": "z1",
+                "ausgang": "weiter",
+                "nach": "k2"
+              },
+              {
+                "id": "k2-weiter-a1",
+                "von": "k2",
+                "ausgang": "weiter",
+                "nach": "a1"
+              }
+            ]
+          }
+        },
+        "tipp": "Zwei Handgriffe. Erstens die Verbindung: Ausgang der Recherche anklicken, dann „Übergabe an die Prüfung“; deren Ausgang zu Rolle 2. Zweitens Rolle 2 auswählen und als Schritt „Prüfung: Aussage gegen die Quelle lesen“ einstellen."
+      },
+      {
+        "id": "protokoll",
+        "titel": "Die Übergabe im Protokoll",
+        "einfuehrung": "Die Prüfung liest jetzt gegen die Quelle. Zwei Dinge fehlen noch. Niemand kann später nachsehen, was übergeben wurde und was die Prüfung daraus gemacht hat. Und bei R3 liegt gar keine Raumliste vor — die Prüfung hat nichts in der Hand, und trotzdem geht eine Antwort hinaus.",
+        "auftrag": "Lass R3 laufen und lies, was bei der Planung ankommt. Führe dann den Weg von Rolle 2 erst zu „Übergabe protokollieren“ und von dort zur Antwort; verbinde beim Protokoll den Ausgang „bei Fehler“ mit „Zur manuellen Prüfung“. Prüfe alle Testfälle.",
+        "palette": [],
+        "start": {
+          "schema": 1,
+          "knoten": [
+            {
+              "id": "t1",
+              "art": "trigger",
+              "titel": "Anfrage geht ein",
+              "x": 30,
+              "y": 170
+            },
+            {
+              "id": "k1",
+              "art": "ki",
+              "titel": "Rolle 1 · Recherche",
+              "x": 270,
+              "y": 170,
+              "schritt": "recherche"
+            },
+            {
+              "id": "z1",
+              "art": "transform",
+              "titel": "Übergabe an die Prüfung",
+              "x": 430,
+              "y": 20,
+              "zuordnungen": [
+                {
+                  "ziel": "quelle",
+                  "quelle": "dokument"
+                }
+              ]
+            },
+            {
+              "id": "k2",
+              "art": "ki",
+              "titel": "Rolle 2 · Prüfung",
+              "x": 590,
+              "y": 170,
+              "schritt": "quellenpruefung"
+            },
+            {
+              "id": "a1",
+              "art": "aktion",
+              "titel": "Antwort an die Planung",
+              "x": 1110,
+              "y": 170,
+              "aktion": "antwort"
+            },
+            {
+              "id": "a2",
+              "art": "aktion",
+              "titel": "Übergabe protokollieren",
+              "x": 850,
+              "y": 170,
+              "aktion": "protokoll"
+            },
+            {
+              "id": "x1",
+              "art": "fehler",
+              "titel": "Zur manuellen Prüfung",
+              "x": 1110,
+              "y": 340
+            }
+          ],
+          "kanten": [
+            {
+              "id": "t1-weiter-k1",
+              "von": "t1",
+              "ausgang": "weiter",
+              "nach": "k1"
+            },
+            {
+              "id": "k1-weiter-z1",
+              "von": "k1",
+              "ausgang": "weiter",
+              "nach": "z1"
+            },
+            {
+              "id": "z1-weiter-k2",
+              "von": "z1",
+              "ausgang": "weiter",
+              "nach": "k2"
+            },
+            {
+              "id": "k2-weiter-a1",
+              "von": "k2",
+              "ausgang": "weiter",
+              "nach": "a1"
+            }
+          ]
+        },
+        "testfaelle": [
+          "R3",
+          "R1",
+          "R2"
+        ],
+        "erwartet": [
+          {
+            "testfall": "R3",
+            "ergebnis": "abgefangen"
+          },
+          {
+            "testfall": "R1",
+            "ergebnis": "antwort",
+            "daten": {
+              "feld": "geprueft",
+              "wert": "Nord ist groß genug. „Frei“ gestrichen — die Raumliste nennt keine Belegung."
+            }
+          },
+          {
+            "testfall": "R2",
+            "ergebnis": "antwort",
+            "daten": {
+              "feld": "geprueft",
+              "wert": "Süd ist frei und groß genug — beides steht in der Raumliste."
+            }
+          }
+        ],
+        "aufloesung": {
+          "text": "Im Protokoll steht jetzt zu jedem Vorgang, was die Recherche behauptet hat, welche Quelle mitging und was die Prüfung daraus gemacht hat. Bei R1 liest man dort beides nebeneinander: „Nord ist frei und groß genug“ — und das Ergebnis ohne „frei“. Wer später fragt, warum der Planung kein freier Raum gemeldet wurde, findet die Antwort, ohne jemanden zu fragen.\n\nR3 zeigt den Fehlerpfad. Das Protokoll verlangt alle drei Angaben: Aussage, Quelle, Ergebnis. Ohne Raumliste lässt es sich nicht schreiben — und was sich nicht protokollieren lässt, geht nicht hinaus. Vorher bekam die Planung den Satz „Nicht prüfbar“ als Antwort; jetzt geht der Fall an einen Menschen.\n\nFehlerweitergabe verhindert man an zwei Stellen: an der Übergabe, indem die Quelle mitgeht, und am Fehlerpfad, indem „nicht prüfbar“ etwas anderes auslöst als „geprüft“.",
+          "workflow": {
+            "schema": 1,
+            "knoten": [
+              {
+                "id": "t1",
+                "art": "trigger",
+                "titel": "Anfrage geht ein",
+                "x": 30,
+                "y": 170
+              },
+              {
+                "id": "k1",
+                "art": "ki",
+                "titel": "Rolle 1 · Recherche",
+                "x": 270,
+                "y": 170,
+                "schritt": "recherche"
+              },
+              {
+                "id": "z1",
+                "art": "transform",
+                "titel": "Übergabe an die Prüfung",
+                "x": 430,
+                "y": 20,
+                "zuordnungen": [
+                  {
+                    "ziel": "quelle",
+                    "quelle": "dokument"
+                  }
+                ]
+              },
+              {
+                "id": "k2",
+                "art": "ki",
+                "titel": "Rolle 2 · Prüfung",
+                "x": 590,
+                "y": 170,
+                "schritt": "quellenpruefung"
+              },
+              {
+                "id": "a1",
+                "art": "aktion",
+                "titel": "Antwort an die Planung",
+                "x": 1110,
+                "y": 170,
+                "aktion": "antwort"
+              },
+              {
+                "id": "a2",
+                "art": "aktion",
+                "titel": "Übergabe protokollieren",
+                "x": 850,
+                "y": 170,
+                "aktion": "protokoll"
+              },
+              {
+                "id": "x1",
+                "art": "fehler",
+                "titel": "Zur manuellen Prüfung",
+                "x": 1110,
+                "y": 340
+              }
+            ],
+            "kanten": [
+              {
+                "id": "t1-weiter-k1",
+                "von": "t1",
+                "ausgang": "weiter",
+                "nach": "k1"
+              },
+              {
+                "id": "k1-weiter-z1",
+                "von": "k1",
+                "ausgang": "weiter",
+                "nach": "z1"
+              },
+              {
+                "id": "z1-weiter-k2",
+                "von": "z1",
+                "ausgang": "weiter",
+                "nach": "k2"
+              },
+              {
+                "id": "k2-weiter-a2",
+                "von": "k2",
+                "ausgang": "weiter",
+                "nach": "a2"
+              },
+              {
+                "id": "a2-weiter-a1",
+                "von": "a2",
+                "ausgang": "weiter",
+                "nach": "a1"
+              },
+              {
+                "id": "a2-fehler-x1",
+                "von": "a2",
+                "ausgang": "fehler",
+                "nach": "x1"
+              }
+            ]
+          }
+        },
+        "tipp": "Der Ausgang von Rolle 2 führt zu „Übergabe protokollieren“, dessen Ausgang „weiter“ zur Antwort. Das Protokoll hat zwei Ausgänge — „bei Fehler“ gehört zu „Zur manuellen Prüfung“."
+      },
+      {
+        "id": "aufwand",
+        "titel": "Der Aufwand",
+        "einfuehrung": "Die zweite Rolle hat den Fehler gefunden. Umsonst war das nicht: ein weiterer Schritt, eine Übergabe, ein Protokoll. Diese Stufe ist eine Prozesskarte — jeder Schritt trägt angenommene Minuten.",
+        "auftrag": "Lass R1 laufen und lies die Durchlaufzeit. Vergleiche den Aufwand mit einem einzelnen Prüfschritt. Wann lohnt sich die zweite Rolle — und wann genügt ein Blick in die Quelle?",
+        "palette": [],
+        "zeiten": true,
+        "vergleich": {
+          "titel": "Ein einzelner Prüfschritt",
+          "gesamt": 4,
+          "aktiv": 4
+        },
+        "start": {
+          "schema": 1,
+          "knoten": [
+            {
+              "id": "t1",
+              "art": "trigger",
+              "titel": "Anfrage geht ein",
+              "x": 30,
+              "y": 170
+            },
+            {
+              "id": "k1",
+              "art": "ki",
+              "titel": "Rolle 1 · Recherche",
+              "x": 270,
+              "y": 170,
+              "schritt": "recherche",
+              "minutenAktiv": 2,
+              "minutenWarten": 0
+            },
+            {
+              "id": "z1",
+              "art": "transform",
+              "titel": "Übergabe an die Prüfung",
+              "x": 430,
+              "y": 20,
+              "zuordnungen": [
+                {
+                  "ziel": "quelle",
+                  "quelle": "dokument"
+                }
+              ],
+              "minutenAktiv": 0,
+              "minutenWarten": 1
+            },
+            {
+              "id": "k2",
+              "art": "ki",
+              "titel": "Rolle 2 · Prüfung",
+              "x": 590,
+              "y": 170,
+              "schritt": "quellenpruefung",
+              "minutenAktiv": 3,
+              "minutenWarten": 0
+            },
+            {
+              "id": "a1",
+              "art": "aktion",
+              "titel": "Antwort an die Planung",
+              "x": 1110,
+              "y": 170,
+              "aktion": "antwort",
+              "minutenAktiv": 1,
+              "minutenWarten": 0
+            },
+            {
+              "id": "a2",
+              "art": "aktion",
+              "titel": "Übergabe protokollieren",
+              "x": 850,
+              "y": 170,
+              "aktion": "protokoll",
+              "minutenAktiv": 1,
+              "minutenWarten": 0
+            },
+            {
+              "id": "x1",
+              "art": "fehler",
+              "titel": "Zur manuellen Prüfung",
+              "x": 1110,
+              "y": 340
+            }
+          ],
+          "kanten": [
+            {
+              "id": "t1-weiter-k1",
+              "von": "t1",
+              "ausgang": "weiter",
+              "nach": "k1"
+            },
+            {
+              "id": "k1-weiter-z1",
+              "von": "k1",
+              "ausgang": "weiter",
+              "nach": "z1"
+            },
+            {
+              "id": "z1-weiter-k2",
+              "von": "z1",
+              "ausgang": "weiter",
+              "nach": "k2"
+            },
+            {
+              "id": "k2-weiter-a2",
+              "von": "k2",
+              "ausgang": "weiter",
+              "nach": "a2"
+            },
+            {
+              "id": "a2-weiter-a1",
+              "von": "a2",
+              "ausgang": "weiter",
+              "nach": "a1"
+            },
+            {
+              "id": "a2-fehler-x1",
+              "von": "a2",
+              "ausgang": "fehler",
+              "nach": "x1"
+            }
+          ]
+        },
+        "testfaelle": [
+          "R1",
+          "R2"
+        ],
+        "erwartet": [],
+        "aufloesung": {
+          "text": "Acht Minuten mit zwei Rollen, Übergabe und Protokoll — gegenüber vier Minuten, wenn eine Person die Aussage einmal gegen die Raumliste hält. Die Minuten sind Annahmen für diese Übung; das Verhältnis ist der Punkt.\n\nDie zweite Rolle lohnt sich, wenn drei Dinge zusammenkommen: Es gibt eine Quelle, gegen die sich prüfen lässt; der Fehler wäre teuer; und es sind so viele Vorgänge, dass niemand jeden ansehen kann. Fehlt die Quelle, prüft die zweite Rolle nichts. Ist der Fehler billig oder der Vorgang selten, reicht ein einzelner Prüfschritt — oder ein Mensch, der hinsieht.\n\nMehr Rollen machen ein System nicht von selbst zuverlässiger. Jede Übergabe ist auch eine Stelle, an der etwas verloren gehen kann.",
+          "workflow": {
+            "schema": 1,
+            "knoten": [
+              {
+                "id": "t1",
+                "art": "trigger",
+                "titel": "Anfrage geht ein",
+                "x": 30,
+                "y": 170
+              },
+              {
+                "id": "k1",
+                "art": "ki",
+                "titel": "Rolle 1 · Recherche",
+                "x": 270,
+                "y": 170,
+                "schritt": "recherche",
+                "minutenAktiv": 2,
+                "minutenWarten": 0
+              },
+              {
+                "id": "z1",
+                "art": "transform",
+                "titel": "Übergabe an die Prüfung",
+                "x": 430,
+                "y": 20,
+                "zuordnungen": [
+                  {
+                    "ziel": "quelle",
+                    "quelle": "dokument"
+                  }
+                ],
+                "minutenAktiv": 0,
+                "minutenWarten": 1
+              },
+              {
+                "id": "k2",
+                "art": "ki",
+                "titel": "Rolle 2 · Prüfung",
+                "x": 590,
+                "y": 170,
+                "schritt": "quellenpruefung",
+                "minutenAktiv": 3,
+                "minutenWarten": 0
+              },
+              {
+                "id": "a1",
+                "art": "aktion",
+                "titel": "Antwort an die Planung",
+                "x": 1110,
+                "y": 170,
+                "aktion": "antwort",
+                "minutenAktiv": 1,
+                "minutenWarten": 0
+              },
+              {
+                "id": "a2",
+                "art": "aktion",
+                "titel": "Übergabe protokollieren",
+                "x": 850,
+                "y": 170,
+                "aktion": "protokoll",
+                "minutenAktiv": 1,
+                "minutenWarten": 0
+              },
+              {
+                "id": "x1",
+                "art": "fehler",
+                "titel": "Zur manuellen Prüfung",
+                "x": 1110,
+                "y": 340
+              }
+            ],
+            "kanten": [
+              {
+                "id": "t1-weiter-k1",
+                "von": "t1",
+                "ausgang": "weiter",
+                "nach": "k1"
+              },
+              {
+                "id": "k1-weiter-z1",
+                "von": "k1",
+                "ausgang": "weiter",
+                "nach": "z1"
+              },
+              {
+                "id": "z1-weiter-k2",
+                "von": "z1",
+                "ausgang": "weiter",
+                "nach": "k2"
+              },
+              {
+                "id": "k2-weiter-a2",
+                "von": "k2",
+                "ausgang": "weiter",
+                "nach": "a2"
+              },
+              {
+                "id": "a2-weiter-a1",
+                "von": "a2",
+                "ausgang": "weiter",
+                "nach": "a1"
+              },
+              {
+                "id": "a2-fehler-x1",
+                "von": "a2",
+                "ausgang": "fehler",
+                "nach": "x1"
+              }
+            ]
+          }
+        },
+        "tipp": "Unter der Fläche steht die Durchlaufzeit des Laufs, daneben der Vergleichswert."
+      }
+    ]
+  }
+}

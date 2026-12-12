@@ -1,6 +1,6 @@
 # Laufzeitkosten-Test
 
-Stand: 2026-12-12T07:31:33.618Z · Server: http://localhost:3123 · 48 Lektion(en) · 29 gesperrte KI-Dienste
+Stand: 2026-12-12T08:00:01.306Z · Server: http://localhost:3123 · 50 Lektion(en) · 29 gesperrte KI-Dienste
 
 **Ergebnis: kein Verstoß.** Kein Aufruf eines KI-Dienstes, kein Schlüssel im Browser, die Bühnen laufen ohne Netz.
 
@@ -22,10 +22,11 @@ Stand: 2026-12-12T07:31:33.618Z · Server: http://localhost:3123 · 48 Lektion(e
 | [TEST] 05.06 · Wissensmanagement und interne Dokumentation | 70 | keine | 7 | 7 | keine |
 | [TEST] 06.06 · Markenidentität und konsistente Inhalte | 70 | keine | 8 | 8 | keine |
 | [TEST] 07.02 · Markt- und Wettbewerbsanalysen | 72 | keine | 3 | 3 | keine |
-| [TEST] 07.03 · Zielgruppen und Kundenpsychologie | 68 | keine | 7 | 7 | keine |
+| [TEST] 07.03 · Zielgruppen und Kundenpsychologie | 70 | keine | 7 | 7 | keine |
 | [TEST] 07.08 · Marketingdaten analysieren und optimieren | 70 | keine | 6 | 6 | keine |
 | [TEST] 08.01 · KI entlang der Customer Journey | 72 | keine | 3 | 3 | keine |
 | [TEST] 08.04 · Verkaufsgespräche und Einwandbehandlung | 70 | keine | 4 | 3 | keine |
+| [TEST] 08.07 · Ein intelligentes Vertriebssystem aufbauen | 72 | keine | 7 | 7 | keine |
 | [TEST] 09.03 · Bewerbungsprozesse und Interviewvorbereitung | 61 | keine | 3 | 3 | keine |
 | [TEST] 09.04 · Onboarding und Mitarbeiterentwicklung | 70 | keine | 7 | 7 | keine |
 | [TEST] 09.06 · Grenzen, Fairness und Risiken im KI-Recruiting | 70 | keine | 7 | 7 | keine |
@@ -38,6 +39,7 @@ Stand: 2026-12-12T07:31:33.618Z · Server: http://localhost:3123 · 48 Lektion(e
 | [TEST] 11.02 · Chatbots, Workflows und autonome Agenten | 72 | keine | 3 | 3 | keine |
 | [TEST] 11.04 · Wissensdatenbanken und RAG | 72 | keine | 3 | 3 | keine |
 | [TEST] 11.06 · MCP und die Vernetzung von KI-Systemen | 72 | keine | 3 | 3 | keine |
+| [TEST] 11.08 · Digitale Mitarbeiter und Multi-Agenten-Systeme | 70 | keine | 7 | 7 | keine |
 | [TEST] 12.02 · Die Grundlagen moderner Softwarearchitektur | 72 | keine | 3 | 3 | keine |
 | [TEST] 12.03 · No-Code, Low-Code und AI Coding | 72 | keine | 3 | 3 | keine |
 | [TEST] 12.05 · Von der Idee zum professionellen Softwarekonzept | 70 | keine | 7 | 7 | keine |
@@ -226,7 +228,7 @@ Ohne Netz versucht (und gescheitert, ohne die Bühne zu stören):
 
 ### [TEST] 07.03 · Zielgruppen und Kundenpsychologie
 
-- 44 × Seitenwechsel (Vorabladen)
+- 46 × Seitenwechsel (Vorabladen)
 - 19 × ausgelieferter Code und Schrift
 - 2 × Anmeldung
 - 1 × Seite oder Datei
@@ -262,6 +264,17 @@ Ohne Netz versucht (und gescheitert, ohne die Bühne zu stören):
 - 2 × Anmeldung
 - 1 × Seite oder Datei
 - 1 × Serveraktion (Speichern, Fortschritt)
+
+Ohne Netz versucht (und gescheitert, ohne die Bühne zu stören):
+- 1 × Serveraktion (Speichern, Fortschritt)
+
+### [TEST] 08.07 · Ein intelligentes Vertriebssystem aufbauen
+
+- 46 × Seitenwechsel (Vorabladen)
+- 20 × ausgelieferter Code und Schrift
+- 2 × Anmeldung
+- 2 × Serveraktion (Speichern, Fortschritt)
+- 1 × Seite oder Datei
 
 Ohne Netz versucht (und gescheitert, ohne die Bühne zu stören):
 - 1 × Serveraktion (Speichern, Fortschritt)
@@ -382,6 +395,17 @@ Ohne Netz versucht (und gescheitert, ohne die Bühne zu stören):
 - 2 × Seite oder Datei
 - 2 × Anmeldung
 - 1 × Academy-Schnittstelle /api/akademie/lektionsasset
+- 1 × Serveraktion (Speichern, Fortschritt)
+
+### [TEST] 11.08 · Digitale Mitarbeiter und Multi-Agenten-Systeme
+
+- 44 × Seitenwechsel (Vorabladen)
+- 20 × ausgelieferter Code und Schrift
+- 2 × Anmeldung
+- 2 × Serveraktion (Speichern, Fortschritt)
+- 1 × Seite oder Datei
+
+Ohne Netz versucht (und gescheitert, ohne die Bühne zu stören):
 - 1 × Serveraktion (Speichern, Fortschritt)
 
 ### [TEST] 12.02 · Die Grundlagen moderner Softwarearchitektur

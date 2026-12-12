@@ -92,6 +92,8 @@ const KAPITEL = [
       { id: "test-ak-lek-r-1301", titel: "[TEST] 13.01 · Datenschutz beim Einsatz künstlicher Intelligenz", art: "text", minuten: 10 },
       { id: "test-ak-lek-r-0906", titel: "[TEST] 09.06 · Grenzen, Fairness und Risiken im KI-Recruiting", art: "text", minuten: 10 },
       { id: "test-ak-lek-r-0703", titel: "[TEST] 07.03 · Zielgruppen und Kundenpsychologie", art: "text", minuten: 10 },
+      { id: "test-ak-lek-r-0807", titel: "[TEST] 08.07 · Ein intelligentes Vertriebssystem aufbauen", art: "text", minuten: 12 },
+      { id: "test-ak-lek-r-1108", titel: "[TEST] 11.08 · Digitale Mitarbeiter und Multi-Agenten-Systeme", art: "text", minuten: 12 },
       { id: "test-ak-lek-r-1002", titel: "[TEST] 10.02 · Geschäftsprozesse erkennen und analysieren", art: "text", minuten: 10 },
       { id: "test-ak-lek-r-1010", titel: "[TEST] 10.10 · Fehlerbehandlung, Sicherheit und Monitoring", art: "text", minuten: 12 },
     ],
@@ -146,6 +148,8 @@ const REFERENZEN: Record<string, string> = {
   "test-ak-lek-r-1301": "13.01",
   "test-ak-lek-r-0906": "09.06",
   "test-ak-lek-r-0703": "07.03",
+  "test-ak-lek-r-0807": "08.07",
+  "test-ak-lek-r-1108": "11.08",
   "test-ak-lek-r-1002": "10.02",
   "test-ak-lek-r-1010": "10.10",
 };

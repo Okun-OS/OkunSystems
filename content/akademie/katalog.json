@@ -241,7 +241,7 @@
       "arbeitstitel": "CRM & Sales Lab",
       "kernkonzept": "Synthetische Leads, Pipeline, Ereignisse, Dubletten, Regeln und Übergaben.",
       "abnahme": "Kontaktverlauf nachvollziehen und doppelte Aktionen verhindern.",
-      "vorlage": "datenlabor",
+      "vorlage": "workflow-lab",
       "vorlageGebaut": true
     },
     {
@@ -396,8 +396,8 @@
       "arbeitstitel": "Agent Architect",
       "kernkonzept": "Rollen, Werkzeuge, Übergaben, Freigaben und Fehlerpfade konfigurieren; regelbasierte Agenten ausführen.",
       "abnahme": "Aufgaben sinnvoll aufteilen und Fehlerweitergabe verhindern.",
-      "vorlage": "agent",
-      "vorlageGebaut": false
+      "vorlage": "workflow-lab",
+      "vorlageGebaut": true
     },
     {
       "id": "11.09",

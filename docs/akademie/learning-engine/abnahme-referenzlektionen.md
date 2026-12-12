@@ -154,7 +154,7 @@ der Lektionen darf nur laden, was auf einer Liste steht (Test „Null KI im
 Betrieb“); und der Testserver lief ohne `ANTHROPIC_API_KEY` — die einzige
 Variable, aus der die Anwendung einen KI-Schlüssel liest.
 
-Das Protokoll des jüngsten Laufs — inzwischen über alle 48 Lektionen, ohne
+Das Protokoll des jüngsten Laufs — inzwischen über alle 50 Lektionen, ohne
 Verstoß: [laufzeitkosten-2026-12-12.md](laufzeitkosten-2026-12-12.md). Die
 Tabelle oben zeigt den Lauf der ersten Lieferung.
 
@@ -268,7 +268,7 @@ gemessen.
 | Vorlage | Liegt vor | Was eine weitere Lektion braucht |
 |---|---|---|
 | `motion` | alle 20: 01.02, 01.04, 02.01, 03.03, 03.05, 07.02, 08.01, 09.03, 10.01, 10.03, 11.01, 11.02, 11.04, 11.06, 12.02, 12.03, 12.08, 13.02, 13.04, 14.06 | keine weitere Kennung im Katalog. Eine neue Animation bräuchte: Sprechertext mit Zeitmarken, Szenen aus den vierzehn Arten, Quellen, Textfassung; danach Ton erzeugen |
-| `workflow-lab` | 03.06, 10.02, 10.04, 10.10 | nur eine Lektionsdatei |
+| `workflow-lab` | 03.06, 08.07, 10.02, 10.04, 10.10, 11.08 | nur eine Lektionsdatei |
 | `prompt-studio` | 03.02 | nur eine Lektionsdatei |
 | `prompt-test` | 03.08 | nur eine Lektionsdatei |
 | `llm-explorer` | 01.05 | nur eine Lektionsdatei (eigener Übungstext) |
@@ -277,14 +277,16 @@ gemessen.
 | `matrix` | 14.02 | nur eine Lektionsdatei |
 | `workspace` | 04.02, 04.07, 05.06, 06.06, 07.03, 09.04, 12.05, 15.02, 15.04 | nur eine Lektionsdatei |
 | `szenario` | 08.04, 13.03, 13.05, 15.03 | nur eine Lektionsdatei |
-| `datenlabor` | 09.06, 13.01 | nur eine Lektionsdatei — für 08.07 steht die Vorlage, die Datei fehlt |
-| weitere Vorlagen | — | je Vorlage Engine, Oberfläche, Schema: Agent, Vergleich, Datenbank, Software — zusammen 6 Kennungen |
+| `datenlabor` | 09.06, 13.01 | nur eine Lektionsdatei |
+| weitere Vorlagen | — | je Vorlage Engine, Oberfläche, Schema: Agent (11.05, 11.09), Vergleich (02.09), Datenbank (12.07), Software (12.11) — zusammen 5 Kennungen |
 
 Die Zuordnung je Kennung und der Stand stehen im Katalog
 (`content/akademie/katalog.json`) und in der Verwaltung. Von 55 Kennungen
-liegen 48 als Datei vor — alle 20 Animationen und 28 der 35 interaktiven
-Lektionen. Von den übrigen 7 fehlt bei einer nur die Lektionsdatei
-(08.07), bei sechs die Vorlage. 07.03 war im Katalog dem Datenlabor
+liegen 50 als Datei vor — alle 20 Animationen und 30 der 35 interaktiven
+Lektionen. Für die übrigen 5 fehlt die Vorlage. 08.07 (im Katalog
+„Datenlabor“) und 11.08 (im Katalog „Agent“) sind auf der Werkbank gebaut:
+Beide handeln von Abläufen — Ereignisse und ihr Schlüssel, Rollen und ihre
+Übergabe —, und die Werkbank konnte beides schon. 07.03 war im Katalog dem Datenlabor
 zugeordnet und ist als Arbeitsmappe gebaut: Aussagen codieren und
 Hypothesen belegen ist ein Dokument, das man ausfüllt und mitnimmt. 13.01 und 13.05 waren im Katalog der
 Vorlage „Sicherheit“ zugeordnet; 13.01 ist als Datenlabor gebaut, weil ihr
@@ -1001,6 +1003,47 @@ Prüfung. Die Schwelle ist als Vereinbarung der Übung benannt, nicht als
 Regel der Marktforschung; „belegt“ ist als „von den Befragten gesagt“
 erklärt, nicht als „wahr für die Zielgruppe“.
 
+### Zwei weitere Lektionen auf der Werkbank: 08.07 und 11.08
+
+Beide Lektionen kommen ohne Änderung am Code aus: Die Werkbank kannte den
+Schutz „höchstens einmal je …“ mit wählbarem Feld, Schritte mit
+vorbereiteten Ausgaben, Fehlerpfade und die Prozesskarte mit Zeiten bereits.
+Neu sind zwei Lektionsdateien.
+
+| Lektion | Praxisfall | Was die Stufen zeigen |
+|---|---|---|
+| **08.07** Ein intelligentes Vertriebssystem aufbauen | „Ein Kontakt, zwei Ereignisse“ | Drei Stufen. *Der Statuswechsel:* Am Anfang wird jedes Ereignis wie eine Anfrage behandelt — aus dem Kauf K8 wird eine Rückruf-Aufgabe, der Kontakt bleibt auf „angefragt“. Mit der Frage „Ist es ein Kauf?“ setzt K8 den Status auf „gekauft“. *Zweimal dieselbe Anfrage:* Ohne Schutz liegen zwei Aufgaben zu A17 im CRM; mit „höchstens einmal je Ereignis“ ändert der zweite Eingang nichts. *Der falsche Schlüssel:* Mit dem Kontakt als Schlüssel gelten auch eine neue Anfrage desselben Kontakts (A21) und die Anfrage einer anderen Person gleichen Namens (A22) als „schon erledigt“ — ohne dass ein Fehler erscheint. |
+| **11.08** Digitale Mitarbeiter und Multi-Agenten-Systeme | „Zwei Rollen, ein Fehler“ | Drei Stufen. *Zwei Rollen, ein Fehler:* Die zweite Rolle bekommt nur die Aussage „Nord ist frei und groß genug“ und gibt sie unverändert weiter. Mit der Raumliste in der Hand streicht sie „frei“ und behält „groß genug“; enthält die Quelle beides (R2), bestätigt sie. *Die Übergabe im Protokoll:* Das Protokoll verlangt Aussage, Quelle und Ergebnis und steht vor der Antwort; fehlt die Quelle (R3), lässt es sich nicht schreiben, und der Fall geht an einen Menschen statt als „Nicht prüfbar“ an die Planung. *Der Aufwand:* acht angenommene Minuten gegen vier für einen einzelnen Prüfschritt. |
+
+**Was die Lektionen hinzufügen, das die Mappen nicht vorgeben:** in 08.07
+die Kundennummern, die beiden weiteren Anfragen A21 und A22, die doppelt
+zugestellte Kaufbestätigung und die Stufe zum falschen Schlüssel; die Mappe
+sagt dazu nur, dass Kontaktnamen sich nicht als Ereignisschlüssel eignen. In
+11.08 die Raumliste mit ihren Zahlen, den Gegenfall R2, den Fall ohne Quelle
+R3, die Reihenfolge „erst protokollieren, dann antworten“ und die Minuten
+der Prozesskarte.
+
+**Die Rollen in 11.08 rechnen nicht.** Was „Recherche“ und „Prüfung“
+ausgeben, steht in der Lektionsdatei; an jedem dieser Schritte steht, dass
+die Ausgabe vorbereitet ist. Ein echtes Modell kann eine falsche Aussage
+auch mit Quelle übersehen oder eine richtige streichen — das sagt die
+Textfassung unter „Was diese Werkbank nicht kann“. Die Minuten der dritten
+Stufe sind als Annahmen benannt.
+
+**Eine Grenze der Werkbank, die 11.08 sichtbar macht:** Ein Schritt mit
+vorbereiteter Ausgabe scheitert nur, wenn ein Feld, das er braucht, noch
+von keinem Schritt angelegt wurde — nicht, wenn es leer ist. Fehlt die
+Raumliste, läuft die Prüfung deshalb trotzdem und liefert ihre vorbereitete
+Ausgabe „Nicht prüfbar“. Die Lektion fängt den Fall an der nächsten Stelle
+ab: Die Aktion „Übergabe protokollieren“ hat die Quelle als Pflichtfeld.
+Wer in der ersten Stufe die Zuordnung der Übergabe von Hand auf ein anderes
+Feld legt, bekommt weiterhin die vorbereitete Ausgabe der Prüfung — die
+Werkbank liest nicht nach, ob die übergebene Quelle die richtige ist.
+
+**Beim Prüfen gefunden und behoben:** In 11.08 standen sechs Schritte so
+dicht, dass die Beschriftungen der Ausgänge in den nächsten Schritt
+hineinragten. Die Schritte haben jetzt mehr Abstand.
+
 ### Nichts geht beim Verlassen verloren
 
 Beim Bau des Browser-Tests fiel auf: Wer innerhalb von gut einer Sekunde
@@ -1036,10 +1079,10 @@ da) und ein Testkonto.
 
 | Prüfung | Ergebnis |
 |---|---|
-| `npm run test:lernen` | 154 von 154 — neu: Ton und Assets; unbestätigte Ausführung und Dublette; Zeiten und Prozesskarte; KI-Schritt und Abhängigkeiten; Prüfstand; Sprachmodell; Vorlagenkarte; Formelleser und Rechner; Bewertungsmatrix (Punkte, Rangfolge, Probe, Begründung, Export); Arbeitsmappe (Feldarten, Regeln, Zeitplan, Zeitfenster und Frist, Gültigkeit am Stichwert, Farben und Kontrast, Wortsuche, Druckfassung, Belege aus einem anderen Bereich nach Einträgen und Quellen, Größen und Kennzahlen, Dokument, Ablehnen fehlerhafter Vorlagen); Szenario (Weg nachspielen, Ausgänge, Protokoll, Ablehnen fehlerhafter Fälle; für jede Szenario-Lektion: jeder Ausgang erreichbar, jede Zugart und jedes Vermerkfeld kommt vor); Datenlabor (rechnen mit den Spalten, die da sind; Schlüssel und Vorzeichen; was eine Frage braucht; Lage lesen und erkennen; Bericht; Ablehnen fehlerhafter Labore; für jede Labor-Lektion: Anfang nicht sparsam, alle drei Stände vertreten, sparsame Stände rechnen richtig; Vorauswahl: Bedingungen, Quote je Gruppe, zu Unrecht drin und draußen, die vier Stände, Bericht, Ablehnen fehlerhafter Vorauswahlen); für jede Werkbank-Lektion: Start ungelöst, Auflösung trifft; für 01.05, 03.08, 03.10, 02.08, 07.08, 14.01, 14.02 und 14.03: Die Datei trägt, was ihre Auflösungstexte behaupten; für jede Animation: Zeitplan, Lesetempo, Denkpause, Textfassung, Musterlösung wörtlich gesprochen, Aufnahme passt Zeile für Zeile zum Sprechertext; eigene Tests für die Matrix in 07.02, die Zeitachsen in 10.03 und Rechtsstand und Quellen in 13.02; für jede der acht Mappen-Lektionen: Die Szenarien ergeben, was die Auflösungstexte behaupten; für jede Mappen-Lektion: Anfang ist ein Szenario, eines geht auf, eines nicht |
+| `npm run test:lernen` | 156 von 156 — neu: Ton und Assets; unbestätigte Ausführung und Dublette; Zeiten und Prozesskarte; KI-Schritt und Abhängigkeiten; Prüfstand; Sprachmodell; Vorlagenkarte; Formelleser und Rechner; Bewertungsmatrix (Punkte, Rangfolge, Probe, Begründung, Export); Arbeitsmappe (Feldarten, Regeln, Zeitplan, Zeitfenster und Frist, Gültigkeit am Stichwert, Farben und Kontrast, Wortsuche, Druckfassung, Belege aus einem anderen Bereich nach Einträgen und Quellen, Größen und Kennzahlen, Dokument, Ablehnen fehlerhafter Vorlagen); Szenario (Weg nachspielen, Ausgänge, Protokoll, Ablehnen fehlerhafter Fälle; für jede Szenario-Lektion: jeder Ausgang erreichbar, jede Zugart und jedes Vermerkfeld kommt vor); Datenlabor (rechnen mit den Spalten, die da sind; Schlüssel und Vorzeichen; was eine Frage braucht; Lage lesen und erkennen; Bericht; Ablehnen fehlerhafter Labore; für jede Labor-Lektion: Anfang nicht sparsam, alle drei Stände vertreten, sparsame Stände rechnen richtig; Vorauswahl: Bedingungen, Quote je Gruppe, zu Unrecht drin und draußen, die vier Stände, Bericht, Ablehnen fehlerhafter Vorauswahlen); für jede Werkbank-Lektion: Start ungelöst, Auflösung trifft; für 01.05, 03.08, 03.10, 02.08, 07.08, 14.01, 14.02 und 14.03: Die Datei trägt, was ihre Auflösungstexte behaupten; für jede Animation: Zeitplan, Lesetempo, Denkpause, Textfassung, Musterlösung wörtlich gesprochen, Aufnahme passt Zeile für Zeile zum Sprechertext; eigene Tests für die Matrix in 07.02, die Zeitachsen in 10.03 und Rechtsstand und Quellen in 13.02; für jede der acht Mappen-Lektionen: Die Szenarien ergeben, was die Auflösungstexte behaupten; für jede Mappen-Lektion: Anfang ist ein Szenario, eines geht auf, eines nicht |
 | `npm run test:unit` | 279 von 279 |
 | Typprüfung, Lint der geänderten Dateien, `next build` | ohne Befund |
-| `npm run test:lernen-browser` über alle 48 Lektionen | 701 von 701 |
+| `npm run test:lernen-browser` über alle 50 Lektionen | 733 von 733 |
 | Browser, 03.06 · 10.02 · 10.10 (Desktop, Selbstkontrolle an, Telefonbreite) | 50 von 50 (Stand vor dem Rechner) |
 | Browser, 01.05 · 03.08 · 03.10 (Desktop, Selbstkontrolle an, Telefonbreite) | 41 von 41 (Stand vor dem Rechner) |
 | Browser, die drei Referenzlektionen | 66 von 66 (Stand vor dem Rechner) |
@@ -1053,10 +1096,11 @@ da) und ein Testkonto.
 | Barrierefreiheit (axe), Tastatur und Telefonbreite des Datenlabors 13.01, zehn Zustände | ohne Befund (nach der Korrektur der Ergebniskarte); Bildschirmfotos von drei Ständen und der Telefonbreite angesehen |
 | Barrierefreiheit (axe), Tastatur und Telefonbreite der Mappe 07.03 mit Belegbild, acht Zustände | ohne Befund; Bildschirmfoto angesehen |
 | Barrierefreiheit (axe), Tastatur und Telefonbreite der Vorauswahl 09.06, elf Zustände | ohne Befund; Bildschirmfotos von zwei Ständen angesehen |
+| Barrierefreiheit (axe) und Telefonbreite der Werkbank-Lektionen 08.07 und 11.08, jede Stufe nach dem Lauf der Testfälle und die Listenansicht | ohne Befund; Bildschirmfotos von 08.07 (Stufe drei) und 11.08 (Stufe zwei) angesehen |
 | Die 20 gerenderten Videos: schwarze Schlüsselbilder, Tonspur und Pegel, Untertitel, Vorschaubild | ohne Befund; Einzelbilder aus 03.03 und 13.02 angesehen |
 | Druckfassung von 06.06 im Browser geöffnet und als PDF gedruckt | lädt nichts nach (eine Anfrage: die Datei selbst), drei Seiten A4, in den Farben und Schriften der Marke |
 | Bilder aller 20 Animationen, je Szene eines: Text im Bild, nichts breiter als sein Kasten, kein Kasten am Untertitel, keine Kästen ineinander | ohne Befund bis auf eine gewollte Stelle (01.04: die Jahreszahlen 2017 und 2018 stehen versetzt übereinander); die Bögen der zwölf neuen Animationen sind angesehen |
-| Laufzeitkosten über alle 48 Lektionen | kein Verstoß: kein fremder Host, kein KI-Dienst, kein Schlüssel, alle Bühnen ohne Netz bedienbar |
+| Laufzeitkosten über alle 50 Lektionen | kein Verstoß: kein fremder Host, kein KI-Dienst, kein Schlüssel, alle Bühnen ohne Netz bedienbar |
 
 Zwei Adressen sind dazugekommen, beide auf dem eigenen Server: die
 Auslieferung der Sprecheraufnahme (`/api/akademie/lektionsasset`) und das
@@ -1066,7 +1110,7 @@ Die Zeilen eins bis vier und die letzten drei stammen aus dem Durchlauf
 auf dem Stand, der übergeben wird (12. Dezember 2026). Die Zeilen mit dem
 Vermerk „Stand vor dem Rechner“ liefen zuletzt vor dem Einbau der
 Rechner-Vorlage und sind seither nicht wiederholt; was sie prüfen, deckt
-der Test im Repository (Zeile vier) für alle 48 Lektionen großenteils ab.
+der Test im Repository (Zeile vier) für alle 50 Lektionen großenteils ab.
 Die Prüfung der vier Rechner-Lektionen stammt vom Stand vor der Matrix.
 Alle Abnahmen außer Zeile eins bis vier und dem Laufzeitkosten-Test liefen
 mit dem Testwerkzeug der Entwicklungsumgebung und liegen nicht im
