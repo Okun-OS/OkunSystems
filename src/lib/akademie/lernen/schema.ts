@@ -16,6 +16,7 @@ import { SCHRIFTEN, pruefeMappe, pruefeTafel, type Bereich as Mappenbereich, typ
 import { ABFRAGE_MAX, pruefeDatenbank, type Labor as Datenbankbeschreibung } from "./datenbank";
 import { pruefeLabor, type Labor } from "./datenlabor";
 import { EINGABE_MAX, FAELLE_MAX, pruefeTestlabor, type Labor as Testlaborbeschreibung } from "./testlabor";
+import { GEWICHT_MAX, pruefeVergleich, type Labor as Vergleichsbeschreibung } from "./vergleich";
 import { pruefeSzenario, type Fall } from "./szenario";
 import { pruefeMatrix } from "./matrix";
 import { pruefeRechner } from "./rechner";
@@ -1318,6 +1319,58 @@ const datenbank = z
     });
   });
 
+// ——— Modellvergleich ———
+
+const urteil = z.enum(["besteht", "nicht", "erfunden"]);
+const gewichtswert = z.number().int().min(0).max(GEWICHT_MAX);
+const tag = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
+
+const vergleich = z
+  .object({
+    /** Was dieser Vergleich nicht ist — steht dauerhaft über der Bühne. */
+    hinweis: text(20, 400),
+    /** Wofür die Antworten gedacht sind. */
+    aufgabe: text(10, 500),
+    /** Der Auftrag im Wortlaut, den alle Kandidaten bekommen haben — derselbe für alle. */
+    auftrag: text(10, 1500),
+    /**
+     * Die Kandidaten. `herkunft` sagt, woher ihre Antworten stammen: redaktionell `vorbereitet` —
+     * oder `erhoben`, dann mit Modell, Version und Datum. Kosten (Cent je Antwort) und die Note zum
+     * Datenschutz (1 schwach bis 5 stark, mit dem Satz, auf den sie sich stützt) gehen in die Gewichtung ein.
+     */
+    kandidaten: z
+      .array(
+        z.object({
+          id: kennung,
+          name: text(2, 40),
+          beschreibung: text(5, 240).optional(),
+          kosten: z.number().min(0).max(1000),
+          datenschutz: z.object({ note: z.number().int().min(1).max(5), satz: text(10, 240) }),
+          herkunft: z.discriminatedUnion("art", [z.object({ art: z.literal("vorbereitet") }), z.object({ art: z.literal("erhoben"), modell: text(2, 80), version: text(1, 60), datum: tag })]),
+        })
+      )
+      .min(2)
+      .max(4),
+    faelle: z.array(z.object({ id: kennung, titel: text(2, 60), eingabe: text(3, 600), erwartet: text(2, 300), warum: text(5, 400).optional() })).min(1).max(6),
+    /** Je Kandidat und Fall genau eine Antwort — mit ihrer Dauer und dem Urteil der Redaktion für die Auflösung. */
+    antworten: z.array(z.object({ kandidat: kennung, fall: kennung, text: text(1, 1200), sekunden: z.number().positive().max(600), urteil, begruendung: text(5, 400) })).max(24),
+    /** Vorbereitete Stände: verdeckt oder aufgedeckt, die Urteile (Schlüssel „Kandidat:Fall“) und die Gewichte. Der erste ist der Anfang. */
+    szenarien: z
+      .array(z.object({ id: kennung, titel: text(2, 40), beschreibung: text(5, 300), verdeckt: z.boolean(), urteile: z.record(z.string(), urteil).default({}), gewichte: z.object({ qualitaet: gewichtswert, kosten: gewichtswert, datenschutz: gewichtswert, tempo: gewichtswert }) }))
+      .min(2)
+      .max(6),
+    /** Was ein solcher Vergleich nicht leisten kann — steht unter der Bühne und im Protokoll. */
+    grenzen: z.array(text(5, 300)).min(1).max(8),
+    export: z.object({ datei: z.string().regex(/^[a-z0-9][a-z0-9-]{1,40}\.md$/), knopf: text(2, 30) }),
+    schritte: z
+      .array(z.object({ id: kennung, titel: text(2, 60), kurz: text(2, 60), ...schritttexte }))
+      .min(1)
+      .max(4),
+  })
+  .superRefine((m, ctx) => {
+    for (const f of pruefeVergleich(m as Vergleichsbeschreibung)) ctx.addIssue({ code: "custom", path: ["antworten"], message: f });
+  });
+
 // ——— Die Lektion ———
 
 const lektionRoh = z.discriminatedUnion("template", [
@@ -1334,6 +1387,7 @@ const lektionRoh = z.discriminatedUnion("template", [
   z.object({ ...kopf, type: z.literal("interactive"), template: z.literal("datenlabor"), content: datenlabor }),
   z.object({ ...kopf, type: z.literal("interactive"), template: z.literal("testlabor"), content: testlabor }),
   z.object({ ...kopf, type: z.literal("interactive"), template: z.literal("datenbank"), content: datenbank }),
+  z.object({ ...kopf, type: z.literal("interactive"), template: z.literal("vergleich"), content: vergleich }),
 ]);
 
 export const lektionsinhalt = lektionRoh.superRefine((l, ctx) => {
@@ -1364,10 +1418,11 @@ export type SzenarioInhalt = z.infer<typeof szenario>;
 export type DatenlaborInhalt = z.infer<typeof datenlabor>;
 export type TestlaborInhalt = z.infer<typeof testlabor>;
 export type DatenbankInhalt = z.infer<typeof datenbank>;
+export type VergleichInhalt = z.infer<typeof vergleich>;
 export type Vorlagenkarte = z.infer<typeof vorlagenkarte>;
 export type Herkunft = z.infer<typeof herkunft>;
 
-export const VORLAGEN = ["motion", "prompt-studio", "workflow-lab", "prompt-test", "llm-explorer", "vorlagen", "rechner", "matrix", "workspace", "szenario", "datenlabor", "testlabor", "datenbank"] as const;
+export const VORLAGEN = ["motion", "prompt-studio", "workflow-lab", "prompt-test", "llm-explorer", "vorlagen", "rechner", "matrix", "workspace", "szenario", "datenlabor", "testlabor", "datenbank", "vergleich"] as const;
 export type Vorlage = (typeof VORLAGEN)[number];
 
 export const VORLAGENNAME: Record<Vorlage, string> = {
@@ -1384,6 +1439,7 @@ export const VORLAGENNAME: Record<Vorlage, string> = {
   datenlabor: "Interaktive Lernumgebung · Datenlabor",
   testlabor: "Interaktive Lernumgebung · Testlabor",
   datenbank: "Interaktive Lernumgebung · Datenbank-Labor",
+  vergleich: "Interaktive Lernumgebung · Modellvergleich",
 };
 
 export type Schemafehler = { pfad: string; text: string };

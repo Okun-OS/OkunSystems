@@ -9,6 +9,7 @@ import { RECHNER_ENGINE } from "./rechner";
 import { LLM_ENGINE } from "./sprachmodell";
 import { SZENARIO_ENGINE } from "./szenario";
 import { TESTLABOR_ENGINE } from "./testlabor";
+import { VERGLEICH_ENGINE } from "./vergleich";
 import { VORLAGEN_ENGINE } from "./vorlagenwerk";
 import { WORKFLOW_ENGINE } from "./workflow";
 
@@ -27,4 +28,5 @@ export const ENGINEVERSION = {
   datenlabor: DATENLABOR_ENGINE,
   testlabor: TESTLABOR_ENGINE,
   datenbank: DATENBANK_ENGINE,
+  vergleich: VERGLEICH_ENGINE,
 } as const;

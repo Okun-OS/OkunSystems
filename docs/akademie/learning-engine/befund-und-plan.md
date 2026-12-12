@@ -156,7 +156,7 @@ nicht gelesen.
 | 1 | Lektionsrahmen, Inhaltsschema, Verwaltung, Bühne, drei Referenzlektionen | gebaut und technisch geprüft; redaktionelle und rechtliche Abnahme offen — siehe [Abnahmebericht](abnahme-referenzlektionen.md) |
 | 2 | LLM Explorer (01.05), Prompt-Prüfstand (03.08), Vorlagenbibliothek (03.10); weitere Lektionen auf der Werkbank (03.06, 10.02, 10.10); Ton für Animationen | gebaut und technisch geprüft, alle sechs als Entwurf; redaktionelle und rechtliche Abnahme offen — siehe Abnahmebericht, Abschnitt 9 |
 | 3 | Weitere Animationen aus den Szenenvorlagen | alle 20 Animationen liegen vor: die Referenz 01.04 und 19 Entwürfe mit Arbeitsstimme. Dafür sind zwei Szenenarten dazugekommen (Matrix, Zeitachsen). Alle 20 sind als Video gerendert und übergeben (nicht im Repository). Offen: redaktionelle und rechtliche Abnahme, Anhören der Stimme |
-| 4 | Weitere Vorlagen: Rechner (14.01, 14.03, 07.08, 02.08 als Entwurf), Bewertungsmatrix (14.02 als Entwurf), Arbeitsmappe (zehn Kennungen als Entwurf: 04.02, 04.07, 05.06, 06.06, 07.03, 09.04, 11.05, 12.05, 15.02, 15.04), Szenario (08.04, 11.09, 13.03, 13.05, 15.03 als Entwurf), Datenlabor (09.06, 13.01 als Entwurf), Testlabor (12.11 als Entwurf), Datenbank-Labor (12.07 als Entwurf), danach Vergleich | sieben weitere Vorlagen gebaut; 1 Kennung offen: 02.09 |
+| 4 | Weitere Vorlagen: Rechner (14.01, 14.03, 07.08, 02.08 als Entwurf), Bewertungsmatrix (14.02 als Entwurf), Arbeitsmappe (zehn Kennungen als Entwurf: 04.02, 04.07, 05.06, 06.06, 07.03, 09.04, 11.05, 12.05, 15.02, 15.04), Szenario (08.04, 11.09, 13.03, 13.05, 15.03 als Entwurf), Datenlabor (09.06, 13.01 als Entwurf), Testlabor (12.11 als Entwurf), Datenbank-Labor (12.07 als Entwurf), Modellvergleich (02.09 als Entwurf) | acht weitere Vorlagen gebaut; keine Kennung mehr offen. 02.09 arbeitet mit vorbereiteten, gekennzeichneten Antworten statt erhobener Modellausgaben — siehe Abnahmebericht |
 | 5 | Barrierefreiheit im Ganzen, rechtliche Freigabe, Import in den Kurs | danach |
 
 Der Umfang je Welle wird erst nach der Abnahme der Referenzen verbindlich.
@@ -216,7 +216,7 @@ Verwaltung unter „Lektionsinhalte“.
 | 01.05 | Wie moderne Sprachmodelle funktionieren | I | llm-explorer | **Entwurf** |
 | 02.01 | Die wichtigsten KI-Anbieter und Modelle | A | motion | **Entwurf** (mit Arbeitsstimme) |
 | 02.08 | Abonnements, APIs und KI-Kosten verstehen | I | rechner | **Entwurf** |
-| 02.09 | Welches KI-Modell für welche Aufgabe? | I | vergleich | offen |
+| 02.09 | Welches KI-Modell für welche Aufgabe? | I | vergleich | **Entwurf** (vorbereitete, gekennzeichnete Antworten statt erhobener Modellausgaben) |
 | 03.02 | Die Anatomie eines professionellen Prompts | I | prompt-studio | **Referenz** |
 | 03.03 | Rollen, Kontext, Ziele und Anforderungen | A | motion | **Entwurf** (mit Arbeitsstimme) |
 | 03.05 | Zero-Shot und Few-Shot Prompting | A | motion | **Entwurf** (mit Arbeitsstimme) |

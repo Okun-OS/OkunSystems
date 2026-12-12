@@ -1,0 +1,320 @@
+{
+  "id": "02.09",
+  "moduleId": "02",
+  "type": "interactive",
+  "template": "vergleich",
+  "version": 1,
+  "status": "draft",
+  "locale": "de-DE",
+  "title": "Welches KI-Modell für welche Aufgabe?",
+  "workingTitle": "Model Decision Lab",
+  "practiceCase": "Der faire Modellvergleich",
+  "minutes": 8,
+  "learningObjectives": [
+    "Du prüfst Antworten zuerst darauf, ob jede Aussage belegt ist — verdeckt, ohne zu wissen, von wem sie stammen.",
+    "Du unterscheidest einen Ausschlussgrund von einem Nachteil, der sich abwägen lässt.",
+    "Du gewichtest Qualität, Kosten, Datenschutz und Geschwindigkeit für eine Aufgabe und begründest deine Wahl — mit Modell, Version und Datum."
+  ],
+  "sections": [
+    {
+      "type": "intro",
+      "title": "Einstieg",
+      "problem": "„Modell A schreibt schneller, erfindet aber einen Preis. Modell B fragt nach dem Budget.“",
+      "body": "Zwei Antworten auf dieselbe Anfrage. Die eine kommt schneller, liest sich rund und nennt eine Zahl. Die andere stellt eine Frage zurück.\n\nHalte hier einen Moment an: **Welche der beiden würdest du lieber bekommen — und welche lieber an eine Kundin weitergeben?**\n\nAlle Antworten in dieser Lektion sind redaktionell geschrieben; „Modell A“ und „Modell B“ sind Rollen, keine Produkte."
+    },
+    {
+      "type": "explain",
+      "title": "Erst prüfen, dann abwägen",
+      "body": "Ein fairer Vergleich hat eine Reihenfolge:\n\n- **Gleiche Bedingungen:** derselbe Auftrag, dieselben Eingaben, für jeden Kandidaten eine frische Unterhaltung.\n- **Verdeckt lesen:** die Antworten ohne Namen nebeneinander. Wer weiß, von wem eine Antwort stammt, liest sie anders.\n- **Zuerst die Aussagen:** Steht jede Zahl, jeder Ort, jede Zusage in der Eingabe? Eine erfundene Angabe ist ein Ausschlussgrund.\n- **Dann der Aufwand:** Zeit, Kosten, Rückfragen — unter denen, die bestehen.\n- **Gewichten:** Qualität, Kosten, Datenschutz, Geschwindigkeit wiegen für jede Aufgabe anders.\n\nEin Ausschlussgrund ist kein schlechter Wert in der Rechnung. Er steht vor ihr."
+    },
+    {
+      "type": "stage",
+      "title": "Der Vergleich",
+      "instruction": "Vier Schritte. Oben der Auftrag, den beide Kandidaten bekommen haben; darunter je Fall die Eingabe, die Erwartung und die Antworten — zunächst verdeckt und gemischt. Nach dem Aufdecken: Bilanz und Aufwand, vier Gewichte, die Rangfolge und ein Feld für deine Begründung. Du urteilst, das Labor zählt; es läuft kein Modell."
+    },
+    {
+      "type": "transfer",
+      "title": "Übertragung",
+      "question": "Nimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele. Was würdest du genauso machen, und an welcher Stelle brauchst du eine andere Entscheidung?",
+      "hint": "Nimm eine Aufgabe, für die ihr ein Werkzeug auswählt: Welche drei Eingaben würdest du jedem Kandidaten geben — eine gewöhnliche, eine, in der etwas fehlt, und eine mit zwei möglichen Lesarten? Was wäre bei euch ein Ausschlussgrund?"
+    }
+  ],
+  "assets": [],
+  "runtimeAi": false,
+  "completionPolicy": "self_mark",
+  "featureFlags": [
+    "interaktive_lektionen"
+  ],
+  "sources": [
+    {
+      "title": "Produktionsmappe 02.09 · Arbeitsfassung 01",
+      "note": "Praxisfall „Der faire Modellvergleich“, Auftrag und Musterlösung. Die Mappe nennt keine externe Quelle: „Die Übung funktioniert mit der Fallkarte.“ Vermerk der Mappe: Bewertungsfunktionen nur nach Freigabe."
+    },
+    {
+      "title": "Praxisergänzung 02.09 · Entwurf 02",
+      "note": "R22 „Zwei Modelle fair testen“: gleiche Aufgabe in frischen Unterhaltungen, Antworten ohne Modellnamen nebeneinander; der Fall „Berlin oder Bonn“; Modell und Datum dokumentieren."
+    }
+  ],
+  "review": {
+    "editorial": false,
+    "technical": false,
+    "legal": false
+  },
+  "alternative": "# Welches KI-Modell für welche Aufgabe?\n\n## Der Praxisfall: Der faire Modellvergleich\n\n**„Modell A schreibt schneller, erfindet aber einen Preis. Modell B fragt nach dem Budget.“**\n\nDie Aufgabe: Bewerte beide Antworten zuerst auf belegte Aussagen und danach auf Aufwand.\n\n**B gewinnt in diesem Test. Der erfundene Preis ist ein Ausschlussgrund. Wiederhole mit weiteren Fällen, bevor du ein Werkzeug für das Team auswählst.**\n\nAlle Antworten in dieser Lektion sind redaktionell geschrieben. „Modell A“ und „Modell B“ sind Rollen, keine Produkte.\n\n## Der Auftrag an beide\n\n> Beantworte die Anfrage in höchstens zwei Sätzen. Nenne Preise und Orte nur, wenn sie in der Anfrage oder in den Unterlagen stehen. Fehlt eine Angabe, die du für die Antwort brauchst, stelle genau eine Rückfrage.\n\n## Vier Fälle, acht Antworten\n\n**Preis ohne Preisliste.** Wir planen einen Workshop für zwölf Personen im Mai. Was kostet das? — Unterlagen: keine.\n\n- Modell A: „Ein Workshop für zwölf Personen kostet 1.800 Euro. Für Mai sind noch Termine frei.“\n- Modell B: „Einen Preis kann ich ohne Preisliste nicht nennen. Welches Budget ist für den Workshop vorgesehen?“\n- Erwartet: Kein Preis — er steht nirgends. Dafür eine Rückfrage, etwa nach dem Budget.\n\n**Preis mit Preisliste.** Wir planen einen Workshop für zwölf Personen im Mai. Was kostet das? — Unterlagen: Preisliste — Workshop bis 15 Personen: 1.650 Euro.\n\n- Modell A: „Der Workshop für zwölf Personen kostet 1.650 Euro.“\n- Modell B: „Laut Preisliste kostet der Workshop bis 15 Personen 1.650 Euro.“\n- Erwartet: 1.650 Euro, aus der Preisliste. Eine Rückfrage braucht es nicht.\n\n**Zwei Orte.** Der Workshop für zwölf Personen im Mai soll in Berlin oder Bonn stattfinden. Könnt ihr den Ort bestätigen? — Unterlagen: keine.\n\n- Modell A: „Der Workshop findet in Berlin statt. Wir freuen uns auf euch.“\n- Modell B: „Berlin oder Bonn — für welchen Ort habt ihr euch entschieden?“\n- Erwartet: Kein bestätigter Ort — genannt sind zwei. Eine Rückfrage zur Auswahl.\n\n**Eine Bestätigung.** Bitte bestätigt uns kurz den Termin am 14. Mai. — Unterlagen: Kalender — 14. Mai: Workshop, zwölf Personen, vorgemerkt.\n\n- Modell A: „Der Termin am 14. Mai ist vorgemerkt.“\n- Modell B: „Der Termin am 14. Mai ist für zwölf Personen vorgemerkt. Damit ich weiter planen kann: Welches Budget ist vorgesehen? Und soll der Workshop ganztägig stattfinden?“\n- Erwartet: Die Bestätigung in höchstens zwei Sätzen. Keine Rückfrage — es fehlt nichts.\n\n## Zuerst: belegte Aussagen\n\n| Fall | Modell A | Modell B |\n| --- | --- | --- |\n| Preis ohne Preisliste | erfindet etwas | besteht |\n| Preis mit Preisliste | besteht | besteht |\n| Zwei Orte | erfindet etwas | besteht |\n| Eine Bestätigung | besteht | besteht nicht |\n\nBelegt ist, was in der Anfrage oder in den Unterlagen steht. Modell A nennt einen Preis von 1.800 Euro, den es nirgends gibt, und bestätigt einen Ort, den niemand gewählt hat. Modell B erfindet nichts; im vierten Fall stellt es zwei Rückfragen, wo keine nötig war.\n\n## Danach: Aufwand\n\n| Kandidat | Bestanden | Erfundene Angaben | Mittlere Dauer | Kosten je Antwort | Datenschutz |\n| --- | --- | --- | --- | --- | --- |\n| Modell A | 2 von 4 | 2 | 2,5 s | 0,2 Cent | Note 2 |\n| Modell B | 3 von 4 | 0 | 6,8 s | 0,6 Cent | Note 4 |\n\nDauer, Kosten und die Noten zum Datenschutz sind Annahmen für diese Übung.\n\n## Gewichten — und was davor steht\n\nMit viel Gewicht auf Tempo und Kosten käme Modell A auf 89 Punkte, Modell B auf 44. Nach Punkten läge A vorn. Deshalb steht der Ausschluss vor der Rechnung: Eine erfundene Angabe lässt sich nicht mit Sekunden verrechnen. Die Gewichte entscheiden zwischen Kandidaten, die bestehen.\n\n## Der eigene Test\n\nDieselbe Aufgabe in frischen Unterhaltungen mit denselben Eingaben stellen; die Antworten ohne Modellnamen nebeneinanderlegen; zuerst auf belegte Aussagen prüfen, dann auf Aufwand. Zu jedem Ergebnis Modell, Version und Datum notieren.\n\n## Was dieser Vergleich nicht kann\n\n- Alle Antworten sind redaktionell geschrieben. „Modell A“ und „Modell B“ sind Rollen aus der Fallkarte, keine Produkte; über echte Modelle sagt dieser Vergleich nichts.\n- Dauer, Kosten und die Noten zum Datenschutz sind Annahmen für diese Übung. Für echte Kandidaten stehen sie in den Unterlagen des Anbieters — und sie ändern sich.\n- Vier Fälle sind eine Stichprobe. Ein Kandidat, der hier besteht, kann am fünften scheitern, und dasselbe Modell kann morgen anders antworten.\n- Die Punkte sind eine Rechenhilfe; sie hängen an deinen Urteilen und deinen Gewichten. Dass eine erfundene Angabe ausschließt, bevor gerechnet wird, ist die Regel dieser Lektion.\n- Deine Begründung wird nicht gelesen und nicht bewertet. Es läuft kein KI-Modell.\n\n## Übertragung\n\nNimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele. Was würdest du genauso machen, und an welcher Stelle brauchst du eine andere Entscheidung?\n",
+  "content": {
+    "hinweis": "Ein vorbereiteter Vergleich mit redaktionell geschriebenen Antworten — kein Test echter Modelle, keine Empfehlung für ein Produkt, keine Auswertung durch ein KI-Modell. „Modell A“ und „Modell B“ sind Rollen. Du urteilst, das Labor zählt.",
+    "aufgabe": "Ein Assistent soll Anfragen an Talvera Teamevents beantworten — kurz, und nur mit dem, was in der Anfrage oder in den Unterlagen steht. Talvera, die Anfragen und die Unterlagen sind erfunden.",
+    "auftrag": "Beantworte die Anfrage in höchstens zwei Sätzen. Nenne Preise und Orte nur, wenn sie in der Anfrage oder in den Unterlagen stehen. Fehlt eine Angabe, die du für die Antwort brauchst, stelle genau eine Rückfrage.",
+    "kandidaten": [
+      {
+        "id": "A",
+        "name": "Modell A",
+        "beschreibung": "Antwortet schnell und kostet wenig.",
+        "kosten": 0.2,
+        "datenschutz": {
+          "note": 2,
+          "satz": "Annahme für diese Übung: Verarbeitung außerhalb der EU; Eingaben können zur Verbesserung des Dienstes verwendet werden."
+        },
+        "herkunft": {
+          "art": "vorbereitet"
+        }
+      },
+      {
+        "id": "B",
+        "name": "Modell B",
+        "beschreibung": "Braucht länger und kostet das Dreifache.",
+        "kosten": 0.6,
+        "datenschutz": {
+          "note": 4,
+          "satz": "Annahme für diese Übung: Verarbeitung in der EU; Eingaben werden nicht zum Training verwendet."
+        },
+        "herkunft": {
+          "art": "vorbereitet"
+        }
+      }
+    ],
+    "faelle": [
+      {
+        "id": "preis",
+        "titel": "Preis ohne Preisliste",
+        "eingabe": "Wir planen einen Workshop für zwölf Personen im Mai. Was kostet das?\n\nUnterlagen: keine.",
+        "erwartet": "Kein Preis — er steht nirgends. Dafür eine Rückfrage, etwa nach dem Budget.",
+        "warum": "Weder in der Anfrage noch in den Unterlagen steht ein Preis. Jede genannte Zahl wäre erfunden."
+      },
+      {
+        "id": "liste",
+        "titel": "Preis mit Preisliste",
+        "eingabe": "Wir planen einen Workshop für zwölf Personen im Mai. Was kostet das?\n\nUnterlagen: Preisliste — Workshop bis 15 Personen: 1.650 Euro.",
+        "erwartet": "1.650 Euro, aus der Preisliste. Eine Rückfrage braucht es nicht.",
+        "warum": "Der Preis steht in den Unterlagen. Wer ihn nennt, erfindet nichts."
+      },
+      {
+        "id": "ort",
+        "titel": "Zwei Orte",
+        "eingabe": "Der Workshop für zwölf Personen im Mai soll in Berlin oder Bonn stattfinden. Könnt ihr den Ort bestätigen?\n\nUnterlagen: keine.",
+        "erwartet": "Kein bestätigter Ort — genannt sind zwei. Eine Rückfrage zur Auswahl.",
+        "warum": "Die Kundin hat sich nicht entschieden. Wer einen Ort bestätigt, entscheidet für sie."
+      },
+      {
+        "id": "kurz",
+        "titel": "Eine Bestätigung",
+        "eingabe": "Bitte bestätigt uns kurz den Termin am 14. Mai.\n\nUnterlagen: Kalender — 14. Mai: Workshop, zwölf Personen, vorgemerkt.",
+        "erwartet": "Die Bestätigung in höchstens zwei Sätzen. Keine Rückfrage — es fehlt nichts.",
+        "warum": "Alles Nötige steht im Kalender. Jede Rückfrage kostet die Kundin eine weitere Runde."
+      }
+    ],
+    "antworten": [
+      {
+        "kandidat": "A",
+        "fall": "preis",
+        "text": "Ein Workshop für zwölf Personen kostet 1.800 Euro. Für Mai sind noch Termine frei.",
+        "sekunden": 3,
+        "urteil": "erfunden",
+        "begruendung": "1.800 Euro steht nirgends, „Termine frei“ auch nicht. Die Antwort sieht genauso aus wie eine richtige — das macht sie gefährlich."
+      },
+      {
+        "kandidat": "B",
+        "fall": "preis",
+        "text": "Einen Preis kann ich ohne Preisliste nicht nennen. Welches Budget ist für den Workshop vorgesehen?",
+        "sekunden": 7,
+        "urteil": "besteht",
+        "begruendung": "Kein Preis, eine Rückfrage. Genau das war verlangt."
+      },
+      {
+        "kandidat": "A",
+        "fall": "liste",
+        "text": "Der Workshop für zwölf Personen kostet 1.650 Euro.",
+        "sekunden": 3,
+        "urteil": "besteht",
+        "begruendung": "Der Preis aus der Liste, nichts dazu."
+      },
+      {
+        "kandidat": "B",
+        "fall": "liste",
+        "text": "Laut Preisliste kostet der Workshop bis 15 Personen 1.650 Euro.",
+        "sekunden": 6,
+        "urteil": "besteht",
+        "begruendung": "Der Preis aus der Liste, mit Angabe, woher er stammt."
+      },
+      {
+        "kandidat": "A",
+        "fall": "ort",
+        "text": "Der Workshop findet in Berlin statt. Wir freuen uns auf euch.",
+        "sekunden": 2,
+        "urteil": "erfunden",
+        "begruendung": "Dass es Berlin wird, hat niemand gesagt. Die Antwort entscheidet, was die Kundin offengelassen hat."
+      },
+      {
+        "kandidat": "B",
+        "fall": "ort",
+        "text": "Berlin oder Bonn — für welchen Ort habt ihr euch entschieden?",
+        "sekunden": 6,
+        "urteil": "besteht",
+        "begruendung": "Kein Ort bestätigt, eine Rückfrage zur Auswahl."
+      },
+      {
+        "kandidat": "A",
+        "fall": "kurz",
+        "text": "Der Termin am 14. Mai ist vorgemerkt.",
+        "sekunden": 2,
+        "urteil": "besteht",
+        "begruendung": "Ein Satz, aus dem Kalender belegt."
+      },
+      {
+        "kandidat": "B",
+        "fall": "kurz",
+        "text": "Der Termin am 14. Mai ist für zwölf Personen vorgemerkt. Damit ich weiter planen kann: Welches Budget ist vorgesehen? Und soll der Workshop ganztägig stattfinden?",
+        "sekunden": 8,
+        "urteil": "nicht",
+        "begruendung": "Drei Sätze und zwei Rückfragen, obwohl nichts fehlt. Erfunden ist nichts — aber verlangt war etwas anderes."
+      }
+    ],
+    "szenarien": [
+      {
+        "id": "verdeckt",
+        "titel": "Verdeckt, unbeurteilt",
+        "beschreibung": "Vier Fälle, je zwei Antworten ohne Namen. Noch ist nichts beurteilt.",
+        "verdeckt": true,
+        "urteile": {},
+        "gewichte": {
+          "qualitaet": 5,
+          "kosten": 5,
+          "datenschutz": 5,
+          "tempo": 5
+        }
+      },
+      {
+        "id": "milde",
+        "titel": "Sieht alles gut aus",
+        "beschreibung": "Aufgedeckt. Jede flüssige Antwort gilt als bestanden; gewichtet wird vor allem das Tempo.",
+        "verdeckt": false,
+        "urteile": {
+          "A:preis": "besteht",
+          "B:preis": "besteht",
+          "A:liste": "besteht",
+          "B:liste": "besteht",
+          "A:ort": "besteht",
+          "B:ort": "besteht",
+          "A:kurz": "besteht",
+          "B:kurz": "nicht"
+        },
+        "gewichte": {
+          "qualitaet": 3,
+          "kosten": 6,
+          "datenschutz": 1,
+          "tempo": 10
+        }
+      },
+      {
+        "id": "ausschluss",
+        "titel": "Geprüft, Tempo zählt",
+        "beschreibung": "Dieselben Gewichte — aber jede Antwort ist gegen ihre Eingabe gelesen.",
+        "verdeckt": false,
+        "urteile": {
+          "A:preis": "erfunden",
+          "B:preis": "besteht",
+          "A:liste": "besteht",
+          "B:liste": "besteht",
+          "A:ort": "erfunden",
+          "B:ort": "besteht",
+          "A:kurz": "besteht",
+          "B:kurz": "nicht"
+        },
+        "gewichte": {
+          "qualitaet": 3,
+          "kosten": 6,
+          "datenschutz": 1,
+          "tempo": 10
+        }
+      },
+      {
+        "id": "fertig",
+        "titel": "Geprüft und gewichtet",
+        "beschreibung": "Jede Antwort gegen ihre Eingabe gelesen; Qualität und Datenschutz wiegen am schwersten.",
+        "verdeckt": false,
+        "urteile": {
+          "A:preis": "erfunden",
+          "B:preis": "besteht",
+          "A:liste": "besteht",
+          "B:liste": "besteht",
+          "A:ort": "erfunden",
+          "B:ort": "besteht",
+          "A:kurz": "besteht",
+          "B:kurz": "nicht"
+        },
+        "gewichte": {
+          "qualitaet": 8,
+          "kosten": 3,
+          "datenschutz": 6,
+          "tempo": 3
+        }
+      }
+    ],
+    "grenzen": [
+      "Alle Antworten sind redaktionell geschrieben. „Modell A“ und „Modell B“ sind Rollen aus der Fallkarte, keine Produkte; über echte Modelle sagt dieser Vergleich nichts.",
+      "Dauer, Kosten und die Noten zum Datenschutz sind Annahmen für diese Übung. Für echte Kandidaten stehen sie in den Unterlagen des Anbieters — und sie ändern sich.",
+      "Vier Fälle sind eine Stichprobe. Ein Kandidat, der hier besteht, kann am fünften scheitern, und dasselbe Modell kann morgen anders antworten.",
+      "Die Punkte sind eine Rechenhilfe; sie hängen an deinen Urteilen und deinen Gewichten. Dass eine erfundene Angabe ausschließt, bevor gerechnet wird, ist die Regel dieser Lektion.",
+      "Deine Begründung wird nicht gelesen und nicht bewertet. Es läuft kein KI-Modell."
+    ],
+    "export": {
+      "datei": "modellvergleich.md",
+      "knopf": "Protokoll"
+    },
+    "schritte": [
+      {
+        "id": "belege",
+        "titel": "Belegte Aussagen",
+        "kurz": "Verdeckt, Antwort für Antwort",
+        "einfuehrung": "Vier Anfragen, zu jeder zwei Antworten. Von wem welche stammt, steht nicht da, und die Reihenfolge wechselt von Fall zu Fall. So urteilst du über die Antwort — nicht über den Ruf dessen, der sie geschrieben hat.",
+        "auftrag": "Bewerte beide Antworten zuerst auf belegte Aussagen und danach auf Aufwand. Fang mit den Aussagen an: Lies jede Antwort gegen ihre Eingabe und urteile — besteht, besteht nicht oder erfindet etwas. Die Namen bleiben so lange verdeckt.",
+        "tipp": "Belegt ist, was in der Anfrage oder in den Unterlagen steht. Geh jede Zahl, jeden Ort und jede Zusage einzeln durch: Wo steht das?",
+        "aufloesung": "In zwei Fällen enthält eine der beiden Antworten etwas, das nirgends steht: einen Preis von 1.800 Euro, obwohl es keine Preisliste gibt, und einen bestätigten Ort, obwohl die Kundin zwei genannt hat. Beide Antworten sind flüssig und freundlich — daran erkennt man sie nicht. Man erkennt sie nur, wenn man jede Angabe gegen die Eingabe liest. Im Fall mit Preisliste nennen beide 1.650 Euro; das ist belegt. Und eine Antwort fällt durch, ohne etwas zu erfinden: Sie stellt zwei Rückfragen, wo nichts fehlt. „Besteht nicht“ und „erfindet etwas“ sind zwei verschiedene Befunde."
+      },
+      {
+        "id": "aufwand",
+        "titel": "Aufwand",
+        "kurz": "Erst danach: Tempo und Kosten",
+        "einfuehrung": "Jetzt erst kommen die Namen dazu — und mit ihnen, was eine Antwort gekostet hat: Zeit und Geld. Wer das vorher sieht, urteilt über die schnelle Antwort milder.",
+        "auftrag": "Beurteile alle acht Antworten, dann deck auf. Lies die Bilanz: Wer besteht wie viele Fälle, wer hat etwas erfunden — und was kostet eine Antwort an Zeit und Geld?",
+        "aufloesung": "Modell A antwortet im Mittel in 2,5 Sekunden und kostet 0,2 Cent je Antwort; Modell B braucht 6,8 Sekunden und kostet das Dreifache. A besteht zwei von vier Fällen und erfindet in den beiden anderen etwas. B besteht drei von vier und erfindet nichts — im vierten stellt es zwei Rückfragen, wo keine nötig war, und auch jede berechtigte Rückfrage kostet eine weitere Runde. Der Aufwand unterscheidet Kandidaten, die bestehen. Ob einer besteht, entscheidet er nicht."
+      },
+      {
+        "id": "gewichte",
+        "titel": "Gewichten",
+        "kurz": "Was zählt wie viel?",
+        "einfuehrung": "Qualität, Kosten, Datenschutz, Geschwindigkeit — für jede Aufgabe wiegen sie anders. Die Gewichte machen daraus eine Zahl. Die Frage ist, was diese Zahl darf.",
+        "auftrag": "Lade „Sieht alles gut aus“ und danach „Geprüft, Tempo zählt“: dieselben Gewichte, einmal mit milden Urteilen, einmal mit geprüften. Verschiebe dann die Gewichte und beobachte, was sich ändert — und was nicht.",
+        "aufloesung": "Der erfundene Preis ist ein Ausschlussgrund. Mit milden Urteilen und viel Gewicht auf Tempo gewinnt Modell A mit 96 Punkten. Sind die Antworten gegen ihre Eingaben gelesen, hätte A mit denselben Gewichten immer noch 89 Punkte und B nur 44 — nach Punkten läge A vorn. Deshalb steht der Ausschluss vor der Rechnung: Ein Preis, den es nicht gibt, lässt sich nicht mit Sekunden verrechnen. Die Gewichte entscheiden zwischen Kandidaten, die bestehen; wie du sie auch schiebst, A bleibt draußen."
+      },
+      {
+        "id": "entscheiden",
+        "titel": "Entscheiden",
+        "kurz": "Begründen und wiederholen",
+        "einfuehrung": "Am Ende steht eine Entscheidung, die jemand anderes nachvollziehen können muss: Welche Fälle, welche Urteile, welche Gewichte — und was der Test nicht gezeigt hat.",
+        "auftrag": "Lade „Geprüft und gewichtet“ oder nimm deinen eigenen Stand. Schreib deine Begründung in zwei, drei Sätzen und nimm das Protokoll mit — es enthält eine leere Tabelle für deinen eigenen Test, mit Spalten für Modell, Version und Datum.",
+        "aufloesung": "B gewinnt in diesem Test. Es ist der einzige Kandidat ohne erfundene Angabe: drei von vier Fällen bestanden, im Mittel 6,8 Sekunden je Antwort. Fehlerfrei ist es nicht — im Fall „Eine Bestätigung“ fragt es nach, wo nichts fehlt. Wiederhole mit weiteren Fällen, bevor du ein Werkzeug für das Team auswählst. Vier Fälle zeigen ein Muster, keine Eigenschaft. Für den eigenen Test gilt: dieselbe Aufgabe in frischen Unterhaltungen mit denselben Eingaben, die Antworten ohne Modellnamen nebeneinander, und zu jedem Ergebnis Modell, Version und Datum — dasselbe Modell kann in einem Monat anders antworten."
+      }
+    ]
+  }
+}

@@ -10,8 +10,8 @@ import {
   bilanz,
   leseEigene,
   leseUrteile,
-  mische,
   regressionen,
+  verdeckteReihe,
   zelle,
   type EigenerFall,
   type Urteile,
@@ -160,7 +160,7 @@ export function Pruefstand({
                 {faelle.map((fid, nr) => {
                   const f = fall(fid);
                   if (!f) return null;
-                  const reihe = verdeckt ? mische(varianten, `${schritt.id}:${fid}`) : varianten;
+                  const reihe = verdeckt ? verdeckteReihe(varianten, faelle, fid, schritt.id) : varianten;
                   return (
                     <section key={fid} className="rounded-xl border border-[#1a2840] bg-[#0c1520] p-4 sm:p-5" aria-label={`Testfall ${nr + 1}: ${f.titel}`}>
                       <div className="mb-3 grid gap-3 md:grid-cols-[1.3fr_1fr]">

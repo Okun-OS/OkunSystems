@@ -101,6 +101,36 @@ export function mische<T>(liste: T[], schluessel: string): T[] {
   return kopie;
 }
 
+/**
+ * Die Reihenfolge der Antworten eines Falls beim verdeckten Bewerten — über alle
+ * Fälle einer Runde gesehen.
+ *
+ * Bei zwei Antworten kennt `mische` nur eine Reihenfolge, die keine ist: die
+ * vertauschte. Stünde sie in jedem Fall da, wäre nach dem ersten Aufdecken alles
+ * erkannt. Deshalb entscheidet bei zwei Antworten der Schlüssel je Fall, ob
+ * getauscht wird; und stünde am Ende doch in jedem Fall dieselbe Antwort vorn,
+ * rückt jeder zweite Fall um eins weiter. Dieselbe Eingabe ergibt immer dieselbe
+ * Reihenfolge.
+ */
+export function verdeckteReihe<T>(liste: T[], faelle: string[], fall: string, schluessel: string): T[] {
+  if (liste.length < 2) return [...liste];
+  const drehe = (reihe: T[], um: number) => [...reihe.slice(um % reihe.length), ...reihe.slice(0, um % reihe.length)];
+  const eine = (f: string): T[] => {
+    if (liste.length > 2) return mische(liste, `${schluessel}:${f}`);
+    let h = 2166136261;
+    for (const c of `${schluessel}:${f}`) {
+      h ^= c.charCodeAt(0);
+      h = Math.imul(h, 16777619);
+    }
+    return drehe(liste, (h >>> 0) % 2);
+  };
+  const alle = faelle.map(eine);
+  const i = faelle.indexOf(fall);
+  if (i < 0) return eine(fall);
+  const gleich = alle.length > 1 && alle.every((r) => r[0] === alle[0][0]);
+  return gleich && i % 2 === 1 ? drehe(alle[i], 1) : alle[i];
+}
+
 /** Einen gespeicherten Stand lesen — nur, was zu dieser Lektion gehört. */
 export function leseUrteile(roh: unknown, varianten: string[], faelle: string[]): Urteile {
   if (!roh || typeof roh !== "object") return {};

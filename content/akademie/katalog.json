@@ -66,7 +66,7 @@
       "kernkonzept": "Vorab erhobene Modellausgaben blind vergleichen; Qualität, Kosten, Datenschutz, Geschwindigkeit gewichten.",
       "abnahme": "Modellwahl begründen; Ergebnisse mit Modellversion und Datum kennzeichnen.",
       "vorlage": "vergleich",
-      "vorlageGebaut": false
+      "vorlageGebaut": true
     },
     {
       "id": "03.02",

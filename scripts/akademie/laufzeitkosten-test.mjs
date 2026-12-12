@@ -390,6 +390,24 @@ async function bediene(seite) {
     await klicke("Im Datenbank-Labor die Abfrage ausführen", /^Abfrage ausführen$/, 400, '[aria-label^="Datenbank-Labor"] section[aria-label="Abfrage"]');
     await klicke("Protokoll erzeugen", /\S/, 300, '[aria-label^="Datenbank-Labor"] section[aria-label="Prüfung"]');
   }
+  // Modellvergleich: eine Antwort beurteilen, aufdecken, ein Gewicht verschieben, das Protokoll erzeugen.
+  if (await seite.evaluate(() => Boolean(document.querySelector('[aria-label^="Modellvergleich"]'))).catch(() => false)) {
+    await klicke("Im Modellvergleich eine Antwort beurteilen", /: besteht$/, 300, '[aria-label^="Modellvergleich"] [data-antwort]');
+    if (await seite.evaluate(() => Boolean(document.querySelector('[aria-label^="Modellvergleich"] button[data-verdeckt="1"]'))).catch(() => false)) await klicke("Im Modellvergleich aufdecken", /^Aufdecken$/, 300, '[aria-label^="Modellvergleich"]');
+    const gewichtet = await seite
+      .evaluate(() => {
+        const regler = document.querySelector('[aria-label^="Modellvergleich"] section[aria-label="Gewichte"] input[type="range"]');
+        if (!regler) return false;
+        Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set?.call(regler, regler.value === "7" ? "4" : "7");
+        regler.dispatchEvent(new Event("input", { bubbles: true }));
+        regler.dispatchEvent(new Event("change", { bubbles: true }));
+        return true;
+      })
+      .catch(() => false);
+    if (gewichtet) getan.push("Im Modellvergleich ein Gewicht verschieben");
+    await warte(300);
+    await klicke("Protokoll erzeugen", /\S/, 300, '[aria-label^="Modellvergleich"] section[aria-label="Rangfolge"]');
+  }
   // Bühne
   if (await klicke("Animation abspielen", /^(Animation abspielen|Abspielen|Von vorn)$/, 2500)) {
     await klicke("Anhalten", /^Anhalten$/, 200);

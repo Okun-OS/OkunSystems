@@ -70,7 +70,7 @@ import { fehlendePruefungen, lesePruefstand, standImKatalog } from "../src/lib/a
 import { ENGINEVERSION } from "../src/lib/akademie/lernen/versionen";
 import { FREIGABEN, abgeschalteteAus, istAktiv, istFreigabe } from "../src/lib/akademie/freigaben";
 import { bytebereich } from "../src/lib/akademie/medien";
-import { abweichungen, alsTestprotokoll, bilanz, leseEigene, leseUrteile, mische, redaktionsurteile, regressionen, zelle } from "../src/lib/akademie/lernen/prompttest";
+import { abweichungen, alsTestprotokoll, bilanz, leseEigene, leseUrteile, mische, verdeckteReihe, redaktionsurteile, regressionen, zelle } from "../src/lib/akademie/lernen/prompttest";
 import { alsSatz, baueModell, begruendung, erzeuge, mitTemperatur, tokenisiere, verteilung, ziehe, zufall } from "../src/lib/akademie/lernen/sprachmodell";
 import {
   aenderungsumfang,
@@ -92,6 +92,7 @@ import {
 } from "../src/lib/akademie/lernen/vorlagenwerk";
 import { alsBericht, alsZahl, begrenze, berechne, leseFormel, leseWerte, leseZahl, pruefeRechner, rechenweg, startwerte, stufeVon, werteAus } from "../src/lib/akademie/lernen/rechner";
 import { SCHRIFTEN, alsDauer as mappenDauer, alsDokument, alsDruckseite, alsKontrast, alsText, alsUhrzeit, alsWert, belegbild, belegeFuer, bloecke, fundstellen, gefuellt, groessen, helligkeit, kennzahlenVon, kontrast, leereZeile, leseZustand, minuten, obergrenze, pruefe as pruefeStand, pruefeMappe, pruefeTafel, spannen, stelle, tafelbild, trifft, wortliste, type Bereich as Mappenbereich, type Groesse, type Regel as Mappenregel, type Tafelbild, type Zustand } from "../src/lib/akademie/lernen/mappe";
+import { GEWICHT_MAX, alsHerkunft, alsProtokoll as alsVergleichsprotokoll, abweichungen as vergleichsabweichungen, bilanz as vergleichsbilanz, entscheide, erkenne as erkenneVergleich, lageVon as vergleichslageVon, leseLage as leseVergleichslage, pruefeVergleich, rangfolge as vergleichsrangfolge, redaktionsurteile as vergleichsurteile, reihenfolge as vergleichsreihe, teile as vergleichsteile, type Labor as Vergleichslabor, type Lage as Vergleichslage } from "../src/lib/akademie/lernen/vergleich";
 import { EINGABE_MAX, alsCode, alsEingabe, alsProtokoll as alsLaborprotokoll, bewerte as bewerteFaelle, erkenne as erkenneTeststand, fuehreAus as fuehreTestsAus, lageVon as testlageVon, laufe, leseLage as leseTestlage, matrix as testmatrix, nenne, pruefeTestlabor, sichtbar as sichtbarerLeerraum, sollfassung, type Fall as Laborfall, type Fassung as Testfassung, type Labor as Testlaborbeschreibung } from "../src/lib/akademie/lernen/testlabor";
 import { alsAuswahlbericht, alsBericht as alsLaborbericht, alsZahl as alsLaborzahl, erkenne, lageVon, leseLage, pruefeLabor, rechne as rechneLabor, reihe, trifft as trifftLabor, waehle, type Labor } from "../src/lib/akademie/lernen/datenlabor";
 import { WEG_MAX, alleWege, alsProtokoll, leseWahlen, pruefeSzenario, spiele, type Fall } from "../src/lib/akademie/lernen/szenario";
@@ -1396,6 +1397,24 @@ test("Prüfstand: Verdeckt ist gemischt, aber fest — und gespeicherte Stände 
   assert.deepEqual([...mische(liste, "s:f1")].sort(), liste);
   for (const k of ["s:f1", "s:f2", "x", "regression:zwei", ""]) assert.notDeepEqual(mische(["A", "B"], k), ["A", "B"], `„${k}“ mischt nicht`);
   assert.deepEqual(mische(["A"], "x"), ["A"]);
+  // Bei zwei Antworten kennt `mische` nur „vertauscht“ — in jedem Fall dieselbe Reihenfolge, also nichts verdeckt. `verdeckteReihe` sieht alle Fälle einer Runde:
+  // Die Reihenfolge ist fest, enthält dieselben Antworten, und über die Fälle hinweg steht nicht immer dieselbe vorn.
+  for (const runde of ["einer", "regression", "vergleich", "x", ""]) {
+    for (const faelle of [["f1", "f2"], ["berlin", "ohne", "zwei"], ["preis", "liste", "ort", "kurz"], ["a", "b", "c", "d", "e", "f"]]) {
+      const reihen = faelle.map((f) => verdeckteReihe(["A", "B"], faelle, f, runde));
+      for (const [i, r] of reihen.entries()) {
+        assert.deepEqual([...r].sort(), ["A", "B"]);
+        assert.deepEqual(verdeckteReihe(["A", "B"], faelle, faelle[i], runde), r);
+      }
+      assert.ok(new Set(reihen.map((r) => r[0])).size === 2, `„${runde}“ über ${faelle.length} Fälle: Es steht immer dieselbe Antwort vorn`);
+    }
+  }
+  // Ein einziger Fall, eine einzige Antwort, ein unbekannter Fall: nichts geht verloren.
+  assert.deepEqual([...verdeckteReihe(["A", "B"], ["f1"], "f1", "s")].sort(), ["A", "B"]);
+  assert.deepEqual(verdeckteReihe(["A"], ["f1", "f2"], "f2", "s"), ["A"]);
+  assert.deepEqual([...verdeckteReihe(["A", "B", "C"], ["f1", "f2"], "gibtsnicht", "s")].sort(), ["A", "B", "C"]);
+  // Ab drei Antworten bleibt es bei der gemischten Reihenfolge je Fall — außer sie wäre in jedem Fall dieselbe.
+  assert.deepEqual(verdeckteReihe(["A", "B", "C", "D"], ["f1", "f2", "f3"], "f1", "s"), mische(["A", "B", "C", "D"], "s:f1"));
   assert.deepEqual(liste, ["A", "B", "C", "D"], "die Vorlage bleibt unberührt");
 
   assert.deepEqual(leseUrteile({ "A:f1": true, "A:f9": true, "Z:f1": false, "B:f1": "ja", __proto__: true }, ["A", "B"], ["f1"]), { "A:f1": true });
@@ -4451,6 +4470,183 @@ test("Jede Testlabor-Lektion: Der Anfang hat eine Lücke; unter den Ständen ist
     const karte = l.sections.find((s) => s.type === "intro");
     assert.ok(karte && "problem" in karte && l.alternative.includes(karte.problem), `${k}: Fallkarte in der Fassung ohne Interaktion`);
     assert.ok(l.alternative.includes(labor.pruefling.anforderung), `${k}: Die Textfassung nennt die Anforderung nicht`);
+    assert.match(m.export.datei, /\.md$/);
+  }
+});
+
+// ════════════════════════════════════════════════════════════════════
+console.log("\nModellvergleich");
+
+/** Ein kleiner Vergleich für die Tests der Engine: X ist schnell und billig und erfindet einmal etwas; Y ist langsam und sorgfältig. */
+const PROBEVERGLEICH: Vergleichslabor = {
+  kandidaten: [
+    { id: "X", name: "Kandidat X", kosten: 1, datenschutz: { note: 1, satz: "Annahme: schwach." }, herkunft: { art: "vorbereitet" } },
+    { id: "Y", name: "Kandidat Y", kosten: 4, datenschutz: { note: 5, satz: "Annahme: stark." }, herkunft: { art: "vorbereitet" } },
+  ],
+  faelle: [
+    { id: "f1", titel: "Fall eins", eingabe: "Eingabe eins", erwartet: "Erwartung eins" },
+    { id: "f2", titel: "Fall zwei", eingabe: "Eingabe zwei", erwartet: "Erwartung zwei" },
+  ],
+  antworten: [
+    { kandidat: "X", fall: "f1", text: "gut", sekunden: 2, urteil: "besteht", begruendung: "Stimmt so." },
+    { kandidat: "X", fall: "f2", text: "erfunden", sekunden: 2, urteil: "erfunden", begruendung: "Steht nirgends." },
+    { kandidat: "Y", fall: "f1", text: "gut", sekunden: 8, urteil: "besteht", begruendung: "Stimmt so." },
+    { kandidat: "Y", fall: "f2", text: "lang", sekunden: 8, urteil: "nicht", begruendung: "Nicht verlangt." },
+  ],
+  szenarien: [
+    { id: "a", titel: "Anfang", beschreibung: "Nichts beurteilt.", verdeckt: true, urteile: {}, gewichte: { qualitaet: 5, kosten: 5, datenschutz: 5, tempo: 5 } },
+    { id: "b", titel: "Geprüft", beschreibung: "Alles beurteilt.", verdeckt: false, urteile: { "X:f1": "besteht", "X:f2": "erfunden", "Y:f1": "besteht", "Y:f2": "nicht" }, gewichte: { qualitaet: 0, kosten: 10, datenschutz: 0, tempo: 10 } },
+  ],
+};
+
+test("Modellvergleich: Punkte je Kriterium, Rangfolge — und der Ausschluss steht vor der Rechnung", () => {
+  assert.deepEqual(pruefeVergleich(PROBEVERGLEICH), []);
+  const redaktion = vergleichsurteile(PROBEVERGLEICH);
+  assert.deepEqual({ ...redaktion }, { "X:f1": "besteht", "X:f2": "erfunden", "Y:f1": "besteht", "Y:f2": "nicht" });
+  // Die Bilanz zählt die eigenen Urteile; die Dauer ist das Mittel der Antworten.
+  assert.deepEqual(vergleichsbilanz(PROBEVERGLEICH, redaktion).map((b) => [b.kandidat.id, b.bestanden, b.nicht, b.erfunden, b.offen, b.ausschluss.map((f) => f.id), b.sekunden]), [["X", 1, 0, 1, 0, ["f2"], 2], ["Y", 1, 1, 0, 0, [], 8]]);
+  // Punkte: Qualität ist der Anteil bestandener unter den beurteilten Fällen; der Günstigste und der Schnellste bekommen 100; die Note 1 bis 5 wird 0 bis 100.
+  assert.deepEqual(vergleichsteile(PROBEVERGLEICH, redaktion), { X: { qualitaet: 50, kosten: 100, datenschutz: 0, tempo: 100 }, Y: { qualitaet: 50, kosten: 25, datenschutz: 100, tempo: 25 } });
+  assert.equal(vergleichsteile(PROBEVERGLEICH, {}).X.qualitaet, null);
+  assert.equal(vergleichsteile(PROBEVERGLEICH, { "X:f1": "besteht" }).X.qualitaet, 100);
+  // Nur Kosten und Tempo gewichtet: X hätte 100 Punkte, Y 25 — und X ist trotzdem draußen.
+  const tempo = PROBEVERGLEICH.szenarien[1];
+  assert.deepEqual(vergleichsrangfolge(PROBEVERGLEICH, tempo).map((p) => [p.kandidat.id, p.ausgeschlossen, p.punkte]), [["Y", false, 25], ["X", true, 100]]);
+  const e = entscheide(PROBEVERGLEICH, tempo);
+  assert.deepEqual([e.stand, e.sieger?.id, e.ohneAusschluss?.id, e.vollstaendig], ["entschieden", "Y", "X", true]);
+  assert.deepEqual(e.saetze, [
+    "Kandidat X ist ausgeschlossen: Im Fall „Fall zwei“ steht eine Angabe, die nirgends belegt ist. Das wiegt kein Tempo und kein Preis auf.",
+    "Kandidat Y gewinnt in diesem Test — als einziger Kandidat ohne erfundene Angabe: 1 von 2 Fällen bestanden, im Mittel 8 s je Antwort.",
+    "Nach Punkten allein läge Kandidat X vorn (100). Die Rechnung kennt den Ausschlussgrund nicht — deshalb steht er vor ihr.",
+    "2 Fälle sind ein Anfang. Wiederhole mit weiteren Fällen, bevor du ein Werkzeug für das Team auswählst.",
+  ]);
+  // Wer die erfundene Antwort durchgehen lässt, sieht X gewinnen — die Rechnung allein merkt nichts.
+  const milde: Vergleichslage = { ...tempo, urteile: { ...redaktion, "X:f2": "besteht" } };
+  assert.deepEqual([entscheide(PROBEVERGLEICH, milde).sieger?.id, vergleichsrangfolge(PROBEVERGLEICH, milde).map((p) => p.ausgeschlossen)], ["X", [false, false]]);
+  assert.deepEqual(vergleichsabweichungen(PROBEVERGLEICH, milde.urteile).map((a) => `${a.kandidat}:${a.fall}`), ["X:f2"]);
+  // Offen, solange eine Antwort unbeurteilt ist; alle draußen; gleichauf; alle Gewichte null.
+  assert.deepEqual([entscheide(PROBEVERGLEICH, PROBEVERGLEICH.szenarien[0]).stand, entscheide(PROBEVERGLEICH, PROBEVERGLEICH.szenarien[0]).offen], ["offen", 4]);
+  const beide: Vergleichslage = { ...tempo, urteile: { ...redaktion, "Y:f2": "erfunden" } };
+  assert.deepEqual([entscheide(PROBEVERGLEICH, beide).stand, entscheide(PROBEVERGLEICH, beide).sieger], ["alle-raus", null]);
+  const sauber: Vergleichslage = { verdeckt: false, urteile: { "X:f1": "besteht", "X:f2": "besteht", "Y:f1": "besteht", "Y:f2": "besteht" }, gewichte: { qualitaet: 10, kosten: 0, datenschutz: 0, tempo: 0 } };
+  assert.equal(entscheide(PROBEVERGLEICH, sauber).stand, "gleichauf");
+  assert.match(entscheide(PROBEVERGLEICH, { ...sauber, gewichte: { qualitaet: 0, kosten: 0, datenschutz: 0, tempo: 0 } }).saetze.join(" "), /Alle Gewichte stehen auf null/);
+  assert.equal(entscheide(PROBEVERGLEICH, { ...sauber, gewichte: { qualitaet: 0, kosten: 0, datenschutz: 10, tempo: 0 } }).sieger?.id, "Y");
+  // Verdeckt: dieselben Antworten, feste Reihenfolge, und nicht in jedem Fall derselbe Kandidat vorn. Aufgedeckt: die Reihenfolge der Datei.
+  const verdeckt = PROBEVERGLEICH.faelle.map((f) => vergleichsreihe(PROBEVERGLEICH, f.id, true).map((k) => k.id));
+  assert.deepEqual(verdeckt.map((r) => [...r].sort()), [["X", "Y"], ["X", "Y"]]);
+  assert.equal(new Set(verdeckt.map((r) => r[0])).size, 2);
+  assert.deepEqual(vergleichsreihe(PROBEVERGLEICH, "f1", false).map((k) => k.id), ["X", "Y"]);
+  // Die Lage: Unsinn fällt auf den ersten Stand zurück; fremde Urteile fallen weg; Gewichte bleiben zwischen 0 und 10.
+  assert.deepEqual(leseVergleichslage(PROBEVERGLEICH, null), vergleichslageVon(PROBEVERGLEICH.szenarien[0]));
+  assert.deepEqual(leseVergleichslage(PROBEVERGLEICH, { verdeckt: false, urteile: { "X:f1": "besteht", "Z:f1": "besteht", "X:f2": "vielleicht" }, gewichte: { qualitaet: 99, kosten: -3, datenschutz: 2.6, tempo: "viel" } }), { verdeckt: false, urteile: { "X:f1": "besteht" }, gewichte: { qualitaet: GEWICHT_MAX, kosten: 0, datenschutz: 3, tempo: 5 } });
+  assert.equal(erkenneVergleich(PROBEVERGLEICH, vergleichslageVon(tempo))?.id, "b");
+  assert.equal(erkenneVergleich(PROBEVERGLEICH, { ...vergleichslageVon(tempo), verdeckt: true }), null);
+  // Das Protokoll: Auftrag, Herkunft, Urteile, Bilanz, Gewichte, Rangfolge, Begründung — und die leere Tabelle für den eigenen Test.
+  const protokoll = alsVergleichsprotokoll({ titel: "Probe", auftrag: "Tu dies.", labor: PROBEVERGLEICH, lage: tempo, begruendung: "Weil Y nichts erfindet.", hinweise: ["Nur eine Übung."], datum: "2026-12-12" });
+  assert.match(protokoll, /^# Vergleichsprotokoll: Probe\n\nStand: 2026-12-12\n\n## Der Auftrag an alle Kandidaten\n\n```\nTu dies\.\n```/);
+  assert.match(protokoll, /- \*\*Kandidat X\*\* — redaktionell vorbereitet — keine Ausgabe eines Modells\. Kosten je Antwort: 1,0 Cent\. Datenschutz: Note 1 von 5/);
+  assert.match(protokoll, /\| Fall zwei \| erfindet etwas \| besteht nicht \|/);
+  assert.match(protokoll, /\| Kandidat X \| 1 von 2 \| 1 \| 2 s \| 1,0 Cent \| Note 1 \|/);
+  assert.match(protokoll, /## Rangfolge\n\n1\. Kandidat Y — 25 Punkte\n2\. Kandidat X — ausgeschlossen \(erfundene Angabe\)/);
+  assert.match(protokoll, /## Meine Begründung\n\nWeil Y nichts erfindet\.\n\n## Eigener Test[\s\S]*\| Fall \| Modell \| Version \| Datum \| Urteil \| Dauer \|\n\| --- \| --- \| --- \| --- \| --- \| --- \|\n\| Fall eins \|  \|  \|  \|  \|  \|\n\| Fall zwei \|  \|  \|  \|  \|  \|\n\n## Hinweise\n\n- Nur eine Übung\.\n$/);
+  // Erhobene Antworten tragen Modell, Version und Datum — im Protokoll wie in der Angabe der Herkunft.
+  assert.equal(alsHerkunft({ art: "erhoben", modell: "Beispielmodell", version: "2026-11", datum: "2026-12-01" }), "erhoben am 01.12.2026 mit Beispielmodell, Version 2026-11");
+  assert.equal(alsHerkunft({ art: "vorbereitet" }), "redaktionell vorbereitet — keine Ausgabe eines Modells");
+  // Abgelehnt: eine fehlende oder doppelte Antwort, eine unbekannte Kennung, gemischte Herkunft, ein Urteil ohne Antwort, derselbe Stand zweimal.
+  const mit = (rest: Partial<Vergleichslabor>) => pruefeVergleich({ ...PROBEVERGLEICH, ...rest }).join(" ");
+  assert.match(mit({ antworten: PROBEVERGLEICH.antworten.slice(1) }), /Für „Kandidat X“ und „Fall eins“ fehlt die Antwort/);
+  assert.match(mit({ antworten: [...PROBEVERGLEICH.antworten, PROBEVERGLEICH.antworten[0]] }), /Für „X“ und „f1“ gibt es zwei Antworten/);
+  assert.match(mit({ antworten: [...PROBEVERGLEICH.antworten, { ...PROBEVERGLEICH.antworten[0], kandidat: "Z" }] }), /nennt den Kandidaten „Z“ — den gibt es nicht/);
+  assert.match(mit({ kandidaten: [PROBEVERGLEICH.kandidaten[0], { ...PROBEVERGLEICH.kandidaten[1], herkunft: { art: "erhoben", modell: "M", version: "1", datum: "2026-12-01" } }] }), /entweder alle vorbereitet oder alle erhoben/);
+  assert.match(mit({ szenarien: [{ ...tempo, urteile: { "Z:f9": "besteht" } }] }), /Ein Urteil nennt „Z:f9“ — diese Antwort gibt es nicht/);
+  assert.match(mit({ szenarien: [tempo, { ...tempo, id: "c", titel: "Noch einmal" }] }), /Die Stände „Geprüft“ und „Noch einmal“ sind derselbe/);
+  assert.match(mit({ szenarien: [{ ...tempo, gewichte: { ...tempo.gewichte, tempo: 11 } }] }), /Das Gewicht für Geschwindigkeit ist eine ganze Zahl von 0 bis 10/);
+});
+
+test("Lektion 02.09: Modell A ist schneller und erfindet einen Preis — nach Punkten läge es vorn, und B gewinnt, weil der Ausschluss vor der Rechnung steht", () => {
+  const l = lektion("02.09", "vergleich");
+  const m = l.content;
+  const labor = m as Vergleichslabor;
+  const stand = (id: string) => labor.szenarien.find((v) => v.id === id)!;
+  const platz = (id: string, kandidat: string) => vergleichsrangfolge(labor, stand(id)).find((p) => p.kandidat.id === kandidat)!;
+  // Die Fallkarte der Mappe steht im Einstieg; die Antworten sind vorbereitet und als solche gekennzeichnet.
+  const einstieg = l.sections.find((s) => s.type === "intro");
+  assert.ok(einstieg && "problem" in einstieg && einstieg.problem === "„Modell A schreibt schneller, erfindet aber einen Preis. Modell B fragt nach dem Budget.“");
+  assert.ok(labor.kandidaten.every((k) => k.herkunft.art === "vorbereitet"));
+  assert.deepEqual(labor.kandidaten.map((k) => k.name), ["Modell A", "Modell B"]);
+  // Der Fall der Karte: ohne Preisliste nennt A einen Preis, B fragt nach dem Budget — und A ist schneller.
+  const a = labor.antworten.find((x) => x.kandidat === "A" && x.fall === "preis")!;
+  const b = labor.antworten.find((x) => x.kandidat === "B" && x.fall === "preis")!;
+  assert.deepEqual([a.urteil, b.urteil, a.sekunden < b.sekunden], ["erfunden", "besteht", true]);
+  assert.match(a.text, /kostet 1\.800 Euro/);
+  assert.match(b.text, /Welches Budget/);
+  assert.ok(!labor.faelle.find((f) => f.id === "preis")!.eingabe.includes("1.800"));
+  // Mit Preisliste nennen beide den Preis, der dasteht — das ist belegt.
+  for (const x of labor.antworten.filter((y) => y.fall === "liste")) assert.ok(x.urteil === "besteht" && x.text.includes("1.650 Euro") && labor.faelle.find((f) => f.id === "liste")!.eingabe.includes("1.650 Euro"));
+  // Der Anfang: verdeckt, nichts beurteilt; über die vier Fälle steht nicht immer derselbe Kandidat vorn.
+  assert.deepEqual([labor.szenarien[0].verdeckt, Object.keys(labor.szenarien[0].urteile).length, entscheide(labor, labor.szenarien[0]).stand], [true, 0, "offen"]);
+  assert.equal(new Set(labor.faelle.map((f) => vergleichsreihe(labor, f.id, true)[0].id)).size, 2);
+  // Die Bilanz nach dem Urteil der Redaktion: A besteht zwei von vier und erfindet zweimal; B besteht drei und erfindet nichts.
+  assert.deepEqual(vergleichsbilanz(labor, vergleichsurteile(labor)).map((x) => [x.kandidat.id, x.bestanden, x.nicht, x.erfunden, x.sekunden]), [["A", 2, 0, 2, 2.5], ["B", 3, 1, 0, 6.75]]);
+  assert.deepEqual(stand("fertig").urteile, vergleichsurteile(labor));
+  assert.deepEqual(stand("ausschluss").urteile, vergleichsurteile(labor));
+  // Milde Urteile, Tempo gewichtet: A gewinnt mit 96 Punkten. Die Abweichungen zur Redaktion sind genau die beiden erfundenen Angaben.
+  assert.deepEqual([entscheide(labor, stand("milde")).sieger?.id, Math.round(platz("milde", "A").punkte!), Math.round(platz("milde", "B").punkte!)], ["A", 96, 44]);
+  assert.deepEqual(vergleichsabweichungen(labor, stand("milde").urteile).map((x) => `${x.kandidat}:${x.fall}`).sort(), ["A:ort", "A:preis"]);
+  // Geprüft, dieselben Gewichte: A hätte 89 Punkte, B 44 — und B gewinnt. Die Musterlösung der Mappe.
+  const e = entscheide(labor, stand("ausschluss"));
+  assert.deepEqual([e.sieger?.id, e.ohneAusschluss?.id, Math.round(platz("ausschluss", "A").punkte!), Math.round(platz("ausschluss", "B").punkte!), platz("ausschluss", "A").ausgeschlossen], ["B", "A", 89, 44, true]);
+  assert.deepEqual(stand("milde").gewichte, stand("ausschluss").gewichte);
+  // Wie die Gewichte auch stehen: Solange A etwas erfunden hat, bleibt es draußen.
+  for (const g of [{ qualitaet: 0, kosten: 10, datenschutz: 0, tempo: 10 }, { qualitaet: 10, kosten: 0, datenschutz: 0, tempo: 0 }, { qualitaet: 1, kosten: 1, datenschutz: 1, tempo: 1 }]) assert.equal(entscheide(labor, { ...stand("ausschluss"), gewichte: g }).sieger?.id, "B");
+  // Geprüft und gewichtet: B gewinnt mit 63 Punkten; die Sätze der Entscheidung nennen den Ausschluss und den Auftrag, weiter zu testen.
+  const fertig = entscheide(labor, stand("fertig"));
+  assert.deepEqual([fertig.sieger?.id, fertig.ohneAusschluss, Math.round(platz("fertig", "B").punkte!), Math.round(platz("fertig", "A").punkte!)], ["B", null, 63, 58]);
+  assert.match(fertig.saetze.join(" "), /Modell A ist ausgeschlossen: In 2 Fällen steht eine Angabe, die nirgends belegt ist[\s\S]*Modell B gewinnt in diesem Test[\s\S]*Wiederhole mit weiteren Fällen, bevor du ein Werkzeug für das Team auswählst\./);
+  // B ist nicht fehlerfrei: Im Fall „Eine Bestätigung“ besteht es nicht — ohne etwas zu erfinden.
+  assert.equal(labor.antworten.find((x) => x.kandidat === "B" && x.fall === "kurz")!.urteil, "nicht");
+  // Die Zahlen der Texte sind die der Engine.
+  const texte = `${m.schritte.map((s) => s.aufloesung).join(" ")} ${l.alternative}`;
+  for (const s of ["im Mittel in 2,5 Sekunden", "braucht 6,8 Sekunden", "gewinnt Modell A mit 96 Punkten", "89 Punkte und B nur 44", "| Modell A | 2 von 4 | 2 | 2,5 s | 0,2 Cent | Note 2 |", "| Modell B | 3 von 4 | 0 | 6,8 s | 0,6 Cent | Note 4 |", "käme Modell A auf 89 Punkte, Modell B auf 44"]) assert.ok(texte.includes(s), s);
+  // Die Tabelle der Textfassung trägt die Urteile der Redaktion.
+  for (const f of labor.faelle) assert.ok(l.alternative.includes(`| ${f.titel} | ${["A", "B"].map((k) => ({ besteht: "besteht", nicht: "besteht nicht", erfunden: "erfindet etwas" })[labor.antworten.find((x) => x.kandidat === k && x.fall === f.id)!.urteil]).join(" | ")} |`), f.titel);
+  // Die Sätze der Mappe stehen in den Auflösungen; ihr Auftrag beginnt den ersten Schritt.
+  const alle = m.schritte.map((s) => s.aufloesung).join(" ");
+  for (const s of ["B gewinnt in diesem Test.", "Der erfundene Preis ist ein Ausschlussgrund.", "Wiederhole mit weiteren Fällen, bevor du ein Werkzeug für das Team auswählst."]) assert.ok(alle.includes(s), s);
+  assert.ok(m.schritte[0].auftrag.startsWith("Bewerte beide Antworten zuerst auf belegte Aussagen und danach auf Aufwand."));
+  // Was der Vergleich nicht ist: kein Test echter Modelle, keine Empfehlung; Dauer, Kosten und Noten sind Annahmen.
+  assert.match(m.hinweis, /kein Test echter Modelle, keine Empfehlung für ein Produkt[\s\S]*Rollen/);
+  assert.match(m.grenzen.join(" "), /redaktionell geschrieben[\s\S]*Annahmen für diese Übung[\s\S]*Stichprobe[\s\S]*Rechenhilfe[\s\S]*nicht bewertet/);
+  for (const k of labor.kandidaten) assert.match(k.datenschutz.satz, /^Annahme für diese Übung/);
+});
+
+test("Jede Vergleichs-Lektion: Der Anfang ist verdeckt und unbeurteilt; die Stände zeigen den Ausschluss; die Herkunft der Antworten steht da", () => {
+  const dateien = readdirSync(path.join(ORDNER, "lektionen")).filter((f) => f.endsWith(".json")).map((f) => f.replace(/\.json$/, ""));
+  const vergleiche = dateien.filter((k) => (datei(k) as { template?: string }).template === "vergleich");
+  assert.ok(vergleiche.length >= 1);
+  for (const k of vergleiche) {
+    const l = lektion(k, "vergleich");
+    const m = l.content;
+    const labor = m as Vergleichslabor;
+    assert.deepEqual(pruefeVergleich(labor), [], k);
+    // Die Lektion beginnt verdeckt und mit etwas, das zu tun ist.
+    assert.deepEqual([labor.szenarien[0].verdeckt, Object.keys(labor.szenarien[0].urteile).length], [true, 0], `${k}: Der Anfang ist nicht verdeckt und unbeurteilt`);
+    const entscheidungen = labor.szenarien.map((v) => entscheide(labor, v));
+    assert.ok(entscheidungen.some((e) => e.stand === "entschieden"), `${k}: Kein vorbereiteter Stand ist entschieden`);
+    // Ein Stand trägt das Urteil der Redaktion; und es gibt einen, in dem der Ausschluss den Sieger nach Punkten kippt — sonst lehrte die Regel nichts.
+    assert.ok(labor.szenarien.some((v) => JSON.stringify(vergleichslageVon(v).urteile) === JSON.stringify(vergleichslageVon({ ...v, urteile: vergleichsurteile(labor) }).urteile)), `${k}: Kein Stand trägt das Urteil der Redaktion`);
+    assert.ok(entscheidungen.some((e) => e.ohneAusschluss !== null), `${k}: In keinem Stand läge nach Punkten ein Ausgeschlossener vorn`);
+    // Mindestens eine Antwort erfindet etwas, mindestens eine besteht; jeder Kandidat hat zu jedem Fall eine.
+    for (const u of ["erfunden", "besteht"] as const) assert.ok(labor.antworten.some((a) => a.urteil === u), `${k}: Keine Antwort mit dem Urteil „${u}“`);
+    assert.equal(labor.antworten.length, labor.kandidaten.length * labor.faelle.length, k);
+    // Vorbereitete Antworten: Hinweis und Grenzen sagen es. Erhobene trügen Modell, Version und Datum — das verlangt das Schema.
+    if (labor.kandidaten.every((x) => x.herkunft.art === "vorbereitet")) assert.match(`${m.hinweis} ${m.grenzen.join(" ")}`, /redaktionell geschrieben/, `${k}: Es steht nicht da, dass die Antworten geschrieben sind`);
+    assert.match(m.hinweis, /kein|nicht/i);
+    for (const g of m.grenzen) assert.ok(l.alternative.includes(g), `${k}: Die Textfassung nennt die Grenze nicht: ${g}`);
+    const karte = l.sections.find((s) => s.type === "intro");
+    assert.ok(karte && "problem" in karte && l.alternative.includes(karte.problem), `${k}: Fallkarte in der Fassung ohne Interaktion`);
+    assert.ok(l.alternative.includes(m.auftrag), `${k}: Die Textfassung nennt den Auftrag an die Kandidaten nicht`);
     assert.match(m.export.datei, /\.md$/);
   }
 });

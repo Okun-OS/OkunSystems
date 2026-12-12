@@ -36,6 +36,7 @@ import { alsListe, leseGewichte, notenVon, rangfolge, satz, sensitivitaet, sicht
 import { alsZahl, berechne, leseWerte, rechenweg, startwerte, stufeVon } from "../src/lib/akademie/lernen/rechner";
 import { leseLektion, type Lektionsinhalt } from "../src/lib/akademie/lernen/schema";
 import { alsSatz, baueModell, erzeuge, tokenisiere, verteilung } from "../src/lib/akademie/lernen/sprachmodell";
+import { KRITERIEN as VERGLEICHSKRITERIEN, URTEILSNAME, alsProtokoll as alsVergleichsprotokoll, alsSekunden as alsVergleichssekunden, entscheide as entscheideVergleich, lageVon as lageVonVergleich, rangfolge as vergleichsrangfolge, redaktionsurteile as vergleichsurteile, reihenfolge as vergleichsreihe, zelle as vergleichszelle, type Labor as Vergleichslabor, type Lage as Vergleichslage } from "../src/lib/akademie/lernen/vergleich";
 import { vorschau } from "../src/lib/akademie/lernen/vorlagenwerk";
 import { alsDauer, ergebnisVon, fuehreAlleAus, fuehreAus, pruefeWorkflow, zeitVon, type Testfall } from "../src/lib/akademie/lernen/workflow";
 
@@ -854,6 +855,191 @@ async function pruefeDatenlaborlektion(seite: Page, l: Extract<Lektionsinhalt, {
 }
 
 /**
+ * Modellvergleich: Jeder vorbereitete Stand zeigt die Antworten in der Reihenfolge
+ * der Engine — verdeckt ohne Namen und ohne Dauer, mit geschlossener Bilanz;
+ * aufgedeckt mit Bilanz, Gewichten, Rangfolge und den Sätzen der Entscheidung.
+ * Von Hand beurteilt, aufgedeckt und gewichtet ergibt sich dasselbe; das Protokoll
+ * ist das der Engine, und nach dem Neuladen steht alles wieder da.
+ */
+async function pruefeVergleichslektion(seite: Page, l: Extract<Lektionsinhalt, { template: "vergleich" }>) {
+  const c = l.content;
+  const labor = c as Vergleichslabor;
+  const band = '[role="tablist"][aria-label="Schritte im Modellvergleich"]';
+  const geladen = () => seite.evaluate(() => document.querySelector("[data-geladen]")?.getAttribute("data-geladen") ?? "");
+  /** Steht auf der Seite, was die Engine für diese Lage berechnet? */
+  const zeigt = async (lage: Vergleichslage, begruendung?: string): Promise<string | null> => {
+    const ist = await seite.evaluate(() => {
+      return {
+        verdeckt: document.querySelector("button[data-verdeckt]")?.getAttribute("data-verdeckt") ?? "",
+        beurteilt: Number(document.querySelector("[data-beurteilt]")?.getAttribute("data-beurteilt")),
+        faelle: [...document.querySelectorAll("section[data-fall]")].map((s) => ({
+          id: s.getAttribute("data-fall"),
+          antworten: [...s.querySelectorAll("[data-antwort]")].map((a) => `${a.getAttribute("data-antwort")}=${a.getAttribute("data-urteil")}`),
+          koepfe: [...s.querySelectorAll("[data-antwort] legend")].map((x) => (x as HTMLElement).innerText.replace(/\s+/g, " ").trim()),
+          texte: [...s.querySelectorAll("[data-antwort] > p")].map((x) => (x as HTMLElement).innerText.replace(/\s+/g, " ").trim()),
+        })),
+        zu: Boolean(document.querySelector('section[aria-label="Bilanz"][data-zu]')),
+        bilanz: [...document.querySelectorAll("table[data-bilanz] tr[data-kandidat]")].map((r) => `${r.getAttribute("data-kandidat")}:${r.getAttribute("data-bestanden")}:${r.getAttribute("data-erfunden")}:${r.getAttribute("data-offen")}`),
+        gewichte: [...document.querySelectorAll('section[aria-label="Gewichte"] [data-gewicht]')].map((g) => `${g.getAttribute("data-gewicht")}=${g.getAttribute("data-wert")}`),
+        plaetze: [...document.querySelectorAll('section[aria-label="Rangfolge"] li[data-platz]')].map((p) => `${p.getAttribute("data-platz")}:${p.getAttribute("data-ausgeschlossen")}:${p.getAttribute("data-punkte")}`),
+        stand: document.querySelector('section[aria-label="Rangfolge"] [data-stand]')?.getAttribute("data-stand") ?? "",
+        saetze: [...document.querySelectorAll('section[aria-label="Rangfolge"] [data-satz]')].map((x) => (x as HTMLElement).innerText.replace(/\s+/g, " ").trim()),
+        begruendung: (document.getElementById("vg-begruendung") as HTMLTextAreaElement | null)?.value ?? null,
+      };
+    });
+    if (ist.verdeckt !== (lage.verdeckt ? "1" : "0")) return `verdeckt: ${ist.verdeckt}`;
+    const gefaellt = labor.antworten.filter((a) => lage.urteile[vergleichszelle(a.kandidat, a.fall)] !== undefined).length;
+    if (ist.beurteilt !== gefaellt) return `${ist.beurteilt} beurteilt statt ${gefaellt}`;
+    // Je Fall: die Antworten in der Reihenfolge der Engine, mit dem eigenen Urteil. Verdeckt ohne Namen und ohne Dauer.
+    for (const [i, f] of labor.faelle.entries()) {
+      const reihe = vergleichsreihe(labor, f.id, lage.verdeckt);
+      const soll = reihe.map((k) => `${vergleichszelle(k.id, f.id)}=${lage.urteile[vergleichszelle(k.id, f.id)] ?? ""}`);
+      const fall = ist.faelle[i];
+      if (!fall || fall.id !== f.id || JSON.stringify(fall.antworten) !== JSON.stringify(soll)) return `Fall „${f.titel}“: ${JSON.stringify(fall?.antworten)} statt ${JSON.stringify(soll)}`;
+      for (const [n, k] of reihe.entries()) {
+        const a = labor.antworten.find((x) => x.kandidat === k.id && x.fall === f.id)!;
+        if (fall.texte[n] !== flach(a.text)) return `Fall „${f.titel}“: An Stelle ${n + 1} steht ein anderer Text`;
+        if (lage.verdeckt ? fall.koepfe[n] !== `Antwort ${n + 1}` : !(fall.koepfe[n].includes(k.name) && fall.koepfe[n].includes(alsVergleichssekunden(a.sekunden)))) return `Fall „${f.titel}“: Die Antwort ${n + 1} heißt „${fall.koepfe[n]}“`;
+      }
+    }
+    if (lage.verdeckt) {
+      if (!ist.zu || ist.bilanz.length > 0 || ist.plaetze.length > 0 || ist.gewichte.length > 0) return "verdeckt stehen Bilanz, Gewichte oder Rangfolge da";
+      return null;
+    }
+    const plaetze = vergleichsrangfolge(labor, lage);
+    const bilanz = labor.kandidaten.map((k) => {
+      const p = plaetze.find((x) => x.kandidat.id === k.id)!;
+      return `${k.id}:${p.bilanz.bestanden}:${p.bilanz.erfunden}:${p.bilanz.offen}`;
+    });
+    if (JSON.stringify(ist.bilanz) !== JSON.stringify(bilanz)) return `Bilanz ${JSON.stringify(ist.bilanz)} statt ${JSON.stringify(bilanz)}`;
+    const gewichte = VERGLEICHSKRITERIEN.map((k) => `${k}=${lage.gewichte[k]}`);
+    if (JSON.stringify(ist.gewichte) !== JSON.stringify(gewichte)) return `Gewichte ${JSON.stringify(ist.gewichte)} statt ${JSON.stringify(gewichte)}`;
+    const rang = plaetze.map((p) => `${p.kandidat.id}:${p.ausgeschlossen ? 1 : 0}:${p.punkte === null ? "" : Math.round(p.punkte)}`);
+    if (JSON.stringify(ist.plaetze) !== JSON.stringify(rang)) return `Rangfolge ${JSON.stringify(ist.plaetze)} statt ${JSON.stringify(rang)}`;
+    const e = entscheideVergleich(labor, lage);
+    if (ist.stand !== e.stand) return `Stand „${ist.stand}“ statt „${e.stand}“`;
+    if (JSON.stringify(ist.saetze) !== JSON.stringify(e.saetze.map(flach))) return `Sätze ${kurz(JSON.stringify(ist.saetze), 160)} statt ${kurz(JSON.stringify(e.saetze), 160)}`;
+    if (begruendung !== undefined && ist.begruendung !== begruendung) return `Begründung „${ist.begruendung}“ statt „${begruendung}“`;
+    return null;
+  };
+  const lade = (titel: string) => klicke(seite, new RegExp(`^${escapeRegex(titel)}$`), '[role="group"][aria-label="Szenario laden"]');
+  /** Fällt ein Urteil — mit einem Klick auf den Knopf in der Karte der Antwort. */
+  const urteile = async (kandidat: string, fall: string, urteil: keyof typeof URTEILSNAME) => {
+    await seite.evaluate(
+      (z, name) => {
+        const karte = document.querySelector(`[data-antwort="${z}"]`);
+        const knopf = [...(karte?.querySelectorAll("button") ?? [])].find((b) => (b.textContent ?? "").trim() === name);
+        (knopf as HTMLElement | undefined)?.click();
+      },
+      vergleichszelle(kandidat, fall),
+      URTEILSNAME[urteil]
+    );
+    await warte(80);
+  };
+  const gewichte = async (kriterium: string, wert: number) => {
+    await seite.evaluate(
+      (k, w) => {
+        const el = document.getElementById(`vg-gewicht-${k}`) as HTMLInputElement | null;
+        if (!el) return;
+        Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set?.call(el, String(w));
+        el.dispatchEvent(new Event("input", { bubbles: true }));
+        el.dispatchEvent(new Event("change", { bubbles: true }));
+      },
+      kriterium,
+      wert
+    );
+    await warte(80);
+  };
+
+  pruefe("der Hinweis der Lektion steht über dem Vergleich", (await text(seite, "main")).includes(flach(c.hinweis)));
+  if (c.schritte.length > 1) pruefe(`${c.schritte.length} Schritte`, (await anzahl(seite, `${band} [role="tab"]`)) === c.schritte.length);
+  const auftrag = await text(seite, 'section[aria-label="Auftrag"]');
+  const vorbereitet = labor.kandidaten.every((k) => k.herkunft.art === "vorbereitet");
+  pruefe("der Auftrag an die Kandidaten steht im Wortlaut da — und woher die Antworten stammen", auftrag.includes(flach(c.auftrag)) && (await seite.evaluate(() => document.querySelector("[data-herkunft]")?.getAttribute("data-herkunft") ?? "")) === (vorbereitet ? "vorbereitet" : "erhoben") && (!vorbereitet || auftrag.includes("stammen nicht von einem Modell")));
+  const anfang = lageVonVergleich(labor.szenarien[0]);
+  let befund = await zeigt(anfang);
+  pruefe("am Anfang steht der erste vorbereitete Stand — verdeckt, ohne Namen, die Bilanz geschlossen", befund === null && (await geladen()) === labor.szenarien[0].id, befund ?? `geladen: ${await geladen()}`);
+  const vorn = new Set(labor.faelle.map((f) => vergleichsreihe(labor, f.id, true)[0].id));
+  pruefe("verdeckt steht über die Fälle hinweg nicht immer derselbe Kandidat vorn", labor.faelle.length < 2 || vorn.size > 1, [...vorn].join(","));
+
+  // Jeden vorbereiteten Stand laden.
+  for (const v of labor.szenarien) {
+    await lade(v.titel);
+    befund = await zeigt(lageVonVergleich(v));
+    const e = entscheideVergleich(labor, v);
+    pruefe(`Stand „${v.titel}“: ${v.verdeckt ? "verdeckt" : `aufgedeckt, ${e.stand}${e.sieger ? ` — ${e.sieger.name}` : ""}`} wie berechnet`, befund === null && (await geladen()) === v.id, befund ?? `geladen: ${await geladen()}`);
+  }
+
+  // Von Hand: verdeckt jede Antwort so beurteilen wie die Redaktion, aufdecken, die Gewichte eines vorbereiteten Stands einstellen.
+  const redaktion = vergleichsurteile(labor);
+  const ziel = labor.szenarien.find((v) => !v.verdeckt && JSON.stringify(lageVonVergleich(v).urteile) === JSON.stringify(lageVonVergleich({ ...v, urteile: redaktion }).urteile));
+  await lade(labor.szenarien[0].titel);
+  for (const a of labor.antworten) await urteile(a.kandidat, a.fall, a.urteil);
+  const beurteilt: Vergleichslage = lageVonVergleich({ ...anfang, urteile: redaktion });
+  befund = await zeigt(beurteilt);
+  pruefe("verdeckt alle Antworten beurteilt: Die Urteile stehen an den Karten, die Bilanz bleibt zu", befund === null, befund ?? "");
+  await klicke(seite, /^Aufdecken$/, '[aria-label^="Modellvergleich"]');
+  const offen: Vergleichslage = { ...beurteilt, verdeckt: false };
+  befund = await zeigt(offen);
+  pruefe("aufgedeckt: Namen und Dauer stehen da, Bilanz, Gewichte und Rangfolge wie berechnet", befund === null, befund ?? "");
+  if (ziel) {
+    for (const k of VERGLEICHSKRITERIEN) await gewichte(k, ziel.gewichte[k]);
+    befund = await zeigt(lageVonVergleich(ziel));
+    pruefe(`von Hand beurteilt und gewichtet ergibt dasselbe wie der geladene Stand „${ziel.titel}“ — und wird als dieser erkannt`, befund === null && (await geladen()) === ziel.id, befund ?? `geladen: ${await geladen()}`);
+  }
+  const jetzt: Vergleichslage = ziel ? lageVonVergleich(ziel) : offen;
+  // Ein Urteil zurücknehmen (derselbe Knopf noch einmal): Der Vergleich ist wieder offen.
+  const erste = labor.antworten[0];
+  await urteile(erste.kandidat, erste.fall, erste.urteil);
+  const ohne: Vergleichslage = lageVonVergleich({ ...jetzt, urteile: Object.fromEntries(Object.entries(jetzt.urteile).filter(([k]) => k !== vergleichszelle(erste.kandidat, erste.fall))) });
+  befund = await zeigt(ohne);
+  pruefe("ein Urteil zurückgenommen: Die Entscheidung ist wieder offen", befund === null && entscheideVergleich(labor, ohne).stand === "offen", befund ?? "");
+  await urteile(erste.kandidat, erste.fall, erste.urteil);
+
+  // Die Begründung: frei geschrieben, im Protokoll mitgenommen.
+  const grund = "Probe: Der Ausschluss entscheidet, nicht die Punktzahl.";
+  await seite.evaluate((v) => {
+    const el = document.getElementById("vg-begruendung") as HTMLTextAreaElement | null;
+    if (!el) return;
+    Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value")?.set?.call(el, v);
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+  }, grund);
+  await warte(120);
+  befund = await zeigt(jetzt, grund);
+  pruefe("die Begründung steht im Feld — die Rangfolge ändert sie nicht", befund === null, befund ?? "");
+
+  const grenzen = await text(seite, 'section[aria-label="Grenzen"]');
+  pruefe("die Grenzen des Vergleichs stehen darunter", c.grenzen.every((g) => grenzen.includes(flach(g))));
+
+  await seite.evaluate(() => {
+    const w = window as unknown as { __dokument?: Blob };
+    const echt = URL.createObjectURL.bind(URL);
+    URL.createObjectURL = (b: Blob | MediaSource) => {
+      if (b instanceof Blob) w.__dokument = b;
+      return echt(b);
+    };
+  });
+  await klicke(seite, new RegExp(`^${escapeRegex(c.export.knopf)}$`), 'section[aria-label="Rangfolge"]');
+  const datei = await seite.evaluate(async () => (await (window as unknown as { __dokument?: Blob }).__dokument?.text()) ?? "");
+  const tag = /Stand: (\d{4}-\d{2}-\d{2})/.exec(datei)?.[1] ?? "";
+  const erwartet = alsVergleichsprotokoll({ titel: l.title, auftrag: c.auftrag, labor, lage: jetzt, begruendung: grund, hinweise: c.grenzen, datum: tag });
+  pruefe(`das heruntergeladene Protokoll (${c.export.datei}) ist das, das die Engine für diese Lage schreibt — mit der leeren Tabelle für Modell, Version und Datum`, tag !== "" && datei === erwartet && datei.includes("| Fall | Modell | Version | Datum | Urteil | Dauer |"), datei === "" ? "keine Datei" : `${datei.length} Zeichen statt ${erwartet.length}`);
+
+  // Letzter Schritt, Auflösung offen — das ist der Stand, der wiederkommen muss.
+  const schluss = c.schritte[c.schritte.length - 1];
+  if (c.schritte.length > 1) await klicke(seite, enthaelt(schluss.titel), band);
+  await klicke(seite, /^Mit der Auflösung vergleichen$/);
+  pruefe("die Auflösung des letzten Schritts lässt sich öffnen — mit dem Vergleich zur Redaktion", (await text(seite, "main")).includes(flach(schluss.aufloesung).slice(0, 60)) && (await seite.evaluate(() => document.querySelector("[data-abweichungen]")?.getAttribute("data-abweichungen") ?? "")) === "0");
+  return async () => {
+    const gewaehlt = await seite.evaluate((b) => document.querySelector(`${b} [aria-selected="true"]`)?.textContent ?? "", band);
+    if (c.schritte.length > 1 && !gewaehlt.includes(schluss.titel)) return `der Schritt „${schluss.titel}“ ist nicht mehr gewählt, sondern „${gewaehlt}“`;
+    const nachher = await zeigt(jetzt, grund);
+    if (nachher !== null) return `der Stand steht nicht mehr da: ${nachher}`;
+    return ziel && (await geladen()) !== ziel.id ? `der Stand „${ziel.titel}“ wird nicht mehr als geladen erkannt` : null;
+  };
+}
+
+/**
  * Datenbank-Labor: Der Test baut dieselbe Datenbank mit demselben SQLite in Node
  * auf und vergleicht — Schema, Inhalt der Tabellen, Ausgang der Änderungen,
  * Ergebnis der Abfrage und das Urteil zur Aufgabe. Von Hand ausgeführt ergibt sich
@@ -1662,6 +1848,7 @@ async function haupt(email: string, passwort: string): Promise<number> {
       else if (l.template === "datenlabor") nachNeuladen = l.content.tabellen.every((x) => x.auswahl) ? await pruefeVorauswahllektion(seite, l) : await pruefeDatenlaborlektion(seite, l);
       else if (l.template === "testlabor") nachNeuladen = await pruefeTestlaborlektion(seite, l);
       else if (l.template === "datenbank") nachNeuladen = await pruefeDatenbanklektion(seite, l);
+      else if (l.template === "vergleich") nachNeuladen = await pruefeVergleichslektion(seite, l);
 
       // ——— Telefonbreite ———
       await seite.setViewport({ width: 390, height: 844 });

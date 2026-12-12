@@ -154,7 +154,7 @@ der Lektionen darf nur laden, was auf einer Liste steht (Test „Null KI im
 Betrieb“); und der Testserver lief ohne `ANTHROPIC_API_KEY` — die einzige
 Variable, aus der die Anwendung einen KI-Schlüssel liest.
 
-Das Protokoll des jüngsten Laufs — inzwischen über alle 54 Lektionen, ohne
+Das Protokoll des jüngsten Laufs — inzwischen über alle 55 Lektionen, ohne
 Verstoß: [laufzeitkosten-2026-12-12.md](laufzeitkosten-2026-12-12.md). Die
 Tabelle oben zeigt den Lauf der ersten Lieferung.
 
@@ -280,14 +280,17 @@ gemessen.
 | `datenlabor` | 09.06, 13.01 | nur eine Lektionsdatei |
 | `testlabor` | 12.11 | nur eine Lektionsdatei; eine neue Operation des Prüflings braucht Code |
 | `datenbank` | 12.07 | eine Lektionsdatei — und der Test mit SQLite, der ihre Abfragen ausführt |
-| weitere Vorlagen | — | Engine, Oberfläche, Schema: Vergleich (02.09) — 1 Kennung |
+| `vergleich` | 02.09 | nur eine Lektionsdatei; für erhobene statt vorbereiteter Antworten zusätzlich Modell, Version und Datum je Kandidat |
+| weitere Vorlagen | — | Engine, Oberfläche, Schema — im Katalog ist keine Kennung mehr ohne Vorlage |
 
 Die Zuordnung je Kennung und der Stand stehen im Katalog
 (`content/akademie/katalog.json`) und in der Verwaltung. Von 55 Kennungen
-liegen 54 als Datei vor — alle 20 Animationen und 34 der 35 interaktiven
-Lektionen. Offen ist 02.09: Sie braucht echte, vorab erhobene Ausgaben
-mehrerer Modelle mit Modellversion und Datum; die lassen sich nicht
-erfinden. 08.07 (im Katalog
+liegen alle 55 als Datei vor — die 20 Animationen und die 35 interaktiven
+Lektionen. Jede Datei trägt den Status Entwurf, auch die drei
+Referenzlektionen; veröffentlicht ist keine. 02.09 weicht dabei von der
+Spezifikation ab: Statt vorab erhobener Ausgaben echter Modelle stehen
+dort redaktionell geschriebene, als solche gekennzeichnete Antworten
+(siehe „Der Modellvergleich und die Lektion 02.09“). 08.07 (im Katalog
 „Datenlabor“) und 11.08 (im Katalog „Agent“) sind auf der Werkbank gebaut:
 Beide handeln von Abläufen — Ereignisse und ihr Schlüssel, Rollen und ihre
 Übergabe —, und die Werkbank konnte beides schon. 11.09 (im Katalog
@@ -1258,6 +1261,87 @@ sind Thema von 12.08. Fachlich zu prüfen bleibt, ob die Abfrage zum
 einzige mit einer Unterabfrage und steht mit Erklärung in Tipp und
 Auflösung.
 
+### Der Modellvergleich und die Lektion 02.09
+
+Die vierzehnte Vorlage (`vergleich`) ist die letzte, die im Katalog fehlte.
+Oben der Auftrag im Wortlaut, den alle Kandidaten bekommen haben; darunter
+je Fall die Eingabe, die Erwartung und die Antworten — zunächst verdeckt
+und gemischt. Je Antwort ein Urteil: besteht, besteht nicht, erfindet
+etwas. Nach dem Aufdecken: Bilanz und Aufwand je Kandidat, vier Gewichte
+(Qualität, Kosten, Datenschutz, Geschwindigkeit), die Rangfolge in ganzen
+Sätzen, ein Feld für die eigene Begründung und das Protokoll als Datei.
+
+**Wo die Lektion von der Spezifikation abweicht.** Die Spezifikation
+beschreibt für 02.09 ein Labor mit „vorab erhobenen Modellausgaben“. Die
+Lektion zeigt keine: Alle acht Antworten sind redaktionell geschrieben,
+„Modell A“ und „Modell B“ sind Rollen. Das steht dauerhaft über der Bühne,
+unter dem Auftrag, in den Grenzen und im Protokoll. Der Grund: Erhobene
+Ausgaben müssten mit echten Modellen erzeugt, mit Modell, Version und
+Datum gekennzeichnet und redaktionell abgenommen werden — das ist eine
+Entscheidung über Produkte und Anbieter, die nicht in einen Entwurf
+gehört, und erfinden lassen sie sich nicht. Die Produktionsmappe selbst
+arbeitet mit einer Fallkarte, in der A und B Rollen sind („Die Übung
+funktioniert mit der Fallkarte“); die Lektion folgt ihr. Die Vorlage kann
+beides: Ein Kandidat mit `herkunft: erhoben` trägt Modell, Version und
+Datum, und die Seite zeigt sie. Wer 02.09 mit echten Ausgaben will,
+ersetzt Antworten und Herkunft in der Lektionsdatei — Code braucht es
+dafür nicht.
+
+**Was aus den Mappen stammt.** Aus der Produktionsmappe (Praxisfall „Der
+faire Modellvergleich“): „Modell A schreibt schneller, erfindet aber einen
+Preis. Modell B fragt nach dem Budget.“ — das ist der erste Fall; der
+Auftrag „Bewerte beide Antworten zuerst auf belegte Aussagen und danach
+auf Aufwand“ steht wörtlich im ersten Schritt, die Musterlösung („B
+gewinnt in diesem Test. Der erfundene Preis ist ein Ausschlussgrund.
+Wiederhole mit weiteren Fällen, bevor du ein Werkzeug für das Team
+auswählst.“) in der Auflösung und, als Regel, in der Engine. Aus der
+Praxisergänzung (R22): gleiche Aufgabe in frischen Unterhaltungen,
+Antworten ohne Modellnamen nebeneinander, der Fall „Berlin oder Bonn“,
+Modell und Datum dokumentieren — daraus sind das verdeckte Bewerten, der
+dritte Fall und die leere Tabelle im Protokoll geworden.
+
+**Was ergänzt ist und geprüft werden muss.** Die Fallkarte beschreibt die
+beiden Antworten des ersten Falls nur; ihr Wortlaut ist, wie der aller
+acht Antworten, für die Lektion geschrieben. Die Fälle „Preis mit
+Preisliste“ und „Eine Bestätigung“ sind ergänzt — so, dass A in zwei
+Fällen etwas erfindet und in zwei besteht, B in drei besteht und in einem
+durch überflüssige Rückfragen durchfällt. Sonst gäbe es nichts abzuwägen.
+Dauer (im Mittel 2,5 und 6,8 Sekunden), Kosten (0,2 und 0,6
+Cent je Antwort) und die Noten zum Datenschutz (2 und 4 von 5) sind
+Annahmen für diese Übung und als solche gekennzeichnet; sie beschreiben
+kein Produkt. Die vier vorbereiteten Stände sind mit der Engine
+nachgerechnet: Wer jede flüssige Antwort durchwinkt und vor allem Tempo
+gewichtet, sieht A mit 96 zu 44 Punkten vorn; mit denselben Gewichten,
+aber geprüften Antworten, ist A ausgeschlossen, und die Seite sagt, dass A
+nach Punkten allein (89) vorn läge; mit Gewicht auf Qualität und
+Datenschutz gewinnt B mit 63 Punkten.
+
+**Die Ausschlussregel ist eine Setzung.** Dass eine erfundene Angabe
+ausschließt, bevor gerechnet wird, steht so in der Musterlösung der Mappe
+und ist in der Vorlage fest. Für eine andere Aufgabe kann das zu streng
+sein; die Lektion nennt es in ihren Grenzen eine Regel dieser Lektion.
+Fachlich zu prüfen bleibt außerdem, ob „besteht nicht“ für B im vierten
+Fall (richtige Bestätigung, aber zwei Rückfragen, die niemand braucht) das
+Urteil ist, das die Redaktion will.
+
+**Ein Fehler im verdeckten Bewerten — gefunden und behoben, auch im
+Prüfstand.** Beim Bau fiel auf: Bei genau zwei Antworten stand in jedem
+Fall dieselbe vorn. Die Mischfunktion des Prüfstands (03.08) liefert nie
+die ursprüngliche Reihenfolge, und bei zwei Elementen bleibt dann nur die
+vertauschte. Wer „Antwort 1“ einmal erkannt hatte, kannte sie in allen
+Fällen. Die neue Funktion `verdeckteReihe` entscheidet bei zwei Antworten
+je Fall, ob getauscht wird, und sorgt dafür, dass über die Fälle hinweg
+nicht immer dieselbe vorn steht; Prüfstand und Modellvergleich benutzen
+sie. Ein Test im Repository und der Browser-Test prüfen das. Für 03.08
+ändert sich damit, in welcher Reihenfolge verdeckte Antworten stehen;
+gespeicherte Urteile hängen an der Fassung, nicht am Platz, und bleiben
+richtig zugeordnet.
+
+**Schmale Bildschirme.** Die Bilanztabelle hat sechs Spalten und lässt
+sich bei Telefonbreite in ihrem Kasten seitlich schieben (per Tastatur
+erreichbar, mit einem Hinweis darunter). Die Sätze zum Datenschutz stehen
+deshalb nicht in der Tabelle, sondern als Liste darunter.
+
 ### Nichts geht beim Verlassen verloren
 
 Beim Bau des Browser-Tests fiel auf: Wer innerhalb von gut einer Sekunde
@@ -1293,10 +1377,10 @@ da) und ein Testkonto.
 
 | Prüfung | Ergebnis |
 |---|---|
-| `npm run test:lernen` | 173 von 173 (164 und, mit SQLite, 9) — neu: Ton und Assets; unbestätigte Ausführung und Dublette; Zeiten und Prozesskarte; KI-Schritt und Abhängigkeiten; Prüfstand; Sprachmodell; Vorlagenkarte; Formelleser und Rechner; Bewertungsmatrix (Punkte, Rangfolge, Probe, Begründung, Export); Arbeitsmappe (Feldarten, Regeln, Zeitplan, Zeitfenster und Frist, Gültigkeit am Stichwert, Farben und Kontrast, Wortsuche, Druckfassung, Belege aus einem anderen Bereich nach Einträgen und Quellen, Größen und Kennzahlen, Dokument, Ablehnen fehlerhafter Vorlagen); Szenario (Weg nachspielen, Ausgänge, Protokoll, Ablehnen fehlerhafter Fälle; für jede Szenario-Lektion: jeder Ausgang erreichbar, jede Zugart und jedes Vermerkfeld kommt vor); Datenlabor (rechnen mit den Spalten, die da sind; Schlüssel und Vorzeichen; was eine Frage braucht; Lage lesen und erkennen; Bericht; Ablehnen fehlerhafter Labore; für jede Labor-Lektion: Anfang nicht sparsam, alle drei Stände vertreten, sparsame Stände rechnen richtig; Vorauswahl: Bedingungen, Quote je Gruppe, zu Unrecht drin und draußen, die vier Stände, Bericht, Ablehnen fehlerhafter Vorauswahlen); für jede Werkbank-Lektion: Start ungelöst, Auflösung trifft; für 01.05, 03.08, 03.10, 02.08, 07.08, 14.01, 14.02 und 14.03: Die Datei trägt, was ihre Auflösungstexte behaupten; für jede Animation: Zeitplan, Lesetempo, Denkpause, Textfassung, Musterlösung wörtlich gesprochen, Aufnahme passt Zeile für Zeile zum Sprechertext; eigene Tests für die Matrix in 07.02, die Zeitachsen in 10.03 und Rechtsstand und Quellen in 13.02; für jede der acht Mappen-Lektionen: Die Szenarien ergeben, was die Auflösungstexte behaupten; für jede Mappen-Lektion: Anfang ist ein Szenario, eines geht auf, eines nicht |
+| `npm run test:lernen` | 176 von 176 (167 und, mit SQLite, 9) — neu: Ton und Assets; unbestätigte Ausführung und Dublette; Zeiten und Prozesskarte; KI-Schritt und Abhängigkeiten; Prüfstand; Sprachmodell; Vorlagenkarte; Formelleser und Rechner; Bewertungsmatrix (Punkte, Rangfolge, Probe, Begründung, Export); Arbeitsmappe (Feldarten, Regeln, Zeitplan, Zeitfenster und Frist, Gültigkeit am Stichwert, Farben und Kontrast, Wortsuche, Druckfassung, Belege aus einem anderen Bereich nach Einträgen und Quellen, Größen und Kennzahlen, Dokument, Ablehnen fehlerhafter Vorlagen); Szenario (Weg nachspielen, Ausgänge, Protokoll, Ablehnen fehlerhafter Fälle; für jede Szenario-Lektion: jeder Ausgang erreichbar, jede Zugart und jedes Vermerkfeld kommt vor); Datenlabor (rechnen mit den Spalten, die da sind; Schlüssel und Vorzeichen; was eine Frage braucht; Lage lesen und erkennen; Bericht; Ablehnen fehlerhafter Labore; für jede Labor-Lektion: Anfang nicht sparsam, alle drei Stände vertreten, sparsame Stände rechnen richtig; Vorauswahl: Bedingungen, Quote je Gruppe, zu Unrecht drin und draußen, die vier Stände, Bericht, Ablehnen fehlerhafter Vorauswahlen); für jede Werkbank-Lektion: Start ungelöst, Auflösung trifft; für 01.05, 03.08, 03.10, 02.08, 07.08, 14.01, 14.02 und 14.03: Die Datei trägt, was ihre Auflösungstexte behaupten; für jede Animation: Zeitplan, Lesetempo, Denkpause, Textfassung, Musterlösung wörtlich gesprochen, Aufnahme passt Zeile für Zeile zum Sprechertext; eigene Tests für die Matrix in 07.02, die Zeitachsen in 10.03 und Rechtsstand und Quellen in 13.02; für jede der acht Mappen-Lektionen: Die Szenarien ergeben, was die Auflösungstexte behaupten; für jede Mappen-Lektion: Anfang ist ein Szenario, eines geht auf, eines nicht; Modellvergleich: verdeckte Reihenfolge wechselt über die Fälle, Bilanz, Ausschluss vor jeder Rechnung, Rangfolge, Protokoll — und für 02.09: Die vorbereiteten Stände ergeben, was die Auflösungen behaupten |
 | `npm run test:unit` | 279 von 279 |
 | Typprüfung, Lint der geänderten Dateien, `next build` | ohne Befund |
-| `npm run test:lernen-browser` über alle 54 Lektionen | 824 von 824 |
+| `npm run test:lernen-browser` über alle 55 Lektionen | 847 von 847 |
 | Browser, 03.06 · 10.02 · 10.10 (Desktop, Selbstkontrolle an, Telefonbreite) | 50 von 50 (Stand vor dem Rechner) |
 | Browser, 01.05 · 03.08 · 03.10 (Desktop, Selbstkontrolle an, Telefonbreite) | 41 von 41 (Stand vor dem Rechner) |
 | Browser, die drei Referenzlektionen | 66 von 66 (Stand vor dem Rechner) |
@@ -1316,10 +1400,11 @@ da) und ein Testkonto.
 | Barrierefreiheit (axe), Tastatur samt Fokus nach Anlegen und Entfernen eines Falls und Telefonbreite des Testlabors 12.11, 13 Zustände | ohne Befund (nach der Korrektur der Ergebnistabelle); Bildschirmfotos des Stands „Vorher und nachher“ und der Telefonbreite angesehen |
 | Barrierefreiheit (axe), Tastatur (Änderung per Enter, Abfrage mit Strg + Enter, Schritte per Pfeil) und Telefonbreite des Datenbank-Labors 12.07, 13 Zustände | ohne Befund; Bildschirmfoto des vierten Schritts angesehen |
 | `tests/lernen-datenbank.ts` (Teil von `npm run test:lernen`): Engine und 12.07 mit echtem SQLite | 9 von 9 |
+| Barrierefreiheit (axe), Tastatur (Urteil und Aufdecken per Enter, Gewicht per Pfeiltaste, Schritte per Pfeil) und Telefonbreite des Modellvergleichs 02.09, 11 Zustände | ohne Befund; Bildschirmfotos des verdeckten Anfangs, des Stands „Geprüft, Tempo zählt“ und der Telefonbreite angesehen — danach die Bilanztabelle für schmale Bildschirme verschlankt und erneut geprüft |
 | Die 20 gerenderten Videos: schwarze Schlüsselbilder, Tonspur und Pegel, Untertitel, Vorschaubild | ohne Befund; Einzelbilder aus 03.03 und 13.02 angesehen |
 | Druckfassung von 06.06 im Browser geöffnet und als PDF gedruckt | lädt nichts nach (eine Anfrage: die Datei selbst), drei Seiten A4, in den Farben und Schriften der Marke |
 | Bilder aller 20 Animationen, je Szene eines: Text im Bild, nichts breiter als sein Kasten, kein Kasten am Untertitel, keine Kästen ineinander | ohne Befund bis auf eine gewollte Stelle (01.04: die Jahreszahlen 2017 und 2018 stehen versetzt übereinander); die Bögen der zwölf neuen Animationen sind angesehen |
-| Laufzeitkosten über alle 54 Lektionen | kein Verstoß: kein fremder Host, kein KI-Dienst, kein Schlüssel, alle Bühnen ohne Netz bedienbar — auch das Datenbank-Labor, nachdem SQLite einmal geladen ist |
+| Laufzeitkosten über alle 55 Lektionen | kein Verstoß: kein fremder Host, kein KI-Dienst, kein Schlüssel, alle Bühnen ohne Netz bedienbar — auch das Datenbank-Labor, nachdem SQLite einmal geladen ist |
 
 Zwei Adressen sind dazugekommen, beide auf dem eigenen Server: die
 Auslieferung der Sprecheraufnahme (`/api/akademie/lektionsasset`) und das
@@ -1332,7 +1417,7 @@ Die Zeilen eins bis vier und die letzten drei stammen aus dem Durchlauf
 auf dem Stand, der übergeben wird (12. Dezember 2026). Die Zeilen mit dem
 Vermerk „Stand vor dem Rechner“ liefen zuletzt vor dem Einbau der
 Rechner-Vorlage und sind seither nicht wiederholt; was sie prüfen, deckt
-der Test im Repository (Zeile vier) für alle 54 Lektionen großenteils ab.
+der Test im Repository (Zeile vier) für alle 55 Lektionen großenteils ab.
 Die Prüfung der vier Rechner-Lektionen stammt vom Stand vor der Matrix.
 Alle Abnahmen außer Zeile eins bis vier und dem Laufzeitkosten-Test liefen
 mit dem Testwerkzeug der Entwicklungsumgebung und liegen nicht im

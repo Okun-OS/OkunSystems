@@ -1,6 +1,6 @@
 # Laufzeitkosten-Test
 
-Stand: 2026-12-12T10:03:17.439Z · Server: http://localhost:3123 · 54 Lektion(en) · 29 gesperrte KI-Dienste
+Stand: 2026-12-12T10:50:47.767Z · Server: http://localhost:3123 · 55 Lektion(en) · 29 gesperrte KI-Dienste
 
 **Ergebnis: kein Verstoß.** Kein Aufruf eines KI-Dienstes, kein Schlüssel im Browser, die Bühnen laufen ohne Netz.
 
@@ -11,6 +11,7 @@ Stand: 2026-12-12T10:03:17.439Z · Server: http://localhost:3123 · 54 Lektion(e
 | [TEST] 01.05 · Wie moderne Sprachmodelle funktionieren | 55 | keine | 7 | 6 | keine |
 | [TEST] 02.01 · Die wichtigsten KI-Anbieter und Modelle | 61 | keine | 3 | 3 | keine |
 | [TEST] 02.08 · Abonnements, APIs und KI-Kosten verstehen | 70 | keine | 6 | 6 | keine |
+| [TEST] 02.09 · Welches KI-Modell für welche Aufgabe? | 59 | keine | 8 | 7 | keine |
 | [TEST] 03.02 · Die Anatomie eines professionellen Prompts | 70 | keine | 8 | 8 | keine |
 | [TEST] 03.03 · Rollen, Kontext, Ziele und Anforderungen | 72 | keine | 3 | 3 | keine |
 | [TEST] 03.05 · Zero-Shot und Few-Shot Prompting | 72 | keine | 3 | 3 | keine |
@@ -107,6 +108,17 @@ Ohne Netz versucht (und gescheitert, ohne die Bühne zu stören):
 
 - 46 × Seitenwechsel (Vorabladen)
 - 19 × ausgelieferter Code und Schrift
+- 2 × Anmeldung
+- 1 × Seite oder Datei
+- 1 × Serveraktion (Speichern, Fortschritt)
+
+Ohne Netz versucht (und gescheitert, ohne die Bühne zu stören):
+- 1 × Serveraktion (Speichern, Fortschritt)
+
+### [TEST] 02.09 · Welches KI-Modell für welche Aufgabe?
+
+- 36 × Seitenwechsel (Vorabladen)
+- 18 × ausgelieferter Code und Schrift
 - 2 × Anmeldung
 - 1 × Seite oder Datei
 - 1 × Serveraktion (Speichern, Fortschritt)

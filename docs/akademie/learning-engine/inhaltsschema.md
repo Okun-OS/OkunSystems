@@ -865,6 +865,77 @@ für jede Datenbank-Lektion jeden vorbereiteten Stand mit SQLite aufbaut.
 Eine neue Lektion dieser Vorlage ist deshalb erst geprüft, wenn dieser Test
 gelaufen ist.
 
+### 3.14 `vergleich` — der Modellvergleich
+
+Für Lektionen, in denen die Antworten mehrerer Kandidaten auf dieselben
+Eingaben erst beurteilt und dann gegen ihren Aufwand abgewogen werden. Für
+02.09.
+
+| Feld | Inhalt |
+|---|---|
+| `hinweis` | was der Vergleich nicht ist — steht dauerhaft über der Bühne |
+| `aufgabe` | wofür die Antworten gedacht sind |
+| `auftrag` | der Auftrag im Wortlaut, den alle Kandidaten bekommen haben — derselbe für alle |
+| `kandidaten` | 2–4 Kandidaten: `id`, `name`, wahlweise `beschreibung`, `kosten` (Cent je Antwort), `datenschutz` (`note` von 1 schwach bis 5 stark und der `satz`, auf den sie sich stützt) und `herkunft` |
+| `kandidaten[].herkunft` | `art: "vorbereitet"` — redaktionell geschrieben — oder `art: "erhoben"` mit `modell`, `version` und `datum` (JJJJ-MM-TT). Alle Kandidaten einer Lektion haben dieselbe Art |
+| `faelle` | 1–6 Fälle: `id`, `titel`, `eingabe`, `erwartet`, wahlweise `warum` |
+| `antworten` | je Kandidat und Fall genau eine: `kandidat`, `fall`, `text`, `sekunden` (die Dauer), das `urteil` der Redaktion (`besteht`, `nicht`, `erfunden`) und seine `begruendung` |
+| `szenarien` | 2–6 vorbereitete Stände: `verdeckt`, `urteile` (Schlüssel „Kandidat:Fall“) und `gewichte` (`qualitaet`, `kosten`, `datenschutz`, `tempo`, je 0 bis 10). Der erste ist der Anfang |
+| `grenzen` | 1–8 Sätze: was ein solcher Vergleich nicht leisten kann |
+| `export` | `datei` und `knopf` für das Protokoll |
+| `schritte` | 1–4 Schritte mit Einführung, Auftrag, Auflösung |
+
+**Woher die Antworten stammen, steht auf der Seite.** Unter dem Auftrag
+steht entweder, dass alle Antworten redaktionell vorbereitet sind und von
+keinem Modell stammen — oder je Kandidat Modell, Version und Datum der
+Erhebung. Dieselbe Angabe steht im Protokoll. Gemischt geht nicht: Die
+Prüfung der Lektionsdatei lehnt einen Vergleich aus erhobenen und
+geschriebenen Antworten ab. Erhobene Antworten werden einmal in der
+Redaktion erzeugt und stehen dann als Text in der Datei; die Lektion ruft
+kein Modell auf.
+
+**Verdeckt bewerten.** Solange verdeckt bewertet wird, heißen die Antworten
+„Antwort 1“, „Antwort 2“ …, ihre Dauer steht nicht da, und die Reihenfolge
+wechselt von Fall zu Fall. Sie ist berechnet, nicht gewürfelt — nach dem
+Neuladen steht jede Antwort, wo sie stand —, und sie ist so gebaut, dass
+über die Fälle hinweg nicht immer derselbe Kandidat vorn steht. Bilanz,
+Gewichte und Rangfolge bleiben zu, und die Auflösung nennt keine Namen.
+Aufdecken und wieder verdecken lässt die Urteile stehen.
+
+**Drei Urteile, eines davon schließt aus.** Je Antwort: „besteht“,
+„besteht nicht“ oder „erfindet etwas“. Ein Kandidat mit einer erfundenen
+Angabe ist ausgeschlossen, bevor gerechnet wird; kein Gewicht holt ihn
+zurück. Er steht mit seinen Punkten am Ende der Rangfolge, und wenn er nach
+Punkten allein vorn läge, sagt die Seite das dazu. Diese Regel ist eine
+Setzung der Vorlage — sie gehört in die `grenzen` jeder Lektion.
+
+**Die Punkte.** Je Kriterium 0 bis 100: Qualität ist der Anteil der
+bestandenen unter den beurteilten Fällen; bei Kosten und Geschwindigkeit
+bekommt der Günstigste und der Schnellste 100, die anderen im Verhältnis
+dazu (die Dauer ist das Mittel über die Antworten des Kandidaten); beim
+Datenschutz zählt die Note, von 1 (0 Punkte) bis 5 (100 Punkte). Die Punkte
+eines Kandidaten sind das mit den vier Gewichten gewichtete Mittel. Der
+Stand ist „offen“ (nicht alles beurteilt oder alle Gewichte null), „kein
+Kandidat übrig“, „gleichauf“ (gerundet dieselben Punkte) oder
+„entschieden“. Gezählt wird das eigene Urteil, nicht das der Redaktion; die
+Auflösung zeigt, wo beide voneinander abweichen. Es gibt keine Note für
+Lernende.
+
+**Die Begründung ist frei und wird nicht ausgewertet.** Sie steht im
+Protokoll und ändert nichts an der Rangfolge.
+
+**Das Protokoll** (Markdown) enthält den Auftrag im Wortlaut, die
+Kandidaten mit Herkunft, die Fälle, die eigenen Urteile, Bilanz und
+Aufwand, die Gewichte, die Rangfolge mit ihren Sätzen, die Begründung — und
+eine leere Tabelle für den eigenen Test mit den Spalten Fall, Modell,
+Version, Datum, Urteil und Dauer.
+
+**Was die Prüfung der Lektionsdatei sieht.** Jeder Kandidat hat zu jedem
+Fall genau eine Antwort mit einer Dauer über null; vorbereitete Stände
+nennen nur Antworten, die es gibt, und keine zwei Stände sind gleich. Ob
+ein Urteil der Redaktion stimmt und ob Kosten, Dauer und Note zutreffen,
+sieht sie nicht — das ist Redaktion.
+
 ## 4. Was eine Lektionsdatei nicht kann
 
 - Kein Code, kein HTML, keine Skripte. Texte werden als Text gezeigt.
