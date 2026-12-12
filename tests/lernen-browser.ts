@@ -27,6 +27,7 @@ import puppeteer, { type Page } from "puppeteer";
 
 import { kapitelliste, untertitel } from "../src/lib/akademie/lernen/motion";
 import { bilanz, redaktionsurteile, regressionen } from "../src/lib/akademie/lernen/prompttest";
+import { alsZahl, berechne, leseWerte, rechenweg, startwerte } from "../src/lib/akademie/lernen/rechner";
 import { leseLektion, type Lektionsinhalt } from "../src/lib/akademie/lernen/schema";
 import { alsSatz, baueModell, erzeuge, tokenisiere, verteilung } from "../src/lib/akademie/lernen/sprachmodell";
 import { vorschau } from "../src/lib/akademie/lernen/vorlagenwerk";
@@ -314,6 +315,68 @@ async function pruefeVorlagen(seite: Page, l: Extract<Lektionsinhalt, { template
   return async () => ((await seite.evaluate((b) => document.querySelector(`${b} [aria-selected="true"]`)?.textContent ?? "", band)).includes("Deine Bibliothek") ? null : "der Schritt „Deine Bibliothek“ ist nicht mehr gewählt");
 }
 
+async function pruefeRechnerlektion(seite: Page, l: Extract<Lektionsinhalt, { template: "rechner" }>) {
+  const c = l.content;
+  const band = '[role="tablist"][aria-label="Schritte im Rechner"]';
+  const ergebnisse = () => text(seite, 'section[aria-label="Ergebnisse"]');
+  const zeigt = (werte: Record<string, number>, erg: Record<string, number | null>, wo: string) =>
+    c.kennzahlen.every((k) => {
+      const w = erg[k.key];
+      const weg = rechenweg(k.formel, { ...werte, ...erg });
+      // Wo schon der Satz sagt, warum sich nichts rechnen lässt, steht kein Rechenweg.
+      const ohneWeg = w === null && weg.startsWith("nicht berechenbar");
+      return wo.includes(flach(w === null ? (k.ohneWert ?? "Nicht berechenbar mit diesen Eingaben.") : alsZahl(w, k.einheit, k.nachkomma))) && (ohneWeg || wo.includes(flach(`= ${weg}`)));
+    });
+  pruefe("der Hinweis der Lektion steht über dem Rechner", (await text(seite, "main")).includes(flach(c.hinweis)));
+  if (c.schritte.length > 1) pruefe(`${c.schritte.length} Schritte`, (await anzahl(seite, `${band} [role="tab"]`)) === c.schritte.length);
+  pruefe(`${c.eingaben.length} Eingaben, jede mit Feld und Regler`, (await anzahl(seite, 'section[aria-label="Eingaben"] input[role="spinbutton"]')) === c.eingaben.length && (await anzahl(seite, 'section[aria-label="Eingaben"] input[type="range"]')) === c.eingaben.length);
+
+  // Jedes Szenario laden: Auf der Seite stehen die Werte und Rechenwege, die der Rechner der Datei ergibt.
+  for (const sz of c.szenarien) {
+    await klicke(seite, new RegExp(`^${escapeRegex(sz.titel)}$`), 'section[aria-label="Eingaben"]');
+    const werte = leseWerte(c.eingaben, { ...startwerte(c.eingaben), ...sz.werte });
+    const da = await ergebnisse();
+    pruefe(`Szenario „${sz.titel}“: alle ${c.kennzahlen.length} Kennzahlen mit Rechenweg wie berechnet`, zeigt(werte, berechne(c.kennzahlen, werte), da), kurz(da, 260));
+  }
+
+  // Von Hand: das erste Szenario Feld für Feld eintippen — mit Komma, wo es eines braucht.
+  await klicke(seite, /^Zurücksetzen$/, 'section[aria-label="Eingaben"]');
+  const erstes = leseWerte(c.eingaben, { ...startwerte(c.eingaben), ...c.szenarien[0].werte });
+  for (const e of c.eingaben) await setze(seite, `#re-${e.key}`, String(erstes[e.key]).replace(".", ","));
+  pruefe("von Hand eingetragen ergibt dasselbe wie das geladene Szenario", zeigt(erstes, berechne(c.kennzahlen, erstes), await ergebnisse()));
+  pruefe("der Rechner erkennt das Szenario an seinen Werten", (await seite.evaluate(() => document.querySelector('[aria-label="Szenario laden"] [aria-pressed="true"]')?.textContent ?? "")) === c.szenarien[0].titel);
+
+  // Unsinn im Feld: Der Wert bleibt, ein Satz erklärt es. Zu groß: Der Rechner nimmt das Maximum und sagt es.
+  const e0 = c.eingaben[0];
+  await setze(seite, `#re-${e0.key}`, "viel");
+  pruefe("ein Wort im Zahlenfeld ändert die Rechnung nicht und wird erklärt", zeigt(erstes, berechne(c.kennzahlen, erstes), await ergebnisse()) && (await text(seite, `#re-${e0.key}-hinweis`)).includes("keine Zahl"));
+  await setze(seite, `#re-${e0.key}`, String(e0.max * 10));
+  const amMaximum = { ...erstes, [e0.key]: e0.max };
+  pruefe("ein zu großer Wert wird auf das Maximum begrenzt — und das steht da", zeigt(amMaximum, berechne(c.kennzahlen, amMaximum), await ergebnisse()) && (await text(seite, `#re-${e0.key}-hinweis`)).includes("Gerechnet wird mit"));
+
+  if (c.vergleiche.length > 0) {
+    const balken = await anzahl(seite, 'section[aria-label="Szenarien im Vergleich"] li');
+    const bild = await text(seite, 'section[aria-label="Szenarien im Vergleich"]');
+    pruefe(`${c.vergleiche.length === 1 ? "der Vergleich zeigt" : `${c.vergleiche.length} Vergleiche zeigen`} jedes Szenario und den eigenen Stand`, balken === c.vergleiche.length * (c.szenarien.length + 1) && bild.includes("Dein Stand") && c.vergleiche.every((v) => bild.includes(flach(v.titel))), `${balken} Balken`);
+  }
+  const annahmen = await text(seite, 'section[aria-label="Annahmen"]');
+  pruefe("die Annahmen stehen unter der Rechnung", c.annahmen.every((a) => annahmen.includes(flach(a))));
+
+  // Letzter Schritt, zweites Szenario, Auflösung offen — das ist der Stand, der wiederkommen muss.
+  const letzter = c.schritte[c.schritte.length - 1];
+  if (c.schritte.length > 1) await klicke(seite, enthaelt(letzter.titel), band);
+  const zweites = c.szenarien[1];
+  await klicke(seite, new RegExp(`^${escapeRegex(zweites.titel)}$`), 'section[aria-label="Eingaben"]');
+  await klicke(seite, /^Mit der Auflösung vergleichen$/);
+  pruefe("die Auflösung des letzten Schritts lässt sich öffnen", (await text(seite, "main")).includes(flach(letzter.aufloesung).slice(0, 60)));
+  const werte2 = leseWerte(c.eingaben, { ...startwerte(c.eingaben), ...zweites.werte });
+  return async () => {
+    if (c.schritte.length > 1 && !(await seite.evaluate((b) => document.querySelector(`${b} [aria-selected="true"]`)?.textContent ?? "", band)).includes(letzter.titel)) return `der Schritt „${letzter.titel}“ ist nicht mehr gewählt`;
+    if (!zeigt(werte2, berechne(c.kennzahlen, werte2), await ergebnisse())) return `die Werte des Szenarios „${zweites.titel}“ stehen nicht mehr da`;
+    return null;
+  };
+}
+
 // ——— Ablauf ———
 
 async function haupt(email: string, passwort: string): Promise<number> {
@@ -373,6 +436,7 @@ async function haupt(email: string, passwort: string): Promise<number> {
       else if (l.template === "prompt-test") nachNeuladen = await pruefePruefstand(seite, l);
       else if (l.template === "llm-explorer") nachNeuladen = await pruefeExplorer(seite, l);
       else if (l.template === "vorlagen") nachNeuladen = await pruefeVorlagen(seite, l);
+      else if (l.template === "rechner") nachNeuladen = await pruefeRechnerlektion(seite, l);
 
       // ——— Telefonbreite ———
       await seite.setViewport({ width: 390, height: 844 });

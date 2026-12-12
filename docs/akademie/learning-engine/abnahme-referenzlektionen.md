@@ -154,7 +154,9 @@ der Lektionen darf nur laden, was auf einer Liste steht (Test „Null KI im
 Betrieb“); und der Testserver lief ohne `ANTHROPIC_API_KEY` — die einzige
 Variable, aus der die Anwendung einen KI-Schlüssel liest.
 
-Das Protokoll des Laufs: [laufzeitkosten-2026-12-11.md](laufzeitkosten-2026-12-11.md).
+Das Protokoll des jüngsten Laufs — inzwischen über alle 13 Lektionen, ohne
+Verstoß: [laufzeitkosten-2026-12-11.md](laufzeitkosten-2026-12-11.md). Die
+Tabelle oben zeigt den Lauf der ersten Lieferung.
 
 ### Gewicht
 
@@ -214,7 +216,10 @@ gemessen.
    Modellausgaben gibt es nicht. Die Prompt-Muster in 03.06, die Fassungen
    in 03.08 und die Musterkarte in 03.10 sind an keinem Modell erprobt. Die
    Zahlen im Explorer von 01.05 stammen aus einem Zählmodell über 45
-   Übungssätzen und sind dort als solche ausgewiesen.
+   Übungssätzen und sind dort als solche ausgewiesen. Die Rechner in 14.03,
+   07.08 und 02.08 rechnen mit erfundenen Werten; nachgerechnet ist, dass
+   Datei und Auflösungstexte übereinstimmen — nicht, ob die Annahmen für
+   einen echten Betrieb taugen.
 3. **Rechtliche Prüfung steht aus.** Die Anzeige „erreicht“ und das
    Zeitziel der Prozesskarte sind deshalb aus (Schalter „Selbstkontrolle in
    Lektionen“). Ob interaktive Lektionen den Charakter des Angebots ändern,
@@ -246,11 +251,13 @@ gemessen.
 | `prompt-test` | 03.08 | nur eine Lektionsdatei |
 | `llm-explorer` | 01.05 | nur eine Lektionsdatei (eigener Übungstext) |
 | `vorlagen` | 03.10 | nur eine Lektionsdatei |
-| weitere Vorlagen | — | je Vorlage Engine, Oberfläche, Schema: Rechner, Szenario, Workspace, Datenlabor, Agent, Sicherheit, Vergleich, Datenbank, Software — zusammen 28 Kennungen |
+| `rechner` | 02.08, 07.08, 14.03 | nur eine Lektionsdatei (offen: 14.01) |
+| weitere Vorlagen | — | je Vorlage Engine, Oberfläche, Schema: Szenario, Workspace, Datenlabor, Agent, Sicherheit, Vergleich, Datenbank, Software, Matrix — zusammen 23 Kennungen |
 
 Die Zuordnung je Kennung und der Stand stehen im Katalog
 (`content/akademie/katalog.json`) und in der Verwaltung. Von 55 Kennungen
-liegen zehn als Datei vor; für 27 gibt es die Vorlage.
+liegen 13 als Datei vor; für weitere 19 gibt es die Vorlage (18 Animationen
+und 14.01); für 23 fehlt sie noch.
 
 ## 6. Rückweg
 
@@ -413,6 +420,43 @@ werden. Zu bauen war dafür nichts — die Lektion ist eine Datei und eine
 Aufnahme. Damit ist der Weg für die übrigen 18 Animationen erprobt; sie
 sind Schreibarbeit, keine Entwicklungsarbeit (außer 10.03).
 
+### Die Rechner-Vorlage und drei Lektionen
+
+Eine siebte Vorlage: Eingaben links, Kennzahlen rechts — jede mit ihrer
+Formel als Rechenweg in den Zahlen von jetzt —, vorbereitete Szenarien zum
+Laden, Balken, die die Szenarien nebeneinander zeigen, und die Annahmen der
+Rechnung immer dabei. Was sich nicht rechnen lässt, steht als Satz da und
+nicht als Null. Die Rechnung lässt sich als Textdatei mitnehmen.
+
+Die Formeln stehen in der Lektionsdatei und werden von einem eigenen
+kleinen Leser verstanden: Grundrechenarten, Klammern, Vergleiche und sechs
+Funktionen. Es wird nichts als Programm ausgeführt; der Test prüft, dass
+nichts durchkommt, was nach Programm aussieht.
+
+| Lektion | Praxisfall | Was die Schritte zeigen |
+|---|---|---|
+| **14.03** Wirtschaftlichkeit und KI-ROI berechnen | „Was bleibt nach der Kontrolle?“ | Die Fallkarte ergibt 5 Stunden, 150 Euro Zeitwert, 90 Euro nach Betrieb, 3 Monate. Mit vier statt zwei Minuten Prüfung: minus 10 Euro, keine Amortisation. Wird nur die halbe Zeit genutzt: 18 Monate. Zahlungswirksam: minus 60 Euro — Kapazität ist nicht Geld. |
+| **07.08** Marketingdaten analysieren und optimieren | „Welche Anzeige verkauft?“ | A: 60 Cent je Klick, 30 Euro je Kauf. B: 30 Cent, 45 Euro. Ohne Kaufdaten ist die Frage nicht zu beantworten; mit einem Kauf mehr liegt B gleichauf. Klickrate, Kosten je Anfrage, ROAS — und warum ein ROAS von 1 kein Gewinn ist. |
+| **02.08** Abonnements, APIs und KI-Kosten verstehen | „Was kostet ein Durchlauf?“ | 40 Cent Eingabe, 80 Cent Ausgabe, 1,20 Euro. Eine Annahme ändern: lange Antworten 3,60 Euro, langer Kontext 2,40 Euro. 20 Personen: 24 Euro, das Budget von 20 Euro reicht für 3.333 Aufrufe. |
+
+Zu den Vorgaben der Spezifikation: 14.03 trennt Kapazitätsgewinn und
+Kostensenkung in zwei Kennzahlen. 07.08 trägt den Hinweis „keine Prognose
+und keine Garantie“ und sagt, dass sich aus den Zahlen nicht ablesen lässt,
+was bei mehr Budget geschieht. 02.08 nennt keinen Anbieter und keinen
+echten Preis; die Preise sind als erfunden gekennzeichnet und frei
+einstellbar — der Test prüft, dass kein Anbietername im Lernstoff steht.
+
+Was über die Fallkarten hinausgeht, ist ergänzt und an Ort und Stelle so
+bezeichnet: in 14.03 der genutzte Anteil der frei werdenden Zeit und die
+wegfallenden Ausgaben, in 07.08 Einblendungen, Anfragen und der Umsatz je
+Kauf, in 02.08 die Zahl der Personen und das Monatsbudget. Diese
+Ergänzungen sind redaktionell nicht abgenommen.
+
+Für 14.01 (Reifegrad) steht die Vorlage; die Lektionsdatei fehlt. 14.02
+(Opportunity Matrix) braucht mehr als einen Rechner — mehrere
+Anwendungsfälle nebeneinander bewerten und reihen — und ist im Katalog
+deshalb einer eigenen Vorlage zugeordnet, die es noch nicht gibt.
+
 ### Nichts geht beim Verlassen verloren
 
 Beim Bau des Browser-Tests fiel auf: Wer innerhalb von gut einer Sekunde
@@ -448,25 +492,28 @@ da) und ein Testkonto.
 
 | Prüfung | Ergebnis |
 |---|---|
-| `npm run test:lernen` | 69 von 69 — neu: Ton und Assets; unbestätigte Ausführung und Dublette; Zeiten und Prozesskarte; KI-Schritt und Abhängigkeiten; Prüfstand; Sprachmodell; Vorlagenkarte; für jede Werkbank-Lektion: Start ungelöst, Auflösung trifft; für 01.05, 03.08 und 03.10: Die Datei trägt, was ihre Auflösungstexte behaupten |
+| `npm run test:lernen` | 87 von 87 — neu: Ton und Assets; unbestätigte Ausführung und Dublette; Zeiten und Prozesskarte; KI-Schritt und Abhängigkeiten; Prüfstand; Sprachmodell; Vorlagenkarte; Formelleser und Rechner; für jede Werkbank-Lektion: Start ungelöst, Auflösung trifft; für 01.05, 03.08, 03.10, 02.08, 07.08 und 14.03: Die Datei trägt, was ihre Auflösungstexte behaupten |
 | `npm run test:unit` | 279 von 279 |
 | Typprüfung, Lint der geänderten Dateien, `next build` | ohne Befund |
-| `npm run test:lernen-browser` über neun Lektionen, zweimal nacheinander | 130 von 130 |
-| `npm run test:lernen-browser` und Laufzeitkosten für 10.01 | 9 von 9; kein Verstoß |
-| Browser, 03.06 · 10.02 · 10.10 (Desktop, Selbstkontrolle an, Telefonbreite) | 50 von 50 |
-| Browser, 01.05 · 03.08 · 03.10 (Desktop, Selbstkontrolle an, Telefonbreite) | 41 von 41 |
-| Browser, die drei Referenzlektionen, erneut auf dem neuen Stand | 66 von 66 |
-| Navigation, langsame und fehlende Verbindung, erneut | 11 von 11 |
-| Ton und Auslieferung | 18 von 18 |
-| Barrierefreiheit (axe, WCAG 2 A/AA), 31 Zustände in neun Lektionen | ohne Befund |
-| Laufzeitkosten über alle neun Lektionen | kein Verstoß: kein fremder Host, kein KI-Dienst, kein Schlüssel, alle Bühnen ohne Netz bedienbar |
+| `npm run test:lernen-browser` über alle 13 Lektionen | 198 von 198 |
+| Browser, 03.06 · 10.02 · 10.10 (Desktop, Selbstkontrolle an, Telefonbreite) | 50 von 50 (Stand vor dem Rechner) |
+| Browser, 01.05 · 03.08 · 03.10 (Desktop, Selbstkontrolle an, Telefonbreite) | 41 von 41 (Stand vor dem Rechner) |
+| Browser, die drei Referenzlektionen | 66 von 66 (Stand vor dem Rechner) |
+| Navigation, langsame und fehlende Verbindung | 11 von 11 (Stand vor dem Rechner) |
+| Ton und Auslieferung | 18 von 18 (Stand vor dem Rechner) |
+| Barrierefreiheit (axe, WCAG 2 A/AA), 31 Zustände in neun Lektionen | ohne Befund (Stand vor dem Rechner) |
+| Barrierefreiheit, Tastatur, Export und Telefonbreite der drei Rechner-Lektionen, je neun Zustände | ohne Befund |
+| Laufzeitkosten über alle 13 Lektionen | kein Verstoß: kein fremder Host, kein KI-Dienst, kein Schlüssel, alle Bühnen ohne Netz bedienbar |
 
 Zwei Adressen sind dazugekommen, beide auf dem eigenen Server: die
 Auslieferung der Sprecheraufnahme (`/api/akademie/lektionsasset`) und das
 Sichern beim Verlassen (`/api/akademie/lektionsstand`).
 
-Die Zahlen dieser Tabelle stammen aus dem letzten Durchlauf auf dem Stand,
-der übergeben wird. Die Abnahmen der Zeilen fünf bis neun liefen mit dem
-Testwerkzeug der Entwicklungsumgebung und liegen nicht im Repository; die
-Zeile vier ist der Test, der dort liegt.
+Die Zeilen eins bis vier und die letzten beiden stammen aus dem Durchlauf
+auf dem Stand, der übergeben wird. Die Zeilen mit dem Vermerk „Stand vor
+dem Rechner“ liefen zuletzt vor dem Einbau der Rechner-Vorlage und sind
+seither nicht wiederholt; was sie prüfen, deckt der Test im Repository
+(Zeile vier) für alle 13 Lektionen großenteils ab. Alle Abnahmen außer
+Zeile eins bis vier liefen mit dem Testwerkzeug der Entwicklungsumgebung
+und liegen nicht im Repository.
 

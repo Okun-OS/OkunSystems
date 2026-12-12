@@ -279,6 +279,61 @@ Eigene Karten liegen im Lernstand der Lektion (höchstens 12 Karten mit je
 10 Versionen) und lassen sich als Markdown oder JSON mitnehmen oder einzeln
 in die Prompt Library legen.
 
+### 3.7 `rechner`
+
+Eingaben, Kennzahlen mit Formel und sichtbarem Rechenweg, vorbereitete
+Szenarien, Annahmen. Für Lektionen, in denen etwas ausgerechnet und die
+Rechnung an einer Annahme geprüft wird (14.03, 07.08, 02.08).
+
+| Feld | Inhalt |
+|---|---|
+| `hinweis` | was diese Rechnung nicht ist — steht dauerhaft über dem Rechner („keine Prognose“, „keine Preisauskunft“) |
+| `eingaben` | 2–16 Größen: `key`, `label`, `einheit`, `min`, `max`, `schritt`, `wert` (Ausgangswert), wahlweise `hilfe` |
+| `kennzahlen` | 1–16 Ergebnisse in Rechenreihenfolge: `key`, `label`, `einheit`, `formel`, `nachkomma`, `erklaerung`, wahlweise `ohneWert` (der Satz, der statt einer Zahl steht, wenn sich nichts rechnen lässt) und `betont` |
+| `annahmen` | 1–8 Sätze: worauf die Rechnung beruht |
+| `szenarien` | 2–6 vorbereitete Lagen zum Laden: `id`, `titel`, `beschreibung`, `werte` je Eingabe |
+| `vergleiche` | bis zu vier Balkenbilder: `kennzahl`, `titel`, wahlweise `gut` (`hoch` oder `niedrig` — der beste Wert wird grün) |
+| `schritte` | 1–4 Schritte mit `einfuehrung`, `auftrag`, `aufloesung`, wahlweise `tipp`; `fokus` nennt die Eingaben und Kennzahlen, die der Schritt hervorhebt |
+
+**Formeln.** Eine Formel ist nur Rechnen: Zahlen (mit Punkt als
+Dezimalzeichen), Namen von Eingaben und von Kennzahlen, die weiter oben
+stehen, `+ - * /`, Klammern, Vergleiche (`> < >= <= == !=`) und sechs
+Funktionen: `min(a, b)`, `max(a, b)`, `wenn(bedingung, dann, sonst)`,
+`runde(x)`, `auf(x)`, `ab(x)`. Das Wort `leer` steht für „nicht
+berechenbar“. Mehr gibt es nicht — eine Formel kann nichts aufrufen, nichts
+lesen und nichts verändern; sie wird von einem eigenen kleinen Leser
+verstanden, nicht als Programm ausgeführt.
+
+```json
+{ "key": "amortisation", "label": "Rechnerische Amortisation", "einheit": "Monate",
+  "formel": "wenn(netto > 0, start / netto, leer)", "nachkomma": 1,
+  "ohneWert": "Der Start amortisiert sich rechnerisch nicht: Nach dem Betrieb bleibt nichts übrig.",
+  "erklaerung": "Einmalige Einrichtung geteilt durch den monatlichen Gegenwert — nur, wenn der über null liegt." }
+```
+
+Was sich nicht rechnen lässt, ist kein Wert und keine Null: Eine Division
+durch null, ein fehlender Wert oder `leer` ergeben „nicht berechenbar“ und
+stecken alles an, was darauf aufbaut. An der Stelle steht dann der Satz aus
+`ohneWert`. Neben jedem Ergebnis steht sein Rechenweg in den Zahlen von
+jetzt („100 × 3 ÷ 60“).
+
+Geprüft wird beim Einlesen: Jede Formel ist lesbar; sie nennt nur Eingaben
+und frühere Kennzahlen (so gibt es keinen Kreis); Namen sind eindeutig und
+keine Funktionsnamen; Ausgangswerte und Szenarien liegen im Bereich ihrer
+Eingabe; `vergleiche` und `fokus` nennen nur, was es gibt.
+
+Eingaben nimmt die Seite mit Komma oder Punkt an („3,5“, „1.900,50“),
+bringt sie in den erlaubten Bereich und sagt es, wenn sie dabei etwas
+geändert hat. Die Rechnung lässt sich als Markdown-Datei mitnehmen:
+Eingaben, Ergebnisse mit Rechenweg, Annahmen und der Satz, dass sie keine
+Prognose ist.
+
+**Der Test als Sicherung.** `tests/lernen.ts` rechnet für jede
+Rechner-Lektion nach, was ihre Auflösungstexte behaupten — bei 14.03 etwa
+fünf Stunden, 150 Euro, 90 Euro, drei Monate und das Minus von 10 Euro bei
+vier Minuten Prüfung. Wer eine Zahl in der Datei ändert, ohne den Text
+anzupassen, sieht den Test scheitern.
+
 ## 4. Was eine Lektionsdatei nicht kann
 
 - Kein Code, kein HTML, keine Skripte. Texte werden als Text gezeigt.

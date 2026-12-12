@@ -55,7 +55,7 @@
       "kernkonzept": "Eingabe- und Ausgabetokens, Preis je Million, Durchläufe, Nutzer, Monatsbudget; editierbare Preisannahmen.",
       "abnahme": "Kosten pro Durchlauf und Monat berechnen; keine Livepreise behaupten.",
       "vorlage": "rechner",
-      "vorlageGebaut": false
+      "vorlageGebaut": true
     },
     {
       "id": "02.09",
@@ -209,7 +209,7 @@
       "kernkonzept": "Impressionen, Klicks, Kosten, Leads, Verkäufe; CTR, CPC, CPA, ROAS; Budgetvarianten mit transparenten Annahmen.",
       "abnahme": "Kampagnen anhand mehrerer Kennzahlen vergleichen; keine garantierte Prognose.",
       "vorlage": "rechner",
-      "vorlageGebaut": false
+      "vorlageGebaut": true
     },
     {
       "id": "08.01",
@@ -544,7 +544,7 @@
       "kernkonzept": "Dimensionen Daten, Prozesse, Kompetenzen, Governance und Technik; transparente Gewichtung.",
       "abnahme": "Selbstbild und Maßnahmen ableiten; keine wissenschaftliche Validierung behaupten.",
       "vorlage": "rechner",
-      "vorlageGebaut": false
+      "vorlageGebaut": true
     },
     {
       "id": "14.02",
@@ -554,7 +554,7 @@
       "arbeitstitel": "Opportunity Matrix",
       "kernkonzept": "Nutzen, Aufwand, Risiko und Machbarkeit bewerten; Gewichtung und Sensitivität ändern.",
       "abnahme": "Priorisierte Liste mit Begründung exportieren.",
-      "vorlage": "rechner",
+      "vorlage": "matrix",
       "vorlageGebaut": false
     },
     {
@@ -566,7 +566,7 @@
       "kernkonzept": "Zeitersparnis, Realisierungsquote, Investition, laufende Kosten, Szenarien und Amortisation berechnen.",
       "abnahme": "Kapazitätsgewinn von tatsächlicher Kostensenkung unterscheiden.",
       "vorlage": "rechner",
-      "vorlageGebaut": false
+      "vorlageGebaut": true
     },
     {
       "id": "14.06",

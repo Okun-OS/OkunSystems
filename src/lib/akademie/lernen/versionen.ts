@@ -1,6 +1,7 @@
 import { MOTION_ENGINE } from "./motion";
 import { PROMPT_ENGINE } from "./prompt";
 import { PROMPTTEST_ENGINE } from "./prompttest";
+import { RECHNER_ENGINE } from "./rechner";
 import { LLM_ENGINE } from "./sprachmodell";
 import { VORLAGEN_ENGINE } from "./vorlagenwerk";
 import { WORKFLOW_ENGINE } from "./workflow";
@@ -13,4 +14,5 @@ export const ENGINEVERSION = {
   "prompt-test": PROMPTTEST_ENGINE,
   "llm-explorer": LLM_ENGINE,
   vorlagen: VORLAGEN_ENGINE,
+  rechner: RECHNER_ENGINE,
 } as const;

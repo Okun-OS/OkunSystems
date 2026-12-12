@@ -1,0 +1,300 @@
+{
+  "id": "07.08",
+  "moduleId": "07",
+  "type": "interactive",
+  "template": "rechner",
+  "version": 1,
+  "status": "draft",
+  "locale": "de-DE",
+  "title": "Marketingdaten analysieren und optimieren",
+  "workingTitle": "Marketing Performance Simulator",
+  "practiceCase": "Welche Anzeige verkauft?",
+  "minutes": 12,
+  "learningObjectives": [
+    "Du berechnest Kosten je Klick und Kosten je Kauf und vergleichst zwei Anzeigen daran.",
+    "Du sagst, welche Aussage ohne Kaufdaten nicht möglich ist — und wie viel eine Rechnung mit kleinen Zahlen trägt.",
+    "Du ordnest Klickrate, Kosten je Anfrage und ROAS ein und benennst, was sie nicht zeigen."
+  ],
+  "sections": [
+    {
+      "type": "intro",
+      "title": "Einstieg",
+      "problem": "Anzeige A kostet 120 Euro bei vier Käufen und 200 Klicks. B kostet 90 Euro bei zwei Käufen und 300 Klicks.",
+      "body": "Zwei Anzeigen für dasselbe Angebot, eine Woche Laufzeit. B war billiger und hat mehr Klicks gebracht.\n\nHalte hier einen Moment an: **Welche der beiden würdest du weiterlaufen lassen — und woran machst du das fest?**\n\nDie Anzeigen und alle Zahlen sind erfunden."
+    },
+    {
+      "type": "explain",
+      "title": "Der Weg vom Sehen zum Kaufen",
+      "body": "Zwischen einer Anzeige und einem Kauf liegen Stufen. Auf jeder gehen Menschen verloren, und für jede gibt es eine Kennzahl:\n\n- **Einblendung → Klick:** die **Klickrate** (CTR) — Klicks geteilt durch Einblendungen.\n- **Was ein Klick kostet:** die **Kosten je Klick** (CPC) — Kosten geteilt durch Klicks.\n- **Was eine Anfrage kostet:** die **Kosten je Anfrage** (CPL) — Kosten geteilt durch Anfragen.\n- **Was ein Kauf kostet:** die **Kosten je Kauf** (CPA) — Kosten geteilt durch Käufe.\n- **Was zurückkommt:** der **ROAS** — Umsatz geteilt durch Werbekosten.\n\nDie frühen Stufen liefern schnell viele Daten, die späten wenige und spät. Deshalb wird oft nach Klicks entschieden. Im Rechner gleich siehst du, was dabei passieren kann."
+    },
+    {
+      "type": "stage",
+      "title": "Rechner",
+      "instruction": "Drei Schritte. Der Rechner beschreibt immer eine Anzeige: Links trägst du ihre Zahlen ein oder lädst Anzeige A oder B; rechts stehen die Kennzahlen mit Rechenweg. Darunter stehen beide Anzeigen als Balken nebeneinander."
+    },
+    {
+      "type": "transfer",
+      "title": "Übertragung",
+      "question": "Nimm jetzt einen eigenen Fall und ersetze die Angaben durch erfundene Beispiele. Was würdest du genauso machen, und an welcher Stelle brauchst du eine andere Entscheidung?",
+      "hint": "Welche Stufe ist bei dir der „Kauf“ — eine Bestellung, eine Buchung, ein unterschriebenes Angebot? Und woher bekämst du diese Zahl?"
+    }
+  ],
+  "assets": [],
+  "runtimeAi": false,
+  "completionPolicy": "self_mark",
+  "featureFlags": [
+    "interaktive_lektionen"
+  ],
+  "sources": [
+    {
+      "title": "Produktionsmappe 07.08 · Arbeitsfassung 01",
+      "note": "Praxisfall „Welche Anzeige verkauft?“, Auftrag und Musterlösung."
+    }
+  ],
+  "review": {
+    "editorial": false,
+    "technical": false,
+    "legal": false
+  },
+  "alternative": "# Marketingdaten analysieren und optimieren\n\nWelche Anzeige ist die bessere? Die Antwort hängt davon ab, welche Kennzahl du ansiehst — und wie nah diese Kennzahl am Kauf liegt.\n\n## Der Praxisfall: Welche Anzeige verkauft?\n\n**„Anzeige A kostet 120 Euro bei vier Käufen und 200 Klicks. B kostet 90 Euro bei zwei Käufen und 300 Klicks.“**\n\nBerechne Kosten je Klick und je Kauf für beide Anzeigen.\n\n## Die Rechnung\n\n| | Anzeige A | Anzeige B |\n| --- | --- | --- |\n| Kosten | 120 € | 90 € |\n| Klicks | 200 | 300 |\n| Käufe | 4 | 2 |\n| **Kosten je Klick** (Kosten ÷ Klicks) | 0,60 € | 0,30 € |\n| **Kosten je Kauf** (Kosten ÷ Käufe) | 30,00 € | 45,00 € |\n| Kaufquote (Käufe ÷ Klicks) | 2,0 % | 0,7 % |\n\n**A kostet 60 Cent je Klick und 30 Euro je Kauf. B kostet 30 Cent je Klick und 45 Euro je Kauf. Die günstigeren Klicks führen hier zu teureren Käufen.**\n\nB holt mehr Menschen auf die Seite, aber weniger, die kaufen: Bei A kaufen 2 von 100 Klickenden, bei B nicht einmal einer. Wer nur auf den Klickpreis schaut, hält B für die bessere Anzeige.\n\n## Die Gegenprobe: Eine Angabe fehlt\n\nViele Werbekonten zeigen zuerst Klicks und Kosten. Fehlen die Käufe, bleiben Kosten je Klick und Klickrate — Kosten je Kauf, Kaufquote und ROAS lassen sich nicht berechnen. Die Frage der Fallkarte ist dann nicht zu beantworten, und B sähe mit 30 Cent je Klick wie die bessere Anzeige aus.\n\nEine zweite Probe: Mit einem einzigen Kauf mehr — drei statt zwei — kostet ein Kauf bei B ebenfalls 30 Euro. Vier Käufe gegen zwei, das ist ein Unterschied von zwei Menschen. Bei so kleinen Zahlen kann die nächste Woche das Bild drehen. Die Rechnung stimmt; wie viel sie trägt, hängt an der Menge der Daten dahinter.\n\n## Vier Kennzahlen und was sie zeigen\n\nFür diesen Teil sind drei Angaben dazuerfunden: Einblendungen (A 10.000, B 20.000), Anfragen (A 10, B 8) und 80 Euro Umsatz je Kauf.\n\n| Kennzahl | Rechnung | Anzeige A | Anzeige B |\n| --- | --- | --- | --- |\n| Klickrate (CTR) | Klicks ÷ Einblendungen | 2,00 % | 1,50 % |\n| Kosten je Klick (CPC) | Kosten ÷ Klicks | 0,60 € | 0,30 € |\n| Kosten je Anfrage (CPL) | Kosten ÷ Anfragen | 12,00 € | 11,25 € |\n| Kosten je Kauf (CPA) | Kosten ÷ Käufe | 30,00 € | 45,00 € |\n| ROAS | Umsatz ÷ Kosten | 2,67 | 1,78 |\n\nFür B sprechen die Kosten je Klick und knapp die Kosten je Anfrage. Für A sprechen Klickrate, Kosten je Kauf und ROAS. Je näher eine Kennzahl am Kauf liegt, desto mehr sagt sie darüber, ob eine Anzeige verkauft.\n\n## Was der ROAS nicht zeigt\n\nROAS heißt: Umsatz je eingesetztem Werbe-Euro. Bei 30 Euro Umsatz je Kauf läge der ROAS von A bei 1 — die Anzeige spielt genau ihre Kosten als Umsatz ein. Gewinn ist das nicht: Ware, Versand und Arbeit sind noch nicht bezahlt. Ab welchem ROAS sich eine Anzeige trägt, hängt an der Marge und steht in keinem Werbekonto.\n\n## Was diese Zahlen nicht können\n\nSie beschreiben einen abgeschlossenen Zeitraum. Sie sagen nicht, was bei doppeltem Budget geschieht — und sie garantieren nichts für die nächste Woche.\n",
+  "content": {
+    "hinweis": "Eine Auswertung vergangener Zahlen — keine Prognose und keine Garantie. Die Anzeigen und alle Werte sind erfunden. Was bei höherem Budget geschieht, lässt sich aus diesen Zahlen nicht ablesen.",
+    "eingaben": [
+      {
+        "key": "kosten",
+        "label": "Kosten der Anzeige",
+        "einheit": "€",
+        "min": 0,
+        "max": 2000,
+        "schritt": 5,
+        "wert": 0
+      },
+      {
+        "key": "klicks",
+        "label": "Klicks",
+        "einheit": "",
+        "min": 0,
+        "max": 5000,
+        "schritt": 10,
+        "wert": 0
+      },
+      {
+        "key": "kaeufe",
+        "label": "Käufe",
+        "einheit": "",
+        "min": 0,
+        "max": 100,
+        "schritt": 1,
+        "wert": 0,
+        "hilfe": "0 heißt hier: keine Angabe. Was sich dann nicht berechnen lässt, steht rechts als Satz."
+      },
+      {
+        "key": "impressionen",
+        "label": "Einblendungen (Impressionen)",
+        "einheit": "",
+        "min": 0,
+        "max": 100000,
+        "schritt": 500,
+        "wert": 0,
+        "hilfe": "Wie oft die Anzeige gezeigt wurde. Steht nicht auf der Fallkarte."
+      },
+      {
+        "key": "anfragen",
+        "label": "Anfragen (Leads)",
+        "einheit": "",
+        "min": 0,
+        "max": 500,
+        "schritt": 1,
+        "wert": 0,
+        "hilfe": "Menschen, die sich gemeldet haben, ohne schon zu kaufen. Steht nicht auf der Fallkarte."
+      },
+      {
+        "key": "warenkorb",
+        "label": "Umsatz je Kauf",
+        "einheit": "€",
+        "min": 0,
+        "max": 1000,
+        "schritt": 5,
+        "wert": 0,
+        "hilfe": "Was ein Kauf im Schnitt einbringt. Steht nicht auf der Fallkarte."
+      }
+    ],
+    "kennzahlen": [
+      {
+        "key": "cpc",
+        "label": "Kosten je Klick (CPC)",
+        "einheit": "€",
+        "formel": "kosten / klicks",
+        "nachkomma": 2,
+        "ohneWert": "Ohne Klicks gibt es keinen Preis je Klick.",
+        "erklaerung": "Kosten geteilt durch Klicks. Sagt, wie teuer ein Besuch ist — nicht, was er bringt."
+      },
+      {
+        "key": "cpa",
+        "label": "Kosten je Kauf (CPA)",
+        "einheit": "€",
+        "formel": "kosten / kaeufe",
+        "nachkomma": 2,
+        "betont": true,
+        "ohneWert": "Ohne Käufe lässt sich nicht sagen, was ein Kauf kostet.",
+        "erklaerung": "Kosten geteilt durch Käufe. Die Kennzahl, die der Frage „Welche Anzeige verkauft?“ am nächsten kommt."
+      },
+      {
+        "key": "kaufquote",
+        "label": "Kaufquote",
+        "einheit": "%",
+        "formel": "wenn(kaeufe > 0, kaeufe / klicks * 100, leer)",
+        "nachkomma": 1,
+        "ohneWert": "Ohne Käufe gibt es keine Kaufquote.",
+        "erklaerung": "Von 100 Klickenden kaufen so viele."
+      },
+      {
+        "key": "ctr",
+        "label": "Klickrate (CTR)",
+        "einheit": "%",
+        "formel": "klicks / impressionen * 100",
+        "nachkomma": 2,
+        "ohneWert": "Dafür fehlen die Einblendungen.",
+        "erklaerung": "Klicks geteilt durch Einblendungen. Sagt, wie oft die Anzeige zum Klick führt."
+      },
+      {
+        "key": "cpl",
+        "label": "Kosten je Anfrage (CPL)",
+        "einheit": "€",
+        "formel": "kosten / anfragen",
+        "nachkomma": 2,
+        "ohneWert": "Dafür fehlen die Anfragen.",
+        "erklaerung": "Kosten geteilt durch Anfragen. Eine Zwischenstufe: Nicht jede Anfrage wird ein Kauf."
+      },
+      {
+        "key": "umsatz",
+        "label": "Umsatz aus der Anzeige",
+        "einheit": "€",
+        "formel": "wenn(min(kaeufe, warenkorb) > 0, kaeufe * warenkorb, leer)",
+        "nachkomma": 2,
+        "ohneWert": "Dafür fehlen Käufe oder der Umsatz je Kauf.",
+        "erklaerung": "Käufe mal Umsatz je Kauf. Umsatz, nicht Gewinn."
+      },
+      {
+        "key": "roas",
+        "label": "ROAS",
+        "einheit": "€ je Werbe-Euro",
+        "formel": "umsatz / kosten",
+        "nachkomma": 2,
+        "ohneWert": "Ohne Umsatz und Kosten gibt es kein Verhältnis.",
+        "erklaerung": "Umsatz geteilt durch Werbekosten. Bei 1 spielt die Anzeige genau ihre Kosten als Umsatz ein."
+      }
+    ],
+    "annahmen": [
+      "Alle Zahlen sind erfunden. Kosten, Klicks und Käufe stammen von der Fallkarte; Einblendungen, Anfragen und der Umsatz je Kauf sind für diese Übung ergänzt.",
+      "Jeder Kauf wird der Anzeige zugerechnet, über die er kam. Käufe, die später oder auf anderem Weg zustande kommen, fehlen.",
+      "Jeder Kauf bringt denselben Umsatz. Umsatz ist nicht Gewinn: Ware, Versand und Arbeit sind nicht abgezogen.",
+      "Die Zahlen beschreiben einen abgeschlossenen Zeitraum. Sie sagen nicht, was bei mehr Budget geschieht."
+    ],
+    "szenarien": [
+      {
+        "id": "a",
+        "titel": "Anzeige A",
+        "beschreibung": "120 Euro, 200 Klicks, vier Käufe — dazu 10.000 Einblendungen, 10 Anfragen und 80 Euro Umsatz je Kauf.",
+        "werte": {
+          "kosten": 120,
+          "klicks": 200,
+          "kaeufe": 4,
+          "impressionen": 10000,
+          "anfragen": 10,
+          "warenkorb": 80
+        }
+      },
+      {
+        "id": "b",
+        "titel": "Anzeige B",
+        "beschreibung": "90 Euro, 300 Klicks, zwei Käufe — dazu 20.000 Einblendungen, 8 Anfragen und 80 Euro Umsatz je Kauf.",
+        "werte": {
+          "kosten": 90,
+          "klicks": 300,
+          "kaeufe": 2,
+          "impressionen": 20000,
+          "anfragen": 8,
+          "warenkorb": 80
+        }
+      },
+      {
+        "id": "b-plus",
+        "titel": "B mit einem Kauf mehr",
+        "beschreibung": "Anzeige B, aber mit drei statt zwei Käufen — sonst unverändert.",
+        "werte": {
+          "kosten": 90,
+          "klicks": 300,
+          "kaeufe": 3,
+          "impressionen": 20000,
+          "anfragen": 8,
+          "warenkorb": 80
+        }
+      }
+    ],
+    "vergleiche": [
+      {
+        "kennzahl": "cpc",
+        "titel": "Kosten je Klick",
+        "gut": "niedrig"
+      },
+      {
+        "kennzahl": "cpa",
+        "titel": "Kosten je Kauf",
+        "gut": "niedrig"
+      },
+      {
+        "kennzahl": "roas",
+        "titel": "ROAS — Umsatz je Werbe-Euro",
+        "gut": "hoch"
+      }
+    ],
+    "schritte": [
+      {
+        "id": "zwei-anzeigen",
+        "titel": "Zwei Anzeigen",
+        "kurz": "Kosten je Klick und je Kauf",
+        "einfuehrung": "Auf der Fallkarte steht: „Anzeige A kostet 120 Euro bei vier Käufen und 200 Klicks. B kostet 90 Euro bei zwei Käufen und 300 Klicks.“\n\nB ist billiger und bringt mehr Klicks. Reicht das?",
+        "auftrag": "Berechne erst selbst, auf Papier: Kosten je Klick und Kosten je Kauf für beide Anzeigen. Trage dann Kosten, Klicks und Käufe von Anzeige A ein und lies die beiden Werte ab — danach dasselbe für B. Welche Anzeige würdest du weiterlaufen lassen?",
+        "aufloesung": "A kostet 60 Cent je Klick und 30 Euro je Kauf. B kostet 30 Cent je Klick und 45 Euro je Kauf. Die günstigeren Klicks führen hier zu teureren Käufen.\n\nDer Grund steht in der Kaufquote: Bei A kaufen 2 von 100 Klickenden, bei B nicht einmal einer. B holt mehr Menschen auf die Seite — aber weniger, die kaufen. Wer nur auf den Klickpreis schaut, hält B für die bessere Anzeige.",
+        "tipp": "Die Knöpfe „Anzeige A“ und „Anzeige B“ tragen die Werte für dich ein. Unter den Ergebnissen stehen beide Anzeigen als Balken nebeneinander.",
+        "fokus": [
+          "kosten",
+          "klicks",
+          "kaeufe",
+          "cpc",
+          "cpa"
+        ]
+      },
+      {
+        "id": "gegenprobe",
+        "titel": "Die Gegenprobe",
+        "kurz": "Wenn eine Angabe fehlt",
+        "einfuehrung": "Viele Werbekonten zeigen zuerst Klicks und Kosten. Ob jemand gekauft hat, steht woanders — im Shop, in der Buchhaltung, manchmal nirgends.\n\nSag vorher: Welche Aussage ist ohne die Käufe nicht mehr möglich?",
+        "auftrag": "Lade Anzeige B und setze die Käufe auf 0 — der Rechner behandelt das als „keine Angabe“. Was bleibt an Ergebnissen übrig, und welche Anzeige sähe damit besser aus? Lade danach „B mit einem Kauf mehr“ und vergleiche mit A.",
+        "aufloesung": "Ohne Käufe bleiben Kosten je Klick, Klickrate und Kosten je Anfrage. Kosten je Kauf, Kaufquote und ROAS lassen sich nicht berechnen. Die Frage der Fallkarte — welche Anzeige verkauft? — ist dann nicht zu beantworten. Mit 30 Cent je Klick sähe B wie die bessere Anzeige aus.\n\nDie zweite Probe: Mit einem einzigen Kauf mehr kostet ein Kauf bei B ebenfalls 30 Euro. Vier Käufe gegen zwei — das ist ein Unterschied von zwei Menschen. Bei so kleinen Zahlen kann die nächste Woche das Bild drehen. Die Rechnung stimmt; wie viel sie trägt, hängt an der Menge der Daten dahinter.",
+        "fokus": [
+          "kaeufe",
+          "cpa",
+          "kaufquote"
+        ]
+      },
+      {
+        "id": "naeher-am-kauf",
+        "titel": "Näher am Kauf",
+        "kurz": "Klickrate, Anfragen, ROAS",
+        "einfuehrung": "Für diesen Schritt sind drei Angaben dazuerfunden, die nicht auf der Fallkarte stehen: wie oft jede Anzeige eingeblendet wurde, wie viele Anfragen kamen — und dass ein Kauf im Schnitt 80 Euro Umsatz bringt.",
+        "auftrag": "Lade A und B nacheinander und lies Klickrate, Kosten je Anfrage und ROAS. Welche Kennzahlen sprechen für B, welche für A? Stelle dann bei Anzeige A den Umsatz je Kauf auf 30 Euro: Was sagt ein ROAS von 1?",
+        "aufloesung": "Für B sprechen die Kosten je Klick (30 gegen 60 Cent) und knapp die Kosten je Anfrage (11,25 gegen 12 Euro). Für A sprechen die Klickrate (2 gegen 1,5 Prozent), die Kosten je Kauf (30 gegen 45 Euro) und der ROAS (2,67 gegen 1,78 Euro Umsatz je Werbe-Euro).\n\nJe näher eine Kennzahl am Kauf liegt, desto mehr sagt sie darüber, ob eine Anzeige verkauft. Klicks und Anfragen sind Zwischenschritte — günstig einkaufen kann man sie auch bei Menschen, die nie kaufen.\n\nBei 30 Euro Umsatz je Kauf liegt der ROAS von A bei 1: Die Anzeige spielt genau ihre Kosten als Umsatz ein. Gewinn ist das nicht — Ware, Versand und Arbeit sind noch nicht bezahlt. Ab welchem ROAS sich eine Anzeige trägt, hängt an der Marge und steht in keinem Werbekonto.",
+        "fokus": [
+          "impressionen",
+          "anfragen",
+          "warenkorb",
+          "ctr",
+          "cpl",
+          "roas"
+        ]
+      }
+    ]
+  }
+}

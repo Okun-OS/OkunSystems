@@ -21,6 +21,7 @@ const Buehne = dynamic(() => import("./buehne/Buehne").then((m) => m.Buehne), { 
 const Pruefstand = dynamic(() => import("./pruefstand/Pruefstand").then((m) => m.Pruefstand), { loading: laedt });
 const Explorer = dynamic(() => import("./explorer/Explorer").then((m) => m.Explorer), { loading: laedt });
 const Vorlagenwerk = dynamic(() => import("./bibliothek/Vorlagenwerk").then((m) => m.Vorlagenwerk), { loading: laedt });
+const Rechner = dynamic(() => import("./rechner/Rechner").then((m) => m.Rechner), { loading: laedt });
 
 const FORMAT: Record<Lektionsinhalt["template"], string> = {
   motion: "Animiertes Erklärvideo",
@@ -29,6 +30,7 @@ const FORMAT: Record<Lektionsinhalt["template"], string> = {
   "prompt-test": "Interaktive Lernumgebung",
   "llm-explorer": "Interaktive Lernumgebung",
   vorlagen: "Interaktive Lernumgebung",
+  rechner: "Interaktive Lernumgebung",
 };
 
 type Gespeichert = { buehne?: unknown; transfer?: string; abschnitt?: number };
@@ -376,6 +378,7 @@ function Rahmen({
             {lektion.template === "vorlagen" && (
               <Vorlagenwerk key={runde} inhalt={lektion.content} gespeichert={buehnenanfang} onStand={aufBuehnenstand} titel={lektion.title} inBibliothek={vorschau ? undefined : inBibliothek} />
             )}
+            {lektion.template === "rechner" && <Rechner key={runde} inhalt={lektion.content} gespeichert={buehnenanfang} onStand={aufBuehnenstand} titel={lektion.title} />}
             {lektion.template === "motion" && (
               <Buehne
                 key={runde}

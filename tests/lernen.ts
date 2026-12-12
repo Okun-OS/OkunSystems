@@ -90,6 +90,7 @@ import {
   vorschau,
   type Karte,
 } from "../src/lib/akademie/lernen/vorlagenwerk";
+import { alsBericht, alsZahl, begrenze, berechne, leseFormel, leseWerte, leseZahl, pruefeRechner, rechenweg, startwerte, werteAus } from "../src/lib/akademie/lernen/rechner";
 
 let passed = 0;
 function test(name: string, fn: () => void) {
@@ -1371,6 +1372,339 @@ test("Vorlagenkarte: Export und Wiedereinlesen — und nichts Fremdes kommt durc
   assert.deepEqual(schmutz.abnahme.werte, { b: "zwei" });
   assert.equal(schmutz.versionen.length, 1);
   assert.equal(leseKarten(Array.from({ length: 40 }, (_, i) => ({ id: `k${i}` }))).length, 12);
+});
+
+// ——— Rechner ———
+
+const rechne = (formel: string, werte: Record<string, number | null> = {}) => {
+  const g = leseFormel(formel);
+  assert.ok(g.ok, `„${formel}“ sollte lesbar sein`);
+  return g.ok ? werteAus(g.formel.baum, werte) : null;
+};
+const formelfehler = (formel: string) => {
+  const g = leseFormel(formel);
+  return g.ok ? "" : g.fehler;
+};
+
+test("Rechner: Formeln rechnen Punkt vor Strich, mit Klammern, Vergleichen und sechs Funktionen", () => {
+  assert.equal(rechne("2 + 3 * 4"), 14);
+  assert.equal(rechne("(2 + 3) * 4"), 20);
+  assert.equal(rechne("10 - (3 - 2)"), 9);
+  assert.equal(rechne("10 - 3 - 2"), 5);
+  assert.equal(rechne("-(2 + 3) * 2"), -10);
+  assert.equal(rechne("a * (b - c) / 60", { a: 100, b: 8, c: 3 }), 100 * 5 / 60);
+  assert.equal(rechne("min(4, 9)"), 4);
+  assert.equal(rechne("max(4, 9)"), 9);
+  assert.equal(rechne("runde(2.5)"), 3);
+  assert.equal(rechne("auf(2.1)"), 3);
+  assert.equal(rechne("ab(2.9)"), 2);
+  assert.equal(rechne("ab(0.1 * 3 * 10)"), 3, "Rundungsreste des Rechners kippen kein Ergebnis");
+  assert.equal(rechne("auf(0.1 * 3 * 10)"), 3);
+  assert.equal(rechne("ab(0 - 2.5)"), -3);
+  assert.equal(rechne("wenn(3 > 2, 1, 0)"), 1);
+  assert.equal(rechne("wenn(3 <= 2, 1, 0)"), 0);
+  const g = leseFormel("faelle * (vorher - nachher) / 60 + max(vorher, 1)");
+  assert.ok(g.ok);
+  if (g.ok) assert.deepEqual([...g.formel.namen].sort(), ["faelle", "nachher", "vorher"]);
+});
+
+test("Rechner: Was sich nicht rechnen lässt, ist kein Wert — und keine Null", () => {
+  assert.equal(rechne("3 / 0"), null);
+  assert.equal(rechne("1 + 3 / 0"), null, "ein fehlender Wert steckt die ganze Rechnung an");
+  assert.equal(rechne("a + 1", { a: null }), null);
+  assert.equal(rechne("a + 1", {}), null, "ein unbekannter Name ist kein Wert");
+  assert.equal(rechne("wenn(1 > 0, leer, 7)"), null);
+  assert.equal(rechne("wenn(0 > 1, 1 / 0, 7)"), 7, "der nicht gewählte Zweig wird nicht gerechnet");
+  assert.equal(rechne("wenn(a > 0, 1, 2)", { a: null }), null, "ohne Bedingung keine Entscheidung");
+});
+
+test("Rechner: Eine Formel ist nur Rechnen — unlesbare werden mit Grund abgelehnt", () => {
+  assert.match(formelfehler(""), /leer/);
+  assert.match(formelfehler("1 +"), /hört mittendrin auf/);
+  assert.match(formelfehler("2 * (3"), /fehlt „\)“/);
+  assert.match(formelfehler("1 2"), /steht noch „2“/);
+  assert.match(formelfehler("foo(1)"), /Funktion „foo“ gibt es nicht/);
+  assert.match(formelfehler("wenn(1, 2)"), /braucht 3 Angaben/);
+  assert.match(formelfehler("max(1, 2, 3)"), /braucht 2 Angaben/);
+  assert.match(formelfehler("1,5"), /steht noch/);
+  // Nichts, was nach Programm aussieht, kommt durch.
+  for (const f of ["a.b", "a[0]", "a = 1", "alert(1)", "1; 2", "`x`", "'x'", "a => a", "this", "1e3", "0x10", "a ? b : c", "new Date()", "process.exit()"]) {
+    const g = leseFormel(f);
+    assert.ok(!g.ok || g.formel.namen.every((n) => /^[a-z][a-z0-9_]*$/.test(n)), `„${f}“`);
+    if (g.ok) assert.equal(werteAus(g.formel.baum, {}), null, `„${f}“ darf ohne Werte nichts ergeben`);
+  }
+  assert.ok(!leseFormel("alert(1)").ok);
+  assert.ok(!leseFormel("a.b").ok);
+  assert.ok(!leseFormel("a = 1").ok);
+});
+
+const kalkul = lektion("14.03", "rechner").content;
+const fallkarte = () => leseWerte(kalkul.eingaben, kalkul.szenarien[0].werte);
+
+test("Rechner: Kennzahlen dürfen nur nennen, was vor ihnen steht — Namen sind eindeutig, Bereiche stimmen", () => {
+  assert.deepEqual(pruefeRechner(kalkul.eingaben, kalkul.kennzahlen), []);
+  const vertauscht = pruefeRechner(kalkul.eingaben, [kalkul.kennzahlen[1], kalkul.kennzahlen[0]]);
+  assert.equal(vertauscht.length, 1);
+  assert.match(vertauscht[0], /nennt „gewinn_je_fall“ — das gibt es nicht oder es steht erst weiter unten/);
+  const kaputt = pruefeRechner(
+    [{ ...kalkul.eingaben[0], key: "min" }, { ...kalkul.eingaben[1], min: 5, max: 5, wert: 5 }, { ...kalkul.eingaben[2], wert: 99 }, { ...kalkul.eingaben[2] }, { ...kalkul.eingaben[3], schritt: 0 }],
+    [{ ...kalkul.kennzahlen[0], formel: "vorher +" }, { ...kalkul.kennzahlen[0], key: "nachher", formel: "1" }]
+  );
+  assert.ok(kaputt.some((f) => /„min“ ist doppelt oder vergeben/.test(f)));
+  assert.ok(kaputt.some((f) => /Minimum liegt nicht unter dem Maximum/.test(f)));
+  assert.ok(kaputt.some((f) => /Ausgangswert liegt außerhalb/.test(f)));
+  assert.ok(kaputt.some((f) => /„nachher“ ist doppelt oder vergeben/.test(f)));
+  assert.ok(kaputt.some((f) => /Schrittweite muss größer als null/.test(f)));
+  assert.ok(kaputt.some((f) => /hört mittendrin auf/.test(f)));
+  // Dasselbe lehnt das Schema ab: Eine Lektion mit Kreis oder unlesbarer Formel wird nicht geladen.
+  const roh = JSON.parse(readFileSync(path.join(process.cwd(), "content", "akademie", "lektionen", "14.03.json"), "utf8"));
+  roh.content.kennzahlen[0].formel = "netto + 1";
+  const gelesen = leseLektion(roh);
+  assert.ok(!gelesen.ok);
+  roh.content.kennzahlen[0].formel = "vorher - nachher - kontrolle";
+  roh.content.vergleiche[0].kennzahl = "gibt_es_nicht";
+  assert.ok(!leseLektion(roh).ok, "der Vergleich muss eine Kennzahl nennen, die es gibt");
+});
+
+test("Rechner: Getippte Zahlen — Komma oder Punkt, Tausender mit Punkt, sonst keine Zahl", () => {
+  assert.equal(leseZahl("3,5"), 3.5);
+  assert.equal(leseZahl("3.5"), 3.5);
+  assert.equal(leseZahl("1.900"), 1900);
+  assert.equal(leseZahl("1.900,50"), 1900.5);
+  assert.equal(leseZahl(" 20 "), 20);
+  assert.equal(leseZahl("−4"), -4);
+  assert.equal(leseZahl("5."), 5);
+  for (const t of ["", ".", "abc", "1.2.3", "1,2,3", "1e3", "4 €", "--4"]) assert.equal(leseZahl(t), null, `„${t}“`);
+  const e = kalkul.eingaben.find((x) => x.key === "vorher")!;
+  assert.equal(begrenze(e, 7.3), 7.5, "auf die Schrittweite gerundet");
+  assert.equal(begrenze(e, 999), e.max);
+  assert.equal(begrenze(e, -3), e.min);
+  assert.equal(begrenze(e, "7,5"), 7.5);
+  assert.equal(begrenze(e, "unsinn"), e.wert);
+  assert.equal(begrenze(e, Infinity), e.wert);
+  assert.deepEqual(leseWerte(kalkul.eingaben, { faelle: 99999, fremd: 1, vorher: "8" }), { ...startwerte(kalkul.eingaben), faelle: 2000, vorher: 8 });
+  assert.deepEqual(leseWerte(kalkul.eingaben, "x"), startwerte(kalkul.eingaben));
+});
+
+test("Lektion 14.03: Die Fallkarte ergibt fünf Stunden, 150 Euro Zeitwert, 90 Euro nach Betrieb, drei Monate", () => {
+  assert.deepEqual(fallkarte(), { faelle: 100, vorher: 8, nachher: 3, kontrolle: 2, satz: 30, betrieb: 60, start: 270, quote: 100, ausgaben: 0 });
+  const e = berechne(kalkul.kennzahlen, fallkarte());
+  assert.equal(e.gewinn_je_fall, 3);
+  assert.equal(e.stunden, 5);
+  assert.equal(e.zeitwert, 150);
+  assert.equal(e.netto, 90);
+  assert.equal(e.amortisation, 3);
+  // Die Formel der Mappe: Fälle × (vorher − nachher − Kontrolle) ÷ 60 × Satz − Betrieb.
+  const w = fallkarte();
+  assert.equal(e.netto, (w.faelle * (w.vorher - w.nachher - w.kontrolle)) / 60 * w.satz - w.betrieb);
+  // Der Wortlaut der Musterlösung steht in der Auflösung und in der Fassung ohne Interaktion.
+  const muster = "Drei Minuten mal 100 ergeben fünf Stunden. 150 Euro Zeitwert abzüglich 60 ergibt 90 Euro. Nach drei Monaten ist der Start rechnerisch gedeckt, sofern die Zeit nutzbar wird. Das ist kein automatischer Geldzufluss.";
+  assert.ok(kalkul.schritte[0].aufloesung.includes(muster));
+  assert.ok(lektion("14.03", "rechner").alternative.includes(muster));
+  // Der Rechner beginnt leer: Im ersten Schritt trägt man die Fallkarte selbst ein.
+  const leer = berechne(kalkul.kennzahlen, startwerte(kalkul.eingaben));
+  assert.equal(leer.netto, 0);
+  assert.equal(leer.amortisation, null);
+});
+
+test("Lektion 14.03: Vier Minuten Prüfung drehen die Rechnung — minus 10 Euro, keine Amortisation", () => {
+  const vier = berechne(kalkul.kennzahlen, { ...fallkarte(), kontrolle: 4 });
+  assert.equal(vier.netto, -10);
+  assert.equal(vier.amortisation, null);
+  assert.ok(kalkul.kennzahlen.find((k) => k.key === "amortisation")?.ohneWert, "für „nicht berechenbar“ steht ein Satz bereit");
+  assert.equal(berechne(kalkul.kennzahlen, { ...fallkarte(), kontrolle: 3.5 }).netto, 15, "bei dreieinhalb bleibt noch etwas");
+  // Wer die Prüfung vergisst, kommt auf 190 Euro — so steht es in der Auflösung.
+  assert.ok(Math.abs((berechne(kalkul.kennzahlen, { ...fallkarte(), kontrolle: 0 }).netto ?? 0) - 190) < 1e-9);
+  assert.match(kalkul.schritte[0].aufloesung, /190 Euro/);
+  assert.match(kalkul.schritte[1].aufloesung, /Minus von 10 Euro/);
+  assert.match(kalkul.schritte[1].aufloesung, /3,8 Minuten/);
+  // Die Grenze: 3,8 Minuten Prüfung ergeben genau null.
+  assert.ok(Math.abs(rechne("faelle * (vorher - nachher - 3.8) / 60 * satz - betrieb", fallkarte()) ?? 1) < 1e-9);
+});
+
+test("Lektion 14.03: Kapazität ist nicht Geld — halbe Nutzung, 18 Monate; zahlungswirksam minus 60", () => {
+  const halb = berechne(kalkul.kennzahlen, { ...fallkarte(), quote: 50 });
+  assert.equal(halb.nutzbar, 75);
+  assert.equal(halb.netto, 15);
+  assert.equal(halb.amortisation, 18);
+  assert.equal(berechne(kalkul.kennzahlen, fallkarte()).zahlung, -60);
+  const ausgabe = berechne(kalkul.kennzahlen, { ...fallkarte(), ausgaben: 120 });
+  assert.equal(ausgabe.zahlung, 60);
+  assert.equal(ausgabe.netto, 90, "der Gegenwert ändert sich nicht, wenn eine Ausgabe entfällt");
+  assert.match(kalkul.schritte[2].aufloesung, /18 Monate/);
+  assert.match(kalkul.schritte[2].aufloesung, /minus 60 Euro/);
+  assert.match(kalkul.schritte[2].aufloesung, /plus 60 Euro/);
+});
+
+test("Lektion 14.03: Mindestens zwei Szenarien mit verschiedenem Ergebnis, Annahmen und Hinweis „keine Prognose“", () => {
+  const netto = kalkul.szenarien.map((sz) => berechne(kalkul.kennzahlen, leseWerte(kalkul.eingaben, sz.werte)).netto);
+  assert.ok(new Set(netto).size >= 3, `Gegenwert je Szenario: ${netto.join(", ")}`);
+  assert.ok(netto.some((n) => (n ?? 0) < 0) && netto.some((n) => (n ?? 0) > 0), "ein Szenario lohnt sich, eines nicht");
+  assert.match(kalkul.hinweis, /keine Prognose/);
+  assert.ok(kalkul.annahmen.length >= 3);
+  assert.deepEqual(kalkul.vergleiche.map((v) => v.kennzahl), ["netto"]);
+  // Jeder Schritt hebt nur hervor, was es gibt.
+  const namen = new Set([...kalkul.eingaben.map((e) => e.key), ...kalkul.kennzahlen.map((k) => k.key)]);
+  for (const s of kalkul.schritte) for (const f of s.fokus) assert.ok(namen.has(f), `Schritt „${s.titel}“ hebt „${f}“ hervor`);
+  // Jedes Szenario setzt nur Eingaben, die es gibt, und bleibt im Bereich.
+  for (const sz of kalkul.szenarien)
+    for (const [k, w] of Object.entries(sz.werte)) {
+      const e = kalkul.eingaben.find((x) => x.key === k);
+      assert.ok(e, `Szenario „${sz.titel}“ setzt „${k}“`);
+      if (e) assert.equal(begrenze(e, w), w, `Szenario „${sz.titel}“: ${k} = ${w} passt nicht in den Bereich`);
+    }
+});
+
+const werbung = lektion("07.08", "rechner").content;
+const anzeige = (id: string, mehr: Record<string, number> = {}) => berechne(werbung.kennzahlen, leseWerte(werbung.eingaben, { ...werbung.szenarien.find((s) => s.id === id)!.werte, ...mehr }));
+const nah = (a: number | null, b: number) => a !== null && Math.abs(a - b) < 1e-9;
+
+test("Lektion 07.08: A kostet 60 Cent je Klick und 30 Euro je Kauf, B 30 Cent und 45 Euro", () => {
+  const a = anzeige("a");
+  const b = anzeige("b");
+  assert.ok(nah(a.cpc, 0.6) && nah(a.cpa, 30));
+  assert.ok(nah(b.cpc, 0.3) && nah(b.cpa, 45));
+  assert.ok((b.cpc ?? 0) < (a.cpc ?? 0) && (b.cpa ?? 0) > (a.cpa ?? 0), "die günstigeren Klicks führen zu teureren Käufen");
+  assert.ok(nah(a.kaufquote, 2) && (b.kaufquote ?? 9) < 1);
+  const muster = "A kostet 60 Cent je Klick und 30 Euro je Kauf. B kostet 30 Cent je Klick und 45 Euro je Kauf. Die günstigeren Klicks führen hier zu teureren Käufen.";
+  assert.ok(werbung.schritte[0].aufloesung.includes(muster));
+  assert.ok(lektion("07.08", "rechner").alternative.includes(muster));
+  // Die Fallkarte nennt nur Kosten, Klicks und Käufe — mehr braucht der erste Schritt nicht.
+  const nurKarte = berechne(werbung.kennzahlen, leseWerte(werbung.eingaben, { kosten: 120, klicks: 200, kaeufe: 4 }));
+  assert.ok(nah(nurKarte.cpc, 0.6) && nah(nurKarte.cpa, 30));
+  assert.equal(nurKarte.ctr, null);
+  assert.equal(nurKarte.roas, null);
+});
+
+test("Lektion 07.08: Ohne Käufe ist die Frage nicht zu beantworten — und ein Kauf mehr dreht das Bild", () => {
+  const ohne = anzeige("b", { kaeufe: 0 });
+  assert.ok(nah(ohne.cpc, 0.3) && nah(ohne.ctr, 1.5) && nah(ohne.cpl, 11.25), "Klickpreis, Klickrate und Kosten je Anfrage bleiben");
+  for (const k of ["cpa", "kaufquote", "umsatz", "roas"]) {
+    assert.equal(ohne[k], null, k);
+    assert.ok(werbung.kennzahlen.find((x) => x.key === k)?.ohneWert, `„${k}“ braucht einen Satz für „nicht berechenbar“`);
+  }
+  const plus = anzeige("b-plus");
+  assert.ok(nah(plus.cpa, 30), "mit drei Käufen kostet ein Kauf bei B so viel wie bei A");
+  assert.match(werbung.schritte[1].aufloesung, /ebenfalls 30 Euro/);
+  // Vor jeder Eingabe steht nirgends eine Null, die wie ein Ergebnis aussieht.
+  for (const w of Object.values(berechne(werbung.kennzahlen, startwerte(werbung.eingaben)))) assert.equal(w, null);
+});
+
+test("Lektion 07.08: Klickrate, Kosten je Anfrage, ROAS — und ein ROAS von 1 ist kein Gewinn", () => {
+  const a = anzeige("a");
+  const b = anzeige("b");
+  assert.ok(nah(a.ctr, 2) && nah(b.ctr, 1.5));
+  assert.ok(nah(a.cpl, 12) && nah(b.cpl, 11.25));
+  assert.equal(alsZahl(a.roas, "", 2), "2,67");
+  assert.equal(alsZahl(b.roas, "", 2), "1,78");
+  assert.ok(nah(anzeige("a", { warenkorb: 30 }).roas, 1));
+  const text = werbung.schritte[2].aufloesung;
+  for (const zahl of ["11,25 gegen 12 Euro", "2 gegen 1,5 Prozent", "30 gegen 45 Euro", "2,67 gegen 1,78"]) assert.ok(text.includes(zahl), zahl);
+  assert.match(text, /Gewinn ist das nicht/);
+  assert.match(werbung.hinweis, /keine Prognose und keine Garantie/);
+  assert.deepEqual(werbung.vergleiche.map((v) => [v.kennzahl, v.gut]), [["cpc", "niedrig"], ["cpa", "niedrig"], ["roas", "hoch"]]);
+});
+
+const tarif = lektion("02.08", "rechner").content;
+const lauf = (id: string, mehr: Record<string, number> = {}) => berechne(tarif.kennzahlen, leseWerte(tarif.eingaben, { ...tarif.szenarien.find((s) => s.id === id)!.werte, ...mehr }));
+
+test("Lektion 02.08: 200.000 Eingabetokens kosten 40 Cent, 100.000 Ausgabetokens 80 Cent — zusammen 1,20 Euro", () => {
+  const f = lauf("fallkarte");
+  assert.equal(f.menge_ein, 200000);
+  assert.equal(f.menge_aus, 100000);
+  assert.ok(nah(f.kosten_ein, 0.4) && nah(f.kosten_aus, 0.8) && nah(f.gesamt, 1.2));
+  assert.ok(nah(f.je_aufruf, 0.6), "0,6 Cent je Aufruf");
+  assert.equal(alsZahl(f.anteil_aus, "%", 0), "67 %");
+  assert.equal(f.rest, null, "ohne Budget keine Aussage zum Budget");
+  const muster = "200000 Eingabetokens kosten 40 Cent, 100000 Ausgabetokens 80 Cent. Zusammen 1,20 Euro. Ob ein App-Abo API-Nutzung enthält, steht im jeweiligen Vertrag.";
+  assert.ok(tarif.schritte[0].aufloesung.includes(muster));
+  assert.ok(lektion("02.08", "rechner").alternative.includes(muster));
+});
+
+test("Lektion 02.08: Eine Annahme ändern — lange Antworten kosten 3,60 Euro, langer Kontext 2,40", () => {
+  const lang = lauf("lange-antworten");
+  const kontext = lauf("langer-kontext");
+  assert.ok(nah(lang.gesamt, 3.6) && nah(lang.je_aufruf, 1.8));
+  assert.ok(nah(kontext.gesamt, 2.4) && nah(kontext.je_aufruf, 1.2));
+  // Jedes dieser Szenarien ändert gegenüber der Fallkarte genau eine Eingabe.
+  const karte = tarif.szenarien[0].werte;
+  for (const id of ["lange-antworten", "langer-kontext"]) {
+    const sz = tarif.szenarien.find((s) => s.id === id)!;
+    assert.equal(Object.keys(karte).filter((k) => karte[k] !== sz.werte[k]).length, 1, sz.titel);
+  }
+  assert.match(tarif.schritte[1].aufloesung, /3,60 Euro statt 1,20/);
+  assert.match(tarif.schritte[1].aufloesung, /2,40 Euro/);
+});
+
+test("Lektion 02.08: 20 Personen kosten 24 Euro — das Budget von 20 Euro reicht für 3.333 Aufrufe", () => {
+  const team = lauf("team");
+  assert.ok(nah(team.gesamt, 24) && nah(team.rest, -4));
+  assert.equal(team.reicht_fuer, 3333);
+  assert.ok(nah(lauf("team", { aufrufe: 160 }).gesamt, 19.2));
+  assert.ok(nah(lauf("team", { tokens_aus: 300 }).gesamt, 17.6));
+  assert.ok((lauf("team", { aufrufe: 170 }).rest ?? 0) < 0, "170 Aufrufe je Person sind schon zu viel");
+  const text = tarif.schritte[2].aufloesung;
+  for (const zahl of ["zusammen 24 Euro", "3.333 Aufrufe", "19,20 Euro", "17,60 Euro"]) assert.ok(text.includes(zahl), zahl);
+  // Keine Livepreise: Die Preise sind als erfunden gekennzeichnet und frei einstellbar.
+  assert.match(tarif.hinweis, /erfundenen Preisen — keine Preisauskunft/);
+  for (const k of ["preis_ein", "preis_aus"]) assert.match(tarif.eingaben.find((e) => e.key === k)?.hilfe ?? "", /Erfundener Preis/);
+  const alles = JSON.stringify(lektion("02.08", "rechner"));
+  for (const name of ["OpenAI", "Anthropic", "Google", "Gemini", "GPT", "Claude", "Mistral"]) assert.ok(!alles.includes(name), `kein Anbietername im Lernstoff: ${name}`);
+});
+
+test("Jede Rechner-Lektion: Szenarien im Bereich, Hervorhebungen gültig, Hinweis und Annahmen vorhanden", () => {
+  for (const id of ["02.08", "07.08", "14.03"]) {
+    const c = lektion(id, "rechner").content;
+    assert.deepEqual(pruefeRechner(c.eingaben, c.kennzahlen), [], id);
+    assert.ok(c.szenarien.length >= 2 && c.annahmen.length >= 3 && c.hinweis.length > 40, id);
+    const ergebnisse = c.szenarien.map((sz) => JSON.stringify(berechne(c.kennzahlen, leseWerte(c.eingaben, sz.werte))));
+    assert.equal(new Set(ergebnisse).size, c.szenarien.length, `${id}: jedes Szenario ergibt etwas anderes`);
+    for (const sz of c.szenarien)
+      for (const [k, w] of Object.entries(sz.werte)) {
+        const e = c.eingaben.find((x) => x.key === k);
+        assert.ok(e, `${id} · „${sz.titel}“ setzt „${k}“`);
+        if (e) assert.equal(begrenze(e, w), w, `${id} · „${sz.titel}“: ${k} = ${w}`);
+      }
+    // Die Fassung ohne Interaktion nennt den Wortlaut der Fallkarte.
+    const l = lektion(id, "rechner");
+    const karte = l.sections.find((s) => s.type === "intro");
+    assert.ok(karte && "problem" in karte && l.alternative.includes(karte.problem), `${id}: Fallkarte in der Fassung ohne Interaktion`);
+  }
+});
+
+test("Rechner: Zahlen stehen da, wie man sie hierzulande schreibt — und jeder Wert zeigt seinen Rechenweg", () => {
+  assert.equal(alsZahl(1900, "€", 2), "1.900,00 €");
+  assert.equal(alsZahl(-10, "€ je Monat", 2), "−10,00 € je Monat");
+  assert.equal(alsZahl(-0.004, "€", 2), "0,00 €", "keine „−0“");
+  assert.equal(alsZahl(null, "€", 2), "—");
+  assert.equal(alsZahl(3, "", 0), "3");
+  const w = fallkarte();
+  const alles = { ...w, ...berechne(kalkul.kennzahlen, w) };
+  const weg = (key: string, werte: Record<string, number | null> = alles) => rechenweg(kalkul.kennzahlen.find((k) => k.key === key)!.formel, werte);
+  assert.equal(weg("gewinn_je_fall"), "8 − 3 − 2");
+  assert.equal(weg("stunden"), "100 × 3 ÷ 60");
+  assert.equal(weg("netto"), "150 − 60");
+  assert.equal(weg("amortisation"), "270 ÷ 90", "eine Bedingung, die nur absichert, steht nicht im Rechenweg");
+  assert.equal(rechenweg("wenn(menge > 100, menge * 0.9, menge)", { menge: 120 }), "120 × 0,9 (weil 120 > 100)");
+  assert.equal(rechenweg("wenn(menge > 100, menge * 0.9, menge)", { menge: 80 }), "80 (weil 80 > 100 nicht gilt)");
+  assert.equal(rechenweg("wenn(menge > 100, menge * 0.9, menge)", {}), "wenn ? > 100: ? × 0,9, sonst ?");
+  const vier = { ...w, kontrolle: 4 };
+  assert.equal(weg("amortisation", { ...vier, ...berechne(kalkul.kennzahlen, vier) }), "nicht berechenbar (weil (−10) > 0 nicht gilt)");
+  assert.equal(rechenweg("10 - (3 - 2)", {}), "10 − (3 − 2)");
+  assert.equal(rechenweg("(2 + 3) * 4", {}), "(2 + 3) × 4");
+  assert.equal(rechenweg("a / (b * c)", { a: 6, b: 2, c: 3 }), "6 ÷ (2 × 3)");
+  assert.equal(rechenweg("a + b", { a: 1 }), "1 + ?");
+});
+
+test("Rechner: Die Rechnung als Datei nennt Eingaben, Ergebnisse mit Rechenweg, Annahmen — und dass sie keine Prognose ist", () => {
+  const md = alsBericht("Titel | mit Strich", kalkul.eingaben, kalkul.kennzahlen, { ...fallkarte(), kontrolle: 4 }, kalkul.annahmen, "2026-12-11");
+  assert.match(md, /^# Titel \/ mit Strich/);
+  assert.match(md, /Stand: 2026-12-11/);
+  assert.match(md, /\| Prüfung je Fall \| 4,0 Min\. \|/);
+  assert.match(md, /\| Gegenwert nach Betrieb \| −10,00 € je Monat \| 50 − 60 \|/);
+  assert.match(md, /\| Rechnerische Amortisation \| Der Start amortisiert sich rechnerisch nicht[^|]*\| — \|/);
+  for (const a of kalkul.annahmen) assert.ok(md.includes(`- ${a}`));
+  assert.match(md, /keine Prognose/);
 });
 
 console.log(`\n${passed} Tests bestanden.\n`);

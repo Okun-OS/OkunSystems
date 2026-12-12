@@ -12,6 +12,7 @@
 import { z } from "zod";
 import { de } from "zod/locales";
 
+import { pruefeRechner } from "./rechner";
 import { KNOTENARTEN, OPERATOREN } from "./workflow";
 
 export const INHALT_SCHEMA = 1;
@@ -515,6 +516,63 @@ const vorlagen = z
     }
   });
 
+// ——— Rechner ———
+
+const rechnername = z.string().regex(/^[a-z][a-z0-9_]{1,29}$/, "klein geschrieben, Buchstaben, Ziffern, Unterstrich");
+
+const rechner = z
+  .object({
+    /** Was diese Rechnung nicht ist — steht dauerhaft über der Bühne (keine Prognose, keine Livepreise). */
+    hinweis: text(20, 400),
+    eingaben: z
+      .array(z.object({ key: rechnername, label: text(2, 60), einheit: z.string().max(16), min: z.number(), max: z.number(), schritt: z.number().positive(), wert: z.number(), hilfe: text(3, 240).optional() }))
+      .min(2)
+      .max(16),
+    /** Jede Kennzahl mit ihrer Formel. Eine Formel darf Eingaben und frühere Kennzahlen nennen. */
+    kennzahlen: z
+      .array(
+        z.object({
+          key: rechnername,
+          label: text(2, 60),
+          einheit: z.string().max(16),
+          formel: text(1, 300),
+          nachkomma: z.number().int().min(0).max(4),
+          erklaerung: text(5, 300),
+          ohneWert: text(5, 240).optional(),
+          betont: z.boolean().optional(),
+        })
+      )
+      .min(1)
+      .max(16),
+    annahmen: z.array(text(5, 300)).min(1).max(8),
+    /** Vorbereitete Lagen zum Laden — mindestens zwei, die sich nachvollziehbar unterscheiden. */
+    szenarien: z.array(z.object({ id: kennung, titel: text(2, 60), beschreibung: text(5, 240), werte: z.record(z.string(), z.number()) })).min(2).max(6),
+    /** Welche Kennzahlen die Szenarien nebeneinander zeigen — je Kennzahl ein Balkenbild. */
+    vergleiche: z.array(z.object({ kennzahl: rechnername, titel: text(2, 80), gut: z.enum(["hoch", "niedrig"]).optional() })).max(4).default([]),
+    schritte: z
+      .array(z.object({ id: kennung, titel: text(2, 60), kurz: text(2, 60), ...schritttexte, fokus: z.array(rechnername).max(16).default([]) }))
+      .min(1)
+      .max(4),
+  })
+  .superRefine((r, ctx) => {
+    for (const f of pruefeRechner(r.eingaben, r.kennzahlen)) ctx.addIssue({ code: "custom", path: ["kennzahlen"], message: f });
+    const eingaben = new Map(r.eingaben.map((e) => [e.key, e]));
+    const alle = new Set([...eingaben.keys(), ...r.kennzahlen.map((k) => k.key)]);
+    r.szenarien.forEach((s, i) => {
+      for (const [k, w] of Object.entries(s.werte)) {
+        const e = eingaben.get(k);
+        if (!e) ctx.addIssue({ code: "custom", path: ["szenarien", i, "werte", k], message: `„${k}“ ist keine Eingabe.` });
+        else if (w < e.min || w > e.max) ctx.addIssue({ code: "custom", path: ["szenarien", i, "werte", k], message: `${w} liegt außerhalb des Bereichs von „${e.label}“.` });
+      }
+    });
+    r.vergleiche.forEach((v, i) => {
+      if (!r.kennzahlen.some((k) => k.key === v.kennzahl)) ctx.addIssue({ code: "custom", path: ["vergleiche", i, "kennzahl"], message: "Diese Kennzahl gibt es nicht." });
+    });
+    r.schritte.forEach((s, i) => {
+      for (const f of s.fokus) if (!alle.has(f)) ctx.addIssue({ code: "custom", path: ["schritte", i, "fokus"], message: `„${f}“ ist weder Eingabe noch Kennzahl.` });
+    });
+  });
+
 // ——— Die Lektion ———
 
 const lektionRoh = z.discriminatedUnion("template", [
@@ -524,6 +582,7 @@ const lektionRoh = z.discriminatedUnion("template", [
   z.object({ ...kopf, type: z.literal("interactive"), template: z.literal("prompt-test"), content: promptTest }),
   z.object({ ...kopf, type: z.literal("interactive"), template: z.literal("llm-explorer"), content: llmExplorer }),
   z.object({ ...kopf, type: z.literal("interactive"), template: z.literal("vorlagen"), content: vorlagen }),
+  z.object({ ...kopf, type: z.literal("interactive"), template: z.literal("rechner"), content: rechner }),
 ]);
 
 export const lektionsinhalt = lektionRoh.superRefine((l, ctx) => {
@@ -547,10 +606,11 @@ export type WorkflowLabInhalt = z.infer<typeof workflowLab>;
 export type PromptTestInhalt = z.infer<typeof promptTest>;
 export type LlmExplorerInhalt = z.infer<typeof llmExplorer>;
 export type VorlagenInhalt = z.infer<typeof vorlagen>;
+export type RechnerInhalt = z.infer<typeof rechner>;
 export type Vorlagenkarte = z.infer<typeof vorlagenkarte>;
 export type Herkunft = z.infer<typeof herkunft>;
 
-export const VORLAGEN = ["motion", "prompt-studio", "workflow-lab", "prompt-test", "llm-explorer", "vorlagen"] as const;
+export const VORLAGEN = ["motion", "prompt-studio", "workflow-lab", "prompt-test", "llm-explorer", "vorlagen", "rechner"] as const;
 export type Vorlage = (typeof VORLAGEN)[number];
 
 export const VORLAGENNAME: Record<Vorlage, string> = {
@@ -560,6 +620,7 @@ export const VORLAGENNAME: Record<Vorlage, string> = {
   "prompt-test": "Interaktive Lernumgebung · Prompt-Prüfstand",
   "llm-explorer": "Interaktive Lernumgebung · LLM Explorer",
   vorlagen: "Interaktive Lernumgebung · Vorlagenbibliothek",
+  rechner: "Interaktive Lernumgebung · Rechner",
 };
 
 export type Schemafehler = { pfad: string; text: string };

@@ -213,6 +213,25 @@ async function bediene(seite) {
     await klicke("Musterkarte kopieren", /^Musterkarte kopieren$/, 400);
     await klicke("Neue Karte", /^Neue Karte$/, 400);
   }
+  // Rechner
+  const szenarien = '[role="group"][aria-label="Szenario laden"]';
+  if (await klicke("Szenario laden", /./, 400, szenarien)) {
+    await klicke("Zurücksetzen", /^Zurücksetzen$/, 300);
+    await klicke("Szenario erneut laden", /./, 300, szenarien);
+    const getippt = await seite
+      .evaluate(() => {
+        const feld = document.querySelector('section[aria-label="Eingaben"] input[role="spinbutton"]');
+        if (!feld) return false;
+        Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set?.call(feld, "40");
+        feld.dispatchEvent(new Event("input", { bubbles: true }));
+        return true;
+      })
+      .catch(() => false);
+    if (getippt) getan.push("Wert eintippen");
+    await warte(300);
+    await klicke("Auflösung ansehen", /^Mit der Auflösung vergleichen$/, 300);
+    await klicke("Nächster Schritt", /^Weiter: /, 400);
+  }
   // Bühne
   if (await klicke("Animation abspielen", /^(Animation abspielen|Abspielen|Von vorn)$/, 2500)) {
     await klicke("Anhalten", /^Anhalten$/, 200);
