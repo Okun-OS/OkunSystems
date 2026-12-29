@@ -87,7 +87,10 @@ export type MeineBerechtigung = Berechtigung & {
  */
 export async function meineBerechtigungen(userId: string): Promise<MeineBerechtigung[]> {
   const zeilen = await db.akademieBerechtigung.findMany({
-    where: { userId, widerrufenAm: null },
+    // Nur Kurse. Über dieselbe Kasse wird auch das OKUN Radar verkauft; wer
+    // nur das gekauft hat, hat in der Academy nichts — sein Zugang wird in
+    // `src/lib/radar/selbst-dienst.ts` geprüft.
+    where: { userId, widerrufenAm: null, produkt: { art: "kurs" } },
     include: { produkt: { select: { name: true, schluessel: true, kategorieId: true } } },
     orderBy: { createdAt: "asc" },
   });

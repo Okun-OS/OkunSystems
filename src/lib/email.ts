@@ -903,6 +903,7 @@ export async function sendAkademieZugang({
   passwort,
   loginUrl,
   neuesKonto,
+  art = "kurs",
 }: {
   toEmail: string;
   toName: string | null;
@@ -910,11 +911,28 @@ export async function sendAkademieZugang({
   passwort: string | null;
   loginUrl: string;
   neuesKonto: boolean;
+  /** Was gekauft wurde. Die Mail nennt das Richtige: Academy oder Radar. */
+  art?: "kurs" | "radar";
 }) {
   if (!resend) {
     console.warn("[email] RESEND_API_KEY not set — skipping academy access email");
     return;
   }
+
+  const text =
+    art === "radar"
+      ? {
+          titel: "Ihr OKUN Radar ist freigeschaltet",
+          knopf: "Zum Radar",
+          hinweis:
+            "Sie können die Analyse jederzeit unterbrechen und später fortsetzen. Ihren Bericht finden Sie nach dem Abschluss unter „Meine Analysen“ — auch als PDF.",
+        }
+      : {
+          titel: "Willkommen in der OKUN Academy",
+          knopf: "Zur Academy",
+          hinweis:
+            "Der Zugang ist persönlich: Er läuft auf bis zu drei Geräten, und ein neues Gerät bestätigen Sie mit einem Code aus diesem Postfach.",
+        };
 
   const zugang = neuesKonto && passwort
     ? `
@@ -938,17 +956,16 @@ export async function sendAkademieZugang({
     subject: `Ihr Zugang: ${produktName}`,
     html: `
       <div style="font-family:sans-serif;max-width:520px;margin:0 auto;background:#080c14;color:#f0f0f0;padding:32px;border-radius:12px;">
-        <h1 style="font-size:20px;font-weight:700;margin:0 0 8px;">Willkommen in der OKUN Academy</h1>
+        <h1 style="font-size:20px;font-weight:700;margin:0 0 8px;">${text.titel}</h1>
         <p style="color:#888;font-size:14px;margin:0 0 24px;">
           ${toName ? `Hallo ${toName}, ` : ""}Ihr Kauf von <strong style="color:#f0f0f0;">${produktName}</strong> ist angekommen.
         </p>
         ${zugang}
         <a href="${loginUrl}" style="display:inline-block;background:#00b8ff;color:#000;font-weight:700;font-size:14px;text-decoration:none;padding:12px 24px;border-radius:8px;">
-          Zur Academy
+          ${text.knopf}
         </a>
         <p style="color:#555;font-size:12px;line-height:1.6;margin-top:24px;">
-          Der Zugang ist persönlich: Er läuft auf bis zu drei Geräten, und ein neues Gerät bestätigen Sie
-          mit einem Code aus diesem Postfach.
+          ${text.hinweis}
         </p>
         <div style="margin-top:24px;padding-top:16px;border-top:1px solid #111e30;">
           <p style="color:#444;font-size:11px;margin:0;">OKUN Systems · <a href="https://okun-systems.com" style="color:#444;">okun-systems.com</a></p>

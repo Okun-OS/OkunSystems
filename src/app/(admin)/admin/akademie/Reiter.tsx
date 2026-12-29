@@ -1,15 +1,17 @@
 import Link from "next/link";
 
 /**
- * Die Reiter des Academy-Bereichs: die Übersicht und die offenen Aufgaben.
+ * Die Reiter des Academy-Bereichs: die Übersicht, die offenen Aufgaben und
+ * das Radar zur Selbstanalyse, das über dieselbe Kasse verkauft wird.
  *
  * `offen` ist die Zahl der Aufgaben, die noch zu tun sind — sie steht am
  * Reiter, damit niemand nachsehen muss, ob etwas wartet.
  */
-export function Reiter({ aktiv, offen }: { aktiv: "uebersicht" | "aufgaben"; offen: number }) {
+export function Reiter({ aktiv, offen }: { aktiv: "uebersicht" | "aufgaben" | "radar"; offen: number }) {
   const eintraege = [
     { id: "uebersicht" as const, href: "/admin/akademie", name: "Übersicht", zahl: null as number | null },
     { id: "aufgaben" as const, href: "/admin/akademie/vertonen", name: "Offene Aufgaben", zahl: offen },
+    { id: "radar" as const, href: "/admin/akademie/radar", name: "Radar", zahl: null as number | null },
   ];
   return (
     <nav aria-label="Bereiche der Academy-Verwaltung" className="mb-7 flex gap-1 border-b border-[#1a2840]" data-reiter>

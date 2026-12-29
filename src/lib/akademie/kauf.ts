@@ -135,8 +135,10 @@ export async function verbucheKauf(daten: Kaufdaten): Promise<Kaufergebnis> {
     toName: user.name,
     produktName: produkt.name,
     passwort,
-    loginUrl: `${origin}/login?ziel=/akademie`,
+    // Der Link führt dorthin, wofür bezahlt wurde.
+    loginUrl: produkt.art === "radar" ? `${origin}/login?ziel=/radar/analysen` : `${origin}/login?ziel=/akademie`,
     neuesKonto,
+    art: produkt.art === "radar" ? "radar" : "kurs",
   });
 
   return { kaufId: kauf.id, userId: user.id, neuesKonto, doppelt: false };

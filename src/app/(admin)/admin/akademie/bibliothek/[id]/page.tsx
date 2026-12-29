@@ -48,7 +48,7 @@ export default async function EintragVerwaltung({
   const daten = leseDaten(art, eintrag?.daten ?? "{}");
 
   const [produkte, lektionen, kategorien] = await Promise.all([
-    db.akademieProdukt.findMany({ orderBy: { name: "asc" }, select: { id: true, name: true, istTest: true } }),
+    db.akademieProdukt.findMany({ where: { art: "kurs" }, orderBy: { name: "asc" }, select: { id: true, name: true, istTest: true } }),
     db.learningLesson.findMany({
       where: { chapter: { category: { akademieProdukte: { some: {} } } } },
       orderBy: [{ chapter: { order: "asc" } }, { order: "asc" }],

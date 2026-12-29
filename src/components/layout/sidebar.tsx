@@ -11,6 +11,7 @@ import {
   FileText,
   Settings,
   LogOut,
+  Radar,
   ChevronDown,
   HeartHandshake,
   Building2,
@@ -41,6 +42,8 @@ const navItems = [
     kann sie haben oder nicht.
   */
   { href: "/akademie", icon: GraduationCap, label: "OKUN Academy", nurMitAkademie: true },
+  /* Ebenso das Radar zur Selbstanalyse: nur, wenn es gekauft oder vergeben wurde. */
+  { href: "/radar/analysen", icon: Radar, label: "OKUN Radar", nurMitRadar: true },
   { href: "/termine", icon: Calendar, label: "Termine" },
   { href: "/portal/dokumente", icon: FileText, label: "Dokumente" },
   { href: "/okun-care", icon: HeartHandshake, label: "OKUN Care" },
@@ -61,6 +64,8 @@ interface SidebarProps {
   projektOffen?: boolean;
   /** Wurde ein Academy-Kurs gekauft? */
   akademieOffen?: boolean;
+  /** Gibt es einen Zugang zum Radar zur Selbstanalyse? */
+  radarOffen?: boolean;
 }
 
 export function Sidebar({
@@ -68,6 +73,7 @@ export function Sidebar({
   studioOffen = false,
   projektOffen = false,
   akademieOffen = false,
+  radarOffen = false,
 }: SidebarProps) {
   const pathname = usePathname();
   const paket = packageLabel(user.plan);
@@ -83,6 +89,7 @@ export function Sidebar({
           .filter((item) => !item.nurMitStudio || studioOffen)
           .filter((item) => !item.nurMitProjekt || projektOffen)
           .filter((item) => !item.nurMitAkademie || akademieOffen)
+          .filter((item) => !item.nurMitRadar || radarOffen)
           .map((item) => {
           const isActive = item.exact
             ? pathname === item.href

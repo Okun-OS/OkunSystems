@@ -33,6 +33,7 @@ export default async function KompetenzVerwaltung({
 
   const frage = await searchParams;
   const produkte = await db.akademieProdukt.findMany({
+    where: { art: "kurs" },
     orderBy: { name: "asc" },
     select: { id: true, name: true, kategorieId: true, istTest: true },
   });

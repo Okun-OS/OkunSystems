@@ -1,21 +1,23 @@
 import { NextResponse } from "next/server";
 
 import { sichtbareProdukte } from "@/lib/akademie/angebot";
+import { radarAngebot } from "@/lib/radar/selbst-dienst";
 
 export const dynamic = "force-dynamic";
 
 /**
- * Gibt es in der Academy gerade etwas zu sehen?
+ * Gibt es in der Academy gerade etwas zu sehen — und wird das Radar angeboten?
  *
- * Öffentlich und ohne Inhalt: nur die Zahl der sichtbar geschalteten
- * Produkte. Die Kopfzeile der Website fragt danach, ob sie den Punkt
- * „Academy“ zeigen soll.
+ * Öffentlich und ohne Inhalt: nur die Zahl der sichtbar geschalteten Kurse
+ * und ob ein Radar-Produkt sichtbar ist. Die Kopfzeile der Website fragt
+ * danach, ob sie die Punkte „Academy“ und „Radar“ zeigen soll.
  */
 export async function GET() {
   try {
-    return NextResponse.json({ produkte: (await sichtbareProdukte()).length }, { headers: { "Cache-Control": "public, max-age=60" } });
+    const [kurse, radar] = await Promise.all([sichtbareProdukte(), radarAngebot(true)]);
+    return NextResponse.json({ produkte: kurse.length, radar: Boolean(radar) }, { headers: { "Cache-Control": "public, max-age=60" } });
   } catch (fehler) {
     console.warn("[akademie] Angebot ließ sich nicht lesen:", fehler);
-    return NextResponse.json({ produkte: 0 }, { headers: { "Cache-Control": "no-store" } });
+    return NextResponse.json({ produkte: 0, radar: false }, { headers: { "Cache-Control": "no-store" } });
   }
 }

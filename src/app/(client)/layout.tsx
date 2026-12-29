@@ -5,6 +5,7 @@ import { db } from "@/lib/db";
 import { Sidebar } from "@/components/layout/sidebar";
 import { sitzungFuerKunde } from "@/lib/strategie/fuehrung";
 import { meineBerechtigungen } from "@/lib/akademie/zugriff";
+import { hatRadar } from "@/lib/radar/selbst-dienst";
 
 export default async function ClientLayout({
   children,
@@ -22,12 +23,17 @@ export default async function ClientLayout({
   if (!userRecord) redirect("/login");
   if (userRecord.role === "ADMIN") redirect("/admin/dashboard");
 
-  const akademieOffen = (await meineBerechtigungen(userRecord.id)).length > 0;
+  const [akademieOffen, radarOffen] = await Promise.all([
+    meineBerechtigungen(userRecord.id).then((b) => b.length > 0),
+    hatRadar(userRecord.id),
+  ]);
 
   // Ein Academy-Käufer hat keine Firma und im Portal nichts zu sehen. Er
   // soll nicht auf leeren Seiten landen, nur weil ein alter Link hierher
   // zeigt.
   if (!userRecord.companyId && akademieOffen) redirect("/akademie");
+  // Dasselbe für den, der nur das Radar gekauft hat.
+  if (!userRecord.companyId && radarOffen) redirect("/radar/analysen");
 
   const [studioOffen, projektOffen] = userRecord.companyId
     ? await Promise.all([
@@ -53,6 +59,7 @@ export default async function ClientLayout({
         studioOffen={studioOffen}
         projektOffen={projektOffen}
         akademieOffen={akademieOffen}
+        radarOffen={radarOffen}
       />
       <main className="ml-[240px] min-h-screen flex flex-col">
         <div className="flex-1 p-6 md:p-8">{children}</div>

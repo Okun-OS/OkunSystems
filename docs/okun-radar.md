@@ -1,5 +1,8 @@
 # OKUN Radar
 
+> Das Radar gibt es auch ohne Gespräch, als kaufbares Werkzeug zur Selbstanalyse:
+> `docs/okun-radar-selbstanalyse.md`. Dieses Dokument beschreibt das Radar im Closing-Gespräch.
+
 Die kostenlose, interaktive Potenzialanalyse im laufenden Videogespräch.
 Eine Vorstufe des OKUN Blueprints — kürzer, unverbindlich, vorläufig.
 

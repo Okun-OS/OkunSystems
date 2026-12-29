@@ -12,7 +12,7 @@
     "seed:blueprint": "tsx prisma/seed-blueprint.ts",
     "seed:closing": "tsx prisma/seed-closing.ts",
     "test:unit": "tsx tests/unit.ts",
-    "test:radar": "tsx tests/radar.ts",
+    "test:radar": "tsx tests/radar.ts && tsx tests/radar-selbst.ts",
     "test:strategie": "tsx tests/strategie.ts",
     "test:lernen": "tsx tests/lernen.ts && tsx tests/lernen-datenbank.ts && tsx tests/lernen-klang.ts",
     "test:lernen-browser": "tsx tests/lernen-browser.ts",

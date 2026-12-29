@@ -1466,8 +1466,8 @@ export const DIMENSION_REIHENFOLGE: DimensionKey[] = [
   "organisation",
 ];
 
-/** Die Skala des Diagramms. Fünf Punkte, wie es jeder von Schulnoten kennt. */
-export const DIMENSION_MAX = 5;
+/** Die Skala des Diagramms — in eigener Datei, damit das Diagramm im Browser sie ohne den Katalog bekommt. */
+export { DIMENSION_MAX } from "./skala";
 
 // ─── Live-Beobachtungen ──────────────────────────────────────────────────────
 

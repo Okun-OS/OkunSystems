@@ -53,7 +53,7 @@ export default async function UebungenVerwaltung() {
       orderBy: [{ chapterId: "asc" }, { order: "asc" }],
       select: { id: true, title: true, chapter: { select: { title: true } } },
     }),
-    db.akademieProdukt.findMany({ orderBy: { name: "asc" }, select: { id: true, name: true } }),
+    db.akademieProdukt.findMany({ where: { art: "kurs" }, orderBy: { name: "asc" }, select: { id: true, name: true } }),
   ]);
 
   return (
