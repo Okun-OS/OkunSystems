@@ -2,6 +2,7 @@ import { db } from "@/lib/db";
 import { NextRequest, NextResponse } from "next/server";
 import { sendPasswordResetEmail } from "@/lib/email";
 import { randomBytes } from "crypto";
+import { findeKonto } from "@/lib/anmeldung-dienst";
 
 export async function POST(req: NextRequest) {
   const { email } = await req.json().catch(() => ({})) as { email?: string };
@@ -10,18 +11,30 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "E-Mail fehlt" }, { status: 400 });
   }
 
-  const user = await db.user.findUnique({
-    where: { email: email.toLowerCase().trim() },
-    select: { id: true, email: true },
-  });
+  // Ohne Rücksicht auf Groß- und Kleinschreibung — wie bei der Anmeldung.
+  // Vorher wurde die Eingabe kleingeschrieben und dann genau verglichen: Wer
+  // sein Konto mit einem Großbuchstaben in der Adresse bekommen hatte, konnte
+  // sein Passwort nie zurücksetzen.
+  const user = await findeKonto(email);
 
   // Always return success to prevent user enumeration
-  if (!user) {
+  if (!user || user.deactivatedAt) {
+    return NextResponse.json({ ok: true });
+  }
+
+  // Höchstens ein Link alle zwei Minuten. Sonst könnte jeder, der eine
+  // Adresse kennt, deren Postfach füllen — und jeder neue Link macht den
+  // vorigen ungültig, also auch den, den der Besitzer gerade öffnen will.
+  const GUELTIG_MS = 2 * 60 * 60 * 1000;
+  // Ein Link aus einer Einladung gilt Tage, nicht Stunden; der zählt hier
+  // nicht. Gemeint ist nur ein Rücksetzlink, der gerade eben ausgestellt wurde.
+  const rest = user.resetTokenExpiry ? user.resetTokenExpiry.getTime() - Date.now() : 0;
+  if (rest <= GUELTIG_MS && rest > GUELTIG_MS - 2 * 60 * 1000) {
     return NextResponse.json({ ok: true });
   }
 
   const token = randomBytes(32).toString("hex");
-  const expiry = new Date(Date.now() + 2 * 60 * 60 * 1000); // 2 hours
+  const expiry = new Date(Date.now() + GUELTIG_MS); // 2 hours
 
   await db.user.update({
     where: { id: user.id },

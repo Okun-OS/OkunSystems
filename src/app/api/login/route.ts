@@ -1,7 +1,13 @@
+import { randomInt } from "node:crypto";
+
 import { db } from "@/lib/db";
 import bcryptjs from "bcryptjs";
 import { encode } from "@auth/core/jwt";
 import { Resend } from "resend";
+import { homeFor } from "@/lib/closing/role-access";
+import { hatAkademie } from "@/lib/akademie/zugriff";
+import { kontoSchluessel, netzSchluessel, wartezeit } from "@/lib/anmeldung";
+import { anmeldesperre, findeKonto, vergissFehlversuche, vermerkeFehlversuch } from "@/lib/anmeldung-dienst";
 
 const SECRET =
   process.env.AUTH_SECRET ||
@@ -11,8 +17,19 @@ const SECRET =
 const RATE_LIMIT_SECONDS = 60;
 const CODE_TTL_SECONDS = 600;
 
+/**
+ * Ein Vergleichswert für Adressen, zu denen es kein Konto gibt.
+ *
+ * Ohne ihn antwortet die Anmeldung bei einer unbekannten Adresse spürbar
+ * schneller als bei einer bekannten — und verrät damit, welche Adressen
+ * Konten haben.
+ */
+const LEERES_PASSWORT = bcryptjs.hashSync("kein-konto-unter-dieser-adresse", 10);
+
 function generate2FACode(): string {
-  return Math.floor(100000 + Math.random() * 900000).toString();
+  // Aus dem Zufall des Betriebssystems, nicht aus Math.random: Ein Code, der
+  // eine Anmeldung bestätigt, darf sich nicht vorhersagen lassen.
+  return String(randomInt(100000, 1000000));
 }
 
 async function send2FACode(user: { id: string; email: string; name: string | null }) {
@@ -28,7 +45,7 @@ async function send2FACode(user: { id: string; email: string; name: string | nul
   if (apiKey) {
     try {
       const resend = new Resend(apiKey);
-      const from = process.env.EMAIL_FROM ?? "OKUN Systems <noreply@okun-systems.de>";
+      const from = process.env.EMAIL_FROM ?? "OKUN Systems <noreply@okun-systems.com>";
       await resend.emails.send({
         from,
         to: user.email,
@@ -53,14 +70,33 @@ export async function POST(req: Request) {
       );
     }
 
-    const user = await db.user.findUnique({ where: { email } });
+    if (typeof email !== "string" || typeof password !== "string") {
+      return Response.json({ error: "E-Mail und Passwort erforderlich" }, { status: 400 });
+    }
 
-    if (!user) {
+    // Erst die Sperre, dann das Passwort: Wer gesperrt ist, erfährt auch
+    // nicht, ob sein letzter Versuch gestimmt hätte.
+    const konto = kontoSchluessel(email);
+    const netz = netzSchluessel(req.headers);
+    const gesperrt = await anmeldesperre(konto, netz);
+    if (gesperrt) {
+      return Response.json(
+        { error: `Zu viele Fehlversuche. Bitte versuchen Sie es ${wartezeit(gesperrt)} erneut.` },
+        { status: 429 }
+      );
+    }
+
+    const user = await findeKonto(email);
+
+    const isValid = await bcryptjs.compare(password, user?.password ?? LEERES_PASSWORT);
+    if (!user || !isValid) {
+      await vermerkeFehlversuch(konto, netz);
       return Response.json({ error: "Ungültige Zugangsdaten" }, { status: 401 });
     }
 
-    const isValid = await bcryptjs.compare(password, user.password);
-    if (!isValid) {
+    // Ein deaktiviertes Konto meldet sich nicht an — auch nicht mit dem
+    // richtigen Passwort. Die Antwort ist dieselbe wie bei einem falschen.
+    if (user.deactivatedAt) {
       return Response.json({ error: "Ungültige Zugangsdaten" }, { status: 401 });
     }
 
@@ -109,6 +145,25 @@ export async function POST(req: Request) {
       });
     }
 
+    /*
+      Ab hier ist die Anmeldung gelungen — der Zugang ist eingerichtet.
+
+      `firstLogin` wurde bisher nur gesetzt und nie gelöscht. Es hing also
+      dauerhaft an jedem eingeladenen Konto, obwohl der Mensch längst im
+      Portal saß: „Einrichtung offen" in der Benutzerliste und der erste
+      Schritt der Onboarding-Checkliste blieben für immer stehen.
+    */
+    await vergissFehlversuche(konto, netz);
+
+    if (user.firstLogin) {
+      await db.user
+        .update({ where: { id: user.id }, data: { firstLogin: false } })
+        .catch(() => {
+          // Eine misslungene Notiz darf keine Anmeldung verhindern; beim
+          // nächsten Mal ist wieder Gelegenheit dazu.
+        });
+    }
+
     // Detect HTTPS (Railway is always HTTPS in production)
     const isSecure =
       new URL(req.url).protocol === "https:" ||
@@ -126,8 +181,9 @@ export async function POST(req: Request) {
         email: user.email,
         name: user.name ?? "",
         role: user.role,
+        canStrategy: user.canStrategy,
         companyId: user.companyId,
-        firstLogin: user.firstLogin,
+        firstLogin: false,
       },
       secret: SECRET,
       salt: cookieName,
@@ -145,8 +201,13 @@ export async function POST(req: Request) {
       .filter(Boolean)
       .join("; ");
 
-    const redirectTo =
-      user.role === "ADMIN" ? "/admin/dashboard" : "/dashboard";
+    // Wer nur einen Kurs gekauft hat, hat keine Firma und im Portal nichts
+    // zu sehen. Die Berechtigung entscheidet, wohin es geht — nicht die
+    // Rolle, die für beide dieselbe ist.
+    let redirectTo = homeFor(user.role);
+    if (user.role === "CLIENT" && !user.companyId && (await hatAkademie(user.id))) {
+      redirectTo = "/akademie";
+    }
 
     const response = Response.json({ ok: true, redirectTo });
     response.headers.set("Set-Cookie", cookieValue);

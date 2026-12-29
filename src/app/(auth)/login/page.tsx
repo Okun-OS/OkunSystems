@@ -3,9 +3,27 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { OkunLogo } from "@/components/layout/okun-logo";
+import { COMPANY } from "@/lib/marketing/company";
+
+/**
+ * Das Ziel aus der Adresse — aber nur ein Pfad auf dieser Seite.
+ *
+ * Ohne diese Prüfung wäre `?ziel=https://…` eine Weiterleitung auf fremde
+ * Server, die aussieht, als käme sie von uns. Gelesen wird erst beim
+ * Abschicken und nicht über `useSearchParams`, damit die Anmeldeseite
+ * weiterhin statisch ausgeliefert werden kann.
+ */
+function zielAusAdresse(): string | null {
+  if (typeof window === "undefined") return null;
+  const ziel = new URLSearchParams(window.location.search).get("ziel");
+  if (!ziel) return null;
+  if (!ziel.startsWith("/") || ziel.startsWith("//")) return null;
+  return ziel;
+}
 
 export default function LoginPage() {
   const router = useRouter();
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -44,7 +62,7 @@ export default function LoginPage() {
           setResendMsg("Code wurde per E-Mail gesendet.");
         }
       } else {
-        router.push(data.redirectTo || "/dashboard");
+        router.push(zielAusAdresse() ?? data.redirectTo ?? "/dashboard");
         router.refresh();
       }
     } catch {
@@ -207,8 +225,13 @@ export default function LoginPage() {
         )}
       </div>
 
+      {/*
+        Die Rechtsform stand hier als Text und war falsch — eine UG ist keine
+        GmbH, und im Impressum wäre der Widerspruch sofort aufgefallen. Sie
+        kommt jetzt aus derselben Quelle wie Impressum und Datenschutz.
+      */}
       <p className="text-center text-[#555] text-xs mt-6">
-        © {new Date().getFullYear()} OKUN Systems GmbH
+        © {new Date().getFullYear()} {COMPANY.legalName}
       </p>
     </div>
   );
